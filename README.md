@@ -68,5 +68,4 @@ task_id = service.start_import(request)  # 查询用 service.get_task(task_id)
 ./scripts/test.ps1 -ProjectRoot F:/UEProject/G004
 ```
 
-测试只向 `/Game/RE2UEAcceptance` 和项目 Saved 内的隔离夹具写入，不改写游戏来源文件。在线下载测试需显式设置环境变量 `RE2UE_RUN_NETWORK=1`，普通测试会跳过联网。自动化报告在 `Saved/Tests/index.json`。
-
+测试向 `/Game/RE2UEAcceptance`、项目 Saved 隔离夹具，以及测试结束删除的专用 RE2UERefreshTest 库安装夹具写入，不改写游戏来源文件。在线下载测试需显式设置环境变量 `RE2UE_RUN_NETWORK=1`，普通测试会跳过联网。自动化报告在 `Saved/Tests/index.json`。

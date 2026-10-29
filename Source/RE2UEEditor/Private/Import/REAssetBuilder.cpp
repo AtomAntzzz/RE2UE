@@ -23,7 +23,7 @@ UObject* RE2UE::ExistingAsset(const FString& Package)
 TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& P,const FREOperationRequest& R)
 {
     TArray<FREAssetTarget> Out;
-    for (const auto& T:P.Textures) Out.Add({TargetPackage(R,T.LogicalPath,TEXT("T_")),T.LogicalPath+(T.bSRGB?TEXT("|color"):TEXT("|data")),UTexture2D::StaticClass()});
+    for (const auto& T:P.Textures) Out.Add({TargetPackage(R,T.LogicalPath,TEXT("T_")),T.Identity+(T.bSRGB?TEXT("|color"):TEXT("|data")),UTexture2D::StaticClass()});
     for (const auto& M:P.Materials)
     {
         FString Logical=FPaths::GetPath(P.LogicalPath)/(M.Data.Name+TEXT(".material"));
@@ -91,19 +91,29 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& P,const FREOperationRequest& R,TSet
     auto Fail=[&](const FString& Path,const FString& Message)->bool
     {
         Issue(Result,TEXT("ImportFailed"),TEXT("BuildOrSave"),Path,Message,TEXT("修正问题后重新导入；参阅受影响对象清单"));
-        if(Modified.IsEmpty())
+        // Walk only the graph touched by this import. Existing objects are never
+        // rolled back; keep the new dependencies they actually reference.
+        TArray<UObject*> Referencers=Modified;
+        TSet<UObject*> Retained;
+        for(int32 Index=0;Index<Referencers.Num();++Index)
         {
-            TArray<FString> CreatedPackages;
-            for(UObject* Object:Created) CreatedPackages.Add(Object->GetOutermost()->GetName());
-            ObjectTools::ForceDeleteObjects(Created,false);
-            for(const auto& Package:CreatedPackages) if(FPackageName::DoesPackageExist(Package))
-                Issue(Result,TEXT("CleanupResidual"),TEXT("Cleanup"),Package,TEXT("新增资产未能清理"),TEXT("检查残留资产"),false);
+            TArray<UObject*> References;
+            FReferenceFinder Finder(References,nullptr,false,true,false,true);
+            Finder.FindReferences(Referencers[Index]);
+            for(UObject* Reference:References) if(Created.Contains(Reference) && !Retained.Contains(Reference))
+            { Retained.Add(Reference); Referencers.Add(Reference); }
         }
-        else
+        TArray<UObject*> Discard;
+        TArray<FString> DiscardPackages;
+        for(UObject* Object:Created)
         {
-            for(UObject* O:Modified) Issue(Result,TEXT("ModifiedNotRolledBack"),TEXT("Cleanup"),O->GetPathName(),TEXT("已有对象已修改，可能未保存或部分保存；未回滚"),TEXT("核对后重试导入"),false);
-            for(UObject* O:Created) Issue(Result,TEXT("RetainedDependency"),TEXT("Cleanup"),O->GetPathName(),TEXT("保留本次依赖，防止已修改对象断引用"),TEXT("与受影响主资产一起核对"),false);
+            if(Retained.Contains(Object)) Issue(Result,TEXT("RetainedDependency"),TEXT("Cleanup"),Object->GetPathName(),TEXT("保留已修改对象实际引用的新依赖"),TEXT("与受影响资产一起核对"),false);
+            else { Discard.Add(Object); DiscardPackages.Add(Object->GetOutermost()->GetName()); }
         }
+        for(UObject* Object:Modified) Issue(Result,TEXT("ModifiedNotRolledBack"),TEXT("Cleanup"),Object->GetPathName(),TEXT("已有对象已修改，可能未保存或部分保存；未回滚"),TEXT("核对后重试导入"),false);
+        if(!Discard.IsEmpty()) ObjectTools::ForceDeleteObjects(Discard,false);
+        for(const auto& Package:DiscardPackages) if(FPackageName::DoesPackageExist(Package) || ExistingAsset(Package))
+            Issue(Result,TEXT("CleanupResidual"),TEXT("Cleanup"),Package,TEXT("新增资产未能清理"),TEXT("检查残留资产"),false);
         return false;
     };
     TMap<FString,UTexture2D*> Textures;

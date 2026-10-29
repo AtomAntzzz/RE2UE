@@ -59,6 +59,6 @@ for sample_index, logical in enumerate(samples):
         ax.set_box_aspect((1,1,1)); ax.view_init(elev=20,azim=-45)
 fig.tight_layout(); fig.savefig(out/'coordinate-reference.png',dpi=150)
 (out/'coordinate-reference.json').write_text(json.dumps(report,indent=2))
-block = (repo/'.superpowers/sdd/2026-10-29-re2ue-first-pass/sample.bc7').read_bytes()
+block = (repo/'Saved/Fixtures/sample.bc7').read_bytes()
 (out/'bc7.bgra').write_bytes(texture2ddecoder.decode_bc7(block,512,1024))
 print('Prepared independent mesh, coordinate and BC7 references:',out)

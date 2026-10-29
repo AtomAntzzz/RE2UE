@@ -48,13 +48,14 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library, const FREAssetEn
     Out.Result.Source=ERESourceState::Available;
     Out.Result.Check=ERECheckState::Passed;
     if (Entry.Type==TEXT("mesh") && !ReadMesh(Bytes,Out.Source,Out.Mesh,Error)) { Block(TEXT("InvalidMesh"),Out.Source,Error); return Out; }
-    auto Texture=[&](const FString& Logical,bool bColor,bool bRequireStreaming)->bool
+    auto Texture=[&](const FString& Logical,bool bColor,bool bRequireStreaming,const FString& Platform,const FString& Language)->bool
     {
+        const FString Identity=Logical.ToLower()+TEXT("|")+Platform+TEXT("|")+Language;
         for (const auto& Existing:Out.Textures)
-            if (Existing.LogicalPath==Logical.ToLower())
+            if (Existing.Identity==Identity)
             { if (Existing.bSRGB!=bColor) { Block(TEXT("TextureUsageConflict"),Logical,TEXT("同一贴图被同时用于颜色和线性数据")); return false; } return true; }
-        FREAssetEntry TexEntry; TexEntry.Path=Logical; TexEntry.Type=TEXT("tex");
-        FREPreparedTexture Prepared; Prepared.LogicalPath=Logical.ToLower(); Prepared.bSRGB=bColor;
+        FREAssetEntry TexEntry; TexEntry.Path=Logical; TexEntry.Type=TEXT("tex"); TexEntry.Platform=Platform; TexEntry.Language=Language;
+        FREPreparedTexture Prepared; Prepared.LogicalPath=Logical.ToLower(); Prepared.Identity=Identity; Prepared.bSRGB=bColor;
         if(Reuse && Reuse->Textures.Contains(TargetPackage(Reuse->Request,Logical,TEXT("T_"))))
         {
             Prepared.bReuseExisting=true; Out.Textures.Add(MoveTemp(Prepared));
@@ -65,7 +66,9 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library, const FREAssetEn
         if (!Read(Prepared.BaseSource,Bytes)) return false;
         if (!ReadTex(Bytes,Prepared.BaseSource,Base,Error)) { Block(TEXT("InvalidTexture"),Prepared.BaseSource,Error); return false; }
         Prepared.UsedSource=Prepared.BaseSource;
-        const FString Streaming=Binding.Root/TEXT("natives")/Binding.Platform/TEXT("streaming")/(Logical.ToLower()+TEXT(".760230703"));
+        TexEntry.Path=TEXT("streaming")/Logical;
+        FString Streaming;
+        if(!Library.SourcePath(TexEntry,Binding.Root,Binding.Platform,Streaming,Error)) { Block(TEXT("SourcePath"),Logical,Error); return false; }
         FRETexture Selected=MoveTemp(Base);
         if (bRequireStreaming || IFileManager::Get().FileExists(*Streaming))
         {
@@ -86,7 +89,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library, const FREAssetEn
     {
         FRETexture Header;
         if (!ReadTex(Bytes,Out.Source,Header,Error)) { Block(TEXT("InvalidTexture"),Out.Source,Error); return Out; }
-        if (!Texture(Entry.Path,Header.bSRGB,false)) return Out;
+        if (!Texture(Entry.Path,Header.bSRGB,false,Entry.Platform,Entry.Language)) return Out;
     }
     else
     {
@@ -122,7 +125,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library, const FREAssetEn
             Material.bMasked=(Found->Flags & (1u<<25)) ? (Found->Flags & (1u<<26))!=0 : (Found->Flags & 2)!=0;
             Material.bTwoSided=(Found->Flags & (1u<<8)) ? (Found->Flags & (1u<<9))!=0 : (Found->Flags & 1)!=0;
             if (Material.bMasked && !Material.bNRRA) { Block(TEXT("UnsupportedAlpha"),MdfSource,TEXT("裁切材质缺少已识别的 alpha 通道")); return Out; }
-            if (!Texture(*Color,true,true) || !Texture(*Normal,false,true)) return Out;
+            if (!Texture(*Color,true,true,FString(),FString()) || !Texture(*Normal,false,true,FString(),FString())) return Out;
             for (const auto& Slot:Found->Textures)
                 if (Slot.Key!=TEXT("BaseDielectricMap") && Slot.Key!=TEXT("NormalRoughnessMap") && Slot.Key!=TEXT("NormalRoughnessAlphaMap"))
                     Issue(Out.Result,TEXT("OptionalEffect"),TEXT("Material"),Slot.Value,Name+TEXT("：首轮未还原 ")+Slot.Key,TEXT("保留基础层；这些效果留待后续支持"),false);

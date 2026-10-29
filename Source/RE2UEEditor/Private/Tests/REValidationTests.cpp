@@ -7,6 +7,8 @@
 #include "EditorFramework/AssetImportData.h"
 #include "Misc/Paths.h"
 #include "HAL/FileManager.h"
+#include "HAL/PlatformProcess.h"
+#include "Import/REAssetBuilder.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREValidationTest, "RE2UE.Operations.Validation", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREValidationTest::RunTest(const FString&)
@@ -54,6 +56,41 @@ bool FREValidationTest::RunTest(const FString&)
     TestFalse(TEXT("Missing streaming fixture selected"),MissingStream.IsEmpty());
     TestEqual(TEXT("Missing required high resolution blocks"),NoStream.Result.Outcome,EREItemOutcome::Failed);
     TestTrue(TEXT("Missing report names required stream"),NoStream.Result.Issues.ContainsByPredicate([&](const auto& Issue){return Issue.Path==MissingStream && Issue.Code==TEXT("MissingSource");}));
+    FREAssetEntry Variant; Variant.Path=TEXT("gui/ui02/ui0204/tex_ui020401_01_cmn_iam.tex"); Variant.Type=TEXT("tex"); Variant.Platform=TEXT("x64"); Variant.Key=TEXT("variant");
+    auto Texture=RE2UE::Prepare(Library,Variant,Binding,true);
+    TestEqual(TEXT("Real platform TEX variant prepared"),Texture.Result.Outcome,EREItemOutcome::Validated);
+    if(Texture.Result.Outcome==EREItemOutcome::Validated)
+    {
+        TestTrue(TEXT("Exact variant source retained"),Texture.Textures[0].UsedSource.EndsWith(TEXT(".760230703.x64")));
+        FREOperationRequest R; R.Mode=EREImportMode::Flat; R.FlatTarget=TEXT("/Game/RE2UEAcceptance/Variant"); R.bReplaceExisting=true;
+        TSet<FString> Completed; auto Result=Texture.Result;
+        TestTrue(TEXT("Real variant imported"),RE2UE::ImportPrepared(Texture,R,Completed,Result));
+        auto* Asset=Cast<UTexture2D>(RE2UE::ExistingAsset(Result.MainAsset));
+        if(TestNotNull(TEXT("Variant texture saved"),Asset)) TestTrue(TEXT("Native metadata uses variant"),Asset->AssetImportData->GetFirstFilename().EndsWith(TEXT(".760230703.x64")));
+    }
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRELibraryRefreshTest,"RE2UE.Operations.LibraryRefresh",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FRELibraryRefreshTest::RunTest(const FString&)
+{
+    const FString Id=TEXT("RE2UERefreshTest");
+    const FString Installed=FString(FPlatformProcess::UserSettingsDir())/TEXT("RE2UE/Libraries")/(Id+TEXT(".reassetlib"));
+    FString Error;
+    if(!TestTrue(TEXT("Install current library"),FREAssetLibrary::Install(FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_PACKAGE")),Id,Installed,Error))) { AddError(Error); return false; }
+    auto Old=MakeShared<FREAssetLibrary>(); Old->Id=Id; Old->Game=TEXT("DD2");
+    auto Entry=MakeShared<FREAssetEntry>(); Entry->Key=TEXT("removed-entry"); Entry->Type=TEXT("motlist"); Old->ByKey.Add(Entry->Key,Entry);
+    auto* Service=GEditor->GetEditorSubsystem<URE2UESubsystem>(); Service->RegisterLibrary(Old);
+    FREOperationRequest R; R.LibraryId=Id; R.BindingId=Id; R.AssetKeys={Entry->Key};
+    const auto OldJob=Service->StartValidate(R);
+    Service->InvalidateLibrary(Id);
+    R.AssetKeys={Id+TEXT("|DD2|character/wp/wp05/009/wp05_009.mesh||")};
+    const auto NewJob=Service->StartValidate(R);
+    TestTrue(TEXT("New request loads installed snapshot"),Service->GetTask(NewJob).State!=ERETaskState::InvalidRequest);
+    TestEqual(TEXT("Captured old request is still valid"),Service->GetTask(OldJob).Items.Num(),1);
+    Service->CancelTask(NewJob); Service->CancelTask(OldJob);
+    IFileManager::Get().Delete(*Installed);
+    IFileManager::Get().Delete(*(Installed+TEXT(".index")));
     return true;
 }
 
@@ -77,13 +114,14 @@ class FRETaskLifecycleCommand : public IAutomationLatentCommand
 {
     FAutomationTestBase* Test;
     URE2UESubsystem* Service;
+    TSharedPtr<FREAssetLibrary> Library;
     FREOperationRequest Request;
     FString Id;
     int32 Phase=0;
     double Deadline=FPlatformTime::Seconds()+90;
     UTexture2D* Existing=nullptr;
 public:
-    FRETaskLifecycleCommand(FAutomationTestBase* InTest,URE2UESubsystem* InService,FREOperationRequest InRequest):Test(InTest),Service(InService),Request(InRequest) { Id=Service->StartValidate(Request); }
+    FRETaskLifecycleCommand(FAutomationTestBase* InTest,URE2UESubsystem* InService,FREOperationRequest InRequest,TSharedPtr<FREAssetLibrary> InLibrary):Test(InTest),Service(InService),Library(InLibrary),Request(InRequest) { Id=Service->StartValidate(Request); }
     virtual bool Update() override
     {
         if(FPlatformTime::Seconds()>Deadline) { Service->CancelTask(Id); Test->AddError(TEXT("Operation timed out")); return true; }
@@ -99,6 +137,7 @@ public:
             Test->TestEqual(TEXT("Validation cache available"),Service->GetEntryStatus(Request.BindingId,TEXT("static")).Check,ERECheckState::Warning);
             Service->InvalidateLibrary(Request.LibraryId);
             Test->TestEqual(TEXT("Install invalidation clears cache despite same file stamps"),Service->GetEntryStatus(Request.BindingId,TEXT("static")).Check,ERECheckState::Unchecked);
+            Service->RegisterLibrary(Library); // The remainder uses an in-memory fixture, not an installed catalog.
             FString Error; auto Binding=Service->GetBinding(Request.BindingId); Binding.Root/=TEXT("__missing_for_skip_test__"); Service->SetBinding(Binding,Error);
             Test->TestEqual(TEXT("Changed binding invalidates validation"),Service->GetEntryStatus(Request.BindingId,TEXT("static")).Check,ERECheckState::Unchecked);
             Request.AssetKeys={TEXT("reuse")}; Request.Mode=EREImportMode::Flat; Request.FlatTarget=TEXT("/Game/RE2UEAcceptance/Transient_")+FGuid::NewGuid().ToString(EGuidFormats::Digits);
@@ -138,5 +177,5 @@ bool FRETaskLifecycleTest::RunTest(const FString&)
     FRESourceBinding Binding; Binding.Id=TEXT("RE2UETaskTest"); Binding.LibraryId=Library->Id; Binding.Game=TEXT("DD2"); Binding.Platform=TEXT("stm"); Binding.Root=FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_SOURCE_ROOT")); Binding.ImportRoot=TEXT("/Game/RE2UEAcceptance/Automated");
     FString Error; if(!TestTrue(TEXT("Test binding"),Service->SetBinding(Binding,Error))) return false;
     FREOperationRequest Request; Request.LibraryId=Library->Id; Request.BindingId=Binding.Id; Request.AssetKeys={Keys[0],Keys[1],Keys[2]}; Request.bRecheck=true;
-    FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared<FRETaskLifecycleCommand>(this,Service,Request)); return true;
+    FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared<FRETaskLifecycleCommand>(this,Service,Request,Library)); return true;
 }

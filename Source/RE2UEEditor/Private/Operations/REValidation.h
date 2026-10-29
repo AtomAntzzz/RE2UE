@@ -7,7 +7,7 @@
 struct FREFileStamp { FString Path; int64 Size = -1; FDateTime Modified; };
 struct FREPreparedTexture
 {
-    FString LogicalPath, BaseSource, UsedSource;
+    FString LogicalPath, Identity, BaseSource, UsedSource;
     bool bSRGB = false;
     bool bReuseExisting = false;
     FImage Image;

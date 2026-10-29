@@ -30,5 +30,6 @@ public:
     void Cancel();
     void Tick();
     static bool ReadMetadata(const FString& Text, FRELibraryCard& Card, FString& Error);
+    static FString InstallDownloaded(const FString& Source, const FString& Destination, const FRELibraryCard& Info);
     static TArray<FRELibraryCard> ConfiguredCards();
 };

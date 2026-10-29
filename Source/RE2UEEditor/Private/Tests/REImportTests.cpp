@@ -50,6 +50,9 @@ bool FREGeometryBuildTest::RunTest(const FString&)
             TestEqual(TEXT("Skeletal render triangles"),Render->LODRenderData[0].GetTotalFaces(),4352u);
             TestTrue(TEXT("Skeletal calibrated bounds"),FVector3f(Asset->GetImportedBounds().BoxExtent).Equals(Expected.GetExtent(),.01f));
             TestTrue(TEXT("Native skeletal source"),Asset->GetAssetImportData()->GetFirstFilename().EndsWith(TEXT("wp05_009.mesh.240423143")));
+            Mesh.Bones[0].Local.M[3][0]+=1.f;
+            if(!TestTrue(TEXT("Rebuild changed reference pose"),RE2UE::BuildSkeletal(Asset,Skeleton,Mesh,Materials,Path,Error))) return false;
+            TestTrue(TEXT("Same bone count refreshes inverse bind matrices"),Asset->GetRefBasesInvMatrix()[0].Equals(FMatrix44f(RE2UE::BoneTransform(Mesh.Bones[0].Local).ToMatrixWithScale().Inverse()),1.e-4f));
         }
     }
     return true;
@@ -214,5 +217,26 @@ bool FRECleanupTest::RunTest(const FString&)
     Lock.Reset();
     TestTrue(TEXT("Failed overwrite retains existing object"),RE2UE::ExistingAsset(LockedPackage)!=nullptr);
     TestTrue(TEXT("Partial modifications explicitly reported"),Result.Issues.ContainsByPredicate([](const auto& Issue){return Issue.Code==TEXT("ModifiedNotRolledBack");}));
+    for(bool bExistingMaterial:{false,true})
+    {
+        Request.FlatTarget=TEXT("/Game/RE2UEAcceptance/MixedFailure_")+FGuid::NewGuid().ToString(EGuidFormats::Digits);
+        const FString ExistingPath=bExistingMaterial
+            ? RE2UE::TargetPackage(Request,FPaths::GetPath(Prepared.LogicalPath)/(Prepared.Materials[0].Data.Name+TEXT(".material")),TEXT("MI_"))
+            : RE2UE::TargetPackage(Request,Prepared.Textures[0].LogicalPath,TEXT("T_"));
+        UObject* Existing=NewObject<UObject>(CreatePackage(*ExistingPath),bExistingMaterial?UMaterialInstanceConstant::StaticClass():UTexture2D::StaticClass(),FName(FPackageName::GetShortName(ExistingPath)),RF_Public|RF_Standalone);
+        const FString MixedBlocker=FPackageName::LongPackageNameToFilename(Request.FlatTarget);
+        if(!TestTrue(TEXT("Mixed graph save obstruction"),FFileHelper::SaveStringToFile(TEXT("test"),*MixedBlocker))) return false;
+        Completed.Reset(); Result=Prepared.Result;
+        TestFalse(TEXT("Mixed graph failure reported"),RE2UE::ImportPrepared(Prepared,Request,Completed,Result));
+        IFileManager::Get().Delete(*MixedBlocker);
+        TestTrue(TEXT("Modified existing object retained"),RE2UE::ExistingAsset(ExistingPath)==Existing);
+        TestNull(TEXT("Failed new main cannot be skipped on retry"),RE2UE::ExistingAsset(RE2UE::TargetPackage(Request,Entry.Path,TEXT("SK_"))));
+        for(const auto& Texture:Prepared.Textures)
+        {
+            const FString Target=RE2UE::TargetPackage(Request,Texture.LogicalPath,TEXT("T_"));
+            const bool bNeeded=bExistingMaterial && (Texture.LogicalPath==Prepared.Materials[0].BaseTexture || Texture.LogicalPath==Prepared.Materials[0].NormalTexture);
+            TestEqual(TEXT("Only existing or actually referenced textures survive"),RE2UE::ExistingAsset(Target)!=nullptr,Target==ExistingPath || bNeeded);
+        }
+    }
     return true;
 }

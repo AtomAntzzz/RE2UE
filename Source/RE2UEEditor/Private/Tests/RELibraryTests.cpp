@@ -24,6 +24,11 @@ bool FRENativeIOTest::RunTest(const FString&)
     if (!TestTrue(TEXT("Decode actual JP2"), RE2UE::DecodeThumbnail(Data, Image, Error))) return false;
     TestEqual(TEXT("Thumbnail width"), Image.SizeX, 256);
     TestEqual(TEXT("Thumbnail height"), Image.SizeY, 256);
+    TestFalse(TEXT("Missing thumbnail reports an error"), RE2UE::ReadArchiveFile(Package, TEXT("DD2/missing-acceptance.jp2"), Data, Error));
+    TestFalse(TEXT("Missing thumbnail has a reason"), Error.IsEmpty());
+    Data = {0, 1, 2, 3}; Error.Reset();
+    TestFalse(TEXT("Invalid image is rejected"), RE2UE::DecodeThumbnail(Data, Image, Error));
+    TestFalse(TEXT("Invalid image has a reason"), Error.IsEmpty());
     return true;
 }
 

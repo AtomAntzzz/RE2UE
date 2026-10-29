@@ -116,23 +116,27 @@ void FRELibraryDownload::DownloadPackage()
         Status = TEXT("校验并安装库包…");
         Installing = Async(EAsyncExecution::ThreadPool, [Source = Temporary, Destination = InstalledPath, Info = Card]
         {
-            TUniquePtr<FArchive> Reader(IFileManager::Get().CreateFileReader(*Source));
-            if (!Reader || Reader->TotalSize() != Info.Size) return FString(TEXT("库包长度不符，旧库保留"));
-            uint32 CRC = 0;
-            TArray<uint8> Buffer; Buffer.SetNumUninitialized(1024 * 1024);
-            while (!Reader->AtEnd() && !Reader->IsError())
-            {
-                const int32 Count = int32(FMath::Min<int64>(Buffer.Num(), Reader->TotalSize() - Reader->Tell()));
-                Reader->Serialize(Buffer.GetData(), Count); CRC = FCrc::MemCrc32(Buffer.GetData(), Count, CRC);
-            }
-            const bool ReadError = Reader->IsError(); Reader.Reset();
-            if (ReadError || CRC != Info.CRC) return FString(TEXT("库包 CRC 不符，旧库保留"));
-            FString Error;
-            FREAssetLibrary::Install(Source, Info.Id, Destination, Error);
-            return Error;
+            return InstallDownloaded(Source, Destination, Info);
         });
     });
     if (!Request->ProcessRequest()) { Stream->Close(); Stream.Reset(); IFileManager::Get().Delete(*Temporary); Status = TEXT("无法启动下载"); bBusy = false; }
+}
+FString FRELibraryDownload::InstallDownloaded(const FString& Source, const FString& Destination, const FRELibraryCard& Info)
+{
+    TUniquePtr<FArchive> Reader(IFileManager::Get().CreateFileReader(*Source));
+    if (!Reader || Reader->TotalSize() != Info.Size) return FString(TEXT("库包长度不符，旧库保留"));
+    uint32 CRC = 0;
+    TArray<uint8> Buffer; Buffer.SetNumUninitialized(1024 * 1024);
+    while (!Reader->AtEnd() && !Reader->IsError())
+    {
+        const int32 Count = int32(FMath::Min<int64>(Buffer.Num(), Reader->TotalSize() - Reader->Tell()));
+        Reader->Serialize(Buffer.GetData(), Count); CRC = FCrc::MemCrc32(Buffer.GetData(), Count, CRC);
+    }
+    const bool ReadError = Reader->IsError(); Reader.Reset();
+    if (ReadError || CRC != Info.CRC) return FString(TEXT("库包 CRC 不符，旧库保留"));
+    FString Error;
+    FREAssetLibrary::Install(Source, Info.Id, Destination, Error);
+    return Error;
 }
 void FRELibraryDownload::Cancel()
 {

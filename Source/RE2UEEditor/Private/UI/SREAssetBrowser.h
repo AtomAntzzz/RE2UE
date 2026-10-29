@@ -53,6 +53,6 @@ private:
     void RunSelection(bool bValidate, bool bFlat, const FString& Target = FString(), bool bRecheck = false, bool bPlace = false);
     FREOperationRequest SelectionRequest() const;
     void Submit(FREOperationRequest Request, bool bValidate);
-    void ShowTask(const FString& Id, const FREOperationRequest& Request);
+    void ShowTask(const FString& Id, const FREOperationRequest& Request, bool bValidate);
     TSharedPtr<SWidget> SelectionMenu();
 };

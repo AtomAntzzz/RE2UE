@@ -17,6 +17,7 @@
 #include "Widgets/Images/SImage.h"
 #include "Widgets/Text/STextBlock.h"
 #include "Integration/REContentBrowserDrop.h"
+#include "Import/REAssetBuilder.h"
 #include "SRELibraryInstaller.h"
 #include "RE2UESubsystem.h"
 #include "Editor.h"
@@ -40,9 +41,9 @@ void SREAssetBrowser::Construct(const FArguments&)
         [ SNew(SHorizontalBox)
             + SHorizontalBox::Slot().AutoWidth()[SNew(SComboButton).OnGetMenuContent(this, &SREAssetBrowser::AddMenu).ButtonContent()[SNew(STextBlock).Text(FText::FromString(TEXT("Add")))]]
             + SHorizontalBox::Slot().AutoWidth().Padding(4,0)[SNew(SButton).Text(FText::FromString(TEXT("绑定已有目录"))).OnClicked_Lambda([this] { BindSource(); return FReply::Handled(); })]
-            + SHorizontalBox::Slot().AutoWidth()[SNew(SButton).Text(FText::FromString(TEXT("Validate"))).OnClicked_Lambda([this] { RunSelection(true, false); return FReply::Handled(); })]
-            + SHorizontalBox::Slot().AutoWidth().Padding(4,0)[SNew(SButton).Text(FText::FromString(TEXT("Import"))).OnClicked_Lambda([this] { RunSelection(false, false); return FReply::Handled(); })]
-            + SHorizontalBox::Slot().AutoWidth()[SNew(SButton).Text(FText::FromString(TEXT("Flat Import"))).OnClicked_Lambda([this] { RunSelection(false, true); return FReply::Handled(); })]
+            + SHorizontalBox::Slot().AutoWidth()[SNew(SButton).Text(FText::FromString(TEXT("Validate"))).IsEnabled_Lambda([this]{return !SelectionRequest().AssetKeys.IsEmpty();}).OnClicked_Lambda([this] { RunSelection(true, false); return FReply::Handled(); })]
+            + SHorizontalBox::Slot().AutoWidth().Padding(4,0)[SNew(SButton).Text(FText::FromString(TEXT("Import"))).IsEnabled_Lambda([this]{return !SelectionRequest().AssetKeys.IsEmpty();}).OnClicked_Lambda([this] { RunSelection(false, false); return FReply::Handled(); })]
+            + SHorizontalBox::Slot().AutoWidth()[SNew(SButton).Text(FText::FromString(TEXT("Flat Import"))).IsEnabled_Lambda([this]{return !SelectionRequest().AssetKeys.IsEmpty();}).OnClicked_Lambda([this] { RunSelection(false, true); return FReply::Handled(); })]
             + SHorizontalBox::Slot().AutoWidth().Padding(8,0)[SNew(SCheckBox).IsChecked(bOverride ? ECheckBoxState::Checked : ECheckBoxState::Unchecked).OnCheckStateChanged_Lambda([this](ECheckBoxState State) { bOverride = State == ECheckBoxState::Checked; Operations()->SetOverridePreference(bOverride); })[SNew(STextBlock).Text(FText::FromString(TEXT("Override")))]]
             + SHorizontalBox::Slot().AutoWidth()[SNew(SComboButton).OnGetMenuContent_Lambda([this]{ return SelectionMenu().ToSharedRef(); }).ButtonContent()[SNew(STextBlock).Text(FText::FromString(TEXT("更多操作")))]]
         ]
@@ -68,7 +69,7 @@ void SREAssetBrowser::Construct(const FArguments&)
                 .OnSelectionChanged_Lambda([this](auto Item, ESelectInfo::Type) { if (Item) { if(!Library || Item->LibraryId!=Library->Id) { Query.Directory.Reset(); LoadLibrary(LibraryDirectory()/(Item->LibraryId+TEXT(".reassetlib")),false); } else { Query.Directory = Item->Path; Refresh(); } } }) ]
             + SSplitter::Slot().Value(0.76f)
             [ SAssignNew(Tiles, STileView<TSharedPtr<FREAssetEntry>>).ListItemsSource(&Visible)
-                .ItemWidth(144).ItemHeight(168).SelectionMode(ESelectionMode::Multi)
+                .ItemWidth(160).ItemHeight(190).SelectionMode(ESelectionMode::Multi)
                 .OnGenerateTile(this, &SREAssetBrowser::MakeTile)
                 .OnMouseButtonDoubleClick_Lambda([this](auto Item){ if(Item->Type==TEXT("folder")) { Query.Directory=Item->Path; Refresh(); } })
                 .OnContextMenuOpening(this,&SREAssetBrowser::SelectionMenu) ]
@@ -89,7 +90,9 @@ void SREAssetBrowser::Shutdown()
     {
         Window->SetRequestDestroyWindowOverride(FRequestDestroyWindowOverride());
         Window->SetContent(SNullWidget::NullWidget);
-        FSlateApplication::Get().DestroyWindowImmediately(Window.ToSharedRef());
+        // Slate is already draining its global window queue during engine exit.
+        // Re-entering that queue here can destroy other editors mid-destructor.
+        if(!IsEngineExitRequested()) Window->RequestDestroyWindow();
     }
     Windows.Reset();
     ChildSlot[SNullWidget::NullWidget];
@@ -124,6 +127,7 @@ void SREAssetBrowser::Tick(const FGeometry&, double, float)
 void SREAssetBrowser::LoadLibrary(const FString& Path, bool bInstall)
 {
     if (Loading.IsValid()) return;
+    Library.Reset(); Visible.Reset(); Tiles->ClearSelection(); Tiles->RequestListRefresh();
     Status = TEXT("正在读取库…");
     Loading = Async(EAsyncExecution::ThreadPool, [Path, bInstall]
     {
@@ -179,7 +183,7 @@ void SREAssetBrowser::Refresh()
         for(const auto& Path:Library->Directories) if(FPaths::GetPath(Path)==Query.Directory)
         { auto Folder=MakeShared<FREAssetEntry>(); Folder->Path=Path; Folder->DisplayName=FPaths::GetCleanFilename(Path); Folder->Type=TEXT("folder"); Visible.Add(Folder); }
     Visible.Sort([this](const auto& A, const auto& B) { if((A->Type==TEXT("folder"))!=(B->Type==TEXT("folder"))) return A->Type==TEXT("folder"); return bDescending ? A->Path > B->Path : A->Path < B->Path; });
-    Tiles->RequestListRefresh();
+    Tiles->RebuildList();
     Status = FString::Printf(TEXT("%s / %s · %d 条目 · 查询 %.1f ms"), *Library->Game, *Query.Directory, Visible.Num(), (FPlatformTime::Seconds() - Start) * 1000);
 }
 TSharedRef<ITableRow> SREAssetBrowser::MakeDirectory(TSharedPtr<FREDirectory> Item, const TSharedRef<STableViewBase>& Owner)
@@ -191,13 +195,16 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
     auto Thumbnail = Item->Type==TEXT("folder") ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
     const FSlateBrush* Icon=FAppStyle::GetBrush(Item->Type==TEXT("folder") ? TEXT("ContentBrowser.AssetTreeFolderOpen") : Item->Type==TEXT("mesh") ? TEXT("ClassThumbnail.StaticMesh") : Item->Type==TEXT("tex") ? TEXT("ClassThumbnail.Texture2D") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
     const auto State=Item->Key.IsEmpty()?FREItemResult():Operations()->GetEntryStatus(BindingId,Item->Key);
-    const FString StateText=TEXT("来源：")+StaticEnum<ERESourceState>()->GetNameStringByValue(int64(State.Source))+TEXT("；检查：")+StaticEnum<ERECheckState>()->GetNameStringByValue(int64(State.Check));
+    const TCHAR* Sources[]={TEXT("来源未知"),TEXT("未配置"),TEXT("本地可用"),TEXT("缺少来源")};
+    const TCHAR* Checks[]={TEXT("未检查"),TEXT("通过"),TEXT("有警告"),TEXT("阻塞"),TEXT("不支持")};
+    const FString StateText=FString(Sources[int32(State.Source)])+TEXT(" / ")+Checks[int32(State.Check)];
     return SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner).OnDragDetected(this, &SREAssetBrowser::BeginDrag)
-        .ToolTipText_Lambda([Item,Thumbnail,StateText]{ return FText::FromString(Item->Path+TEXT("\n")+Item->Category+TEXT("\n")+Item->Tags+TEXT("\n")+StateText+(Thumbnail->Error.IsEmpty()?FString():TEXT("\n缩略图：")+Thumbnail->Error)); })
+        .ToolTipText_Lambda([Item,Thumbnail,StateText]{ return FText::FromString(Item->Path+TEXT("\nKey: ")+Item->Key+TEXT("\n")+Item->Category+TEXT("\n")+Item->Tags+TEXT("\n")+StateText+(Thumbnail->Error.IsEmpty()?FString():TEXT("\n缩略图：")+Thumbnail->Error)); })
         [ SNew(SVerticalBox)
             + SVerticalBox::Slot().AutoHeight()[SNew(SBox).WidthOverride(128).HeightOverride(128)[SNew(SImage).Image_Lambda([Thumbnail,Icon]()->const FSlateBrush* { return Thumbnail->Brush ? Thumbnail->Brush.Get() : Icon; })]]
             + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(FText::FromString(Item->DisplayName)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)]
             + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(FText::FromString(Item->Type))]
+            + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(FText::FromString(Item->Type==TEXT("folder")?FString():StateText)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)]
         ];
 }
 TSharedRef<SWidget> SREAssetBrowser::AddMenu()
@@ -300,11 +307,11 @@ void SREAssetBrowser::Submit(FREOperationRequest Request,bool bValidate)
 {
     LastTask=bValidate?Operations()->StartValidate(Request):Operations()->StartImport(Request);
     bTaskWasRunning=true; Status=Operations()->GetTask(LastTask).Message;
-    ShowTask(LastTask,Request);
+    ShowTask(LastTask,Request,bValidate);
 }
-void SREAssetBrowser::ShowTask(const FString& Id,const FREOperationRequest& Request)
+void SREAssetBrowser::ShowTask(const FString& Id,const FREOperationRequest& Request,bool bValidate)
 {
-    const FString Header=Request.LibraryId+TEXT(" · ")+(Request.Mode==EREImportMode::Flat?TEXT("Flat → ")+Request.FlatTarget:TEXT("Import → ")+Request.ImportRoot)+(Request.bReplaceExisting?TEXT(" · Override 开启"):TEXT(" · Override 关闭"));
+    const FString Header=Request.LibraryId+TEXT(" · ")+(bValidate?TEXT("Validate"):((Request.Mode==EREImportMode::Flat?TEXT("Flat → ")+Request.FlatTarget:TEXT("Import → ")+Request.ImportRoot)+(Request.bReplaceExisting?TEXT(" · Override 开启"):TEXT(" · Override 关闭"))));
     auto Window=SNew(SWindow).Title(FText::FromString(TEXT("RE2UE 任务结果"))).ClientSize(FVector2D(860,600));
     Window->SetContent(SNew(SVerticalBox)
         +SVerticalBox::Slot().AutoHeight().Padding(8)[SNew(STextBlock).Text(FText::FromString(Header))]
@@ -332,6 +339,6 @@ TSharedPtr<SWidget> SREAssetBrowser::SelectionMenu()
     Menu.AddMenuEntry(FText::FromString(TEXT("重新检查（绕过缓存）")),FText(),FSlateIcon(),FUIAction(FExecuteAction::CreateSPLambda(this,[this]{RunSelection(true,false,FString(),true);}),CanSelect));
     Menu.AddMenuEntry(FText::FromString(TEXT("导入并放置到当前关卡原点")),FText(),FSlateIcon(),FUIAction(FExecuteAction::CreateSPLambda(this,[this]{RunSelection(false,false,FString(),false,true);}),FCanExecuteAction::CreateSPLambda(this,[this]{const auto Items=Tiles->GetSelectedItems();return !Items.IsEmpty() && !Items.ContainsByPredicate([](const auto& Item){return Item->Type!=TEXT("mesh");});})));
     Menu.AddMenuEntry(FText::FromString(TEXT("打开已导入资产")),FText(),FSlateIcon(),FUIAction(FExecuteAction::CreateSPLambda(this,[this]
-    { int32 Opened=0; for(const auto& Key:SelectionRequest().AssetKeys) for(const auto& Path:Operations()->GetMappings(Key)) { GEditor->GetEditorSubsystem<UAssetEditorSubsystem>()->OpenEditorForAsset(Path); ++Opened; } if(!Opened) Status=TEXT("没有仍然存在的导入资产，请先导入或重新导入"); }),CanSelect));
+    { int32 Opened=0; for(const auto& Key:SelectionRequest().AssetKeys) for(const auto& Path:Operations()->GetMappings(Key)) Opened+=GEditor->GetEditorSubsystem<UAssetEditorSubsystem>()->OpenEditorForAsset(RE2UE::ExistingAsset(Path))?1:0; if(!Opened) Status=TEXT("没有可打开的导入资产，请先导入或重新导入"); }),CanSelect));
     return Menu.MakeWidget();
 }

@@ -2,6 +2,8 @@
 #include "Library/RELibraryDownload.h"
 #include "HAL/PlatformMisc.h"
 #include "HAL/FileManager.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 
 class FREDownloadLiveCommand : public IAutomationLatentCommand
 {
@@ -58,5 +60,23 @@ bool FREDownloadMetadataTest::RunTest(const FString&)
     TestEqual(TEXT("Expected full-package CRC"), Card.CRC, uint32(1561573544));
     TestFalse(TEXT("Reject HTML response"), FRELibraryDownload::ReadMetadata(TEXT("<html>Access denied</html>"), Card, Error));
     TestFalse(TEXT("Reject incomplete metadata"), FRELibraryDownload::ReadMetadata(TEXT("{\"libraryList\":[{\"gameName\":\"DD2\"}]}"), Card, Error));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREDownloadIntegrityTest, "RE2UE.Library.DownloadIntegrity", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREDownloadIntegrityTest::RunTest(const FString&)
+{
+    const FString Source=FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_PACKAGE"));
+    const FString Destination=FPaths::ProjectSavedDir()/TEXT("RE2UE/IntegrityTest.reassetlib");
+    IFileManager::Get().MakeDirectory(*FPaths::GetPath(Destination),true);
+    FFileHelper::SaveStringToFile(TEXT("existing installed package"),*Destination);
+    FRELibraryCard Card; Card.Id=Card.Game=TEXT("DD2");
+    Card.Size=IFileManager::Get().FileSize(*Source); Card.CRC=0;
+    TestTrue(TEXT("Bad CRC is rejected before install"),FRELibraryDownload::InstallDownloaded(Source,Destination,Card).Contains(TEXT("CRC")));
+    Card.Size+=1;
+    TestTrue(TEXT("Bad length is rejected before install"),FRELibraryDownload::InstallDownloaded(Source,Destination,Card).Contains(TEXT("长度")));
+    FString Preserved; FFileHelper::LoadFileToString(Preserved,*Destination);
+    TestEqual(TEXT("Integrity failures preserve old installed bytes"),Preserved,FString(TEXT("existing installed package")));
+    IFileManager::Get().Delete(*Destination);
     return true;
 }

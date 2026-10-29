@@ -119,6 +119,7 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,USkeleton* Skeleton,const FREMesh
     LODInfo->BuildSettings.bRemoveDegenerates=false; LODInfo->BuildSettings.bUseFullPrecisionUVs=true;
     FBox Box(ForceInit); for (const auto& V:Mesh.Vertices) Box+=FVector(Position(V.Position));
     Asset->SetImportedBounds(FBoxSphereBounds(Box)); Asset->SetHasVertexColors(true);
+    Asset->GetRefBasesInvMatrix().Reset();
     Asset->CalculateInvRefMatrices(); Asset->InvalidateDeriveDataCacheGUID();
     Asset->Build(); FAssetCompilingManager::Get().FinishCompilationForObjects({Asset});
     if (!Asset->GetResourceForRendering() || Asset->GetResourceForRendering()->LODRenderData.IsEmpty()) { Error=TEXT("SkeletalMesh build produced no render data"); return false; }

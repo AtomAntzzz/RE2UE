@@ -98,7 +98,7 @@ FRESourceBinding URE2UESubsystem::GetBinding(const FString& Id) const
 }
 void URE2UESubsystem::RegisterLibrary(TSharedPtr<FREAssetLibrary> Library)
 {
-    // Installation invalidates the disk index; reopening registers the new immutable snapshot.
+    // Jobs retain their captured immutable snapshot when this registration changes.
     Service->Libraries.Add(Library->Id,Library);
 }
 TSet<FString> URE2UESubsystem::GetKnownAvailableKeys(const FString& BindingId) const
@@ -114,6 +114,7 @@ TSet<FString> URE2UESubsystem::GetKnownAvailableKeys(const FString& BindingId) c
 }
 void URE2UESubsystem::InvalidateLibrary(const FString& LibraryId)
 {
+    Service->Libraries.Remove(LibraryId);
     TSet<FString> Bindings;
     for(const auto& Section:*GConfig->FindConfigFile(MachineConfig()))
         if(GetBinding(Section.Key).LibraryId==LibraryId) Bindings.Add(Section.Key);

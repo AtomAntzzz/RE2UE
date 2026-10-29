@@ -31,6 +31,7 @@ void SRELibraryInstaller::Construct(const FArguments& Args)
             + SVerticalBox::Slot().AutoHeight().Padding(12)[SNew(STextBlock).AutoWrapText(true).Text_Lambda([this] { return FText::FromString(Download->GetCard().Description + TEXT("\n") + Download->GetCard().Timestamp + TEXT("\n库包只含索引和缩略图；模型与贴图读取已绑定的解压目录。")); })]
             + SVerticalBox::Slot().AutoHeight().Padding(12)[SNew(SHorizontalBox)
                 + SHorizontalBox::Slot().AutoWidth()[SNew(SCircularThrobber).Visibility_Lambda([this] { return Download->bBusy ? EVisibility::Visible : EVisibility::Collapsed; })]
+                + SHorizontalBox::Slot().AutoWidth()[SNew(SImage).Image_Lambda([this]{return FAppStyle::GetBrush(Download->bUpdateAvailable?TEXT("Icons.Download"):(Download->bInstalled || Download->bSucceeded)?TEXT("Icons.Success"):TEXT("Icons.Info"));}).Visibility_Lambda([this]{return Download->bBusy?EVisibility::Collapsed:EVisibility::Visible;})]
                 + SHorizontalBox::Slot().FillWidth(1).Padding(8,0)[SNew(STextBlock).AutoWrapText(true).Text_Lambda([this] { return FText::FromString(Download->Status + (Download->Total > 0 && Download->bBusy ? FString::Printf(TEXT("  %.1f / %.1f MiB"), Download->Received / 1048576.0, Download->Total / 1048576.0) : FString())); })]]
             + SVerticalBox::Slot().FillHeight(1)
             + SVerticalBox::Slot().AutoHeight().Padding(12)[SNew(SHorizontalBox)
@@ -65,7 +66,7 @@ void SRELibraryInstaller::Tick(const FGeometry&, double, float)
     }
     if(!Download->bSucceeded) bInstallReported=false;
     if(Download->bSucceeded && !bInstallReported)
-    { GEditor->GetEditorSubsystem<URE2UESubsystem>()->InvalidateLibrary(Download->GetCard().Id); bInstallReported=true; PreviewFor.Reset(); }
+    { GEditor->GetEditorSubsystem<URE2UESubsystem>()->InvalidateLibrary(Download->GetCard().Id); bInstallReported=true; PreviewFor.Reset(); Browse.ExecuteIfBound(Download->InstalledPath); }
     if(bCloseRequested && !Download->bBusy && Window)
     { Window->SetRequestDestroyWindowOverride(FRequestDestroyWindowOverride()); Window->RequestDestroyWindow(); }
 }

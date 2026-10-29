@@ -1,6 +1,7 @@
 #include "REThumbnailCache.h"
 #include "RELibraryIO.h"
 #include "Async/Async.h"
+#include "ProfilingDebugging/CsvProfiler.h"
 
 FREThumbnailCache::~FREThumbnailCache()
 {
@@ -51,4 +52,6 @@ void FREThumbnailCache::Tick()
     int64 Bytes=0; for(const auto& Pair:Images) Bytes+=Pair.Value->Bytes;
     for (auto It = Images.CreateIterator(); It && (Bytes>128ll*1024*1024 || Images.Num()>512); ++It)
         if (It.Value().GetSharedReferenceCount() == 1) { Bytes-=It.Value()->Bytes; It.RemoveCurrent(); }
+    CSV_CUSTOM_STAT_GLOBAL(RE2UEThumbnailMiB,float(Bytes)/1048576.f,ECsvCustomStatOp::Set);
+    CSV_CUSTOM_STAT_GLOBAL(RE2UEThumbnailEntries,Images.Num(),ECsvCustomStatOp::Set);
 }
