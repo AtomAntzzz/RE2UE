@@ -6,6 +6,9 @@
 #include "TextureFormatManager.h"
 #include "Interfaces/ITextureFormat.h"
 #include "Library/REAssetLibrary.h"
+#include "Misc/Paths.h"
+#include "Misc/FileHelper.h"
+#include "HAL/FileManager.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRENativeIOTest, "RE2UE.Native.LibraryIO", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FRENativeIOTest::RunTest(const FString&)
@@ -45,6 +48,70 @@ bool FRECatalogTest::RunTest(const FString&)
     TestEqual(TEXT("Upstream thumbnail identity"), Library.ThumbnailMember(*Found[0]), FString(TEXT("DD2/REAssetLibrary_DD2_thumbnails/wp05_009.mesh-878868016.jp2")));
     Query.Directory = TEXT("environment");
     TestEqual(TEXT("No search outside selected directory"), Library.Query(Query).Num(), 0);
+    const FString CachePath = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/Catalog.bin");
+    TestTrue(TEXT("Write versioned cache"), Library.SaveCache(CachePath));
+    FREAssetLibrary Cached;
+    Cached.PackagePath = Library.PackagePath; Cached.Id = Library.Id;
+    if (TestTrue(TEXT("Read versioned cache"), Cached.ReadCache(CachePath)))
+    {
+        TestEqual(TEXT("Cache preserves entry count"), Cached.Entries.Num(), 239411);
+        Query.Directory = TEXT("character/wp/wp05/009");
+        TestEqual(TEXT("Cache preserves scoped query"), Cached.Query(Query).Num(), 1);
+    }
+    TArray<uint8> InvalidCache{0, 0, 0, 0};
+    FFileHelper::SaveArrayToFile(InvalidCache, *CachePath);
+    TestFalse(TEXT("Old/broken cache rejected"), Cached.ReadCache(CachePath));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRECatalogPerformanceTest,"RE2UE.Library.QueryPerformance",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FRECatalogPerformanceTest::RunTest(const FString&)
+{
+    FREAssetLibrary Library; FString Error;
+    const FString Package=FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_PACKAGE"));
+    const double LoadStart=FPlatformTime::Seconds();
+    if(!TestTrue(TEXT("Full catalog loaded"),Library.Load(Package,TEXT("DD2"),Error))) return false;
+    const double Cold=FPlatformTime::Seconds()-LoadStart;
+    const FString Cache=FPaths::ProjectSavedDir()/TEXT("RE2UE/Tests/Performance.index"); Library.SaveCache(Cache);
+    FREAssetLibrary Cached; Cached.Id=Library.Id; Cached.PackagePath=Package;
+    const double CacheStart=FPlatformTime::Seconds();
+    TestTrue(TEXT("Hot cache loaded"),Cached.ReadCache(Cache));
+    const double Hot=FPlatformTime::Seconds()-CacheStart;
+    TArray<double> Times;
+    for(int32 I=0;I<40;++I)
+    {
+        FRELibraryQuery Q;
+        switch(I%5)
+        {
+        case 0: Q.Search=TEXT("wp05_009"); break;
+        case 1: Q.Type=TEXT("mesh"); break;
+        case 2: Q.Directory=TEXT("environment"); Q.Category=TEXT("Props"); break;
+        case 3: Q.Tag=TEXT("weapon"); break;
+        case 4: Q.Directory=TEXT("character/wp"); Q.Search=TEXT("009"); break;
+        }
+        const double Start=FPlatformTime::Seconds(); auto Found=Cached.Query(Q);
+        Found.Sort([](const auto& A,const auto& B){return A->Path<B->Path;});
+        Times.Add((FPlatformTime::Seconds()-Start)*1000.);
+    }
+    Times.Sort(); const double P95=Times[FMath::CeilToInt(Times.Num()*.95)-1];
+    AddInfo(FString::Printf(TEXT("239411 entries; package %.3fs; hot cache %.3fs; 40 query+sort p95 %.2fms; peak process %.1fMiB"),Cold,Hot,P95,FPlatformMemory::GetStats().PeakUsedPhysical/1048576.));
+    TestTrue(TEXT("Hot cache below 3 seconds"),Hot<=3.); TestTrue(TEXT("Query+sort p95 below 500ms"),P95<=500.);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREInstallTest, "RE2UE.Library.InstallProtection", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREInstallTest::RunTest(const FString&)
+{
+    FString Error;
+    const FString Destination = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/Installed.reassetlib");
+    TestTrue(TEXT("Install actual library"), FREAssetLibrary::Install(FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_PACKAGE")), TEXT("DD2"), Destination, Error));
+    const int64 Before = IFileManager::Get().FileSize(*Destination);
+    const FString Invalid = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/Invalid.reassetlib");
+    FFileHelper::SaveStringToFile(TEXT("not zip"), *Invalid);
+    TestFalse(TEXT("Reject invalid replacement"), FREAssetLibrary::Install(Invalid, TEXT("DD2"), Destination, Error));
+    TestEqual(TEXT("Previous install retained"), IFileManager::Get().FileSize(*Destination), Before);
+    IFileManager::Get().Delete(*Destination);
+    IFileManager::Get().Delete(*Invalid);
     return true;
 }
 

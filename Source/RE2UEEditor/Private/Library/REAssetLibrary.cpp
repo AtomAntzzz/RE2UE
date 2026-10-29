@@ -7,6 +7,80 @@
 #include "Misc/Paths.h"
 #include "Misc/Crc.h"
 #include "Misc/FileHelper.h"
+#include "Serialization/BufferArchive.h"
+#include "Serialization/MemoryReader.h"
+#include "HAL/FileManager.h"
+
+bool FREAssetLibrary::SaveCache(const FString& CachePath) const
+{
+    FBufferArchive Data;
+    uint32 Magic = 0x32455249, Schema = 1;
+    FString Source = PackagePath, LibraryId = Id, GameName = Game, Rev = Revision;
+    int64 Size = IFileManager::Get().FileSize(*PackagePath);
+    int64 Time = IFileManager::Get().GetTimeStamp(*PackagePath).GetTicks();
+    Data << Magic << Schema << Source << Size << Time << LibraryId << GameName << Rev;
+    auto VersionCopy = Versions;
+    Data << VersionCopy;
+    int32 Count = Entries.Num(); Data << Count;
+    for (const auto& Entry : Entries)
+    {
+        FREAssetEntry E = *Entry;
+        Data << E.Path << E.DisplayName << E.Category << E.Tags << E.Platform << E.Language;
+    }
+    IFileManager::Get().MakeDirectory(*FPaths::GetPath(CachePath), true);
+    return FFileHelper::SaveArrayToFile(Data, *CachePath);
+}
+
+bool FREAssetLibrary::ReadCache(const FString& CachePath)
+{
+    TArray<uint8> Bytes;
+    if (!FFileHelper::LoadFileToArray(Bytes, *CachePath) || Bytes.Num() < 8) return false;
+    FMemoryReader Ar(Bytes);
+    Ar.ArMaxSerializeSize = 1024 * 1024;
+    uint32 Magic = 0, Schema = 0;
+    Ar << Magic << Schema;
+    if (Magic != 0x32455249 || Schema != 1) return false;
+    FString Source, LibraryId, GameName, Rev;
+    int64 Size = 0, Time = 0;
+    Ar << Source << Size << Time << LibraryId << GameName << Rev;
+    if (Ar.IsError() || Source != PackagePath || LibraryId != Id || Size != IFileManager::Get().FileSize(*PackagePath) ||
+        Time != IFileManager::Get().GetTimeStamp(*PackagePath).GetTicks()) return false;
+    TMap<FString, FString> VersionMap;
+    // Validate serialized collection counts before asking FArchive to allocate strings.
+    int32 VersionCount = 0; Ar << VersionCount;
+    if (VersionCount < 0 || VersionCount > (Bytes.Num() - Ar.Tell()) / 8) return false;
+    for (int32 I = 0; I < VersionCount && !Ar.IsError(); ++I)
+    { FString Key, Value; Ar << Key << Value; VersionMap.Add(Key, Value); }
+    int32 Count = 0; Ar << Count;
+    if (Ar.IsError() || Count < 0 || Count > (Bytes.Num() - Ar.Tell()) / 24) return false;
+    FString Catalog = TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\n");
+    Catalog.Reserve(Bytes.Num() / 2);
+    for (int32 I = 0; I < Count && !Ar.IsError(); ++I)
+    {
+        FString Fields[6];
+        for (FString& Field : Fields) Ar << Field;
+        for (int32 J = 0; J < 6; ++J) { Catalog += Fields[J]; Catalog += J == 5 ? TEXT("\n") : TEXT("\t"); }
+    }
+    if (Ar.IsError() || Ar.Tell() != Bytes.Num()) return false;
+    Game = GameName; Revision = Rev; Versions = MoveTemp(VersionMap);
+    FString Error;
+    return ParseCatalog(Catalog, Error);
+}
+
+bool FREAssetLibrary::Install(const FString& Source, const FString& LibraryId, const FString& Destination, FString& Error)
+{
+    FREAssetLibrary Candidate;
+    if (!Candidate.Load(Source, LibraryId, Error)) return false;
+    if (FPaths::IsSamePath(Source, Destination)) return true;
+    IFileManager::Get().MakeDirectory(*FPaths::GetPath(Destination), true);
+    const FString Temporary = Destination + TEXT(".pending");
+    if (IFileManager::Get().Copy(*Temporary, *Source, true, false) != COPY_OK)
+    { Error = TEXT("Cannot copy library to ") + Temporary; return false; }
+    if (!IFileManager::Get().Move(*Destination, *Temporary, true, false, false, true))
+    { IFileManager::Get().Delete(*Temporary); Error = TEXT("Cannot install library at ") + Destination; return false; }
+    IFileManager::Get().Delete(*(Destination + TEXT(".index")));
+    return true;
+}
 
 namespace
 {

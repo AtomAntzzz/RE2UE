@@ -25,4 +25,7 @@ public:
     TArray<TSharedPtr<FREAssetEntry>> Query(const FRELibraryQuery& Query) const;
     bool SourcePath(const FREAssetEntry& Entry, const FString& Root, const FString& Platform, FString& Out, FString& Error) const;
     FString ThumbnailMember(const FREAssetEntry& Entry) const;
+    bool SaveCache(const FString& CachePath) const;
+    bool ReadCache(const FString& CachePath);
+    static bool Install(const FString& Source, const FString& LibraryId, const FString& Destination, FString& Error);
 };

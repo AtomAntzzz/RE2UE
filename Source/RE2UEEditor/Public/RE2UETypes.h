@@ -1,0 +1,75 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "RE2UETypes.generated.h"
+
+UENUM(BlueprintType)
+enum class ERESourceState : uint8 { Unknown, Unconfigured, Available, Missing };
+UENUM(BlueprintType)
+enum class ERECheckState : uint8 { Unchecked, Passed, Warning, Blocked, Unsupported };
+UENUM(BlueprintType)
+enum class EREImportMode : uint8 { OriginalPath, Flat };
+UENUM(BlueprintType)
+enum class ERETaskState : uint8 { Preparing, Running, Completed, Cancelled, InvalidRequest };
+UENUM(BlueprintType)
+enum class EREItemOutcome : uint8 { Pending, Validated, Imported, Skipped, Failed, Cancelled };
+
+USTRUCT(BlueprintType)
+struct RE2UEEDITOR_API FRESourceBinding
+{
+    GENERATED_BODY()
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) FString Id;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) FString LibraryId;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) FString Game;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) FString Platform;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) FString Root;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) FString Note;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) FString ImportRoot;
+};
+USTRUCT(BlueprintType)
+struct RE2UEEDITOR_API FREOperationRequest
+{
+    GENERATED_BODY()
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) FString LibraryId;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) TArray<FString> AssetKeys;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) FString BindingId;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) EREImportMode Mode = EREImportMode::OriginalPath;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) FString ImportRoot;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) FString FlatTarget;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) bool bReplaceExisting = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) bool bRecheck = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) bool bPlace = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) FTransform Placement;
+};
+USTRUCT(BlueprintType)
+struct RE2UEEDITOR_API FREIssue
+{
+    GENERATED_BODY()
+    UPROPERTY(BlueprintReadOnly) FString Code;
+    UPROPERTY(BlueprintReadOnly) FString Stage;
+    UPROPERTY(BlueprintReadOnly) FString Path;
+    UPROPERTY(BlueprintReadOnly) FString Message;
+    UPROPERTY(BlueprintReadOnly) FString Action;
+};
+USTRUCT(BlueprintType)
+struct RE2UEEDITOR_API FREItemResult
+{
+    GENERATED_BODY()
+    UPROPERTY(BlueprintReadOnly) FString Key;
+    UPROPERTY(BlueprintReadOnly) ERESourceState Source = ERESourceState::Unknown;
+    UPROPERTY(BlueprintReadOnly) ERECheckState Check = ERECheckState::Unchecked;
+    UPROPERTY(BlueprintReadOnly) EREItemOutcome Outcome = EREItemOutcome::Pending;
+    UPROPERTY(BlueprintReadOnly) TArray<FREIssue> Issues;
+    UPROPERTY(BlueprintReadOnly) FString MainAsset;
+    UPROPERTY(BlueprintReadOnly) TArray<FString> Assets;
+    UPROPERTY(BlueprintReadOnly) FString PlacementResult;
+};
+USTRUCT(BlueprintType)
+struct RE2UEEDITOR_API FRETaskResult
+{
+    GENERATED_BODY()
+    UPROPERTY(BlueprintReadOnly) FString Id;
+    UPROPERTY(BlueprintReadOnly) ERETaskState State = ERETaskState::Preparing;
+    UPROPERTY(BlueprintReadOnly) float Progress = 0;
+    UPROPERTY(BlueprintReadOnly) FString Message;
+    UPROPERTY(BlueprintReadOnly) TArray<FREItemResult> Items;
+};

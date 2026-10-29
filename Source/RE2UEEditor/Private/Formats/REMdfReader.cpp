@@ -1,0 +1,51 @@
+#include "REFormats.h"
+#include "REBinaryReader.h"
+bool RE2UE::ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FREMaterial>& Out, FString& Error)
+{
+    FREBinaryReader R(Bytes, Source, Error);
+    if (!R.Range(0, 16, 1, TEXT("header"))) return false;
+    if (R.Read<uint32>(0, TEXT("magic")) != 0x0046444d || R.Read<uint16>(4, TEXT("version")) != 1)
+        return R.Fail(TEXT("header"), 0, TEXT("unsupported MDF40 profile"));
+    const uint16 Count = R.Read<uint16>(6, TEXT("material count"));
+    if (!R.Range(16, Count, 100, TEXT("material table"))) return false;
+    TArray<FREMaterial> Materials;
+    for (uint32 I = 0; I < Count; ++I)
+    {
+        const uint64 H = 16 + I * 100;
+        FREMaterial Material;
+        Material.Name = R.String(R.Read<uint64>(H, TEXT("material name pointer")), true, TEXT("material name"));
+        Material.Master = R.String(R.Read<uint64>(H + 84, TEXT("master pointer")), true, TEXT("master path"));
+        Material.Flags = R.Read<uint32>(H + 40, TEXT("flags"));
+        const uint32 Properties = R.Read<uint32>(H + 16, TEXT("property count")), Textures = R.Read<uint32>(H + 20, TEXT("texture count"));
+        const uint64 PropTable = R.Read<uint64>(H + 52, TEXT("property table")), TexTable = R.Read<uint64>(H + 60, TEXT("texture table")), PropData = R.Read<uint64>(H + 76, TEXT("property data"));
+        const uint32 PropSize = R.Read<uint32>(H + 12, TEXT("property data length"));
+        if (!R.Range(PropTable, Properties, 24, TEXT("properties")) || !R.Range(TexTable, Textures, 32, TEXT("textures")) || !R.Range(PropData, PropSize, 1, TEXT("property values"))) return false;
+        for (uint32 J = 0; J < Properties && R.Ok(); ++J)
+        {
+            const uint64 P = PropTable + J * 24;
+            FString Name = R.String(R.Read<uint64>(P, TEXT("property name pointer")), true, TEXT("property name"));
+            const uint32 Offset = R.Read<uint32>(P + 16, TEXT("property offset")), Floats = R.Read<uint32>(P + 20, TEXT("property length"));
+            if (Offset > PropSize || Floats > (PropSize - Offset) / 4) return R.Fail(TEXT("property values"), P, TEXT("outside material value block"));
+            TArray<float> Values;
+            for (uint32 K = 0; K < Floats; ++K)
+            {
+                const float V = R.Read<float>(PropData + Offset + K * 4, TEXT("property value"));
+                if (!FMath::IsFinite(V)) return R.Fail(TEXT("property value"), P, TEXT("nonfinite number"));
+                Values.Add(V);
+            }
+            Material.Parameters.Add(Name, MoveTemp(Values));
+        }
+        for (uint32 J = 0; J < Textures && R.Ok(); ++J)
+        {
+            const uint64 P = TexTable + J * 32;
+            FString Slot = R.String(R.Read<uint64>(P, TEXT("texture slot pointer")), true, TEXT("texture slot"));
+            FString Path = R.String(R.Read<uint64>(P + 16, TEXT("texture path pointer")), true, TEXT("texture path"));
+            Path.ReplaceInline(TEXT("\\"), TEXT("/")); Path.ReplaceInline(TEXT("@"), TEXT(""));
+            if (Path.StartsWith(TEXT("/")) || Path.Contains(TEXT(":")) || Path.Contains(TEXT(".."))) return R.Fail(TEXT("texture path"), P, TEXT("path outside source root"));
+            Material.Textures.Add(Slot, Path);
+        }
+        if (!R.Ok()) return false;
+        Materials.Add(MoveTemp(Material));
+    }
+    Out = MoveTemp(Materials); return true;
+}

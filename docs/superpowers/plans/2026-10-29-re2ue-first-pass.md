@@ -1,6 +1,8 @@
-# RE2UE 首轮执行计划（待确认）
+# RE2UE 首轮执行计划（已批准，实施中）
 
-> 2026-10-29。本文是供确认的执行计划，不代表实现授权。确认后按任务逐项执行，可使用 `superpowers:executing-plans`；若用户选择代理分工，再使用 `superpowers:subagent-driven-development`。本轮只整理文档、读取参考源码和检查样本，未写插件代码、初始化 Git、建立软链接、修改 G004 或生成 UE 资产。
+> 实施授权：用户已接受 S1–S12 并明确要求“开始实施”。下述调查结论保留为计划时的历史记录，最新实现与验证见 `docs/implementation-progress.md`。
+
+> 2026-10-29 计划时说明：本文当时供确认，不代表当时已有实现授权。确认后按任务逐项执行，可使用 `superpowers:executing-plans`；若用户选择代理分工，再使用 `superpowers:subagent-driven-development`。本轮只整理文档、读取参考源码和检查样本，未写插件代码、初始化 Git、建立软链接、修改 G004 或生成 UE 资产。
 
 > 本次修订：用户要求简化过重方案，而非禁止哈希。S9 使用一个 Override 选项；S10 直接复用适合的 UE 来源记录 API，包括 `UAssetImportData::Update()` 的正常 MD5 计算，不专门绕开或另写替代方法。删去的是自建的逐依赖指纹比较和内容去重流程。默认值、覆盖范围和失败边界仍以本文建议供整体确认；本轮未写实现代码或创建材质。
 
