@@ -39,8 +39,13 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library, const FREAssetEn
     auto Read=[&](const FString& Path,TArray<uint8>& Bytes)->bool
     {
         FREFileStamp Stamp; Stamp.Path=Path; Stamp.Size=IFileManager::Get().FileSize(*Path); Stamp.Modified=IFileManager::Get().GetTimeStamp(*Path); Out.Files.Add(Stamp);
+        FREDependencyInfo Dependency; Dependency.Path=Path; Dependency.bChecked=true; Dependency.bAvailable=Stamp.Size>=0;
+        Dependency.Reason=Dependency.bAvailable?TEXT("必需源文件已找到"):TEXT("缺少指定版本的必需文件");
+        Out.Result.Dependencies.Add(MoveTemp(Dependency));
         if (Stamp.Size<0) { Block(TEXT("MissingSource"),Path,TEXT("缺少指定版本文件，不会自动使用其他版本")); return false; }
         if (!FFileHelper::LoadFileToArray(Bytes,*Path)) { Block(TEXT("ReadFailed"),Path,TEXT("无法读取源文件")); return false; }
+        for (const auto& Version : Library.Versions)
+        { const FString Extension=Version.Key.LeftChop(8).ToLower(); if(Path.Contains(TEXT(".")+Extension+TEXT(".")+Version.Value)) Out.Result.UsedVersions.Add(Version.Key,Version.Value); }
         return true;
     };
     TArray<uint8> Bytes;
@@ -58,6 +63,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library, const FREAssetEn
         FREPreparedTexture Prepared; Prepared.LogicalPath=Logical.ToLower(); Prepared.Identity=Identity; Prepared.bSRGB=bColor;
         if(Reuse && Reuse->Textures.Contains(TargetPackage(Reuse->Request,Logical,TEXT("T_"))))
         {
+            FREDependencyInfo Dependency; Dependency.Path=Logical; Dependency.Reason=TEXT("复用已有贴图，未检查来源"); Out.Result.Dependencies.Add(MoveTemp(Dependency));
             Prepared.bReuseExisting=true; Out.Textures.Add(MoveTemp(Prepared));
             Issue(Out.Result,TEXT("KeptDependency"),TEXT("Import"),Logical,TEXT("复用已有贴图，未检查其源内容"),TEXT("需要更新时开启 Override"),false); return true;
         }
@@ -80,7 +86,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library, const FREAssetEn
             Selected=MoveTemp(High); Prepared.UsedSource=Streaming;
         }
         else
-        { FREFileStamp Absent; Absent.Path=Streaming; Out.Files.Add(Absent); }
+        { FREFileStamp Absent; Absent.Path=Streaming; Out.Files.Add(Absent);
+          FREDependencyInfo Dependency; Dependency.Path=Streaming; Dependency.bRequired=false; Dependency.bChecked=true; Dependency.Reason=TEXT("可选 streaming 不存在，使用基础贴图"); Out.Result.Dependencies.Add(MoveTemp(Dependency)); }
         if (bDecode && !DecodeBC(Selected.Blocks,Selected.Width,Selected.Height,Selected.Format,bColor,Prepared.Image,Error))
         { Block(TEXT("DecodeFailed"),Prepared.UsedSource,Error); return false; }
         Out.Textures.Add(MoveTemp(Prepared)); return true;
@@ -112,6 +119,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library, const FREAssetEn
             FREPreparedMaterial Material; Material.Data=*Found;
             if(Reuse && Reuse->Materials.Contains(TargetPackage(Reuse->Request,FPaths::GetPath(Entry.Path)/(Name+TEXT(".material")),TEXT("MI_"))))
             {
+                FREDependencyInfo Dependency; Dependency.Path=Name; Dependency.Reason=TEXT("复用已有材质及引用，未分析其依赖"); Out.Result.Dependencies.Add(MoveTemp(Dependency));
                 Material.bReuseExisting=true; Out.Materials.Add(MoveTemp(Material));
                 Issue(Out.Result,TEXT("KeptDependency"),TEXT("Import"),Name,TEXT("复用已有材质实例及其引用，未检查其源内容"),TEXT("需要更新时开启 Override"),false); continue;
             }
@@ -128,7 +136,10 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library, const FREAssetEn
             if (!Texture(*Color,true,true,FString(),FString()) || !Texture(*Normal,false,true,FString(),FString())) return Out;
             for (const auto& Slot:Found->Textures)
                 if (Slot.Key!=TEXT("BaseDielectricMap") && Slot.Key!=TEXT("NormalRoughnessMap") && Slot.Key!=TEXT("NormalRoughnessAlphaMap"))
+                {
+                    FREDependencyInfo Dependency; Dependency.Path=Slot.Value; Dependency.bRequired=false; Dependency.Reason=TEXT("首轮未还原材质效果：")+Slot.Key; Out.Result.Dependencies.Add(MoveTemp(Dependency));
                     Issue(Out.Result,TEXT("OptionalEffect"),TEXT("Material"),Slot.Value,Name+TEXT("：首轮未还原 ")+Slot.Key,TEXT("保留基础层；这些效果留待后续支持"),false);
+                }
             Out.Materials.Add(MoveTemp(Material));
         }
         Issue(Out.Result,TEXT("ApproximateMaterial"),TEXT("Material"),MdfSource,TEXT("DD2BasicV1 还原基础 PBR；Dirt、Detail、动态效果及特殊着色未完整还原"),TEXT("在 UE 材质编辑器核对基础效果"),false);

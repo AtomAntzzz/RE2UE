@@ -4,6 +4,22 @@
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "HAL/PlatformProcess.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREDownloadLocalStateTest,"RE2UE.Library.DownloadLocalState",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FREDownloadLocalStateTest::RunTest(const FString&)
+{
+    FRELibraryCard Card; Card.Id=TEXT("Acceptance_")+FGuid::NewGuid().ToString(EGuidFormats::Digits); Card.Game=TEXT("DD2");
+    Card.DirectoryUrl=TEXT("http://127.0.0.1:1/unavailable");
+    const FString Path=FString(FPlatformProcess::UserSettingsDir())/TEXT("RE2UE/Libraries")/(Card.Id+TEXT(".reassetlib"));
+    IFileManager::Get().MakeDirectory(*FPaths::GetPath(Path),true);
+    TestEqual(TEXT("Prepare isolated installed library"),IFileManager::Get().Copy(*Path,*FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_PACKAGE"))),uint32(COPY_OK));
+    TSharedPtr<FRELibraryDownload> Job=MakeShared<FRELibraryDownload>(); Job->Start(Card,false);
+    TestTrue(TEXT("Installed state exists before online query"),Job->bInstalled);
+    TestEqual(TEXT("Browse path exists even when query unavailable"),Job->InstalledPath,Path);
+    Job->Cancel(); Job.Reset(); IFileManager::Get().Delete(*Path);
+    return true;
+}
 
 class FREDownloadLiveCommand : public IAutomationLatentCommand
 {
@@ -22,6 +38,9 @@ public:
         {
             if (!Test->TestTrue(*Job->Status, Job->bSucceeded)) return true;
             Test->TestEqual(TEXT("Installed package size"), IFileManager::Get().FileSize(*Job->InstalledPath), int64(160884421));
+            Test->TestTrue(TEXT("Successful install is browsable"),Job->bInstalled);
+            Test->TestTrue(TEXT("Successful install has known revision"),Job->bUpdateKnown);
+            Test->TestFalse(TEXT("Successful install clears update marker"),Job->bUpdateAvailable);
             InstalledTime = IFileManager::Get().GetTimeStamp(*Job->InstalledPath);
             Job->Start(FRELibraryDownload::ConfiguredCards()[0]); Phase = 1;
         }

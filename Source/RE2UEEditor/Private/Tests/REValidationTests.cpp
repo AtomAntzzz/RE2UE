@@ -9,6 +9,37 @@
 #include "HAL/FileManager.h"
 #include "HAL/PlatformProcess.h"
 #include "Import/REAssetBuilder.h"
+#include "Misc/ConfigCacheIni.h"
+#include "JsonObjectConverter.h"
+#include "AssetRegistry/AssetRegistryModule.h"
+#include "Engine/StaticMesh.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREMappingHistoryTest,"RE2UE.Operations.MappingHistory",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FREMappingHistoryTest::RunTest(const FString&)
+{
+    const FString Config=FPaths::ProjectSavedDir()/TEXT("RE2UE/Mappings.ini");
+    const FString Key=TEXT("missing-mapping-")+FGuid::NewGuid().ToString(EGuidFormats::Digits);
+    const FString Target=TEXT("/Game/RE2UEAcceptance/Missing_")+FGuid::NewGuid().ToString(EGuidFormats::Digits);
+    GConfig->SetArray(*Key,TEXT("Targets"),{Target},Config);
+    TestEqual(TEXT("Missing target remains in mapping history"),GEditor->GetEditorSubsystem<URE2UESubsystem>()->GetMappings(Key).Num(),1);
+    auto* Service=GEditor->GetEditorSubsystem<URE2UESubsystem>();
+    auto Details=Service->GetMappingDetails(Key);
+    if (TestEqual(TEXT("One missing mapping detail"),Details.Num(),1))
+    { TestEqual(TEXT("Missing target reported"),Details[0].State,EREMappingState::Missing); TestTrue(TEXT("Old source is unrecorded"),Details[0].Source.Root.IsEmpty()); }
+    const FString WrongTarget=Target+TEXT("_WrongType");
+    auto* Texture=NewObject<UTexture2D>(CreatePackage(*WrongTarget),*FPaths::GetCleanFilename(WrongTarget),RF_Public|RF_Standalone);
+    FAssetRegistryModule::AssetCreated(Texture);
+    GConfig->SetString(*WrongTarget,TEXT("ExpectedClass"),*UStaticMesh::StaticClass()->GetClassPathName().ToString(),Config);
+    GConfig->SetBool(*WrongTarget,TEXT("NeedsRecheck"),true,Config);
+    GConfig->SetArray(*Key,TEXT("Targets"),{Target,WrongTarget},Config);
+    Details=Service->GetMappingDetails(Key);
+    if(TestEqual(TEXT("Both targets retained"),Details.Num(),2))
+    {TestEqual(TEXT("Wrong type detected without object loading"),Details[1].State,EREMappingState::WrongType);TestTrue(TEXT("Recheck flag remains visible"),Details[1].bNeedsRecheck);}
+    FAssetRegistryModule::AssetDeleted(Texture);Texture->ClearFlags(RF_Public|RF_Standalone);Texture->MarkAsGarbage();
+    GConfig->EmptySection(*WrongTarget,Config);
+    GConfig->EmptySection(*Key,Config);
+    return true;
+}
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREValidationTest, "RE2UE.Operations.Validation", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREValidationTest::RunTest(const FString&)
@@ -121,7 +152,8 @@ class FRETaskLifecycleCommand : public IAutomationLatentCommand
     double Deadline=FPlatformTime::Seconds()+90;
     UTexture2D* Existing=nullptr;
 public:
-    FRETaskLifecycleCommand(FAutomationTestBase* InTest,URE2UESubsystem* InService,FREOperationRequest InRequest,TSharedPtr<FREAssetLibrary> InLibrary):Test(InTest),Service(InService),Library(InLibrary),Request(InRequest) { Id=Service->StartValidate(Request); }
+    FRETaskLifecycleCommand(FAutomationTestBase* InTest,URE2UESubsystem* InService,FREOperationRequest InRequest,TSharedPtr<FREAssetLibrary> InLibrary):Test(InTest),Service(InService),Library(InLibrary),Request(InRequest)
+    { Id=Service->StartValidate(Request); Test->TestFalse(TEXT("Queued task has explicit phase"),Service->GetTask(Id).Phase.IsEmpty()); Test->TestEqual(TEXT("Queued task has real total"),Service->GetTask(Id).Total,Request.AssetKeys.Num()); }
     virtual bool Update() override
     {
         if(FPlatformTime::Seconds()>Deadline) { Service->CancelTask(Id); Test->AddError(TEXT("Operation timed out")); return true; }
@@ -135,6 +167,20 @@ public:
             Test->TestEqual(TEXT("Skeletal validated"),Result.Items[1].Outcome,EREItemOutcome::Validated);
             Test->TestEqual(TEXT("Unsupported isolated"),Result.Items[2].Check,ERECheckState::Unsupported);
             Test->TestEqual(TEXT("Validation cache available"),Service->GetEntryStatus(Request.BindingId,TEXT("static")).Check,ERECheckState::Warning);
+            Test->TestEqual(TEXT("Unsupported result remains available to UI"),Service->GetEntryStatus(Request.BindingId,TEXT("unsupported")).Check,ERECheckState::Unsupported);
+            auto Partial=Result.Items[0];
+            RE2UE::Issue(Partial,TEXT("KeptDependency"),TEXT("Import"),TEXT("fixture material"),TEXT("Source check skipped for existing dependency"),TEXT("Validate"),false);
+            Partial.Dependencies.Reset();
+            FString Json; FJsonObjectConverter::UStructToJsonObjectString(Partial,Json);
+            GConfig->SetString(*(Request.BindingId+TEXT("|static")),TEXT("Result"),*Json,FPaths::ProjectSavedDir()/TEXT("RE2UE/Validation.ini"));
+            auto Check=Request; Check.AssetKeys={TEXT("static")}; Check.bRecheck=false;
+            Id=Service->StartValidate(Check); Phase=10; return false;
+        }
+        else if(Phase==10)
+        {
+            Test->TestFalse(TEXT("Validate does not reuse an incomplete dependency check"),Result.Items[0].Issues.ContainsByPredicate([](const auto& I){return I.Code==TEXT("KeptDependency");}));
+            Test->TestTrue(TEXT("Validate checks full dependencies after reuse import"),Result.Items[0].Dependencies.Num()>4);
+            Phase=0;
             Service->InvalidateLibrary(Request.LibraryId);
             Test->TestEqual(TEXT("Install invalidation clears cache despite same file stamps"),Service->GetEntryStatus(Request.BindingId,TEXT("static")).Check,ERECheckState::Unchecked);
             Service->RegisterLibrary(Library); // The remainder uses an in-memory fixture, not an installed catalog.

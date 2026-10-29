@@ -10,6 +10,8 @@
 #include "EngineUtils.h"
 #include "Misc/Paths.h"
 #include "HAL/FileManager.h"
+#include "HAL/PlatformFileManager.h"
+#include "Misc/PackageName.h"
 
 class FREQueuedImportCommand : public IAutomationLatentCommand
 {
@@ -22,6 +24,8 @@ class FREQueuedImportCommand : public IAutomationLatentCommand
     UObject* Original=nullptr;
     TSet<AActor*> InitialActors;
     ULevel* InitialLevel=nullptr;
+    FString LockedTexture;
+    TUniquePtr<IFileHandle> Lock;
 public:
     FREQueuedImportCommand(FAutomationTestBase* InTest,URE2UESubsystem* InService,FREOperationRequest InRequest)
         :Test(InTest),Service(InService),Request(InRequest)
@@ -53,15 +57,25 @@ public:
         }
         else if(Phase==1)
         {
+            for(const auto& Path:Result.Items[0].Assets) if(FPackageName::GetShortName(Path).StartsWith(TEXT("T_"))) {LockedTexture=Path;break;}
             for(int32 I=0;I<2;++I) for(const auto& Path:Result.Items[I].Assets)
                 Test->TestTrue(TEXT("Flat dependencies stay in selected directory"),Path.StartsWith(Request.FlatTarget+TEXT("/")) && !Path.RightChop(Request.FlatTarget.Len()+1).Contains(TEXT("/")));
             Original=RE2UE::ExistingAsset(Result.Items[1].MainAsset);
             Test->TestEqual(TEXT("Two modes keep separate mappings"),Service->GetMappings(TEXT("queue-static")).Num(),2);
+            const auto Details=Service->GetMappingDetails(TEXT("queue-static"));
+            for(const auto& Mapping:Details)
+            {
+                Test->TestEqual(TEXT("Imported main mapping valid"),Mapping.State,EREMappingState::Valid);
+                Test->TestEqual(TEXT("Original source root captured"),Mapping.Source.Root,SourceRoot);
+                Test->TestEqual(TEXT("Actual MESH version captured"),Mapping.Source.UsedVersions.FindRef(TEXT("MESH_VERSION")),FString(TEXT("240423143")));
+            }
+            Test->TestTrue(TEXT("Import publishes necessary source checks"),Service->GetEntryStatus(Request.BindingId,TEXT("queue-static")).Check!=ERECheckState::Unchecked);
             auto Binding=Service->GetBinding(Request.BindingId); Binding.Root/=TEXT("__absent__"); FString Error; Service->SetBinding(Binding,Error);
             Request.bReplaceExisting=false;
         }
         else if(Phase==2)
         {
+            for(const auto& Mapping:Service->GetMappingDetails(TEXT("queue-static"))) Test->TestEqual(TEXT("Changing binding does not rewrite import history"),Mapping.Source.Root,SourceRoot);
             for(int32 I=0;I<2;++I) Test->TestEqual(TEXT("No source read when main kept"),Result.Items[I].Outcome,EREItemOutcome::Skipped);
             auto Binding=Service->GetBinding(Request.BindingId); Binding.Root=SourceRoot; FString Error; Service->SetBinding(Binding,Error);
             Request.bReplaceExisting=true;
@@ -110,6 +124,29 @@ public:
         {
             Test->TestEqual(TEXT("Cancel after parse before publication"),Result.State,ERETaskState::Cancelled);
             for(const auto& Item:Result.Items) Test->TestEqual(TEXT("Prepared main remains unimported"),Item.Outcome,EREItemOutcome::Cancelled);
+            Lock.Reset(FPlatformFileManager::Get().GetPlatformFile().OpenRead(*FPackageName::LongPackageNameToFilename(LockedTexture,FPackageName::GetAssetPackageExtension()),false));
+            if(!Test->TestTrue(TEXT("Lock a prior dependency for actual failed override"),Lock.IsValid())) return true;
+            Test->AddExpectedError(TEXT("Error (moving|deleting) file"),EAutomationExpectedErrorFlags::Contains,0);
+            Request.AssetKeys={TEXT("queue-static")}; Request.bReplaceExisting=true; Id=Service->StartImport(Request); Phase=9; return false;
+        }
+        else if(Phase==9)
+        {
+            Lock.Reset();
+            Test->TestEqual(TEXT("Actual override save failure"),Result.Items[0].Outcome,EREItemOutcome::Failed);
+            Test->TestTrue(TEXT("Failure marks mapping for recheck"),Service->GetMappingDetails(TEXT("queue-static")).ContainsByPredicate([](const auto& Mapping){return Mapping.Mode==TEXT("Flat Import") && Mapping.bNeedsRecheck;}));
+            Request.bRecheck=true; Id=Service->StartValidate(Request); Phase=10; return false;
+        }
+        else if(Phase==10)
+        {
+            Test->TestEqual(TEXT("Source check remains usable after failed override"),Result.Items[0].Outcome,EREItemOutcome::Validated);
+            Test->TestTrue(TEXT("Validate reports mapping doubt"),Result.Items[0].Issues.ContainsByPredicate([](const auto& Issue){return Issue.Code==TEXT("MappingNeedsAttention");}));
+            Test->TestTrue(TEXT("Validate cannot clear failed override marker"),Service->GetMappingDetails(TEXT("queue-static")).ContainsByPredicate([](const auto& Mapping){return Mapping.bNeedsRecheck;}));
+            Id=Service->StartImport(Request); Phase=11; return false;
+        }
+        else if(Phase==11)
+        {
+            Test->TestEqual(TEXT("Successful retry imported"),Result.Items[0].Outcome,EREItemOutcome::Imported);
+            Test->TestFalse(TEXT("Successful override clears corresponding doubt"),Service->GetMappingDetails(TEXT("queue-static")).ContainsByPredicate([](const auto& Mapping){return Mapping.Mode==TEXT("Flat Import") && Mapping.bNeedsRecheck;}));
             return true;
         }
         ++Phase; Id=Service->StartImport(Request); return false;
@@ -136,10 +173,10 @@ class FRECollisionCommand : public IAutomationLatentCommand
 {
     FAutomationTestBase* Test;
     URE2UESubsystem* Service;
-    FString Id,Target;
+    FString Id,Target,BindingId;
     double Deadline=FPlatformTime::Seconds()+60;
 public:
-    FRECollisionCommand(FAutomationTestBase* T,URE2UESubsystem* S,const FREOperationRequest& R):Test(T),Service(S),Target(R.FlatTarget) { Id=S->StartImport(R); }
+    FRECollisionCommand(FAutomationTestBase* T,URE2UESubsystem* S,const FREOperationRequest& R):Test(T),Service(S),Target(R.FlatTarget),BindingId(R.BindingId) { Id=S->StartImport(R); }
     bool Update() override
     {
         const auto R=Service->GetTask(Id);
@@ -149,6 +186,9 @@ public:
         for(const auto& Item:R.Items)
         {
             Test->TestEqual(TEXT("Collision blocks each source"),Item.Outcome,EREItemOutcome::Failed);
+            const auto SourceCheck=Service->GetEntryStatus(BindingId,Item.Key);
+            Test->TestTrue(TEXT("Target collision keeps completed source check"),SourceCheck.Check!=ERECheckState::Unchecked);
+            Test->TestFalse(TEXT("Target collision is not cached as source failure"),SourceCheck.Issues.ContainsByPredicate([](const auto& I){return I.Code==TEXT("BatchTargetCollision");}));
             Test->TestTrue(TEXT("Collision reason"),Item.Issues.ContainsByPredicate([](const auto& I){return I.Code==TEXT("BatchTargetCollision");}));
         }
         Test->TestNull(TEXT("No object published before collision check"),RE2UE::ExistingAsset(Target/TEXT("T_duplicate")));

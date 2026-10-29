@@ -9,6 +9,32 @@
 #include "Misc/Paths.h"
 #include "Misc/FileHelper.h"
 #include "HAL/FileManager.h"
+#include "HAL/PlatformFileManager.h"
+#include "FileUtilities/ZipArchiveWriter.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREWhitelistSchemaTest,"RE2UE.Library.WhitelistSchema",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FREWhitelistSchemaTest::RunTest(const FString&)
+{
+    const FString Path=FPaths::ProjectSavedDir()/TEXT("RE2UE/Tests/Whitelist.reassetlib");
+    IFileManager::Get().MakeDirectory(*FPaths::GetPath(Path),true);
+    const TArray<FString> Fields={TEXT(""),TEXT(",\"fileTypeWhiteList\":7"),TEXT(",\"fileTypeWhiteList\":[7]"),TEXT(",\"fileTypeWhiteList\":[]"),TEXT(",\"fileTypeWhiteList\":[\"unknown\"]")};
+    for(int32 I=0;I<Fields.Num();++I)
+    {
+        {
+            FZipArchiveWriter Writer(FPlatformFileManager::Get().GetPlatformFile().OpenWrite(*Path));
+            auto Add=[&](const FString& Name,const FString& Text){FTCHARToUTF8 Utf8(*Text);Writer.AddFile(Name,MakeArrayView(reinterpret_cast<const uint8*>(Utf8.Get()),Utf8.Length()),FDateTime::Now());};
+            Add(TEXT("Test/GameInfo_Test.json"),TEXT("{\"GameName\":\"Test\",\"GameInfoVersion\":1,\"fileVersionDict\":{\"MESH_VERSION\":\"1\"}")+Fields[I]+TEXT("}"));
+            Add(TEXT("Test/packageInfo_Test.json"),TEXT("{\"timestamp\":\"fixture\"}"));
+            Add(TEXT("Test/REAssetCatalog_Test.tsv"),TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\na/x.unknown\tx\tCat\t\t\t\n"));
+        }
+        FREAssetLibrary Library; FString Error;
+        TestEqual(*FString::Printf(TEXT("Whitelist schema case %d"),I),Library.Load(Path,TEXT("Test"),Error),I>=3);
+        if(I>=3)TestEqual(TEXT("Empty or explicit unknown whitelist is browsable"),Library.Query(FRELibraryQuery()).Num(),1);
+        else TestTrue(TEXT("Boundary error identifies whitelist"),Error.Contains(TEXT("fileTypeWhiteList")));
+    }
+    IFileManager::Get().Delete(*Path);
+    return true;
+}
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRENativeIOTest, "RE2UE.Native.LibraryIO", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FRENativeIOTest::RunTest(const FString&)
@@ -43,7 +69,13 @@ bool FRECatalogTest::RunTest(const FString&)
     for (const auto& Entry : Library.Entries) Variants += !Entry->Platform.IsEmpty() || !Entry->Language.IsEmpty();
     TestEqual(TEXT("Variants stay separate"), Variants, 7430);
     FRELibraryQuery Query;
-    Query.Directory = TEXT("character/wp/wp05/009");
+    TestEqual(TEXT("Whitelist browse count"), Library.Query(Query).Num(), 9726);
+    TestEqual(TEXT("Visible category nodes"), Library.Directories.Num(), 24);
+    Query.Type = TEXT("tex"); TestEqual(TEXT("Hidden texture type cannot be queried"), Library.Query(Query).Num(), 0);
+    Query.Type.Reset(); Query.bRecursive = false;
+    TestEqual(TEXT("Unclassified entries at root"), Library.Query(Query).Num(), 29);
+    Query.bRecursive = true;
+    Query.CatalogPath = TEXT("Equipment/Weapons");
     Query.Search = TEXT("wp05_009.mesh");
     auto Found = Library.Query(Query);
     if (!TestEqual(TEXT("Scoped weapon search"), Found.Num(), 1)) return false;
@@ -51,7 +83,7 @@ bool FRECatalogTest::RunTest(const FString&)
     TestTrue(TEXT("Resolve exact version"), Library.SourcePath(*Found[0], TEXT("C:/Extracted"), TEXT("stm"), Path, Error));
     TestEqual(TEXT("Exact source path"), Path, FString(TEXT("C:/Extracted/natives/stm/character/wp/wp05/009/wp05_009.mesh.240423143")));
     TestEqual(TEXT("Upstream thumbnail identity"), Library.ThumbnailMember(*Found[0]), FString(TEXT("DD2/REAssetLibrary_DD2_thumbnails/wp05_009.mesh-878868016.jp2")));
-    Query.Directory = TEXT("environment");
+    Query.CatalogPath = TEXT("Items");
     TestEqual(TEXT("No search outside selected directory"), Library.Query(Query).Num(), 0);
     const FString CachePath = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/Catalog.bin");
     TestTrue(TEXT("Write versioned cache"), Library.SaveCache(CachePath));
@@ -60,7 +92,8 @@ bool FRECatalogTest::RunTest(const FString&)
     if (TestTrue(TEXT("Read versioned cache"), Cached.ReadCache(CachePath)))
     {
         TestEqual(TEXT("Cache preserves entry count"), Cached.Entries.Num(), 239411);
-        Query.Directory = TEXT("character/wp/wp05/009");
+        TestEqual(TEXT("Cache preserves browse count"), Cached.BrowseEntries.Num(), 9726);
+        Query.CatalogPath = TEXT("Equipment/Weapons");
         TestEqual(TEXT("Cache preserves scoped query"), Cached.Query(Query).Num(), 1);
     }
     TArray<uint8> InvalidCache{0, 0, 0, 0};
@@ -90,9 +123,9 @@ bool FRECatalogPerformanceTest::RunTest(const FString&)
         {
         case 0: Q.Search=TEXT("wp05_009"); break;
         case 1: Q.Type=TEXT("mesh"); break;
-        case 2: Q.Directory=TEXT("environment"); Q.Category=TEXT("Props"); break;
+        case 2: Q.CatalogPath=TEXT("Items"); break;
         case 3: Q.Tag=TEXT("weapon"); break;
-        case 4: Q.Directory=TEXT("character/wp"); Q.Search=TEXT("009"); break;
+        case 4: Q.CatalogPath=TEXT("Equipment/Weapons"); Q.Search=TEXT("009"); break;
         }
         const double Start=FPlatformTime::Seconds(); auto Found=Cached.Query(Q);
         Found.Sort([](const auto& A,const auto& B){return A->Path<B->Path;});
@@ -115,6 +148,11 @@ bool FREInstallTest::RunTest(const FString&)
     FFileHelper::SaveStringToFile(TEXT("not zip"), *Invalid);
     TestFalse(TEXT("Reject invalid replacement"), FREAssetLibrary::Install(Invalid, TEXT("DD2"), Destination, Error));
     TestEqual(TEXT("Previous install retained"), IFileManager::Get().FileSize(*Destination), Before);
+    FRELibraryWork Work; Work.bCancel = true;
+    Error.Reset();
+    TestFalse(TEXT("Cancelled install fails"), FREAssetLibrary::Install(FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_PACKAGE")), TEXT("DD2"), Destination, Error, &Work));
+    TestEqual(TEXT("Cancelled install preserves old package"), IFileManager::Get().FileSize(*Destination), Before);
+    TestFalse(TEXT("No pending file after cancel"), IFileManager::Get().FileExists(*(Destination + TEXT(".pending"))));
     IFileManager::Get().Delete(*Destination);
     IFileManager::Get().Delete(*Invalid);
     return true;
@@ -131,6 +169,23 @@ bool FRECatalogBoundaryTest::RunTest(const FString&)
     TestFalse(TEXT("Reject traversal"), Library.ParseCatalog(Header + TEXT("../x.mesh\tx\tc\tt\t\t\n"), Error));
     TestFalse(TEXT("Reject normalized duplicates"), Library.ParseCatalog(Header + TEXT("A/x.mesh\tx\tc\tt\t\t\na/X.mesh\tx\tc\tt\t\t\n"), Error));
     TestTrue(TEXT("Unknown type remains browsable"), Library.ParseCatalog(Header + TEXT("a/x.unknown\tx\tc\tt\t\t\n"), Error));
+    TestEqual(TEXT("Empty whitelist allows unknown type"), Library.Query(FRELibraryQuery()).Num(), 1);
+    Library.FileTypeWhiteList = {TEXT("mesh")};
+    const FString Catalog = Header + TEXT("a/one.mesh\tOne\t Equipment/Weapons \tx\t\t\n")
+        + TEXT("b/two.mesh\tTwo\tEquipmentOther\t\t\t\n")
+        + TEXT("c/root.mesh\tRoot\t\t\t\t\n")
+        + TEXT("d/hide.tex\tHidden\tHiddenCategory\t\t\t\n");
+    TestTrue(TEXT("Read categorized catalog"), Library.ParseCatalog(Catalog, Error));
+    TestEqual(TEXT("Full index retains hidden dependency"), Library.ByKey.Num(), 4);
+    TestFalse(TEXT("Hidden-only category absent"), Library.Directories.Contains(TEXT("HiddenCategory")));
+    FRELibraryQuery Q; Q.CatalogPath = TEXT("Equipment");
+    TestEqual(TEXT("Recursion uses slash boundary"), Library.Query(Q).Num(), 1);
+    Q.bRecursive = false; TestEqual(TEXT("Nonrecursive parent has no direct asset"), Library.Query(Q).Num(), 0);
+    Q.CatalogPath.Reset(); TestEqual(TEXT("Root holds empty category"), Library.Query(Q).Num(), 1);
+    Q.bRecursive = true; Q.Search = TEXT("d/hide"); TestEqual(TEXT("Path search respects whitelist"), Library.Query(Q).Num(), 0);
+    FRELibraryWork Work; Work.bCancel = true;
+    Error.Reset(); TestFalse(TEXT("Index reading can be cancelled"), Library.ParseCatalog(Catalog, Error, &Work));
+    TestTrue(TEXT("Cancellation has a reason"), Error.Contains(TEXT("取消")));
     return true;
 }
 

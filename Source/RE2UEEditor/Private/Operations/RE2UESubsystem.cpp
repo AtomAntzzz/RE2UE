@@ -43,6 +43,7 @@ struct FREJob
     TFuture<TArray<FREPreparedAsset>> Preparing;
     TArray<FREPreparedAsset> Prepared;
     int32 Next=0;
+    TAtomic<int32> PreparedCount{0};
     TSet<FString> CompletedDependencies;
     TWeakObjectPtr<UWorld> World;
     TWeakObjectPtr<ULevel> Level;
@@ -88,7 +89,7 @@ bool URE2UESubsystem::SetBinding(const FRESourceBinding& Binding,FString& Error)
     GConfig->SetString(*Binding.Id,TEXT("ImportRoot"),*Binding.ImportRoot,ProjectConfig());
     if(!GConfig->FindConfigFile(MachineConfig())->Write(MachineConfig()) || !GConfig->FindConfigFile(ProjectConfig())->Write(ProjectConfig()))
     { Error=TEXT("绑定配置无法写入磁盘，请检查配置目录权限"); return false; }
-    Error.Reset(); return true;
+    Error.Reset(); OnResultsChanged.Broadcast(); return true;
 }
 FRESourceBinding URE2UESubsystem::GetBinding(const FString& Id) const
 {
@@ -123,6 +124,7 @@ void URE2UESubsystem::InvalidateLibrary(const FString& LibraryId)
         for(const auto& Binding:Bindings) if(Section.Key.StartsWith(Binding+TEXT("|"))) { Remove.Add(Section.Key); break; }
     for(const auto& Section:Remove) GConfig->EmptySection(*Section,ValidationConfig());
     GConfig->FindConfigFile(ValidationConfig())->Write(ValidationConfig());
+    OnResultsChanged.Broadcast();
 }
 void URE2UESubsystem::SetOverridePreference(bool bEnabled) { GConfig->SetBool(TEXT("Import"),TEXT("Override"),bEnabled,ProjectConfig()); GConfig->FindConfigFile(ProjectConfig())->Write(ProjectConfig()); }
 bool URE2UESubsystem::GetOverridePreference() const { bool Value=false; GConfig->GetBool(TEXT("Import"),TEXT("Override"),Value,ProjectConfig()); return Value; }
@@ -162,6 +164,7 @@ FString URE2UESubsystem::Start(const FREOperationRequest& Request,bool bImport)
     if(bImport && Request.bPlace)
     { Job->World=GEditor->GetEditorWorldContext().World(); if(Job->World.IsValid()) Job->Level=Job->World->GetCurrentLevel(); }
     Job->Result.Message=TEXT("已排队：")+(bImport ? (Request.Mode==EREImportMode::Flat ? Request.FlatTarget : Request.ImportRoot) : TEXT("Validate"));
+    Job->Result.Phase=TEXT("排队"); Job->Result.Total=Request.AssetKeys.Num();
     return Job->Result.Id;
 }
 FRETaskResult URE2UESubsystem::GetTask(const FString& Id) const
@@ -197,7 +200,48 @@ FREItemResult URE2UESubsystem::GetEntryStatus(const FString& BindingId,const FSt
 TArray<FString> URE2UESubsystem::GetMappings(const FString& Key) const
 {
     TArray<FString> Paths; GConfig->GetArray(*Key,TEXT("Targets"),Paths,MappingConfig());
-    Paths.RemoveAll([](const FString& Path){return !RE2UE::ExistingAsset(Path);}); return Paths;
+    return Paths;
+}
+TArray<FREImportMapping> URE2UESubsystem::GetMappingDetails(const FString& Key) const
+{
+    check(IsInGameThread());
+    TArray<FREImportMapping> Mappings;
+    auto& Registry=FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get();
+    for (const FString& Target : GetMappings(Key))
+    {
+        FREImportMapping Mapping; Mapping.Target=Target;
+        FString Json;
+        if (GConfig->GetString(*Target,TEXT("Request"),Json,MappingConfig()))
+        { FREOperationRequest Request; if(FJsonObjectConverter::JsonObjectStringToUStruct(Json,&Request)) Mapping.Mode=Request.Mode==EREImportMode::Flat?TEXT("Flat Import"):TEXT("Import"); }
+        if (GConfig->GetString(*Target,TEXT("Source"),Json,MappingConfig())) FJsonObjectConverter::JsonObjectStringToUStruct(Json,&Mapping.Source);
+        GConfig->GetString(*Target,TEXT("ExpectedClass"),Mapping.ExpectedClass,MappingConfig());
+        GConfig->GetBool(*Target,TEXT("NeedsRecheck"),Mapping.bNeedsRecheck,MappingConfig());
+        FREItemResult Imported;
+        if (GConfig->GetString(*Target,TEXT("Result"),Json,MappingConfig()) && FJsonObjectConverter::JsonObjectStringToUStruct(Json,&Imported))
+            for (const auto& Dependency : Imported.Assets)
+            { bool bSuspect=false; GConfig->GetBool(*Dependency,TEXT("NeedsRecheck"),bSuspect,MappingConfig()); Mapping.bNeedsRecheck|=bSuspect; }
+        const FAssetData Asset=Registry.GetAssetByObjectPath(FSoftObjectPath(Target+TEXT(".")+FPackageName::GetShortName(Target)));
+        if (!Asset.IsValid()) Mapping.State=EREMappingState::Missing;
+        else if (Mapping.ExpectedClass.IsEmpty()) Mapping.State=EREMappingState::Unrecorded;
+        else Mapping.State=Asset.AssetClassPath.ToString()==Mapping.ExpectedClass?EREMappingState::Valid:EREMappingState::WrongType;
+        Mappings.Add(MoveTemp(Mapping));
+    }
+    return Mappings;
+}
+
+static void AddMappingIssues(FREItemResult& Result,const TArray<FREImportMapping>& Mappings)
+{
+    for (const auto& Mapping : Mappings)
+    {
+        FString Reason;
+        if (Mapping.State==EREMappingState::Missing) Reason=TEXT("已记录的 UE 主资产已缺失");
+        else if (Mapping.State==EREMappingState::WrongType) Reason=TEXT("UE 主资产类型与导入记录不符");
+        if (Mapping.bNeedsRecheck) Reason+=TEXT("；此前覆盖未完整成功，需重新导入");
+        if (Reason.IsEmpty()) continue;
+        const auto PreviousCheck=Result.Check;
+        RE2UE::Issue(Result,TEXT("MappingNeedsAttention"),TEXT("Mapping"),Mapping.Target,Reason,TEXT("确认目标后重新导入；来源检查不会清除覆盖疑点"),false);
+        if (PreviousCheck==ERECheckState::Unchecked || PreviousCheck==ERECheckState::Unsupported) Result.Check=PreviousCheck;
+    }
 }
 
 bool URE2UESubsystem::Tick(float)
@@ -208,6 +252,7 @@ bool URE2UESubsystem::Tick(float)
     auto Finish=[&](bool bCancelled)
     {
         Job->Result.State=bCancelled?ERETaskState::Cancelled:ERETaskState::Completed; Job->Result.Progress=1;
+        Job->Result.Phase=bCancelled?TEXT("已取消"):TEXT("已完成"); Job->Result.Current=Job->Next;
         int32 Imported=0,Skipped=0,Failed=0,Validated=0,Cancelled=0;
         for(auto& Item:Job->Result.Items)
         {
@@ -222,11 +267,13 @@ bool URE2UESubsystem::Tick(float)
         if(!FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/TEXT("RE2UE/Tasks")/(Job->Result.Id+TEXT(".json")))))
             Job->Result.Message+=TEXT("；任务报告保存失败");
         Job->Prepared.Reset();
+        OnResultsChanged.Broadcast();
     };
     if(!Job->bStarted)
     {
         if(Job->bCancel) { Finish(true); return true; }
         Job->bStarted=true;
+        Job->Result.Phase=TEXT("准备：读取与解析来源");
         TArray<FREPreparedAsset> Seeds; Seeds.SetNum(Job->Request.AssetKeys.Num());
         RE2UE::FREPrepareReuse Reuse; Reuse.Request=Job->Request;
         if(Job->bImport && !Job->Request.bReplaceExisting)
@@ -246,7 +293,7 @@ bool URE2UESubsystem::Tick(float)
             if(!Job->bImport && !Job->Request.bRecheck)
             {
                 auto Cached=GetEntryStatus(Job->Binding.Id,Entry.Key);
-                if(Cached.Check!=ERECheckState::Unchecked) { Seed.Result=Cached; continue; }
+                if(Cached.Check!=ERECheckState::Unchecked && !Cached.Issues.ContainsByPredicate([](const auto& Issue){return Issue.Code==TEXT("KeptDependency");})) { Seed.Result=Cached; continue; }
             }
             if(Job->bImport && !Job->Request.bReplaceExisting && (Entry.Type==TEXT("mesh") || Entry.Type==TEXT("tex")))
             {
@@ -274,8 +321,9 @@ bool URE2UESubsystem::Tick(float)
             for(int32 I=0;I<Seeds.Num();++I)
             {
                 if(Job->bCancel) break;
-                if(Seeds[I].Result.Outcome!=EREItemOutcome::Pending) continue;
-                Seeds[I]=RE2UE::Prepare(*Job->Library,*Job->Library->ByKey.FindChecked(Job->Request.AssetKeys[I]),Job->Binding,Job->bImport,Job->bImport&&!Job->Request.bReplaceExisting?&Reuse:nullptr);
+                if(Seeds[I].Result.Outcome==EREItemOutcome::Pending)
+                    Seeds[I]=RE2UE::Prepare(*Job->Library,*Job->Library->ByKey.FindChecked(Job->Request.AssetKeys[I]),Job->Binding,Job->bImport,Job->bImport&&!Job->Request.bReplaceExisting?&Reuse:nullptr);
+                Job->PreparedCount=I+1;
             }
             return Seeds;
         });
@@ -283,11 +331,31 @@ bool URE2UESubsystem::Tick(float)
     }
     if(Job->Preparing.IsValid())
     {
-        if(!Job->Preparing.IsReady()) return true;
+        if(!Job->Preparing.IsReady())
+        {
+            Job->Result.Current=Job->PreparedCount.Load();
+            Job->Result.Progress=float(Job->Result.Current)/Job->Result.Total;
+            Job->Result.Message=FString::Printf(TEXT("%s · %d / %d"),*Job->Result.Phase,Job->Result.Current,Job->Result.Total);
+            return true;
+        }
         Job->Prepared=Job->Preparing.Consume();
         for(int32 I=0;I<Job->Prepared.Num();++I) Job->Result.Items[I]=Job->Prepared[I].Result;
         if(Job->bCancel) { for(auto& Item:Job->Result.Items) if(Item.Outcome==EREItemOutcome::Validated) Item.Outcome=EREItemOutcome::Cancelled; Finish(true); return true; }
         Job->Result.State=ERETaskState::Running;
+        Job->Result.Phase=Job->bImport?TEXT("创建与保存资产"):TEXT("发布检查结果"); Job->Result.Progress=0; Job->Result.Current=0;
+        Job->Result.Message=FString::Printf(TEXT("%s · 0 / %d"),*Job->Result.Phase,Job->Result.Total);
+        // Preserve source checks before target preflight can add destination errors.
+        for(const auto& Prepared:Job->Prepared)
+        {
+            if(!Prepared.Files.IsEmpty() || Prepared.Result.Check==ERECheckState::Unsupported)
+            {
+                const FString Section=CacheSection(Job->Binding.Id,Prepared.Result.Key); FString Json; FJsonObjectConverter::UStructToJsonObjectString(Prepared.Result,Json,0,0,0,nullptr,false);
+                GConfig->SetString(*Section,TEXT("Signature"),*BindingSignature(Job->Binding,*Job->Library),ValidationConfig());
+                GConfig->SetString(*Section,TEXT("Result"),*Json,ValidationConfig());
+                TArray<FString> Files; for(const auto& File:Prepared.Files) Files.Add(FString::Printf(TEXT("%lld|%lld|%s"),File.Size,File.Modified.GetTicks(),*File.Path));
+                GConfig->SetArray(*Section,TEXT("Files"),Files,ValidationConfig());
+            }
+        }
         // Preflight all target identities before writing the first object in a batch.
         TMap<FString,TPair<FString,int32>> Targets;
         for(int32 I=0;Job->bImport && I<Job->Prepared.Num();++I)
@@ -310,14 +378,6 @@ bool URE2UESubsystem::Tick(float)
     auto& Prepared=Job->Prepared[Job->Next]; FREItemResult Result=Prepared.Result;
     if(Job->bImport && Result.Outcome==EREItemOutcome::Validated)
         RE2UE::ImportPrepared(Prepared,Job->Request,Job->CompletedDependencies,Result);
-    if(!Job->bImport && !Prepared.Files.IsEmpty())
-    {
-        const FString Section=CacheSection(Job->Binding.Id,Result.Key); FString Json; FJsonObjectConverter::UStructToJsonObjectString(Result,Json,0,0,0,nullptr,false);
-        GConfig->SetString(*Section,TEXT("Signature"),*BindingSignature(Job->Binding,*Job->Library),ValidationConfig());
-        GConfig->SetString(*Section,TEXT("Result"),*Json,ValidationConfig());
-        TArray<FString> Files; for(const auto& File:Prepared.Files) Files.Add(FString::Printf(TEXT("%lld|%lld|%s"),File.Size,File.Modified.GetTicks(),*File.Path));
-        GConfig->SetArray(*Section,TEXT("Files"),Files,ValidationConfig());
-    }
     if(Job->bImport && Result.Outcome==EREItemOutcome::Imported)
     {
         TArray<FString> Paths; GConfig->GetArray(*Result.Key,TEXT("Targets"),Paths,MappingConfig()); Paths.AddUnique(Result.MainAsset);
@@ -326,11 +386,20 @@ bool URE2UESubsystem::Tick(float)
         GConfig->SetString(*Result.MainAsset,TEXT("Result"),*Json,MappingConfig());
         FJsonObjectConverter::UStructToJsonObjectString(Job->Request,Json,0,0,0,nullptr,false);
         GConfig->SetString(*Result.MainAsset,TEXT("Request"),*Json,MappingConfig());
+        FREImportSource Source;
+        const auto& Entry=*Job->Library->ByKey.FindChecked(Result.Key);
+        Source.Game=Job->Library->Game; Source.LibraryRevision=Job->Library->Revision; Source.LibraryVersions=Job->Library->Versions;
+        Source.BindingId=Job->Binding.Id; Source.Root=Job->Binding.Root; Source.Platform=Job->Binding.Platform;
+        Source.PlatformVariant=Entry.Platform; Source.Language=Entry.Language; Source.SourcePath=Prepared.Source; Source.UsedVersions=Prepared.Result.UsedVersions;
+        FJsonObjectConverter::UStructToJsonObjectString(Source,Json,0,0,0,nullptr,false);
+        GConfig->SetString(*Result.MainAsset,TEXT("Source"),*Json,MappingConfig());
+        const auto Asset=FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get().GetAssetByObjectPath(FSoftObjectPath(Result.MainAsset+TEXT(".")+FPackageName::GetShortName(Result.MainAsset)));
+        GConfig->SetString(*Result.MainAsset,TEXT("ExpectedClass"),*Asset.AssetClassPath.ToString(),MappingConfig());
         GConfig->SetBool(*Result.MainAsset,TEXT("NeedsRecheck"),false,MappingConfig());
+        if (Job->Request.bReplaceExisting) for (const auto& Target : Result.Assets) GConfig->SetBool(*Target,TEXT("NeedsRecheck"),false,MappingConfig());
     }
     else if(Job->bImport && Result.Outcome==EREItemOutcome::Failed && Job->Request.bReplaceExisting)
     {
-        GConfig->EmptySection(*CacheSection(Job->Binding.Id,Result.Key),ValidationConfig());
         for(const auto& Target:RE2UE::Targets(Prepared,Job->Request)) GConfig->SetBool(*Target.Package,TEXT("NeedsRecheck"),true,MappingConfig());
     }
     if(Job->bImport && Job->Request.bPlace && (Result.Outcome==EREItemOutcome::Imported || Result.Outcome==EREItemOutcome::Skipped))
@@ -353,6 +422,9 @@ bool URE2UESubsystem::Tick(float)
             if(Result.PlacementResult.IsEmpty()) Result.PlacementResult=TEXT("资产保留；当前资源无法放置或 Actor 创建失败");
         }
     }
+    if (!Job->bImport) AddMappingIssues(Result,GetMappingDetails(Result.Key));
     Job->Result.Items[Job->Next]=MoveTemp(Result); ++Job->Next;
+    Job->Result.Current=Job->Next;
+    OnResultsChanged.Broadcast();
     Job->Result.Progress=float(Job->Next)/Job->Prepared.Num(); return true;
 }

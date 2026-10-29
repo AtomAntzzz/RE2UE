@@ -53,6 +53,7 @@ TArray<FRELibraryCard> FRELibraryDownload::ConfiguredCards()
         Config.GetString(*Section, TEXT("Game"), Card.Game);
         Config.GetString(*Section, TEXT("DirectoryURL"), Card.DirectoryUrl);
         Config.GetString(*Section, TEXT("PreviewMember"), Card.PreviewMember);
+        Config.GetString(*Section, TEXT("PreviewImage"), Card.PreviewImage);
         Cards.Add(Card);
     }
     return Cards;
@@ -65,30 +66,27 @@ FRELibraryDownload::~FRELibraryDownload()
 void FRELibraryDownload::Start(const FRELibraryCard& InCard, bool bDownload)
 {
     if (bBusy) return;
-    Card = InCard; bBusy = true; bCancelled = bSucceeded = false; Received = Total = 0;
+    Card = InCard; bBusy = true; bCancelled = bSucceeded = false; Received = Total = 0; InstallWork.Reset();
+    InstalledPath = FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Libraries") / (Card.Id + TEXT(".reassetlib"));
+    bInstalled = IFileManager::Get().FileExists(*InstalledPath);
+    bUpdateAvailable = bUpdateKnown = false; InstalledRevision.Reset();
+    if (bInstalled)
+    {
+        TArray<uint8> Bytes; FString Error, Text; TSharedPtr<FJsonObject> Json;
+        if (RE2UE::ReadArchiveFile(InstalledPath,Card.Game/(TEXT("packageInfo_")+Card.Game+TEXT(".json")),Bytes,Error))
+        { FFileHelper::BufferToString(Text,Bytes.GetData(),Bytes.Num()); if(FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Json)) Json->TryGetStringField(TEXT("timestamp"),InstalledRevision); }
+    }
     Status = TEXT("读取上游版本信息…");
     Request = FHttpModule::Get().CreateRequest(); Request->SetURL(Card.DirectoryUrl); Request->SetVerb(TEXT("GET"));
     Request->OnProcessRequestComplete().BindSPLambda(SharedThis(this), [this, bDownload](FHttpRequestPtr, FHttpResponsePtr Response, bool Ok)
     {
         if (bCancelled) { bBusy = false; return; }
-        if (!Ok || !Response || Response->GetResponseCode() != 200) { Status = TEXT("无法读取上游目录，请重试或安装本地库包"); bBusy = false; return; }
+        if (!Ok || !Response || Response->GetResponseCode() != 200) { Status = TEXT("更新状态未知：无法读取上游目录，可重查或浏览已安装库"); bBusy = false; return; }
         if (!ReadMetadata(Response->GetContentAsString(), Card, Status)) { bBusy = false; return; }
-        InstalledPath = FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Libraries") / (Card.Id + TEXT(".reassetlib"));
-        bInstalled = IFileManager::Get().FileExists(*InstalledPath);
-        bUpdateAvailable = false;
-        if (bInstalled)
-        {
-            TArray<uint8> Bytes; FString Error, Text;
-            TSharedPtr<FJsonObject> Json;
-            if (RE2UE::ReadArchiveFile(InstalledPath, Card.Game / (TEXT("packageInfo_") + Card.Game + TEXT(".json")), Bytes, Error))
-            {
-                FFileHelper::BufferToString(Text, Bytes.GetData(), Bytes.Num());
-                FString InstalledTime;
-                if (FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json) && Json->TryGetStringField(TEXT("timestamp"), InstalledTime)) bUpdateAvailable = Card.Timestamp > InstalledTime;
-            }
-        }
+        bUpdateKnown = !bInstalled || !InstalledRevision.IsEmpty();
+        bUpdateAvailable = bInstalled && bUpdateKnown && Card.Timestamp > InstalledRevision;
         if (bDownload) DownloadPackage();
-        else { Status = bInstalled ? (bUpdateAvailable ? TEXT("已安装 · 可更新") : TEXT("已安装 · 无已知更新")) : TEXT("可下载"); bBusy = false; }
+        else { Status = bInstalled ? (!bUpdateKnown ? TEXT("已安装 · 更新状态未知：本地版本信息不可读") : bUpdateAvailable ? TEXT("已安装 · 可更新") : TEXT("已安装 · 无已知更新")) : TEXT("可下载"); bBusy = false; }
     });
     if (!Request->ProcessRequest()) { bBusy = false; Status = TEXT("无法启动 HTTP 请求"); }
 }
@@ -114,14 +112,15 @@ void FRELibraryDownload::DownloadPackage()
             bBusy = false; return;
         }
         Status = TEXT("校验并安装库包…");
-        Installing = Async(EAsyncExecution::ThreadPool, [Source = Temporary, Destination = InstalledPath, Info = Card]
+        InstallWork = MakeShared<FRELibraryWork, ESPMode::ThreadSafe>();
+        Installing = Async(EAsyncExecution::ThreadPool, [Source = Temporary, Destination = InstalledPath, Info = Card, Work = InstallWork]
         {
-            return InstallDownloaded(Source, Destination, Info);
+            return InstallDownloaded(Source, Destination, Info, Work.Get());
         });
     });
     if (!Request->ProcessRequest()) { Stream->Close(); Stream.Reset(); IFileManager::Get().Delete(*Temporary); Status = TEXT("无法启动下载"); bBusy = false; }
 }
-FString FRELibraryDownload::InstallDownloaded(const FString& Source, const FString& Destination, const FRELibraryCard& Info)
+FString FRELibraryDownload::InstallDownloaded(const FString& Source, const FString& Destination, const FRELibraryCard& Info, FRELibraryWork* Work)
 {
     TUniquePtr<FArchive> Reader(IFileManager::Get().CreateFileReader(*Source));
     if (!Reader || Reader->TotalSize() != Info.Size) return FString(TEXT("库包长度不符，旧库保留"));
@@ -129,28 +128,32 @@ FString FRELibraryDownload::InstallDownloaded(const FString& Source, const FStri
     TArray<uint8> Buffer; Buffer.SetNumUninitialized(1024 * 1024);
     while (!Reader->AtEnd() && !Reader->IsError())
     {
+        FString Error; if (Work && Work->CheckCancelled(Error)) return Error;
         const int32 Count = int32(FMath::Min<int64>(Buffer.Num(), Reader->TotalSize() - Reader->Tell()));
         Reader->Serialize(Buffer.GetData(), Count); CRC = FCrc::MemCrc32(Buffer.GetData(), Count, CRC);
     }
     const bool ReadError = Reader->IsError(); Reader.Reset();
     if (ReadError || CRC != Info.CRC) return FString(TEXT("库包 CRC 不符，旧库保留"));
     FString Error;
-    FREAssetLibrary::Install(Source, Info.Id, Destination, Error);
+    FREAssetLibrary::Install(Source, Info.Id, Destination, Error, Work);
     return Error;
 }
 void FRELibraryDownload::Cancel()
 {
-    if (!bBusy || Installing.IsValid()) return;
+    if (!CanCancel()) return;
+    if (Installing.IsValid()) { InstallWork->bCancel = true; return; }
     bCancelled = true; Status = TEXT("正在取消下载…");
     if (Request) Request->CancelRequest();
 }
 void FRELibraryDownload::Tick()
 {
+    if (InstallWork && !InstallWork->CanCancel() && bBusy) Status = TEXT("正在完成安装，暂不可取消");
     if (Installing.IsValid() && Installing.IsReady())
     {
         const FString Error = Installing.Consume();
         IFileManager::Get().Delete(*Temporary);
         bBusy = false; bSucceeded = Error.IsEmpty();
+        if (bSucceeded) { bInstalled = bUpdateKnown = true; bUpdateAvailable = false; InstalledRevision = Card.Timestamp; }
         Status = bSucceeded ? TEXT("安装完成") : Error;
     }
 }

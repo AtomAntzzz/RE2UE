@@ -7,7 +7,7 @@ public class RE2UEEditor : ModuleRules
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "UnrealEd", "EditorSubsystem" });
         PrivateDependencyModuleNames.AddRange(new[] {
-            "Slate", "SlateCore", "InputCore", "ToolMenus", "ContentBrowser", "ContentBrowserData", "AssetRegistry",
+            "Slate", "SlateCore", "InputCore", "ToolMenus", "ToolWidgets", "Documentation", "ContentBrowser", "ContentBrowserData", "AssetRegistry",
             "AssetTools", "Projects", "Json", "JsonUtilities", "HTTP", "DesktopPlatform",
             "FileUtilities", "ImageCore", "TextureFormat", "TextureFormatOodle", "RenderCore", "RHI",
             "MeshDescription", "StaticMeshDescription", "SkeletalMeshDescription", "MeshBuilder", "AnimationCore"

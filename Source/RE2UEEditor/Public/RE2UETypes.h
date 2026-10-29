@@ -12,6 +12,45 @@ UENUM(BlueprintType)
 enum class ERETaskState : uint8 { Preparing, Running, Completed, Cancelled, InvalidRequest };
 UENUM(BlueprintType)
 enum class EREItemOutcome : uint8 { Pending, Validated, Imported, Skipped, Failed, Cancelled };
+UENUM(BlueprintType)
+enum class EREMappingState : uint8 { Valid, Missing, WrongType, Unrecorded };
+
+USTRUCT(BlueprintType)
+struct RE2UEEDITOR_API FREImportSource
+{
+    GENERATED_BODY()
+    UPROPERTY(BlueprintReadOnly) FString Game;
+    UPROPERTY(BlueprintReadOnly) FString LibraryRevision;
+    UPROPERTY(BlueprintReadOnly) FString BindingId;
+    UPROPERTY(BlueprintReadOnly) FString Root;
+    UPROPERTY(BlueprintReadOnly) FString Platform;
+    UPROPERTY(BlueprintReadOnly) FString PlatformVariant;
+    UPROPERTY(BlueprintReadOnly) FString Language;
+    UPROPERTY(BlueprintReadOnly) FString SourcePath;
+    UPROPERTY(BlueprintReadOnly) TMap<FString,FString> LibraryVersions;
+    UPROPERTY(BlueprintReadOnly) TMap<FString,FString> UsedVersions;
+};
+USTRUCT(BlueprintType)
+struct RE2UEEDITOR_API FREImportMapping
+{
+    GENERATED_BODY()
+    UPROPERTY(BlueprintReadOnly) FString Target;
+    UPROPERTY(BlueprintReadOnly) FString Mode;
+    UPROPERTY(BlueprintReadOnly) EREMappingState State = EREMappingState::Unrecorded;
+    UPROPERTY(BlueprintReadOnly) bool bNeedsRecheck = false;
+    UPROPERTY(BlueprintReadOnly) FString ExpectedClass;
+    UPROPERTY(BlueprintReadOnly) FREImportSource Source;
+};
+USTRUCT(BlueprintType)
+struct RE2UEEDITOR_API FREDependencyInfo
+{
+    GENERATED_BODY()
+    UPROPERTY(BlueprintReadOnly) FString Path;
+    UPROPERTY(BlueprintReadOnly) bool bRequired = true;
+    UPROPERTY(BlueprintReadOnly) bool bChecked = false;
+    UPROPERTY(BlueprintReadOnly) bool bAvailable = false;
+    UPROPERTY(BlueprintReadOnly) FString Reason;
+};
 
 USTRUCT(BlueprintType)
 struct RE2UEEDITOR_API FRESourceBinding
@@ -62,6 +101,8 @@ struct RE2UEEDITOR_API FREItemResult
     UPROPERTY(BlueprintReadOnly) FString MainAsset;
     UPROPERTY(BlueprintReadOnly) TArray<FString> Assets;
     UPROPERTY(BlueprintReadOnly) FString PlacementResult;
+    UPROPERTY(BlueprintReadOnly) TArray<FREDependencyInfo> Dependencies;
+    UPROPERTY(BlueprintReadOnly) TMap<FString,FString> UsedVersions;
 };
 USTRUCT(BlueprintType)
 struct RE2UEEDITOR_API FRETaskResult
@@ -72,4 +113,7 @@ struct RE2UEEDITOR_API FRETaskResult
     UPROPERTY(BlueprintReadOnly) float Progress = 0;
     UPROPERTY(BlueprintReadOnly) FString Message;
     UPROPERTY(BlueprintReadOnly) TArray<FREItemResult> Items;
+    UPROPERTY(BlueprintReadOnly) FString Phase;
+    UPROPERTY(BlueprintReadOnly) int32 Current = 0;
+    UPROPERTY(BlueprintReadOnly) int32 Total = 0;
 };

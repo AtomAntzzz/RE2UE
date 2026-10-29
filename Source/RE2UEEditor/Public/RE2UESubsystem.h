@@ -22,6 +22,9 @@ public:
     UFUNCTION(BlueprintCallable,Category="RE2UE") bool CancelTask(const FString& TaskId);
     UFUNCTION(BlueprintCallable,Category="RE2UE") FREItemResult GetEntryStatus(const FString& BindingId,const FString& AssetKey) const;
     UFUNCTION(BlueprintCallable,Category="RE2UE") TArray<FString> GetMappings(const FString& AssetKey) const;
+    UFUNCTION(BlueprintCallable,Category="RE2UE") TArray<FREImportMapping> GetMappingDetails(const FString& AssetKey) const;
+    DECLARE_MULTICAST_DELEGATE(FOnResultsChanged);
+    FOnResultsChanged OnResultsChanged;
     void RegisterLibrary(TSharedPtr<FREAssetLibrary> Library);
     TSet<FString> GetKnownAvailableKeys(const FString& BindingId) const;
     void InvalidateLibrary(const FString& LibraryId);

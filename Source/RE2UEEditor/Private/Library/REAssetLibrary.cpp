@@ -14,13 +14,14 @@
 bool FREAssetLibrary::SaveCache(const FString& CachePath) const
 {
     FBufferArchive Data;
-    uint32 Magic = 0x32455249, Schema = 1;
+    uint32 Magic = 0x32455249, Schema = 2;
     FString Source = PackagePath, LibraryId = Id, GameName = Game, Rev = Revision;
     int64 Size = IFileManager::Get().FileSize(*PackagePath);
     int64 Time = IFileManager::Get().GetTimeStamp(*PackagePath).GetTicks();
     Data << Magic << Schema << Source << Size << Time << LibraryId << GameName << Rev;
     auto VersionCopy = Versions;
     Data << VersionCopy;
+    auto Types = FileTypeWhiteList; Data << Types;
     int32 Count = Entries.Num(); Data << Count;
     for (const auto& Entry : Entries)
     {
@@ -31,32 +32,44 @@ bool FREAssetLibrary::SaveCache(const FString& CachePath) const
     return FFileHelper::SaveArrayToFile(Data, *CachePath);
 }
 
-bool FREAssetLibrary::ReadCache(const FString& CachePath)
+bool FREAssetLibrary::ReadCache(const FString& CachePath, FRELibraryWork* Work)
 {
     TArray<uint8> Bytes;
-    if (!FFileHelper::LoadFileToArray(Bytes, *CachePath) || Bytes.Num() < 8) return false;
+    CacheMissReason = TEXT("缓存不存在或无法读取");
+    if (!FFileHelper::LoadFileToArray(Bytes, *CachePath)) return false;
+    CacheMissReason = TEXT("缓存损坏");
+    if (Bytes.Num() < 8) return false;
     FMemoryReader Ar(Bytes);
     Ar.ArMaxSerializeSize = 1024 * 1024;
     uint32 Magic = 0, Schema = 0;
     Ar << Magic << Schema;
-    if (Magic != 0x32455249 || Schema != 1) return false;
+    if (Magic != 0x32455249) return false;
+    if (Schema != 2) { CacheMissReason = TEXT("缓存版本不符"); return false; }
     FString Source, LibraryId, GameName, Rev;
     int64 Size = 0, Time = 0;
     Ar << Source << Size << Time << LibraryId << GameName << Rev;
     if (Ar.IsError() || Source != PackagePath || LibraryId != Id || Size != IFileManager::Get().FileSize(*PackagePath) ||
-        Time != IFileManager::Get().GetTimeStamp(*PackagePath).GetTicks()) return false;
+        Time != IFileManager::Get().GetTimeStamp(*PackagePath).GetTicks())
+    { CacheMissReason = TEXT("库包已变化或缓存损坏"); return false; }
+    CacheMissReason = TEXT("缓存损坏");
     TMap<FString, FString> VersionMap;
     // Validate serialized collection counts before asking FArchive to allocate strings.
     int32 VersionCount = 0; Ar << VersionCount;
     if (VersionCount < 0 || VersionCount > (Bytes.Num() - Ar.Tell()) / 8) return false;
     for (int32 I = 0; I < VersionCount && !Ar.IsError(); ++I)
     { FString Key, Value; Ar << Key << Value; VersionMap.Add(Key, Value); }
+    int32 TypeCount = 0; Ar << TypeCount;
+    if (Ar.IsError() || TypeCount < 0 || TypeCount > (Bytes.Num() - Ar.Tell()) / 4) return false;
+    FileTypeWhiteList.Reset();
+    for (int32 I = 0; I < TypeCount && !Ar.IsError(); ++I)
+    { FString Type; Ar << Type; FileTypeWhiteList.Add(MoveTemp(Type)); }
     int32 Count = 0; Ar << Count;
     if (Ar.IsError() || Count < 0 || Count > (Bytes.Num() - Ar.Tell()) / 24) return false;
     FString Catalog = TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\n");
     Catalog.Reserve(Bytes.Num() / 2);
     for (int32 I = 0; I < Count && !Ar.IsError(); ++I)
     {
+        if (Work && I % 1024 == 0 && Work->CheckCancelled(CacheMissReason)) return false;
         FString Fields[6];
         for (FString& Field : Fields) Ar << Field;
         for (int32 J = 0; J < 6; ++J) { Catalog += Fields[J]; Catalog += J == 5 ? TEXT("\n") : TEXT("\t"); }
@@ -64,18 +77,41 @@ bool FREAssetLibrary::ReadCache(const FString& CachePath)
     if (Ar.IsError() || Ar.Tell() != Bytes.Num()) return false;
     Game = GameName; Revision = Rev; Versions = MoveTemp(VersionMap);
     FString Error;
-    return ParseCatalog(Catalog, Error);
+    if (!ParseCatalog(Catalog, Error, Work)) { CacheMissReason = Error; return false; }
+    CacheMissReason.Reset(); return true;
 }
 
-bool FREAssetLibrary::Install(const FString& Source, const FString& LibraryId, const FString& Destination, FString& Error)
+bool FREAssetLibrary::Install(const FString& Source, const FString& LibraryId, const FString& Destination, FString& Error, FRELibraryWork* Work)
 {
     FREAssetLibrary Candidate;
-    if (!Candidate.Load(Source, LibraryId, Error)) return false;
+    if (!Candidate.Load(Source, LibraryId, Error, Work)) return false;
     if (FPaths::IsSamePath(Source, Destination)) return true;
     IFileManager::Get().MakeDirectory(*FPaths::GetPath(Destination), true);
     const FString Temporary = Destination + TEXT(".pending");
-    if (IFileManager::Get().Copy(*Temporary, *Source, true, false) != COPY_OK)
-    { Error = TEXT("Cannot copy library to ") + Temporary; return false; }
+    bool bCopied = false;
+    {
+        TUniquePtr<FArchive> Reader(IFileManager::Get().CreateFileReader(*Source));
+        TUniquePtr<FArchive> Writer(IFileManager::Get().CreateFileWriter(*Temporary));
+        if (Reader && Writer)
+        {
+            if (Work) { Work->Phase = ERELibraryPhase::Copying; Work->Total = int32((Reader->TotalSize() + 1048575) / 1048576); Work->Completed = 0; }
+            TArray<uint8> Buffer; Buffer.SetNumUninitialized(1048576);
+            while (!Reader->AtEnd() && !Reader->IsError() && !Writer->IsError())
+            {
+                if (Work && Work->CheckCancelled(Error)) break;
+                const int64 Count = FMath::Min<int64>(Buffer.Num(), Reader->TotalSize() - Reader->Tell());
+                Reader->Serialize(Buffer.GetData(), Count); Writer->Serialize(Buffer.GetData(), Count);
+                if (Work) ++Work->Completed;
+            }
+            bCopied = Error.IsEmpty() && !Reader->IsError() && Writer->Close();
+        }
+    }
+    if (!bCopied) { IFileManager::Get().Delete(*Temporary); if (Error.IsEmpty()) Error = TEXT("无法复制库包"); return false; }
+    if (Work)
+    {
+        Work->Phase = ERELibraryPhase::Committing;
+        if (Work->CheckCancelled(Error)) { IFileManager::Get().Delete(*Temporary); return false; }
+    }
     if (!IFileManager::Get().Move(*Destination, *Temporary, true, false, false, true))
     { IFileManager::Get().Delete(*Temporary); Error = TEXT("Cannot install library at ") + Destination; return false; }
     IFileManager::Get().Delete(*(Destination + TEXT(".index")));
@@ -99,8 +135,9 @@ FString Utf8Text(const TArray<uint8>& Bytes)
 }
 }
 
-bool FREAssetLibrary::Load(const FString& Path, const FString& LibraryId, FString& Error)
+bool FREAssetLibrary::Load(const FString& Path, const FString& LibraryId, FString& Error, FRELibraryWork* Work)
 {
+    if (Work) { Work->Phase = ERELibraryPhase::Reading; if (Work->CheckCancelled(Error)) return false; }
     Id = LibraryId;
     PackagePath = Path;
     IFileHandle* Handle = FPlatformFileManager::Get().GetPlatformFile().OpenRead(*Path);
@@ -110,6 +147,7 @@ bool FREAssetLibrary::Load(const FString& Path, const FString& LibraryId, FStrin
     FString GameFile, CatalogFile, PackageFile;
     for (FString Name : Archive.GetFileNames())
     {
+        if (Work && Work->CheckCancelled(Error)) return false;
         Name.ReplaceInline(TEXT("\\"), TEXT("/"));
         FString Checked = Name;
         Checked.RemoveFromEnd(TEXT("/"));
@@ -134,6 +172,16 @@ bool FREAssetLibrary::Load(const FString& Path, const FString& LibraryId, FStrin
         !Json->TryGetNumberField(TEXT("GameInfoVersion"), Version) || Version != 1 ||
         !Json->TryGetObjectField(TEXT("fileVersionDict"), VersionObject))
     { Error = TEXT("Unsupported GameInfo schema"); return false; }
+    const TArray<TSharedPtr<FJsonValue>>* Types;
+    if (!Json->TryGetArrayField(TEXT("fileTypeWhiteList"), Types))
+    { Error = TEXT("GameInfo fileTypeWhiteList 必须是字符串数组"); return false; }
+    FileTypeWhiteList.Reset();
+    for (const auto& Type : *Types)
+    {
+        FString Value;
+        if (Type->Type != EJson::String || !Type->TryGetString(Value)) { Error = TEXT("GameInfo fileTypeWhiteList 包含非字符串值"); return false; }
+        FileTypeWhiteList.Add(MoveTemp(Value));
+    }
     Versions.Reset();
     for (const auto& Pair : (*VersionObject)->Values)
     {
@@ -148,19 +196,21 @@ bool FREAssetLibrary::Load(const FString& Path, const FString& LibraryId, FStrin
     { Error = TEXT("Missing package timestamp"); return false; }
     if (CatalogFile.IsEmpty() || !Archive.TryReadFile(CatalogFile, Bytes))
     { Error = TEXT("Missing TSV catalog"); return false; }
-    return ParseCatalog(Utf8Text(Bytes), Error);
+    return ParseCatalog(Utf8Text(Bytes), Error, Work);
 }
 
-bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error)
+bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibraryWork* Work)
 {
-    Entries.Reset(); ByKey.Reset(); Directories.Reset();
+    Entries.Reset(); BrowseEntries.Reset(); ByKey.Reset(); Directories.Reset();
     TArray<FString> Lines;
     Text.ParseIntoArrayLines(Lines, true);
     if (Lines.IsEmpty() || !Lines[0].StartsWith(TEXT("File Path\tDisplay Name\t")))
     { Error = TEXT("Missing TSV header"); return false; }
     Entries.Reserve(Lines.Num() - 1);
+    if (Work) { Work->Phase = ERELibraryPhase::Indexing; Work->Total = Lines.Num() - 1; Work->Completed = 0; }
     for (int32 I = 1; I < Lines.Num(); ++I)
     {
+        if (Work && I % 1024 == 1) { Work->Completed = I - 1; if (Work->CheckCancelled(Error)) return false; }
         Lines[I].ReplaceInline(TEXT("\r"), TEXT(""));
         TArray<FString> Columns;
         Lines[I].ParseIntoArray(Columns, TEXT("\t"), false);
@@ -169,30 +219,35 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error)
         Entry->Path = Columns[0].Replace(TEXT("\\"), TEXT("/"));
         if (!SafeRelative(Entry->Path)) { Error = TEXT("Unsafe catalog path: ") + Entry->Path; return false; }
         Entry->DisplayName = MoveTemp(Columns[1]); Entry->Category = MoveTemp(Columns[2]); Entry->Tags = MoveTemp(Columns[3]);
+        Entry->Category.TrimStartAndEndInline();
         Entry->Platform = Columns[4].ToLower(); Entry->Language = Columns[5].ToLower();
         for (const FString* Variant : { &Entry->Platform, &Entry->Language })
             if (!Variant->IsEmpty() && (!SafeRelative(*Variant) || Variant->Contains(TEXT("/"))))
             { Error = TEXT("Invalid platform/language variant"); return false; }
         Entry->Key = Id + TEXT("|") + Game + TEXT("|") + Entry->Path.ToLower() + TEXT("|") + Entry->Platform + TEXT("|") + Entry->Language;
         if (ByKey.Contains(Entry->Key)) { Error = TEXT("Duplicate catalog entry: ") + Entry->Key; return false; }
-        Entry->Directory = FPaths::GetPath(Entry->Path).ToLower();
         Entry->Type = FPaths::GetExtension(Entry->Path).ToLower();
-        FString Parent = Entry->Directory;
-        while (!Parent.IsEmpty() && !Directories.Contains(Parent))
-        { Directories.Add(Parent); Parent = FPaths::GetPath(Parent); }
+        if (FileTypeWhiteList.IsEmpty() || FileTypeWhiteList.Contains(Entry->Type))
+        {
+            BrowseEntries.Add(Entry);
+            FString Parent = Entry->Category;
+            while (!Parent.IsEmpty() && !Directories.Contains(Parent))
+            { Directories.Add(Parent); Parent = FPaths::GetPath(Parent); }
+        }
         ByKey.Add(Entry->Key, Entry);
         Entries.Add(MoveTemp(Entry));
     }
+    if (Work) Work->Completed = Work->Total.Load();
     return true;
 }
 
 TArray<TSharedPtr<FREAssetEntry>> FREAssetLibrary::Query(const FRELibraryQuery& Q) const
 {
     TArray<TSharedPtr<FREAssetEntry>> Result;
-    const FString Prefix = Q.Directory + TEXT("/");
-    for (const auto& E : Entries)
+    const FString Prefix = Q.CatalogPath + TEXT("/");
+    for (const auto& E : BrowseEntries)
     {
-        if (E->Directory != Q.Directory && (!Q.bRecursive || (!Q.Directory.IsEmpty() && !E->Directory.StartsWith(Prefix)))) continue;
+        if (E->Category != Q.CatalogPath && (!Q.bRecursive || (!Q.CatalogPath.IsEmpty() && !E->Category.StartsWith(Prefix, ESearchCase::CaseSensitive)))) continue;
         if (!Q.Search.IsEmpty() && !E->DisplayName.Contains(Q.Search) && !E->Path.Contains(Q.Search)) continue;
         if (!Q.Type.IsEmpty() && E->Type != Q.Type) continue;
         if (!Q.Category.IsEmpty() && !E->Category.Contains(Q.Category)) continue;
