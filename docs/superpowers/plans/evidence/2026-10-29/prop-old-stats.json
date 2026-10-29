@@ -1,0 +1,365 @@
+{
+  "aabb": {
+    "max": [
+      0.3345148265361786,
+      1.39226496219635,
+      0.27014994621276855
+    ],
+    "min": [
+      -0.3577335774898529,
+      -1.2404065132141113,
+      -0.18889062106609344
+    ]
+  },
+  "bone_count": 0,
+  "bone_names": [],
+  "color_count": 5744,
+  "declared_material_count": 4,
+  "declared_material_names": [
+    "sm82_025_A_Mat",
+    "sm82_025_C_Mat",
+    "sm82_025_B_Mat",
+    "tx_117"
+  ],
+  "group_count": 2,
+  "index_count": 27597,
+  "is_mply": false,
+  "lod_count": 1,
+  "lods": [
+    {
+      "color_count": 5744,
+      "group_count": 2,
+      "groups": [
+        {
+          "color_count": 2776,
+          "group_index": 0,
+          "index_count": 11778,
+          "material_binding_count": 3,
+          "material_count": 3,
+          "material_indices": [
+            0,
+            1,
+            2
+          ],
+          "material_names": [
+            "sm82_025_A_Mat",
+            "sm82_025_C_Mat",
+            "sm82_025_B_Mat"
+          ],
+          "normal_count": 2776,
+          "submesh_count": 3,
+          "submeshes": [
+            {
+              "aabb": {
+                "max": [
+                  0.3345148265361786,
+                  1.39226496219635,
+                  0.24781005084514618
+                ],
+                "min": [
+                  -0.3577335774898529,
+                  -1.2404065132141113,
+                  -0.18889062106609344
+                ]
+              },
+              "color_count": 2103,
+              "index_count": 8838,
+              "material_binding_count": 1,
+              "material_count": 1,
+              "material_index": 0,
+              "material_indices": [
+                0
+              ],
+              "material_name": "sm82_025_A_Mat",
+              "material_names": [
+                "sm82_025_A_Mat"
+              ],
+              "max_influences": 0,
+              "normal_count": 2103,
+              "submesh_index": 0,
+              "tangent_count": 2103,
+              "topology_hash": "f55561fdc7aa3534742bb548dd470c6cc1af377cb5fd6c6fc76b5edf3b910b84",
+              "triangle_count": 2946,
+              "uv_count": 2103,
+              "vertex_count": 2103,
+              "weight_sum_max_error": 0.0,
+              "weighted_vertex_count": 0
+            },
+            {
+              "aabb": {
+                "max": [
+                  0.22947491705417633,
+                  0.6666375994682312,
+                  0.19042792916297913
+                ],
+                "min": [
+                  -0.22611217200756073,
+                  -0.42283445596694946,
+                  0.01884593442082405
+                ]
+              },
+              "color_count": 645,
+              "index_count": 2823,
+              "material_binding_count": 1,
+              "material_count": 1,
+              "material_index": 1,
+              "material_indices": [
+                1
+              ],
+              "material_name": "sm82_025_C_Mat",
+              "material_names": [
+                "sm82_025_C_Mat"
+              ],
+              "max_influences": 0,
+              "normal_count": 645,
+              "submesh_index": 1,
+              "tangent_count": 645,
+              "topology_hash": "5ec7c72e0ecc9e35ab7c1b9fce26274c38b7fe67439c0f4e55a4f64cf93cbf6f",
+              "triangle_count": 941,
+              "uv_count": 645,
+              "vertex_count": 645,
+              "weight_sum_max_error": 0.0,
+              "weighted_vertex_count": 0
+            },
+            {
+              "aabb": {
+                "max": [
+                  0.2214384824037552,
+                  0.5812057256698608,
+                  0.1391630470752716
+                ],
+                "min": [
+                  -0.2104017734527588,
+                  -0.4468514025211334,
+                  0.05991656333208084
+                ]
+              },
+              "color_count": 28,
+              "index_count": 117,
+              "material_binding_count": 1,
+              "material_count": 1,
+              "material_index": 2,
+              "material_indices": [
+                2
+              ],
+              "material_name": "sm82_025_B_Mat",
+              "material_names": [
+                "sm82_025_B_Mat"
+              ],
+              "max_influences": 0,
+              "normal_count": 28,
+              "submesh_index": 2,
+              "tangent_count": 28,
+              "topology_hash": "807a7c2ac0ad0d21906093f74f5ba77004a5166609fe10ff56cab90cfab65fd0",
+              "triangle_count": 39,
+              "uv_count": 28,
+              "vertex_count": 28,
+              "weight_sum_max_error": 0.0,
+              "weighted_vertex_count": 0
+            }
+          ],
+          "tangent_count": 2776,
+          "triangle_count": 3926,
+          "uv_count": 2776,
+          "vertex_count": 2776,
+          "weighted_vertex_count": 0
+        },
+        {
+          "color_count": 2968,
+          "group_index": 1,
+          "index_count": 15819,
+          "material_binding_count": 3,
+          "material_count": 3,
+          "material_indices": [
+            0,
+            2,
+            3
+          ],
+          "material_names": [
+            "sm82_025_A_Mat",
+            "sm82_025_B_Mat",
+            "tx_117"
+          ],
+          "normal_count": 2968,
+          "submesh_count": 3,
+          "submeshes": [
+            {
+              "aabb": {
+                "max": [
+                  0.20417346060276031,
+                  0.6220802664756775,
+                  0.27014994621276855
+                ],
+                "min": [
+                  -0.10826022177934647,
+                  -0.5102911591529846,
+                  -0.019370801746845245
+                ]
+              },
+              "color_count": 295,
+              "index_count": 1248,
+              "material_binding_count": 1,
+              "material_count": 1,
+              "material_index": 0,
+              "material_indices": [
+                0
+              ],
+              "material_name": "sm82_025_A_Mat",
+              "material_names": [
+                "sm82_025_A_Mat"
+              ],
+              "max_influences": 0,
+              "normal_count": 295,
+              "submesh_index": 0,
+              "tangent_count": 295,
+              "topology_hash": "60c3e09ddfe58e49a1d46c77a6056f3377249611cd36d2a60602c5b5290c854b",
+              "triangle_count": 416,
+              "uv_count": 295,
+              "vertex_count": 295,
+              "weight_sum_max_error": 0.0,
+              "weighted_vertex_count": 0
+            },
+            {
+              "aabb": {
+                "max": [
+                  0.20417346060276031,
+                  0.6220802664756775,
+                  0.27014994621276855
+                ],
+                "min": [
+                  -0.1118747889995575,
+                  -0.5102911591529846,
+                  -0.019370801746845245
+                ]
+              },
+              "color_count": 534,
+              "index_count": 2460,
+              "material_binding_count": 1,
+              "material_count": 1,
+              "material_index": 2,
+              "material_indices": [
+                2
+              ],
+              "material_name": "sm82_025_B_Mat",
+              "material_names": [
+                "sm82_025_B_Mat"
+              ],
+              "max_influences": 0,
+              "normal_count": 534,
+              "submesh_index": 1,
+              "tangent_count": 534,
+              "topology_hash": "8bf1ac8e089d84493d609a4a420236a6230948f3cd9255c35ccc92bb268000c9",
+              "triangle_count": 820,
+              "uv_count": 534,
+              "vertex_count": 534,
+              "weight_sum_max_error": 0.0,
+              "weighted_vertex_count": 0
+            },
+            {
+              "aabb": {
+                "max": [
+                  0.1813601702451706,
+                  0.2523687779903412,
+                  0.13601745665073395
+                ],
+                "min": [
+                  -0.1957932412624359,
+                  -0.38760027289390564,
+                  0.030033523216843605
+                ]
+              },
+              "color_count": 2139,
+              "index_count": 12111,
+              "material_binding_count": 1,
+              "material_count": 1,
+              "material_index": 3,
+              "material_indices": [
+                3
+              ],
+              "material_name": "tx_117",
+              "material_names": [
+                "tx_117"
+              ],
+              "max_influences": 0,
+              "normal_count": 2139,
+              "submesh_index": 2,
+              "tangent_count": 2139,
+              "topology_hash": "da1cd9339a30765afeeddeed5051771c73459d208f58669a293b8fdf484c48a5",
+              "triangle_count": 4037,
+              "uv_count": 2139,
+              "vertex_count": 2139,
+              "weight_sum_max_error": 0.0,
+              "weighted_vertex_count": 0
+            }
+          ],
+          "tangent_count": 2968,
+          "triangle_count": 5273,
+          "uv_count": 2968,
+          "vertex_count": 2968,
+          "weighted_vertex_count": 0
+        }
+      ],
+      "index_count": 27597,
+      "lod_index": 0,
+      "material_binding_count": 6,
+      "material_count": 4,
+      "material_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "material_names": [
+        "sm82_025_A_Mat",
+        "sm82_025_C_Mat",
+        "sm82_025_B_Mat",
+        "tx_117"
+      ],
+      "normal_count": 5744,
+      "submesh_count": 6,
+      "tangent_count": 5744,
+      "triangle_count": 9199,
+      "uv_count": 5744,
+      "vertex_count": 5744,
+      "weighted_vertex_count": 0
+    }
+  ],
+  "material_binding_count": 6,
+  "material_count": 4,
+  "material_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "material_names": [
+    "sm82_025_A_Mat",
+    "sm82_025_C_Mat",
+    "sm82_025_B_Mat",
+    "tx_117"
+  ],
+  "max_influences": 0,
+  "normal_count": 5744,
+  "parser": {
+    "commit": "622daa75b41ec622c3444ecb44ef31a651692687",
+    "license": "GPL-3.0",
+    "name": "RE-Mesh-Editor",
+    "repo_root": "F:\\Reverse\\REEngine\\NSACloud\\RE-Mesh-Editor"
+  },
+  "schema": "re-mesh-editor-stats/v1",
+  "source": {
+    "path": "F:\\Reverse\\REEngine\\DD2Game\\natives\\stm\\environment\\props\\sm8x\\sm82\\sm82_025\\sm82_025_00.mesh.231011879",
+    "sha256": "06b829bc0e081790f926ce6babe123a114d32f86ef32c5e7807beb8e782ba402",
+    "size": 216848
+  },
+  "submesh_count": 6,
+  "tangent_count": 5744,
+  "topology_hash": "a222fbe29f536dcc12966fe3c50b35ccfc6b3dd4f74a912a747cd63bc0617df9",
+  "triangle_count": 9199,
+  "uv_count": 5744,
+  "vertex_count": 5744,
+  "weight_sum_max_error": 0.0,
+  "weighted_bone_count": 0,
+  "weighted_bone_names": [],
+  "weighted_vertex_count": 0
+}

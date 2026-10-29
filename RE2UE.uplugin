@@ -1,0 +1,11 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "RE2UE",
+  "Description": "Browse RE asset libraries and import supported extracted RE Engine resources.",
+  "Category": "Importers",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [{"Name": "RE2UEEditor", "Type": "Editor", "LoadingPhase": "Default"}]
+}

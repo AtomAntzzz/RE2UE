@@ -1,0 +1,8 @@
+{
+  "decoder": "UE 5.8 bundled FreeImage.dll",
+  "format": "JP2",
+  "width": 256,
+  "height": 256,
+  "bpp": 32,
+  "evidence": "DLL read only; not UE module integration or visual correctness"
+}

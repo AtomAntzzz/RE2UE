@@ -1,0 +1,47 @@
+{
+  "entries": [
+    {
+      "asset_type": "mdf2",
+      "companion_kind": null,
+      "companion_status": "not-applicable",
+      "compound_suffix": ".mdf2.40",
+      "external_version": 40,
+      "internal_version": 1,
+      "magic": "MDF",
+      "path": "sm82_025_00.mdf2.40",
+      "sha256": "1a730a44b8cc891400b877c2540131bfa6d8024a921808748c5f444d29deb8e2",
+      "size": 12038,
+      "warnings": []
+    },
+    {
+      "asset_type": "mesh",
+      "companion_kind": null,
+      "companion_status": "not-applicable",
+      "compound_suffix": ".mesh.231011879",
+      "external_version": 231011879,
+      "internal_version": 230517984,
+      "magic": "MESH",
+      "path": "sm82_025_00.mesh.231011879",
+      "sha256": "06b829bc0e081790f926ce6babe123a114d32f86ef32c5e7807beb8e782ba402",
+      "size": 216848,
+      "warnings": []
+    },
+    {
+      "asset_type": "mesh",
+      "companion_kind": null,
+      "companion_status": "not-applicable",
+      "compound_suffix": ".mesh.240423143",
+      "external_version": 240423143,
+      "internal_version": 230517984,
+      "magic": "MESH",
+      "path": "sm82_025_00.mesh.240423143",
+      "sha256": "dd8619caeadd4a32f6ea113bd05d5d26a6b790f5c0853e98a7212e3bdc17a3f5",
+      "size": 216880,
+      "warnings": []
+    }
+  ],
+  "file_count": 3,
+  "root": "F:\\Reverse\\REEngine\\DD2Game\\natives\\stm\\environment\\props\\sm8x\\sm82\\sm82_025",
+  "schema_version": 1,
+  "warning_count": 0
+}

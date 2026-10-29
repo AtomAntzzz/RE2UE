@@ -1,0 +1,99 @@
+{
+  "entries": [
+    {
+      "asset_type": "mdf2",
+      "companion_kind": null,
+      "companion_status": "not-applicable",
+      "compound_suffix": ".mdf2.40",
+      "external_version": 40,
+      "internal_version": 1,
+      "magic": "MDF",
+      "path": "wp05_009.mdf2.40",
+      "sha256": "93372954b7e6cc984b869fe86f625504015b30d598e588bc120d412218a24f14",
+      "size": 34330,
+      "warnings": []
+    },
+    {
+      "asset_type": "mesh",
+      "companion_kind": null,
+      "companion_status": "not-applicable",
+      "compound_suffix": ".mesh.231011879",
+      "external_version": 231011879,
+      "internal_version": 230517984,
+      "magic": "MESH",
+      "path": "wp05_009.mesh.231011879",
+      "sha256": "bb5db8a46eac25df23a6d5c3ec1411caf6e17fbc8856d5deea54b1af546cb5b1",
+      "size": 427584,
+      "warnings": []
+    },
+    {
+      "asset_type": "mesh",
+      "companion_kind": null,
+      "companion_status": "not-applicable",
+      "compound_suffix": ".mesh.240423143",
+      "external_version": 240423143,
+      "internal_version": 230517984,
+      "magic": "MESH",
+      "path": "wp05_009.mesh.240423143",
+      "sha256": "12cbb61eb89ca9b6a691a65f68791e0dd96cd713b5959d818f835647c00d00b7",
+      "size": 427648,
+      "warnings": []
+    },
+    {
+      "asset_type": "tex",
+      "companion_kind": null,
+      "companion_status": "not-applicable",
+      "compound_suffix": ".tex.760230703",
+      "external_version": 760230703,
+      "internal_version": 760230703,
+      "magic": "TEX",
+      "path": "wp05_009_0_0_albd.tex.760230703",
+      "sha256": "1eebb0b6be964ff9601cf4c9069de4e197530da165ac3bcc99d0e710633107ba",
+      "size": 176232,
+      "warnings": []
+    },
+    {
+      "asset_type": "tex",
+      "companion_kind": null,
+      "companion_status": "not-applicable",
+      "compound_suffix": ".tex.760230703",
+      "external_version": 760230703,
+      "internal_version": 760230703,
+      "magic": "TEX",
+      "path": "wp05_009_0_0_atos.tex.760230703",
+      "sha256": "5b3ae8ecf7dba75ca8ebbcd852e866f7211b648f16809bc1a38b265b940bd7b4",
+      "size": 94312,
+      "warnings": []
+    },
+    {
+      "asset_type": "tex",
+      "companion_kind": null,
+      "companion_status": "not-applicable",
+      "compound_suffix": ".tex.760230703",
+      "external_version": 760230703,
+      "internal_version": 760230703,
+      "magic": "TEX",
+      "path": "wp05_009_0_0_nrmr.tex.760230703",
+      "sha256": "f0a8cb9bff499245d06390bfa238be94b84b247b8b176c70ee80b8d68950affa",
+      "size": 179336,
+      "warnings": []
+    },
+    {
+      "asset_type": "tex",
+      "companion_kind": null,
+      "companion_status": "not-applicable",
+      "compound_suffix": ".tex.760230703",
+      "external_version": 760230703,
+      "internal_version": 760230703,
+      "magic": "TEX",
+      "path": "wp05_009_0_0_wpms.tex.760230703",
+      "sha256": "d88e35991a34a1f4ac604e92d89f3cc3930db5db2a2e62965b1ddd7d7a331d3f",
+      "size": 15464,
+      "warnings": []
+    }
+  ],
+  "file_count": 7,
+  "root": "F:\\Reverse\\REEngine\\DD2Game\\natives\\stm\\character\\wp\\wp05\\009",
+  "schema_version": 1,
+  "warning_count": 0
+}
