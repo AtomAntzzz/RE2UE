@@ -1,5 +1,7 @@
 # SDD ledger — plan: F:/Reverse/REEngine/AtomAntzzz/RE2UE/docs/superpowers/plans/2026-10-29-re2ue-first-pass.md
 
+> 2026-10-30 复核注：以下保留当时执行记录。末尾的完成结论不覆盖原画布所有细节；当前遗漏和状态以 [逐项复核](2026-10-30-drawing-audit.md) 为准。修复现已实施，最新验证与未闭合项见 [本轮验收](2026-10-30-fixes.md)；历史测试成功不等于全部需求完成。
+
 用户已确认 S1–S12 并要求开始实施。顺序 T1 T2 T3 T5 T4 T6 T7 T8。
 Ruling: 在用户指定的新独立插件目录及 re2ue-first-pass 分支工作，不额外创建 worktree — 新仓库没有其他实现或共享分支，且 G004 链接位置已经确认 — 无既有代码隔离损失。
 Ruling: 在 PowerShell 中维护等价 ledger 和任务记录 — 技能 shell 辅助程序面向另一种计划分节，当前计划已明确 T1–T8 — 每项保留实际命令、结果和提交，不能据脚本状态冒称完成。
