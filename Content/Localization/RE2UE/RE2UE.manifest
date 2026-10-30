@@ -1,0 +1,3224 @@
+﻿{
+	"FormatVersion": 1,
+	"Namespace": "",
+	"Subnamespaces": [
+		{
+			"Namespace": "RE2UE",
+			"Children": [
+				{
+					"Source": {
+						"Text": "\n\nLibrary packages contain indexes and thumbnails. Models and textures come from the bound extracted folder."
+					},
+					"Keys": [
+						{
+							"Key": "NNLibraryPackagesContainIndexesAndThumbnailsModelsAnd",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryInstaller.cpp(133)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "\nGame / revision: "
+					},
+					"Keys": [
+						{
+							"Key": "NGameRevision",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1201)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "\nImport target missing: "
+					},
+					"Keys": [
+						{
+							"Key": "NImportTargetMissing",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(678)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "\nImport target type mismatch: "
+					},
+					"Keys": [
+						{
+							"Key": "NImportTargetTypeMismatch",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(683)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "\nNext step: "
+					},
+					"Keys": [
+						{
+							"Key": "NNextStep",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1194)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "\nReimport required: "
+					},
+					"Keys": [
+						{
+							"Key": "NReimportRequired",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(688)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "\nSource at import: "
+					},
+					"Keys": [
+						{
+							"Key": "NSourceAtImport",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1201)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": " is missing BaseDielectricMap or a supported normal slot"
+					},
+					"Keys": [
+						{
+							"Key": "IsMissingBaseDielectricMapOrASupportedNormalSlot",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(277)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": " · Index rebuilt from the local package: "
+					},
+					"Keys": [
+						{
+							"Key": "IndexRebuiltFromTheLocalPackage",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(478)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": " · Missing or wrong type"
+					},
+					"Keys": [
+						{
+							"Key": "MissingOrWrongType",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1172)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": " · Override disabled"
+					},
+					"Keys": [
+						{
+							"Key": "OverrideDisabled",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1101)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": " · Override enabled"
+					},
+					"Keys": [
+						{
+							"Key": "OverrideEnabled",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1101)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": " · Reimport required"
+					},
+					"Keys": [
+						{
+							"Key": "ReimportRequired",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1200)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": " · The previous category was removed; returned to the library root"
+					},
+					"Keys": [
+						{
+							"Key": "CategoryRemovedSuffix",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(477)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": ": not reproduced in the first pass: "
+					},
+					"Keys": [
+						{
+							"Key": "NotReproducedInTheFirstPass",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(298)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "; a previous overwrite did not finish successfully; reimport is required"
+					},
+					"Keys": [
+						{
+							"Key": "APreviousOverwriteDidNotFinishSuccessfullyReimportIs",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(342)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "; failed to save the task report"
+					},
+					"Keys": [
+						{
+							"Key": "FailedToSaveTheTaskReport",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(381)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "; failed to save validation or mapping records"
+					},
+					"Keys": [
+						{
+							"Key": "FailedToSaveValidationOrMappingRecords",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(377)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "A different asset type already exists at the target"
+					},
+					"Keys": [
+						{
+							"Key": "ADifferentAssetTypeAlreadyExistsAtTheTarget",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(81)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "A material reused during preparation was removed"
+					},
+					"Keys": [
+						{
+							"Key": "AMaterialReusedDuringPreparationWasRemoved",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(59)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "A plugin parent material is missing"
+					},
+					"Keys": [
+						{
+							"Key": "APluginParentMaterialIsMissing",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(106)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "A required file with the specified version is missing"
+					},
+					"Keys": [
+						{
+							"Key": "ARequiredFileWithTheSpecifiedVersionIsMissing",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(85)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "A task is already running; wait or cancel before running again"
+					},
+					"Keys": [
+						{
+							"Key": "ATaskIsAlreadyRunningWaitOrCancelBefore",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1086)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "A task is running; wait or cancel before running again"
+					},
+					"Keys": [
+						{
+							"Key": "ATaskIsRunningWaitOrCancelBeforeRunning",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(28)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "A texture reused during preparation was removed"
+					},
+					"Keys": [
+						{
+							"Key": "ATextureReusedDuringPreparationWasRemoved",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(53)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Add"
+					},
+					"Keys": [
+						{
+							"Key": "Add",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(85)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Add RE Asset Libraries"
+					},
+					"Keys": [
+						{
+							"Key": "AddREAssetLibraries",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(840)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Add to Favorites"
+					},
+					"Keys": [
+						{
+							"Key": "AddToFavorites",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserSources.cpp(224)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "An explicit import target under /Game is required"
+					},
+					"Keys": [
+						{
+							"Key": "AnExplicitImportTargetUnderGameIsRequired",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(199)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Asset retained; the target level changed, so placement was skipped"
+					},
+					"Keys": [
+						{
+							"Key": "AssetRetainedTheTargetLevelChangedSoPlacementWas",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(572)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Asset retained; this resource cannot be placed or Actor creation failed"
+					},
+					"Keys": [
+						{
+							"Key": "AssetRetainedThisResourceCannotBePlacedOrActor",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(596)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Available"
+					},
+					"Keys": [
+						{
+							"Key": "Available",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(150)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Bind an existing extracted folder"
+					},
+					"Keys": [
+						{
+							"Key": "BindAnExistingExtractedFolder",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(54)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Bind existing extracted folder"
+					},
+					"Keys": [
+						{
+							"Key": "BindExistingExtractedFolder",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(857)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Bind existing extracted folder — "
+					},
+					"Keys": [
+						{
+							"Key": "BindExistingExtractedFolder2",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(887)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Bind existing extracted folder…"
+					},
+					"Keys": [
+						{
+							"Key": "BindExistingExtractedFolder3",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(390)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Both static and skeletal main asset targets exist"
+					},
+					"Keys": [
+						{
+							"Key": "BothStaticAndSkeletalMainAssetTargetsExist",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(444)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Browse "
+					},
+					"Keys": [
+						{
+							"Key": "Browse",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(853)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Browse and import RE assets"
+					},
+					"Keys": [
+						{
+							"Key": "BrowseAndImportREAssets",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/RE2UEEditorModule.cpp(32)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Building index"
+					},
+					"Keys": [
+						{
+							"Key": "BuildingIndex",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(408)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Cache is corrupt"
+					},
+					"Keys": [
+						{
+							"Key": "CacheIsCorrupt",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/REAssetLibrary.cpp(42)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Cache is missing or unreadable"
+					},
+					"Keys": [
+						{
+							"Key": "CacheIsMissingOrUnreadable",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/REAssetLibrary.cpp(40)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Cache version mismatch"
+					},
+					"Keys": [
+						{
+							"Key": "CacheVersionMismatch",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/REAssetLibrary.cpp(51)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Cancel"
+					},
+					"Keys": [
+						{
+							"Key": "Cancel",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(993)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Cancel loading"
+					},
+					"Keys": [
+						{
+							"Key": "CancelLoading",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(347)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Cancel remaining items"
+					},
+					"Keys": [
+						{
+							"Key": "CancelRemainingItems",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1137)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Cancelled"
+					},
+					"Keys": [
+						{
+							"Key": "Cancelled",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(363)"
+						},
+						{
+							"Key": "OutcomeCancelled",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1121)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Cancelling download…"
+					},
+					"Keys": [
+						{
+							"Key": "CancellingDownload",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(254)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Cancelling; main assets already being saved will finish first"
+					},
+					"Keys": [
+						{
+							"Key": "CancellingMainAssetsAlreadyBeingSavedWillFinishFirst",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(260)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Category"
+					},
+					"Keys": [
+						{
+							"Key": "Category",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(62)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Check for leftover assets"
+					},
+					"Keys": [
+						{
+							"Key": "CheckForLeftoverAssets",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(164)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Check for updates again"
+					},
+					"Keys": [
+						{
+							"Key": "CheckForUpdatesAgain",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryInstaller.cpp(156)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Check out the file or select a writable folder"
+					},
+					"Keys": [
+						{
+							"Key": "CheckOutTheFileOrSelectAWritableFolder",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(87)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Clear all filters"
+					},
+					"Keys": [
+						{
+							"Key": "ClearAllFilters",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(86)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Close"
+					},
+					"Keys": [
+						{
+							"Key": "Close",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryInstaller.cpp(184)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Completed"
+					},
+					"Keys": [
+						{
+							"Key": "Completed",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(363)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Confirm the target and reimport; source validation does not clear incomplete overwrite warnings"
+					},
+					"Keys": [
+						{
+							"Key": "ConfirmTheTargetAndReimportSourceValidationDoesNot",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(345)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Copying library package"
+					},
+					"Keys": [
+						{
+							"Key": "CopyingLibraryPackage",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(408)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Could not copy the library package"
+					},
+					"Keys": [
+						{
+							"Key": "CouldNotCopyTheLibraryPackage",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/REAssetLibrary.cpp(150)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Could not create the temporary download file"
+					},
+					"Keys": [
+						{
+							"Key": "CouldNotCreateTheTemporaryDownloadFile",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(171)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Could not read the source file"
+					},
+					"Keys": [
+						{
+							"Key": "CouldNotReadTheSourceFile",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(94)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Could not save the binding; check configuration folder permissions"
+					},
+					"Keys": [
+						{
+							"Key": "CouldNotSaveTheBindingCheckConfigurationFolderPermissions",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(113)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Could not start the HTTP request"
+					},
+					"Keys": [
+						{
+							"Key": "CouldNotStartTheHTTPRequest",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(158)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Could not start the download"
+					},
+					"Keys": [
+						{
+							"Key": "CouldNotStartTheDownload",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(216)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Create a library (deferred)"
+					},
+					"Keys": [
+						{
+							"Key": "CreateALibraryDeferred",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(854)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Creating and saving assets"
+					},
+					"Keys": [
+						{
+							"Key": "CreatingAndSavingAssets",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(483)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Current source: "
+					},
+					"Keys": [
+						{
+							"Key": "CurrentSource",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(388)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "DD2BasicV1 reproduces basic PBR; Dirt, Detail, dynamic effects and special shading are incomplete"
+					},
+					"Keys": [
+						{
+							"Key": "DD2BasicV1ReproducesBasicPBRDirtDetailDynamicEffectsAnd",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(302)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Default language"
+					},
+					"Keys": [
+						{
+							"Key": "DefaultLanguage",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(109)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Default variant"
+					},
+					"Keys": [
+						{
+							"Key": "DefaultVariant",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(109)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Dependencies"
+					},
+					"Keys": [
+						{
+							"Key": "Dependencies",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(116)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Different sources in this batch map to the same target"
+					},
+					"Keys": [
+						{
+							"Key": "DifferentSourcesInThisBatchMapToTheSame",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(512)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Different sources map to the same target"
+					},
+					"Keys": [
+						{
+							"Key": "DifferentSourcesMapToTheSameTarget",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(74)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Download"
+					},
+					"Keys": [
+						{
+							"Key": "Download",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryInstaller.cpp(176)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Download RE Asset libraries"
+					},
+					"Keys": [
+						{
+							"Key": "DownloadREAssetLibraries",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(830)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Download cancelled; the old library was preserved"
+					},
+					"Keys": [
+						{
+							"Key": "DownloadCancelledTheOldLibraryWasPreserved",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(199)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Download failed or returned a confirmation/permission page; retry or install a local package"
+					},
+					"Keys": [
+						{
+							"Key": "DownloadFailedOrReturnedAConfirmationPermissionPageRetry",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(199)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Download size: {0}\nUnpacked library size: {1}"
+					},
+					"Keys": [
+						{
+							"Key": "LibraryPackageSizes",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryInstaller.cpp(142)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Downloading "
+					},
+					"Keys": [
+						{
+							"Key": "Downloading",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(176)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Enable Override to update existing assets"
+					},
+					"Keys": [
+						{
+							"Key": "EnableOverrideToUpdateExistingAssets",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(96)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Entry key is missing or duplicated: "
+					},
+					"Keys": [
+						{
+							"Key": "EntryKeyIsMissingOrDuplicated",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(227)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Existing objects were modified and may be unsaved or partially saved; changes were not rolled back"
+					},
+					"Keys": [
+						{
+							"Key": "ExistingObjectsWereModifiedAndMayBeUnsavedOr",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(160)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Extracted root folder"
+					},
+					"Keys": [
+						{
+							"Key": "ExtractedRootFolder",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(925)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Failed"
+					},
+					"Keys": [
+						{
+							"Key": "OutcomeFailed",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1121)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Favorites"
+					},
+					"Keys": [
+						{
+							"Key": "Favorites",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserSources.cpp(94)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Filters"
+					},
+					"Keys": [
+						{
+							"Key": "Filters",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(271)"
+						},
+						{
+							"Key": "Filters2",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(184)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Find in Content Browser"
+					},
+					"Keys": [
+						{
+							"Key": "FindInContentBrowser",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1166)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Finishing installation; cancellation is temporarily unavailable"
+					},
+					"Keys": [
+						{
+							"Key": "FinishingInstallationCancellationIsTemporarilyUnavailable",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(260)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Fix the issues and reimport; see the affected object list"
+					},
+					"Keys": [
+						{
+							"Key": "FixTheIssuesAndReimportSeeTheAffectedObject",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(132)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Fix the source or binding, then validate again"
+					},
+					"Keys": [
+						{
+							"Key": "FixTheSourceOrBindingThenValidateAgain",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(43)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Flat Import"
+					},
+					"Keys": [
+						{
+							"Key": "FlatImport",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(97)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Flat Import asks for a separate UE target folder.\n"
+					},
+					"Keys": [
+						{
+							"Key": "FlatImportAsksForASeparateUETargetFolder",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(97)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Flat Import → {0}"
+					},
+					"Keys": [
+						{
+							"Key": "FlatDropTarget",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Integration/REContentBrowserDrop.cpp(44)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Flat → "
+					},
+					"Keys": [
+						{
+							"Key": "FlatTargetPrefix",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1101)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Found · "
+					},
+					"Keys": [
+						{
+							"Key": "Found",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1127)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Full setup and extraction (deferred)"
+					},
+					"Keys": [
+						{
+							"Key": "FullSetupAndExtractionDeferred",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(858)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "GET"
+					},
+					"Keys": [
+						{
+							"Key": "GET",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(829)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Game"
+					},
+					"Keys": [
+						{
+							"Key": "Game",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(923)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "GameInfo fileTypeWhiteList contains a non-string value"
+					},
+					"Keys": [
+						{
+							"Key": "GameInfoFileTypeWhiteListContainsANonStringValue",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/REAssetLibrary.cpp(265)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "GameInfo fileTypeWhiteList must be an array of strings"
+					},
+					"Keys": [
+						{
+							"Key": "GameInfoFileTypeWhiteListMustBeAnArrayOfStrings",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/REAssetLibrary.cpp(256)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "HTTP file streaming is unavailable"
+					},
+					"Keys": [
+						{
+							"Key": "HTTPFileStreamingIsUnavailable",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(186)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Hold"
+					},
+					"Keys": [
+						{
+							"Key": "Hold",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(142)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Huge"
+					},
+					"Keys": [
+						{
+							"Key": "Huge",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(116)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Import"
+					},
+					"Keys": [
+						{
+							"Key": "Import",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(94)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Import and place at the current level origin"
+					},
+					"Keys": [
+						{
+							"Key": "ImportAndPlaceAtTheCurrentLevelOrigin",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1158)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Import is not supported for this type"
+					},
+					"Keys": [
+						{
+							"Key": "ImportIsNotSupportedForThisType",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(669)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Import options"
+					},
+					"Keys": [
+						{
+							"Key": "ImportOptions",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(128)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Import standalone MDF through its associated MESH"
+					},
+					"Keys": [
+						{
+							"Key": "ImportStandaloneMDFThroughItsAssociatedMESH",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(46)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Import to "
+					},
+					"Keys": [
+						{
+							"Key": "ImportTo",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1067)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Import → "
+					},
+					"Keys": [
+						{
+							"Key": "ImportTargetPrefix",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1101)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Imported"
+					},
+					"Keys": [
+						{
+							"Key": "OutcomeImported",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1121)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Imported {0} · Validated {1} · Skipped {2} · Failed {3} · Cancelled {4}"
+					},
+					"Keys": [
+						{
+							"Key": "TaskCountSummary",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(375)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Include subcategories"
+					},
+					"Keys": [
+						{
+							"Key": "IncludeSubcategories",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(122)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Install an existing RE asset library"
+					},
+					"Keys": [
+						{
+							"Key": "InstallAnExistingREAssetLibrary",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(866)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Install local library package"
+					},
+					"Keys": [
+						{
+							"Key": "InstallLocalLibraryPackage",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(849)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Installation complete"
+					},
+					"Keys": [
+						{
+							"Key": "InstallationComplete",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(274)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Installation complete; select the new library on the left"
+					},
+					"Keys": [
+						{
+							"Key": "InstallationCompleteSelectTheNewLibraryOnTheLeft",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(425)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Installed · No known updates"
+					},
+					"Keys": [
+						{
+							"Key": "InstalledNoKnownUpdates",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(150)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Installed · Update available"
+					},
+					"Keys": [
+						{
+							"Key": "InstalledUpdateAvailable",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(150)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Installed · Update status unknown: local version information is unreadable"
+					},
+					"Keys": [
+						{
+							"Key": "InstalledUpdateStatusUnknownLocalVersionInformationIsUnreadable",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(150)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Invalid library ID"
+					},
+					"Keys": [
+						{
+							"Key": "InvalidLibraryID",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(198)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Invalid placement transform"
+					},
+					"Keys": [
+						{
+							"Key": "InvalidPlacementTransform",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(200)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Invalid public download ID"
+					},
+					"Keys": [
+						{
+							"Key": "InvalidPublicDownloadID",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(47)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Invalid upstream library directory"
+					},
+					"Keys": [
+						{
+							"Key": "InvalidUpstreamLibraryDirectory",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(22)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "InvalidRequest: a valid request JSON file and explicit LibraryId / BindingId / AssetKeys are required; import also requires Mode / target / bReplaceExisting"
+					},
+					"Keys": [
+						{
+							"Key": "InvalidRequestAValidRequestJSONFileAndExplicitLibraryId",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Integration/REAutomation.cpp(21)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Keep new dependencies referenced by modified objects"
+					},
+					"Keys": [
+						{
+							"Key": "KeepNewDependenciesReferencedByModifiedObjects",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(153)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Keep the base layer; these effects are deferred"
+					},
+					"Keys": [
+						{
+							"Key": "KeepTheBaseLayerTheseEffectsAreDeferred",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(298)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Kept the existing main asset without comparing its content to the source"
+					},
+					"Keys": [
+						{
+							"Key": "KeptTheExistingMainAssetWithoutComparingItsContent",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(96)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Kept the existing main asset without reading sources or dependencies"
+					},
+					"Keys": [
+						{
+							"Key": "KeptTheExistingMainAssetWithoutReadingSourcesOr",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(447)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Known local availability"
+					},
+					"Keys": [
+						{
+							"Key": "KnownLocalAvailability",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(80)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Large"
+					},
+					"Keys": [
+						{
+							"Key": "Large",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(116)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Layered effects such as Dirt are deferred"
+					},
+					"Keys": [
+						{
+							"Key": "LayeredEffectsSuchAsDirtAreDeferred",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(216)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Library package CRC mismatch; the old library was preserved"
+					},
+					"Keys": [
+						{
+							"Key": "LibraryPackageCRCMismatchTheOldLibraryWasPreserved",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(239)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Library package size mismatch; the old library was preserved"
+					},
+					"Keys": [
+						{
+							"Key": "LibraryPackageSizeMismatchTheOldLibraryWasPreserved",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(225)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Library root"
+					},
+					"Keys": [
+						{
+							"Key": "LibraryRoot",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(105)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Library, game or platform binding mismatch; the first pass supports DD2 / stm"
+					},
+					"Keys": [
+						{
+							"Key": "LibraryGameOrPlatformBindingMismatchTheFirstPass",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(59)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "LibraryId, BindingId and AssetKeys are required"
+					},
+					"Keys": [
+						{
+							"Key": "LibraryIdBindingIdAndAssetKeysAreRequired",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(197)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Local source available"
+					},
+					"Keys": [
+						{
+							"Key": "LocalSourceAvailable",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(668)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Logical path"
+					},
+					"Keys": [
+						{
+							"Key": "LogicalPath",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(107)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "MDF is missing a material used by the mesh: "
+					},
+					"Keys": [
+						{
+							"Key": "MDFIsMissingAMaterialUsedByTheMesh",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(247)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Material effect not reproduced in the first pass: "
+					},
+					"Keys": [
+						{
+							"Key": "MaterialEffectNotReproducedInTheFirstPass",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(296)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Medium"
+					},
+					"Keys": [
+						{
+							"Key": "Medium",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(116)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Missing · "
+					},
+					"Keys": [
+						{
+							"Key": "Missing",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1127)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Mode not recorded"
+					},
+					"Keys": [
+						{
+							"Key": "ModeNotRecorded",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(121)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "New assets could not be cleaned up"
+					},
+					"Keys": [
+						{
+							"Key": "NewAssetsCouldNotBeCleanedUp",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(164)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "No asset libraries configured"
+					},
+					"Keys": [
+						{
+							"Key": "NoAssetLibrariesConfigured",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryInstaller.cpp(129)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "No dependency analysis is stored; run Validate explicitly.\n"
+					},
+					"Keys": [
+						{
+							"Key": "NoDependencyAnalysisIsStoredRunValidateExplicitlyN",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1195)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "No extracted folder bound"
+					},
+					"Keys": [
+						{
+							"Key": "NoExtractedFolderBound",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(668)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "No extracted folder bound yet"
+					},
+					"Keys": [
+						{
+							"Key": "NoExtractedFolderBoundYet",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(388)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "None"
+					},
+					"Keys": [
+						{
+							"Key": "None",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(106)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Not analyzed; run Validate explicitly"
+					},
+					"Keys": [
+						{
+							"Key": "NotAnalyzedRunValidateExplicitly",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(117)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Not checked · "
+					},
+					"Keys": [
+						{
+							"Key": "NotChecked",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1127)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Not configured or undetermined"
+					},
+					"Keys": [
+						{
+							"Key": "NotConfiguredOrUndetermined",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(51)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Not recorded"
+					},
+					"Keys": [
+						{
+							"Key": "NotRecorded",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1201)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Not validated; run Validate"
+					},
+					"Keys": [
+						{
+							"Key": "NotValidatedRunValidate",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(669)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Open UE asset"
+					},
+					"Keys": [
+						{
+							"Key": "OpenUEAsset",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1166)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Operation cancelled; the original library was preserved"
+					},
+					"Keys": [
+						{
+							"Key": "OperationCancelledTheOriginalLibraryWasPreserved",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/REAssetLibrary.h(27)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Optional streaming file is missing; using the base texture"
+					},
+					"Keys": [
+						{
+							"Key": "OptionalStreamingFileIsMissingUsingTheBaseTexture",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(197)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Optional · "
+					},
+					"Keys": [
+						{
+							"Key": "Optional",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1127)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Original-path Import → "
+					},
+					"Keys": [
+						{
+							"Key": "OriginalPathImport",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Integration/REContentBrowserDrop.cpp(41)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Original-path import root: "
+					},
+					"Keys": [
+						{
+							"Key": "OriginalPathImportRoot",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(33)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Override disabled: keep existing assets"
+					},
+					"Keys": [
+						{
+							"Key": "OverrideDisabledKeepExistingAssets",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Integration/REContentBrowserDrop.cpp(40)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Override disabled: keep matching assets"
+					},
+					"Keys": [
+						{
+							"Key": "OverrideDisabledKeepMatchingAssets",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1063)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Override enabled: update matching main assets and dependencies"
+					},
+					"Keys": [
+						{
+							"Key": "OverrideEnabledUpdateMatchingMainAssetsAndDependencies",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Integration/REContentBrowserDrop.cpp(40)"
+						},
+						{
+							"Key": "OverrideEnabledUpdateMatchingMainAssetsAndDependencies2",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1063)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Override · Replace matching assets"
+					},
+					"Keys": [
+						{
+							"Key": "OverrideReplaceMatchingAssets",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(129)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Parsing and import are not supported for this type"
+					},
+					"Keys": [
+						{
+							"Key": "ParsingAndImportAreNotSupportedForThisType",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(116)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Pending"
+					},
+					"Keys": [
+						{
+							"Key": "OutcomePending",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1121)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Place the main asset and dependencies in this folder"
+					},
+					"Keys": [
+						{
+							"Key": "PlaceTheMainAssetAndDependenciesInThisFolder",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Integration/REContentBrowserDrop.cpp(45)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Platform"
+					},
+					"Keys": [
+						{
+							"Key": "Platform",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(924)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Platform / language"
+					},
+					"Keys": [
+						{
+							"Key": "PlatformLanguage",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(109)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Preparing: reading and parsing sources"
+					},
+					"Keys": [
+						{
+							"Key": "PreparingReadingAndParsingSources",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(393)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Preserve source folders; the drop location does not change the target"
+					},
+					"Keys": [
+						{
+							"Key": "PreserveSourceFoldersTheDropLocationDoesNotChange",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Integration/REContentBrowserDrop.cpp(42)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Provide a binding ID, library, DD2 / stm, absolute extracted folder and import root under /Game"
+					},
+					"Keys": [
+						{
+							"Key": "ProvideABindingIDLibraryDD2StmAbsoluteExtracted",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(101)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Publishing validation results"
+					},
+					"Keys": [
+						{
+							"Key": "PublishingValidationResults",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(483)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Queued"
+					},
+					"Keys": [
+						{
+							"Key": "Queued2",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(239)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Queued: "
+					},
+					"Keys": [
+						{
+							"Key": "Queued",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(238)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "RE Asset Browser"
+					},
+					"Keys": [
+						{
+							"Key": "BrowserTitle",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/RE2UEEditorModule.cpp(31)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "RE Asset Libraries"
+					},
+					"Keys": [
+						{
+							"Key": "REAssetLibraries",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserSources.cpp(94)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "RE2UE Task Results"
+					},
+					"Keys": [
+						{
+							"Key": "RE2UETaskResults",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1102)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "RE2UE Validation and Dependencies"
+					},
+					"Keys": [
+						{
+							"Key": "RE2UEValidationAndDependencies",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1206)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Reading library package"
+					},
+					"Keys": [
+						{
+							"Key": "ReadingLibraryPackage",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(408)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Reading library…"
+					},
+					"Keys": [
+						{
+							"Key": "ReadingLibrary",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(504)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Reading upstream version information…"
+					},
+					"Keys": [
+						{
+							"Key": "ReadingUpstreamVersionInformation",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(121)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Remove from Favorites"
+					},
+					"Keys": [
+						{
+							"Key": "RemoveFromFavorites",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserSources.cpp(224)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Repair the plugin content installation"
+					},
+					"Keys": [
+						{
+							"Key": "RepairThePluginContentInstallation",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(106)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Replace main assets and dependencies; keep existing assets when disabled"
+					},
+					"Keys": [
+						{
+							"Key": "ReplaceMainAssetsAndDependenciesKeepExistingAssetsWhen",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(129)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Required source file found"
+					},
+					"Keys": [
+						{
+							"Key": "RequiredSourceFileFound",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(85)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Required · "
+					},
+					"Keys": [
+						{
+							"Key": "Required",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1127)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Resolved source"
+					},
+					"Keys": [
+						{
+							"Key": "ResolvedSource",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(108)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Reused an existing material and its references without analyzing dependencies"
+					},
+					"Keys": [
+						{
+							"Key": "ReusedAnExistingMaterialAndItsReferencesWithoutAnalyzing",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(256)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Reused an existing material instance and its references without checking source content"
+					},
+					"Keys": [
+						{
+							"Key": "ReusedAnExistingMaterialInstanceAndItsReferencesWithout",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(260)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Reused an existing texture without checking its source content"
+					},
+					"Keys": [
+						{
+							"Key": "ReusedAnExistingTextureWithoutCheckingItsSourceContent",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(147)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Reused an existing texture without validating its source"
+					},
+					"Keys": [
+						{
+							"Key": "ReusedAnExistingTextureWithoutValidatingItsSource",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(143)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Review the base appearance in the UE material editor"
+					},
+					"Keys": [
+						{
+							"Key": "ReviewTheBaseAppearanceInTheUEMaterialEditor",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(302)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Review the changes and retry the import"
+					},
+					"Keys": [
+						{
+							"Key": "ReviewTheChangesAndRetryTheImport",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(160)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Review together with the affected assets"
+					},
+					"Keys": [
+						{
+							"Key": "ReviewTogetherWithTheAffectedAssets",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(153)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Right click a folder to add it to your favorites."
+					},
+					"Keys": [
+						{
+							"Key": "RightClickAFolderToAddItToYour",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserSources.cpp(125)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Root folder for original-path imports; Flat Import asks for a separate target"
+					},
+					"Keys": [
+						{
+							"Key": "RootFolderForOriginalPathImportsFlatImportAsks",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(134)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Save"
+					},
+					"Keys": [
+						{
+							"Key": "Save",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(421)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Save binding"
+					},
+					"Keys": [
+						{
+							"Key": "SaveBinding",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(971)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Search Favorites"
+					},
+					"Keys": [
+						{
+							"Key": "SearchFavorites",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserSources.cpp(50)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Search Paths"
+					},
+					"Keys": [
+						{
+							"Key": "SearchPaths",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserSources.cpp(50)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Search asset libraries"
+					},
+					"Keys": [
+						{
+							"Key": "SearchAssetLibraries",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryInstaller.cpp(89)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Search names or source paths in the current category"
+					},
+					"Keys": [
+						{
+							"Key": "SearchNamesOrSourcePathsInTheCurrentCategory",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(277)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select Flat Import folder"
+					},
+					"Keys": [
+						{
+							"Key": "SelectFlatImportFolder",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1048)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select a library"
+					},
+					"Keys": [
+						{
+							"Key": "SelectALibrary",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(340)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select a library first"
+					},
+					"Keys": [
+						{
+							"Key": "SelectALibraryFirst",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(878)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select a writable folder under /Game"
+					},
+					"Keys": [
+						{
+							"Key": "SelectAWritableFolderUnderGame",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(68)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select an asset library first"
+					},
+					"Keys": [
+						{
+							"Key": "SelectAnAssetLibraryFirst",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(29)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select another folder"
+					},
+					"Keys": [
+						{
+							"Key": "SelectAnotherFolder",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(437)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select another folder; existing assets will not be renamed or deleted automatically"
+					},
+					"Keys": [
+						{
+							"Key": "SelectAnotherFolderExistingAssetsWillNotBeRenamed",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(81)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select another import folder, or enable Override to update using the source type"
+					},
+					"Keys": [
+						{
+							"Key": "SelectAnotherImportFolderOrEnableOverrideToUpdate",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(444)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select asset entries first"
+					},
+					"Keys": [
+						{
+							"Key": "SelectAssetEntriesFirst",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1039)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select assets first"
+					},
+					"Keys": [
+						{
+							"Key": "SelectAssetsFirst",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(31)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select the associated MESH"
+					},
+					"Keys": [
+						{
+							"Key": "SelectTheAssociatedMESH",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(46)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select the extracted root folder containing natives"
+					},
+					"Keys": [
+						{
+							"Key": "SelectTheExtractedRootFolderContainingNatives",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(937)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Settings"
+					},
+					"Keys": [
+						{
+							"Key": "Settings",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(250)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Show in Browser"
+					},
+					"Keys": [
+						{
+							"Key": "ShowInBrowser",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryInstaller.cpp(176)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Sizes reported by the library publisher. RE2UE keeps the compressed package; unpacked size is not its actual disk usage and does not include extracted game files."
+					},
+					"Keys": [
+						{
+							"Key": "LibrarySizeExplanation",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryInstaller.cpp(146)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Skeletal mesh placed"
+					},
+					"Keys": [
+						{
+							"Key": "SkeletalMeshPlaced",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(593)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Skipped"
+					},
+					"Keys": [
+						{
+							"Key": "OutcomeSkipped",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1121)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Small"
+					},
+					"Keys": [
+						{
+							"Key": "Small",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(116)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Sort"
+					},
+					"Keys": [
+						{
+							"Key": "Sort",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(293)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Source"
+					},
+					"Keys": [
+						{
+							"Key": "Source",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(381)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Source at import"
+					},
+					"Keys": [
+						{
+							"Key": "SourceAtImport",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(122)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Source binding saved"
+					},
+					"Keys": [
+						{
+							"Key": "SourceBindingSaved",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(982)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Source file missing"
+					},
+					"Keys": [
+						{
+							"Key": "SourceFileMissing",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(668)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Source path ascending"
+					},
+					"Keys": [
+						{
+							"Key": "SourcePathAscending",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(102)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Source path descending"
+					},
+					"Keys": [
+						{
+							"Key": "SourcePathDescending",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(102)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Source unknown; run Validate"
+					},
+					"Keys": [
+						{
+							"Key": "SourceUnknownRunValidate",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(668)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Stable key"
+					},
+					"Keys": [
+						{
+							"Key": "StableKey",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(110)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Start the import again"
+					},
+					"Keys": [
+						{
+							"Key": "StartTheImportAgain",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(53)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Static mesh placed"
+					},
+					"Keys": [
+						{
+							"Key": "StaticMeshPlaced",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(583)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Streaming and base texture dimensions or formats do not match"
+					},
+					"Keys": [
+						{
+							"Key": "StreamingAndBaseTextureDimensionsOrFormatsDoNot",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(182)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Tags"
+					},
+					"Keys": [
+						{
+							"Key": "Tags",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(62)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Target missing"
+					},
+					"Keys": [
+						{
+							"Key": "TargetMissing",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1189)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The UE main asset type does not match the import record"
+					},
+					"Keys": [
+						{
+							"Key": "TheUEMainAssetTypeDoesNotMatchThe",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(341)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The base layer specifies UV1, but the mesh only has UV0; the approximation uses UV0"
+					},
+					"Keys": [
+						{
+							"Key": "TheBaseLayerSpecifiesUV1ButTheMeshOnly",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(216)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The first pass does not preserve every game mip"
+					},
+					"Keys": [
+						{
+							"Key": "TheFirstPassDoesNotPreserveEveryGameMip",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(304)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The first pass only supports validated DD2 MESH240423143 / MDF40 / TEX760230703"
+					},
+					"Keys": [
+						{
+							"Key": "TheFirstPassOnlySupportsValidatedDD2MESH240423143MDF40",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(64)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The library package changed or the cache is corrupt"
+					},
+					"Keys": [
+						{
+							"Key": "TheLibraryPackageChangedOrTheCacheIsCorrupt",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/REAssetLibrary.cpp(60)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The masked material has no recognized alpha channel"
+					},
+					"Keys": [
+						{
+							"Key": "TheMaskedMaterialHasNoRecognizedAlphaChannel",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(286)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The original category was removed; returned to the library root"
+					},
+					"Keys": [
+						{
+							"Key": "TheOriginalCategoryWasRemovedReturnedToTheLibrary2",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(480)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The recorded UE main asset is missing"
+					},
+					"Keys": [
+						{
+							"Key": "TheRecordedUEMainAssetIsMissing",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(340)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The same texture is used for both color and linear data"
+					},
+					"Keys": [
+						{
+							"Key": "TheSameTextureIsUsedForBothColorAnd",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(125)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The specified file version is missing; other versions will not be used automatically"
+					},
+					"Keys": [
+						{
+							"Key": "TheSpecifiedFileVersionIsMissingOtherVersionsWill",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(89)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The target file is read-only"
+					},
+					"Keys": [
+						{
+							"Key": "TheTargetFileIsReadOnly",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(87)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The upstream game entry is missing or ambiguous; specify the library source"
+					},
+					"Keys": [
+						{
+							"Key": "TheUpstreamGameEntryIsMissingOrAmbiguousSpecify",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(58)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "This favorite folder is no longer in the library; remove it from Favorites"
+					},
+					"Keys": [
+						{
+							"Key": "ThisFavoriteFolderIsNoLongerInTheLibrary",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(486)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "This resource type is not supported in the first pass"
+					},
+					"Keys": [
+						{
+							"Key": "ThisResourceTypeIsNotSupportedInTheFirst",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(47)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Thumbnail Size"
+					},
+					"Keys": [
+						{
+							"Key": "ThumbnailSize",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(114)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Tiny"
+					},
+					"Keys": [
+						{
+							"Key": "Tiny",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(116)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Type"
+					},
+					"Keys": [
+						{
+							"Key": "Type",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(62)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Type not recorded"
+					},
+					"Keys": [
+						{
+							"Key": "TypeNotRecorded",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1189)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "UE failed to save the asset"
+					},
+					"Keys": [
+						{
+							"Key": "UEFailedToSaveTheAsset",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(255)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "UE import target"
+					},
+					"Keys": [
+						{
+							"Key": "UEImportTarget2",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(397)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "UE import target…"
+					},
+					"Keys": [
+						{
+							"Key": "UEImportTarget",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(134)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Unknown"
+					},
+					"Keys": [
+						{
+							"Key": "SizeUnknown",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryInstaller.cpp(143)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Unpack"
+					},
+					"Keys": [
+						{
+							"Key": "Unpack",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(856)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Unsupported base shading semantics: "
+					},
+					"Keys": [
+						{
+							"Key": "UnsupportedBaseShadingSemantics",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(265)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Update"
+					},
+					"Keys": [
+						{
+							"Key": "Update",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryInstaller.cpp(176)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Update status unknown: could not read the upstream directory; retry or browse the installed library"
+					},
+					"Keys": [
+						{
+							"Key": "UpdateStatusUnknownCouldNotReadTheUpstreamDirectory",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(134)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Upstream library metadata is missing fields or outside the supported range"
+					},
+					"Keys": [
+						{
+							"Key": "UpstreamLibraryMetadataIsMissingFieldsOrOutsideThe",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(41)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Use Add to install an existing .reassetlib package"
+					},
+					"Keys": [
+						{
+							"Key": "UseAddToInstallAnExistingReassetlibPackage",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.h(116)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Use original-path import or select a different target"
+					},
+					"Keys": [
+						{
+							"Key": "UseOriginalPathImportOrSelectADifferentTarget",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(74)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Use original-path mode or separate target folders"
+					},
+					"Keys": [
+						{
+							"Key": "UseOriginalPathModeOrSeparateTargetFolders",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(512)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Use the bottom-right library menu → Source to bind an extracted folder; choose the UE import target in Settings → Import options"
+					},
+					"Keys": [
+						{
+							"Key": "UseTheBottomRightLibraryMenuSourceToBind",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(30)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Using the highest complete mip; UE generates the remaining mips"
+					},
+					"Keys": [
+						{
+							"Key": "UsingTheHighestCompleteMipUEGeneratesTheRemaining",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(304)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Valid"
+					},
+					"Keys": [
+						{
+							"Key": "Valid",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1189)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Validate"
+					},
+					"Keys": [
+						{
+							"Key": "Validate",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(91)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Validate again (bypass cache)"
+					},
+					"Keys": [
+						{
+							"Key": "ValidateAgainBypassCache",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1157)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Validate sources, dependencies and import mappings for the selected assets"
+					},
+					"Keys": [
+						{
+							"Key": "ValidateSourcesDependenciesAndImportMappingsForTheSelected",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(32)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Validated"
+					},
+					"Keys": [
+						{
+							"Key": "OutcomeValidated",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1121)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Validation blocked"
+					},
+					"Keys": [
+						{
+							"Key": "ValidationBlocked",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(669)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Validation has warnings"
+					},
+					"Keys": [
+						{
+							"Key": "ValidationHasWarnings",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(669)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Validation passed (does not mean imported)"
+					},
+					"Keys": [
+						{
+							"Key": "ValidationPassedDoesNotMeanImported",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(669)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Validation results"
+					},
+					"Keys": [
+						{
+							"Key": "ValidationResults",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(114)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Verifying and installing the library package…"
+					},
+					"Keys": [
+						{
+							"Key": "VerifyingAndInstallingTheLibraryPackage",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(204)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "View and search"
+					},
+					"Keys": [
+						{
+							"Key": "ViewAndSearch",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(113)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "View latest task"
+					},
+					"Keys": [
+						{
+							"Key": "ViewLatestTask",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1164)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "View validation / dependency results"
+					},
+					"Keys": [
+						{
+							"Key": "ViewValidationDependencyResults",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1163)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Wait for the library to finish loading"
+					},
+					"Keys": [
+						{
+							"Key": "WaitForTheLibraryToFinishLoading",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(27)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Wrong type"
+					},
+					"Keys": [
+						{
+							"Key": "WrongType",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1189)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "X Large"
+					},
+					"Keys": [
+						{
+							"Key": "XLarge",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(116)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "for more information"
+					},
+					"Keys": [
+						{
+							"Key": "ForMoreInformation",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(153)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "{0} RE assets"
+					},
+					"Keys": [
+						{
+							"Key": "DragAssetCount",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Integration/REContentBrowserDrop.cpp(21)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "{0} import locations · {1} problems"
+					},
+					"Keys": [
+						{
+							"Key": "ImportLocationCount",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(81)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "{0} items · {1} selected   {2}"
+					},
+					"Keys": [
+						{
+							"Key": "ItemCountSummary",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(317)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "{0} messages; see the context menu for the full list\n"
+					},
+					"Keys": [
+						{
+							"Key": "IssueCount",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(114)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "{0} recorded; use “View validation / dependency results” for the full list"
+					},
+					"Keys": [
+						{
+							"Key": "DependencyCount",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(118)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "{0} · {1} browsable entries · loaded in {2} s{3}"
+					},
+					"Keys": [
+						{
+							"Key": "LibraryLoadSummary",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(476)"
+						}
+					]
+				}
+			]
+		}
+	]
+}

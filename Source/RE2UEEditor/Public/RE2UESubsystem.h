@@ -8,30 +8,41 @@ struct FRE2UEService;
 UCLASS()
 class RE2UEEDITOR_API URE2UESubsystem : public UEditorSubsystem
 {
-    GENERATED_BODY()
+	GENERATED_BODY()
+
 public:
-    URE2UESubsystem();
-    virtual ~URE2UESubsystem() override;
-    virtual void Initialize(FSubsystemCollectionBase& Collection) override;
-    virtual void Deinitialize() override;
-    UFUNCTION(BlueprintCallable,Category="RE2UE") bool SetBinding(const FRESourceBinding& Binding,FString& Error);
-    UFUNCTION(BlueprintCallable,Category="RE2UE") FRESourceBinding GetBinding(const FString& BindingId) const;
-    UFUNCTION(BlueprintCallable,Category="RE2UE") FString StartValidate(const FREOperationRequest& Request);
-    UFUNCTION(BlueprintCallable,Category="RE2UE") FString StartImport(const FREOperationRequest& Request);
-    UFUNCTION(BlueprintCallable,Category="RE2UE") FRETaskResult GetTask(const FString& TaskId) const;
-    UFUNCTION(BlueprintCallable,Category="RE2UE") bool CancelTask(const FString& TaskId);
-    UFUNCTION(BlueprintCallable,Category="RE2UE") FREItemResult GetEntryStatus(const FString& BindingId,const FString& AssetKey) const;
-    UFUNCTION(BlueprintCallable,Category="RE2UE") TArray<FString> GetMappings(const FString& AssetKey) const;
-    UFUNCTION(BlueprintCallable,Category="RE2UE") TArray<FREImportMapping> GetMappingDetails(const FString& AssetKey) const;
-    DECLARE_MULTICAST_DELEGATE(FOnResultsChanged);
-    FOnResultsChanged OnResultsChanged;
-    void RegisterLibrary(TSharedPtr<FREAssetLibrary> Library);
-    TSet<FString> GetKnownAvailableKeys(const FString& BindingId) const;
-    void InvalidateLibrary(const FString& LibraryId);
-    void SetOverridePreference(bool bEnabled);
-    bool GetOverridePreference() const;
+	URE2UESubsystem();
+	virtual ~URE2UESubsystem() override;
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void Deinitialize() override;
+	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	bool SetBinding(const FRESourceBinding& Binding, FString& Error);
+	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	FRESourceBinding GetBinding(const FString& BindingId) const;
+	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	FString StartValidate(const FREOperationRequest& Request);
+	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	FString StartImport(const FREOperationRequest& Request);
+	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	FRETaskResult GetTask(const FString& TaskId) const;
+	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	bool CancelTask(const FString& TaskId);
+	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	FREItemResult GetEntryStatus(const FString& BindingId, const FString& AssetKey) const;
+	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	TArray<FString> GetMappings(const FString& AssetKey) const;
+	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	TArray<FREImportMapping> GetMappingDetails(const FString& AssetKey) const;
+	DECLARE_MULTICAST_DELEGATE(FOnResultsChanged);
+	FOnResultsChanged OnResultsChanged;
+	void RegisterLibrary(TSharedPtr<FREAssetLibrary> Library);
+	TSet<FString> GetKnownAvailableKeys(const FString& BindingId) const;
+	void InvalidateLibrary(const FString& LibraryId);
+	void SetOverridePreference(bool bEnabled);
+	bool GetOverridePreference() const;
+
 private:
-    TUniquePtr<FRE2UEService> Service;
-    FString Start(const FREOperationRequest& Request,bool bImport);
-    bool Tick(float Delta);
+	TUniquePtr<FRE2UEService> Service;
+	FString Start(const FREOperationRequest& Request, bool bImport);
+	bool Tick(float Delta);
 };

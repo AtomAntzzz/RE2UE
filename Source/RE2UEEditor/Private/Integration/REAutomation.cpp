@@ -18,7 +18,7 @@ void FREAutomation::Register()
         Commands.Add(IConsoleManager::Get().RegisterConsoleCommand(bImport?TEXT("RE2UE.Import"):TEXT("RE2UE.Validate"),TEXT("<RequestJsonPath>: submit an explicit RE2UE request"),
             FConsoleCommandWithArgsDelegate::CreateLambda([bImport](const TArray<FString>& Args)
         {
-            FRETaskResult Invalid; Invalid.State=ERETaskState::InvalidRequest; Invalid.Message=TEXT("InvalidRequest: 需要有效请求 JSON 文件和显式字段 LibraryId / BindingId / AssetKeys；导入还需 Mode / 目标 / bReplaceExisting");
+            FRETaskResult Invalid; Invalid.State=ERETaskState::InvalidRequest; Invalid.Message=NSLOCTEXT("RE2UE", "InvalidRequestAValidRequestJSONFileAndExplicitLibraryId", "InvalidRequest: a valid request JSON file and explicit LibraryId / BindingId / AssetKeys are required; import also requires Mode / target / bReplaceExisting").ToString();
             if(Args.Num()!=1) { PrintTask(Invalid); return; }
             FString Text; TSharedPtr<FJsonObject> Json; FREOperationRequest Request;
             if(!FFileHelper::LoadFileToString(Text,*Args[0]) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Json)) { PrintTask(Invalid); return; }

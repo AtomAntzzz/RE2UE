@@ -1,6 +1,7 @@
 #include "Misc/AutomationTest.h"
 #include "HAL/PlatformMisc.h"
 #include "Library/RELibraryIO.h"
+#include "Library/RELibraryDownload.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/SkeletalMesh.h"
 #include "TextureFormatManager.h"
@@ -33,6 +34,58 @@ bool FREWhitelistSchemaTest::RunTest(const FString&)
         else TestTrue(TEXT("Boundary error identifies whitelist"),Error.Contains(TEXT("fileTypeWhiteList")));
     }
     IFileManager::Get().Delete(*Path);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRERepeatedCatalogTest,"RE2UE.Library.RepeatedCatalogRows",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FRERepeatedCatalogTest::RunTest(const FString&)
+{
+    FREAssetLibrary Library; Library.Id=Library.Game=TEXT("MHWILDS"); Library.FileTypeWhiteList={TEXT("chain2")};
+    FString Error;
+    const FString Header=TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\n");
+    // The first duplicate in the published MHWILDS catalog, plus a visible type and distinct variants.
+    const FString Hidden=TEXT("Ace/Data/CCS/CCSPassThrough.csdf\tCCSPassThrough.csdf\tCSDF Files\tCCSPassThrough.csdf\t\t\n");
+    const FString Visible=TEXT("character/test.chain2\tTest\tCharacters\ttag\t\t\n");
+    const FString Variants=TEXT("character/test.chain2\tPlatform\tCharacters\ttag\tstm\t\ncharacter/test.chain2\tLanguage\tCharacters\ttag\t\teng\n");
+    if(!TestTrue(TEXT("Identical upstream rows do not block the library"),Library.ParseCatalog(Header+Hidden+Hidden+Visible+Visible+Variants,Error)))
+    { AddInfo(Error); return false; }
+    TestEqual(TEXT("One entry per stable key"),Library.Entries.Num(),4);
+    TestEqual(TEXT("Visible repeats collapse; variants remain"),Library.BrowseEntries.Num(),3);
+    TestEqual(TEXT("Lookup agrees with entries"),Library.ByKey.Num(),4);
+    TestEqual(TEXT("Duplicate categories do not create extra directories"),Library.Directories.Num(),1);
+    const FString Cache=FPaths::ProjectSavedDir()/TEXT("RE2UE/Tests/RepeatedCatalog.index");
+    TestTrue(TEXT("Write deduplicated cache"),Library.SaveCache(Cache));
+    FREAssetLibrary Cached; Cached.Id=Library.Id;
+    TestTrue(TEXT("Read deduplicated cache"),Cached.ReadCache(Cache));
+    TestEqual(TEXT("Cache retains unique rows and variants"),Cached.Entries.Num(),4);
+    IFileManager::Get().Delete(*Cache);
+    for(const FString& Conflict:{Visible.Replace(TEXT("Test"),TEXT("Other"),ESearchCase::CaseSensitive),Visible.Replace(TEXT("Characters"),TEXT("Other")),Visible.Replace(TEXT("tag"),TEXT("other")),Visible.Replace(TEXT("character/"),TEXT("Character/"))})
+    {
+        Error.Reset();
+        TestFalse(TEXT("Different content under the same key is still rejected"),Library.ParseCatalog(Header+Visible+Conflict,Error));
+        TestTrue(TEXT("Conflict identifies the duplicate key"),Error.Contains(TEXT("Duplicate catalog entry: MHWILDS|MHWILDS|character/test.chain2")));
+    }
+    const FString Package=FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_REPEATED_PACKAGE"));
+    if(!Package.IsEmpty())
+    {
+        // Optional integration fixture: the published 2026-04-07 MHWILDS package.
+        FRELibraryCard Card; Card.Id=Card.Game=TEXT("MHWILDS"); Card.Size=336038214; Card.CRC=3113742214u;
+        const FString Installed=FPaths::ProjectSavedDir()/TEXT("RE2UE/Tests/MHWILDS.reassetlib");
+        Error=FRELibraryDownload::InstallDownloaded(Package,Installed,Card);
+        if(!TestTrue(TEXT("Install full MHWILDS after size and CRC verification: ")+Error,Error.IsEmpty())) return false;
+        FREAssetLibrary Reopened;
+        if(!TestTrue(TEXT("Reopen installed MHWILDS"),Reopened.Load(Installed,Card.Id,Error))) return false;
+        TestEqual(TEXT("All unique metadata retained"),Reopened.Entries.Num(),280817);
+        TestEqual(TEXT("Unique whitelisted assets"),Reopened.BrowseEntries.Num(),11739);
+        TestTrue(TEXT("Save full MHWILDS cache"),Reopened.SaveCache(Installed+TEXT(".index")));
+        FREAssetLibrary Hot; Hot.Id=Card.Id; Hot.PackagePath=Installed;
+        TestTrue(TEXT("Reopen full MHWILDS cache"),Hot.ReadCache(Installed+TEXT(".index")));
+        TestEqual(TEXT("Cache retains all unique metadata"),Hot.Entries.Num(),Reopened.Entries.Num());
+        TestEqual(TEXT("Cache retains browse set"),Hot.BrowseEntries.Num(),Reopened.BrowseEntries.Num());
+        IFileManager::Get().Delete(*(Installed+TEXT(".index")));
+        IFileManager::Get().Delete(*Installed);
+        AddInfo(TEXT("Full MHWILDS fixture: CRC verified; installed/reopened/cached; 280817 unique entries, 11739 browsable assets."));
+    }
     return true;
 }
 
@@ -185,7 +238,7 @@ bool FRECatalogBoundaryTest::RunTest(const FString&)
     Q.bRecursive = true; Q.Search = TEXT("d/hide"); TestEqual(TEXT("Path search respects whitelist"), Library.Query(Q).Num(), 0);
     FRELibraryWork Work; Work.bCancel = true;
     Error.Reset(); TestFalse(TEXT("Index reading can be cancelled"), Library.ParseCatalog(Catalog, Error, &Work));
-    TestTrue(TEXT("Cancellation has a reason"), Error.Contains(TEXT("取消")));
+    TestTrue(TEXT("Cancellation has a reason"), Error == NSLOCTEXT("RE2UE", "OperationCancelledTheOriginalLibraryWasPreserved", "Operation cancelled; the original library was preserved").ToString());
     return true;
 }
 

@@ -10,7 +10,7 @@ $env:RE2UE_TEST_REFERENCE = Join-Path $repo '.superpowers/reference'
 $report = Join-Path $repo 'Saved/Tests'
 $resultFile = Join-Path $report 'index.json'
 if (Test-Path -LiteralPath $resultFile) { Remove-Item -LiteralPath $resultFile }
-& (Join-Path $cfg.engine_root 'Binaries/Win64/UnrealEditor-Cmd.exe') (Join-Path $cfg.project_root ($cfg.project_name + '.uproject')) /Engine/Maps/Entry -unattended -nop4 -nosplash -NullRHI ("-ExecCmds=Automation RunTests $Filter") '-TestExit=Automation Test Queue Empty' ('-ReportExportPath=' + $report) -stdout -FullStdOutLogOutput
+& (Join-Path $cfg.engine_root 'Binaries/Win64/UnrealEditor-Cmd.exe') (Join-Path $cfg.project_root ($cfg.project_name + '.uproject')) /Engine/Maps/Entry -unattended -nop4 -SCCProvider=None -nosplash -NullRHI ("-ExecCmds=Automation RunTests $Filter") '-TestExit=Automation Test Queue Empty' ('-ReportExportPath=' + $report) -stdout -FullStdOutLogOutput
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if (!(Test-Path -LiteralPath $resultFile)) { throw 'Automation report missing' }
 $result = Get-Content -LiteralPath $resultFile -Raw | ConvertFrom-Json

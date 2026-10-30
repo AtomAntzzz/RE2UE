@@ -4,8 +4,9 @@ class UStaticMesh;
 class USkeletalMesh;
 class USkeleton;
 class UMaterialInterface;
+
 namespace RE2UE
 {
-bool BuildStatic(UStaticMesh* Asset, const FREMesh& Mesh, const TArray<UMaterialInterface*>& Materials, const FString& Source, FString& Error);
-bool BuildSkeletal(USkeletalMesh* Asset, USkeleton* Skeleton, const FREMesh& Mesh, const TArray<UMaterialInterface*>& Materials, const FString& Source, FString& Error, bool bUpdateSkeleton = true);
+	bool BuildStatic(UStaticMesh* Asset, const FREMesh& Mesh, const TArray<UMaterialInterface*>& Materials, const FString& Source, FString& Error);
+	bool BuildSkeletal(USkeletalMesh* Asset, USkeleton* Skeleton, const FREMesh& Mesh, const TArray<UMaterialInterface*>& Materials, const FString& Source, FString& Error, bool bUpdateSkeleton = true);
 }

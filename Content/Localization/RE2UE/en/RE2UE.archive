@@ -1,0 +1,2657 @@
+﻿{
+	"FormatVersion": 2,
+	"Namespace": "",
+	"Subnamespaces": [
+		{
+			"Namespace": "RE2UE",
+			"Children": [
+				{
+					"Source": {
+						"Text": "\n\nLibrary packages contain indexes and thumbnails. Models and textures come from the bound extracted folder."
+					},
+					"Translation": {
+						"Text": "\n\nLibrary packages contain indexes and thumbnails. Models and textures come from the bound extracted folder."
+					},
+					"Key": "NNLibraryPackagesContainIndexesAndThumbnailsModelsAnd"
+				},
+				{
+					"Source": {
+						"Text": "\nGame / revision: "
+					},
+					"Translation": {
+						"Text": "\nGame / revision: "
+					},
+					"Key": "NGameRevision"
+				},
+				{
+					"Source": {
+						"Text": "\nImport target missing: "
+					},
+					"Translation": {
+						"Text": "\nImport target missing: "
+					},
+					"Key": "NImportTargetMissing"
+				},
+				{
+					"Source": {
+						"Text": "\nImport target type mismatch: "
+					},
+					"Translation": {
+						"Text": "\nImport target type mismatch: "
+					},
+					"Key": "NImportTargetTypeMismatch"
+				},
+				{
+					"Source": {
+						"Text": "\nNext step: "
+					},
+					"Translation": {
+						"Text": "\nNext step: "
+					},
+					"Key": "NNextStep"
+				},
+				{
+					"Source": {
+						"Text": "\nReimport required: "
+					},
+					"Translation": {
+						"Text": "\nReimport required: "
+					},
+					"Key": "NReimportRequired"
+				},
+				{
+					"Source": {
+						"Text": "\nSource at import: "
+					},
+					"Translation": {
+						"Text": "\nSource at import: "
+					},
+					"Key": "NSourceAtImport"
+				},
+				{
+					"Source": {
+						"Text": " is missing BaseDielectricMap or a supported normal slot"
+					},
+					"Translation": {
+						"Text": " is missing BaseDielectricMap or a supported normal slot"
+					},
+					"Key": "IsMissingBaseDielectricMapOrASupportedNormalSlot"
+				},
+				{
+					"Source": {
+						"Text": " · Index rebuilt from the local package: "
+					},
+					"Translation": {
+						"Text": " · Index rebuilt from the local package: "
+					},
+					"Key": "IndexRebuiltFromTheLocalPackage"
+				},
+				{
+					"Source": {
+						"Text": " · Missing or wrong type"
+					},
+					"Translation": {
+						"Text": " · Missing or wrong type"
+					},
+					"Key": "MissingOrWrongType"
+				},
+				{
+					"Source": {
+						"Text": " · Override disabled"
+					},
+					"Translation": {
+						"Text": " · Override disabled"
+					},
+					"Key": "OverrideDisabled"
+				},
+				{
+					"Source": {
+						"Text": " · Override enabled"
+					},
+					"Translation": {
+						"Text": " · Override enabled"
+					},
+					"Key": "OverrideEnabled"
+				},
+				{
+					"Source": {
+						"Text": " · Reimport required"
+					},
+					"Translation": {
+						"Text": " · Reimport required"
+					},
+					"Key": "ReimportRequired"
+				},
+				{
+					"Source": {
+						"Text": " · The previous category was removed; returned to the library root"
+					},
+					"Translation": {
+						"Text": " · The previous category was removed; returned to the library root"
+					},
+					"Key": "CategoryRemovedSuffix"
+				},
+				{
+					"Source": {
+						"Text": ": not reproduced in the first pass: "
+					},
+					"Translation": {
+						"Text": ": not reproduced in the first pass: "
+					},
+					"Key": "NotReproducedInTheFirstPass"
+				},
+				{
+					"Source": {
+						"Text": "; a previous overwrite did not finish successfully; reimport is required"
+					},
+					"Translation": {
+						"Text": "; a previous overwrite did not finish successfully; reimport is required"
+					},
+					"Key": "APreviousOverwriteDidNotFinishSuccessfullyReimportIs"
+				},
+				{
+					"Source": {
+						"Text": "; failed to save the task report"
+					},
+					"Translation": {
+						"Text": "; failed to save the task report"
+					},
+					"Key": "FailedToSaveTheTaskReport"
+				},
+				{
+					"Source": {
+						"Text": "; failed to save validation or mapping records"
+					},
+					"Translation": {
+						"Text": "; failed to save validation or mapping records"
+					},
+					"Key": "FailedToSaveValidationOrMappingRecords"
+				},
+				{
+					"Source": {
+						"Text": "A different asset type already exists at the target"
+					},
+					"Translation": {
+						"Text": "A different asset type already exists at the target"
+					},
+					"Key": "ADifferentAssetTypeAlreadyExistsAtTheTarget"
+				},
+				{
+					"Source": {
+						"Text": "A material reused during preparation was removed"
+					},
+					"Translation": {
+						"Text": "A material reused during preparation was removed"
+					},
+					"Key": "AMaterialReusedDuringPreparationWasRemoved"
+				},
+				{
+					"Source": {
+						"Text": "A plugin parent material is missing"
+					},
+					"Translation": {
+						"Text": "A plugin parent material is missing"
+					},
+					"Key": "APluginParentMaterialIsMissing"
+				},
+				{
+					"Source": {
+						"Text": "A required file with the specified version is missing"
+					},
+					"Translation": {
+						"Text": "A required file with the specified version is missing"
+					},
+					"Key": "ARequiredFileWithTheSpecifiedVersionIsMissing"
+				},
+				{
+					"Source": {
+						"Text": "A task is already running; wait or cancel before running again"
+					},
+					"Translation": {
+						"Text": "A task is already running; wait or cancel before running again"
+					},
+					"Key": "ATaskIsAlreadyRunningWaitOrCancelBefore"
+				},
+				{
+					"Source": {
+						"Text": "A task is running; wait or cancel before running again"
+					},
+					"Translation": {
+						"Text": "A task is running; wait or cancel before running again"
+					},
+					"Key": "ATaskIsRunningWaitOrCancelBeforeRunning"
+				},
+				{
+					"Source": {
+						"Text": "A texture reused during preparation was removed"
+					},
+					"Translation": {
+						"Text": "A texture reused during preparation was removed"
+					},
+					"Key": "ATextureReusedDuringPreparationWasRemoved"
+				},
+				{
+					"Source": {
+						"Text": "Add"
+					},
+					"Translation": {
+						"Text": "Add"
+					},
+					"Key": "Add"
+				},
+				{
+					"Source": {
+						"Text": "Add RE Asset Libraries"
+					},
+					"Translation": {
+						"Text": "Add RE Asset Libraries"
+					},
+					"Key": "AddREAssetLibraries"
+				},
+				{
+					"Source": {
+						"Text": "Add to Favorites"
+					},
+					"Translation": {
+						"Text": "Add to Favorites"
+					},
+					"Key": "AddToFavorites"
+				},
+				{
+					"Source": {
+						"Text": "An explicit import target under /Game is required"
+					},
+					"Translation": {
+						"Text": "An explicit import target under /Game is required"
+					},
+					"Key": "AnExplicitImportTargetUnderGameIsRequired"
+				},
+				{
+					"Source": {
+						"Text": "Asset retained; the target level changed, so placement was skipped"
+					},
+					"Translation": {
+						"Text": "Asset retained; the target level changed, so placement was skipped"
+					},
+					"Key": "AssetRetainedTheTargetLevelChangedSoPlacementWas"
+				},
+				{
+					"Source": {
+						"Text": "Asset retained; this resource cannot be placed or Actor creation failed"
+					},
+					"Translation": {
+						"Text": "Asset retained; this resource cannot be placed or Actor creation failed"
+					},
+					"Key": "AssetRetainedThisResourceCannotBePlacedOrActor"
+				},
+				{
+					"Source": {
+						"Text": "Available"
+					},
+					"Translation": {
+						"Text": "Available"
+					},
+					"Key": "Available"
+				},
+				{
+					"Source": {
+						"Text": "Bind an existing extracted folder"
+					},
+					"Translation": {
+						"Text": "Bind an existing extracted folder"
+					},
+					"Key": "BindAnExistingExtractedFolder"
+				},
+				{
+					"Source": {
+						"Text": "Bind existing extracted folder"
+					},
+					"Translation": {
+						"Text": "Bind existing extracted folder"
+					},
+					"Key": "BindExistingExtractedFolder"
+				},
+				{
+					"Source": {
+						"Text": "Bind existing extracted folder — "
+					},
+					"Translation": {
+						"Text": "Bind existing extracted folder — "
+					},
+					"Key": "BindExistingExtractedFolder2"
+				},
+				{
+					"Source": {
+						"Text": "Bind existing extracted folder…"
+					},
+					"Translation": {
+						"Text": "Bind existing extracted folder…"
+					},
+					"Key": "BindExistingExtractedFolder3"
+				},
+				{
+					"Source": {
+						"Text": "Both static and skeletal main asset targets exist"
+					},
+					"Translation": {
+						"Text": "Both static and skeletal main asset targets exist"
+					},
+					"Key": "BothStaticAndSkeletalMainAssetTargetsExist"
+				},
+				{
+					"Source": {
+						"Text": "Browse "
+					},
+					"Translation": {
+						"Text": "Browse "
+					},
+					"Key": "Browse"
+				},
+				{
+					"Source": {
+						"Text": "Browse and import RE assets"
+					},
+					"Translation": {
+						"Text": "Browse and import RE assets"
+					},
+					"Key": "BrowseAndImportREAssets"
+				},
+				{
+					"Source": {
+						"Text": "Building index"
+					},
+					"Translation": {
+						"Text": "Building index"
+					},
+					"Key": "BuildingIndex"
+				},
+				{
+					"Source": {
+						"Text": "Cache is corrupt"
+					},
+					"Translation": {
+						"Text": "Cache is corrupt"
+					},
+					"Key": "CacheIsCorrupt"
+				},
+				{
+					"Source": {
+						"Text": "Cache is missing or unreadable"
+					},
+					"Translation": {
+						"Text": "Cache is missing or unreadable"
+					},
+					"Key": "CacheIsMissingOrUnreadable"
+				},
+				{
+					"Source": {
+						"Text": "Cache version mismatch"
+					},
+					"Translation": {
+						"Text": "Cache version mismatch"
+					},
+					"Key": "CacheVersionMismatch"
+				},
+				{
+					"Source": {
+						"Text": "Cancel"
+					},
+					"Translation": {
+						"Text": "Cancel"
+					},
+					"Key": "Cancel"
+				},
+				{
+					"Source": {
+						"Text": "Cancel loading"
+					},
+					"Translation": {
+						"Text": "Cancel loading"
+					},
+					"Key": "CancelLoading"
+				},
+				{
+					"Source": {
+						"Text": "Cancel remaining items"
+					},
+					"Translation": {
+						"Text": "Cancel remaining items"
+					},
+					"Key": "CancelRemainingItems"
+				},
+				{
+					"Source": {
+						"Text": "Cancelled"
+					},
+					"Translation": {
+						"Text": "Cancelled"
+					},
+					"Key": "Cancelled"
+				},
+				{
+					"Source": {
+						"Text": "Cancelled"
+					},
+					"Translation": {
+						"Text": "Cancelled"
+					},
+					"Key": "OutcomeCancelled"
+				},
+				{
+					"Source": {
+						"Text": "Cancelling download…"
+					},
+					"Translation": {
+						"Text": "Cancelling download…"
+					},
+					"Key": "CancellingDownload"
+				},
+				{
+					"Source": {
+						"Text": "Cancelling; main assets already being saved will finish first"
+					},
+					"Translation": {
+						"Text": "Cancelling; main assets already being saved will finish first"
+					},
+					"Key": "CancellingMainAssetsAlreadyBeingSavedWillFinishFirst"
+				},
+				{
+					"Source": {
+						"Text": "Category"
+					},
+					"Translation": {
+						"Text": "Category"
+					},
+					"Key": "Category"
+				},
+				{
+					"Source": {
+						"Text": "Check for leftover assets"
+					},
+					"Translation": {
+						"Text": "Check for leftover assets"
+					},
+					"Key": "CheckForLeftoverAssets"
+				},
+				{
+					"Source": {
+						"Text": "Check for updates again"
+					},
+					"Translation": {
+						"Text": "Check for updates again"
+					},
+					"Key": "CheckForUpdatesAgain"
+				},
+				{
+					"Source": {
+						"Text": "Check out the file or select a writable folder"
+					},
+					"Translation": {
+						"Text": "Check out the file or select a writable folder"
+					},
+					"Key": "CheckOutTheFileOrSelectAWritableFolder"
+				},
+				{
+					"Source": {
+						"Text": "Clear all filters"
+					},
+					"Translation": {
+						"Text": "Clear all filters"
+					},
+					"Key": "ClearAllFilters"
+				},
+				{
+					"Source": {
+						"Text": "Close"
+					},
+					"Translation": {
+						"Text": "Close"
+					},
+					"Key": "Close"
+				},
+				{
+					"Source": {
+						"Text": "Completed"
+					},
+					"Translation": {
+						"Text": "Completed"
+					},
+					"Key": "Completed"
+				},
+				{
+					"Source": {
+						"Text": "Confirm the target and reimport; source validation does not clear incomplete overwrite warnings"
+					},
+					"Translation": {
+						"Text": "Confirm the target and reimport; source validation does not clear incomplete overwrite warnings"
+					},
+					"Key": "ConfirmTheTargetAndReimportSourceValidationDoesNot"
+				},
+				{
+					"Source": {
+						"Text": "Copying library package"
+					},
+					"Translation": {
+						"Text": "Copying library package"
+					},
+					"Key": "CopyingLibraryPackage"
+				},
+				{
+					"Source": {
+						"Text": "Could not copy the library package"
+					},
+					"Translation": {
+						"Text": "Could not copy the library package"
+					},
+					"Key": "CouldNotCopyTheLibraryPackage"
+				},
+				{
+					"Source": {
+						"Text": "Could not create the temporary download file"
+					},
+					"Translation": {
+						"Text": "Could not create the temporary download file"
+					},
+					"Key": "CouldNotCreateTheTemporaryDownloadFile"
+				},
+				{
+					"Source": {
+						"Text": "Could not read the source file"
+					},
+					"Translation": {
+						"Text": "Could not read the source file"
+					},
+					"Key": "CouldNotReadTheSourceFile"
+				},
+				{
+					"Source": {
+						"Text": "Could not save the binding; check configuration folder permissions"
+					},
+					"Translation": {
+						"Text": "Could not save the binding; check configuration folder permissions"
+					},
+					"Key": "CouldNotSaveTheBindingCheckConfigurationFolderPermissions"
+				},
+				{
+					"Source": {
+						"Text": "Could not start the HTTP request"
+					},
+					"Translation": {
+						"Text": "Could not start the HTTP request"
+					},
+					"Key": "CouldNotStartTheHTTPRequest"
+				},
+				{
+					"Source": {
+						"Text": "Could not start the download"
+					},
+					"Translation": {
+						"Text": "Could not start the download"
+					},
+					"Key": "CouldNotStartTheDownload"
+				},
+				{
+					"Source": {
+						"Text": "Create a library (deferred)"
+					},
+					"Translation": {
+						"Text": "Create a library (deferred)"
+					},
+					"Key": "CreateALibraryDeferred"
+				},
+				{
+					"Source": {
+						"Text": "Creating and saving assets"
+					},
+					"Translation": {
+						"Text": "Creating and saving assets"
+					},
+					"Key": "CreatingAndSavingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Current source: "
+					},
+					"Translation": {
+						"Text": "Current source: "
+					},
+					"Key": "CurrentSource"
+				},
+				{
+					"Source": {
+						"Text": "DD2BasicV1 reproduces basic PBR; Dirt, Detail, dynamic effects and special shading are incomplete"
+					},
+					"Translation": {
+						"Text": "DD2BasicV1 reproduces basic PBR; Dirt, Detail, dynamic effects and special shading are incomplete"
+					},
+					"Key": "DD2BasicV1ReproducesBasicPBRDirtDetailDynamicEffectsAnd"
+				},
+				{
+					"Source": {
+						"Text": "Default language"
+					},
+					"Translation": {
+						"Text": "Default language"
+					},
+					"Key": "DefaultLanguage"
+				},
+				{
+					"Source": {
+						"Text": "Default variant"
+					},
+					"Translation": {
+						"Text": "Default variant"
+					},
+					"Key": "DefaultVariant"
+				},
+				{
+					"Source": {
+						"Text": "Dependencies"
+					},
+					"Translation": {
+						"Text": "Dependencies"
+					},
+					"Key": "Dependencies"
+				},
+				{
+					"Source": {
+						"Text": "Different sources in this batch map to the same target"
+					},
+					"Translation": {
+						"Text": "Different sources in this batch map to the same target"
+					},
+					"Key": "DifferentSourcesInThisBatchMapToTheSame"
+				},
+				{
+					"Source": {
+						"Text": "Different sources map to the same target"
+					},
+					"Translation": {
+						"Text": "Different sources map to the same target"
+					},
+					"Key": "DifferentSourcesMapToTheSameTarget"
+				},
+				{
+					"Source": {
+						"Text": "Download"
+					},
+					"Translation": {
+						"Text": "Download"
+					},
+					"Key": "Download"
+				},
+				{
+					"Source": {
+						"Text": "Download RE Asset libraries"
+					},
+					"Translation": {
+						"Text": "Download RE Asset libraries"
+					},
+					"Key": "DownloadREAssetLibraries"
+				},
+				{
+					"Source": {
+						"Text": "Download cancelled; the old library was preserved"
+					},
+					"Translation": {
+						"Text": "Download cancelled; the old library was preserved"
+					},
+					"Key": "DownloadCancelledTheOldLibraryWasPreserved"
+				},
+				{
+					"Source": {
+						"Text": "Download failed or returned a confirmation/permission page; retry or install a local package"
+					},
+					"Translation": {
+						"Text": "Download failed or returned a confirmation/permission page; retry or install a local package"
+					},
+					"Key": "DownloadFailedOrReturnedAConfirmationPermissionPageRetry"
+				},
+				{
+					"Source": {
+						"Text": "Download size: {0}\nUnpacked library size: {1}"
+					},
+					"Translation": {
+						"Text": "Download size: {0}\nUnpacked library size: {1}"
+					},
+					"Key": "LibraryPackageSizes"
+				},
+				{
+					"Source": {
+						"Text": "Downloading "
+					},
+					"Translation": {
+						"Text": "Downloading "
+					},
+					"Key": "Downloading"
+				},
+				{
+					"Source": {
+						"Text": "Enable Override to update existing assets"
+					},
+					"Translation": {
+						"Text": "Enable Override to update existing assets"
+					},
+					"Key": "EnableOverrideToUpdateExistingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Entry key is missing or duplicated: "
+					},
+					"Translation": {
+						"Text": "Entry key is missing or duplicated: "
+					},
+					"Key": "EntryKeyIsMissingOrDuplicated"
+				},
+				{
+					"Source": {
+						"Text": "Existing objects were modified and may be unsaved or partially saved; changes were not rolled back"
+					},
+					"Translation": {
+						"Text": "Existing objects were modified and may be unsaved or partially saved; changes were not rolled back"
+					},
+					"Key": "ExistingObjectsWereModifiedAndMayBeUnsavedOr"
+				},
+				{
+					"Source": {
+						"Text": "Extracted root folder"
+					},
+					"Translation": {
+						"Text": "Extracted root folder"
+					},
+					"Key": "ExtractedRootFolder"
+				},
+				{
+					"Source": {
+						"Text": "Failed"
+					},
+					"Translation": {
+						"Text": "Failed"
+					},
+					"Key": "OutcomeFailed"
+				},
+				{
+					"Source": {
+						"Text": "Favorites"
+					},
+					"Translation": {
+						"Text": "Favorites"
+					},
+					"Key": "Favorites"
+				},
+				{
+					"Source": {
+						"Text": "Filters"
+					},
+					"Translation": {
+						"Text": "Filters"
+					},
+					"Key": "Filters"
+				},
+				{
+					"Source": {
+						"Text": "Filters"
+					},
+					"Translation": {
+						"Text": "Filters"
+					},
+					"Key": "Filters2"
+				},
+				{
+					"Source": {
+						"Text": "Find in Content Browser"
+					},
+					"Translation": {
+						"Text": "Find in Content Browser"
+					},
+					"Key": "FindInContentBrowser"
+				},
+				{
+					"Source": {
+						"Text": "Finishing installation; cancellation is temporarily unavailable"
+					},
+					"Translation": {
+						"Text": "Finishing installation; cancellation is temporarily unavailable"
+					},
+					"Key": "FinishingInstallationCancellationIsTemporarilyUnavailable"
+				},
+				{
+					"Source": {
+						"Text": "Fix the issues and reimport; see the affected object list"
+					},
+					"Translation": {
+						"Text": "Fix the issues and reimport; see the affected object list"
+					},
+					"Key": "FixTheIssuesAndReimportSeeTheAffectedObject"
+				},
+				{
+					"Source": {
+						"Text": "Fix the source or binding, then validate again"
+					},
+					"Translation": {
+						"Text": "Fix the source or binding, then validate again"
+					},
+					"Key": "FixTheSourceOrBindingThenValidateAgain"
+				},
+				{
+					"Source": {
+						"Text": "Flat Import"
+					},
+					"Translation": {
+						"Text": "Flat Import"
+					},
+					"Key": "FlatImport"
+				},
+				{
+					"Source": {
+						"Text": "Flat Import asks for a separate UE target folder.\n"
+					},
+					"Translation": {
+						"Text": "Flat Import asks for a separate UE target folder.\n"
+					},
+					"Key": "FlatImportAsksForASeparateUETargetFolder"
+				},
+				{
+					"Source": {
+						"Text": "Flat Import → {0}"
+					},
+					"Translation": {
+						"Text": "Flat Import → {0}"
+					},
+					"Key": "FlatDropTarget"
+				},
+				{
+					"Source": {
+						"Text": "Flat → "
+					},
+					"Translation": {
+						"Text": "Flat → "
+					},
+					"Key": "FlatTargetPrefix"
+				},
+				{
+					"Source": {
+						"Text": "Found · "
+					},
+					"Translation": {
+						"Text": "Found · "
+					},
+					"Key": "Found"
+				},
+				{
+					"Source": {
+						"Text": "Full setup and extraction (deferred)"
+					},
+					"Translation": {
+						"Text": "Full setup and extraction (deferred)"
+					},
+					"Key": "FullSetupAndExtractionDeferred"
+				},
+				{
+					"Source": {
+						"Text": "GET"
+					},
+					"Translation": {
+						"Text": "GET"
+					},
+					"Key": "GET"
+				},
+				{
+					"Source": {
+						"Text": "Game"
+					},
+					"Translation": {
+						"Text": "Game"
+					},
+					"Key": "Game"
+				},
+				{
+					"Source": {
+						"Text": "GameInfo fileTypeWhiteList contains a non-string value"
+					},
+					"Translation": {
+						"Text": "GameInfo fileTypeWhiteList contains a non-string value"
+					},
+					"Key": "GameInfoFileTypeWhiteListContainsANonStringValue"
+				},
+				{
+					"Source": {
+						"Text": "GameInfo fileTypeWhiteList must be an array of strings"
+					},
+					"Translation": {
+						"Text": "GameInfo fileTypeWhiteList must be an array of strings"
+					},
+					"Key": "GameInfoFileTypeWhiteListMustBeAnArrayOfStrings"
+				},
+				{
+					"Source": {
+						"Text": "HTTP file streaming is unavailable"
+					},
+					"Translation": {
+						"Text": "HTTP file streaming is unavailable"
+					},
+					"Key": "HTTPFileStreamingIsUnavailable"
+				},
+				{
+					"Source": {
+						"Text": "Hold"
+					},
+					"Translation": {
+						"Text": "Hold"
+					},
+					"Key": "Hold"
+				},
+				{
+					"Source": {
+						"Text": "Huge"
+					},
+					"Translation": {
+						"Text": "Huge"
+					},
+					"Key": "Huge"
+				},
+				{
+					"Source": {
+						"Text": "Import"
+					},
+					"Translation": {
+						"Text": "Import"
+					},
+					"Key": "Import"
+				},
+				{
+					"Source": {
+						"Text": "Import and place at the current level origin"
+					},
+					"Translation": {
+						"Text": "Import and place at the current level origin"
+					},
+					"Key": "ImportAndPlaceAtTheCurrentLevelOrigin"
+				},
+				{
+					"Source": {
+						"Text": "Import is not supported for this type"
+					},
+					"Translation": {
+						"Text": "Import is not supported for this type"
+					},
+					"Key": "ImportIsNotSupportedForThisType"
+				},
+				{
+					"Source": {
+						"Text": "Import options"
+					},
+					"Translation": {
+						"Text": "Import options"
+					},
+					"Key": "ImportOptions"
+				},
+				{
+					"Source": {
+						"Text": "Import standalone MDF through its associated MESH"
+					},
+					"Translation": {
+						"Text": "Import standalone MDF through its associated MESH"
+					},
+					"Key": "ImportStandaloneMDFThroughItsAssociatedMESH"
+				},
+				{
+					"Source": {
+						"Text": "Import to "
+					},
+					"Translation": {
+						"Text": "Import to "
+					},
+					"Key": "ImportTo"
+				},
+				{
+					"Source": {
+						"Text": "Import → "
+					},
+					"Translation": {
+						"Text": "Import → "
+					},
+					"Key": "ImportTargetPrefix"
+				},
+				{
+					"Source": {
+						"Text": "Imported"
+					},
+					"Translation": {
+						"Text": "Imported"
+					},
+					"Key": "OutcomeImported"
+				},
+				{
+					"Source": {
+						"Text": "Imported {0} · Validated {1} · Skipped {2} · Failed {3} · Cancelled {4}"
+					},
+					"Translation": {
+						"Text": "Imported {0} · Validated {1} · Skipped {2} · Failed {3} · Cancelled {4}"
+					},
+					"Key": "TaskCountSummary"
+				},
+				{
+					"Source": {
+						"Text": "Include subcategories"
+					},
+					"Translation": {
+						"Text": "Include subcategories"
+					},
+					"Key": "IncludeSubcategories"
+				},
+				{
+					"Source": {
+						"Text": "Install an existing RE asset library"
+					},
+					"Translation": {
+						"Text": "Install an existing RE asset library"
+					},
+					"Key": "InstallAnExistingREAssetLibrary"
+				},
+				{
+					"Source": {
+						"Text": "Install local library package"
+					},
+					"Translation": {
+						"Text": "Install local library package"
+					},
+					"Key": "InstallLocalLibraryPackage"
+				},
+				{
+					"Source": {
+						"Text": "Installation complete"
+					},
+					"Translation": {
+						"Text": "Installation complete"
+					},
+					"Key": "InstallationComplete"
+				},
+				{
+					"Source": {
+						"Text": "Installation complete; select the new library on the left"
+					},
+					"Translation": {
+						"Text": "Installation complete; select the new library on the left"
+					},
+					"Key": "InstallationCompleteSelectTheNewLibraryOnTheLeft"
+				},
+				{
+					"Source": {
+						"Text": "Installed · No known updates"
+					},
+					"Translation": {
+						"Text": "Installed · No known updates"
+					},
+					"Key": "InstalledNoKnownUpdates"
+				},
+				{
+					"Source": {
+						"Text": "Installed · Update available"
+					},
+					"Translation": {
+						"Text": "Installed · Update available"
+					},
+					"Key": "InstalledUpdateAvailable"
+				},
+				{
+					"Source": {
+						"Text": "Installed · Update status unknown: local version information is unreadable"
+					},
+					"Translation": {
+						"Text": "Installed · Update status unknown: local version information is unreadable"
+					},
+					"Key": "InstalledUpdateStatusUnknownLocalVersionInformationIsUnreadable"
+				},
+				{
+					"Source": {
+						"Text": "Invalid library ID"
+					},
+					"Translation": {
+						"Text": "Invalid library ID"
+					},
+					"Key": "InvalidLibraryID"
+				},
+				{
+					"Source": {
+						"Text": "Invalid placement transform"
+					},
+					"Translation": {
+						"Text": "Invalid placement transform"
+					},
+					"Key": "InvalidPlacementTransform"
+				},
+				{
+					"Source": {
+						"Text": "Invalid public download ID"
+					},
+					"Translation": {
+						"Text": "Invalid public download ID"
+					},
+					"Key": "InvalidPublicDownloadID"
+				},
+				{
+					"Source": {
+						"Text": "Invalid upstream library directory"
+					},
+					"Translation": {
+						"Text": "Invalid upstream library directory"
+					},
+					"Key": "InvalidUpstreamLibraryDirectory"
+				},
+				{
+					"Source": {
+						"Text": "InvalidRequest: a valid request JSON file and explicit LibraryId / BindingId / AssetKeys are required; import also requires Mode / target / bReplaceExisting"
+					},
+					"Translation": {
+						"Text": "InvalidRequest: a valid request JSON file and explicit LibraryId / BindingId / AssetKeys are required; import also requires Mode / target / bReplaceExisting"
+					},
+					"Key": "InvalidRequestAValidRequestJSONFileAndExplicitLibraryId"
+				},
+				{
+					"Source": {
+						"Text": "Keep new dependencies referenced by modified objects"
+					},
+					"Translation": {
+						"Text": "Keep new dependencies referenced by modified objects"
+					},
+					"Key": "KeepNewDependenciesReferencedByModifiedObjects"
+				},
+				{
+					"Source": {
+						"Text": "Keep the base layer; these effects are deferred"
+					},
+					"Translation": {
+						"Text": "Keep the base layer; these effects are deferred"
+					},
+					"Key": "KeepTheBaseLayerTheseEffectsAreDeferred"
+				},
+				{
+					"Source": {
+						"Text": "Kept the existing main asset without comparing its content to the source"
+					},
+					"Translation": {
+						"Text": "Kept the existing main asset without comparing its content to the source"
+					},
+					"Key": "KeptTheExistingMainAssetWithoutComparingItsContent"
+				},
+				{
+					"Source": {
+						"Text": "Kept the existing main asset without reading sources or dependencies"
+					},
+					"Translation": {
+						"Text": "Kept the existing main asset without reading sources or dependencies"
+					},
+					"Key": "KeptTheExistingMainAssetWithoutReadingSourcesOr"
+				},
+				{
+					"Source": {
+						"Text": "Known local availability"
+					},
+					"Translation": {
+						"Text": "Known local availability"
+					},
+					"Key": "KnownLocalAvailability"
+				},
+				{
+					"Source": {
+						"Text": "Large"
+					},
+					"Translation": {
+						"Text": "Large"
+					},
+					"Key": "Large"
+				},
+				{
+					"Source": {
+						"Text": "Layered effects such as Dirt are deferred"
+					},
+					"Translation": {
+						"Text": "Layered effects such as Dirt are deferred"
+					},
+					"Key": "LayeredEffectsSuchAsDirtAreDeferred"
+				},
+				{
+					"Source": {
+						"Text": "Library package CRC mismatch; the old library was preserved"
+					},
+					"Translation": {
+						"Text": "Library package CRC mismatch; the old library was preserved"
+					},
+					"Key": "LibraryPackageCRCMismatchTheOldLibraryWasPreserved"
+				},
+				{
+					"Source": {
+						"Text": "Library package size mismatch; the old library was preserved"
+					},
+					"Translation": {
+						"Text": "Library package size mismatch; the old library was preserved"
+					},
+					"Key": "LibraryPackageSizeMismatchTheOldLibraryWasPreserved"
+				},
+				{
+					"Source": {
+						"Text": "Library root"
+					},
+					"Translation": {
+						"Text": "Library root"
+					},
+					"Key": "LibraryRoot"
+				},
+				{
+					"Source": {
+						"Text": "Library, game or platform binding mismatch; the first pass supports DD2 / stm"
+					},
+					"Translation": {
+						"Text": "Library, game or platform binding mismatch; the first pass supports DD2 / stm"
+					},
+					"Key": "LibraryGameOrPlatformBindingMismatchTheFirstPass"
+				},
+				{
+					"Source": {
+						"Text": "LibraryId, BindingId and AssetKeys are required"
+					},
+					"Translation": {
+						"Text": "LibraryId, BindingId and AssetKeys are required"
+					},
+					"Key": "LibraryIdBindingIdAndAssetKeysAreRequired"
+				},
+				{
+					"Source": {
+						"Text": "Local source available"
+					},
+					"Translation": {
+						"Text": "Local source available"
+					},
+					"Key": "LocalSourceAvailable"
+				},
+				{
+					"Source": {
+						"Text": "Logical path"
+					},
+					"Translation": {
+						"Text": "Logical path"
+					},
+					"Key": "LogicalPath"
+				},
+				{
+					"Source": {
+						"Text": "MDF is missing a material used by the mesh: "
+					},
+					"Translation": {
+						"Text": "MDF is missing a material used by the mesh: "
+					},
+					"Key": "MDFIsMissingAMaterialUsedByTheMesh"
+				},
+				{
+					"Source": {
+						"Text": "Material effect not reproduced in the first pass: "
+					},
+					"Translation": {
+						"Text": "Material effect not reproduced in the first pass: "
+					},
+					"Key": "MaterialEffectNotReproducedInTheFirstPass"
+				},
+				{
+					"Source": {
+						"Text": "Medium"
+					},
+					"Translation": {
+						"Text": "Medium"
+					},
+					"Key": "Medium"
+				},
+				{
+					"Source": {
+						"Text": "Missing · "
+					},
+					"Translation": {
+						"Text": "Missing · "
+					},
+					"Key": "Missing"
+				},
+				{
+					"Source": {
+						"Text": "Mode not recorded"
+					},
+					"Translation": {
+						"Text": "Mode not recorded"
+					},
+					"Key": "ModeNotRecorded"
+				},
+				{
+					"Source": {
+						"Text": "New assets could not be cleaned up"
+					},
+					"Translation": {
+						"Text": "New assets could not be cleaned up"
+					},
+					"Key": "NewAssetsCouldNotBeCleanedUp"
+				},
+				{
+					"Source": {
+						"Text": "No asset libraries configured"
+					},
+					"Translation": {
+						"Text": "No asset libraries configured"
+					},
+					"Key": "NoAssetLibrariesConfigured"
+				},
+				{
+					"Source": {
+						"Text": "No dependency analysis is stored; run Validate explicitly.\n"
+					},
+					"Translation": {
+						"Text": "No dependency analysis is stored; run Validate explicitly.\n"
+					},
+					"Key": "NoDependencyAnalysisIsStoredRunValidateExplicitlyN"
+				},
+				{
+					"Source": {
+						"Text": "No extracted folder bound"
+					},
+					"Translation": {
+						"Text": "No extracted folder bound"
+					},
+					"Key": "NoExtractedFolderBound"
+				},
+				{
+					"Source": {
+						"Text": "No extracted folder bound yet"
+					},
+					"Translation": {
+						"Text": "No extracted folder bound yet"
+					},
+					"Key": "NoExtractedFolderBoundYet"
+				},
+				{
+					"Source": {
+						"Text": "None"
+					},
+					"Translation": {
+						"Text": "None"
+					},
+					"Key": "None"
+				},
+				{
+					"Source": {
+						"Text": "Not analyzed; run Validate explicitly"
+					},
+					"Translation": {
+						"Text": "Not analyzed; run Validate explicitly"
+					},
+					"Key": "NotAnalyzedRunValidateExplicitly"
+				},
+				{
+					"Source": {
+						"Text": "Not checked · "
+					},
+					"Translation": {
+						"Text": "Not checked · "
+					},
+					"Key": "NotChecked"
+				},
+				{
+					"Source": {
+						"Text": "Not configured or undetermined"
+					},
+					"Translation": {
+						"Text": "Not configured or undetermined"
+					},
+					"Key": "NotConfiguredOrUndetermined"
+				},
+				{
+					"Source": {
+						"Text": "Not recorded"
+					},
+					"Translation": {
+						"Text": "Not recorded"
+					},
+					"Key": "NotRecorded"
+				},
+				{
+					"Source": {
+						"Text": "Not validated; run Validate"
+					},
+					"Translation": {
+						"Text": "Not validated; run Validate"
+					},
+					"Key": "NotValidatedRunValidate"
+				},
+				{
+					"Source": {
+						"Text": "Open UE asset"
+					},
+					"Translation": {
+						"Text": "Open UE asset"
+					},
+					"Key": "OpenUEAsset"
+				},
+				{
+					"Source": {
+						"Text": "Operation cancelled; the original library was preserved"
+					},
+					"Translation": {
+						"Text": "Operation cancelled; the original library was preserved"
+					},
+					"Key": "OperationCancelledTheOriginalLibraryWasPreserved"
+				},
+				{
+					"Source": {
+						"Text": "Optional streaming file is missing; using the base texture"
+					},
+					"Translation": {
+						"Text": "Optional streaming file is missing; using the base texture"
+					},
+					"Key": "OptionalStreamingFileIsMissingUsingTheBaseTexture"
+				},
+				{
+					"Source": {
+						"Text": "Optional · "
+					},
+					"Translation": {
+						"Text": "Optional · "
+					},
+					"Key": "Optional"
+				},
+				{
+					"Source": {
+						"Text": "Original-path Import → "
+					},
+					"Translation": {
+						"Text": "Original-path Import → "
+					},
+					"Key": "OriginalPathImport"
+				},
+				{
+					"Source": {
+						"Text": "Original-path import root: "
+					},
+					"Translation": {
+						"Text": "Original-path import root: "
+					},
+					"Key": "OriginalPathImportRoot"
+				},
+				{
+					"Source": {
+						"Text": "Override disabled: keep existing assets"
+					},
+					"Translation": {
+						"Text": "Override disabled: keep existing assets"
+					},
+					"Key": "OverrideDisabledKeepExistingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Override disabled: keep matching assets"
+					},
+					"Translation": {
+						"Text": "Override disabled: keep matching assets"
+					},
+					"Key": "OverrideDisabledKeepMatchingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Override enabled: update matching main assets and dependencies"
+					},
+					"Translation": {
+						"Text": "Override enabled: update matching main assets and dependencies"
+					},
+					"Key": "OverrideEnabledUpdateMatchingMainAssetsAndDependencies"
+				},
+				{
+					"Source": {
+						"Text": "Override enabled: update matching main assets and dependencies"
+					},
+					"Translation": {
+						"Text": "Override enabled: update matching main assets and dependencies"
+					},
+					"Key": "OverrideEnabledUpdateMatchingMainAssetsAndDependencies2"
+				},
+				{
+					"Source": {
+						"Text": "Override · Replace matching assets"
+					},
+					"Translation": {
+						"Text": "Override · Replace matching assets"
+					},
+					"Key": "OverrideReplaceMatchingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Parsing and import are not supported for this type"
+					},
+					"Translation": {
+						"Text": "Parsing and import are not supported for this type"
+					},
+					"Key": "ParsingAndImportAreNotSupportedForThisType"
+				},
+				{
+					"Source": {
+						"Text": "Pending"
+					},
+					"Translation": {
+						"Text": "Pending"
+					},
+					"Key": "OutcomePending"
+				},
+				{
+					"Source": {
+						"Text": "Place the main asset and dependencies in this folder"
+					},
+					"Translation": {
+						"Text": "Place the main asset and dependencies in this folder"
+					},
+					"Key": "PlaceTheMainAssetAndDependenciesInThisFolder"
+				},
+				{
+					"Source": {
+						"Text": "Platform"
+					},
+					"Translation": {
+						"Text": "Platform"
+					},
+					"Key": "Platform"
+				},
+				{
+					"Source": {
+						"Text": "Platform / language"
+					},
+					"Translation": {
+						"Text": "Platform / language"
+					},
+					"Key": "PlatformLanguage"
+				},
+				{
+					"Source": {
+						"Text": "Preparing: reading and parsing sources"
+					},
+					"Translation": {
+						"Text": "Preparing: reading and parsing sources"
+					},
+					"Key": "PreparingReadingAndParsingSources"
+				},
+				{
+					"Source": {
+						"Text": "Preserve source folders; the drop location does not change the target"
+					},
+					"Translation": {
+						"Text": "Preserve source folders; the drop location does not change the target"
+					},
+					"Key": "PreserveSourceFoldersTheDropLocationDoesNotChange"
+				},
+				{
+					"Source": {
+						"Text": "Provide a binding ID, library, DD2 / stm, absolute extracted folder and import root under /Game"
+					},
+					"Translation": {
+						"Text": "Provide a binding ID, library, DD2 / stm, absolute extracted folder and import root under /Game"
+					},
+					"Key": "ProvideABindingIDLibraryDD2StmAbsoluteExtracted"
+				},
+				{
+					"Source": {
+						"Text": "Publishing validation results"
+					},
+					"Translation": {
+						"Text": "Publishing validation results"
+					},
+					"Key": "PublishingValidationResults"
+				},
+				{
+					"Source": {
+						"Text": "Queued"
+					},
+					"Translation": {
+						"Text": "Queued"
+					},
+					"Key": "Queued2"
+				},
+				{
+					"Source": {
+						"Text": "Queued: "
+					},
+					"Translation": {
+						"Text": "Queued: "
+					},
+					"Key": "Queued"
+				},
+				{
+					"Source": {
+						"Text": "RE Asset Browser"
+					},
+					"Translation": {
+						"Text": "RE Asset Browser"
+					},
+					"Key": "BrowserTitle"
+				},
+				{
+					"Source": {
+						"Text": "RE Asset Libraries"
+					},
+					"Translation": {
+						"Text": "RE Asset Libraries"
+					},
+					"Key": "REAssetLibraries"
+				},
+				{
+					"Source": {
+						"Text": "RE2UE Task Results"
+					},
+					"Translation": {
+						"Text": "RE2UE Task Results"
+					},
+					"Key": "RE2UETaskResults"
+				},
+				{
+					"Source": {
+						"Text": "RE2UE Validation and Dependencies"
+					},
+					"Translation": {
+						"Text": "RE2UE Validation and Dependencies"
+					},
+					"Key": "RE2UEValidationAndDependencies"
+				},
+				{
+					"Source": {
+						"Text": "Reading library package"
+					},
+					"Translation": {
+						"Text": "Reading library package"
+					},
+					"Key": "ReadingLibraryPackage"
+				},
+				{
+					"Source": {
+						"Text": "Reading library…"
+					},
+					"Translation": {
+						"Text": "Reading library…"
+					},
+					"Key": "ReadingLibrary"
+				},
+				{
+					"Source": {
+						"Text": "Reading upstream version information…"
+					},
+					"Translation": {
+						"Text": "Reading upstream version information…"
+					},
+					"Key": "ReadingUpstreamVersionInformation"
+				},
+				{
+					"Source": {
+						"Text": "Remove from Favorites"
+					},
+					"Translation": {
+						"Text": "Remove from Favorites"
+					},
+					"Key": "RemoveFromFavorites"
+				},
+				{
+					"Source": {
+						"Text": "Repair the plugin content installation"
+					},
+					"Translation": {
+						"Text": "Repair the plugin content installation"
+					},
+					"Key": "RepairThePluginContentInstallation"
+				},
+				{
+					"Source": {
+						"Text": "Replace main assets and dependencies; keep existing assets when disabled"
+					},
+					"Translation": {
+						"Text": "Replace main assets and dependencies; keep existing assets when disabled"
+					},
+					"Key": "ReplaceMainAssetsAndDependenciesKeepExistingAssetsWhen"
+				},
+				{
+					"Source": {
+						"Text": "Required source file found"
+					},
+					"Translation": {
+						"Text": "Required source file found"
+					},
+					"Key": "RequiredSourceFileFound"
+				},
+				{
+					"Source": {
+						"Text": "Required · "
+					},
+					"Translation": {
+						"Text": "Required · "
+					},
+					"Key": "Required"
+				},
+				{
+					"Source": {
+						"Text": "Resolved source"
+					},
+					"Translation": {
+						"Text": "Resolved source"
+					},
+					"Key": "ResolvedSource"
+				},
+				{
+					"Source": {
+						"Text": "Reused an existing material and its references without analyzing dependencies"
+					},
+					"Translation": {
+						"Text": "Reused an existing material and its references without analyzing dependencies"
+					},
+					"Key": "ReusedAnExistingMaterialAndItsReferencesWithoutAnalyzing"
+				},
+				{
+					"Source": {
+						"Text": "Reused an existing material instance and its references without checking source content"
+					},
+					"Translation": {
+						"Text": "Reused an existing material instance and its references without checking source content"
+					},
+					"Key": "ReusedAnExistingMaterialInstanceAndItsReferencesWithout"
+				},
+				{
+					"Source": {
+						"Text": "Reused an existing texture without checking its source content"
+					},
+					"Translation": {
+						"Text": "Reused an existing texture without checking its source content"
+					},
+					"Key": "ReusedAnExistingTextureWithoutCheckingItsSourceContent"
+				},
+				{
+					"Source": {
+						"Text": "Reused an existing texture without validating its source"
+					},
+					"Translation": {
+						"Text": "Reused an existing texture without validating its source"
+					},
+					"Key": "ReusedAnExistingTextureWithoutValidatingItsSource"
+				},
+				{
+					"Source": {
+						"Text": "Review the base appearance in the UE material editor"
+					},
+					"Translation": {
+						"Text": "Review the base appearance in the UE material editor"
+					},
+					"Key": "ReviewTheBaseAppearanceInTheUEMaterialEditor"
+				},
+				{
+					"Source": {
+						"Text": "Review the changes and retry the import"
+					},
+					"Translation": {
+						"Text": "Review the changes and retry the import"
+					},
+					"Key": "ReviewTheChangesAndRetryTheImport"
+				},
+				{
+					"Source": {
+						"Text": "Review together with the affected assets"
+					},
+					"Translation": {
+						"Text": "Review together with the affected assets"
+					},
+					"Key": "ReviewTogetherWithTheAffectedAssets"
+				},
+				{
+					"Source": {
+						"Text": "Right click a folder to add it to your favorites."
+					},
+					"Translation": {
+						"Text": "Right click a folder to add it to your favorites."
+					},
+					"Key": "RightClickAFolderToAddItToYour"
+				},
+				{
+					"Source": {
+						"Text": "Root folder for original-path imports; Flat Import asks for a separate target"
+					},
+					"Translation": {
+						"Text": "Root folder for original-path imports; Flat Import asks for a separate target"
+					},
+					"Key": "RootFolderForOriginalPathImportsFlatImportAsks"
+				},
+				{
+					"Source": {
+						"Text": "Save"
+					},
+					"Translation": {
+						"Text": "Save"
+					},
+					"Key": "Save"
+				},
+				{
+					"Source": {
+						"Text": "Save binding"
+					},
+					"Translation": {
+						"Text": "Save binding"
+					},
+					"Key": "SaveBinding"
+				},
+				{
+					"Source": {
+						"Text": "Search Favorites"
+					},
+					"Translation": {
+						"Text": "Search Favorites"
+					},
+					"Key": "SearchFavorites"
+				},
+				{
+					"Source": {
+						"Text": "Search Paths"
+					},
+					"Translation": {
+						"Text": "Search Paths"
+					},
+					"Key": "SearchPaths"
+				},
+				{
+					"Source": {
+						"Text": "Search asset libraries"
+					},
+					"Translation": {
+						"Text": "Search asset libraries"
+					},
+					"Key": "SearchAssetLibraries"
+				},
+				{
+					"Source": {
+						"Text": "Search names or source paths in the current category"
+					},
+					"Translation": {
+						"Text": "Search names or source paths in the current category"
+					},
+					"Key": "SearchNamesOrSourcePathsInTheCurrentCategory"
+				},
+				{
+					"Source": {
+						"Text": "Select Flat Import folder"
+					},
+					"Translation": {
+						"Text": "Select Flat Import folder"
+					},
+					"Key": "SelectFlatImportFolder"
+				},
+				{
+					"Source": {
+						"Text": "Select a library"
+					},
+					"Translation": {
+						"Text": "Select a library"
+					},
+					"Key": "SelectALibrary"
+				},
+				{
+					"Source": {
+						"Text": "Select a library first"
+					},
+					"Translation": {
+						"Text": "Select a library first"
+					},
+					"Key": "SelectALibraryFirst"
+				},
+				{
+					"Source": {
+						"Text": "Select a writable folder under /Game"
+					},
+					"Translation": {
+						"Text": "Select a writable folder under /Game"
+					},
+					"Key": "SelectAWritableFolderUnderGame"
+				},
+				{
+					"Source": {
+						"Text": "Select an asset library first"
+					},
+					"Translation": {
+						"Text": "Select an asset library first"
+					},
+					"Key": "SelectAnAssetLibraryFirst"
+				},
+				{
+					"Source": {
+						"Text": "Select another folder"
+					},
+					"Translation": {
+						"Text": "Select another folder"
+					},
+					"Key": "SelectAnotherFolder"
+				},
+				{
+					"Source": {
+						"Text": "Select another folder; existing assets will not be renamed or deleted automatically"
+					},
+					"Translation": {
+						"Text": "Select another folder; existing assets will not be renamed or deleted automatically"
+					},
+					"Key": "SelectAnotherFolderExistingAssetsWillNotBeRenamed"
+				},
+				{
+					"Source": {
+						"Text": "Select another import folder, or enable Override to update using the source type"
+					},
+					"Translation": {
+						"Text": "Select another import folder, or enable Override to update using the source type"
+					},
+					"Key": "SelectAnotherImportFolderOrEnableOverrideToUpdate"
+				},
+				{
+					"Source": {
+						"Text": "Select asset entries first"
+					},
+					"Translation": {
+						"Text": "Select asset entries first"
+					},
+					"Key": "SelectAssetEntriesFirst"
+				},
+				{
+					"Source": {
+						"Text": "Select assets first"
+					},
+					"Translation": {
+						"Text": "Select assets first"
+					},
+					"Key": "SelectAssetsFirst"
+				},
+				{
+					"Source": {
+						"Text": "Select the associated MESH"
+					},
+					"Translation": {
+						"Text": "Select the associated MESH"
+					},
+					"Key": "SelectTheAssociatedMESH"
+				},
+				{
+					"Source": {
+						"Text": "Select the extracted root folder containing natives"
+					},
+					"Translation": {
+						"Text": "Select the extracted root folder containing natives"
+					},
+					"Key": "SelectTheExtractedRootFolderContainingNatives"
+				},
+				{
+					"Source": {
+						"Text": "Settings"
+					},
+					"Translation": {
+						"Text": "Settings"
+					},
+					"Key": "Settings"
+				},
+				{
+					"Source": {
+						"Text": "Show in Browser"
+					},
+					"Translation": {
+						"Text": "Show in Browser"
+					},
+					"Key": "ShowInBrowser"
+				},
+				{
+					"Source": {
+						"Text": "Sizes reported by the library publisher. RE2UE keeps the compressed package; unpacked size is not its actual disk usage and does not include extracted game files."
+					},
+					"Translation": {
+						"Text": "Sizes reported by the library publisher. RE2UE keeps the compressed package; unpacked size is not its actual disk usage and does not include extracted game files."
+					},
+					"Key": "LibrarySizeExplanation"
+				},
+				{
+					"Source": {
+						"Text": "Skeletal mesh placed"
+					},
+					"Translation": {
+						"Text": "Skeletal mesh placed"
+					},
+					"Key": "SkeletalMeshPlaced"
+				},
+				{
+					"Source": {
+						"Text": "Skipped"
+					},
+					"Translation": {
+						"Text": "Skipped"
+					},
+					"Key": "OutcomeSkipped"
+				},
+				{
+					"Source": {
+						"Text": "Small"
+					},
+					"Translation": {
+						"Text": "Small"
+					},
+					"Key": "Small"
+				},
+				{
+					"Source": {
+						"Text": "Sort"
+					},
+					"Translation": {
+						"Text": "Sort"
+					},
+					"Key": "Sort"
+				},
+				{
+					"Source": {
+						"Text": "Source"
+					},
+					"Translation": {
+						"Text": "Source"
+					},
+					"Key": "Source"
+				},
+				{
+					"Source": {
+						"Text": "Source at import"
+					},
+					"Translation": {
+						"Text": "Source at import"
+					},
+					"Key": "SourceAtImport"
+				},
+				{
+					"Source": {
+						"Text": "Source binding saved"
+					},
+					"Translation": {
+						"Text": "Source binding saved"
+					},
+					"Key": "SourceBindingSaved"
+				},
+				{
+					"Source": {
+						"Text": "Source file missing"
+					},
+					"Translation": {
+						"Text": "Source file missing"
+					},
+					"Key": "SourceFileMissing"
+				},
+				{
+					"Source": {
+						"Text": "Source path ascending"
+					},
+					"Translation": {
+						"Text": "Source path ascending"
+					},
+					"Key": "SourcePathAscending"
+				},
+				{
+					"Source": {
+						"Text": "Source path descending"
+					},
+					"Translation": {
+						"Text": "Source path descending"
+					},
+					"Key": "SourcePathDescending"
+				},
+				{
+					"Source": {
+						"Text": "Source unknown; run Validate"
+					},
+					"Translation": {
+						"Text": "Source unknown; run Validate"
+					},
+					"Key": "SourceUnknownRunValidate"
+				},
+				{
+					"Source": {
+						"Text": "Stable key"
+					},
+					"Translation": {
+						"Text": "Stable key"
+					},
+					"Key": "StableKey"
+				},
+				{
+					"Source": {
+						"Text": "Start the import again"
+					},
+					"Translation": {
+						"Text": "Start the import again"
+					},
+					"Key": "StartTheImportAgain"
+				},
+				{
+					"Source": {
+						"Text": "Static mesh placed"
+					},
+					"Translation": {
+						"Text": "Static mesh placed"
+					},
+					"Key": "StaticMeshPlaced"
+				},
+				{
+					"Source": {
+						"Text": "Streaming and base texture dimensions or formats do not match"
+					},
+					"Translation": {
+						"Text": "Streaming and base texture dimensions or formats do not match"
+					},
+					"Key": "StreamingAndBaseTextureDimensionsOrFormatsDoNot"
+				},
+				{
+					"Source": {
+						"Text": "Tags"
+					},
+					"Translation": {
+						"Text": "Tags"
+					},
+					"Key": "Tags"
+				},
+				{
+					"Source": {
+						"Text": "Target missing"
+					},
+					"Translation": {
+						"Text": "Target missing"
+					},
+					"Key": "TargetMissing"
+				},
+				{
+					"Source": {
+						"Text": "The UE main asset type does not match the import record"
+					},
+					"Translation": {
+						"Text": "The UE main asset type does not match the import record"
+					},
+					"Key": "TheUEMainAssetTypeDoesNotMatchThe"
+				},
+				{
+					"Source": {
+						"Text": "The base layer specifies UV1, but the mesh only has UV0; the approximation uses UV0"
+					},
+					"Translation": {
+						"Text": "The base layer specifies UV1, but the mesh only has UV0; the approximation uses UV0"
+					},
+					"Key": "TheBaseLayerSpecifiesUV1ButTheMeshOnly"
+				},
+				{
+					"Source": {
+						"Text": "The first pass does not preserve every game mip"
+					},
+					"Translation": {
+						"Text": "The first pass does not preserve every game mip"
+					},
+					"Key": "TheFirstPassDoesNotPreserveEveryGameMip"
+				},
+				{
+					"Source": {
+						"Text": "The first pass only supports validated DD2 MESH240423143 / MDF40 / TEX760230703"
+					},
+					"Translation": {
+						"Text": "The first pass only supports validated DD2 MESH240423143 / MDF40 / TEX760230703"
+					},
+					"Key": "TheFirstPassOnlySupportsValidatedDD2MESH240423143MDF40"
+				},
+				{
+					"Source": {
+						"Text": "The library package changed or the cache is corrupt"
+					},
+					"Translation": {
+						"Text": "The library package changed or the cache is corrupt"
+					},
+					"Key": "TheLibraryPackageChangedOrTheCacheIsCorrupt"
+				},
+				{
+					"Source": {
+						"Text": "The masked material has no recognized alpha channel"
+					},
+					"Translation": {
+						"Text": "The masked material has no recognized alpha channel"
+					},
+					"Key": "TheMaskedMaterialHasNoRecognizedAlphaChannel"
+				},
+				{
+					"Source": {
+						"Text": "The original category was removed; returned to the library root"
+					},
+					"Translation": {
+						"Text": "The original category was removed; returned to the library root"
+					},
+					"Key": "TheOriginalCategoryWasRemovedReturnedToTheLibrary2"
+				},
+				{
+					"Source": {
+						"Text": "The recorded UE main asset is missing"
+					},
+					"Translation": {
+						"Text": "The recorded UE main asset is missing"
+					},
+					"Key": "TheRecordedUEMainAssetIsMissing"
+				},
+				{
+					"Source": {
+						"Text": "The same texture is used for both color and linear data"
+					},
+					"Translation": {
+						"Text": "The same texture is used for both color and linear data"
+					},
+					"Key": "TheSameTextureIsUsedForBothColorAnd"
+				},
+				{
+					"Source": {
+						"Text": "The specified file version is missing; other versions will not be used automatically"
+					},
+					"Translation": {
+						"Text": "The specified file version is missing; other versions will not be used automatically"
+					},
+					"Key": "TheSpecifiedFileVersionIsMissingOtherVersionsWill"
+				},
+				{
+					"Source": {
+						"Text": "The target file is read-only"
+					},
+					"Translation": {
+						"Text": "The target file is read-only"
+					},
+					"Key": "TheTargetFileIsReadOnly"
+				},
+				{
+					"Source": {
+						"Text": "The upstream game entry is missing or ambiguous; specify the library source"
+					},
+					"Translation": {
+						"Text": "The upstream game entry is missing or ambiguous; specify the library source"
+					},
+					"Key": "TheUpstreamGameEntryIsMissingOrAmbiguousSpecify"
+				},
+				{
+					"Source": {
+						"Text": "This favorite folder is no longer in the library; remove it from Favorites"
+					},
+					"Translation": {
+						"Text": "This favorite folder is no longer in the library; remove it from Favorites"
+					},
+					"Key": "ThisFavoriteFolderIsNoLongerInTheLibrary"
+				},
+				{
+					"Source": {
+						"Text": "This resource type is not supported in the first pass"
+					},
+					"Translation": {
+						"Text": "This resource type is not supported in the first pass"
+					},
+					"Key": "ThisResourceTypeIsNotSupportedInTheFirst"
+				},
+				{
+					"Source": {
+						"Text": "Thumbnail Size"
+					},
+					"Translation": {
+						"Text": "Thumbnail Size"
+					},
+					"Key": "ThumbnailSize"
+				},
+				{
+					"Source": {
+						"Text": "Tiny"
+					},
+					"Translation": {
+						"Text": "Tiny"
+					},
+					"Key": "Tiny"
+				},
+				{
+					"Source": {
+						"Text": "Type"
+					},
+					"Translation": {
+						"Text": "Type"
+					},
+					"Key": "Type"
+				},
+				{
+					"Source": {
+						"Text": "Type not recorded"
+					},
+					"Translation": {
+						"Text": "Type not recorded"
+					},
+					"Key": "TypeNotRecorded"
+				},
+				{
+					"Source": {
+						"Text": "UE failed to save the asset"
+					},
+					"Translation": {
+						"Text": "UE failed to save the asset"
+					},
+					"Key": "UEFailedToSaveTheAsset"
+				},
+				{
+					"Source": {
+						"Text": "UE import target"
+					},
+					"Translation": {
+						"Text": "UE import target"
+					},
+					"Key": "UEImportTarget2"
+				},
+				{
+					"Source": {
+						"Text": "UE import target…"
+					},
+					"Translation": {
+						"Text": "UE import target…"
+					},
+					"Key": "UEImportTarget"
+				},
+				{
+					"Source": {
+						"Text": "Unknown"
+					},
+					"Translation": {
+						"Text": "Unknown"
+					},
+					"Key": "SizeUnknown"
+				},
+				{
+					"Source": {
+						"Text": "Unpack"
+					},
+					"Translation": {
+						"Text": "Unpack"
+					},
+					"Key": "Unpack"
+				},
+				{
+					"Source": {
+						"Text": "Unsupported base shading semantics: "
+					},
+					"Translation": {
+						"Text": "Unsupported base shading semantics: "
+					},
+					"Key": "UnsupportedBaseShadingSemantics"
+				},
+				{
+					"Source": {
+						"Text": "Update"
+					},
+					"Translation": {
+						"Text": "Update"
+					},
+					"Key": "Update"
+				},
+				{
+					"Source": {
+						"Text": "Update status unknown: could not read the upstream directory; retry or browse the installed library"
+					},
+					"Translation": {
+						"Text": "Update status unknown: could not read the upstream directory; retry or browse the installed library"
+					},
+					"Key": "UpdateStatusUnknownCouldNotReadTheUpstreamDirectory"
+				},
+				{
+					"Source": {
+						"Text": "Upstream library metadata is missing fields or outside the supported range"
+					},
+					"Translation": {
+						"Text": "Upstream library metadata is missing fields or outside the supported range"
+					},
+					"Key": "UpstreamLibraryMetadataIsMissingFieldsOrOutsideThe"
+				},
+				{
+					"Source": {
+						"Text": "Use Add to install an existing .reassetlib package"
+					},
+					"Translation": {
+						"Text": "Use Add to install an existing .reassetlib package"
+					},
+					"Key": "UseAddToInstallAnExistingReassetlibPackage"
+				},
+				{
+					"Source": {
+						"Text": "Use original-path import or select a different target"
+					},
+					"Translation": {
+						"Text": "Use original-path import or select a different target"
+					},
+					"Key": "UseOriginalPathImportOrSelectADifferentTarget"
+				},
+				{
+					"Source": {
+						"Text": "Use original-path mode or separate target folders"
+					},
+					"Translation": {
+						"Text": "Use original-path mode or separate target folders"
+					},
+					"Key": "UseOriginalPathModeOrSeparateTargetFolders"
+				},
+				{
+					"Source": {
+						"Text": "Use the bottom-right library menu → Source to bind an extracted folder; choose the UE import target in Settings → Import options"
+					},
+					"Translation": {
+						"Text": "Use the bottom-right library menu → Source to bind an extracted folder; choose the UE import target in Settings → Import options"
+					},
+					"Key": "UseTheBottomRightLibraryMenuSourceToBind"
+				},
+				{
+					"Source": {
+						"Text": "Using the highest complete mip; UE generates the remaining mips"
+					},
+					"Translation": {
+						"Text": "Using the highest complete mip; UE generates the remaining mips"
+					},
+					"Key": "UsingTheHighestCompleteMipUEGeneratesTheRemaining"
+				},
+				{
+					"Source": {
+						"Text": "Valid"
+					},
+					"Translation": {
+						"Text": "Valid"
+					},
+					"Key": "Valid"
+				},
+				{
+					"Source": {
+						"Text": "Validate"
+					},
+					"Translation": {
+						"Text": "Validate"
+					},
+					"Key": "Validate"
+				},
+				{
+					"Source": {
+						"Text": "Validate again (bypass cache)"
+					},
+					"Translation": {
+						"Text": "Validate again (bypass cache)"
+					},
+					"Key": "ValidateAgainBypassCache"
+				},
+				{
+					"Source": {
+						"Text": "Validate sources, dependencies and import mappings for the selected assets"
+					},
+					"Translation": {
+						"Text": "Validate sources, dependencies and import mappings for the selected assets"
+					},
+					"Key": "ValidateSourcesDependenciesAndImportMappingsForTheSelected"
+				},
+				{
+					"Source": {
+						"Text": "Validated"
+					},
+					"Translation": {
+						"Text": "Validated"
+					},
+					"Key": "OutcomeValidated"
+				},
+				{
+					"Source": {
+						"Text": "Validation blocked"
+					},
+					"Translation": {
+						"Text": "Validation blocked"
+					},
+					"Key": "ValidationBlocked"
+				},
+				{
+					"Source": {
+						"Text": "Validation has warnings"
+					},
+					"Translation": {
+						"Text": "Validation has warnings"
+					},
+					"Key": "ValidationHasWarnings"
+				},
+				{
+					"Source": {
+						"Text": "Validation passed (does not mean imported)"
+					},
+					"Translation": {
+						"Text": "Validation passed (does not mean imported)"
+					},
+					"Key": "ValidationPassedDoesNotMeanImported"
+				},
+				{
+					"Source": {
+						"Text": "Validation results"
+					},
+					"Translation": {
+						"Text": "Validation results"
+					},
+					"Key": "ValidationResults"
+				},
+				{
+					"Source": {
+						"Text": "Verifying and installing the library package…"
+					},
+					"Translation": {
+						"Text": "Verifying and installing the library package…"
+					},
+					"Key": "VerifyingAndInstallingTheLibraryPackage"
+				},
+				{
+					"Source": {
+						"Text": "View and search"
+					},
+					"Translation": {
+						"Text": "View and search"
+					},
+					"Key": "ViewAndSearch"
+				},
+				{
+					"Source": {
+						"Text": "View latest task"
+					},
+					"Translation": {
+						"Text": "View latest task"
+					},
+					"Key": "ViewLatestTask"
+				},
+				{
+					"Source": {
+						"Text": "View validation / dependency results"
+					},
+					"Translation": {
+						"Text": "View validation / dependency results"
+					},
+					"Key": "ViewValidationDependencyResults"
+				},
+				{
+					"Source": {
+						"Text": "Wait for the library to finish loading"
+					},
+					"Translation": {
+						"Text": "Wait for the library to finish loading"
+					},
+					"Key": "WaitForTheLibraryToFinishLoading"
+				},
+				{
+					"Source": {
+						"Text": "Wrong type"
+					},
+					"Translation": {
+						"Text": "Wrong type"
+					},
+					"Key": "WrongType"
+				},
+				{
+					"Source": {
+						"Text": "X Large"
+					},
+					"Translation": {
+						"Text": "X Large"
+					},
+					"Key": "XLarge"
+				},
+				{
+					"Source": {
+						"Text": "for more information"
+					},
+					"Translation": {
+						"Text": "for more information"
+					},
+					"Key": "ForMoreInformation"
+				},
+				{
+					"Source": {
+						"Text": "{0} RE assets"
+					},
+					"Translation": {
+						"Text": "{0} RE assets"
+					},
+					"Key": "DragAssetCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} import locations · {1} problems"
+					},
+					"Translation": {
+						"Text": "{0} import locations · {1} problems"
+					},
+					"Key": "ImportLocationCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} items · {1} selected   {2}"
+					},
+					"Translation": {
+						"Text": "{0} items · {1} selected   {2}"
+					},
+					"Key": "ItemCountSummary"
+				},
+				{
+					"Source": {
+						"Text": "{0} messages; see the context menu for the full list\n"
+					},
+					"Translation": {
+						"Text": "{0} messages; see the context menu for the full list\n"
+					},
+					"Key": "IssueCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} recorded; use “View validation / dependency results” for the full list"
+					},
+					"Translation": {
+						"Text": "{0} recorded; use “View validation / dependency results” for the full list"
+					},
+					"Key": "DependencyCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} · {1} browsable entries · loaded in {2} s{3}"
+					},
+					"Translation": {
+						"Text": "{0} · {1} browsable entries · loaded in {2} s{3}"
+					},
+					"Key": "LibraryLoadSummary"
+				}
+			]
+		}
+	]
+}

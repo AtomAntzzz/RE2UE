@@ -4,41 +4,56 @@
 
 struct FREVertex
 {
-    FVector3f Position, Normal, Tangent;
-    float TangentSign = 1;
-    FVector2f UV[2];
-    FColor Color = FColor::White;
-    uint16 Bones[8] = {};
-    float Weights[8] = {};
+	FVector3f Position, Normal, Tangent;
+	float TangentSign = 1;
+	FVector2f UV[2];
+	FColor Color = FColor::White;
+	uint16 Bones[8] = {};
+	float Weights[8] = {};
 };
-struct FRESubMesh { int32 Material = 0, FirstVertex = 0, VertexCount = 0; TArray<uint32> Indices; };
-struct FREBone { FString Name; int32 Parent = -1; FMatrix44f Local; };
+
+struct FRESubMesh
+{
+	int32 Material = 0, FirstVertex = 0, VertexCount = 0;
+	TArray<uint32> Indices;
+};
+
+struct FREBone
+{
+	FString Name;
+	int32 Parent = -1;
+	FMatrix44f Local;
+};
+
 struct FREMesh
 {
-    TArray<FREVertex> Vertices;
-    TArray<FRESubMesh> SubMeshes;
-    TArray<FString> Materials;
-    TArray<FREBone> Bones;
-    int32 SourceLODCount = 0;
-    int32 UVChannels = 1;
+	TArray<FREVertex> Vertices;
+	TArray<FRESubMesh> SubMeshes;
+	TArray<FString> Materials;
+	TArray<FREBone> Bones;
+	int32 SourceLODCount = 0;
+	int32 UVChannels = 1;
 };
+
 struct FREMaterial
 {
-    FString Name, Master;
-    uint32 Flags = 0;
-    TMap<FString, FString> Textures;
-    TMap<FString, TArray<float>> Parameters;
+	FString Name, Master;
+	uint32 Flags = 0;
+	TMap<FString, FString> Textures;
+	TMap<FString, TArray<float>> Parameters;
 };
+
 struct FRETexture
 {
-    int32 Width = 0, Height = 0;
-    EPixelFormat Format = PF_Unknown;
-    bool bSRGB = false;
-    TArray<uint8> Blocks;
+	int32 Width = 0, Height = 0;
+	EPixelFormat Format = PF_Unknown;
+	bool bSRGB = false;
+	TArray<uint8> Blocks;
 };
+
 namespace RE2UE
 {
-bool ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error);
-bool ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FREMaterial>& Out, FString& Error);
-bool ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FRETexture& Out, FString& Error);
+	bool ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error);
+	bool ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FREMaterial>& Out, FString& Error);
+	bool ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FRETexture& Out, FString& Error);
 }

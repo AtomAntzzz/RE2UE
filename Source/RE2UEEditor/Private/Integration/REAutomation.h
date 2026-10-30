@@ -1,10 +1,12 @@
 #pragma once
 #include "CoreMinimal.h"
 class IConsoleObject;
+
 class FREAutomation
 {
-    TArray<IConsoleObject*> Commands;
+	TArray<IConsoleObject*> Commands;
+
 public:
-    void Register();
-    void Unregister();
+	void Register();
+	void Unregister();
 };

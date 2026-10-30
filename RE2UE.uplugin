@@ -7,5 +7,17 @@
   "Category": "Importers",
   "CanContainContent": true,
   "EnabledByDefault": true,
-  "Modules": [{"Name": "RE2UEEditor", "Type": "Editor", "LoadingPhase": "Default"}]
+  "LocalizationTargets": [
+    {
+      "Name": "RE2UE",
+      "LoadingPolicy": "Editor"
+    }
+  ],
+  "Modules": [
+    {
+      "Name": "RE2UEEditor",
+      "Type": "Editor",
+      "LoadingPhase": "Default"
+    }
+  ]
 }

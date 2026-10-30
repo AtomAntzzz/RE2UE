@@ -1,0 +1,501 @@
+{
+  "copyright": "Game artwork and logos are copyright CAPCOM. Source images are not covered by the plugin code license.",
+  "retrieved": "2026-10-30",
+  "games": {
+    "DD2": {
+      "page": "https://www.capcomfrance.fr/jeu/dragons-dogma-2/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2023/11/DD2_visuel-carr‚.jpg",
+        "crop": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "499607aec2d22fe509c49e5e3aad26f556b4656fca9391c4cdc46423568e1348"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/2054970/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/2054970/header.jpg?t=1791504871",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "2c4e654114c6b747dadb9a7a46084629fb9e70daeade42ef63a2fc194fa01b47"
+      }
+    },
+    "RE2": {
+      "page": "https://www.capcomfrance.fr/jeu/resident-evil-2/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2025/04/RE2_imagecarreea.jpg",
+        "crop": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "4ff6c080c52352801b2d5adb77720ec84bebc21ef1c58c57230e28f93c300bfc"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/883710/Resident_Evil_2/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.cdn.queniuqe.com/store_item_assets/steam/apps/883710/header.jpg?t=1779433152",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "f9927dc9b656d7e181baa1da6d311470230dfa82c16dc6c5bd72b39c2d99ffeb"
+      }
+    },
+    "RE3": {
+      "page": "https://www.capcomfrance.fr/jeu/resident-evil-3/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2025/03/imagecarree.jpg",
+        "crop": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "6830c60932c60c7442c2686b8e3d109b2fb776f71e30a5a361107526f6deabbb"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/952060/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/952060/header.jpg?t=1790215956",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "db09ce62cd562cb9867897aaba5671ae39ac5601385e6bd3b95929775e263874"
+      }
+    },
+    "RE4": {
+      "page": "https://www.capcomfrance.fr/jeu/resident-evil-4/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2023/11/Residentevil4_visuelcarre.jpg",
+        "crop": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "3cbf5aefa8b7c5d1fe07756720b0d7f3dc818124b48099686d3b29806d71d6b5"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/2050650/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/2050650/header.jpg?t=1772502922",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "33c8dcd2a189dec8c053773e10df4fef2d68cb1db73ab4401de5c078b8650e4b"
+      }
+    },
+    "RE9": {
+      "page": "https://www.capcomfrance.fr/jeu/resident-evil-requiem/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2025/07/RE9_imagecarree.jpg",
+        "crop": [
+          0,
+          0,
+          444,
+          444
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "22f23d92668fc6c4ffce7a4afc86a55ddf64c61a751d1f61c9456ed935822369"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/3764200/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1779840172",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "af5f23928ff3537e0e8fe290d34e41a4eb4fb4144f56dd6e4ddf58fe2c40b2bd"
+      }
+    },
+    "RE7": {
+      "page": "https://www.capcomfrance.fr/jeu/resident-evil-7-biohazard/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2025/04/RE7_imagecarree.jpg",
+        "crop": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "ec7d2d802f5c9967a4c05ea92b633e00def159a4543621025cbd923fa211b349"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/418370/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/418370/header.jpg?t=1778464947",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "7a9ebb1c743e9931d740cf328b04bb5cfa50c15981278561762aae96f5a24f19"
+      }
+    },
+    "RE8": {
+      "page": "https://www.capcomfrance.fr/jeu/resident-evil-village/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2023/11/REvillage_visuel-carre.jpg",
+        "crop": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "153ac9fd8cd1a4c6d0c50b3f2527bd670afa6c9d1730b8e0ef429269f0ea1f14"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/1196590/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/1196590/header.jpg?t=1776927117",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "fce8cdc343c3c5caeb23da84bf590213a231dd07e2736ca97ed1af6a318da995"
+      }
+    },
+    "MHWILDS": {
+      "page": "https://www.capcomfrance.fr/jeu/monster-hunter-wilds/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2024/07/Minia-MHW.jpg",
+        "crop": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "745c4160929c87512802550c1557b59992b37e35d3cb2c806d46614660ece5c0"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/2246340/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/2246340/header.jpg?t=1787549555",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "426e2badf49d59700faa57e6612cfe8b430553476f94d768dcdb329e481b1bd3"
+      }
+    },
+    "MHRSB": {
+      "page": "https://www.capcomfrance.fr/jeu/monster-hunter-rise-sunbreak/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2023/11/MHR_visuelcarre.jpg",
+        "crop": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "e541c4facc5fe5a0390ad442fc669319c5bc3afd304a89adce706f99a65a212c"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/1446780/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/1446780/header.jpg?t=1792548454",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "a1bcdaa13db06aa88e63d1ddb6fc6f4e6d5e4b97b86130996292f8efe10727c6"
+      }
+    },
+    "MHS3": {
+      "page": "https://www.capcomfrance.fr/jeu/monster-hunter-stories-3-twisted-reflection/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2025/08/Minia-Gold.jpg",
+        "crop": [
+          0,
+          14,
+          1024,
+          1038
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "a40cb0618e45bb46b6dc360d63ca0c8fa0175b003b616da2cf8a689f9558f9a5"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/2852190/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/2852190/de3717096a093d7bf9ab504563621bc17e37ccf4/header.jpg?t=1790900261",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "acd9a0715f13a857e2df82d953075e45b40e5098c9090ee06fedf4ad740b3d49"
+      }
+    },
+    "PRAG": {
+      "page": "https://www.capcomfrance.fr/jeu/pragmata/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2025/04/Minia-Prag.jpg",
+        "crop": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "558b0dda024982eefd7daa276ff8186cb40bac23ba53ab4e03a6e59078294f1b"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/3357650/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/3357650/e32e168b25ed68a0cf6264c220c07e96c2abfb56/header.jpg?t=1791454600",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "ee78f609c0f4d30434e573a280cd9a5f364f9281ac02d9ebe9969ec5e8f81a41"
+      }
+    },
+    "ONI2": {
+      "page": "https://www.capcomfrance.fr/jeu/onimusha-2-samourais-destiny/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2025/03/Onimusha2SD_image-carree.jpg",
+        "crop": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "323af36ffae5546f4ae56db658ccce9e87a615e8841006b54c243f1edf4003a9"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/3046600/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.cdn.queniuqe.com/store_item_assets/steam/apps/3046600/header.jpg?t=1763712388",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "a33523d9663fdf9281771550b20e9bb00b0711deabe45652ab76c5f904400fac"
+      }
+    },
+    "SF6": {
+      "page": "https://www.capcomfrance.fr/jeu/street-fighter-6/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2023/11/SF6_Visuelcarre.jpg",
+        "crop": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "2f9ad74dc73c886465901ea0f62a37ba1d85b2181546efa24dd32e1933082a05"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/1364780/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/1364780/header.jpg?t=1791866175",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "1335203e286ed008bebe940a073da638010665f01b7cabe8e38ae3b2b7db73d8"
+      }
+    },
+    "DMC5": {
+      "page": "https://www.capcomfrance.fr/jeu/devil-may-cry-5/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2024/03/DMC5_visuecarre-1.jpg",
+        "crop": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "8d54b69e9823b58cf6a083d43b9c1dfb7ecb5db8fa4212319f875ffe3d720695"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/601150/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/601150/header.jpg?t=1790215341",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "af7431b1f155cba1f5999e25db5f93735d2b09f689c856db46de9483d5cab86a"
+      }
+    },
+    "ONIWOTS": {
+      "page": "https://www.capcomfrance.fr/jeu/onimusha-way-of-the-sword/",
+      "Thumbnail": {
+        "url": "https://www.capcomfrance.fr/wp-content/uploads/2025/03/Minia-Slash.jpg",
+        "crop": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "2108ca2a0280f9832b493f600bacfe9eb8991decf99fad5b7229827739b6e192"
+      },
+      "Screenshot": {
+        "page": "https://store.steampowered.com/app/2638890/?l=english",
+        "selector": "img.game_header_image_full",
+        "url": "https://shared.st.dl.eccdnx.com/store_item_assets/steam/apps/2638890/ce31174fea86d0bafa21b26e853dcd0b7326e36f/header.jpg?t=1790383151",
+        "crop": [
+          0,
+          0,
+          460,
+          215
+        ],
+        "size": [
+          460,
+          215
+        ],
+        "sha256": "7faa78c2e6bfa7f0b844b05f5c311d935e81d7898b43093587162566b70e1ffb"
+      }
+    }
+  }
+}

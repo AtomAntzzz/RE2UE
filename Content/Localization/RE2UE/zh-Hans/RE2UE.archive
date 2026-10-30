@@ -1,0 +1,2657 @@
+﻿{
+	"FormatVersion": 2,
+	"Namespace": "",
+	"Subnamespaces": [
+		{
+			"Namespace": "RE2UE",
+			"Children": [
+				{
+					"Source": {
+						"Text": "\n\nLibrary packages contain indexes and thumbnails. Models and textures come from the bound extracted folder."
+					},
+					"Translation": {
+						"Text": "\n\n库包包含索引和缩略图。模型与贴图来自已绑定的解压目录。"
+					},
+					"Key": "NNLibraryPackagesContainIndexesAndThumbnailsModelsAnd"
+				},
+				{
+					"Source": {
+						"Text": "\nGame / revision: "
+					},
+					"Translation": {
+						"Text": "\n游戏 / 修订："
+					},
+					"Key": "NGameRevision"
+				},
+				{
+					"Source": {
+						"Text": "\nImport target missing: "
+					},
+					"Translation": {
+						"Text": "\n导入目标缺失："
+					},
+					"Key": "NImportTargetMissing"
+				},
+				{
+					"Source": {
+						"Text": "\nImport target type mismatch: "
+					},
+					"Translation": {
+						"Text": "\n导入目标类型不符："
+					},
+					"Key": "NImportTargetTypeMismatch"
+				},
+				{
+					"Source": {
+						"Text": "\nNext step: "
+					},
+					"Translation": {
+						"Text": "\n下一步："
+					},
+					"Key": "NNextStep"
+				},
+				{
+					"Source": {
+						"Text": "\nReimport required: "
+					},
+					"Translation": {
+						"Text": "\n需要重新导入："
+					},
+					"Key": "NReimportRequired"
+				},
+				{
+					"Source": {
+						"Text": "\nSource at import: "
+					},
+					"Translation": {
+						"Text": "\n导入时来源："
+					},
+					"Key": "NSourceAtImport"
+				},
+				{
+					"Source": {
+						"Text": " is missing BaseDielectricMap or a supported normal slot"
+					},
+					"Translation": {
+						"Text": " 缺少 BaseDielectricMap 或已支持的法线槽"
+					},
+					"Key": "IsMissingBaseDielectricMapOrASupportedNormalSlot"
+				},
+				{
+					"Source": {
+						"Text": " · Index rebuilt from the local package: "
+					},
+					"Translation": {
+						"Text": " · 已从本地包重建索引："
+					},
+					"Key": "IndexRebuiltFromTheLocalPackage"
+				},
+				{
+					"Source": {
+						"Text": " · Missing or wrong type"
+					},
+					"Translation": {
+						"Text": " · 缺失或类型不符"
+					},
+					"Key": "MissingOrWrongType"
+				},
+				{
+					"Source": {
+						"Text": " · Override disabled"
+					},
+					"Translation": {
+						"Text": " · Override 关闭"
+					},
+					"Key": "OverrideDisabled"
+				},
+				{
+					"Source": {
+						"Text": " · Override enabled"
+					},
+					"Translation": {
+						"Text": " · Override 开启"
+					},
+					"Key": "OverrideEnabled"
+				},
+				{
+					"Source": {
+						"Text": " · Reimport required"
+					},
+					"Translation": {
+						"Text": " · 需重新导入"
+					},
+					"Key": "ReimportRequired"
+				},
+				{
+					"Source": {
+						"Text": " · The previous category was removed; returned to the library root"
+					},
+					"Translation": {
+						"Text": " · 原分类已删除，返回库根"
+					},
+					"Key": "CategoryRemovedSuffix"
+				},
+				{
+					"Source": {
+						"Text": ": not reproduced in the first pass: "
+					},
+					"Translation": {
+						"Text": "：首轮未还原 "
+					},
+					"Key": "NotReproducedInTheFirstPass"
+				},
+				{
+					"Source": {
+						"Text": "; a previous overwrite did not finish successfully; reimport is required"
+					},
+					"Translation": {
+						"Text": "；此前覆盖未完整成功，需重新导入"
+					},
+					"Key": "APreviousOverwriteDidNotFinishSuccessfullyReimportIs"
+				},
+				{
+					"Source": {
+						"Text": "; failed to save the task report"
+					},
+					"Translation": {
+						"Text": "；任务报告保存失败"
+					},
+					"Key": "FailedToSaveTheTaskReport"
+				},
+				{
+					"Source": {
+						"Text": "; failed to save validation or mapping records"
+					},
+					"Translation": {
+						"Text": "；验证或映射记录保存失败"
+					},
+					"Key": "FailedToSaveValidationOrMappingRecords"
+				},
+				{
+					"Source": {
+						"Text": "A different asset type already exists at the target"
+					},
+					"Translation": {
+						"Text": "目标已有不同类型资产"
+					},
+					"Key": "ADifferentAssetTypeAlreadyExistsAtTheTarget"
+				},
+				{
+					"Source": {
+						"Text": "A material reused during preparation was removed"
+					},
+					"Translation": {
+						"Text": "准备阶段复用的材质已被移除"
+					},
+					"Key": "AMaterialReusedDuringPreparationWasRemoved"
+				},
+				{
+					"Source": {
+						"Text": "A plugin parent material is missing"
+					},
+					"Translation": {
+						"Text": "插件母材质缺失"
+					},
+					"Key": "APluginParentMaterialIsMissing"
+				},
+				{
+					"Source": {
+						"Text": "A required file with the specified version is missing"
+					},
+					"Translation": {
+						"Text": "缺少指定版本的必需文件"
+					},
+					"Key": "ARequiredFileWithTheSpecifiedVersionIsMissing"
+				},
+				{
+					"Source": {
+						"Text": "A task is already running; wait or cancel before running again"
+					},
+					"Translation": {
+						"Text": "已有任务进行中，请等待或取消后再运行"
+					},
+					"Key": "ATaskIsAlreadyRunningWaitOrCancelBefore"
+				},
+				{
+					"Source": {
+						"Text": "A task is running; wait or cancel before running again"
+					},
+					"Translation": {
+						"Text": "当前任务进行中，请等待或取消后再运行"
+					},
+					"Key": "ATaskIsRunningWaitOrCancelBeforeRunning"
+				},
+				{
+					"Source": {
+						"Text": "A texture reused during preparation was removed"
+					},
+					"Translation": {
+						"Text": "准备阶段复用的贴图已被移除"
+					},
+					"Key": "ATextureReusedDuringPreparationWasRemoved"
+				},
+				{
+					"Source": {
+						"Text": "Add"
+					},
+					"Translation": {
+						"Text": "添加"
+					},
+					"Key": "Add"
+				},
+				{
+					"Source": {
+						"Text": "Add RE Asset Libraries"
+					},
+					"Translation": {
+						"Text": "添加 RE 资产库"
+					},
+					"Key": "AddREAssetLibraries"
+				},
+				{
+					"Source": {
+						"Text": "Add to Favorites"
+					},
+					"Translation": {
+						"Text": "添加到收藏夹"
+					},
+					"Key": "AddToFavorites"
+				},
+				{
+					"Source": {
+						"Text": "An explicit import target under /Game is required"
+					},
+					"Translation": {
+						"Text": "需要 /Game 下的明确导入目标"
+					},
+					"Key": "AnExplicitImportTargetUnderGameIsRequired"
+				},
+				{
+					"Source": {
+						"Text": "Asset retained; the target level changed, so placement was skipped"
+					},
+					"Translation": {
+						"Text": "资产保留；目标关卡已改变，未放置"
+					},
+					"Key": "AssetRetainedTheTargetLevelChangedSoPlacementWas"
+				},
+				{
+					"Source": {
+						"Text": "Asset retained; this resource cannot be placed or Actor creation failed"
+					},
+					"Translation": {
+						"Text": "资产保留；当前资源无法放置或 Actor 创建失败"
+					},
+					"Key": "AssetRetainedThisResourceCannotBePlacedOrActor"
+				},
+				{
+					"Source": {
+						"Text": "Available"
+					},
+					"Translation": {
+						"Text": "可下载"
+					},
+					"Key": "Available"
+				},
+				{
+					"Source": {
+						"Text": "Bind an existing extracted folder"
+					},
+					"Translation": {
+						"Text": "请绑定已有解压目录"
+					},
+					"Key": "BindAnExistingExtractedFolder"
+				},
+				{
+					"Source": {
+						"Text": "Bind existing extracted folder"
+					},
+					"Translation": {
+						"Text": "绑定已有解压目录"
+					},
+					"Key": "BindExistingExtractedFolder"
+				},
+				{
+					"Source": {
+						"Text": "Bind existing extracted folder — "
+					},
+					"Translation": {
+						"Text": "绑定已有解压目录 — "
+					},
+					"Key": "BindExistingExtractedFolder2"
+				},
+				{
+					"Source": {
+						"Text": "Bind existing extracted folder…"
+					},
+					"Translation": {
+						"Text": "绑定已有解压目录…"
+					},
+					"Key": "BindExistingExtractedFolder3"
+				},
+				{
+					"Source": {
+						"Text": "Both static and skeletal main asset targets exist"
+					},
+					"Translation": {
+						"Text": "同时存在静态和骨骼主资产目标"
+					},
+					"Key": "BothStaticAndSkeletalMainAssetTargetsExist"
+				},
+				{
+					"Source": {
+						"Text": "Browse "
+					},
+					"Translation": {
+						"Text": "浏览 "
+					},
+					"Key": "Browse"
+				},
+				{
+					"Source": {
+						"Text": "Browse and import RE assets"
+					},
+					"Translation": {
+						"Text": "浏览和导入 RE 资产"
+					},
+					"Key": "BrowseAndImportREAssets"
+				},
+				{
+					"Source": {
+						"Text": "Building index"
+					},
+					"Translation": {
+						"Text": "建立索引"
+					},
+					"Key": "BuildingIndex"
+				},
+				{
+					"Source": {
+						"Text": "Cache is corrupt"
+					},
+					"Translation": {
+						"Text": "缓存损坏"
+					},
+					"Key": "CacheIsCorrupt"
+				},
+				{
+					"Source": {
+						"Text": "Cache is missing or unreadable"
+					},
+					"Translation": {
+						"Text": "缓存不存在或无法读取"
+					},
+					"Key": "CacheIsMissingOrUnreadable"
+				},
+				{
+					"Source": {
+						"Text": "Cache version mismatch"
+					},
+					"Translation": {
+						"Text": "缓存版本不符"
+					},
+					"Key": "CacheVersionMismatch"
+				},
+				{
+					"Source": {
+						"Text": "Cancel"
+					},
+					"Translation": {
+						"Text": "取消"
+					},
+					"Key": "Cancel"
+				},
+				{
+					"Source": {
+						"Text": "Cancel loading"
+					},
+					"Translation": {
+						"Text": "取消加载"
+					},
+					"Key": "CancelLoading"
+				},
+				{
+					"Source": {
+						"Text": "Cancel remaining items"
+					},
+					"Translation": {
+						"Text": "取消剩余项"
+					},
+					"Key": "CancelRemainingItems"
+				},
+				{
+					"Source": {
+						"Text": "Cancelled"
+					},
+					"Translation": {
+						"Text": "已取消"
+					},
+					"Key": "Cancelled"
+				},
+				{
+					"Source": {
+						"Text": "Cancelled"
+					},
+					"Translation": {
+						"Text": "已取消"
+					},
+					"Key": "OutcomeCancelled"
+				},
+				{
+					"Source": {
+						"Text": "Cancelling download…"
+					},
+					"Translation": {
+						"Text": "正在取消下载…"
+					},
+					"Key": "CancellingDownload"
+				},
+				{
+					"Source": {
+						"Text": "Cancelling; main assets already being saved will finish first"
+					},
+					"Translation": {
+						"Text": "正在取消；已经开始保存的主资产会先完成"
+					},
+					"Key": "CancellingMainAssetsAlreadyBeingSavedWillFinishFirst"
+				},
+				{
+					"Source": {
+						"Text": "Category"
+					},
+					"Translation": {
+						"Text": "分类"
+					},
+					"Key": "Category"
+				},
+				{
+					"Source": {
+						"Text": "Check for leftover assets"
+					},
+					"Translation": {
+						"Text": "检查残留资产"
+					},
+					"Key": "CheckForLeftoverAssets"
+				},
+				{
+					"Source": {
+						"Text": "Check for updates again"
+					},
+					"Translation": {
+						"Text": "重新查询更新"
+					},
+					"Key": "CheckForUpdatesAgain"
+				},
+				{
+					"Source": {
+						"Text": "Check out the file or select a writable folder"
+					},
+					"Translation": {
+						"Text": "检出文件或选择可写目录"
+					},
+					"Key": "CheckOutTheFileOrSelectAWritableFolder"
+				},
+				{
+					"Source": {
+						"Text": "Clear all filters"
+					},
+					"Translation": {
+						"Text": "清除全部筛选"
+					},
+					"Key": "ClearAllFilters"
+				},
+				{
+					"Source": {
+						"Text": "Close"
+					},
+					"Translation": {
+						"Text": "关闭"
+					},
+					"Key": "Close"
+				},
+				{
+					"Source": {
+						"Text": "Completed"
+					},
+					"Translation": {
+						"Text": "已完成"
+					},
+					"Key": "Completed"
+				},
+				{
+					"Source": {
+						"Text": "Confirm the target and reimport; source validation does not clear incomplete overwrite warnings"
+					},
+					"Translation": {
+						"Text": "确认目标后重新导入；来源检查不会清除覆盖疑点"
+					},
+					"Key": "ConfirmTheTargetAndReimportSourceValidationDoesNot"
+				},
+				{
+					"Source": {
+						"Text": "Copying library package"
+					},
+					"Translation": {
+						"Text": "复制库包"
+					},
+					"Key": "CopyingLibraryPackage"
+				},
+				{
+					"Source": {
+						"Text": "Could not copy the library package"
+					},
+					"Translation": {
+						"Text": "无法复制库包"
+					},
+					"Key": "CouldNotCopyTheLibraryPackage"
+				},
+				{
+					"Source": {
+						"Text": "Could not create the temporary download file"
+					},
+					"Translation": {
+						"Text": "无法创建临时下载文件"
+					},
+					"Key": "CouldNotCreateTheTemporaryDownloadFile"
+				},
+				{
+					"Source": {
+						"Text": "Could not read the source file"
+					},
+					"Translation": {
+						"Text": "无法读取源文件"
+					},
+					"Key": "CouldNotReadTheSourceFile"
+				},
+				{
+					"Source": {
+						"Text": "Could not save the binding; check configuration folder permissions"
+					},
+					"Translation": {
+						"Text": "绑定配置无法写入磁盘，请检查配置目录权限"
+					},
+					"Key": "CouldNotSaveTheBindingCheckConfigurationFolderPermissions"
+				},
+				{
+					"Source": {
+						"Text": "Could not start the HTTP request"
+					},
+					"Translation": {
+						"Text": "无法启动 HTTP 请求"
+					},
+					"Key": "CouldNotStartTheHTTPRequest"
+				},
+				{
+					"Source": {
+						"Text": "Could not start the download"
+					},
+					"Translation": {
+						"Text": "无法启动下载"
+					},
+					"Key": "CouldNotStartTheDownload"
+				},
+				{
+					"Source": {
+						"Text": "Create a library (deferred)"
+					},
+					"Translation": {
+						"Text": "创建新库（后续阶段）"
+					},
+					"Key": "CreateALibraryDeferred"
+				},
+				{
+					"Source": {
+						"Text": "Creating and saving assets"
+					},
+					"Translation": {
+						"Text": "创建与保存资产"
+					},
+					"Key": "CreatingAndSavingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Current source: "
+					},
+					"Translation": {
+						"Text": "当前来源："
+					},
+					"Key": "CurrentSource"
+				},
+				{
+					"Source": {
+						"Text": "DD2BasicV1 reproduces basic PBR; Dirt, Detail, dynamic effects and special shading are incomplete"
+					},
+					"Translation": {
+						"Text": "DD2BasicV1 还原基础 PBR；Dirt、Detail、动态效果及特殊着色未完整还原"
+					},
+					"Key": "DD2BasicV1ReproducesBasicPBRDirtDetailDynamicEffectsAnd"
+				},
+				{
+					"Source": {
+						"Text": "Default language"
+					},
+					"Translation": {
+						"Text": "默认语言"
+					},
+					"Key": "DefaultLanguage"
+				},
+				{
+					"Source": {
+						"Text": "Default variant"
+					},
+					"Translation": {
+						"Text": "默认变体"
+					},
+					"Key": "DefaultVariant"
+				},
+				{
+					"Source": {
+						"Text": "Dependencies"
+					},
+					"Translation": {
+						"Text": "依赖"
+					},
+					"Key": "Dependencies"
+				},
+				{
+					"Source": {
+						"Text": "Different sources in this batch map to the same target"
+					},
+					"Translation": {
+						"Text": "同批不同来源映射到相同目标"
+					},
+					"Key": "DifferentSourcesInThisBatchMapToTheSame"
+				},
+				{
+					"Source": {
+						"Text": "Different sources map to the same target"
+					},
+					"Translation": {
+						"Text": "不同来源映射到相同目标"
+					},
+					"Key": "DifferentSourcesMapToTheSameTarget"
+				},
+				{
+					"Source": {
+						"Text": "Download"
+					},
+					"Translation": {
+						"Text": "下载"
+					},
+					"Key": "Download"
+				},
+				{
+					"Source": {
+						"Text": "Download RE Asset libraries"
+					},
+					"Translation": {
+						"Text": "下载 RE 资产库"
+					},
+					"Key": "DownloadREAssetLibraries"
+				},
+				{
+					"Source": {
+						"Text": "Download cancelled; the old library was preserved"
+					},
+					"Translation": {
+						"Text": "下载已取消，旧库保留"
+					},
+					"Key": "DownloadCancelledTheOldLibraryWasPreserved"
+				},
+				{
+					"Source": {
+						"Text": "Download failed or returned a confirmation/permission page; retry or install a local package"
+					},
+					"Translation": {
+						"Text": "下载失败或服务返回确认/权限页面，可重试或安装本地包"
+					},
+					"Key": "DownloadFailedOrReturnedAConfirmationPermissionPageRetry"
+				},
+				{
+					"Source": {
+						"Text": "Download size: {0}\nUnpacked library size: {1}"
+					},
+					"Translation": {
+						"Text": "下载大小：{0}\n库包解压大小：{1}"
+					},
+					"Key": "LibraryPackageSizes"
+				},
+				{
+					"Source": {
+						"Text": "Downloading "
+					},
+					"Translation": {
+						"Text": "下载 "
+					},
+					"Key": "Downloading"
+				},
+				{
+					"Source": {
+						"Text": "Enable Override to update existing assets"
+					},
+					"Translation": {
+						"Text": "需要更新时开启 Override"
+					},
+					"Key": "EnableOverrideToUpdateExistingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Entry key is missing or duplicated: "
+					},
+					"Translation": {
+						"Text": "条目键不存在或重复："
+					},
+					"Key": "EntryKeyIsMissingOrDuplicated"
+				},
+				{
+					"Source": {
+						"Text": "Existing objects were modified and may be unsaved or partially saved; changes were not rolled back"
+					},
+					"Translation": {
+						"Text": "已有对象已修改，可能未保存或部分保存；未回滚"
+					},
+					"Key": "ExistingObjectsWereModifiedAndMayBeUnsavedOr"
+				},
+				{
+					"Source": {
+						"Text": "Extracted root folder"
+					},
+					"Translation": {
+						"Text": "解压根目录"
+					},
+					"Key": "ExtractedRootFolder"
+				},
+				{
+					"Source": {
+						"Text": "Failed"
+					},
+					"Translation": {
+						"Text": "失败"
+					},
+					"Key": "OutcomeFailed"
+				},
+				{
+					"Source": {
+						"Text": "Favorites"
+					},
+					"Translation": {
+						"Text": "收藏夹"
+					},
+					"Key": "Favorites"
+				},
+				{
+					"Source": {
+						"Text": "Filters"
+					},
+					"Translation": {
+						"Text": "筛选"
+					},
+					"Key": "Filters"
+				},
+				{
+					"Source": {
+						"Text": "Filters"
+					},
+					"Translation": {
+						"Text": "筛选器"
+					},
+					"Key": "Filters2"
+				},
+				{
+					"Source": {
+						"Text": "Find in Content Browser"
+					},
+					"Translation": {
+						"Text": "在 Content Browser 中定位"
+					},
+					"Key": "FindInContentBrowser"
+				},
+				{
+					"Source": {
+						"Text": "Finishing installation; cancellation is temporarily unavailable"
+					},
+					"Translation": {
+						"Text": "正在完成安装，暂不可取消"
+					},
+					"Key": "FinishingInstallationCancellationIsTemporarilyUnavailable"
+				},
+				{
+					"Source": {
+						"Text": "Fix the issues and reimport; see the affected object list"
+					},
+					"Translation": {
+						"Text": "修正问题后重新导入；参阅受影响对象清单"
+					},
+					"Key": "FixTheIssuesAndReimportSeeTheAffectedObject"
+				},
+				{
+					"Source": {
+						"Text": "Fix the source or binding, then validate again"
+					},
+					"Translation": {
+						"Text": "修正对应来源或绑定后重新检查"
+					},
+					"Key": "FixTheSourceOrBindingThenValidateAgain"
+				},
+				{
+					"Source": {
+						"Text": "Flat Import"
+					},
+					"Translation": {
+						"Text": "平铺导入"
+					},
+					"Key": "FlatImport"
+				},
+				{
+					"Source": {
+						"Text": "Flat Import asks for a separate UE target folder.\n"
+					},
+					"Translation": {
+						"Text": "Flat Import 将另选 UE 目标目录。\n"
+					},
+					"Key": "FlatImportAsksForASeparateUETargetFolder"
+				},
+				{
+					"Source": {
+						"Text": "Flat Import → {0}"
+					},
+					"Translation": {
+						"Text": "平铺导入 → {0}"
+					},
+					"Key": "FlatDropTarget"
+				},
+				{
+					"Source": {
+						"Text": "Flat → "
+					},
+					"Translation": {
+						"Text": "平铺导入 → "
+					},
+					"Key": "FlatTargetPrefix"
+				},
+				{
+					"Source": {
+						"Text": "Found · "
+					},
+					"Translation": {
+						"Text": "已找到 · "
+					},
+					"Key": "Found"
+				},
+				{
+					"Source": {
+						"Text": "Full setup and extraction (deferred)"
+					},
+					"Translation": {
+						"Text": "完整配置与解压（后续阶段）"
+					},
+					"Key": "FullSetupAndExtractionDeferred"
+				},
+				{
+					"Source": {
+						"Text": "GET"
+					},
+					"Translation": {
+						"Text": "获取"
+					},
+					"Key": "GET"
+				},
+				{
+					"Source": {
+						"Text": "Game"
+					},
+					"Translation": {
+						"Text": "游戏"
+					},
+					"Key": "Game"
+				},
+				{
+					"Source": {
+						"Text": "GameInfo fileTypeWhiteList contains a non-string value"
+					},
+					"Translation": {
+						"Text": "GameInfo fileTypeWhiteList 包含非字符串值"
+					},
+					"Key": "GameInfoFileTypeWhiteListContainsANonStringValue"
+				},
+				{
+					"Source": {
+						"Text": "GameInfo fileTypeWhiteList must be an array of strings"
+					},
+					"Translation": {
+						"Text": "GameInfo fileTypeWhiteList 必须是字符串数组"
+					},
+					"Key": "GameInfoFileTypeWhiteListMustBeAnArrayOfStrings"
+				},
+				{
+					"Source": {
+						"Text": "HTTP file streaming is unavailable"
+					},
+					"Translation": {
+						"Text": "HTTP 文件流不可用"
+					},
+					"Key": "HTTPFileStreamingIsUnavailable"
+				},
+				{
+					"Source": {
+						"Text": "Hold"
+					},
+					"Translation": {
+						"Text": "按住"
+					},
+					"Key": "Hold"
+				},
+				{
+					"Source": {
+						"Text": "Huge"
+					},
+					"Translation": {
+						"Text": "极大"
+					},
+					"Key": "Huge"
+				},
+				{
+					"Source": {
+						"Text": "Import"
+					},
+					"Translation": {
+						"Text": "导入"
+					},
+					"Key": "Import"
+				},
+				{
+					"Source": {
+						"Text": "Import and place at the current level origin"
+					},
+					"Translation": {
+						"Text": "导入并放置到当前关卡原点"
+					},
+					"Key": "ImportAndPlaceAtTheCurrentLevelOrigin"
+				},
+				{
+					"Source": {
+						"Text": "Import is not supported for this type"
+					},
+					"Translation": {
+						"Text": "暂不支持导入此类型"
+					},
+					"Key": "ImportIsNotSupportedForThisType"
+				},
+				{
+					"Source": {
+						"Text": "Import options"
+					},
+					"Translation": {
+						"Text": "导入选项"
+					},
+					"Key": "ImportOptions"
+				},
+				{
+					"Source": {
+						"Text": "Import standalone MDF through its associated MESH"
+					},
+					"Translation": {
+						"Text": "独立 MDF 请从关联 MESH 导入"
+					},
+					"Key": "ImportStandaloneMDFThroughItsAssociatedMESH"
+				},
+				{
+					"Source": {
+						"Text": "Import to "
+					},
+					"Translation": {
+						"Text": "导入到 "
+					},
+					"Key": "ImportTo"
+				},
+				{
+					"Source": {
+						"Text": "Import → "
+					},
+					"Translation": {
+						"Text": "导入 → "
+					},
+					"Key": "ImportTargetPrefix"
+				},
+				{
+					"Source": {
+						"Text": "Imported"
+					},
+					"Translation": {
+						"Text": "已导入"
+					},
+					"Key": "OutcomeImported"
+				},
+				{
+					"Source": {
+						"Text": "Imported {0} · Validated {1} · Skipped {2} · Failed {3} · Cancelled {4}"
+					},
+					"Translation": {
+						"Text": "导入 {0} · 验证 {1} · 跳过 {2} · 失败 {3} · 取消 {4}"
+					},
+					"Key": "TaskCountSummary"
+				},
+				{
+					"Source": {
+						"Text": "Include subcategories"
+					},
+					"Translation": {
+						"Text": "包含子分类"
+					},
+					"Key": "IncludeSubcategories"
+				},
+				{
+					"Source": {
+						"Text": "Install an existing RE asset library"
+					},
+					"Translation": {
+						"Text": "安装现有 RE 资产库"
+					},
+					"Key": "InstallAnExistingREAssetLibrary"
+				},
+				{
+					"Source": {
+						"Text": "Install local library package"
+					},
+					"Translation": {
+						"Text": "安装本地库包"
+					},
+					"Key": "InstallLocalLibraryPackage"
+				},
+				{
+					"Source": {
+						"Text": "Installation complete"
+					},
+					"Translation": {
+						"Text": "安装完成"
+					},
+					"Key": "InstallationComplete"
+				},
+				{
+					"Source": {
+						"Text": "Installation complete; select the new library on the left"
+					},
+					"Translation": {
+						"Text": "安装完成，可在左侧选择新库"
+					},
+					"Key": "InstallationCompleteSelectTheNewLibraryOnTheLeft"
+				},
+				{
+					"Source": {
+						"Text": "Installed · No known updates"
+					},
+					"Translation": {
+						"Text": "已安装 · 无已知更新"
+					},
+					"Key": "InstalledNoKnownUpdates"
+				},
+				{
+					"Source": {
+						"Text": "Installed · Update available"
+					},
+					"Translation": {
+						"Text": "已安装 · 可更新"
+					},
+					"Key": "InstalledUpdateAvailable"
+				},
+				{
+					"Source": {
+						"Text": "Installed · Update status unknown: local version information is unreadable"
+					},
+					"Translation": {
+						"Text": "已安装 · 更新状态未知：本地版本信息不可读"
+					},
+					"Key": "InstalledUpdateStatusUnknownLocalVersionInformationIsUnreadable"
+				},
+				{
+					"Source": {
+						"Text": "Invalid library ID"
+					},
+					"Translation": {
+						"Text": "非法库 ID"
+					},
+					"Key": "InvalidLibraryID"
+				},
+				{
+					"Source": {
+						"Text": "Invalid placement transform"
+					},
+					"Translation": {
+						"Text": "无效放置变换"
+					},
+					"Key": "InvalidPlacementTransform"
+				},
+				{
+					"Source": {
+						"Text": "Invalid public download ID"
+					},
+					"Translation": {
+						"Text": "无效的公开下载 ID"
+					},
+					"Key": "InvalidPublicDownloadID"
+				},
+				{
+					"Source": {
+						"Text": "Invalid upstream library directory"
+					},
+					"Translation": {
+						"Text": "无效的上游库目录"
+					},
+					"Key": "InvalidUpstreamLibraryDirectory"
+				},
+				{
+					"Source": {
+						"Text": "InvalidRequest: a valid request JSON file and explicit LibraryId / BindingId / AssetKeys are required; import also requires Mode / target / bReplaceExisting"
+					},
+					"Translation": {
+						"Text": "InvalidRequest: 需要有效请求 JSON 文件和显式字段 LibraryId / BindingId / AssetKeys；导入还需 Mode / 目标 / bReplaceExisting"
+					},
+					"Key": "InvalidRequestAValidRequestJSONFileAndExplicitLibraryId"
+				},
+				{
+					"Source": {
+						"Text": "Keep new dependencies referenced by modified objects"
+					},
+					"Translation": {
+						"Text": "保留已修改对象实际引用的新依赖"
+					},
+					"Key": "KeepNewDependenciesReferencedByModifiedObjects"
+				},
+				{
+					"Source": {
+						"Text": "Keep the base layer; these effects are deferred"
+					},
+					"Translation": {
+						"Text": "保留基础层；这些效果留待后续支持"
+					},
+					"Key": "KeepTheBaseLayerTheseEffectsAreDeferred"
+				},
+				{
+					"Source": {
+						"Text": "Kept the existing main asset without comparing its content to the source"
+					},
+					"Translation": {
+						"Text": "保留已有主资产，未检查内容是否与源一致"
+					},
+					"Key": "KeptTheExistingMainAssetWithoutComparingItsContent"
+				},
+				{
+					"Source": {
+						"Text": "Kept the existing main asset without reading sources or dependencies"
+					},
+					"Translation": {
+						"Text": "保留已有主资产；未读取来源或依赖"
+					},
+					"Key": "KeptTheExistingMainAssetWithoutReadingSourcesOr"
+				},
+				{
+					"Source": {
+						"Text": "Known local availability"
+					},
+					"Translation": {
+						"Text": "已知本地可用"
+					},
+					"Key": "KnownLocalAvailability"
+				},
+				{
+					"Source": {
+						"Text": "Large"
+					},
+					"Translation": {
+						"Text": "大"
+					},
+					"Key": "Large"
+				},
+				{
+					"Source": {
+						"Text": "Layered effects such as Dirt are deferred"
+					},
+					"Translation": {
+						"Text": "Dirt 等分层效果后续还原"
+					},
+					"Key": "LayeredEffectsSuchAsDirtAreDeferred"
+				},
+				{
+					"Source": {
+						"Text": "Library package CRC mismatch; the old library was preserved"
+					},
+					"Translation": {
+						"Text": "库包 CRC 不符，旧库保留"
+					},
+					"Key": "LibraryPackageCRCMismatchTheOldLibraryWasPreserved"
+				},
+				{
+					"Source": {
+						"Text": "Library package size mismatch; the old library was preserved"
+					},
+					"Translation": {
+						"Text": "库包长度不符，旧库保留"
+					},
+					"Key": "LibraryPackageSizeMismatchTheOldLibraryWasPreserved"
+				},
+				{
+					"Source": {
+						"Text": "Library root"
+					},
+					"Translation": {
+						"Text": "库根"
+					},
+					"Key": "LibraryRoot"
+				},
+				{
+					"Source": {
+						"Text": "Library, game or platform binding mismatch; the first pass supports DD2 / stm"
+					},
+					"Translation": {
+						"Text": "库、游戏或平台绑定不匹配；首轮支持 DD2 / stm"
+					},
+					"Key": "LibraryGameOrPlatformBindingMismatchTheFirstPass"
+				},
+				{
+					"Source": {
+						"Text": "LibraryId, BindingId and AssetKeys are required"
+					},
+					"Translation": {
+						"Text": "需要 LibraryId、BindingId 与 AssetKeys"
+					},
+					"Key": "LibraryIdBindingIdAndAssetKeysAreRequired"
+				},
+				{
+					"Source": {
+						"Text": "Local source available"
+					},
+					"Translation": {
+						"Text": "本地来源可用"
+					},
+					"Key": "LocalSourceAvailable"
+				},
+				{
+					"Source": {
+						"Text": "Logical path"
+					},
+					"Translation": {
+						"Text": "逻辑路径"
+					},
+					"Key": "LogicalPath"
+				},
+				{
+					"Source": {
+						"Text": "MDF is missing a material used by the mesh: "
+					},
+					"Translation": {
+						"Text": "MDF 缺少网格使用的材质："
+					},
+					"Key": "MDFIsMissingAMaterialUsedByTheMesh"
+				},
+				{
+					"Source": {
+						"Text": "Material effect not reproduced in the first pass: "
+					},
+					"Translation": {
+						"Text": "首轮未还原材质效果："
+					},
+					"Key": "MaterialEffectNotReproducedInTheFirstPass"
+				},
+				{
+					"Source": {
+						"Text": "Medium"
+					},
+					"Translation": {
+						"Text": "中"
+					},
+					"Key": "Medium"
+				},
+				{
+					"Source": {
+						"Text": "Missing · "
+					},
+					"Translation": {
+						"Text": "缺失 · "
+					},
+					"Key": "Missing"
+				},
+				{
+					"Source": {
+						"Text": "Mode not recorded"
+					},
+					"Translation": {
+						"Text": "模式未记录"
+					},
+					"Key": "ModeNotRecorded"
+				},
+				{
+					"Source": {
+						"Text": "New assets could not be cleaned up"
+					},
+					"Translation": {
+						"Text": "新增资产未能清理"
+					},
+					"Key": "NewAssetsCouldNotBeCleanedUp"
+				},
+				{
+					"Source": {
+						"Text": "No asset libraries configured"
+					},
+					"Translation": {
+						"Text": "未配置资产库"
+					},
+					"Key": "NoAssetLibrariesConfigured"
+				},
+				{
+					"Source": {
+						"Text": "No dependency analysis is stored; run Validate explicitly.\n"
+					},
+					"Translation": {
+						"Text": "尚未保留依赖分析，请显式运行 Validate。\n"
+					},
+					"Key": "NoDependencyAnalysisIsStoredRunValidateExplicitlyN"
+				},
+				{
+					"Source": {
+						"Text": "No extracted folder bound"
+					},
+					"Translation": {
+						"Text": "未绑定已有解压目录"
+					},
+					"Key": "NoExtractedFolderBound"
+				},
+				{
+					"Source": {
+						"Text": "No extracted folder bound yet"
+					},
+					"Translation": {
+						"Text": "尚未绑定已有解压目录"
+					},
+					"Key": "NoExtractedFolderBoundYet"
+				},
+				{
+					"Source": {
+						"Text": "None"
+					},
+					"Translation": {
+						"Text": "无"
+					},
+					"Key": "None"
+				},
+				{
+					"Source": {
+						"Text": "Not analyzed; run Validate explicitly"
+					},
+					"Translation": {
+						"Text": "尚未分析；请显式运行 Validate"
+					},
+					"Key": "NotAnalyzedRunValidateExplicitly"
+				},
+				{
+					"Source": {
+						"Text": "Not checked · "
+					},
+					"Translation": {
+						"Text": "未检查 · "
+					},
+					"Key": "NotChecked"
+				},
+				{
+					"Source": {
+						"Text": "Not configured or undetermined"
+					},
+					"Translation": {
+						"Text": "未配置或不可确定"
+					},
+					"Key": "NotConfiguredOrUndetermined"
+				},
+				{
+					"Source": {
+						"Text": "Not recorded"
+					},
+					"Translation": {
+						"Text": "未记录"
+					},
+					"Key": "NotRecorded"
+				},
+				{
+					"Source": {
+						"Text": "Not validated; run Validate"
+					},
+					"Translation": {
+						"Text": "尚未检查；请运行 Validate"
+					},
+					"Key": "NotValidatedRunValidate"
+				},
+				{
+					"Source": {
+						"Text": "Open UE asset"
+					},
+					"Translation": {
+						"Text": "打开 UE 资产"
+					},
+					"Key": "OpenUEAsset"
+				},
+				{
+					"Source": {
+						"Text": "Operation cancelled; the original library was preserved"
+					},
+					"Translation": {
+						"Text": "操作已取消，原库保留"
+					},
+					"Key": "OperationCancelledTheOriginalLibraryWasPreserved"
+				},
+				{
+					"Source": {
+						"Text": "Optional streaming file is missing; using the base texture"
+					},
+					"Translation": {
+						"Text": "可选 streaming 不存在，使用基础贴图"
+					},
+					"Key": "OptionalStreamingFileIsMissingUsingTheBaseTexture"
+				},
+				{
+					"Source": {
+						"Text": "Optional · "
+					},
+					"Translation": {
+						"Text": "可选 · "
+					},
+					"Key": "Optional"
+				},
+				{
+					"Source": {
+						"Text": "Original-path Import → "
+					},
+					"Translation": {
+						"Text": "按原路径 Import → "
+					},
+					"Key": "OriginalPathImport"
+				},
+				{
+					"Source": {
+						"Text": "Original-path import root: "
+					},
+					"Translation": {
+						"Text": "原路径导入根："
+					},
+					"Key": "OriginalPathImportRoot"
+				},
+				{
+					"Source": {
+						"Text": "Override disabled: keep existing assets"
+					},
+					"Translation": {
+						"Text": "Override 关闭：保留已有资产"
+					},
+					"Key": "OverrideDisabledKeepExistingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Override disabled: keep matching assets"
+					},
+					"Translation": {
+						"Text": "Override 关闭：保留同名资产"
+					},
+					"Key": "OverrideDisabledKeepMatchingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Override enabled: update matching main assets and dependencies"
+					},
+					"Translation": {
+						"Text": "Override 开启：更新同名主资产及依赖"
+					},
+					"Key": "OverrideEnabledUpdateMatchingMainAssetsAndDependencies"
+				},
+				{
+					"Source": {
+						"Text": "Override enabled: update matching main assets and dependencies"
+					},
+					"Translation": {
+						"Text": "Override 开启：将更新同名主资产及依赖"
+					},
+					"Key": "OverrideEnabledUpdateMatchingMainAssetsAndDependencies2"
+				},
+				{
+					"Source": {
+						"Text": "Override · Replace matching assets"
+					},
+					"Translation": {
+						"Text": "Override · 覆盖同名资产"
+					},
+					"Key": "OverrideReplaceMatchingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Parsing and import are not supported for this type"
+					},
+					"Translation": {
+						"Text": "此类型暂不支持解析与导入"
+					},
+					"Key": "ParsingAndImportAreNotSupportedForThisType"
+				},
+				{
+					"Source": {
+						"Text": "Pending"
+					},
+					"Translation": {
+						"Text": "待处理"
+					},
+					"Key": "OutcomePending"
+				},
+				{
+					"Source": {
+						"Text": "Place the main asset and dependencies in this folder"
+					},
+					"Translation": {
+						"Text": "主资产及依赖放入此目录"
+					},
+					"Key": "PlaceTheMainAssetAndDependenciesInThisFolder"
+				},
+				{
+					"Source": {
+						"Text": "Platform"
+					},
+					"Translation": {
+						"Text": "平台"
+					},
+					"Key": "Platform"
+				},
+				{
+					"Source": {
+						"Text": "Platform / language"
+					},
+					"Translation": {
+						"Text": "平台 / 语言"
+					},
+					"Key": "PlatformLanguage"
+				},
+				{
+					"Source": {
+						"Text": "Preparing: reading and parsing sources"
+					},
+					"Translation": {
+						"Text": "准备：读取与解析来源"
+					},
+					"Key": "PreparingReadingAndParsingSources"
+				},
+				{
+					"Source": {
+						"Text": "Preserve source folders; the drop location does not change the target"
+					},
+					"Translation": {
+						"Text": "保留来源目录；目标不受拖放落点影响"
+					},
+					"Key": "PreserveSourceFoldersTheDropLocationDoesNotChange"
+				},
+				{
+					"Source": {
+						"Text": "Provide a binding ID, library, DD2 / stm, absolute extracted folder and import root under /Game"
+					},
+					"Translation": {
+						"Text": "请填写明确的绑定 ID、库、DD2 / stm、绝对解压目录及 /Game 下导入根目录"
+					},
+					"Key": "ProvideABindingIDLibraryDD2StmAbsoluteExtracted"
+				},
+				{
+					"Source": {
+						"Text": "Publishing validation results"
+					},
+					"Translation": {
+						"Text": "发布检查结果"
+					},
+					"Key": "PublishingValidationResults"
+				},
+				{
+					"Source": {
+						"Text": "Queued"
+					},
+					"Translation": {
+						"Text": "排队"
+					},
+					"Key": "Queued2"
+				},
+				{
+					"Source": {
+						"Text": "Queued: "
+					},
+					"Translation": {
+						"Text": "已排队："
+					},
+					"Key": "Queued"
+				},
+				{
+					"Source": {
+						"Text": "RE Asset Browser"
+					},
+					"Translation": {
+						"Text": "RE 资产浏览器"
+					},
+					"Key": "BrowserTitle"
+				},
+				{
+					"Source": {
+						"Text": "RE Asset Libraries"
+					},
+					"Translation": {
+						"Text": "RE 资产库"
+					},
+					"Key": "REAssetLibraries"
+				},
+				{
+					"Source": {
+						"Text": "RE2UE Task Results"
+					},
+					"Translation": {
+						"Text": "RE2UE 任务结果"
+					},
+					"Key": "RE2UETaskResults"
+				},
+				{
+					"Source": {
+						"Text": "RE2UE Validation and Dependencies"
+					},
+					"Translation": {
+						"Text": "RE2UE 检查与依赖结果"
+					},
+					"Key": "RE2UEValidationAndDependencies"
+				},
+				{
+					"Source": {
+						"Text": "Reading library package"
+					},
+					"Translation": {
+						"Text": "读取库包"
+					},
+					"Key": "ReadingLibraryPackage"
+				},
+				{
+					"Source": {
+						"Text": "Reading library…"
+					},
+					"Translation": {
+						"Text": "正在读取库…"
+					},
+					"Key": "ReadingLibrary"
+				},
+				{
+					"Source": {
+						"Text": "Reading upstream version information…"
+					},
+					"Translation": {
+						"Text": "读取上游版本信息…"
+					},
+					"Key": "ReadingUpstreamVersionInformation"
+				},
+				{
+					"Source": {
+						"Text": "Remove from Favorites"
+					},
+					"Translation": {
+						"Text": "从收藏夹移除"
+					},
+					"Key": "RemoveFromFavorites"
+				},
+				{
+					"Source": {
+						"Text": "Repair the plugin content installation"
+					},
+					"Translation": {
+						"Text": "修复插件内容安装"
+					},
+					"Key": "RepairThePluginContentInstallation"
+				},
+				{
+					"Source": {
+						"Text": "Replace main assets and dependencies; keep existing assets when disabled"
+					},
+					"Translation": {
+						"Text": "覆盖主资产及依赖；关闭时保留已有资产"
+					},
+					"Key": "ReplaceMainAssetsAndDependenciesKeepExistingAssetsWhen"
+				},
+				{
+					"Source": {
+						"Text": "Required source file found"
+					},
+					"Translation": {
+						"Text": "必需源文件已找到"
+					},
+					"Key": "RequiredSourceFileFound"
+				},
+				{
+					"Source": {
+						"Text": "Required · "
+					},
+					"Translation": {
+						"Text": "必需 · "
+					},
+					"Key": "Required"
+				},
+				{
+					"Source": {
+						"Text": "Resolved source"
+					},
+					"Translation": {
+						"Text": "实际来源"
+					},
+					"Key": "ResolvedSource"
+				},
+				{
+					"Source": {
+						"Text": "Reused an existing material and its references without analyzing dependencies"
+					},
+					"Translation": {
+						"Text": "复用已有材质及引用，未分析其依赖"
+					},
+					"Key": "ReusedAnExistingMaterialAndItsReferencesWithoutAnalyzing"
+				},
+				{
+					"Source": {
+						"Text": "Reused an existing material instance and its references without checking source content"
+					},
+					"Translation": {
+						"Text": "复用已有材质实例及其引用，未检查其源内容"
+					},
+					"Key": "ReusedAnExistingMaterialInstanceAndItsReferencesWithout"
+				},
+				{
+					"Source": {
+						"Text": "Reused an existing texture without checking its source content"
+					},
+					"Translation": {
+						"Text": "复用已有贴图，未检查其源内容"
+					},
+					"Key": "ReusedAnExistingTextureWithoutCheckingItsSourceContent"
+				},
+				{
+					"Source": {
+						"Text": "Reused an existing texture without validating its source"
+					},
+					"Translation": {
+						"Text": "复用已有贴图，未检查来源"
+					},
+					"Key": "ReusedAnExistingTextureWithoutValidatingItsSource"
+				},
+				{
+					"Source": {
+						"Text": "Review the base appearance in the UE material editor"
+					},
+					"Translation": {
+						"Text": "在 UE 材质编辑器核对基础效果"
+					},
+					"Key": "ReviewTheBaseAppearanceInTheUEMaterialEditor"
+				},
+				{
+					"Source": {
+						"Text": "Review the changes and retry the import"
+					},
+					"Translation": {
+						"Text": "核对后重试导入"
+					},
+					"Key": "ReviewTheChangesAndRetryTheImport"
+				},
+				{
+					"Source": {
+						"Text": "Review together with the affected assets"
+					},
+					"Translation": {
+						"Text": "与受影响资产一起核对"
+					},
+					"Key": "ReviewTogetherWithTheAffectedAssets"
+				},
+				{
+					"Source": {
+						"Text": "Right click a folder to add it to your favorites."
+					},
+					"Translation": {
+						"Text": "右键点击文件夹可将其添加到收藏夹。"
+					},
+					"Key": "RightClickAFolderToAddItToYour"
+				},
+				{
+					"Source": {
+						"Text": "Root folder for original-path imports; Flat Import asks for a separate target"
+					},
+					"Translation": {
+						"Text": "按原游戏目录导入的根目录；Flat 另选目标"
+					},
+					"Key": "RootFolderForOriginalPathImportsFlatImportAsks"
+				},
+				{
+					"Source": {
+						"Text": "Save"
+					},
+					"Translation": {
+						"Text": "保存"
+					},
+					"Key": "Save"
+				},
+				{
+					"Source": {
+						"Text": "Save binding"
+					},
+					"Translation": {
+						"Text": "保存绑定"
+					},
+					"Key": "SaveBinding"
+				},
+				{
+					"Source": {
+						"Text": "Search Favorites"
+					},
+					"Translation": {
+						"Text": "搜索收藏夹"
+					},
+					"Key": "SearchFavorites"
+				},
+				{
+					"Source": {
+						"Text": "Search Paths"
+					},
+					"Translation": {
+						"Text": "搜索路径"
+					},
+					"Key": "SearchPaths"
+				},
+				{
+					"Source": {
+						"Text": "Search asset libraries"
+					},
+					"Translation": {
+						"Text": "搜索资产库"
+					},
+					"Key": "SearchAssetLibraries"
+				},
+				{
+					"Source": {
+						"Text": "Search names or source paths in the current category"
+					},
+					"Translation": {
+						"Text": "搜索当前分类中的名称或源路径"
+					},
+					"Key": "SearchNamesOrSourcePathsInTheCurrentCategory"
+				},
+				{
+					"Source": {
+						"Text": "Select Flat Import folder"
+					},
+					"Translation": {
+						"Text": "选择 Flat Import 目录"
+					},
+					"Key": "SelectFlatImportFolder"
+				},
+				{
+					"Source": {
+						"Text": "Select a library"
+					},
+					"Translation": {
+						"Text": "选择资产库"
+					},
+					"Key": "SelectALibrary"
+				},
+				{
+					"Source": {
+						"Text": "Select a library first"
+					},
+					"Translation": {
+						"Text": "请先选择库"
+					},
+					"Key": "SelectALibraryFirst"
+				},
+				{
+					"Source": {
+						"Text": "Select a writable folder under /Game"
+					},
+					"Translation": {
+						"Text": "选择 /Game 下可写目录"
+					},
+					"Key": "SelectAWritableFolderUnderGame"
+				},
+				{
+					"Source": {
+						"Text": "Select an asset library first"
+					},
+					"Translation": {
+						"Text": "请先选择资产库"
+					},
+					"Key": "SelectAnAssetLibraryFirst"
+				},
+				{
+					"Source": {
+						"Text": "Select another folder"
+					},
+					"Translation": {
+						"Text": "选择其他目录"
+					},
+					"Key": "SelectAnotherFolder"
+				},
+				{
+					"Source": {
+						"Text": "Select another folder; existing assets will not be renamed or deleted automatically"
+					},
+					"Translation": {
+						"Text": "选择其他目录；不会自动编号或删除已有资产"
+					},
+					"Key": "SelectAnotherFolderExistingAssetsWillNotBeRenamed"
+				},
+				{
+					"Source": {
+						"Text": "Select another import folder, or enable Override to update using the source type"
+					},
+					"Translation": {
+						"Text": "选择其他导入目录或开启 Override 后按源类型更新"
+					},
+					"Key": "SelectAnotherImportFolderOrEnableOverrideToUpdate"
+				},
+				{
+					"Source": {
+						"Text": "Select asset entries first"
+					},
+					"Translation": {
+						"Text": "请先选择资源条目"
+					},
+					"Key": "SelectAssetEntriesFirst"
+				},
+				{
+					"Source": {
+						"Text": "Select assets first"
+					},
+					"Translation": {
+						"Text": "请先选择资产"
+					},
+					"Key": "SelectAssetsFirst"
+				},
+				{
+					"Source": {
+						"Text": "Select the associated MESH"
+					},
+					"Translation": {
+						"Text": "选择关联 MESH"
+					},
+					"Key": "SelectTheAssociatedMESH"
+				},
+				{
+					"Source": {
+						"Text": "Select the extracted root folder containing natives"
+					},
+					"Translation": {
+						"Text": "选择含 natives 的解压根目录"
+					},
+					"Key": "SelectTheExtractedRootFolderContainingNatives"
+				},
+				{
+					"Source": {
+						"Text": "Settings"
+					},
+					"Translation": {
+						"Text": "设置"
+					},
+					"Key": "Settings"
+				},
+				{
+					"Source": {
+						"Text": "Show in Browser"
+					},
+					"Translation": {
+						"Text": "在浏览器中显示"
+					},
+					"Key": "ShowInBrowser"
+				},
+				{
+					"Source": {
+						"Text": "Sizes reported by the library publisher. RE2UE keeps the compressed package; unpacked size is not its actual disk usage and does not include extracted game files."
+					},
+					"Translation": {
+						"Text": "大小由资产库发布者提供。RE2UE 保留压缩库包；解压大小并非本插件的实际占用，也不包含已解压的游戏文件。"
+					},
+					"Key": "LibrarySizeExplanation"
+				},
+				{
+					"Source": {
+						"Text": "Skeletal mesh placed"
+					},
+					"Translation": {
+						"Text": "已放置骨骼网格"
+					},
+					"Key": "SkeletalMeshPlaced"
+				},
+				{
+					"Source": {
+						"Text": "Skipped"
+					},
+					"Translation": {
+						"Text": "已跳过"
+					},
+					"Key": "OutcomeSkipped"
+				},
+				{
+					"Source": {
+						"Text": "Small"
+					},
+					"Translation": {
+						"Text": "小"
+					},
+					"Key": "Small"
+				},
+				{
+					"Source": {
+						"Text": "Sort"
+					},
+					"Translation": {
+						"Text": "排序"
+					},
+					"Key": "Sort"
+				},
+				{
+					"Source": {
+						"Text": "Source"
+					},
+					"Translation": {
+						"Text": "来源"
+					},
+					"Key": "Source"
+				},
+				{
+					"Source": {
+						"Text": "Source at import"
+					},
+					"Translation": {
+						"Text": "导入时来源"
+					},
+					"Key": "SourceAtImport"
+				},
+				{
+					"Source": {
+						"Text": "Source binding saved"
+					},
+					"Translation": {
+						"Text": "来源绑定已保存"
+					},
+					"Key": "SourceBindingSaved"
+				},
+				{
+					"Source": {
+						"Text": "Source file missing"
+					},
+					"Translation": {
+						"Text": "来源文件缺失"
+					},
+					"Key": "SourceFileMissing"
+				},
+				{
+					"Source": {
+						"Text": "Source path ascending"
+					},
+					"Translation": {
+						"Text": "源路径升序"
+					},
+					"Key": "SourcePathAscending"
+				},
+				{
+					"Source": {
+						"Text": "Source path descending"
+					},
+					"Translation": {
+						"Text": "源路径降序"
+					},
+					"Key": "SourcePathDescending"
+				},
+				{
+					"Source": {
+						"Text": "Source unknown; run Validate"
+					},
+					"Translation": {
+						"Text": "来源未知；请运行 Validate"
+					},
+					"Key": "SourceUnknownRunValidate"
+				},
+				{
+					"Source": {
+						"Text": "Stable key"
+					},
+					"Translation": {
+						"Text": "稳定键"
+					},
+					"Key": "StableKey"
+				},
+				{
+					"Source": {
+						"Text": "Start the import again"
+					},
+					"Translation": {
+						"Text": "重新发起导入"
+					},
+					"Key": "StartTheImportAgain"
+				},
+				{
+					"Source": {
+						"Text": "Static mesh placed"
+					},
+					"Translation": {
+						"Text": "已放置静态网格"
+					},
+					"Key": "StaticMeshPlaced"
+				},
+				{
+					"Source": {
+						"Text": "Streaming and base texture dimensions or formats do not match"
+					},
+					"Translation": {
+						"Text": "streaming 与基础贴图的尺寸或格式不匹配"
+					},
+					"Key": "StreamingAndBaseTextureDimensionsOrFormatsDoNot"
+				},
+				{
+					"Source": {
+						"Text": "Tags"
+					},
+					"Translation": {
+						"Text": "标签"
+					},
+					"Key": "Tags"
+				},
+				{
+					"Source": {
+						"Text": "Target missing"
+					},
+					"Translation": {
+						"Text": "目标缺失"
+					},
+					"Key": "TargetMissing"
+				},
+				{
+					"Source": {
+						"Text": "The UE main asset type does not match the import record"
+					},
+					"Translation": {
+						"Text": "UE 主资产类型与导入记录不符"
+					},
+					"Key": "TheUEMainAssetTypeDoesNotMatchThe"
+				},
+				{
+					"Source": {
+						"Text": "The base layer specifies UV1, but the mesh only has UV0; the approximation uses UV0"
+					},
+					"Translation": {
+						"Text": "该基础层指定 UV1，但网格仅含 UV0；基础近似使用 UV0"
+					},
+					"Key": "TheBaseLayerSpecifiesUV1ButTheMeshOnly"
+				},
+				{
+					"Source": {
+						"Text": "The first pass does not preserve every game mip"
+					},
+					"Translation": {
+						"Text": "首轮不逐层保留游戏 mip"
+					},
+					"Key": "TheFirstPassDoesNotPreserveEveryGameMip"
+				},
+				{
+					"Source": {
+						"Text": "The first pass only supports validated DD2 MESH240423143 / MDF40 / TEX760230703"
+					},
+					"Translation": {
+						"Text": "首轮仅支持已验证的 DD2 MESH240423143 / MDF40 / TEX760230703"
+					},
+					"Key": "TheFirstPassOnlySupportsValidatedDD2MESH240423143MDF40"
+				},
+				{
+					"Source": {
+						"Text": "The library package changed or the cache is corrupt"
+					},
+					"Translation": {
+						"Text": "库包已变化或缓存损坏"
+					},
+					"Key": "TheLibraryPackageChangedOrTheCacheIsCorrupt"
+				},
+				{
+					"Source": {
+						"Text": "The masked material has no recognized alpha channel"
+					},
+					"Translation": {
+						"Text": "裁切材质缺少已识别的 alpha 通道"
+					},
+					"Key": "TheMaskedMaterialHasNoRecognizedAlphaChannel"
+				},
+				{
+					"Source": {
+						"Text": "The original category was removed; returned to the library root"
+					},
+					"Translation": {
+						"Text": "原分类已删除，返回库根"
+					},
+					"Key": "TheOriginalCategoryWasRemovedReturnedToTheLibrary2"
+				},
+				{
+					"Source": {
+						"Text": "The recorded UE main asset is missing"
+					},
+					"Translation": {
+						"Text": "已记录的 UE 主资产已缺失"
+					},
+					"Key": "TheRecordedUEMainAssetIsMissing"
+				},
+				{
+					"Source": {
+						"Text": "The same texture is used for both color and linear data"
+					},
+					"Translation": {
+						"Text": "同一贴图被同时用于颜色和线性数据"
+					},
+					"Key": "TheSameTextureIsUsedForBothColorAnd"
+				},
+				{
+					"Source": {
+						"Text": "The specified file version is missing; other versions will not be used automatically"
+					},
+					"Translation": {
+						"Text": "缺少指定版本文件，不会自动使用其他版本"
+					},
+					"Key": "TheSpecifiedFileVersionIsMissingOtherVersionsWill"
+				},
+				{
+					"Source": {
+						"Text": "The target file is read-only"
+					},
+					"Translation": {
+						"Text": "目标文件只读"
+					},
+					"Key": "TheTargetFileIsReadOnly"
+				},
+				{
+					"Source": {
+						"Text": "The upstream game entry is missing or ambiguous; specify the library source"
+					},
+					"Translation": {
+						"Text": "上游游戏项缺失或不唯一，需明确库卡片来源"
+					},
+					"Key": "TheUpstreamGameEntryIsMissingOrAmbiguousSpecify"
+				},
+				{
+					"Source": {
+						"Text": "This favorite folder is no longer in the library; remove it from Favorites"
+					},
+					"Translation": {
+						"Text": "收藏的目录已不在此库中，可在 Favorites 中移除"
+					},
+					"Key": "ThisFavoriteFolderIsNoLongerInTheLibrary"
+				},
+				{
+					"Source": {
+						"Text": "This resource type is not supported in the first pass"
+					},
+					"Translation": {
+						"Text": "首轮未支持此资源类型"
+					},
+					"Key": "ThisResourceTypeIsNotSupportedInTheFirst"
+				},
+				{
+					"Source": {
+						"Text": "Thumbnail Size"
+					},
+					"Translation": {
+						"Text": "缩略图大小"
+					},
+					"Key": "ThumbnailSize"
+				},
+				{
+					"Source": {
+						"Text": "Tiny"
+					},
+					"Translation": {
+						"Text": "极小"
+					},
+					"Key": "Tiny"
+				},
+				{
+					"Source": {
+						"Text": "Type"
+					},
+					"Translation": {
+						"Text": "类型"
+					},
+					"Key": "Type"
+				},
+				{
+					"Source": {
+						"Text": "Type not recorded"
+					},
+					"Translation": {
+						"Text": "类型未记录"
+					},
+					"Key": "TypeNotRecorded"
+				},
+				{
+					"Source": {
+						"Text": "UE failed to save the asset"
+					},
+					"Translation": {
+						"Text": "UE 保存资产失败"
+					},
+					"Key": "UEFailedToSaveTheAsset"
+				},
+				{
+					"Source": {
+						"Text": "UE import target"
+					},
+					"Translation": {
+						"Text": "UE 导入目标"
+					},
+					"Key": "UEImportTarget2"
+				},
+				{
+					"Source": {
+						"Text": "UE import target…"
+					},
+					"Translation": {
+						"Text": "UE 导入目标…"
+					},
+					"Key": "UEImportTarget"
+				},
+				{
+					"Source": {
+						"Text": "Unknown"
+					},
+					"Translation": {
+						"Text": "未知"
+					},
+					"Key": "SizeUnknown"
+				},
+				{
+					"Source": {
+						"Text": "Unpack"
+					},
+					"Translation": {
+						"Text": "解压"
+					},
+					"Key": "Unpack"
+				},
+				{
+					"Source": {
+						"Text": "Unsupported base shading semantics: "
+					},
+					"Translation": {
+						"Text": "未覆盖基础着色语义："
+					},
+					"Key": "UnsupportedBaseShadingSemantics"
+				},
+				{
+					"Source": {
+						"Text": "Update"
+					},
+					"Translation": {
+						"Text": "更新"
+					},
+					"Key": "Update"
+				},
+				{
+					"Source": {
+						"Text": "Update status unknown: could not read the upstream directory; retry or browse the installed library"
+					},
+					"Translation": {
+						"Text": "更新状态未知：无法读取上游目录，可重查或浏览已安装库"
+					},
+					"Key": "UpdateStatusUnknownCouldNotReadTheUpstreamDirectory"
+				},
+				{
+					"Source": {
+						"Text": "Upstream library metadata is missing fields or outside the supported range"
+					},
+					"Translation": {
+						"Text": "上游库信息缺字段或超出支持范围"
+					},
+					"Key": "UpstreamLibraryMetadataIsMissingFieldsOrOutsideThe"
+				},
+				{
+					"Source": {
+						"Text": "Use Add to install an existing .reassetlib package"
+					},
+					"Translation": {
+						"Text": "使用 Add 安装现有 .reassetlib 库包"
+					},
+					"Key": "UseAddToInstallAnExistingReassetlibPackage"
+				},
+				{
+					"Source": {
+						"Text": "Use original-path import or select a different target"
+					},
+					"Translation": {
+						"Text": "改用原目录导入或选择不同目标"
+					},
+					"Key": "UseOriginalPathImportOrSelectADifferentTarget"
+				},
+				{
+					"Source": {
+						"Text": "Use original-path mode or separate target folders"
+					},
+					"Translation": {
+						"Text": "选择原路径模式或分开目标目录"
+					},
+					"Key": "UseOriginalPathModeOrSeparateTargetFolders"
+				},
+				{
+					"Source": {
+						"Text": "Use the bottom-right library menu → Source to bind an extracted folder; choose the UE import target in Settings → Import options"
+					},
+					"Translation": {
+						"Text": "请从右下角资产库 → 来源绑定已有解压目录；UE 导入目标在设置 → 导入选项中选择"
+					},
+					"Key": "UseTheBottomRightLibraryMenuSourceToBind"
+				},
+				{
+					"Source": {
+						"Text": "Using the highest complete mip; UE generates the remaining mips"
+					},
+					"Translation": {
+						"Text": "使用最高完整 mip，其他 mip 由 UE 生成"
+					},
+					"Key": "UsingTheHighestCompleteMipUEGeneratesTheRemaining"
+				},
+				{
+					"Source": {
+						"Text": "Valid"
+					},
+					"Translation": {
+						"Text": "有效"
+					},
+					"Key": "Valid"
+				},
+				{
+					"Source": {
+						"Text": "Validate"
+					},
+					"Translation": {
+						"Text": "检查"
+					},
+					"Key": "Validate"
+				},
+				{
+					"Source": {
+						"Text": "Validate again (bypass cache)"
+					},
+					"Translation": {
+						"Text": "重新检查（绕过缓存）"
+					},
+					"Key": "ValidateAgainBypassCache"
+				},
+				{
+					"Source": {
+						"Text": "Validate sources, dependencies and import mappings for the selected assets"
+					},
+					"Translation": {
+						"Text": "检查所选资产的来源、依赖和导入映射"
+					},
+					"Key": "ValidateSourcesDependenciesAndImportMappingsForTheSelected"
+				},
+				{
+					"Source": {
+						"Text": "Validated"
+					},
+					"Translation": {
+						"Text": "已检查"
+					},
+					"Key": "OutcomeValidated"
+				},
+				{
+					"Source": {
+						"Text": "Validation blocked"
+					},
+					"Translation": {
+						"Text": "检查阻塞"
+					},
+					"Key": "ValidationBlocked"
+				},
+				{
+					"Source": {
+						"Text": "Validation has warnings"
+					},
+					"Translation": {
+						"Text": "检查有警告"
+					},
+					"Key": "ValidationHasWarnings"
+				},
+				{
+					"Source": {
+						"Text": "Validation passed (does not mean imported)"
+					},
+					"Translation": {
+						"Text": "检查通过（不表示已导入）"
+					},
+					"Key": "ValidationPassedDoesNotMeanImported"
+				},
+				{
+					"Source": {
+						"Text": "Validation results"
+					},
+					"Translation": {
+						"Text": "检查结果"
+					},
+					"Key": "ValidationResults"
+				},
+				{
+					"Source": {
+						"Text": "Verifying and installing the library package…"
+					},
+					"Translation": {
+						"Text": "校验并安装库包…"
+					},
+					"Key": "VerifyingAndInstallingTheLibraryPackage"
+				},
+				{
+					"Source": {
+						"Text": "View and search"
+					},
+					"Translation": {
+						"Text": "显示与搜索"
+					},
+					"Key": "ViewAndSearch"
+				},
+				{
+					"Source": {
+						"Text": "View latest task"
+					},
+					"Translation": {
+						"Text": "查看最近任务"
+					},
+					"Key": "ViewLatestTask"
+				},
+				{
+					"Source": {
+						"Text": "View validation / dependency results"
+					},
+					"Translation": {
+						"Text": "查看检查 / 依赖结果"
+					},
+					"Key": "ViewValidationDependencyResults"
+				},
+				{
+					"Source": {
+						"Text": "Wait for the library to finish loading"
+					},
+					"Translation": {
+						"Text": "请等待库加载完成"
+					},
+					"Key": "WaitForTheLibraryToFinishLoading"
+				},
+				{
+					"Source": {
+						"Text": "Wrong type"
+					},
+					"Translation": {
+						"Text": "类型不符"
+					},
+					"Key": "WrongType"
+				},
+				{
+					"Source": {
+						"Text": "X Large"
+					},
+					"Translation": {
+						"Text": "很大"
+					},
+					"Key": "XLarge"
+				},
+				{
+					"Source": {
+						"Text": "for more information"
+					},
+					"Translation": {
+						"Text": "查看更多"
+					},
+					"Key": "ForMoreInformation"
+				},
+				{
+					"Source": {
+						"Text": "{0} RE assets"
+					},
+					"Translation": {
+						"Text": "{0} 个 RE 资产"
+					},
+					"Key": "DragAssetCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} import locations · {1} problems"
+					},
+					"Translation": {
+						"Text": "导入位置 {0} · 异常 {1}"
+					},
+					"Key": "ImportLocationCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} items · {1} selected   {2}"
+					},
+					"Translation": {
+						"Text": "{0} 项 · 已选 {1} 项   {2}"
+					},
+					"Key": "ItemCountSummary"
+				},
+				{
+					"Source": {
+						"Text": "{0} messages; see the context menu for the full list\n"
+					},
+					"Translation": {
+						"Text": "{0} 项提示；完整清单见右键详情\n"
+					},
+					"Key": "IssueCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} recorded; use “View validation / dependency results” for the full list"
+					},
+					"Translation": {
+						"Text": "已记录 {0} 项；完整清单见右键“查看检查 / 依赖结果”"
+					},
+					"Key": "DependencyCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} · {1} browsable entries · loaded in {2} s{3}"
+					},
+					"Translation": {
+						"Text": "{0} · {1} 可浏览条目 · 加载 {2} 秒{3}"
+					},
+					"Key": "LibraryLoadSummary"
+				}
+			]
+		}
+	]
+}

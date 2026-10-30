@@ -115,7 +115,7 @@ public:
             if(Phase==6)
             {
                 World->SetCurrentLevel(InitialLevel);
-                Test->TestTrue(TEXT("Changed level reported separately"),Result.Items[0].PlacementResult.Contains(TEXT("目标关卡已改变")));
+                Test->TestTrue(TEXT("Changed level reported separately"),Result.Items[0].PlacementResult == NSLOCTEXT("RE2UE", "AssetRetainedTheTargetLevelChangedSoPlacementWas", "Asset retained; the target level changed, so placement was skipped").ToString());
                 Request.AssetKeys={TEXT("queue-unsupported")};
             }
             else { Request.AssetKeys={TEXT("queue-static"),TEXT("queue-skeletal")}; Request.bReplaceExisting=true; Request.bPlace=false; }
