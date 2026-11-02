@@ -43,11 +43,7 @@ namespace
 				return false;
 			}
 		}
-		if (!Request.ThumbnailDirectory.IsEmpty() && !IFileManager::Get().DirectoryExists(*Request.ThumbnailDirectory))
-		{
-			Error = FText::Format(NSLOCTEXT("RE2UE", "CreationMissingThumbnailDirectory", "Thumbnail directory does not exist: {0}"), FText::FromString(Request.ThumbnailDirectory)).ToString();
-			return false;
-		}
+
 		return true;
 	}
 
@@ -76,10 +72,11 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 		Work->Completed = 0;
 		Work->Total = 0;
 	}
+	const FString SourcePath = Request.SourcePath.TrimStartAndEnd().TrimQuotes();
 	TArray<FString> Lines;
 	if (Request.Source == ERELibraryCreationSource::ListFile)
 	{
-		if (!FFileHelper::LoadFileToStringArray(Lines, *Request.SourcePath))
+		if (!FFileHelper::LoadFileToStringArray(Lines, *SourcePath))
 		{
 			Error = FText::Format(NSLOCTEXT("RE2UE", "CreationUnreadableList", "Cannot read source list: {0}"), FText::FromString(Request.SourcePath)).ToString();
 			return false;
@@ -87,7 +84,7 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 	}
 	else
 	{
-		FString Root = FPaths::ConvertRelativePathToFull(Request.SourcePath);
+		FString Root = FPaths::ConvertRelativePathToFull(SourcePath);
 		FPaths::NormalizeDirectoryName(Root);
 		if (!FPaths::GetCleanFilename(Root).Equals(TEXT("natives"), ESearchCase::IgnoreCase))
 		{
@@ -129,43 +126,49 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 	}
 	Lines.Sort();
 	FRELibraryCreationPreview Candidate;
+	if (!Request.ThumbnailDirectory.IsEmpty() && !IFileManager::Get().DirectoryExists(*Request.ThumbnailDirectory))
+	{
+		Candidate.Warnings.Add(
+		    FText::Format(NSLOCTEXT("RE2UE", "CreationMissingThumbnailDirectory", "Thumbnail directory does not exist: {0}"), FText::FromString(Request.ThumbnailDirectory)).ToString());
+	}
 	Candidate.Library.Id = Request.Game;
 	Candidate.Library.Game = Request.Game;
 	Candidate.Library.FileTypeWhiteList = Request.FileTypeWhiteList;
-	const TSet<FString> Languages = {TEXT("ja"),
-	    TEXT("en"),
-	    TEXT("fr"),
-	    TEXT("it"),
-	    TEXT("de"),
-	    TEXT("es"),
-	    TEXT("ru"),
-	    TEXT("pl"),
-	    TEXT("nl"),
-	    TEXT("pt"),
-	    TEXT("ptbr"),
-	    TEXT("ko"),
-	    TEXT("zhtw"),
-	    TEXT("zhcn"),
-	    TEXT("fi"),
-	    TEXT("sv"),
-	    TEXT("da"),
-	    TEXT("no"),
-	    TEXT("cs"),
-	    TEXT("hu"),
-	    TEXT("sk"),
-	    TEXT("ar"),
-	    TEXT("tr"),
-	    TEXT("bg"),
-	    TEXT("el"),
-	    TEXT("ro"),
-	    TEXT("th"),
-	    TEXT("ua"),
-	    TEXT("vi"),
-	    TEXT("id"),
-	    TEXT("fc"),
-	    TEXT("hi"),
-	    TEXT("es419")};
-	const TSet<FString> Platforms = {TEXT("x64"), TEXT("stm"), TEXT("msg")};
+	const TMap<FString, FString> Languages = {{TEXT("ja"), TEXT("Japanese")},
+	    {TEXT("en"), TEXT("English")},
+	    {TEXT("fr"), TEXT("French")},
+	    {TEXT("it"), TEXT("Italian")},
+	    {TEXT("de"), TEXT("German")},
+	    {TEXT("es"), TEXT("Spanish")},
+	    {TEXT("ru"), TEXT("Russian")},
+	    {TEXT("pl"), TEXT("Polish")},
+	    {TEXT("nl"), TEXT("Dutch")},
+	    {TEXT("pt"), TEXT("Portuguese")},
+	    {TEXT("ptbr"), TEXT("PortugueseBr")},
+	    {TEXT("ko"), TEXT("Korean")},
+	    {TEXT("zhtw"), TEXT("TransitionalChinese")},
+	    {TEXT("zhcn"), TEXT("SimplelifiedChinese")},
+	    {TEXT("fi"), TEXT("Finnish")},
+	    {TEXT("sv"), TEXT("Swedish")},
+	    {TEXT("da"), TEXT("Danish")},
+	    {TEXT("no"), TEXT("Norwegian")},
+	    {TEXT("cs"), TEXT("Czech")},
+	    {TEXT("hu"), TEXT("Hungarian")},
+	    {TEXT("sk"), TEXT("Slovak")},
+	    {TEXT("ar"), TEXT("Arabic")},
+	    {TEXT("tr"), TEXT("Turkish")},
+	    {TEXT("bg"), TEXT("Bulgarian")},
+	    {TEXT("el"), TEXT("Greek")},
+	    {TEXT("ro"), TEXT("Romanian")},
+	    {TEXT("th"), TEXT("Thai")},
+	    {TEXT("ua"), TEXT("Ukrainian")},
+	    {TEXT("vi"), TEXT("Vietnamese")},
+	    {TEXT("id"), TEXT("Indonesian")},
+	    {TEXT("fc"), TEXT("Fiction")},
+	    {TEXT("hi"), TEXT("Hindi")},
+	    {TEXT("es419"), TEXT("LatinAmericanSpanish")}};
+	const TMap<FString, FString> Platforms = {{TEXT("x64"), TEXT("PC")}, {TEXT("stm"), TEXT("Steam")}, {TEXT("msg"), TEXT("GamePass")}};
+	const TMap<FString, FString> Categories = {{TEXT("pfb"), TEXT("Prefab Files")}, {TEXT("user"), TEXT("UserData Files")}, {TEXT("scn"), TEXT("Scene Files")}};
 	TSet<FString> Seen;
 	if (Work)
 	{
@@ -193,10 +196,10 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 		if (Parts.Num() < 3 || Parts[0] != TEXT("natives") || !IsIdentifier(Parts[1]) || Parts.Contains(TEXT("..")) || Parts.Contains(TEXT(".")) || Parts.Contains(TEXT("")) ||
 		    Line.Contains(TEXT(":")) || Line.Contains(TEXT("|")) || Line.Contains(TEXT("\t")))
 		{
-			Error = FText::Format(
-			    NSLOCTEXT("RE2UE", "CreationInvalidSourcePath", "Invalid source path on line {0}: {1}. Expected natives/<platform>/<file>."), FText::AsNumber(Index + 1), FText::FromString(Line))
-			            .ToString();
-			return false;
+			Candidate.Warnings.Add(
+			    FText::Format(NSLOCTEXT("RE2UE", "CreationSkippedSourcePath", "Skipped invalid source path: {0}. Expected natives/<platform>/<file>."), FText::FromString(Line)).ToString());
+			++Candidate.SkippedFiles;
+			continue;
 		}
 		if (Parts.Contains(TEXT("streaming")))
 		{
@@ -206,7 +209,7 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 		TArray<FString> Suffixes;
 		Parts.Last().ParseIntoArray(Suffixes, TEXT("."), false);
 		int32 VersionIndex = INDEX_NONE;
-		for (int32 I = Suffixes.Num() - 1; I >= 2; --I)
+		for (int32 I = 2; I < Suffixes.Num(); ++I)
 		{
 			if (IsVersion(Suffixes[I]))
 			{
@@ -216,6 +219,7 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 		}
 		if (VersionIndex == INDEX_NONE)
 		{
+			Candidate.Warnings.Add(FText::Format(NSLOCTEXT("RE2UE", "CreationSkippedUnversioned", "Skipped unversioned filename: {0}"), FText::FromString(Line)).ToString());
 			++Candidate.SkippedFiles;
 			continue;
 		}
@@ -223,41 +227,34 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 		const FString& Version = Suffixes[VersionIndex];
 		FString Platform, Language;
 		const int32 ExtraCount = Suffixes.Num() - VersionIndex - 1;
-		if (ExtraCount == 1 && Languages.Contains(Suffixes.Last()))
+		if (ExtraCount == 1)
 		{
-			Language = Suffixes.Last();
+			if (Platforms.Contains(Suffixes.Last()))
+			{
+				Platform = Suffixes.Last();
+			}
+			else
+			{
+				Language = Suffixes.Last();
+			}
 		}
-		else if (ExtraCount == 1 && Platforms.Contains(Suffixes.Last()))
-		{
-			Platform = Suffixes.Last();
-		}
-		else if (ExtraCount == 2 && Platforms.Contains(Suffixes[VersionIndex + 1]) && Languages.Contains(Suffixes.Last()))
+		else if (ExtraCount >= 2)
 		{
 			Platform = Suffixes[VersionIndex + 1];
-			Language = Suffixes.Last();
-		}
-		else if (ExtraCount != 0)
-		{
-			Error = FText::Format(NSLOCTEXT("RE2UE", "CreationUnknownVariant", "Unknown platform or language suffix: {0}"), FText::FromString(Line)).ToString();
-			return false;
+			Language = Suffixes[VersionIndex + 2];
+			for (int32 I = VersionIndex + 3; I < Suffixes.Num(); ++I)
+			{
+				Language += TEXT(".") + Suffixes[I];
+			}
 		}
 		if (!IsIdentifier(Type) || Suffixes.Contains(TEXT("")))
 		{
-			Error = FText::Format(NSLOCTEXT("RE2UE", "CreationInvalidExtension", "Invalid versioned filename: {0}"), FText::FromString(Line)).ToString();
-			return false;
+			Candidate.Warnings.Add(FText::Format(NSLOCTEXT("RE2UE", "CreationInvalidExtension", "Invalid versioned filename: {0}"), FText::FromString(Line)).ToString());
+			++Candidate.SkippedFiles;
+			continue;
 		}
 		const FString VersionKey = Type.ToUpper() + TEXT("_VERSION");
-		if (const FString* Existing = Candidate.Library.Versions.Find(VersionKey); Existing && *Existing != Version)
-		{
-			Error = FText::Format(
-			    NSLOCTEXT(
-			        "RE2UE", "CreationMixedVersions", "File type {0} has conflicting versions {1} and {2}. Use a source containing one version per type; the library format cannot represent both."),
-			    FText::FromString(Type),
-			    FText::FromString(*Existing),
-			    FText::FromString(Version))
-			            .ToString();
-			return false;
-		}
+
 		Candidate.Library.Versions.Add(VersionKey, Version);
 		Candidate.NativePlatforms.AddUnique(Parts[1]);
 		if (!Language.IsEmpty())
@@ -279,17 +276,29 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 		Entry->Path = Path;
 		Entry->DisplayName = FPaths::GetCleanFilename(Path);
 		Entry->Tags = Entry->DisplayName;
+		if (!Platform.IsEmpty())
+		{
+			const FString* Name = Platforms.Find(Platform);
+			Entry->DisplayName += TEXT(" (") + (Name ? *Name : Platform) + TEXT(")");
+		}
+		if (!Language.IsEmpty())
+		{
+			const FString* Name = Languages.Find(Language);
+			Entry->DisplayName += TEXT(" (") + (Name ? *Name : Language) + TEXT(")");
+		}
 		Entry->Platform = Platform;
 		Entry->Language = Language;
 		if (Type != TEXT("mesh") && Type != TEXT("chain") && Type != TEXT("chain2") && Type != TEXT("fbxskel"))
 		{
-			Entry->Category = Type.ToUpper() + TEXT(" Files");
+			const FString* Category = Categories.Find(Type);
+			Entry->Category = Category ? *Category : Type.ToUpper() + TEXT(" Files");
 		}
 		Candidate.Library.Entries.Add(MoveTemp(Entry));
 	}
 	if (Candidate.Library.Entries.IsEmpty())
 	{
 		Error = NSLOCTEXT("RE2UE", "CreationEmptySource", "No versioned assets were found in the source.").ToString();
+		Preview = MoveTemp(Candidate);
 		return false;
 	}
 	const FString Catalog = CatalogText(Candidate.Library);
@@ -320,9 +329,18 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 	return true;
 }
 
-bool RE2UE::CreateLibraryPackage(const FRELibraryCreationRequest& Request, const FRELibraryCreationPreview& Preview, const FString& Destination, FString& Error, FRELibraryWork* Work)
+bool RE2UE::CreateLibraryPackage(
+    const FRELibraryCreationRequest& Request, const FRELibraryCreationPreview& Preview, const FString& Destination, FString& Error, FRELibraryWork* Work, TArray<FString>* Warnings)
 {
 	Error.Reset();
+	if (Warnings)
+	{
+		Warnings->Reset();
+		if (!Request.ThumbnailDirectory.IsEmpty() && !IFileManager::Get().DirectoryExists(*Request.ThumbnailDirectory))
+		{
+			Warnings->Add(FText::Format(NSLOCTEXT("RE2UE", "CreationMissingThumbnailDirectory", "Thumbnail directory does not exist: {0}"), FText::FromString(Request.ThumbnailDirectory)).ToString());
+		}
+	}
 	if (!ValidateRequest(Request, Error) || (Work && Work->CheckCancelled(Error)))
 	{
 		return false;
@@ -350,6 +368,7 @@ bool RE2UE::CreateLibraryPackage(const FRELibraryCreationRequest& Request, const
 		return false;
 	}
 	TMap<FString, uint32> ThumbnailCRCs;
+	TSet<FString> ThumbnailMembers;
 	{
 		FZipArchiveWriter Writer(Handle, EZipArchiveOptions::Deflate);
 		const FDateTime Timestamp = FDateTime::UtcNow();
@@ -399,17 +418,24 @@ bool RE2UE::CreateLibraryPackage(const FRELibraryCreationRequest& Request, const
 			{
 				const FString Member = Preview.Library.ThumbnailMember(*Entry);
 				const FString Filename = Request.ThumbnailDirectory / FPaths::GetCleanFilename(Member);
-				if (!ThumbnailCRCs.Contains(Member) && IFileManager::Get().FileExists(*Filename))
+				if (!ThumbnailMembers.Contains(Member) && IFileManager::Get().FileExists(*Filename))
 				{
+					ThumbnailMembers.Add(Member);
 					TArray<uint8> Data;
 					FImage Image;
-					if (!FFileHelper::LoadFileToArray(Data, *Filename) || !DecodeThumbnail(Data, Image, Error))
+					FString ThumbnailError;
+					if (!FFileHelper::LoadFileToArray(Data, *Filename) || !DecodeThumbnail(Data, Image, ThumbnailError))
 					{
-						Error = FText::Format(NSLOCTEXT("RE2UE", "CreationBadThumbnail", "Cannot read a valid JP2 thumbnail: {0}"), FText::FromString(Filename)).ToString();
-						return false;
+						if (Warnings)
+						{
+							Warnings->Add(FText::Format(NSLOCTEXT("RE2UE", "CreationBadThumbnail", "Cannot read a valid JP2 thumbnail: {0}"), FText::FromString(Filename)).ToString());
+						}
 					}
-					ThumbnailCRCs.Add(Member, FCrc::MemCrc32(Data.GetData(), Data.Num()));
-					Writer.AddFile(Member, Data, Timestamp);
+					else
+					{
+						ThumbnailCRCs.Add(Member, FCrc::MemCrc32(Data.GetData(), Data.Num()));
+						Writer.AddFile(Member, Data, Timestamp);
+					}
 				}
 			}
 			if (Work)

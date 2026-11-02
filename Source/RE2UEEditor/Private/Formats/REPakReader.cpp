@@ -81,23 +81,17 @@ namespace
 		return true;
 	}
 
-	bool ReadEntry(const FString& PakPath, const FREPakEntry& Entry, TArray<uint8>& OutBytes, FString& Error)
+	bool DecodeEntry(const FString& PakPath, const FREPakEntry& Entry, TFunctionRef<bool(const uint8*, int32)> Write, FString& Error, FREPakWorkState* State = nullptr)
 	{
-		OutBytes.Reset();
 		Error.Reset();
-		if (Entry.Encryption != 0)
+		if (!Entry.ReadError.IsEmpty())
 		{
-			Error = FString::Printf(TEXT("%s: encrypted resource data (type %u) is not supported"), *PakPath, Entry.Encryption);
+			Error = Entry.ReadError;
 			return false;
 		}
-		if (Entry.Compression > 2)
+		if (Entry.Encryption > 5 || Entry.Compression > 2)
 		{
-			Error = FString::Printf(TEXT("%s: unsupported PAK compression %u"), *PakPath, Entry.Compression);
-			return false;
-		}
-		if (Entry.CompressedSize > MAX_int32 || Entry.UncompressedSize > MAX_int32)
-		{
-			Error = TEXT("PAK resource exceeds the supported 2 GiB per-file buffer size");
+			Error = FString::Printf(TEXT("Unsupported PAK compression %u or resource encryption %u"), Entry.Compression, Entry.Encryption);
 			return false;
 		}
 		TUniquePtr<IFileHandle> File(FPlatformFileManager::Get().GetPlatformFile().OpenRead(*PakPath));
@@ -106,19 +100,34 @@ namespace
 			Error = TEXT("Cannot open PAK: ") + PakPath;
 			return false;
 		}
+		auto Cancelled = [&]()
+		{
+			if (State && State->bCancel.load())
+			{
+				Error = TEXT("PAK extraction cancelled");
+				return true;
+			}
+			return false;
+		};
 		if (Entry.ChunkTable)
 		{
 			const FREPakChunkTable& Table = *Entry.ChunkTable;
-			TArray<uint8> Decoded;
-			Decoded.Reserve(int32(Entry.UncompressedSize));
-			TArray<uint8> Block;
+			TArray<uint8> Block, CompressedBlock;
 			Block.SetNumUninitialized(int32(Table.BlockSize));
-			TArray<uint8> CompressedBlock;
 			uint64 Remaining = Entry.UncompressedSize;
-			int32 Index = int32(Entry.Offset);
+			uint64 Index = Entry.Offset;
 			while (Remaining)
 			{
-				const FREPakChunk& Chunk = Table.Chunks[Index++];
+				if (Cancelled())
+				{
+					return false;
+				}
+				if (Index >= uint64(Table.Chunks.Num()))
+				{
+					Error = TEXT("PAK resource exceeds chunk table");
+					return false;
+				}
+				const FREPakChunk& Chunk = Table.Chunks[int32(Index++)];
 				CompressedBlock.SetNumUninitialized(int32(Chunk.CompressedSize));
 				if (!File->Seek(int64(Chunk.Offset)) || !File->Read(CompressedBlock.GetData(), CompressedBlock.Num()))
 				{
@@ -126,81 +135,271 @@ namespace
 					return false;
 				}
 				const uint8* BlockData = CompressedBlock.GetData();
+				const int32 CopySize = int32(FMath::Min(Remaining, uint64(Table.BlockSize)));
 				if (Chunk.CompressedSize != Table.BlockSize)
 				{
 					const size_t DecodedSize = ZSTD_decompress(Block.GetData(), Block.Num(), CompressedBlock.GetData(), CompressedBlock.Num());
-					if (ZSTD_isError(DecodedSize) || DecodedSize != Table.BlockSize)
+					if (ZSTD_isError(DecodedSize) || DecodedSize < size_t(CopySize))
 					{
 						Error = TEXT("Invalid Zstd PAK chunk or chunk output size mismatch: ") + PakPath;
 						return false;
 					}
 					BlockData = Block.GetData();
 				}
-				const int32 CopySize = int32(FMath::Min(Remaining, uint64(Table.BlockSize)));
-				Decoded.Append(BlockData, CopySize);
+				if (!Write(BlockData, CopySize))
+				{
+					return false;
+				}
 				Remaining -= CopySize;
 			}
-			OutBytes = MoveTemp(Decoded);
 			return true;
 		}
-		const uint64 Size = uint64(File->Size());
-		if (Entry.Offset > Size || Entry.CompressedSize > Size - Entry.Offset || !File->Seek(int64(Entry.Offset)))
+		const uint64 FileSize = uint64(File->Size());
+		if (Entry.Offset > FileSize || Entry.CompressedSize > FileSize - Entry.Offset || !File->Seek(int64(Entry.Offset)))
 		{
 			Error = TEXT("PAK resource range is outside the current file: ") + PakPath;
 			return false;
 		}
-		TArray<uint8> Compressed;
-		Compressed.SetNumUninitialized(int32(Entry.CompressedSize));
-		if (Compressed.Num() && !File->Read(Compressed.GetData(), Compressed.Num()))
+
+		// ResourceCipher stores an 8-byte plaintext length followed by 64-byte LE key/data pairs.
+		// Ekey and NSACloud use the same modulus/exponent for resource encryption types 1..5.
+		BIGNUM* Modulus = nullptr;
+		BIGNUM* Exponent = nullptr;
+		BN_CTX* Context = nullptr;
+		BIGNUM *Key = nullptr, *Data = nullptr, *Divisor = nullptr, *Plain = nullptr;
+		ON_SCOPE_EXIT
 		{
-			Error = TEXT("Cannot read PAK resource: ") + PakPath;
-			return false;
+			BN_free(Modulus);
+			BN_free(Exponent);
+			BN_free(Key);
+			BN_free(Data);
+			BN_free(Divisor);
+			BN_free(Plain);
+			BN_CTX_free(Context);
+		};
+		uint64 Remaining = Entry.CompressedSize;
+		if (Entry.Encryption)
+		{
+			uint64 PlainSize = 0;
+			if (Remaining < 8 || (Remaining - 8) % 128 || !File->Read(reinterpret_cast<uint8*>(&PlainSize), 8) || PlainSize / 8 + (PlainSize % 8 != 0) != (Remaining - 8) / 128)
+			{
+				Error = TEXT("Invalid encrypted PAK resource length or block count");
+				return false;
+			}
+			Remaining = PlainSize;
+			Context = BN_CTX_new();
+			Key = BN_new();
+			Data = BN_new();
+			Divisor = BN_new();
+			Plain = BN_new();
+			if (!Context || !Key || !Data || !Divisor || !Plain || !BN_dec2bn(&Modulus, "1568686865054570187863272147082498742496103300192247296268169267816005687059") ||
+			    !BN_dec2bn(&Exponent, "509867534609654097950522059535285117929468839027994234503264598402576925376"))
+			{
+				Error = TEXT("Cannot initialize PAK resource cipher");
+				return false;
+			}
 		}
+		const uint64 SourceSize = Remaining;
+		TArray<uint8> Input, Encrypted;
+		Input.SetNumUninitialized(64 * 1024);
+		auto ReadInput = [&](int32& Size)
+		{
+			if (Cancelled())
+			{
+				return false;
+			}
+			Size = int32(FMath::Min(Remaining, uint64(Input.Num())));
+			if (!Entry.Encryption)
+			{
+				if (Size && !File->Read(Input.GetData(), Size))
+				{
+					Error = TEXT("Cannot read PAK resource: ") + PakPath;
+					return false;
+				}
+			}
+			else
+			{
+				const int32 BlockCount = (Size + 7) / 8;
+				Encrypted.SetNumUninitialized(BlockCount * 128);
+				if (!File->Read(Encrypted.GetData(), Encrypted.Num()))
+				{
+					Error = TEXT("Cannot read encrypted PAK resource");
+					return false;
+				}
+				for (int32 I = 0; I < BlockCount; ++I)
+				{
+					if (Cancelled())
+					{
+						return false;
+					}
+					uint8 Bytes[8];
+					const uint8* Pair = Encrypted.GetData() + I * 128;
+					if (!BN_lebin2bn(Pair, 64, Key) || !BN_lebin2bn(Pair + 64, 64, Data) || !BN_mod_exp(Divisor, Key, Exponent, Modulus, Context) || BN_is_zero(Divisor) ||
+					    !BN_div(Plain, nullptr, Data, Divisor, Context) || BN_bn2lebinpad(Plain, Bytes, 8) != 8)
+					{
+						Error = TEXT("Invalid encrypted PAK resource block");
+						return false;
+					}
+					FMemory::Memcpy(Input.GetData() + I * 8, Bytes, FMath::Min(8, Size - I * 8));
+				}
+			}
+			Remaining -= Size;
+			return true;
+		};
 		if (Entry.Compression == 0)
 		{
-			if (Entry.CompressedSize != Entry.UncompressedSize)
+			if (SourceSize != Entry.UncompressedSize)
 			{
 				Error = TEXT("Uncompressed PAK resource has mismatched sizes");
 				return false;
 			}
-			OutBytes = MoveTemp(Compressed);
+			while (Remaining)
+			{
+				int32 Size;
+				if (!ReadInput(Size) || !Write(Input.GetData(), Size))
+				{
+					return false;
+				}
+			}
 			return true;
 		}
-		TArray<uint8> Decoded;
-		// A one-byte buffer lets codecs validate a valid empty stream.
-		Decoded.SetNumUninitialized(FMath::Max(1, int32(Entry.UncompressedSize)));
+		TArray<uint8> Output;
+		Output.SetNumUninitialized(64 * 1024);
+		uint64 Written = 0;
+		auto WriteDecoded = [&](int32 Size)
+		{
+			if (uint64(Size) > Entry.UncompressedSize - Written)
+			{
+				Error = TEXT("PAK decompressed size exceeds directory size");
+				return false;
+			}
+			Written += Size;
+			return Write(Output.GetData(), Size);
+		};
+		bool bFinished = false;
 		if (Entry.Compression == 1)
 		{
 			z_stream Stream{};
-			Stream.next_in = Compressed.GetData();
-			Stream.avail_in = uint32(Compressed.Num());
-			Stream.next_out = Decoded.GetData();
-			Stream.avail_out = uint32(Decoded.Num());
-			const int Init = inflateInit2(&Stream, -MAX_WBITS);
-			if (Init != Z_OK)
+			if (inflateInit2(&Stream, -MAX_WBITS) != Z_OK)
 			{
 				Error = TEXT("Cannot initialize raw Deflate decoder");
 				return false;
 			}
-			const int Status = inflate(&Stream, Z_FINISH);
-			const bool bValid = Status == Z_STREAM_END && Stream.total_out == Entry.UncompressedSize && Stream.total_in == Entry.CompressedSize;
-			inflateEnd(&Stream);
-			if (!bValid)
+			ON_SCOPE_EXIT
 			{
-				Error = TEXT("Invalid Deflate data or PAK decompressed size mismatch");
-				return false;
+				inflateEnd(&Stream);
+			};
+			while (Remaining && !bFinished)
+			{
+				int32 Size;
+				if (!ReadInput(Size))
+				{
+					return false;
+				}
+				Stream.next_in = Input.GetData();
+				Stream.avail_in = uint32(Size);
+				do
+				{
+					if (Cancelled())
+					{
+						return false;
+					}
+					Stream.next_out = Output.GetData();
+					Stream.avail_out = uint32(Output.Num());
+					const int Status = inflate(&Stream, Z_NO_FLUSH);
+					if (Status == Z_BUF_ERROR && !Stream.avail_in && Stream.avail_out == uint32(Output.Num()))
+					{
+						break;
+					}
+					if (Status != Z_OK && Status != Z_STREAM_END)
+					{
+						Error = TEXT("Invalid or truncated Deflate data");
+						return false;
+					}
+					if (!WriteDecoded(Output.Num() - int32(Stream.avail_out)))
+					{
+						return false;
+					}
+					bFinished = Status == Z_STREAM_END;
+				} while (!bFinished && (Stream.avail_in || !Stream.avail_out));
+				if (bFinished && (Remaining || Stream.avail_in))
+				{
+					Error = TEXT("Unexpected bytes after Deflate stream");
+					return false;
+				}
 			}
 		}
 		else
 		{
-			const size_t SizeDecoded = ZSTD_decompress(Decoded.GetData(), Decoded.Num(), Compressed.GetData(), Compressed.Num());
-			if (ZSTD_isError(SizeDecoded) || SizeDecoded != Entry.UncompressedSize)
+			ZSTD_DStream* Stream = ZSTD_createDStream();
+			ON_SCOPE_EXIT
 			{
-				Error = ZSTD_isError(SizeDecoded) ? FString(TEXT("Invalid Zstd data: ")) + UTF8_TO_TCHAR(ZSTD_getErrorName(SizeDecoded)) : TEXT("Zstd PAK decompressed size mismatch");
+				ZSTD_freeDStream(Stream);
+			};
+			if (!Stream || ZSTD_isError(ZSTD_initDStream(Stream)))
+			{
+				Error = TEXT("Cannot initialize Zstd decoder");
 				return false;
 			}
+			while (Remaining)
+			{
+				int32 Size;
+				if (!ReadInput(Size))
+				{
+					return false;
+				}
+				ZSTD_inBuffer In{Input.GetData(), size_t(Size), 0};
+				size_t Produced;
+				do
+				{
+					if (Cancelled())
+					{
+						return false;
+					}
+					ZSTD_outBuffer Out{Output.GetData(), size_t(Output.Num()), 0};
+					const size_t Status = ZSTD_decompressStream(Stream, &Out, &In);
+					if (ZSTD_isError(Status))
+					{
+						Error = FString(TEXT("Invalid Zstd data: ")) + UTF8_TO_TCHAR(ZSTD_getErrorName(Status));
+						return false;
+					}
+					Produced = Out.pos;
+					if (!WriteDecoded(int32(Produced)))
+					{
+						return false;
+					}
+					bFinished = Status == 0;
+				} while (In.pos < In.size || (!bFinished && Produced == size_t(Output.Num())));
+			}
 		}
-		Decoded.SetNum(int32(Entry.UncompressedSize), EAllowShrinking::No);
+		if (!bFinished || Written != Entry.UncompressedSize)
+		{
+			Error = TEXT("Truncated PAK stream or decompressed size mismatch");
+			return false;
+		}
+		return true;
+	}
+
+	bool ReadEntry(const FString& PakPath, const FREPakEntry& Entry, TArray<uint8>& OutBytes, FString& Error)
+	{
+		OutBytes.Reset();
+		if (Entry.UncompressedSize > MAX_int32)
+		{
+			Error = TEXT("Resource exceeds the in-memory TArray capacity; use PAK extraction to stream it to disk");
+			return false;
+		}
+		TArray<uint8> Decoded;
+		if (!DecodeEntry(PakPath,
+		        Entry,
+		        [&](const uint8* Data, int32 Size)
+		{
+			Decoded.Append(Data, Size);
+			return true;
+		},
+		        Error))
+		{
+			return false;
+		}
 		OutBytes = MoveTemp(Decoded);
 		return true;
 	}
@@ -279,6 +478,7 @@ bool FREPakArchive::ValidateResourcePath(const FString& ResourcePath, FString& N
 bool FREPakArchive::Open(const FString& Path, FString& Error)
 {
 	Entries.Reset();
+	Issues.Reset();
 	PakPath.Reset();
 	Error.Reset();
 	TUniquePtr<IFileHandle> File(FPlatformFileManager::Get().GetPlatformFile().OpenRead(*Path));
@@ -384,11 +584,7 @@ bool FREPakArchive::Open(const FString& Path, FString& Error)
 			// Packed 42-bit offset + 22-bit size; verified with Onimusha blocks above 48 GiB.
 			const uint64 Offset = uint64(Low) | (uint64(Meta & 0x3ff) << 32);
 			const uint32 Size = Meta >> 10;
-			if (!Size || Offset < DataStart || Offset > uint64(File->Size()) || Size > uint64(File->Size()) - Offset)
-			{
-				Error = FString::Printf(TEXT("%s: out-of-bounds PAK chunk %u"), *Path, I);
-				return false;
-			}
+
 			ChunkTable->Chunks.Add({Offset, Size});
 		}
 	}
@@ -414,32 +610,52 @@ bool FREPakArchive::Open(const FString& Path, FString& Error)
 		{
 			if (ChunkMode != 1 || !ChunkTable || Entry.Compression != 0 || Entry.Encryption != 0)
 			{
-				Error = FString::Printf(TEXT("%s: unsupported chunk attributes at PAK entry %u"), *Path, I);
-				return false;
+				Entry.ReadError = TEXT("Unsupported PAK chunk attributes");
 			}
-			const uint64 Needed = Entry.UncompressedSize / ChunkTable->BlockSize + (Entry.UncompressedSize % ChunkTable->BlockSize != 0);
-			if (Entry.Offset > uint64(ChunkTable->Chunks.Num()) || Needed > uint64(ChunkTable->Chunks.Num()) - Entry.Offset)
+			else
 			{
-				Error = FString::Printf(TEXT("%s: PAK entry %u exceeds chunk table"), *Path, I);
-				return false;
+				const uint64 Needed = Entry.UncompressedSize / ChunkTable->BlockSize + (Entry.UncompressedSize % ChunkTable->BlockSize != 0);
+				if (Entry.Offset > uint64(ChunkTable->Chunks.Num()) || Needed > uint64(ChunkTable->Chunks.Num()) - Entry.Offset)
+				{
+					Entry.ReadError = TEXT("PAK resource exceeds chunk table");
+				}
+				else
+				{
+					uint64 CompressedTotal = 0;
+					for (uint64 C = 0; C < Needed; ++C)
+					{
+						const FREPakChunk& Chunk = ChunkTable->Chunks[int32(Entry.Offset + C)];
+						if (!Chunk.CompressedSize || Chunk.Offset < DataStart || Chunk.Offset > uint64(File->Size()) || Chunk.CompressedSize > uint64(File->Size()) - Chunk.Offset)
+						{
+							Entry.ReadError = TEXT("PAK resource references an out-of-bounds chunk");
+							break;
+						}
+						CompressedTotal += Chunk.CompressedSize;
+					}
+					if (Entry.ReadError.IsEmpty() && CompressedTotal != Entry.CompressedSize)
+					{
+						Entry.ReadError = TEXT("PAK resource chunk sizes do not match directory");
+					}
+				}
+				Entry.ChunkTable = ChunkTable;
 			}
-			uint64 CompressedTotal = 0;
-			for (uint64 C = 0; C < Needed; ++C)
-			{
-				CompressedTotal += ChunkTable->Chunks[int32(Entry.Offset + C)].CompressedSize;
-			}
-			if (CompressedTotal != Entry.CompressedSize)
-			{
-				Error = FString::Printf(TEXT("%s: PAK entry %u chunk sizes do not match directory"), *Path, I);
-				return false;
-			}
-			Entry.ChunkTable = ChunkTable;
 		}
-		if (!Lower || Parsed.Contains(Entry.Hash) || (!ChunkMode && (Entry.Offset < DataStart || Entry.Offset > uint64(File->Size()) || Entry.CompressedSize > uint64(File->Size()) - Entry.Offset)))
+		else if (Entry.Offset < DataStart || Entry.Offset > uint64(File->Size()) || Entry.CompressedSize > uint64(File->Size()) - Entry.Offset)
 		{
-			Error = FString::Printf(TEXT("%s: invalid, duplicate, remapped or out-of-bounds PAK entry %u"), *Path, I);
-			return false;
+			Entry.ReadError = TEXT("PAK resource range is outside the archive");
 		}
+		if (!Lower)
+		{
+			// Fluffy Manager invalidates individual hashes. Other entries remain usable.
+			Issues.Add({FString::Printf(TEXT("entry %u"), I), Path, TEXT("Invalidated PAK path hash (possibly modified by a mod manager)")});
+			continue;
+		}
+		if (!Entry.ReadError.IsEmpty())
+		{
+			Issues.Add({FString::Printf(TEXT("hash %016llx"), Entry.Hash), Path, Entry.ReadError});
+		}
+		// Later directory records have the same override behavior as later archives.
+
 		Parsed.Add(Entry.Hash, Entry);
 	}
 	Entries = MoveTemp(Parsed);
@@ -522,6 +738,7 @@ bool FREPakSet::Open(const TArray<FString>& PakPaths, FString& Error, FREPakWork
 {
 	Archives.Reset();
 	Owners.Reset();
+	Issues.Reset();
 	Error.Reset();
 	for (const FString& Path : PakPaths)
 	{
@@ -533,18 +750,24 @@ bool FREPakSet::Open(const TArray<FString>& PakPaths, FString& Error, FREPakWork
 			return false;
 		}
 		FREPakArchive Archive;
-		if (!Archive.Open(Path, Error))
+		FString ArchiveError;
+		if (!Archive.Open(Path, ArchiveError))
 		{
-			Archives.Reset();
-			Owners.Reset();
-			return false;
+			Issues.Add({FString(), Path, MoveTemp(ArchiveError)});
+			continue;
 		}
+		Issues.Append(Archive.GetIssues());
 		const int32 Index = Archives.Num();
 		for (const auto& Pair : Archive.GetEntries())
 		{
 			Owners.Add(Pair.Key, Index);
 		}
 		Archives.Add(MoveTemp(Archive));
+	}
+	if (Archives.IsEmpty())
+	{
+		Error = Issues.IsEmpty() ? TEXT("No PAK archives selected") : TEXT("No readable PAK archives. ") + Issues[0].Message;
+		return false;
 	}
 	return true;
 }
@@ -582,13 +805,15 @@ bool FREPakSet::MakePlan(const TArray<FString>& ResourcePaths, FREPakExtractPlan
 {
 	OutPlan = {};
 	FREPakExtractPlan Plan;
+	Plan.Issues = Issues;
 	TSet<FString> Seen;
 	for (const FString& Path : ResourcePaths)
 	{
 		FString Normalized;
 		if (!FREPakArchive::ValidateResourcePath(Path, Normalized, Error))
 		{
-			return false;
+			Plan.Issues.Add({Path, FString(), Error});
+			continue;
 		}
 		const FString Key = Normalized.ToLower();
 		if (Seen.Contains(Key))
@@ -616,7 +841,14 @@ bool FREPakSet::Extract(const FREPakExtractPlan& Plan, const FString& OutputRoot
 	Error.Reset();
 	State.CompletedFiles = 0;
 	State.SkippedFiles = 0;
+	State.FailedFiles = 0;
+	State.MissingFiles = Plan.MissingPaths.Num();
 	State.CompletedBytes = 0;
+	State.Issues = Plan.Issues;
+	for (const FString& Missing : Plan.MissingPaths)
+	{
+		State.Issues.Add({Missing, FString(), TEXT("Resource is absent from selected PAKs")});
+	}
 	if (OutputRoot.IsEmpty())
 	{
 		Error = TEXT("Extraction output directory is empty");
@@ -631,62 +863,86 @@ bool FREPakSet::Extract(const FREPakExtractPlan& Plan, const FString& OutputRoot
 			Error = TEXT("PAK extraction cancelled");
 			return false;
 		}
-		FString Normalized;
-		if (!FREPakArchive::ValidateResourcePath(Item.ResourcePath, Normalized, Error))
+		FString ItemError;
+		auto ExtractItem = [&]()
 		{
-			return false;
-		}
-		const FString Destination = Root / Normalized;
-		if (!CheckOutputAncestors(Destination, Error))
-		{
-			return false;
-		}
-		if (!bReplaceExisting && Files.FileExists(*Destination))
-		{
-			State.SkippedFiles.fetch_add(1);
-			continue;
-		}
-		TArray<uint8> Bytes;
-		if (!ReadEntry(Item.PakPath, Item.Entry, Bytes, Error))
-		{
-			Error = Item.ResourcePath + TEXT(": ") + Error;
-			return false;
-		}
-		if (State.bCancel.load())
-		{
-			Error = TEXT("PAK extraction cancelled");
-			return false;
-		}
-		if (!Files.MakeDirectory(*FPaths::GetPath(Destination), true))
-		{
-			Error = TEXT("Cannot create extraction directory: ") + FPaths::GetPath(Destination);
-			return false;
-		}
-		const FString Temporary = Destination + TEXT(".re2ue-") + FGuid::NewGuid().ToString(EGuidFormats::Digits) + TEXT(".tmp");
-		ON_SCOPE_EXIT
-		{
-			Files.Delete(*Temporary);
+			FString Normalized;
+			if (!FREPakArchive::ValidateResourcePath(Item.ResourcePath, Normalized, ItemError))
+			{
+				return false;
+			}
+			const FString Destination = Root / Normalized;
+			if (!CheckOutputAncestors(Destination, ItemError))
+			{
+				return false;
+			}
+			if (!bReplaceExisting && Files.FileExists(*Destination))
+			{
+				State.SkippedFiles.fetch_add(1);
+				return true;
+			}
+			if (!Files.MakeDirectory(*FPaths::GetPath(Destination), true))
+			{
+				ItemError = TEXT("Cannot create extraction directory: ") + FPaths::GetPath(Destination);
+				return false;
+			}
+			const FString Temporary = Destination + TEXT(".re2ue-") + FGuid::NewGuid().ToString(EGuidFormats::Digits) + TEXT(".tmp");
+			ON_SCOPE_EXIT
+			{
+				Files.Delete(*Temporary);
+			};
+			TUniquePtr<IFileHandle> Output(FPlatformFileManager::Get().GetPlatformFile().OpenWrite(*Temporary));
+			if (!Output)
+			{
+				ItemError = TEXT("Cannot create extraction temporary file: ") + Destination;
+				return false;
+			}
+			if (!DecodeEntry(Item.PakPath,
+			        Item.Entry,
+			        [&](const uint8* Data, int32 Size)
+			{
+				if (Size && !Output->Write(Data, Size))
+				{
+					ItemError = TEXT("Cannot write extracted resource: ") + Destination;
+					return false;
+				}
+				return true;
+			},
+			        ItemError,
+			        &State))
+			{
+				return false;
+			}
+			if (!Output->Flush())
+			{
+				ItemError = TEXT("Cannot flush extracted resource: ") + Destination;
+				return false;
+			}
+			Output.Reset();
+			if (State.bCancel.load())
+			{
+				return false;
+			}
+			// Keep the existing destination intact when replacement fails.
+			if (!MoveFileExW(*Temporary, *Destination, bReplaceExisting ? MOVEFILE_REPLACE_EXISTING : 0))
+			{
+				ItemError = FString::Printf(TEXT("Cannot install extracted resource (Windows error %lu): %s"), GetLastError(), *Destination);
+				return false;
+			}
+			State.CompletedFiles.fetch_add(1);
+			State.CompletedBytes.fetch_add(Item.Entry.UncompressedSize);
+			return true;
 		};
-		TUniquePtr<IFileHandle> Output(FPlatformFileManager::Get().GetPlatformFile().OpenWrite(*Temporary));
-		if (!Output || (Bytes.Num() && !Output->Write(Bytes.GetData(), Bytes.Num())) || !Output->Flush())
+		if (!ExtractItem())
 		{
-			Error = TEXT("Cannot write extracted resource: ") + Destination;
-			return false;
+			if (State.bCancel.load())
+			{
+				Error = TEXT("PAK extraction cancelled");
+				return false;
+			}
+			State.Issues.Add({Item.ResourcePath, Item.PakPath, MoveTemp(ItemError)});
+			State.FailedFiles.fetch_add(1);
 		}
-		Output.Reset();
-		if (State.bCancel.load())
-		{
-			Error = TEXT("PAK extraction cancelled");
-			return false;
-		}
-		// IFileManager::Move deletes the old destination first. Keep it intact if replacement fails.
-		if (!MoveFileExW(*Temporary, *Destination, bReplaceExisting ? MOVEFILE_REPLACE_EXISTING : 0))
-		{
-			Error = FString::Printf(TEXT("Cannot install extracted resource (Windows error %lu): %s"), GetLastError(), *Destination);
-			return false;
-		}
-		State.CompletedFiles.fetch_add(1);
-		State.CompletedBytes.fetch_add(uint64(Bytes.Num()));
 	}
 	return true;
 }

@@ -4,6 +4,7 @@
 #include "Formats/REFormats.h"
 #include "Library/RELibraryCreation.h"
 #include "Widgets/SCompoundWidget.h"
+#include "Widgets/Input/SComboBox.h"
 #include "Widgets/Views/SListView.h"
 
 DECLARE_DELEGATE_OneParam(FOnRELibraryCreated, const FString&);
@@ -16,6 +17,11 @@ public:
 		}
 		SLATE_ARGUMENT(FString, DestinationDirectory)
 		SLATE_EVENT(FOnRELibraryCreated, OnCreated)
+		SLATE_ARGUMENT(TSharedPtr<FREAssetLibrary>, MaintenanceLibrary)
+		SLATE_ARGUMENT(FString, MeshSourceRoot)
+		SLATE_ARGUMENT(FString, NativePlatform)
+		SLATE_ARGUMENT(FString, ThumbnailDirectory)
+		SLATE_EVENT(FSimpleDelegate, OnThumbnailsUpdated)
 	SLATE_END_ARGS()
 
 	void Construct(const FArguments& Args);
@@ -32,7 +38,8 @@ private:
 		Preview,
 		ReadMesh,
 		WriteThumbnail,
-		Package
+		Package,
+		ImportThumbnails
 	};
 
 	struct FResult
@@ -41,8 +48,21 @@ private:
 		FString Error;
 		FRELibraryCreationPreview Preview;
 		FREMesh Mesh;
+		TArray<FString> Warnings;
+		int32 ImportedThumbnails = 0;
 	};
 
+	struct FGameOption
+	{
+		FString Id;
+		FText Name;
+	};
+	TArray<TSharedPtr<FGameOption>> GameOptions;
+	TSharedPtr<FREAssetLibrary> MaintenanceLibrary;
+	FSimpleDelegate ThumbnailsUpdated;
+	FString NativePlatform;
+	TArray<TSharedPtr<FString>> NativePlatformOptions;
+	TSharedPtr<SComboBox<TSharedPtr<FString>>> NativePlatformCombo;
 	FRELibraryCreationRequest Request;
 	FRELibraryCreationPreview Preview;
 	FOnRELibraryCreated Created;
@@ -50,7 +70,8 @@ private:
 	FText Status;
 	TArray<TSharedPtr<ERELibraryCreationSource>> SourceOptions;
 	TArray<TSharedPtr<FREAssetEntry>> VisibleEntries, ThumbnailEntries;
-	TArray<TSharedPtr<FString>> ThumbnailErrors;
+	TArray<TSharedPtr<FString>> ThumbnailErrors, SourceWarnings;
+	TSharedPtr<SListView<TSharedPtr<FString>>> WarningList;
 	TSharedPtr<SListView<TSharedPtr<FREAssetEntry>>> EntryList;
 	TSharedPtr<SListView<TSharedPtr<FString>>> ErrorList;
 	TSharedPtr<FRELibraryWork, ESPMode::ThreadSafe> Work;
@@ -64,12 +85,15 @@ private:
 	bool IsBusy() const;
 	bool CanGenerateThumbnails() const;
 	void InvalidatePreview();
+	void RefreshNativePlatforms();
 	void RefreshEntries();
 	FText PreviewSummary() const;
 	FText ProgressText() const;
 	FText ThumbnailSummary() const;
 	FReply BrowseSource();
 	FReply BrowseThumbnails();
+	FReply BrowseThumbnailImport();
+	void StartThumbnailImport(const FString& Directory);
 	FReply StartPreview();
 	FReply StartCreation();
 	FReply Cancel();

@@ -15,7 +15,7 @@ struct FRELibraryCreationRequest
 	FString Game;
 	// Directory must be natives itself, or its parent. List entries start with natives/<platform>/.
 	FString SourcePath;
-	ERELibraryCreationSource Source = ERELibraryCreationSource::NativesDirectory;
+	ERELibraryCreationSource Source = ERELibraryCreationSource::ListFile;
 	// Optional flat directory of upstream <filename>-<path CRC32>.jp2 thumbnails.
 	FString ThumbnailDirectory;
 	TArray<FString> FileTypeWhiteList{TEXT("mesh"), TEXT("chain"), TEXT("chain2")};
@@ -26,6 +26,7 @@ struct FRELibraryCreationPreview
 	FREAssetLibrary Library;
 	TArray<FString> NativePlatforms;
 	TArray<FString> Languages;
+	TArray<FString> Warnings;
 	int32 SkippedFiles = 0;
 	int32 DuplicateFiles = 0;
 	int32 ThumbnailCount = 0;
@@ -33,12 +34,17 @@ struct FRELibraryCreationPreview
 
 namespace RE2UE
 {
-	// The existing format stores one version per file type. Mixed versions are rejected with their values.
+	// Like the reference, sorted source records overwrite the version for each file type.
 	// List files describe possible assets; only directory scans establish that files actually exist.
 	bool PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRELibraryCreationPreview& Preview, FString& Error, FRELibraryWork* Work = nullptr);
 
 	// Keep source, game and whitelist unchanged after preview. Thumbnails may be generated before packaging.
 	// Never replaces an existing destination.
 	// Writes and validates a temporary ZIP before the final rename; cancellation removes temporary output.
-	bool CreateLibraryPackage(const FRELibraryCreationRequest& Request, const FRELibraryCreationPreview& Preview, const FString& Destination, FString& Error, FRELibraryWork* Work = nullptr);
+	bool CreateLibraryPackage(const FRELibraryCreationRequest& Request,
+	    const FRELibraryCreationPreview& Preview,
+	    const FString& Destination,
+	    FString& Error,
+	    FRELibraryWork* Work = nullptr,
+	    TArray<FString>* Warnings = nullptr);
 } // namespace RE2UE

@@ -1,4 +1,5 @@
 #include "UI/SREGameExtractor.h"
+#include "Formats/REPakCategories.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
 #include "Library/RELibraryCreation.h"
@@ -124,7 +125,13 @@ bool FREGameExtractorInteractionTest::RunTest(const FString&)
 	Binding.Root = Root / TEXT("Extracted");
 	int32 RefreshCount = 0;
 	auto Extractor = SNew(SREGameExtractor).Library(Library).Binding(Binding).SelectedKeys(TArray<FString>{(*Selected)->Key}).OnExtracted_Lambda([&RefreshCount] { ++RefreshCount; });
-	auto MeshToggle = StaticCastSharedPtr<SCheckBox>(FindControl(Extractor, TEXT("SCheckBox"), FText::FromString(TEXT("MESH"))));
+	Extractor->bOpenFolderWhenFinished = false;
+	TestEqual(TEXT("All reference extraction groups are offered"), Extractor->CategoryChoices.Num(), 12);
+	TestEqual(TEXT("Unknown suffixes remain selectable in Other"), RE2UE::PakCategory(TEXT("unknown_new_format")), FString(TEXT("Other Files")));
+	TestEqual(TEXT("Animation group"), RE2UE::PakCategory(TEXT("motlist")), FString(TEXT("Animation Files")));
+	TestEqual(TEXT("Audio group"), RE2UE::PakCategory(TEXT("sbnk")), FString(TEXT("Audio Files")));
+	TestEqual(TEXT("Effect group"), RE2UE::PakCategory(TEXT("efx")), FString(TEXT("Effect Files")));
+	auto MeshToggle = StaticCastSharedPtr<SCheckBox>(FindControl(Extractor, TEXT("SCheckBox"), FText::FromString(TEXT("Model Files"))));
 	auto SelectedToggle = StaticCastSharedPtr<SCheckBox>(FindControl(Extractor, TEXT("SCheckBox"), NSLOCTEXT("RE2UE", "ExtractSelectedOnly", "Only assets selected in the browser")));
 	auto ReplaceToggle = StaticCastSharedPtr<SCheckBox>(FindControl(Extractor, TEXT("SCheckBox"), NSLOCTEXT("RE2UE", "ExtractReplaceExisting", "Replace existing files")));
 	auto PakToggle = StaticCastSharedPtr<SCheckBox>(FindControl(Extractor, TEXT("SCheckBox"), FText::FromString(FPaths::GetCleanFilename(PakPath))));
@@ -151,7 +158,7 @@ bool FREGameExtractorInteractionTest::RunTest(const FString&)
 	{
 		return false;
 	}
-	TestEqual(TEXT("Default types include meshes, texture and its streaming payload, excluding chain"), Extractor->Plan.Items.Num(), 5);
+	TestEqual(TEXT("Default categories include all resources and streaming payload"), Extractor->Plan.Items.Num(), 6);
 	TestTrue(TEXT("All selected paths resolve inside fixture archive"), Extractor->Plan.MissingPaths.IsEmpty());
 	MeshToggle->ToggleCheckedState();
 	TestFalse(TEXT("Changing file types invalidates preview through the checkbox delegate"), Extractor->bPreviewReady);
@@ -160,7 +167,7 @@ bool FREGameExtractorInteractionTest::RunTest(const FString&)
 	{
 		return false;
 	}
-	TestEqual(TEXT("Texture type keeps regular and streaming files together"), Extractor->Plan.Items.Num(), 2);
+	TestEqual(TEXT("Other selected categories keep model-related and streaming resources"), Extractor->Plan.Items.Num(), 3);
 	MeshToggle->ToggleCheckedState();
 	if (!Preview())
 	{
@@ -172,7 +179,7 @@ bool FREGameExtractorInteractionTest::RunTest(const FString&)
 	{
 		return false;
 	}
-	TestEqual(TEXT("Path filter removes rival and prop but retains hero mesh and textures"), Extractor->Plan.Items.Num(), 3);
+	TestEqual(TEXT("Path filter retains mesh, chain and textures"), Extractor->Plan.Items.Num(), 4);
 	SelectedToggle->ToggleCheckedState();
 	TestFalse(TEXT("Browser selection toggle invalidates preview"), Extractor->bPreviewReady);
 	if (!Preview())
@@ -240,6 +247,21 @@ bool FREGameExtractorInteractionTest::RunTest(const FString&)
 	TArray<FString> Pending;
 	IFileManager::Get().FindFilesRecursive(Pending, *Binding.Root, TEXT("*.pending"), true, false);
 	TestTrue(TEXT("Workflow leaves no partial output files"), Pending.IsEmpty());
+	// A failed middle file must not block later good files, and the UI must expose the report.
+	FREPakSet Archives;
+	TestTrue(TEXT("Reopen UI fixture"), Archives.Open({PakPath}, Error));
+	TestTrue(TEXT("Plan mixed extraction"), Archives.MakePlan({Resources[0], Resources[1], Resources[4], TEXT("natives/stm/missing.mesh.1")}, Extractor->Plan, Error));
+	Extractor->Plan.Items[1].Entry.Compression = 99;
+	Extractor->Extract();
+	Extractor->Future.Wait();
+	Extractor->Tick(FGeometry(), 0, 0);
+	TestEqual(TEXT("Good files on both sides of failure are extracted"), Extractor->Work->CompletedFiles.load(), 2);
+	TestEqual(TEXT("Failed resource counted separately"), Extractor->Work->FailedFiles.load(), 1);
+	TestTrue(TEXT("UI says partial results explicitly"), Extractor->Status.ToString().Contains(TEXT("1 failed, 1 missing")));
+	FString Report;
+	TestTrue(TEXT("Detailed report exists"), FFileHelper::LoadFileToString(Report, *Extractor->ReportPath));
+	TestTrue(TEXT("Report identifies failed file and reason"), Report.Contains(Resources[1]) && Report.Contains(TEXT("compression 99")));
+	IFileManager::Get().Delete(*Extractor->ReportPath);
 	return true;
 }
 
@@ -280,7 +302,7 @@ bool FREGameExtractorDD2Test::RunTest(const FString&)
 	}
 	TMap<FString, FString> ExpectedPaths;
 	FString GameDirectory;
-	for (const TCHAR* Name : {TEXT("DD2_Mesh"), TEXT("DD2_Mdf"), TEXT("DD2_Tex"), TEXT("DD2_StreamingTex")})
+	for (const TCHAR* Name : {TEXT("DD2_Mesh"), TEXT("DD2_Mdf"), TEXT("DD2_Tex"), TEXT("DD2_StreamingTex"), TEXT("dd2-resource-cipher")})
 	{
 		FString Json;
 		TSharedPtr<FJsonObject> Reference;
@@ -313,8 +335,9 @@ bool FREGameExtractorDD2Test::RunTest(const FString&)
 			SelectedKeys.Add(Entry->Key);
 		}
 	}
-	TestEqual(TEXT("Current catalog resolves the three selected assets"), SelectedKeys.Num(), 3);
+	TestEqual(TEXT("Current catalog resolves model, material, texture and encrypted user data"), SelectedKeys.Num(), 4);
 	auto Extractor = SNew(SREGameExtractor).Library(Library).Binding(Binding).SelectedKeys(SelectedKeys);
+	Extractor->bOpenFolderWhenFinished = false;
 	Extractor->PathFilter = TEXT("wp20_000_02");
 	Extractor->Preview();
 	Extractor->Future.Wait();
@@ -336,12 +359,12 @@ bool FREGameExtractorDD2Test::RunTest(const FString&)
 	{
 		return false;
 	}
-	TestEqual(TEXT("Selected assets and streaming companion are planned"), Extractor->Plan.Items.Num(), 4);
+	TestEqual(TEXT("Selected assets and streaming companion are planned"), Extractor->Plan.Items.Num(), 5);
 	TestTrue(TEXT("All selected assets found"), Extractor->Plan.MissingPaths.IsEmpty());
 	Extractor->Extract();
 	Extractor->Future.Wait();
 	Extractor->Tick(FGeometry(), 0, 0);
-	TestEqual(TEXT("All four DD2 files written"), Extractor->Work->CompletedFiles.load(), 4);
+	TestEqual(TEXT("All five DD2 files including encrypted user data written"), Extractor->Work->CompletedFiles.load(), 5);
 	for (const auto& Pair : ExpectedPaths)
 	{
 		TArray<uint8> Actual, Expected;

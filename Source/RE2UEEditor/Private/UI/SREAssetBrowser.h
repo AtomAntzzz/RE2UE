@@ -58,6 +58,7 @@ private:
 	TArray<TWeakPtr<SWindow>> Windows;
 	TWeakPtr<SWindow> BindingWindow, InstallerWindow;
 	TWeakPtr<SWindow> ExtractWindow, CreatorWindow;
+	TWeakPtr<SWindow> LibraryEditorWindow, ThumbnailWindow;
 	TWeakPtr<class SREGameExtractor> Extractor;
 	bool bShutdown = false;
 	TSharedPtr<FREAssetLibrary> Library;
@@ -197,6 +198,7 @@ private:
 	{
 		TSharedPtr<FREAssetLibrary> Library;
 		FString Error;
+		FString Warning;
 		double Seconds = 0;
 		bool bRebuilt = false;
 	};
@@ -213,6 +215,8 @@ private:
 	void BindSource();
 	void ExtractGameFiles();
 	void CreateLibrary();
+	void EditLibrary();
+	void ManageThumbnails();
 	void InstallLocal();
 
 	struct FInstalledLibrary

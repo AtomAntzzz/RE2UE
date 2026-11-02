@@ -534,7 +534,7 @@ bool FREAssetLibrary::SourcePath(
 	Out += TEXT(".") + *Version;
 	if (!E.Platform.IsEmpty())
 	{
-		Out += TEXT(".") + E.Platform.Replace(TEXT("stm"), *Platform);
+		Out += TEXT(".") + (E.Platform == TEXT("stm") ? Platform : E.Platform);
 	}
 	if (!E.Language.IsEmpty())
 	{

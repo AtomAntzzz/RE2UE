@@ -2,6 +2,9 @@
 #include "RELibraryIO.h"
 #include "Async/Async.h"
 #include "ProfilingDebugging/CsvProfiler.h"
+#include "HAL/FileManager.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 
 FREThumbnailCache::~FREThumbnailCache()
 {
@@ -39,8 +42,7 @@ void FREThumbnailCache::Tick()
 		{
 			TArray<uint8> Pixels;
 			Pixels.Append(Result.Image.RawData.GetData(), Result.Image.RawData.Num());
-			Work.Thumbnail->Brush = FSlateDynamicImageBrush::CreateWithImageData(
-			    FName(Work.Name), FVector2D(Result.Image.SizeX, Result.Image.SizeY), Pixels);
+			Work.Thumbnail->Brush = FSlateDynamicImageBrush::CreateWithImageData(FName(Work.Name), FVector2D(Result.Image.SizeX, Result.Image.SizeY), Pixels);
 			Work.Thumbnail->Bytes = Pixels.Num();
 		}
 		Pending.RemoveAtSwap(I);
@@ -65,7 +67,19 @@ void FREThumbnailCache::Tick()
 		{
 			FDecoded Result;
 			TArray<uint8> Bytes;
-			if (RE2UE::ReadArchiveFile(Package, Member, Bytes, Result.Error))
+			const FString LocalThumbnail = Package + TEXT(".workspace/Thumbnails/") + FPaths::GetCleanFilename(Member);
+			if (IFileManager::Get().FileExists(*LocalThumbnail))
+			{
+				if (!FFileHelper::LoadFileToArray(Bytes, *LocalThumbnail))
+				{
+					Result.Error = TEXT("Cannot read workspace thumbnail: ") + LocalThumbnail;
+				}
+			}
+			else
+			{
+				RE2UE::ReadArchiveFile(Package, Member, Bytes, Result.Error);
+			}
+			if (Result.Error.IsEmpty())
 			{
 				RE2UE::DecodeThumbnail(Bytes, Result.Image, Result.Error);
 			}

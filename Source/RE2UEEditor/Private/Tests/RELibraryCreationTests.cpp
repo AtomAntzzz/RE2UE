@@ -40,6 +40,8 @@ bool FRELibraryCreationRoundTripTest::RunTest(const FString&)
 	TestEqual(TEXT("Native platform detected"), Preview.NativePlatforms[0], FString(TEXT("stm")));
 	TestEqual(TEXT("Language detected"), Preview.Languages[0], FString(TEXT("en")));
 	TestEqual(TEXT("Missing title uses filename"), Preview.Library.Entries[0]->DisplayName, FString(TEXT("hero.mesh")));
+	Request.SourcePath = TEXT("  \"") + Request.SourcePath + TEXT("\"  ");
+	TestTrue(TEXT("Accept source path copied with quotes"), RE2UE::PreviewLibraryCreation(Request, Preview, Error));
 	const FString Package = Root / TEXT("created.reassetlib");
 	if (!TestTrue(TEXT("Create package"), RE2UE::CreateLibraryPackage(Request, Preview, Package, Error)))
 	{
@@ -132,8 +134,14 @@ bool FRELibraryCreationThumbnailTest::RunTest(const FString&)
 	TestTrue(TEXT("JP2 bytes preserved"), Packaged == Encoded);
 	FFileHelper::SaveStringToFile(TEXT("invalid image"), *ThumbnailFile);
 	const FString InvalidPackage = Root / TEXT("invalid.reassetlib");
-	TestFalse(TEXT("Invalid external thumbnail rejects whole package"), RE2UE::CreateLibraryPackage(Request, Preview, InvalidPackage, Error));
-	TestFalse(TEXT("Invalid thumbnail does not publish partial output"), IFileManager::Get().FileExists(*InvalidPackage));
+	TArray<FString> Warnings;
+	TestTrue(TEXT("Invalid optional thumbnail does not discard catalog"), RE2UE::CreateLibraryPackage(Request, Preview, InvalidPackage, Error, nullptr, &Warnings));
+	TestEqual(TEXT("Bad shared thumbnail reports once"), Warnings.Num(), 1);
+	FREAssetLibrary WithoutThumbnail;
+	TestTrue(TEXT("Catalog remains loadable after thumbnail failure"), WithoutThumbnail.Load(InvalidPackage, Request.Game, Error));
+	Request.ThumbnailDirectory = Root / TEXT("missing-optional-thumbnails");
+	TestTrue(TEXT("Missing optional thumbnail folder does not prevent preview"), RE2UE::PreviewLibraryCreation(Request, Preview, Error));
+	TestTrue(TEXT("Missing optional thumbnail folder does not prevent creation"), RE2UE::CreateLibraryPackage(Request, Preview, Root / TEXT("without-thumbnails.reassetlib"), Error));
 	TArray<FString> Pending;
 	IFileManager::Get().FindFiles(Pending, *(Root / TEXT("*.pending")), true, false);
 	TestTrue(TEXT("Temporary packages cleaned after failure"), Pending.IsEmpty());
@@ -156,13 +164,16 @@ bool FRELibraryCreationBoundaryTest::RunTest(const FString&)
 	Request.SourcePath = Root / TEXT("source.list");
 	FString Error;
 	FRELibraryCreationPreview Preview;
-	FFileHelper::SaveStringToFile(TEXT("natives/stm/a.mesh.1\nnatives/stm/b.mesh.2\n"), *Request.SourcePath);
-	TestFalse(TEXT("Reject mixed versions instead of choosing largest"), RE2UE::PreviewLibraryCreation(Request, Preview, Error));
-	TestTrue(TEXT("Conflict identifies type and versions"), Error.Contains(TEXT("mesh")) && Error.Contains(TEXT("1")) && Error.Contains(TEXT("2")));
+	FFileHelper::SaveStringToFile(TEXT("natives/stm/z.mesh.2\nnatives/stm/a.mesh.9\nnatives/stm/z.mesh.1\n"), *Request.SourcePath);
+	if (TestTrue(TEXT("Mixed versions follow the reference sorted-record overwrite"), RE2UE::PreviewLibraryCreation(Request, Preview, Error)))
+	{
+		TestEqual(TEXT("Later sorted record wins, not greatest version or last input line"), Preview.Library.Versions.FindChecked(TEXT("MESH_VERSION")), FString(TEXT("2")));
+		TestEqual(TEXT("Version variants retain one catalog identity"), Preview.Library.Entries.Num(), 2);
+	}
 	FFileHelper::SaveStringToFile(TEXT("natives/stm/../a.mesh.1\n"), *Request.SourcePath);
 	TestFalse(TEXT("Reject path traversal"), RE2UE::PreviewLibraryCreation(Request, Preview, Error));
 	FFileHelper::SaveStringToFile(TEXT("natives/stm/a.mesh.1.unrecognized\n"), *Request.SourcePath);
-	TestFalse(TEXT("Reject ambiguous suffix"), RE2UE::PreviewLibraryCreation(Request, Preview, Error));
+	TestTrue(TEXT("Preserve unknown suffix"), RE2UE::PreviewLibraryCreation(Request, Preview, Error));
 	FFileHelper::SaveStringToFile(TEXT("readme.txt\n"), *Request.SourcePath);
 	TestFalse(TEXT("Reject list without natives paths"), RE2UE::PreviewLibraryCreation(Request, Preview, Error));
 	Request.Source = ERELibraryCreationSource::NativesDirectory;
@@ -181,5 +192,100 @@ bool FRELibraryCreationBoundaryTest::RunTest(const FString&)
 	}
 	Request.Game = TEXT("../TEST");
 	TestFalse(TEXT("Reject unsafe game identifier"), RE2UE::PreviewLibraryCreation(Request, Preview, Error));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRELibraryCreationReferenceTest, "RE2UE.Library.Creation.ReferenceMetadata", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRELibraryCreationReferenceTest::RunTest(const FString&)
+{
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/Creation") / FGuid::NewGuid().ToString();
+	IFileManager::Get().MakeDirectory(*Root, true);
+	ON_SCOPE_EXIT
+	{
+		IFileManager::Get().DeleteDirectory(*Root, false, true);
+	};
+	FRELibraryCreationRequest Request;
+	Request.Name = TEXT("Reference metadata");
+	Request.Game = TEXT("TEST");
+	Request.Source = ERELibraryCreationSource::ListFile;
+	Request.SourcePath = Root / TEXT("source.list");
+	Request.FileTypeWhiteList = {TEXT("mesh"), TEXT("pfb"), TEXT("user"), TEXT("scn")};
+	FFileHelper::SaveStringToFile(TEXT("natives/stm/a.mesh.1.stm.en\n") TEXT("natives/stm/b.pfb.1\n") TEXT("natives/stm/c.user.1\n") TEXT("natives/stm/d.scn.1\n") TEXT("natives/stm/e.fbxskel.1\n")
+	                                  TEXT("natives/stm/f.chain.1\n") TEXT("natives/stm/g.chain2.1\n"),
+	    *Request.SourcePath);
+	FRELibraryCreationPreview Preview;
+	FString Error;
+	if (!TestTrue(TEXT("Preview reference metadata"), RE2UE::PreviewLibraryCreation(Request, Preview, Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	TestEqual(TEXT("Custom whitelist determines browser contents"), Preview.Library.BrowseEntries.Num(), 4);
+	TestEqual(TEXT("Platform and language are human-readable in display name"), Preview.Library.Entries[0]->DisplayName, FString(TEXT("a.mesh (Steam) (English)")));
+	TestEqual(TEXT("Tags retain unqualified filename"), Preview.Library.Entries[0]->Tags, FString(TEXT("a.mesh")));
+	TestEqual(TEXT("Prefab category"), Preview.Library.Entries[1]->Category, FString(TEXT("Prefab Files")));
+	TestEqual(TEXT("UserData category"), Preview.Library.Entries[2]->Category, FString(TEXT("UserData Files")));
+	TestEqual(TEXT("Scene category"), Preview.Library.Entries[3]->Category, FString(TEXT("Scene Files")));
+	for (int32 Index : {0, 4, 5, 6})
+	{
+		TestTrue(TEXT("Related model files keep a blank category"), Preview.Library.Entries[Index]->Category.IsEmpty());
+	}
+	FFileHelper::SaveStringToFile(TEXT("readme.txt\n") TEXT("natives/stm/../bad.mesh.1\n") TEXT("natives/stm/bad.mesh.1.unknown|unsafe\n") TEXT("natives/stm/bad..mesh.1\n")
+	                                  TEXT("natives/stm/valid.mesh.1\n"),
+	    *Request.SourcePath);
+	if (TestTrue(TEXT("Malformed individual records do not discard usable catalog"), RE2UE::PreviewLibraryCreation(Request, Preview, Error)))
+	{
+		TestEqual(TEXT("Only valid row remains"), Preview.Library.Entries.Num(), 1);
+		TestEqual(TEXT("Malformed rows counted"), Preview.SkippedFiles, 4);
+		TestEqual(TEXT("Every malformed row is reported"), Preview.Warnings.Num(), 4);
+		TestTrue(TEXT("Successful preview has no fatal error"), Error.IsEmpty());
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRELibraryCreationUnknownVariantTest, "RE2UE.Library.Creation.UnknownVariants", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRELibraryCreationUnknownVariantTest::RunTest(const FString&)
+{
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/Creation") / FGuid::NewGuid().ToString();
+	IFileManager::Get().MakeDirectory(*Root, true);
+	ON_SCOPE_EXIT
+	{
+		IFileManager::Get().DeleteDirectory(*Root, false, true);
+	};
+	FRELibraryCreationRequest Request;
+	Request.Name = TEXT("Unknown variants");
+	Request.Game = TEXT("TEST");
+	Request.SourcePath = Root / TEXT("source.list");
+	FFileHelper::SaveStringToFile(TEXT("natives/stm/a.mesh.1.custom\nnatives/stm/b.mesh.1.mystm.dialect\nnatives/stm/c.mesh.1.console.dialect.extra.2\n"), *Request.SourcePath);
+	FRELibraryCreationPreview Preview;
+	FString Error;
+	if (!TestTrue(TEXT("Safe unknown variants remain indexed"), RE2UE::PreviewLibraryCreation(Request, Preview, Error)))
+	{
+		return false;
+	}
+	TestEqual(TEXT("All unknown variants retained"), Preview.Library.Entries.Num(), 3);
+	if (Preview.Library.Entries.Num() != 3)
+	{
+		return false;
+	}
+	TestEqual(TEXT("Unknown language remains visible"), Preview.Library.Entries[0]->DisplayName, FString(TEXT("a.mesh (custom)")));
+	TestEqual(TEXT("Unknown platform remains visible"), Preview.Library.Entries[1]->DisplayName, FString(TEXT("b.mesh (mystm) (dialect)")));
+	const FString Package = Root / TEXT("unknown.reassetlib");
+	if (!TestTrue(TEXT("Package unknown variants"), RE2UE::CreateLibraryPackage(Request, Preview, Package, Error)))
+	{
+		return false;
+	}
+	FREAssetLibrary Loaded;
+	if (!TestTrue(TEXT("Load unknown variants"), Loaded.Load(Package, Request.Game, Error)))
+	{
+		return false;
+	}
+	const TCHAR* Expected[] = {TEXT("a.mesh.1.custom"), TEXT("b.mesh.1.mystm.dialect"), TEXT("c.mesh.1.console.dialect.extra.2")};
+	for (int32 Index = 0; Index < 3; ++Index)
+	{
+		FString Source;
+		TestTrue(TEXT("Resolve unknown variant after round trip"), Loaded.SourcePath(*Loaded.Entries[Index], Root, TEXT("x64"), Source, Error));
+		TestTrue(TEXT("Variant suffix chain preserved exactly"), Source.EndsWith(Expected[Index]));
+	}
 	return true;
 }

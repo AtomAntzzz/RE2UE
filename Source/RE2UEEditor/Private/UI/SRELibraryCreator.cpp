@@ -4,6 +4,11 @@
 #include "Engine/StaticMesh.h"
 #include "Framework/Application/SlateApplication.h"
 #include "HAL/FileManager.h"
+#include "HAL/PlatformFileManager.h"
+#include "FileUtilities/ZipArchiveReader.h"
+#include "HAL/PlatformProcess.h"
+#include "Library/RELibraryIO.h"
+#include "Library/RELibraryWorkspace.h"
 #include "IDesktopPlatform.h"
 #include "Import/REMeshBuilder.h"
 #include "Library/RELibraryThumbnailWriter.h"
@@ -37,6 +42,29 @@ namespace
 		return Source == ERELibraryCreationSource::NativesDirectory ? NSLOCTEXT("RE2UE", "CreatorDirectorySource", "Extracted natives directory")
 		                                                            : NSLOCTEXT("RE2UE", "CreatorListSource", "RE asset list (.list)");
 	}
+	bool WriteThumbnailFile(const TArray<uint8>& Data, const FString& Output, FRELibraryWork& Work, FString& Error)
+	{
+		const FString Temporary = Output + TEXT(".") + FGuid::NewGuid().ToString(EGuidFormats::Digits) + TEXT(".pending");
+		ON_SCOPE_EXIT
+		{
+			IFileManager::Get().Delete(*Temporary, false, true);
+		};
+		if (!FFileHelper::SaveArrayToFile(Data, *Temporary, &IFileManager::Get(), FILEWRITE_NoReplaceExisting))
+		{
+			Error = FText::Format(NSLOCTEXT("RE2UE", "CreatorCannotWriteThumbnailTemporary", "Cannot write thumbnail temporary file: {0}"), FText::FromString(Temporary)).ToString();
+			return false;
+		}
+		if (Work.CheckCancelled(Error))
+		{
+			return false;
+		}
+		const bool bWritten = IFileManager::Get().Move(*Output, *Temporary, false, false, false, true);
+		if (!bWritten)
+		{
+			Error = FText::Format(NSLOCTEXT("RE2UE", "CreatorCannotWriteThumbnail", "Cannot write thumbnail (existing files are not replaced): {0}"), FText::FromString(Output)).ToString();
+		}
+		return bWritten;
+	}
 } // namespace
 
 // clang-format off
@@ -44,9 +72,45 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 {
 	DestinationDirectory = Args._DestinationDirectory;
 	Created = Args._OnCreated;
-	SourceOptions.Add(MakeShared<ERELibraryCreationSource>(ERELibraryCreationSource::NativesDirectory));
+	Request.Game = TEXT("DMC5");
+	Request.Name = TEXT("RE Assets - DMC5");
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("DMC5"), NSLOCTEXT("RE2UE", "CreatorGameDMC5", "Devil May Cry 5") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("RE2"), NSLOCTEXT("RE2UE", "CreatorGameRE2", "Resident Evil 2") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("RE3"), NSLOCTEXT("RE2UE", "CreatorGameRE3", "Resident Evil 3") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("RE8"), NSLOCTEXT("RE2UE", "CreatorGameRE8", "Resident Evil 8") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("RE2RT"), NSLOCTEXT("RE2UE", "CreatorGameRE2RT", "Resident Evil 2 Ray Tracing") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("RE3RT"), NSLOCTEXT("RE2UE", "CreatorGameRE3RT", "Resident Evil 3 Ray Tracing") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("RE7RT"), NSLOCTEXT("RE2UE", "CreatorGameRE7RT", "Resident Evil 7 Ray Tracing") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("MHRSB"), NSLOCTEXT("RE2UE", "CreatorGameMHRSB", "Monster Hunter Rise") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("SF6"), NSLOCTEXT("RE2UE", "CreatorGameSF6", "Street Fighter 6") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("RE4"), NSLOCTEXT("RE2UE", "CreatorGameRE4", "Resident Evil 4") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("DD2"), NSLOCTEXT("RE2UE", "CreatorGameDD2", "Dragon's Dogma 2") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("KG"), NSLOCTEXT("RE2UE", "CreatorGameKG", "Kunitsu-Gami") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("DR"), NSLOCTEXT("RE2UE", "CreatorGameDR", "Dead Rising") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("ONI2"), NSLOCTEXT("RE2UE", "CreatorGameONI2", "Onimusha 2") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("PRAG"), NSLOCTEXT("RE2UE", "CreatorGamePRAG", "Pragmata") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("MHWILDS"), NSLOCTEXT("RE2UE", "CreatorGameMHWILDS", "Monster Hunter Wilds") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("MHS3"), NSLOCTEXT("RE2UE", "CreatorGameMHS3", "Monster Hunter Stories 3") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("RE9"), NSLOCTEXT("RE2UE", "CreatorGameRE9", "Resident Evil 9") }));
+
 	SourceOptions.Add(MakeShared<ERELibraryCreationSource>(ERELibraryCreationSource::ListFile));
+	SourceOptions.Add(MakeShared<ERELibraryCreationSource>(ERELibraryCreationSource::NativesDirectory));
 	Status = NSLOCTEXT("RE2UE", "CreatorInitialStatus", "Choose a source and preview its index before creating a library.");
+	MaintenanceLibrary = Args._MaintenanceLibrary;
+	ThumbnailsUpdated = Args._OnThumbnailsUpdated;
+	NativePlatform = Args._NativePlatform;
+	if (MaintenanceLibrary)
+	{
+		Preview.Library = *MaintenanceLibrary;
+		Request.Game = MaintenanceLibrary->Game;
+		Request.Source = ERELibraryCreationSource::NativesDirectory;
+		Request.SourcePath = Args._MeshSourceRoot;
+		Request.ThumbnailDirectory = Args._ThumbnailDirectory;
+		bHasPreview = bGenerateThumbnails = true;
+		RefreshNativePlatforms();
+		RefreshEntries();
+		Status = NSLOCTEXT("RE2UE", "CreatorMaintainThumbnails", "Import existing JP2 thumbnails, or render missing thumbnails for supported DD2 meshes with a neutral material. Existing files are preserved.");
+	}
 
 	ChildSlot
 	[
@@ -56,6 +120,7 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 			+ SVerticalBox::Slot().AutoHeight()
 			[
 				SNew(SVerticalBox).IsEnabled_Lambda([this] { return !IsBusy(); })
+				.Visibility(MaintenanceLibrary ? EVisibility::Collapsed : EVisibility::Visible)
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
 				[
 					SNew(SHorizontalBox)
@@ -81,15 +146,23 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 					]
 					+ SHorizontalBox::Slot().AutoWidth()
 					[
-						SNew(SBox).WidthOverride(110)
+						SNew(SBox).WidthOverride(240)
 						[
-							SNew(SEditableTextBox).Text_Lambda([this] { return FText::FromString(Request.Game); })
-							.HintText(NSLOCTEXT("RE2UE", "CreatorGameIDHint", "e.g. DD2"))
-							.OnTextChanged_Lambda([this](const FText& Text)
+							SNew(SComboBox<TSharedPtr<FGameOption>>).OptionsSource(&GameOptions).InitiallySelectedItem(GameOptions[0])
+							.OnGenerateWidget_Lambda([](TSharedPtr<FGameOption> Game) { return SNew(STextBlock).Text(Game->Name); })
+							.OnSelectionChanged_Lambda([this](TSharedPtr<FGameOption> Game, ESelectInfo::Type)
 							{
-								Request.Game = Text.ToString();
+								if (Request.Name == TEXT("RE Assets - ") + Request.Game) { Request.Name = TEXT("RE Assets - ") + Game->Id; }
+								Request.Game = Game->Id;
 								InvalidatePreview();
 							})
+							[
+								SNew(STextBlock).Text_Lambda([this]
+								{
+									for (const TSharedPtr<FGameOption>& Game : GameOptions) { if (Game->Id == Request.Game) { return Game->Name; } }
+									return FText::FromString(Request.Game);
+								})
+							]
 						]
 					]
 				]
@@ -138,7 +211,7 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 						.ToolTipText(NSLOCTEXT("RE2UE", "CreatorSourceTip", "Choose natives or its parent directory, or a list containing natives/<platform>/ paths. Lists index names without verifying local files."))
 						.OnTextChanged_Lambda([this](const FText& Text)
 						{
-							Request.SourcePath = Text.ToString();
+							Request.SourcePath = Text.ToString().TrimStartAndEnd().TrimQuotes();
 							InvalidatePreview();
 						})
 					]
@@ -150,6 +223,35 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 						[
 							SNew(SImage).Image(FAppStyle::GetBrush(TEXT("Icons.FolderOpen")))
 						]
+					]
+				]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0, 0, 0, 10)
+				[
+					SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorDownloadLists", "Download list files"))
+					.OnClicked_Lambda([] { FPlatformProcess::LaunchURL(TEXT("https://github.com/Ekey/REE.PAK.Tool/tree/main/Projects"), nullptr, nullptr); return FReply::Handled(); })
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 16, 0)
+					[
+						SNew(SBox).WidthOverride(135).HAlign(HAlign_Right)
+						[
+							SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "CreatorFileTypes", "Browsable file types"))
+						]
+					]
+					+ SHorizontalBox::Slot().FillWidth(1)
+					[
+						SNew(SEditableTextBox).Text_Lambda([this] { return FText::FromString(FString::Join(Request.FileTypeWhiteList, TEXT(", "))); })
+						.ToolTipText(NSLOCTEXT("RE2UE", "CreatorFileTypesTip", "Comma-separated extensions, for example mesh, chain, chain2, pfb. All file types stay indexed for dependencies."))
+						.OnTextCommitted_Lambda([this](const FText& Text, ETextCommit::Type)
+						{
+							TArray<FString> Types;
+							Text.ToString().ParseIntoArray(Types, TEXT(","), true);
+							Request.FileTypeWhiteList.Reset();
+							for (FString Type : Types) { Type.TrimStartAndEndInline(); if (!Type.IsEmpty()) { Request.FileTypeWhiteList.AddUnique(Type.ToLower()); } }
+							InvalidatePreview();
+						})
 					]
 				]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
@@ -194,6 +296,58 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 					]
 				]
 			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 12)
+			[
+				SNew(SVerticalBox).Visibility(MaintenanceLibrary ? EVisibility::Visible : EVisibility::Collapsed)
+				.IsEnabled_Lambda([this] { return !IsBusy(); })
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
+				[
+					SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "CreatorMaintenanceSource", "Extracted natives directory (only needed to render models)"))
+				]
+				+ SVerticalBox::Slot().AutoHeight()
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().FillWidth(1)
+					[
+						SNew(SEditableTextBox).Text_Lambda([this] { return FText::FromString(Request.SourcePath); })
+						.OnTextChanged_Lambda([this](const FText& Text) { Request.SourcePath = Text.ToString().TrimStartAndEnd().TrimQuotes(); })
+						.OnTextCommitted_Lambda([this](const FText&, ETextCommit::Type) { RefreshNativePlatforms(); })
+					]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(8, 0, 0, 0)
+					[
+						SNew(SBox).WidthOverride(150)
+						[
+							SAssignNew(NativePlatformCombo, SComboBox<TSharedPtr<FString>>).OptionsSource(&NativePlatformOptions)
+							.OnGenerateWidget_Lambda([](TSharedPtr<FString> Platform) { return SNew(STextBlock).Text(FText::FromString(*Platform)); })
+							.OnSelectionChanged_Lambda([this](TSharedPtr<FString> Platform, ESelectInfo::Type)
+							{
+								if (Platform) { NativePlatform = *Platform; Preview.NativePlatforms = {NativePlatform}; }
+							})
+							[
+								SNew(STextBlock).Text_Lambda([this] { return NativePlatform.IsEmpty() ? NSLOCTEXT("RE2UE", "CreatorChooseNativePlatform", "Choose platform") : FText::FromString(NativePlatform); })
+							]
+						]
+					]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(8, 0)
+					[
+						SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorChooseSource", "Choose source"))
+						.OnClicked(this, &SRELibraryCreator::BrowseSource)
+					]
+					+ SHorizontalBox::Slot().AutoWidth()
+					[
+						SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorImportThumbnails", "Import JP2 folder"))
+						.OnClicked(this, &SRELibraryCreator::BrowseThumbnailImport)
+					]
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 5, 0, 0)
+				[
+					SNew(STextBlock).AutoWrapText(true)
+					.Visibility_Lambda([this] { return NativePlatform.IsEmpty() ? EVisibility::Visible : EVisibility::Collapsed; })
+					.Text_Lambda([this] { return NativePlatformOptions.IsEmpty()
+						? NSLOCTEXT("RE2UE", "CreatorNoNativePlatforms", "Choose a natives directory (or its parent) containing a platform folder such as stm. JP2 import does not need model files.")
+						: NSLOCTEXT("RE2UE", "CreatorMultipleNativePlatforms", "Several native platforms were found. Choose the platform containing the models to render."); })
+				]
+			]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
 			[
 				SNew(STextBlock).AutoWrapText(true).Text(this, &SRELibraryCreator::PreviewSummary)
@@ -222,6 +376,19 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 					return SNew(STableRow<TSharedPtr<FString>>, Owner)
 					[
 						SNew(STextBlock).Text(FText::FromString(*Error)).ToolTipText(FText::FromString(*Error))
+						.ColorAndOpacity(FStyleColors::Warning).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
+					];
+				})
+			]
+			+ SVerticalBox::Slot().AutoHeight().MaxHeight(80).Padding(0, 5)
+			[
+				SAssignNew(WarningList, SListView<TSharedPtr<FString>>).ListItemsSource(&SourceWarnings)
+				.Visibility_Lambda([this] { return SourceWarnings.IsEmpty() ? EVisibility::Collapsed : EVisibility::Visible; })
+				.OnGenerateRow_Lambda([](TSharedPtr<FString> Warning, const TSharedRef<STableViewBase>& Owner)
+				{
+					return SNew(STableRow<TSharedPtr<FString>>, Owner)
+					[
+						SNew(STextBlock).Text(FText::FromString(*Warning)).ToolTipText(FText::FromString(*Warning))
 						.ColorAndOpacity(FStyleColors::Warning).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
 					];
 				})
@@ -257,12 +424,13 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 				+ SHorizontalBox::Slot().AutoWidth()
 				[
 					SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorPreview", "Preview index"))
+					.Visibility(MaintenanceLibrary ? EVisibility::Collapsed : EVisibility::Visible)
 					.IsEnabled_Lambda([this] { return !IsBusy(); }).OnClicked(this, &SRELibraryCreator::StartPreview)
 				]
 				+ SHorizontalBox::Slot().AutoWidth().Padding(8, 0)
 				[
-					SNew(SPrimaryButton).Text(NSLOCTEXT("RE2UE", "CreatorCreate", "Create and add to browser"))
-					.IsEnabled_Lambda([this] { return bHasPreview && !IsBusy(); }).OnClicked(this, &SRELibraryCreator::StartCreation)
+					SNew(SPrimaryButton).Text(MaintenanceLibrary ? NSLOCTEXT("RE2UE", "CreatorRenderMissing", "Render missing thumbnails") : NSLOCTEXT("RE2UE", "CreatorCreate", "Create editable library"))
+					.IsEnabled_Lambda([this] { return !IsBusy() && (MaintenanceLibrary ? CanGenerateThumbnails() : bHasPreview); }).OnClicked(this, &SRELibraryCreator::StartCreation)
 				]
 				+ SHorizontalBox::Slot().AutoWidth()
 				[
@@ -282,7 +450,42 @@ bool SRELibraryCreator::IsBusy() const
 
 bool SRELibraryCreator::CanGenerateThumbnails() const
 {
-	return bHasPreview && Request.Source == ERELibraryCreationSource::NativesDirectory && Preview.NativePlatforms.Num() == 1 && !Request.ThumbnailDirectory.IsEmpty() && FApp::CanEverRender();
+	return bHasPreview && !Request.SourcePath.IsEmpty() && Request.Source == ERELibraryCreationSource::NativesDirectory && Preview.NativePlatforms.Num() == 1 &&
+	       !Request.ThumbnailDirectory.IsEmpty() && FApp::CanEverRender();
+}
+
+void SRELibraryCreator::RefreshNativePlatforms()
+{
+	FString Root = Request.SourcePath;
+	FPaths::NormalizeDirectoryName(Root);
+	if (!FPaths::GetCleanFilename(Root).Equals(TEXT("natives"), ESearchCase::IgnoreCase))
+	{
+		Root /= TEXT("natives");
+	}
+	TArray<FString> Platforms;
+	if (!Request.SourcePath.IsEmpty())
+	{
+		IFileManager::Get().FindFiles(Platforms, *(Root / TEXT("*")), false, true);
+	}
+	Platforms.Sort();
+	NativePlatformOptions.Reset();
+	for (const FString& Platform : Platforms)
+	{
+		NativePlatformOptions.Add(MakeShared<FString>(Platform));
+	}
+	if (!Platforms.Contains(NativePlatform))
+	{
+		NativePlatform = Platforms.Num() == 1 ? Platforms[0] : FString();
+	}
+	Preview.NativePlatforms.Reset();
+	if (!NativePlatform.IsEmpty())
+	{
+		Preview.NativePlatforms.Add(NativePlatform);
+	}
+	if (NativePlatformCombo)
+	{
+		NativePlatformCombo->RefreshOptions();
+	}
 }
 
 void SRELibraryCreator::InvalidatePreview()
@@ -291,6 +494,11 @@ void SRELibraryCreator::InvalidatePreview()
 	bGenerateThumbnails = false;
 	Preview = FRELibraryCreationPreview();
 	ThumbnailErrors.Reset();
+	SourceWarnings.Reset();
+	if (WarningList)
+	{
+		WarningList->RequestListRefresh();
+	}
 	if (ErrorList)
 	{
 		ErrorList->RequestListRefresh();
@@ -317,9 +525,15 @@ void SRELibraryCreator::RefreshEntries()
 
 FText SRELibraryCreator::PreviewSummary() const
 {
+	if (MaintenanceLibrary)
+	{
+		return FText::Format(NSLOCTEXT("RE2UE", "CreatorMaintenanceSummary", "{0}: {1} indexed entries. Imported and generated thumbnails are saved to this library's editable folder."),
+		    FText::FromString(Request.Game),
+		    FText::AsNumber(Preview.Library.Entries.Num()));
+	}
 	if (!bHasPreview)
 	{
-		return NSLOCTEXT("RE2UE", "CreatorPreviewEmpty", "The preview will show versions, platforms, languages and browsable entries. File types: mesh, chain, chain2.");
+		return NSLOCTEXT("RE2UE", "CreatorPreviewEmpty", "The preview shows versions, platforms, languages and the selected browsable file types.");
 	}
 	TArray<FString> Versions;
 	for (const TPair<FString, FString>& Pair : Preview.Library.Versions)
@@ -363,7 +577,9 @@ FText SRELibraryCreator::ProgressText() const
 		return FText::Format(NSLOCTEXT("RE2UE", "CreatorRendering", "Model thumbnails: {0} / {1}\n{2}"), FText::AsNumber(ThumbnailIndex), FText::AsNumber(ThumbnailEntries.Num()), ThumbnailSummary());
 	}
 	return FText::Format(NSLOCTEXT("RE2UE", "CreatorWorking", "{0} ({1} processed)"),
-	    Operation == EOperation::Preview ? NSLOCTEXT("RE2UE", "CreatorScanning", "Scanning and indexing source") : NSLOCTEXT("RE2UE", "CreatorPackaging", "Writing and validating library package"),
+	    Operation == EOperation::Preview            ? NSLOCTEXT("RE2UE", "CreatorScanning", "Scanning and indexing source")
+	    : Operation == EOperation::ImportThumbnails ? NSLOCTEXT("RE2UE", "CreatorImportingThumbnails", "Importing existing thumbnails")
+	                                                : NSLOCTEXT("RE2UE", "CreatorPackaging", "Creating the editable library"),
 	    FText::AsNumber(Work->Completed.Load()));
 }
 
@@ -400,7 +616,14 @@ FReply SRELibraryCreator::BrowseSource()
 	if (bSelected)
 	{
 		Request.SourcePath = MoveTemp(Selected);
-		InvalidatePreview();
+		if (MaintenanceLibrary)
+		{
+			RefreshNativePlatforms();
+		}
+		else
+		{
+			InvalidatePreview();
+		}
 	}
 	return FReply::Handled();
 }
@@ -425,6 +648,82 @@ FReply SRELibraryCreator::BrowseThumbnails()
 	return FReply::Handled();
 }
 
+FReply SRELibraryCreator::BrowseThumbnailImport()
+{
+	IDesktopPlatform* Desktop = FDesktopPlatformModule::Get();
+	if (!Desktop)
+	{
+		Status = NSLOCTEXT("RE2UE", "CreatorImportNoDialog", "Folder selection is unavailable.");
+		return FReply::Handled();
+	}
+	FString Directory;
+	if (Desktop->OpenDirectoryDialog(FSlateApplication::Get().FindBestParentWindowHandleForDialogs(SharedThis(this)),
+	        NSLOCTEXT("RE2UE", "CreatorImportFolder", "Choose existing JP2 thumbnails").ToString(),
+	        FString(),
+	        Directory))
+	{
+		StartThumbnailImport(Directory);
+	}
+	return FReply::Handled();
+}
+
+void SRELibraryCreator::StartThumbnailImport(const FString& Directory)
+{
+	if (!IFileManager::Get().MakeDirectory(*Request.ThumbnailDirectory, true))
+	{
+		Status = NSLOCTEXT("RE2UE", "CreatorThumbnailFolderFailed", "Cannot create the thumbnail output folder.");
+		return;
+	}
+	SourceWarnings.Reset();
+	WarningList->RequestListRefresh();
+	Operation = EOperation::ImportThumbnails;
+	Work = MakeShared<FRELibraryWork, ESPMode::ThreadSafe>();
+	Future = Async(EAsyncExecution::ThreadPool,
+	    [Library = Preview.Library, Directory, Destination = Request.ThumbnailDirectory, Job = Work]
+	{
+		FResult Result;
+		Job->Phase = ERELibraryPhase::Copying;
+		Job->Total = Library.Entries.Num();
+		TSet<FString> Names;
+		for (const TSharedPtr<FREAssetEntry>& Entry : Library.Entries)
+		{
+			if (Job->CheckCancelled(Result.Error))
+			{
+				return Result;
+			}
+			++Job->Completed;
+			const FString Name = FPaths::GetCleanFilename(Library.ThumbnailMember(*Entry));
+			if (Names.Contains(Name))
+			{
+				continue;
+			}
+			Names.Add(Name);
+			const FString Source = Directory / Name;
+			const FString Output = Destination / Name;
+			if (!IFileManager::Get().FileExists(*Source) || IFileManager::Get().FileExists(*Output))
+			{
+				continue;
+			}
+			TArray<uint8> Data;
+			FImage Image;
+			FString Error;
+			if (!FFileHelper::LoadFileToArray(Data, *Source) || !RE2UE::DecodeThumbnail(Data, Image, Error))
+			{
+				Result.Warnings.Add(FText::Format(NSLOCTEXT("RE2UE", "CreatorInvalidImportedThumbnail", "Skipped invalid JP2 thumbnail: {0}"), FText::FromString(Source)).ToString());
+				continue;
+			}
+			if (!WriteThumbnailFile(Data, Output, *Job, Error))
+			{
+				Result.Warnings.Add(Error);
+				continue;
+			}
+			++Result.ImportedThumbnails;
+		}
+		Result.bSucceeded = true;
+		return Result;
+	});
+}
+
 FReply SRELibraryCreator::StartPreview()
 {
 	InvalidatePreview();
@@ -442,17 +741,21 @@ FReply SRELibraryCreator::StartPreview()
 
 FReply SRELibraryCreator::StartCreation()
 {
-	FString Filename = FPaths::MakeValidFileName(Request.Name.TrimStartAndEnd());
-	if (Filename.IsEmpty())
+	if (!MaintenanceLibrary)
 	{
-		Filename = Request.Game;
+		FString Filename = FPaths::MakeValidFileName(Request.Name.TrimStartAndEnd());
+		if (Filename.IsEmpty())
+		{
+			Filename = Request.Game;
+		}
+		PackagePath = DestinationDirectory / (Filename + TEXT(".reassetlib"));
+		if (IFileManager::Get().FileExists(*PackagePath))
+		{
+			Status = NSLOCTEXT("RE2UE", "CreatorPackageAlreadyExists", "A library with this name already exists. Choose another name and preview again.");
+			return FReply::Handled();
+		}
 	}
-	PackagePath = DestinationDirectory / (Filename + TEXT(".reassetlib"));
-	if (IFileManager::Get().FileExists(*PackagePath))
-	{
-		Status = NSLOCTEXT("RE2UE", "CreatorPackageAlreadyExists", "A package with this library name already exists. Choose another name and preview again.");
-		return FReply::Handled();
-	}
+
 	Work = MakeShared<FRELibraryWork, ESPMode::ThreadSafe>();
 	ThumbnailIndex = GeneratedThumbnails = ExistingThumbnails = 0;
 	ThumbnailErrors.Reset();
@@ -460,6 +763,32 @@ FReply SRELibraryCreator::StartCreation()
 	ThumbnailEntries.Reset();
 	if (bGenerateThumbnails)
 	{
+		if (!IFileManager::Get().MakeDirectory(*Request.ThumbnailDirectory, true))
+		{
+			Status = NSLOCTEXT("RE2UE", "CreatorThumbnailFolderFailed", "Cannot create the thumbnail output folder.");
+			if (!MaintenanceLibrary)
+			{
+				SourceWarnings.Add(MakeShared<FString>(Status.ToString()));
+				WarningList->RequestListRefresh();
+				StartPackage();
+			}
+			return FReply::Handled();
+		}
+		TSet<FString> ArchivedThumbnails;
+		if (MaintenanceLibrary)
+		{
+			FZipArchiveReader Archive(FPlatformFileManager::Get().GetPlatformFile().OpenRead(*MaintenanceLibrary->PackagePath));
+			if (!Archive.IsValid())
+			{
+				Status = NSLOCTEXT("RE2UE", "CreatorUnreadableLibrary", "Cannot read the existing library package.");
+				return FReply::Handled();
+			}
+			for (FString Member : Archive.GetFileNames())
+			{
+				Member.ReplaceInline(TEXT("\\"), TEXT("/"));
+				ArchivedThumbnails.Add(MoveTemp(Member));
+			}
+		}
 		TSet<FString> ThumbnailNames;
 		for (const TSharedPtr<FREAssetEntry>& Entry : Preview.Library.BrowseEntries)
 		{
@@ -469,7 +798,14 @@ FReply SRELibraryCreator::StartCreation()
 				if (!ThumbnailNames.Contains(Name))
 				{
 					ThumbnailNames.Add(Name);
-					ThumbnailEntries.Add(Entry);
+					if (ArchivedThumbnails.Contains(Name))
+					{
+						++ExistingThumbnails;
+					}
+					else
+					{
+						ThumbnailEntries.Add(Entry);
+					}
 				}
 			}
 		}
@@ -489,7 +825,19 @@ void SRELibraryCreator::StartPackage()
 	    [Input = Request, Index = Preview, Output = PackagePath, Job = Work]
 	{
 		FResult Result;
-		Result.bSucceeded = RE2UE::CreateLibraryPackage(Input, Index, Output, Result.Error, Job.Get());
+		Result.bSucceeded = RE2UE::CreateLibraryPackage(Input, Index, Output, Result.Error, Job.Get(), &Result.Warnings);
+		if (Result.bSucceeded)
+		{
+			FREAssetLibrary CreatedLibrary = Index.Library;
+			CreatedLibrary.PackagePath = Output;
+			CreatedLibrary.Id = FPaths::GetBaseFilename(Output);
+			FRELibraryWorkspace Workspace;
+			FString WorkspaceError;
+			if (!Workspace.Open(CreatedLibrary, WorkspaceError) || !Workspace.Save(WorkspaceError))
+			{
+				Result.Warnings.Add(WorkspaceError);
+			}
+		}
 		return Result;
 	});
 }
@@ -507,6 +855,10 @@ void SRELibraryCreator::StartNextThumbnail()
 	{
 		Operation = EOperation::Idle;
 		Status = FText::Format(NSLOCTEXT("RE2UE", "CreatorThumbnailCancelled", "Cancelled. {0}"), ThumbnailSummary());
+		if (MaintenanceLibrary)
+		{
+			ThumbnailsUpdated.ExecuteIfBound();
+		}
 		return;
 	}
 	FString Root = FPaths::ConvertRelativePathToFull(Request.SourcePath);
@@ -552,7 +904,16 @@ void SRELibraryCreator::StartNextThumbnail()
 		});
 		return;
 	}
-	StartPackage();
+	if (MaintenanceLibrary)
+	{
+		Operation = EOperation::Idle;
+		Status = ThumbnailSummary();
+		ThumbnailsUpdated.ExecuteIfBound();
+	}
+	else
+	{
+		StartPackage();
+	}
 }
 
 void SRELibraryCreator::RenderThumbnail(FREMesh&& Mesh)
@@ -591,25 +952,7 @@ void SRELibraryCreator::RenderThumbnail(FREMesh&& Mesh)
 		{
 			return Result;
 		}
-		const FString Temporary = Output + TEXT(".") + FGuid::NewGuid().ToString(EGuidFormats::Digits) + TEXT(".pending");
-		ON_SCOPE_EXIT
-		{
-			IFileManager::Get().Delete(*Temporary, false, true);
-		};
-		if (!FFileHelper::SaveArrayToFile(Encoded, *Temporary, &IFileManager::Get(), FILEWRITE_NoReplaceExisting))
-		{
-			Result.Error = FText::Format(NSLOCTEXT("RE2UE", "CreatorCannotWriteThumbnailTemporary", "Cannot write thumbnail temporary file: {0}"), FText::FromString(Temporary)).ToString();
-			return Result;
-		}
-		if (Job->CheckCancelled(Result.Error))
-		{
-			return Result;
-		}
-		Result.bSucceeded = IFileManager::Get().Move(*Output, *Temporary, false, false, false, true);
-		if (!Result.bSucceeded)
-		{
-			Result.Error = FText::Format(NSLOCTEXT("RE2UE", "CreatorCannotWriteThumbnail", "Cannot write thumbnail (existing files are not replaced): {0}"), FText::FromString(Output)).ToString();
-		}
+		Result.bSucceeded = WriteThumbnailFile(Encoded, Output, *Job, Result.Error);
 		return Result;
 	});
 }
@@ -660,12 +1003,17 @@ void SRELibraryCreator::Tick(const FGeometry& Geometry, double Time, float Delta
 		Operation = EOperation::Idle;
 		if (FinishedOperation == EOperation::Preview)
 		{
+			for (const FString& Warning : Result.Preview.Warnings)
+			{
+				SourceWarnings.Add(MakeShared<FString>(Warning));
+			}
+			WarningList->RequestListRefresh();
 			if (Result.bSucceeded && !Work->bCancel.Load())
 			{
 				Preview = MoveTemp(Result.Preview);
 				bHasPreview = true;
 				RefreshEntries();
-				Status = NSLOCTEXT("RE2UE", "CreatorPreviewReady", "Preview ready. Review the entries, then create the package.");
+				Status = NSLOCTEXT("RE2UE", "CreatorPreviewReady", "Preview ready. Review the entries, then create the editable library.");
 			}
 			else
 			{
@@ -674,6 +1022,14 @@ void SRELibraryCreator::Tick(const FGeometry& Geometry, double Time, float Delta
 		}
 		else if (FinishedOperation == EOperation::Package)
 		{
+			for (const FString& Warning : Result.Warnings)
+			{
+				if (!SourceWarnings.ContainsByPredicate([&Warning](const TSharedPtr<FString>& Existing) { return *Existing == Warning; }))
+				{
+					SourceWarnings.Add(MakeShared<FString>(Warning));
+				}
+			}
+			WarningList->RequestListRefresh();
 			if (Result.bSucceeded)
 			{
 				Status = bGenerateThumbnails ? FText::Format(NSLOCTEXT("RE2UE", "CreatorCreatedWithThumbnails", "Created: {0}\n{1}"), FText::FromString(PackagePath), ThumbnailSummary())
@@ -685,6 +1041,22 @@ void SRELibraryCreator::Tick(const FGeometry& Geometry, double Time, float Delta
 				Status = FText::FromString(Result.Error);
 			}
 		}
+		else if (FinishedOperation == EOperation::ImportThumbnails)
+		{
+			for (const FString& Warning : Result.Warnings)
+			{
+				SourceWarnings.Add(MakeShared<FString>(Warning));
+			}
+			WarningList->RequestListRefresh();
+			Status = FText::Format(NSLOCTEXT("RE2UE", "CreatorImportedThumbnails", "Imported {0} thumbnails. {1} files skipped with errors."),
+			    FText::AsNumber(Result.ImportedThumbnails),
+			    FText::AsNumber(Result.Warnings.Num()));
+			if (!Result.bSucceeded)
+			{
+				Status = FText::Format(NSLOCTEXT("RE2UE", "CreatorImportInterrupted", "{0} {1}"), FText::FromString(Result.Error), Status);
+			}
+			ThumbnailsUpdated.ExecuteIfBound();
+		}
 		else if (Work->bCancel.Load())
 		{
 			if (FinishedOperation == EOperation::WriteThumbnail && Result.bSucceeded)
@@ -692,6 +1064,10 @@ void SRELibraryCreator::Tick(const FGeometry& Geometry, double Time, float Delta
 				++GeneratedThumbnails;
 			}
 			Status = FText::Format(NSLOCTEXT("RE2UE", "CreatorThumbnailCancelled", "Cancelled. {0}"), ThumbnailSummary());
+			if (MaintenanceLibrary)
+			{
+				ThumbnailsUpdated.ExecuteIfBound();
+			}
 		}
 		else if (!Result.bSucceeded)
 		{

@@ -4,6 +4,8 @@
 #include "HAL/PlatformMisc.h"
 #include "HAL/PlatformProcess.h"
 #include "Library/RELibraryIO.h"
+#include "Library/RELibraryThumbnailWriter.h"
+#include "Library/RELibraryWorkspace.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -27,6 +29,59 @@ bool FRELibraryCreatorStateTest::RunTest(const FString&)
 		++CreatedCount;
 		CreatedPath = Path;
 	});
+	TestTrue(TEXT("Creation starts from a RETool list"), Creator->Request.Source == ERELibraryCreationSource::ListFile);
+	auto MaintenanceSource = MakeShared<FREAssetLibrary>();
+	MaintenanceSource->Game = TEXT("TEST");
+	MaintenanceSource->Id = TEXT("TEST");
+	MaintenanceSource->FileTypeWhiteList = {TEXT("mesh")};
+	FString MaintenanceError;
+	TestTrue(TEXT("Parse maintenance catalog"),
+	    MaintenanceSource->ParseCatalog(
+	        TEXT("File Path\tDisplay Name\tCategory (Forward Slash Separated)\tTags (Comma Separated)\tPlatform Extension\tLanguage Extension\nmodel.mesh\tEdited model\t\t\t\t\n"), MaintenanceError));
+	auto Maintenance = SNew(SRELibraryCreator).MaintenanceLibrary(MaintenanceSource).MeshSourceRoot(Root).NativePlatform(TEXT("stm")).ThumbnailDirectory(Root / TEXT("thumbnails"));
+	TestTrue(TEXT("Maintenance opens existing catalog without source rescan"), Maintenance->bHasPreview);
+	TestEqual(TEXT("Maintenance retains edited catalog rows"), Maintenance->VisibleEntries.Num(), 1);
+	TestTrue(TEXT("Maintenance uses extracted source for thumbnails"), Maintenance->Request.Source == ERELibraryCreationSource::NativesDirectory);
+	IFileManager::Get().MakeDirectory(*(Root / TEXT("natives/stm")), true);
+	auto UnboundMaintenance = SNew(SRELibraryCreator).MaintenanceLibrary(MaintenanceSource).MeshSourceRoot(Root).ThumbnailDirectory(Root / TEXT("unbound-thumbnails"));
+	TestEqual(TEXT("Maintenance derives sole native platform without source binding"), UnboundMaintenance->NativePlatform, FString(TEXT("stm")));
+	IFileManager::Get().MakeDirectory(*(Root / TEXT("natives/x64")), true);
+	auto MultiplePlatforms = SNew(SRELibraryCreator).MaintenanceLibrary(MaintenanceSource).MeshSourceRoot(Root).ThumbnailDirectory(Root / TEXT("multi-thumbnails"));
+	TestTrue(TEXT("Several platforms require a selection instead of guessing"), MultiplePlatforms->NativePlatform.IsEmpty());
+	TestEqual(TEXT("Both native platforms are offered"), MultiplePlatforms->NativePlatformOptions.Num(), 2);
+	const FString Incoming = Root / TEXT("incoming");
+	IFileManager::Get().MakeDirectory(*Incoming, true);
+	FImage ImportImage(64, 64, ERawImageFormat::BGRA8, EGammaSpace::sRGB);
+	FMemory::Memset(ImportImage.RawData.GetData(), 128, ImportImage.RawData.Num());
+	TArray<uint8> Encoded;
+	if (!TestTrue(TEXT("Encode import fixture"), RE2UE::EncodeLibraryThumbnail(ImportImage, Encoded, MaintenanceError)))
+	{
+		return false;
+	}
+	const FString ThumbnailName = FPaths::GetCleanFilename(MaintenanceSource->ThumbnailMember(*MaintenanceSource->Entries[0]));
+	FFileHelper::SaveArrayToFile(Encoded, *(Incoming / ThumbnailName));
+	int32 ThumbnailUpdates = 0;
+	Maintenance->ThumbnailsUpdated = FSimpleDelegate::CreateLambda([&] { ++ThumbnailUpdates; });
+	Maintenance->StartThumbnailImport(Incoming);
+	Maintenance->Future.Wait();
+	Maintenance->Tick(FGeometry(), 0, 0);
+	TArray<uint8> Imported;
+	TestTrue(TEXT("Standalone import writes workspace thumbnail"), FFileHelper::LoadFileToArray(Imported, *(Root / TEXT("thumbnails") / ThumbnailName)));
+	TestTrue(TEXT("Standalone import preserves JP2 bytes"), Imported == Encoded);
+	TestEqual(TEXT("Standalone import requests browser refresh"), ThumbnailUpdates, 1);
+	TestTrue(TEXT("Standalone import does not create a library package"), Maintenance->PackagePath.IsEmpty());
+	FFileHelper::SaveStringToFile(TEXT("invalid replacement"), *(Incoming / ThumbnailName));
+	Maintenance->StartThumbnailImport(Incoming);
+	Maintenance->Future.Wait();
+	Maintenance->Tick(FGeometry(), 0, 0);
+	FFileHelper::LoadFileToArray(Imported, *(Root / TEXT("thumbnails") / ThumbnailName));
+	TestTrue(TEXT("Existing thumbnail remains unchanged"), Imported == Encoded);
+	IFileManager::Get().Delete(*(Root / TEXT("thumbnails") / ThumbnailName));
+	Maintenance->StartThumbnailImport(Incoming);
+	Maintenance->Future.Wait();
+	Maintenance->Tick(FGeometry(), 0, 0);
+	TestEqual(TEXT("Invalid imported thumbnail is reported"), Maintenance->SourceWarnings.Num(), 1);
+	TestFalse(TEXT("Invalid imported thumbnail leaves no output"), IFileManager::Get().FileExists(*(Root / TEXT("thumbnails") / ThumbnailName)));
 	Creator->Request.Name = TEXT("UI sample");
 	Creator->Request.Game = TEXT("TEST");
 	Creator->Request.Source = ERELibraryCreationSource::ListFile;
@@ -52,6 +107,9 @@ bool FRELibraryCreatorStateTest::RunTest(const FString&)
 	FREAssetLibrary Loaded;
 	FString Error;
 	TestTrue(TEXT("UI callback points to a loadable package"), Loaded.Load(CreatedPath, TEXT("TEST"), Error));
+	FRELibraryWorkspace CreatedWorkspace;
+	TestTrue(TEXT("Open new editable library"), CreatedWorkspace.Open(Loaded, Error));
+	TestTrue(TEXT("Creation initializes editable catalog beside package"), IFileManager::Get().FileExists(*CreatedWorkspace.CatalogPath()));
 	TArray<uint8> Before, After;
 	FFileHelper::LoadFileToArray(Before, *CreatedPath);
 	Creator->StartCreation();
@@ -85,7 +143,8 @@ bool FRELibraryCreatorStateTest::RunTest(const FString&)
 	{
 		auto ClosingCreator = SNew(SRELibraryCreator).DestinationDirectory(Root);
 		ClosingCreator->Work = MakeShared<FRELibraryWork, ESPMode::ThreadSafe>();
-		ClosingCreator->Future = Async(EAsyncExecution::ThreadPool, [Job = ClosingCreator->Work, WorkerFinished]
+		ClosingCreator->Future = Async(EAsyncExecution::ThreadPool,
+		    [Job = ClosingCreator->Work, WorkerFinished]
 		{
 			while (!Job->bCancel.Load())
 			{
@@ -117,6 +176,7 @@ bool FRELibraryCreatorRenderTest::RunTest(const FString&)
 	}
 	TestTrue(TEXT("Write unsupported mesh fixture"), FFileHelper::SaveStringToFile(TEXT("unsupported mesh"), *(Root / TEXT("natives/stm/unsupported.mesh.240423143"))));
 	auto Creator = SNew(SRELibraryCreator).DestinationDirectory(Root);
+	Creator->Request.Source = ERELibraryCreationSource::NativesDirectory;
 	Creator->Request.Name = TEXT("Rendered");
 	Creator->Request.Game = TEXT("DD2");
 	Creator->Request.SourcePath = Root;
@@ -171,5 +231,22 @@ bool FRELibraryCreatorRenderTest::RunTest(const FString&)
 		}
 	}
 	TestTrue(TEXT("Thumbnail contains rendered detail rather than a flat clear color"), bHasImageDetail);
+	int32 Refreshed = 0;
+	auto Maintenance = SNew(SRELibraryCreator)
+	                       .MaintenanceLibrary(MakeShared<FREAssetLibrary>(Loaded))
+	                       .MeshSourceRoot(Root)
+	                       .NativePlatform(TEXT("stm"))
+	                       .ThumbnailDirectory(Root / TEXT("maintenance"))
+	                       .OnThumbnailsUpdated_Lambda([&] { ++Refreshed; });
+	Maintenance->StartCreation();
+	while (Maintenance->IsBusy())
+	{
+		Maintenance->Future.Wait();
+		Maintenance->Tick(FGeometry(), 0, 0);
+	}
+	TestEqual(TEXT("Maintenance skips thumbnails already in the package"), Maintenance->GeneratedThumbnails, 0);
+	TestEqual(TEXT("Maintenance counts existing archived thumbnail"), Maintenance->ExistingThumbnails, 1);
+	TestEqual(TEXT("Maintenance completion requests browser refresh"), Refreshed, 1);
+	TestTrue(TEXT("Maintenance never recreates package"), Maintenance->PackagePath.IsEmpty());
 	return true;
 }

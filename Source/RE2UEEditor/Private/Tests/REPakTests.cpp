@@ -3,11 +3,16 @@
 #include "Misc/Paths.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
+#include "HAL/PlatformFileManager.h"
 #include "Formats/REPakReader.h"
 #include "REPakFixtures.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Windows/WindowsHWrapper.h"
+
+THIRD_PARTY_INCLUDES_START
+#include <zlib.h>
+THIRD_PARTY_INCLUDES_END
 
 namespace
 {
@@ -132,9 +137,18 @@ bool FREPakBoundaryTest::RunTest(const FString&)
 			break;
 		}
 		TestTrue(TEXT("Save malformed fixture"), SaveFixture(Path, Bytes));
-		TestFalse(*FString::Printf(TEXT("Reject malformed directory %d"), Case), Archive.Open(Path, Error));
-		TestFalse(TEXT("Failure reports a reason"), Error.IsEmpty());
-		TestTrue(TEXT("Failed open leaves no entries"), Archive.GetEntries().IsEmpty());
+		if (Case < 3)
+		{
+			TestFalse(*FString::Printf(TEXT("Reject unreadable directory %d"), Case), Archive.Open(Path, Error));
+			TestFalse(TEXT("Archive failure reports a reason"), Error.IsEmpty());
+			TestTrue(TEXT("Failed open leaves no entries"), Archive.GetEntries().IsEmpty());
+		}
+		else
+		{
+			TestTrue(TEXT("Bad entry does not discard readable directory"), Archive.Open(Path, Error));
+			TestFalse(TEXT("Bad entry produces a diagnostic"), Archive.GetIssues().IsEmpty());
+			TestFalse(TEXT("Bad entry cannot publish data"), Archive.Read(FixtureResource, Data, Error));
+		}
 	}
 	for (int32 Case = 0; Case < 4; ++Case)
 	{
@@ -149,7 +163,7 @@ bool FREPakBoundaryTest::RunTest(const FString&)
 		}
 		else if (Case == 2)
 		{
-			Bytes[50] = 1; // Resource encryption is explicitly unsupported.
+			Bytes[50] = 1; // Cipher flag without a valid encrypted payload.
 		}
 		else
 		{
@@ -220,11 +234,12 @@ bool FREPakExtractionTest::RunTest(const FString&)
 	HANDLE Locked = CreateFileW(*Destination, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
 	if (TestTrue(TEXT("Hold destination without delete sharing"), Locked != INVALID_HANDLE_VALUE))
 	{
-		TestFalse(TEXT("Locked destination fails atomic overwrite"), FREPakSet::Extract(Plan, Output, State, Error, true));
+		TestTrue(TEXT("Locked destination is an individual failure"), FREPakSet::Extract(Plan, Output, State, Error, true));
+		TestEqual(TEXT("Locked file failure is counted"), State.FailedFiles.load(), 1);
 		CloseHandle(Locked);
 		FFileHelper::LoadFileToArray(Written, *Destination);
 		TestTrue(TEXT("Failed overwrite retains existing bytes"), Written == TArray<uint8>(MakeArrayView(Sentinel)));
-		TestTrue(TEXT("Replacement failure contains Windows error"), Error.Contains(TEXT("Windows error")));
+		TestTrue(TEXT("Replacement failure contains Windows error"), State.Issues.ContainsByPredicate([](const FREPakIssue& Issue) { return Issue.Message.Contains(TEXT("Windows error")); }));
 	}
 	State.bCancel = true;
 	TestFalse(TEXT("Cancelled extraction fails"), FREPakSet::Extract(Plan, Root / TEXT("Cancelled"), State, Error));
@@ -235,11 +250,14 @@ bool FREPakExtractionTest::RunTest(const FString&)
 	for (const FString& Unsafe : UnsafePaths)
 	{
 		FREPakExtractPlan Rejected;
-		TestFalse(TEXT("Reject unsafe selected path: ") + Unsafe, Set.MakePlan({Unsafe}, Rejected, Error));
+		TestTrue(TEXT("Record unsafe selected path: ") + Unsafe, Set.MakePlan({Unsafe}, Rejected, Error));
+		TestEqual(TEXT("Unsafe selected path reported"), Rejected.Issues.Num(), 1);
 		TestTrue(TEXT("Rejected plan stays empty"), Rejected.Items.IsEmpty());
 	}
 	Plan.Items[0].ResourcePath = TEXT("../escape.bin");
-	TestFalse(TEXT("Extraction validates externally supplied plan path"), FREPakSet::Extract(Plan, Output, State, Error));
+	TestTrue(TEXT("Extraction completes with invalid externally supplied path"), FREPakSet::Extract(Plan, Output, State, Error));
+	TestEqual(TEXT("Unsafe extraction path is counted as failure"), State.FailedFiles.load(), 1);
+	TestFalse(TEXT("Unsafe path never writes outside output root"), IFileManager::Get().FileExists(*(Root / TEXT("escape.bin"))));
 	IFileManager::Get().DeleteDirectory(*Root, false, true);
 	return true;
 }
@@ -285,5 +303,268 @@ bool FREPakRealArchiveTest::RunTest(const FString&)
 		}
 		TestTrue(TEXT("Every decompressed byte matches independent decoder: ") + Name, Actual == Expected);
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREPakResourceCipherTest, "RE2UE.Pak.ResourceCipher", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREPakResourceCipherTest::RunTest(const FString&)
+{
+	const FString Path = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/ResourceCipher.pak");
+	for (uint8 Encryption = 1; Encryption <= 5; ++Encryption)
+	{
+		TArray<uint8> Bytes(MakeArrayView(REPakFixtures::ResourceEncryptedDeflateV4));
+		Bytes[50] = Encryption;
+		TestTrue(TEXT("Save encrypted payload"), SaveFixture(Path, Bytes));
+		FREPakArchive Archive;
+		FString Error;
+		TestTrue(TEXT("Open encrypted resource directory"), Archive.Open(Path, Error));
+		TArray<uint8> Decoded;
+		TestTrue(TEXT("Decrypt resource before raw Deflate"), Archive.Read(FixtureResource, Decoded, Error));
+		TestTrue(TEXT("Resource cipher preserves every output byte"), Decoded == TArray<uint8>(MakeArrayView(REPakFixtures::Expected)));
+	}
+	for (int32 Case = 0; Case < 3; ++Case)
+	{
+		TArray<uint8> Bytes(MakeArrayView(REPakFixtures::ResourceEncryptedDeflateV4));
+		if (Case == 0)
+		{
+			FMemory::Memzero(Bytes.GetData() + 72, 64); // Zero divisor.
+		}
+		if (Case == 1)
+		{
+			FMemory::Memzero(Bytes.GetData() + 64, 8); // Length disagrees with block count.
+		}
+		if (Case == 2)
+		{
+			Bytes[50] = 6; // No reference decoder for this cipher.
+		}
+		TestTrue(TEXT("Save malformed cipher payload"), SaveFixture(Path, Bytes));
+		FREPakArchive Archive;
+		FString Error;
+		TestTrue(TEXT("Malformed cipher leaves directory usable"), Archive.Open(Path, Error));
+		TArray<uint8> Decoded;
+		TestFalse(TEXT("Malformed or unknown cipher fails only this read"), Archive.Read(FixtureResource, Decoded, Error));
+		TestTrue(TEXT("Bad cipher publishes no bytes"), Decoded.IsEmpty());
+		TestFalse(TEXT("Cipher failure reports reason"), Error.IsEmpty());
+	}
+	IFileManager::Get().Delete(*Path);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREPakContinueTest, "RE2UE.Pak.ContinueAfterFileErrors", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREPakContinueTest::RunTest(const FString&)
+{
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/PakContinue") / FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	const FString Valid = Root / TEXT("valid.pak");
+	const FString Broken = Root / TEXT("broken.pak");
+	TestTrue(TEXT("Save valid PAK"), SaveFixture(Valid, REPakFixtures::RawV4));
+	const uint8 Truncated[] = {0x4b};
+	TestTrue(TEXT("Save unreadable PAK"), SaveFixture(Broken, Truncated));
+	FREPakSet Set;
+	FString Error;
+	TestTrue(TEXT("Bad archive does not discard valid archives"), Set.Open({Broken, Valid, Broken}, Error));
+	TestEqual(TEXT("Valid archive retained"), Set.GetArchiveCount(), 1);
+	TestEqual(TEXT("Unreadable archives have individual diagnostics"), Set.GetIssues().Num(), 2);
+	FREPakExtractPlan Plan;
+	TestTrue(TEXT("Valid selection after unsafe path is retained"), Set.MakePlan({TEXT("../escape.bin"), FixtureResource, TEXT("missing.bin")}, Plan, Error));
+	// Build directly from a valid archive so both continuation failures are independently visible.
+	FREPakArchive Archive;
+	TestTrue(TEXT("Open test payload"), Archive.Open(Valid, Error));
+	if (const FREPakEntry* Entry = Archive.Find(FixtureResource))
+	{
+		Plan.Items.Reset();
+		FREPakEntry Unsupported = *Entry;
+		Unsupported.Compression = 12;
+		FREPakEntry Corrupt = *Entry;
+		Corrupt.Compression = 1;
+		Plan.Items.Add({TEXT("unsupported.bin"), Valid, Unsupported});
+		Plan.Items.Add({TEXT("corrupt.bin"), Valid, Corrupt});
+		Plan.Items.Add({TEXT("unreadable.bin"), Broken, *Entry});
+		Plan.Items.Add({FixtureResource, Valid, *Entry});
+		FREPakWorkState State;
+		const FString Output = Root / TEXT("Extracted");
+		TestTrue(TEXT("Extraction completes after individual failures"), FREPakSet::Extract(Plan, Output, State, Error));
+		TestEqual(TEXT("Later valid file is written"), State.CompletedFiles.load(), 1);
+		TestEqual(TEXT("Only attempted file failures count toward progress"), State.FailedFiles.load(), 3);
+		TestEqual(TEXT("Missing selection counted"), State.MissingFiles.load(), 1);
+		TestEqual(TEXT("Archive, plan, file and missing diagnostics are retained"), State.Issues.Num(), 7);
+		TestTrue(TEXT("Completed batch has no fatal error"), Error.IsEmpty());
+		TArray<uint8> Written;
+		TestTrue(TEXT("Read surviving output"), FFileHelper::LoadFileToArray(Written, *(Output / FixtureResource)));
+		TestTrue(TEXT("Surviving file is correct"), Written == TArray<uint8>(MakeArrayView(REPakFixtures::Expected)));
+		TestFalse(TEXT("Unsupported output is not published"), IFileManager::Get().FileExists(*(Output / TEXT("unsupported.bin"))));
+	}
+	FREPakSet FailedSet;
+	TestFalse(TEXT("No readable archives is an overall failure"), FailedSet.Open({Broken}, Error));
+	TestEqual(TEXT("All-archive failure preserves diagnostic"), FailedSet.GetIssues().Num(), 1);
+	TestFalse(TEXT("All-archive failure explains the failure"), Error.IsEmpty());
+	TArray<uint8> EmptyHeader(MakeArrayView(REPakFixtures::RawV4));
+	EmptyHeader.SetNum(16);
+	FMemory::Memzero(EmptyHeader.GetData() + 8, 4);
+	const FString Empty = Root / TEXT("empty.pak");
+	TestTrue(TEXT("Save valid zero-entry archive"), SaveFixture(Empty, EmptyHeader));
+	TestTrue(TEXT("Zero-entry archive is still a readable archive"), FailedSet.Open({Empty}, Error));
+	FREPakExtractPlan EmptyPlan;
+	TestTrue(TEXT("Missing resource in empty archive is recorded"), FailedSet.MakePlan({FixtureResource}, EmptyPlan, Error));
+	FREPakWorkState EmptyState;
+	TestTrue(TEXT("All-missing batch completes with diagnostics"), FREPakSet::Extract(EmptyPlan, Root / TEXT("Missing"), EmptyState, Error));
+	TestEqual(TEXT("All-missing batch has no successful writes"), EmptyState.CompletedFiles.load(), 0);
+	TestEqual(TEXT("All-missing batch reports missing file"), EmptyState.MissingFiles.load(), 1);
+	TestEqual(TEXT("All-missing batch retains diagnostic"), EmptyState.Issues.Num(), 1);
+	IFileManager::Get().DeleteDirectory(*Root, false, true);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREPakLargeResourceTest, "RE2UE.Pak.LargeResourceExtraction", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREPakLargeResourceTest::RunTest(const FString&)
+{
+	if (FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_LARGE_PAK")) != TEXT("1"))
+	{
+		AddInfo(TEXT("Set RE2UE_TEST_LARGE_PAK=1 to exercise extraction above 2 GiB."));
+		return true;
+	}
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/PakLarge") / FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	const FString Path = Root / TEXT("large.pak");
+	TArray<uint8> Header(MakeArrayView(REPakFixtures::RawV4));
+	Header.SetNum(64);
+	const uint64 Size = uint64(MAX_int32) + 17;
+	FMemory::Memcpy(Header.GetData() + 32, &Size, 8);
+	FMemory::Memcpy(Header.GetData() + 40, &Size, 8);
+	TestTrue(TEXT("Save large PAK header"), SaveFixture(Path, Header));
+	IPlatformFile& Platform = FPlatformFileManager::Get().GetPlatformFile();
+	TUniquePtr<IFileHandle> Input(Platform.OpenWrite(*Path, true));
+	const uint8 Sentinel = 0xa7;
+	if (!TestTrue(TEXT("Open large fixture"), Input.IsValid()))
+	{
+		return false;
+	}
+	TestTrue(TEXT("Sparse seek beyond 2 GiB"), Input->Seek(int64(64 + Size - 1)));
+	TestTrue(TEXT("Write final input byte"), Input->Write(&Sentinel, 1));
+	Input.Reset();
+	FREPakSet Set;
+	FString Error;
+	TestTrue(TEXT("Open large PAK"), Set.Open({Path}, Error));
+	FREPakExtractPlan Plan;
+	TestTrue(TEXT("Plan large resource"), Set.MakePlan({FixtureResource}, Plan, Error));
+	FREPakWorkState State;
+	const FString OutputRoot = Root / TEXT("Output");
+	TestTrue(TEXT("Extract resource larger than TArray capacity"), FREPakSet::Extract(Plan, OutputRoot, State, Error));
+	TestEqual(TEXT("Full resource byte count"), State.CompletedBytes.load(), Size);
+	TUniquePtr<IFileHandle> Output(Platform.OpenRead(*(OutputRoot / FixtureResource)));
+	if (TestTrue(TEXT("Large output exists"), Output.IsValid()))
+	{
+		TestEqual(TEXT("Large output size"), Output->Size(), int64(Size));
+		uint8 Byte = 255;
+		TestTrue(TEXT("Read first byte"), Output->Read(&Byte, 1));
+		TestEqual(TEXT("First byte remains zero"), Byte, uint8(0));
+		TestTrue(TEXT("Seek last byte"), Output->Seek(int64(Size - 1)));
+		TestTrue(TEXT("Read last byte"), Output->Read(&Byte, 1));
+		TestEqual(TEXT("Last byte survives"), Byte, Sentinel);
+	}
+	Output.Reset();
+	IFileManager::Get().DeleteDirectory(*Root, false, true);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREPakRecordRecoveryTest, "RE2UE.Pak.RecordRecoveryAndOverrides", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREPakRecordRecoveryTest::RunTest(const FString&)
+{
+	const FString Path = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/PakRecords.pak");
+	for (int32 Case = 0; Case < 3; ++Case)
+	{
+		TArray<uint8> Bytes(MakeArrayView(REPakFixtures::RawV4));
+		Bytes.Insert(REPakFixtures::RawV4 + 16, 48, 64);
+		Bytes[8] = 2;
+		const uint64 PayloadOffset = 112;
+		FMemory::Memcpy(Bytes.GetData() + 24, &PayloadOffset, 8);
+		FMemory::Memcpy(Bytes.GetData() + 72, &PayloadOffset, 8);
+		if (Case == 0)
+		{
+			Bytes[16] ^= 1; // A different resource has a bad range, followed by the valid fixture.
+			FMemory::Memset(Bytes.GetData() + 24, 0xff, 8);
+		}
+		else if (Case == 1)
+		{
+			FMemory::Memzero(Bytes.GetData() + 16, 4); // Mod-manager invalidated hash.
+		}
+		else
+		{
+			const uint64 LaterOffset = Bytes.Num();
+			FMemory::Memcpy(Bytes.GetData() + 72, &LaterOffset, 8);
+			Bytes.Append(REPakFixtures::Expected, UE_ARRAY_COUNT(REPakFixtures::Expected));
+			Bytes.Last() = 0xa7;
+		}
+		TestTrue(TEXT("Save mixed records"), SaveFixture(Path, Bytes));
+		FREPakArchive Archive;
+		FString Error;
+		TestTrue(TEXT("Valid later record keeps archive usable"), Archive.Open(Path, Error));
+		TArray<uint8> Read;
+		TestTrue(TEXT("Read valid resource after problematic record"), Archive.Read(FixtureResource, Read, Error));
+		TArray<uint8> Expected(MakeArrayView(REPakFixtures::Expected));
+		if (Case == 2)
+		{
+			Expected.Last() = 0xa7;
+		}
+		TestTrue(TEXT("Later record supplies expected bytes"), Read == Expected);
+		TestEqual(TEXT("Only damaged records are reported"), Archive.GetIssues().Num(), Case == 2 ? 0 : 1);
+	}
+	IFileManager::Get().Delete(*Path);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREPakStreamingCodecsTest, "RE2UE.Pak.StreamingCodecBoundaries", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREPakStreamingCodecsTest::RunTest(const FString&)
+{
+	const FString Path = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/PakStreaming.pak");
+	for (uint8 Codec : {uint8(1), uint8(2)})
+	{
+		TArray<uint8> Expected, Payload;
+		if (Codec == 1)
+		{
+			// Incompressible data crosses both the compressed-input and decoded-output buffers.
+			uint32 Random = 12345;
+			for (int32 I = 0; I < 2 * 1024 * 1024 + 7; ++I)
+			{
+				Random = Random * 1664525 + 1013904223;
+				Expected.Add(uint8(Random >> 24));
+			}
+			z_stream Stream{};
+			if (!TestEqual(TEXT("Initialize independent Deflate encoder"), deflateInit2(&Stream, 6, Z_DEFLATED, -MAX_WBITS, 8, Z_DEFAULT_STRATEGY), Z_OK))
+			{
+				return false;
+			}
+			Payload.SetNumUninitialized(int32(deflateBound(&Stream, Expected.Num())));
+			Stream.next_in = Expected.GetData();
+			Stream.avail_in = uint32(Expected.Num());
+			Stream.next_out = Payload.GetData();
+			Stream.avail_out = uint32(Payload.Num());
+			TestEqual(TEXT("Encode raw Deflate stream"), deflate(&Stream, Z_FINISH), Z_STREAM_END);
+			Payload.SetNum(int32(Stream.total_out));
+			deflateEnd(&Stream);
+		}
+		else
+		{
+			// Concatenated valid frames also cross the input boundary in the middle of a frame.
+			for (int32 I = 0; I < 2000; ++I)
+			{
+				Payload.Append(REPakFixtures::EncryptedZstdV4 + 192, UE_ARRAY_COUNT(REPakFixtures::EncryptedZstdV4) - 192);
+				Expected.Append(REPakFixtures::Expected, UE_ARRAY_COUNT(REPakFixtures::Expected));
+			}
+		}
+		TArray<uint8> Bytes(MakeArrayView(REPakFixtures::RawV4));
+		Bytes.SetNum(64);
+		Bytes[48] = Codec;
+		const uint64 CompressedSize = Payload.Num(), Size = Expected.Num();
+		FMemory::Memcpy(Bytes.GetData() + 32, &CompressedSize, 8);
+		FMemory::Memcpy(Bytes.GetData() + 40, &Size, 8);
+		Bytes.Append(Payload);
+		TestTrue(TEXT("Save multi-buffer compressed payload"), SaveFixture(Path, Bytes));
+		FREPakArchive Archive;
+		FString Error;
+		TestTrue(TEXT("Open multi-buffer payload"), Archive.Open(Path, Error));
+		TArray<uint8> Read;
+		TestTrue(TEXT("Decode across codec boundaries"), Archive.Read(FixtureResource, Read, Error));
+		TestTrue(TEXT("All decoded bytes match across boundaries"), Read == Expected);
+	}
+	IFileManager::Get().Delete(*Path);
 	return true;
 }

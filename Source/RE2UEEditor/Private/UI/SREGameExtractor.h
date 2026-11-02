@@ -35,6 +35,7 @@ private:
 	{
 		FString Value;
 		FText Label;
+		uint64 Bytes = 0;
 		bool bSelected = true;
 	};
 	struct FResult
@@ -46,20 +47,23 @@ private:
 	TSharedPtr<FREAssetLibrary> Library;
 	FRESourceBinding Binding;
 	TSet<FString> SelectedKeys;
-	TArray<TSharedPtr<FChoice>> PakChoices, TypeChoices;
+	TArray<TSharedPtr<FChoice>> PakChoices, CategoryChoices;
 	TSharedPtr<FREPakWorkState> Work;
 	TFuture<FResult> Future;
 	FREPakExtractPlan Plan;
 	FOnREGameExtracted OnExtracted;
 	FString PathFilter;
+	FString ReportPath;
 	FText Status;
 	bool bOnlySelected = false;
 	bool bReplaceExisting = false;
 	bool bExtracting = false;
 	bool bPreviewReady = false;
+	bool bOpenFolderWhenFinished = true;
 
 	FReply Preview();
 	FReply Extract();
 	void InvalidatePreview();
+	void WriteReport(const FString& OverallError);
 	TSharedRef<SWidget> MakeChoices(const TArray<TSharedPtr<FChoice>>& Choices);
 };
