@@ -202,9 +202,9 @@ bool FRECatalogTest::RunTest(const FString&)
 	FRELibraryQuery Query;
 	TestEqual(TEXT("Whitelist browse count"), Library.Query(Query).Num(), 9726);
 	TestEqual(TEXT("Visible category nodes"), Library.Directories.Num(), 24);
-	Query.Type = TEXT("tex");
+	Query.Types = {TEXT("tex")};
 	TestEqual(TEXT("Hidden texture type cannot be queried"), Library.Query(Query).Num(), 0);
-	Query.Type.Reset();
+	Query.Types.Reset();
 	Query.bRecursive = false;
 	TestEqual(TEXT("Unclassified entries at root"), Library.Query(Query).Num(), 29);
 	Query.bRecursive = true;
@@ -276,13 +276,13 @@ bool FRECatalogPerformanceTest::RunTest(const FString&)
 			Q.Search = TEXT("wp05_009");
 			break;
 		case 1:
-			Q.Type = TEXT("mesh");
+			Q.Types = {TEXT("mesh")};
 			break;
 		case 2:
 			Q.CatalogPath = TEXT("Items");
 			break;
 		case 3:
-			Q.Tag = TEXT("weapon");
+			Q.Tags = {TEXT("weapon")};
 			break;
 		case 4:
 			Q.CatalogPath = TEXT("Equipment/Weapons");

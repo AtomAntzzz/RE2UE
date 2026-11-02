@@ -106,7 +106,6 @@ TSharedRef<SWidget> SREAssetBrowser::FilterMenu()
 		for (int32 I = 0; I < 4; ++I)
 		{
 			FilterValues[I].Reset();
-			bFilterEnabled[I] = false;
 		}
 		ApplyFilters();
 	}),
@@ -140,26 +139,21 @@ TSharedRef<SWidget> SREAssetBrowser::FilterMenu()
 				Types.Add(Item->Type);
 			}
 		}
-		if (Types.Num() != 1)
-		{
-			Status = NSLOCTEXT("RE2UE",
-			             "FilterBySelectionNeedsOneType",
-			             "Select assets of a single type to filter by selection")
-			             .ToString();
-			return;
-		}
-		TArray<FString> SelectedTypes = Types.Array();
 		for (int32 I = 0; I < 4; ++I)
 		{
 			FilterValues[I].Reset();
-			bFilterEnabled[I] = false;
 		}
-		FilterValues[0] = SelectedTypes[0];
-		bFilterEnabled[0] = true;
+		for (const FString& Type : Types)
+		{
+			FilterValues[0].Add(Type, true);
+		}
 		ApplyFilters();
 	}),
 	        FCanExecuteAction::CreateSPLambda(this,
-	            [this] { return GetNumSelectedAssets() > 0; })));
+	            [this]
+	{
+		return GetSelectedAssets().ContainsByPredicate([](const auto& Item) { return Item->Type != TEXT("folder"); });
+	})));
 	Menu.EndSection();
 
 	Menu.BeginSection(TEXT("FilterDisplay"), NSLOCTEXT("RE2UE", "FilterDisplaySection", "Filter Display"));
@@ -210,10 +204,11 @@ TSharedRef<SWidget> SREAssetBrowser::FilterMenu()
 	    FUIAction(FExecuteAction::CreateSPLambda(this,
 	                  [this]
 	{
-		FilterValues[3] = FilterValues[3].IsEmpty()
-		                      ? NSLOCTEXT("RE2UE", "KnownLocalAvailability", "Known local availability").ToString()
-		                      : FString();
-		bFilterEnabled[3] = !FilterValues[3].IsEmpty();
+		const FString Value = NSLOCTEXT("RE2UE", "KnownLocalAvailability", "Known local availability").ToString();
+		if (FilterValues[3].Remove(Value) == 0)
+		{
+			FilterValues[3].Add(Value, true);
+		}
 		ApplyFilters();
 	}),
 	        FCanExecuteAction(),
@@ -231,13 +226,15 @@ TSharedRef<SWidget> SREAssetBrowser::FilterMenu()
 		    FUIAction(FExecuteAction::CreateSPLambda(this,
 		                  [this, TypeValue]
 		{
-			FilterValues[0] = FilterValues[0] == TypeValue ? FString() : TypeValue;
-			bFilterEnabled[0] = !FilterValues[0].IsEmpty();
+			if (FilterValues[0].Remove(TypeValue) == 0)
+			{
+				FilterValues[0].Add(TypeValue, true);
+			}
 			ApplyFilters();
 		}),
 		        FCanExecuteAction(),
 		        FIsActionChecked::CreateSPLambda(this,
-		            [this, TypeValue] { return bFilterEnabled[0] && FilterValues[0] == TypeValue; })),
+		            [this, TypeValue] { return FilterValues[0].Contains(TypeValue); })),
 		    NAME_None,
 		    EUserInterfaceActionType::ToggleButton);
 	}
@@ -259,13 +256,15 @@ TSharedRef<SWidget> SREAssetBrowser::FilterMenu()
 				    FUIAction(FExecuteAction::CreateSPLambda(this,
 				                  [this, Index, Option]
 				{
-					FilterValues[Index] = FilterValues[Index] == Option ? FString() : Option;
-					bFilterEnabled[Index] = !FilterValues[Index].IsEmpty();
+					if (FilterValues[Index].Remove(Option) == 0)
+					{
+						FilterValues[Index].Add(Option, true);
+					}
 					ApplyFilters();
 				}),
 				        FCanExecuteAction(),
 				        FIsActionChecked::CreateSPLambda(this,
-				            [this, Index, Option] { return FilterValues[Index] == Option; })),
+				            [this, Index, Option] { return FilterValues[Index].Contains(Option); })),
 				    NAME_None,
 				    EUserInterfaceActionType::ToggleButton);
 			}
@@ -621,67 +620,97 @@ bool SREAssetBrowser::HasFilters() const
 
 void SREAssetBrowser::ApplyFilters()
 {
-	FilterQuery.Type = bFilterEnabled[0] ? FilterValues[0] : FString();
-	FilterQuery.Category = bFilterEnabled[1] ? FilterValues[1] : FString();
-	FilterQuery.Tag = bFilterEnabled[2] ? FilterValues[2] : FString();
-	bAvailableOnly = bFilterEnabled[3] && !FilterValues[3].IsEmpty();
+	TArray<FString>* QueryValues[] = {&FilterQuery.Types, &FilterQuery.Categories, &FilterQuery.Tags};
+	for (int32 Index = 0; Index < UE_ARRAY_COUNT(QueryValues); ++Index)
+	{
+		QueryValues[Index]->Reset();
+		for (const auto& Filter : FilterValues[Index])
+		{
+			if (Filter.Value)
+			{
+				QueryValues[Index]->Add(Filter.Key);
+			}
+		}
+	}
+	bAvailableOnly = false;
+	for (const auto& Filter : FilterValues[3])
+	{
+		bAvailableOnly |= Filter.Value;
+	}
 	Refresh();
 }
 
-TSharedRef<SWidget> SREAssetBrowser::MakeFilterPill(int32 Index)
+TSharedRef<SWidget> SREAssetBrowser::MakeFilterPill(int32 Index, const FString& Value)
 {
 	const FLinearColor Colors[] = {FStyleColors::AccentBlue.GetSpecifiedColor(),
 	    FStyleColors::AccentPurple.GetSpecifiedColor(),
 	    FStyleColors::AccentOrange.GetSpecifiedColor(),
 	    FStyleColors::AccentGreen.GetSpecifiedColor()};
-	auto Pill = SNew(SREFilter, FilterValues[Index], Colors[Index])
+	auto Pill = SNew(SREFilter, Value, Colors[Index])
 		.FilterPillStyle(EFilterPillStyle::Default)
-		.OnFilterChanged_Lambda([this, Index]
+		.OnFilterChanged_Lambda([this, Index, Value]
 		{
-			bFilterEnabled[Index] = !bFilterEnabled[Index];
+			bool& bEnabled = FilterValues[Index].FindChecked(Value);
+			bEnabled = !bEnabled;
 			ApplyFilters();
 		})
-		.OnRequestRemove_Lambda([this, Index](auto)
+		.OnRequestRemove_Lambda([this, Index, Value](auto)
 		{
-			FilterValues[Index].Reset();
-			bFilterEnabled[Index] = false;
+			FilterValues[Index].Remove(Value);
 			ApplyFilters();
 		})
-		.OnRequestEnableOnly_Lambda([this, Index](auto)
+		.OnRequestEnableOnly_Lambda([this, Index, Value](auto)
 		{
-			for (int32 N = 0; N < 4; ++N) bFilterEnabled[N] = N == Index;
+			for (int32 N = 0; N < 4; ++N)
+			{
+				for (auto& Filter : FilterValues[N])
+				{
+					Filter.Value = N == Index && Filter.Key == Value;
+				}
+			}
 			ApplyFilters();
 		})
 		.OnRequestEnableAll_Lambda([this]
 		{
-			for (int32 N = 0; N < 4; ++N) bFilterEnabled[N] = !FilterValues[N].IsEmpty();
+			for (auto& Group : FilterValues)
+			{
+				for (auto& Filter : Group)
+				{
+					Filter.Value = true;
+				}
+			}
 			ApplyFilters();
 		})
 		.OnRequestDisableAll_Lambda([this]
 		{
-			for (auto& Enabled : bFilterEnabled) Enabled = false;
+			for (auto& Group : FilterValues)
+			{
+				for (auto& Filter : Group)
+				{
+					Filter.Value = false;
+				}
+			}
 			ApplyFilters();
 		})
 		.OnRequestRemoveAll_Lambda([this]
 		{
-			for (int32 N = 0; N < 4; ++N)
+			for (auto& Group : FilterValues)
 			{
-				FilterValues[N].Reset();
-				bFilterEnabled[N] = false;
+				Group.Reset();
 			}
 			ApplyFilters();
 		})
-		.OnRequestRemoveAllButThis_Lambda([this, Index](auto)
+		.OnRequestRemoveAllButThis_Lambda([this, Index, Value](auto)
 		{
-			for (int32 N = 0; N < 4; ++N)
-				if (N != Index)
-				{
-					FilterValues[N].Reset();
-					bFilterEnabled[N] = false;
-				}
+			const bool bEnabled = FilterValues[Index].FindChecked(Value);
+			for (auto& Group : FilterValues)
+			{
+				Group.Reset();
+			}
+			FilterValues[Index].Add(Value, bEnabled);
 			ApplyFilters();
 		});
-	Pill->SetEnabled(bFilterEnabled[Index], false);
+	Pill->SetEnabled(FilterValues[Index].FindChecked(Value), false);
 	return Pill;
 }
 
@@ -715,15 +744,17 @@ void SREAssetBrowser::UpdateNavigation()
 	Breadcrumbs->ScrollToEnd();
 	for (int32 I = 0; I < 4; ++I)
 	{
-		if (FilterValues[I].IsEmpty()) continue;
-		TSharedRef<SWidget> Pill = MakeFilterPill(I);
-		if (bHorizontalFilterLayout && HorizontalFilterChips.IsValid())
+		for (const auto& Filter : FilterValues[I])
 		{
-			HorizontalFilterChips->AddSlot().Padding(2)[Pill];
-		}
-		else
-		{
-			FilterChips->AddSlot().AutoHeight().Padding(2)[Pill];
+			TSharedRef<SWidget> Pill = MakeFilterPill(I, Filter.Key);
+			if (bHorizontalFilterLayout && HorizontalFilterChips.IsValid())
+			{
+				HorizontalFilterChips->AddSlot().Padding(2)[Pill];
+			}
+			else
+			{
+				FilterChips->AddSlot().AutoHeight().Padding(2)[Pill];
+			}
 		}
 	}
 }

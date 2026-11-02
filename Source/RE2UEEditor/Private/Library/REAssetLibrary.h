@@ -8,7 +8,8 @@ struct FREAssetEntry
 
 struct FRELibraryQuery
 {
-	FString CatalogPath, Search, Type, Category, Tag;
+	FString CatalogPath, Search;
+	TArray<FString> Types, Categories, Tags;
 	bool bRecursive = true;
 	bool bSearchClassNames = false;
 	bool bSearchAssetPaths = true;

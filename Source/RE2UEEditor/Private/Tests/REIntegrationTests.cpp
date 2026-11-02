@@ -87,12 +87,11 @@ bool FREBrowserInteractionTest::RunTest(const FString&)
 	TestTrue(TEXT("Failed library load retains current library"), Browser->Library == CurrentLibrary);
 	TestEqual(TEXT("Failed library load retains history"), Browser->History.Num(), HistoryCount);
 	Browser->Navigate(TEXT(""));
-	Browser->FilterValues[0] = TEXT("chain");
-	Browser->bFilterEnabled[0] = true;
+	Browser->FilterValues[0].Add(TEXT("chain"), true);
 	Browser->ApplyFilters();
 	TestTrue(TEXT("Enabled filter limits source type"), !Browser->Visible.IsEmpty() && Browser->Visible.ContainsByPredicate([](const auto& E) { return E->Type == TEXT("chain"); }));
 	TestFalse(TEXT("Enabled filter excludes meshes"), Browser->Visible.ContainsByPredicate([](const auto& E) { return E->Type == TEXT("mesh"); }));
-	Browser->bFilterEnabled[0] = false;
+	Browser->FilterValues[0].FindChecked(TEXT("chain")) = false;
 	Browser->ApplyFilters();
 	TestTrue(TEXT("Disabled filter remains pinned"), Browser->HasFilters());
 	TestTrue(TEXT("Disabled filter restores meshes"), Browser->Visible.ContainsByPredicate([](const auto& E) { return E->Type == TEXT("mesh"); }));
@@ -109,8 +108,7 @@ bool FREBrowserInteractionTest::RunTest(const FString&)
 	Browser->Loading.Wait();
 	Browser->Tick(FGeometry(), 0, 0);
 	TestEqual(TEXT("Reload preserves repeated-path history cursor"), Browser->HistoryIndex, RepeatedPathIndex);
-	Browser->FilterValues[0] = TEXT("mesh");
-	Browser->bFilterEnabled[0] = true;
+	Browser->FilterValues[0].Add(TEXT("mesh"), true);
 	Browser->ApplyFilters();
 	Browser->TreeWidth = 900;
 	Browser->FilterWidth = 500;
@@ -119,7 +117,6 @@ bool FREBrowserInteractionTest::RunTest(const FString&)
 	Browser->TreeWidth = 230;
 	Browser->FilterWidth = 180;
 	Browser->FilterValues[0].Reset();
-	Browser->bFilterEnabled[0] = false;
 	Browser->ApplyFilters();
 	Browser->ThumbnailPreset = 2;
 	Browser->ZoomScale = .4f;

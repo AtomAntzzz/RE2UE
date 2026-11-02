@@ -158,7 +158,16 @@ void SREAssetBrowser::Construct(const FArguments&)
 	auto FilterIcon = SNew(SLayeredImage).Image(FAppStyle::GetBrush(TEXT("Icons.Filter"))).ColorAndOpacity(FSlateColor::UseForeground());
 	FilterIcon->AddLayer(TAttribute<const FSlateBrush*>::CreateLambda([this]() -> const FSlateBrush*
 	{
-		for (int32 I = 0; I < 4; ++I) if (bFilterEnabled[I] && !FilterValues[I].IsEmpty()) return FAppStyle::GetBrush(TEXT("Icons.BadgeModified"));
+		for (const auto& Group : FilterValues)
+		{
+			for (const auto& Filter : Group)
+			{
+				if (Filter.Value)
+				{
+					return FAppStyle::GetBrush(TEXT("Icons.BadgeModified"));
+				}
+			}
+		}
 		return nullptr;
 	}));
 	ChildSlot
@@ -565,7 +574,6 @@ void SREAssetBrowser::Tick(const FGeometry& Geometry, double, float)
 			for (int32 I = 0; I < 4; ++I)
 			{
 				FilterValues[I].Reset();
-				bFilterEnabled[I] = false;
 			}
 			ApplyFilters();
 		}
@@ -859,8 +867,8 @@ void SREAssetBrowser::Refresh()
 		const auto Available = Operations()->GetKnownAvailableKeys(BindingId);
 		Visible.RemoveAll([&](const auto& Entry) { return !Available.Contains(Entry->Key); });
 	}
-	if (bShowFolders && !ActiveCollection.IsValid() && FilterQuery.Search.IsEmpty() && FilterQuery.Type.IsEmpty() &&
-	    FilterQuery.Category.IsEmpty() && FilterQuery.Tag.IsEmpty() && !bAvailableOnly)
+	if (bShowFolders && !ActiveCollection.IsValid() && FilterQuery.Search.IsEmpty() && FilterQuery.Types.IsEmpty() &&
+	    FilterQuery.Categories.IsEmpty() && FilterQuery.Tags.IsEmpty() && !bAvailableOnly)
 	{
 		for (const auto& Path : Library->Directories)
 		{

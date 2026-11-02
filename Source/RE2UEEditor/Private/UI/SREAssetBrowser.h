@@ -51,6 +51,7 @@ private:
 	friend class FREBrowserSourcesTest;
 	friend class FREBrowserChromeLayoutTest;
 	friend class FREBrowserStartupTest;
+	friend class FREBrowserFiltersTest;
 	friend class SREAssetToolTip;
 
 	// Window and library lifetime.
@@ -124,8 +125,8 @@ private:
 	TSharedPtr<SBreadcrumbTrail<FString>> Breadcrumbs;
 	TSharedPtr<class SVerticalBox> FilterChips;
 	TSharedPtr<class SWrapBox> HorizontalFilterChips;
-	FString FilterValues[4];
-	bool bFilterEnabled[4] = {false, false, false, false};
+	// Each pinned value keeps its own enabled state, including disabled pills.
+	TMap<FString, bool> FilterValues[4];
 	bool bHorizontalFilterLayout = false;
 
 	struct FHistoryEntry
@@ -145,7 +146,7 @@ private:
 	// Filters and view preferences.
 	bool HasFilters() const;
 	void ApplyFilters();
-	TSharedRef<SWidget> MakeFilterPill(int32 Index);
+	TSharedRef<SWidget> MakeFilterPill(int32 Index, const FString& Value);
 	void SetThumbnailSize(int32 Size);
 	void UpdateThumbnailSize();
 	void SaveViewSettings();

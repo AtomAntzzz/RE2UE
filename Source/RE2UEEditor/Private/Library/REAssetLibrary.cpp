@@ -497,15 +497,17 @@ TArray<TSharedPtr<FREAssetEntry>> FREAssetLibrary::Query(const FRELibraryQuery& 
 				continue;
 			}
 		}
-		if (!Q.Type.IsEmpty() && E->Type != Q.Type)
+		if (!Q.Types.IsEmpty() && !Q.Types.Contains(E->Type))
 		{
 			continue;
 		}
-		if (!Q.Category.IsEmpty() && !E->Category.Contains(Q.Category))
+		if (!Q.Categories.IsEmpty() &&
+		    !Q.Categories.ContainsByPredicate([&](const FString& Category) { return E->Category.Contains(Category); }))
 		{
 			continue;
 		}
-		if (!Q.Tag.IsEmpty() && !E->Tags.Contains(Q.Tag))
+		if (!Q.Tags.IsEmpty() &&
+		    !Q.Tags.ContainsByPredicate([&](const FString& Tag) { return E->Tags.Contains(Tag); }))
 		{
 			continue;
 		}
