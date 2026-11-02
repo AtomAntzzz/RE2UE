@@ -299,14 +299,29 @@ bool FREPakArchive::Open(const FString& Path, FString& Error)
 		Error = FString::Printf(TEXT("%s: unsupported RE PAK magic or version %u.%u"), *Path, Major, Minor);
 		return false;
 	}
-	if ((Features & ~uint16(0x3c)) != 0 || ((Features & 0x20) && (Major != 4 || Minor != 2)))
+	const bool bHasExtraChunkTable = Features == 0x68;
+	if (((Features & ~uint16(0x3c)) != 0 && !bHasExtraChunkTable) || ((Features & 0x20) && (Major != 4 || Minor != 2)))
 	{
 		Error = FString::Printf(TEXT("%s: unsupported PAK features 0x%x (unknown header layout)"), *Path, Features);
 		return false;
 	}
 	const uint32 Stride = Major == 2 ? 24 : 48;
 	const uint64 DirectorySize = uint64(Count) * Stride;
-	const uint64 KeyOffset = 16 + DirectorySize + ((Features & 0x10) ? 4 : 0) + ((Features & 4) ? 9 : 0);
+	uint64 KeyOffset = 16 + DirectorySize + ((Features & 0x10) ? 4 : 0) + ((Features & 4) ? 9 : 0);
+	if (bHasExtraChunkTable)
+	{
+		// DD2 4.2: the auxiliary table precedes the RSA key; resource chunk indices
+		// still address the ordinary 8-byte chunk table after that key.
+		uint8 ExtraHeader[8];
+		if (KeyOffset > uint64(File->Size()) || !File->Seek(int64(KeyOffset)) || !File->Read(ExtraHeader, sizeof(ExtraHeader)))
+		{
+			Error = TEXT("Cannot read PAK auxiliary table header: ") + Path;
+			return false;
+		}
+		FREBinaryReader ExtraReader(MakeArrayView(ExtraHeader), Path, Error);
+		const uint32 ExtraCount = ExtraReader.Read<uint32>(0, TEXT("auxiliary entry count"));
+		KeyOffset += sizeof(ExtraHeader) + uint64(ExtraCount) * 16;
+	}
 	uint64 DataStart = KeyOffset + ((Features & 8) ? 128 : 0);
 	if (DirectorySize > MAX_int32 || DataStart > uint64(File->Size()))
 	{
@@ -315,7 +330,7 @@ bool FREPakArchive::Open(const FString& Path, FString& Error)
 	}
 	TArray<uint8> Directory;
 	Directory.SetNumUninitialized(int32(DirectorySize));
-	if (Directory.Num() && !File->Read(Directory.GetData(), Directory.Num()))
+	if (!File->Seek(sizeof(Header)) || (Directory.Num() && !File->Read(Directory.GetData(), Directory.Num())))
 	{
 		Error = TEXT("Cannot read PAK directory: ") + Path;
 		return false;

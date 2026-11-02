@@ -1,4 +1,5 @@
 #include "SREGameExtractor.h"
+#include "RE2UELog.h"
 #include "Async/Async.h"
 #include "HAL/PlatformProcess.h"
 #include "Misc/Paths.h"
@@ -258,6 +259,11 @@ FReply SREGameExtractor::Preview()
 			}
 		}
 		Result.bSuccess = Archives.MakePlan(Resources, Result.Plan, Result.Error);
+		if (!Result.Plan.MissingPaths.IsEmpty())
+		{
+			UE_LOG(LogRE2UE, Display, TEXT("PAK preview for %s: %d files found, %d missing; first missing path: %s"),
+			    *Source->Id, Result.Plan.Items.Num(), Result.Plan.MissingPaths.Num(), *Result.Plan.MissingPaths[0]);
+		}
 		return Result;
 	});
 	return FReply::Handled();

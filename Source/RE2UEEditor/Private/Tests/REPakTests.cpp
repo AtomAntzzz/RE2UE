@@ -56,6 +56,47 @@ bool FREPakDecodeTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREPakDD2LayoutTest, "RE2UE.Pak.DD2ExtraTable", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREPakDD2LayoutTest::RunTest(const FString&)
+{
+	const FString Path = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/PakDD2.pak");
+	for (uint32 ExtraCount : {0u, 1u})
+	{
+		// DD2 0x68 places count/reserved + 16-byte records before the existing RSA key.
+		TArray<uint8> Bytes(MakeArrayView(REPakFixtures::ChunkedV4));
+		const int32 ExtraSize = 8 + int32(ExtraCount) * 16;
+		Bytes[6] = 0x68;
+		Bytes.InsertZeroed(64, ExtraSize);
+		FMemory::Memcpy(Bytes.GetData() + 64, &ExtraCount, sizeof(ExtraCount));
+		for (int32 Index = 0; Index < 2; ++Index)
+		{
+			uint64 PackedChunk;
+			uint8* Chunk = Bytes.GetData() + 200 + ExtraSize + Index * 8;
+			FMemory::Memcpy(&PackedChunk, Chunk, sizeof(PackedChunk));
+			PackedChunk += ExtraSize;
+			FMemory::Memcpy(Chunk, &PackedChunk, sizeof(PackedChunk));
+		}
+		TestTrue(TEXT("Save DD2 extra-table fixture"), SaveFixture(Path, Bytes));
+		FREPakArchive Archive;
+		FString Error;
+		if (!TestTrue(TEXT("Open DD2 extra table before RSA key"), Archive.Open(Path, Error)))
+		{
+			AddError(Error);
+			IFileManager::Get().Delete(*Path);
+			return false;
+		}
+		TArray<uint8> Data;
+		TestTrue(TEXT("Read DD2 chunked resource"), Archive.Read(FixtureResource, Data, Error));
+		TestTrue(TEXT("DD2 table shift preserves decompressed bytes"), Data == TArray<uint8>(MakeArrayView(REPakFixtures::Expected)));
+		FMemory::Memset(Bytes.GetData() + 64, 0xff, 4);
+		TestTrue(TEXT("Save truncated extra table"), SaveFixture(Path, Bytes));
+		TestFalse(TEXT("Reject extra table outside archive"), Archive.Open(Path, Error));
+		TestTrue(TEXT("Invalid table clears entries"), Archive.GetEntries().IsEmpty());
+	}
+	IFileManager::Get().Delete(*Path);
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREPakBoundaryTest, "RE2UE.Pak.InputBoundaries", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREPakBoundaryTest::RunTest(const FString&)
 {

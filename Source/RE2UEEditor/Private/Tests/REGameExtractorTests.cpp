@@ -1,10 +1,14 @@
 #include "UI/SREGameExtractor.h"
 #include "HAL/FileManager.h"
+#include "HAL/PlatformMisc.h"
+#include "Library/RELibraryCreation.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Misc/ScopeExit.h"
 #include "Serialization/MemoryWriter.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
 #include "Widgets/Input/SCheckBox.h"
 #include "Widgets/Input/SEditableTextBox.h"
 #include "Widgets/Text/STextBlock.h"
@@ -236,5 +240,116 @@ bool FREGameExtractorInteractionTest::RunTest(const FString&)
 	TArray<FString> Pending;
 	IFileManager::Get().FindFilesRecursive(Pending, *Binding.Root, TEXT("*.pending"), true, false);
 	TestTrue(TEXT("Workflow leaves no partial output files"), Pending.IsEmpty());
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREGameExtractorDD2Test, "RE2UE.UI.GameExtractorDD2", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREGameExtractorDD2Test::RunTest(const FString&)
+{
+	const FString ListPath = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_DD2_LIST"));
+	if (ListPath.IsEmpty())
+	{
+		AddInfo(TEXT("Set RE2UE_TEST_DD2_LIST and RE2UE_TEST_PAK_REFERENCE_DIR to verify the current DD2 library and extraction workflow."));
+		return true;
+	}
+	const FString References = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_PAK_REFERENCE_DIR"));
+	const FString Root = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/DD2Workflow") / FGuid::NewGuid().ToString(EGuidFormats::Digits));
+	FRELibraryCreationRequest Request;
+	Request.Name = TEXT("DD2 Current");
+	Request.Game = TEXT("DD2");
+	Request.Source = ERELibraryCreationSource::ListFile;
+	Request.SourcePath = ListPath;
+	FRELibraryCreationPreview LibraryPreview;
+	FString Error;
+	if (!TestTrue(TEXT("Build current DD2 index: ") + Error, RE2UE::PreviewLibraryCreation(Request, LibraryPreview, Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	const FString Package = Root / TEXT("DD2_Current.reassetlib");
+	if (!TestTrue(TEXT("Package current DD2 library"), RE2UE::CreateLibraryPackage(Request, LibraryPreview, Package, Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	auto Library = MakeShared<FREAssetLibrary>();
+	if (!TestTrue(TEXT("Reload current DD2 package"), Library->Load(Package, TEXT("DD2_Current"), Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	TMap<FString, FString> ExpectedPaths;
+	FString GameDirectory;
+	for (const TCHAR* Name : {TEXT("DD2_Mesh"), TEXT("DD2_Mdf"), TEXT("DD2_Tex"), TEXT("DD2_StreamingTex")})
+	{
+		FString Json;
+		TSharedPtr<FJsonObject> Reference;
+		if (!TestTrue(TEXT("Read DD2 reference"), FFileHelper::LoadFileToString(Json, *(References / FString(Name) + TEXT(".json")))) ||
+		    !TestTrue(TEXT("Parse DD2 reference"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Reference)))
+		{
+			return false;
+		}
+		ExpectedPaths.Add(Reference->GetStringField(TEXT("resource")), References / FString(Name) + TEXT(".bin"));
+		GameDirectory = FPaths::GetPath(Reference->GetStringField(TEXT("pak")));
+		FPaths::NormalizeDirectoryName(GameDirectory);
+	}
+	FRESourceBinding Binding;
+	Binding.Game = TEXT("DD2");
+	Binding.Platform = TEXT("stm");
+	Binding.GameExecutable = GameDirectory / TEXT("DD2.exe");
+	Binding.Root = Root / TEXT("Extracted");
+	TArray<FString> SelectedKeys;
+	for (const auto& Entry : Library->Entries)
+	{
+		FString Path;
+		if (!Library->SourcePath(*Entry, Binding.Root, Binding.Platform, Path, Error))
+		{
+			AddError(Error);
+			return false;
+		}
+		FPaths::MakePathRelativeTo(Path, *(Binding.Root / TEXT("")));
+		if (ExpectedPaths.Contains(Path))
+		{
+			SelectedKeys.Add(Entry->Key);
+		}
+	}
+	TestEqual(TEXT("Current catalog resolves the three selected assets"), SelectedKeys.Num(), 3);
+	auto Extractor = SNew(SREGameExtractor).Library(Library).Binding(Binding).SelectedKeys(SelectedKeys);
+	Extractor->PathFilter = TEXT("wp20_000_02");
+	Extractor->Preview();
+	Extractor->Future.Wait();
+	Extractor->Tick(FGeometry(), 0, 0);
+	for (const FString& Missing : Extractor->Plan.MissingPaths)
+	{
+		AddInfo(TEXT("DD2 path preview missing: ") + Missing);
+	}
+	TestTrue(TEXT("DD2 path preview contains the reference mesh"),
+	    Extractor->Plan.Items.ContainsByPredicate([](const FREPakExtractItem& Item) { return Item.ResourcePath.EndsWith(TEXT("wp20_000_02.mesh.260421070")); }));
+	Extractor->PathFilter.Reset();
+	Extractor->bOnlySelected = true;
+	TestTrue(TEXT("Discover the DD2 base archive"), Extractor->PakChoices.ContainsByPredicate([](const auto& Choice) { return FPaths::GetCleanFilename(Choice->Value) == TEXT("re_chunk_000.pak"); }));
+	AddInfo(FString::Printf(TEXT("DD2 archives discovered (including DLC): %d"), Extractor->PakChoices.Num()));
+	Extractor->Preview();
+	Extractor->Future.Wait();
+	Extractor->Tick(FGeometry(), 0, 0);
+	if (!TestTrue(TEXT("Preview current DD2: ") + Extractor->Status.ToString(), Extractor->bPreviewReady))
+	{
+		return false;
+	}
+	TestEqual(TEXT("Selected assets and streaming companion are planned"), Extractor->Plan.Items.Num(), 4);
+	TestTrue(TEXT("All selected assets found"), Extractor->Plan.MissingPaths.IsEmpty());
+	Extractor->Extract();
+	Extractor->Future.Wait();
+	Extractor->Tick(FGeometry(), 0, 0);
+	TestEqual(TEXT("All four DD2 files written"), Extractor->Work->CompletedFiles.load(), 4);
+	for (const auto& Pair : ExpectedPaths)
+	{
+		TArray<uint8> Actual, Expected;
+		TestTrue(TEXT("Read extracted DD2 asset: ") + Pair.Key, FFileHelper::LoadFileToArray(Actual, *(Binding.Root / Pair.Key)));
+		TestTrue(TEXT("Read independent DD2 reference"), FFileHelper::LoadFileToArray(Expected, *Pair.Value));
+		TestTrue(TEXT("UI extraction matches independent bytes: ") + Pair.Key, Actual == Expected);
+	}
+	// Keep real-game evidence outside the plugin source tree for inspection and library installation.
+	AddInfo(TEXT("DD2 current library and extracted evidence: ") + FPaths::ConvertRelativePathToFull(Root));
 	return true;
 }
