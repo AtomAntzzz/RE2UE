@@ -11,5 +11,8 @@ namespace RE2UE
 {
 	UObject* ExistingAsset(const FString& Package);
 	TArray<FREAssetTarget> Targets(const FREPreparedAsset& Prepared, const FREOperationRequest& Request);
-	bool ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& CompletedDependencies, FREItemResult& Result);
-}
+	bool ImportPrepared(FREPreparedAsset& Prepared,
+	    const FREOperationRequest& Request,
+	    TSet<FString>& CompletedDependencies,
+	    FREItemResult& Result);
+} // namespace RE2UE

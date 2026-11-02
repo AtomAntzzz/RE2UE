@@ -13,7 +13,8 @@ static FString PackageDirectory(FName Path)
 	return Internal;
 }
 
-TSharedRef<FREAssetDragDropOp> FREAssetDragDropOp::New(int32 Count, const FString& Root, TFunction<void(bool, const FString&)> Callback)
+TSharedRef<FREAssetDragDropOp> FREAssetDragDropOp::New(
+    int32 Count, const FString& Root, TFunction<void(bool, const FString&)> Callback)
 {
 	auto Op = MakeShared<FREAssetDragDropOp>();
 	Op->ImportRoot = Root;
@@ -25,28 +26,51 @@ TSharedRef<FREAssetDragDropOp> FREAssetDragDropOp::New(int32 Count, const FStrin
 
 bool FREContentBrowserDrop::CanAccept(const TSharedPtr<FDragDropOperation>& Operation, TConstArrayView<FName> Paths)
 {
-	if (!Operation || !Operation->IsOfType<FREAssetDragDropOp>() || Paths.Num() != 1) return false;
+	if (!Operation || !Operation->IsOfType<FREAssetDragDropOp>() || Paths.Num() != 1)
+	{
+		return false;
+	}
 	const FString Path = PackageDirectory(Paths[0]);
-	return (Path == TEXT("/Game") || Path.StartsWith(TEXT("/Game/"))) && FPackageName::IsValidLongPackageName(Path)
-		&& IContentBrowserDataModule::Get().GetSubsystem()->GetEditableFolderPermissionList()->PassesStartsWithFilter(Path);
+	return (Path == TEXT("/Game") || Path.StartsWith(TEXT("/Game/"))) && FPackageName::IsValidLongPackageName(Path) &&
+	       IContentBrowserDataModule::Get().GetSubsystem()->GetEditableFolderPermissionList()->PassesStartsWithFilter(
+	           Path);
 }
 
 bool FREContentBrowserDrop::OnDrop(const FAssetViewDragAndDropExtender::FPayload& Payload)
 {
-	if (!CanAccept(Payload.DragDropOp, Payload.PackagePaths)) return false;
+	if (!CanAccept(Payload.DragDropOp, Payload.PackagePaths))
+	{
+		return false;
+	}
 	const auto Op = StaticCastSharedPtr<FREAssetDragDropOp>(Payload.DragDropOp);
 	const FString FlatTarget = PackageDirectory(Payload.PackagePaths[0]);
 	FMenuBuilder Menu(true, nullptr);
-	Menu.BeginSection(NAME_None, FText::FromString(Op->bOverride ? NSLOCTEXT("RE2UE", "OverrideEnabledUpdateMatchingMainAssetsAndDependencies", "Override enabled: update matching main assets and dependencies").ToString() : NSLOCTEXT("RE2UE", "OverrideDisabledKeepExistingAssets", "Override disabled: keep existing assets").ToString()));
-	Menu.AddMenuEntry(FText::FromString(NSLOCTEXT("RE2UE", "OriginalPathImport", "Original-path Import → ").ToString() + Op->ImportRoot),
-	                  NSLOCTEXT("RE2UE", "PreserveSourceFoldersTheDropLocationDoesNotChange", "Preserve source folders; the drop location does not change the target"), FSlateIcon(),
-	                  FUIAction(FExecuteAction::CreateLambda([Op] { Op->Import(false, Op->ImportRoot); })));
-	Menu.AddMenuEntry(FText::Format(NSLOCTEXT("RE2UE", "FlatDropTarget", "Flat Import → {0}"), FText::FromString(FlatTarget)),
-	                  NSLOCTEXT("RE2UE", "PlaceTheMainAssetAndDependenciesInThisFolder", "Place the main asset and dependencies in this folder"), FSlateIcon(),
-	                  FUIAction(FExecuteAction::CreateLambda([Op, FlatTarget] { Op->Import(true, FlatTarget); })));
+	Menu.BeginSection(NAME_None,
+	    Op->bOverride
+	        ? NSLOCTEXT("RE2UE",
+	              "OverrideEnabledUpdateMatchingMainAssetsAndDependencies",
+	              "Override enabled: update matching main assets and dependencies")
+	        : NSLOCTEXT("RE2UE", "OverrideDisabledKeepExistingAssets", "Override disabled: keep existing assets"));
+	Menu.AddMenuEntry(FText::Format(NSLOCTEXT("RE2UE", "OriginalPathImport", "Original-path Import → {0}"),
+	                      FText::FromString(Op->ImportRoot)),
+	    NSLOCTEXT("RE2UE",
+	        "PreserveSourceFoldersTheDropLocationDoesNotChange",
+	        "Preserve source folders; the drop location does not change the target"),
+	    FSlateIcon(),
+	    FUIAction(FExecuteAction::CreateLambda([Op] { Op->Import(false, Op->ImportRoot); })));
+	Menu.AddMenuEntry(
+	    FText::Format(NSLOCTEXT("RE2UE", "FlatDropTarget", "Flat Import → {0}"), FText::FromString(FlatTarget)),
+	    NSLOCTEXT("RE2UE",
+	        "PlaceTheMainAssetAndDependenciesInThisFolder",
+	        "Place the main asset and dependencies in this folder"),
+	    FSlateIcon(),
+	    FUIAction(FExecuteAction::CreateLambda([Op, FlatTarget] { Op->Import(true, FlatTarget); })));
 	Menu.EndSection();
 	FSlateApplication::Get().PushMenu(FSlateApplication::Get().GetActiveTopLevelWindow().ToSharedRef(),
-	                                  FWidgetPath(), Menu.MakeWidget(), FSlateApplication::Get().GetCursorPos(), FPopupTransitionEffect::ContextMenu);
+	    FWidgetPath(),
+	    Menu.MakeWidget(),
+	    FSlateApplication::Get().GetCursorPos(),
+	    FPopupTransitionEffect::ContextMenu);
 	return true;
 }
 
@@ -56,11 +80,15 @@ void FREContentBrowserDrop::Register()
 	auto Drop = FAssetViewDragAndDropExtender::FOnDropDelegate::CreateRaw(this, &FREContentBrowserDrop::OnDrop);
 	DropHandle = Drop.GetHandle();
 	Module.GetAssetViewDragAndDropExtenders().Emplace(Drop,
-	                                                  FAssetViewDragAndDropExtender::FOnDragOverDelegate::CreateLambda([](const auto& Payload) { return CanAccept(Payload.DragDropOp, Payload.PackagePaths); }));
+	    FAssetViewDragAndDropExtender::FOnDragOverDelegate::CreateLambda(
+	        [](const auto& Payload) { return CanAccept(Payload.DragDropOp, Payload.PackagePaths); }));
 }
 
 void FREContentBrowserDrop::Unregister()
 {
 	if (auto* Module = FModuleManager::GetModulePtr<FContentBrowserModule>(TEXT("ContentBrowser")))
-		Module->GetAssetViewDragAndDropExtenders().RemoveAll([this](const auto& Extender) { return Extender.OnDropDelegate.GetHandle() == DropHandle; });
+	{
+		Module->GetAssetViewDragAndDropExtenders().RemoveAll(
+		    [this](const auto& Extender) { return Extender.OnDropDelegate.GetHandle() == DropHandle; });
+	}
 }

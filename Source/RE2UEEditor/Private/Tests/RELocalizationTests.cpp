@@ -4,28 +4,47 @@
 #include "Internationalization/Culture.h"
 #include "Library/RELibraryDownload.h"
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREEditorLocalizationTest, "RE2UE.Localization.EditorLanguages", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREEditorLocalizationTest,
+    "RE2UE.Localization.EditorLanguages",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREEditorLocalizationTest::RunTest(const FString&)
 {
-    auto& Internationalization=FInternationalization::Get();
-    const FString PreviousLanguage=Internationalization.GetCurrentLanguage()->GetName();
-    ON_SCOPE_EXIT { Internationalization.SetCurrentLanguage(PreviousLanguage); };
-    // Resources must be mounted by the plugin descriptor, without a test-only resource loader.
-    const FText Add=NSLOCTEXT("RE2UE", "Add", "Add");
-    for(const TCHAR* Language : {TEXT("zh-Hans"),TEXT("en"),TEXT("zh-CN")})
-    {
-        TestTrue(TEXT("Select editor language"),Internationalization.SetCurrentLanguage(Language));
-        const bool Chinese=FString(Language).StartsWith(TEXT("zh"));
-        TestEqual(TEXT("Existing FText follows editor language"),Add.ToString(),FString(Chinese?TEXT("添加"):TEXT("Add")));
-        TestEqual(TEXT("Favorites label"),NSLOCTEXT("RE2UE", "Favorites", "Favorites").ToString(),FString(Chinese?TEXT("收藏夹"):TEXT("Favorites")));
-        FRELibraryCard Card; FString Error;
-        TestFalse(TEXT("Malformed catalog rejected"),FRELibraryDownload::ReadMetadata(TEXT("<html>"),Card,Error));
-        TestEqual(TEXT("Service error follows language"),Error,FString(Chinese?TEXT("无效的上游库目录"):TEXT("Invalid upstream library directory")));
-        const FText Sizes=FText::Format(NSLOCTEXT("RE2UE","LibraryPackageSizes","Download size: {0}\nUnpacked library size: {1}"),FText::AsMemory(160884421),FText::AsMemory(2807646331LL));
-        TestTrue(TEXT("Size labels translated"),Sizes.ToString().Contains(Chinese?TEXT("库包解压大小："):TEXT("Unpacked library size:")));
-        TestTrue(TEXT("Large size is formatted, not truncated"),Sizes.ToString().Contains(FText::AsMemory(2807646331LL).ToString()));
-        const FText Count=FText::Format(NSLOCTEXT("RE2UE", "ItemCountSummary", "{0} items · {1} selected   {2}"),12,3,FText::GetEmpty());
-        TestTrue(TEXT("Localized format arguments retained"),Count.ToString().Contains(Chinese?TEXT("12 项 · 已选 3 项"):TEXT("12 items · 3 selected")));
-    }
-    return true;
+	auto& Internationalization = FInternationalization::Get();
+	const FString PreviousLanguage = Internationalization.GetCurrentLanguage()->GetName();
+	ON_SCOPE_EXIT
+	{
+		Internationalization.SetCurrentLanguage(PreviousLanguage);
+	};
+	// Resources must be mounted by the plugin descriptor, without a test-only resource loader.
+	const FText Add = NSLOCTEXT("RE2UE", "Add", "Add");
+	for (const TCHAR* Language : {TEXT("zh-Hans"), TEXT("en"), TEXT("zh-CN")})
+	{
+		TestTrue(TEXT("Select editor language"), Internationalization.SetCurrentLanguage(Language));
+		const bool bChinese = FString(Language).StartsWith(TEXT("zh"));
+		TestEqual(TEXT("Existing FText follows editor language"),
+		    Add.ToString(),
+		    FString(bChinese ? TEXT("添加") : TEXT("Add")));
+		TestEqual(TEXT("Favorites label"),
+		    NSLOCTEXT("RE2UE", "Favorites", "Favorites").ToString(),
+		    FString(bChinese ? TEXT("收藏夹") : TEXT("Favorites")));
+		FRELibraryCard Card;
+		FString Error;
+		TestFalse(TEXT("Malformed catalog rejected"), FRELibraryDownload::ReadMetadata(TEXT("<html>"), Card, Error));
+		TestEqual(TEXT("Service error follows language"),
+		    Error,
+		    FString(bChinese ? TEXT("无效的上游库目录") : TEXT("Invalid upstream library directory")));
+		const FText Sizes =
+		    FText::Format(NSLOCTEXT("RE2UE", "LibraryPackageSizes", "Download size: {0}\nUnpacked library size: {1}"),
+		        FText::AsMemory(160884421),
+		        FText::AsMemory(2807646331LL));
+		TestTrue(TEXT("Size labels translated"),
+		    Sizes.ToString().Contains(bChinese ? TEXT("库包解压大小：") : TEXT("Unpacked library size:")));
+		TestTrue(TEXT("Large size is formatted, not truncated"),
+		    Sizes.ToString().Contains(FText::AsMemory(2807646331LL).ToString()));
+		const FText Count = FText::Format(
+		    NSLOCTEXT("RE2UE", "AssetCountLabelPluralPlusSelection", "{0} items ({1} selected)"), 12, 3);
+		TestTrue(TEXT("Localized format arguments retained"),
+		    Count.ToString().Contains(bChinese ? TEXT("12 项（已选 3 项）") : TEXT("12 items (3 selected)")));
+	}
+	return true;
 }

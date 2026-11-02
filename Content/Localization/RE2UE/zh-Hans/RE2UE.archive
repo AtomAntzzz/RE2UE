@@ -7,15 +7,6 @@
 			"Children": [
 				{
 					"Source": {
-						"Text": "\n\nLibrary packages contain indexes and thumbnails. Models and textures come from the bound extracted folder."
-					},
-					"Translation": {
-						"Text": "\n\n库包包含索引和缩略图。模型与贴图来自已绑定的解压目录。"
-					},
-					"Key": "NNLibraryPackagesContainIndexesAndThumbnailsModelsAnd"
-				},
-				{
-					"Source": {
 						"Text": "\nGame / revision: "
 					},
 					"Translation": {
@@ -67,15 +58,6 @@
 						"Text": "\n导入时来源："
 					},
 					"Key": "NSourceAtImport"
-				},
-				{
-					"Source": {
-						"Text": " is missing BaseDielectricMap or a supported normal slot"
-					},
-					"Translation": {
-						"Text": " 缺少 BaseDielectricMap 或已支持的法线槽"
-					},
-					"Key": "IsMissingBaseDielectricMapOrASupportedNormalSlot"
 				},
 				{
 					"Source": {
@@ -133,12 +115,21 @@
 				},
 				{
 					"Source": {
-						"Text": ": not reproduced in the first pass: "
+						"Text": "1 item"
 					},
 					"Translation": {
-						"Text": "：首轮未还原 "
+						"Text": "1 项"
 					},
-					"Key": "NotReproducedInTheFirstPass"
+					"Key": "AssetCountLabelSingular"
+				},
+				{
+					"Source": {
+						"Text": "1 item ({0} selected)"
+					},
+					"Translation": {
+						"Text": "1 项（已选 {0} 项）"
+					},
+					"Key": "AssetCountLabelSingularPlusSelection"
 				},
 				{
 					"Source": {
@@ -166,6 +157,15 @@
 						"Text": "；验证或映射记录保存失败"
 					},
 					"Key": "FailedToSaveValidationOrMappingRecords"
+				},
+				{
+					"Source": {
+						"Text": "A collection with this name already exists."
+					},
+					"Translation": {
+						"Text": "已存在同名集合。"
+					},
+					"Key": "CollectionAlreadyExists"
 				},
 				{
 					"Source": {
@@ -259,12 +259,57 @@
 				},
 				{
 					"Source": {
+						"Text": "Advanced"
+					},
+					"Translation": {
+						"Text": "高级"
+					},
+					"Key": "FilterAdvancedSection"
+				},
+				{
+					"Source": {
+						"Text": "Always Expand Tooltips"
+					},
+					"Translation": {
+						"Text": "始终展开工具提示"
+					},
+					"Key": "ThumbnailTooltipExpanded"
+				},
+				{
+					"Source": {
 						"Text": "An explicit import target under /Game is required"
 					},
 					"Translation": {
 						"Text": "需要 /Game 下的明确导入目标"
 					},
 					"Key": "AnExplicitImportTargetUnderGameIsRequired"
+				},
+				{
+					"Source": {
+						"Text": "Apply the current filter selection recursively, relevant to the current path"
+					},
+					"Translation": {
+						"Text": "递归应用当前筛选选择（相对于当前路径）"
+					},
+					"Key": "FilterRecursivelyToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Ascending"
+					},
+					"Translation": {
+						"Text": "升序"
+					},
+					"Key": "AscendingOrder"
+				},
+				{
+					"Source": {
+						"Text": "Asset Details"
+					},
+					"Translation": {
+						"Text": "资产详细信息"
+					},
+					"Key": "AssetDetailsName"
 				},
 				{
 					"Source": {
@@ -295,6 +340,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Bind Existing Extracted Folder"
+					},
+					"Translation": {
+						"Text": "绑定现有解压目录"
+					},
+					"Key": "BindExistingExtractedFolder"
+				},
+				{
+					"Source": {
 						"Text": "Bind an existing extracted folder"
 					},
 					"Translation": {
@@ -304,48 +358,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Bind existing extracted folder"
-					},
-					"Translation": {
-						"Text": "绑定已有解压目录"
-					},
-					"Key": "BindExistingExtractedFolder"
-				},
-				{
-					"Source": {
-						"Text": "Bind existing extracted folder — "
-					},
-					"Translation": {
-						"Text": "绑定已有解压目录 — "
-					},
-					"Key": "BindExistingExtractedFolder2"
-				},
-				{
-					"Source": {
-						"Text": "Bind existing extracted folder…"
-					},
-					"Translation": {
-						"Text": "绑定已有解压目录…"
-					},
-					"Key": "BindExistingExtractedFolder3"
-				},
-				{
-					"Source": {
 						"Text": "Both static and skeletal main asset targets exist"
 					},
 					"Translation": {
 						"Text": "同时存在静态和骨骼主资产目标"
 					},
 					"Key": "BothStaticAndSkeletalMainAssetTargetsExist"
-				},
-				{
-					"Source": {
-						"Text": "Browse "
-					},
-					"Translation": {
-						"Text": "浏览 "
-					},
-					"Key": "Browse"
 				},
 				{
 					"Source": {
@@ -466,21 +484,21 @@
 				},
 				{
 					"Source": {
+						"Text": "Check for Updates"
+					},
+					"Translation": {
+						"Text": "检查更新"
+					},
+					"Key": "CheckForUpdates"
+				},
+				{
+					"Source": {
 						"Text": "Check for leftover assets"
 					},
 					"Translation": {
 						"Text": "检查残留资产"
 					},
 					"Key": "CheckForLeftoverAssets"
-				},
-				{
-					"Source": {
-						"Text": "Check for updates again"
-					},
-					"Translation": {
-						"Text": "重新查询更新"
-					},
-					"Key": "CheckForUpdatesAgain"
 				},
 				{
 					"Source": {
@@ -493,21 +511,57 @@
 				},
 				{
 					"Source": {
-						"Text": "Clear all filters"
+						"Text": "Click the + in the section header to create a collection."
 					},
 					"Translation": {
-						"Text": "清除全部筛选"
+						"Text": "点击区域标题中的 + 创建集合。"
 					},
-					"Key": "ClearAllFilters"
+					"Key": "CollectionsEmpty"
 				},
 				{
 					"Source": {
-						"Text": "Close"
+						"Text": "Collection Name"
 					},
 					"Translation": {
-						"Text": "关闭"
+						"Text": "集合名称"
 					},
-					"Key": "Close"
+					"Key": "CollectionName"
+				},
+				{
+					"Source": {
+						"Text": "Collections"
+					},
+					"Translation": {
+						"Text": "集合"
+					},
+					"Key": "Collections"
+				},
+				{
+					"Source": {
+						"Text": "Collections: {0}"
+					},
+					"Translation": {
+						"Text": "集合：{0}"
+					},
+					"Key": "CollectionsTooltipFormat"
+				},
+				{
+					"Source": {
+						"Text": "Column"
+					},
+					"Translation": {
+						"Text": "列"
+					},
+					"Key": "ColumnViewOption"
+				},
+				{
+					"Source": {
+						"Text": "Common Filters"
+					},
+					"Translation": {
+						"Text": "常用筛选"
+					},
+					"Key": "FilterCommonSection"
 				},
 				{
 					"Source": {
@@ -592,12 +646,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Create a library (deferred)"
+						"Text": "Create a Library (Deferred)"
 					},
 					"Translation": {
-						"Text": "创建新库（后续阶段）"
+						"Text": "创建库（暂缓）"
 					},
 					"Key": "CreateALibraryDeferred"
+				},
+				{
+					"Source": {
+						"Text": "Create a collection."
+					},
+					"Translation": {
+						"Text": "创建集合。"
+					},
+					"Key": "NewCollection_Tooltip"
 				},
 				{
 					"Source": {
@@ -607,15 +670,6 @@
 						"Text": "创建与保存资产"
 					},
 					"Key": "CreatingAndSavingAssets"
-				},
-				{
-					"Source": {
-						"Text": "Current source: "
-					},
-					"Translation": {
-						"Text": "当前来源："
-					},
-					"Key": "CurrentSource"
 				},
 				{
 					"Source": {
@@ -646,12 +700,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Delete"
+					},
+					"Translation": {
+						"Text": "删除"
+					},
+					"Key": "Delete"
+				},
+				{
+					"Source": {
+						"Text": "Delete collection \"{0}\"?"
+					},
+					"Translation": {
+						"Text": "删除集合“{0}”？"
+					},
+					"Key": "DeleteCollectionConfirm"
+				},
+				{
+					"Source": {
+						"Text": "Delete this collection."
+					},
+					"Translation": {
+						"Text": "删除此集合。"
+					},
+					"Key": "DeleteCollectionTooltip"
+				},
+				{
+					"Source": {
 						"Text": "Dependencies"
 					},
 					"Translation": {
 						"Text": "依赖"
 					},
 					"Key": "Dependencies"
+				},
+				{
+					"Source": {
+						"Text": "Descending"
+					},
+					"Translation": {
+						"Text": "降序"
+					},
+					"Key": "DescendingOrder"
 				},
 				{
 					"Source": {
@@ -682,7 +772,7 @@
 				},
 				{
 					"Source": {
-						"Text": "Download RE Asset libraries"
+						"Text": "Download RE Asset Libraries"
 					},
 					"Translation": {
 						"Text": "下载 RE 资产库"
@@ -736,6 +826,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Enter a collection name."
+					},
+					"Translation": {
+						"Text": "请输入集合名称。"
+					},
+					"Key": "CollectionNameRequired"
+				},
+				{
+					"Source": {
 						"Text": "Entry key is missing or duplicated: "
 					},
 					"Translation": {
@@ -754,7 +853,7 @@
 				},
 				{
 					"Source": {
-						"Text": "Extracted root folder"
+						"Text": "Extracted Root Folder"
 					},
 					"Translation": {
 						"Text": "解压根目录"
@@ -778,6 +877,51 @@
 						"Text": "收藏夹"
 					},
 					"Key": "Favorites"
+				},
+				{
+					"Source": {
+						"Text": "Favorites"
+					},
+					"Translation": {
+						"Text": "收藏夹"
+					},
+					"Key": "ShowFavoriteOptions_NewStyle"
+				},
+				{
+					"Source": {
+						"Text": "Filter Display"
+					},
+					"Translation": {
+						"Text": "筛选显示"
+					},
+					"Key": "FilterDisplaySection"
+				},
+				{
+					"Source": {
+						"Text": "Filter Recursively"
+					},
+					"Translation": {
+						"Text": "递归筛选"
+					},
+					"Key": "FilterRecursively"
+				},
+				{
+					"Source": {
+						"Text": "Filter by Selection"
+					},
+					"Translation": {
+						"Text": "按选择筛选"
+					},
+					"Key": "FilterBySelection"
+				},
+				{
+					"Source": {
+						"Text": "Filter the view by the type of the selected assets"
+					},
+					"Translation": {
+						"Text": "按所选资产的类型筛选视图"
+					},
+					"Key": "FilterBySelectionToolTip"
 				},
 				{
 					"Source": {
@@ -844,10 +988,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Flat Import asks for a separate UE target folder.\n"
+						"Text": "Flat Import asks for a separate UE target folder.\n{0}"
 					},
 					"Translation": {
-						"Text": "Flat Import 将另选 UE 目标目录。\n"
+						"Text": "Flat Import 将另选 UE 目标目录。\n{0}"
 					},
 					"Key": "FlatImportAsksForASeparateUETargetFolder"
 				},
@@ -871,6 +1015,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Folders"
+					},
+					"Translation": {
+						"Text": "文件夹"
+					},
+					"Key": "ShowFoldersOption_NewStyle"
+				},
+				{
+					"Source": {
 						"Text": "Found · "
 					},
 					"Translation": {
@@ -880,21 +1033,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Full setup and extraction (deferred)"
+						"Text": "Full Setup and Extraction (Deferred)"
 					},
 					"Translation": {
-						"Text": "完整配置与解压（后续阶段）"
+						"Text": "完整设置与解压（暂缓）"
 					},
 					"Key": "FullSetupAndExtractionDeferred"
-				},
-				{
-					"Source": {
-						"Text": "GET"
-					},
-					"Translation": {
-						"Text": "获取"
-					},
-					"Key": "GET"
 				},
 				{
 					"Source": {
@@ -925,6 +1069,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Get"
+					},
+					"Translation": {
+						"Text": "获取"
+					},
+					"Key": "GetSection"
+				},
+				{
+					"Source": {
+						"Text": "Grid"
+					},
+					"Translation": {
+						"Text": "网格"
+					},
+					"Key": "TileViewOption"
+				},
+				{
+					"Source": {
 						"Text": "HTTP file streaming is unavailable"
 					},
 					"Translation": {
@@ -940,6 +1102,15 @@
 						"Text": "按住"
 					},
 					"Key": "Hold"
+				},
+				{
+					"Source": {
+						"Text": "Horizontal"
+					},
+					"Translation": {
+						"Text": "水平"
+					},
+					"Key": "FilterListHorizontalLayout"
 				},
 				{
 					"Source": {
@@ -961,6 +1132,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Options"
+					},
+					"Translation": {
+						"Text": "导入选项"
+					},
+					"Key": "ImportOptionsHeading"
+				},
+				{
+					"Source": {
 						"Text": "Import and place at the current level origin"
 					},
 					"Translation": {
@@ -979,15 +1159,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Import options"
-					},
-					"Translation": {
-						"Text": "导入选项"
-					},
-					"Key": "ImportOptions"
-				},
-				{
-					"Source": {
 						"Text": "Import standalone MDF through its associated MESH"
 					},
 					"Translation": {
@@ -997,10 +1168,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Import to "
+						"Text": "Import to {0}"
 					},
 					"Translation": {
-						"Text": "导入到 "
+						"Text": "导入到 {0}"
 					},
 					"Key": "ImportTo"
 				},
@@ -1033,12 +1204,39 @@
 				},
 				{
 					"Source": {
-						"Text": "Include subcategories"
+						"Text": "Include asset type names in search criteria? (e.g. mesh, mdf2, tex)"
 					},
 					"Translation": {
-						"Text": "包含子分类"
+						"Text": "在搜索条件中包含资产类型名称吗？（例如 mesh、mdf2、tex）"
 					},
-					"Key": "IncludeSubcategories"
+					"Key": "IncludeAssetTypeOptionTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Include category and tag names in search criteria?"
+					},
+					"Translation": {
+						"Text": "在搜索条件中包含分类和标签名称吗？"
+					},
+					"Key": "IncludeCategoryTagOptionTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Include source paths in search criteria?"
+					},
+					"Translation": {
+						"Text": "在搜索条件中包含源路径吗？"
+					},
+					"Key": "IncludeSourcePathOptionTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Install Local Library Package"
+					},
+					"Translation": {
+						"Text": "安装本地库包"
+					},
+					"Key": "InstallLocalLibraryPackage"
 				},
 				{
 					"Source": {
@@ -1048,15 +1246,6 @@
 						"Text": "安装现有 RE 资产库"
 					},
 					"Key": "InstallAnExistingREAssetLibrary"
-				},
-				{
-					"Source": {
-						"Text": "Install local library package"
-					},
-					"Translation": {
-						"Text": "安装本地库包"
-					},
-					"Key": "InstallLocalLibraryPackage"
 				},
 				{
 					"Source": {
@@ -1078,21 +1267,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Installed · No known updates"
+						"Text": "Installed"
 					},
 					"Translation": {
-						"Text": "已安装 · 无已知更新"
+						"Text": "已安装"
 					},
-					"Key": "InstalledNoKnownUpdates"
+					"Key": "Installed"
 				},
 				{
 					"Source": {
-						"Text": "Installed · Update available"
+						"Text": "Installed Libraries"
 					},
 					"Translation": {
-						"Text": "已安装 · 可更新"
+						"Text": "已安装库"
 					},
-					"Key": "InstalledUpdateAvailable"
+					"Key": "InstalledLibrariesHeading"
 				},
 				{
 					"Source": {
@@ -1258,6 +1447,15 @@
 				},
 				{
 					"Source": {
+						"Text": "List"
+					},
+					"Translation": {
+						"Text": "列表"
+					},
+					"Key": "ListViewOption"
+				},
+				{
+					"Source": {
 						"Text": "Local source available"
 					},
 					"Translation": {
@@ -1276,19 +1474,46 @@
 				},
 				{
 					"Source": {
-						"Text": "MDF is missing a material used by the mesh: "
+						"Text": "MDF is missing a material used by the mesh: {0}"
 					},
 					"Translation": {
-						"Text": "MDF 缺少网格使用的材质："
+						"Text": "MDF 缺少网格使用的材质：{0}"
 					},
 					"Key": "MDFIsMissingAMaterialUsedByTheMesh"
 				},
 				{
 					"Source": {
-						"Text": "Material effect not reproduced in the first pass: "
+						"Text": "Manage"
 					},
 					"Translation": {
-						"Text": "首轮未还原材质效果："
+						"Text": "管理"
+					},
+					"Key": "FilterManageSection"
+				},
+				{
+					"Source": {
+						"Text": "Manage Collections"
+					},
+					"Translation": {
+						"Text": "管理集合"
+					},
+					"Key": "ManageCollections"
+				},
+				{
+					"Source": {
+						"Text": "Manage the collections that the selected items belong to."
+					},
+					"Translation": {
+						"Text": "管理所选项目所属的集合。"
+					},
+					"Key": "ManageCollectionsTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Material effect not reproduced in the first pass: {0}"
+					},
+					"Translation": {
+						"Text": "首轮未还原材质效果：{0}"
 					},
 					"Key": "MaterialEffectNotReproducedInTheFirstPass"
 				},
@@ -1321,6 +1546,42 @@
 				},
 				{
 					"Source": {
+						"Text": "Name"
+					},
+					"Translation": {
+						"Text": "名称"
+					},
+					"Key": "ColumnName"
+				},
+				{
+					"Source": {
+						"Text": "Name"
+					},
+					"Translation": {
+						"Text": "名称"
+					},
+					"Key": "SortByOptionLabel_Name"
+				},
+				{
+					"Source": {
+						"Text": "New Collection"
+					},
+					"Translation": {
+						"Text": "新建集合"
+					},
+					"Key": "NewCollectionTitle"
+				},
+				{
+					"Source": {
+						"Text": "New Collection…"
+					},
+					"Translation": {
+						"Text": "新建集合…"
+					},
+					"Key": "NewCollection"
+				},
+				{
+					"Source": {
 						"Text": "New assets could not be cleaned up"
 					},
 					"Translation": {
@@ -1330,12 +1591,30 @@
 				},
 				{
 					"Source": {
+						"Text": "No Libraries Installed"
+					},
+					"Translation": {
+						"Text": "未安装任何库"
+					},
+					"Key": "NoLibrariesInstalled"
+				},
+				{
+					"Source": {
 						"Text": "No asset libraries configured"
 					},
 					"Translation": {
 						"Text": "未配置资产库"
 					},
 					"Key": "NoAssetLibrariesConfigured"
+				},
+				{
+					"Source": {
+						"Text": "No collections found."
+					},
+					"Translation": {
+						"Text": "未找到集合。"
+					},
+					"Key": "NoCollectionsFound"
 				},
 				{
 					"Source": {
@@ -1354,15 +1633,6 @@
 						"Text": "未绑定已有解压目录"
 					},
 					"Key": "NoExtractedFolderBound"
-				},
-				{
-					"Source": {
-						"Text": "No extracted folder bound yet"
-					},
-					"Translation": {
-						"Text": "尚未绑定已有解压目录"
-					},
-					"Key": "NoExtractedFolderBoundYet"
 				},
 				{
 					"Source": {
@@ -1456,19 +1726,19 @@
 				},
 				{
 					"Source": {
-						"Text": "Original-path Import → "
+						"Text": "Original-path Import → {0}"
 					},
 					"Translation": {
-						"Text": "按原路径 Import → "
+						"Text": "按原路径 Import → {0}"
 					},
 					"Key": "OriginalPathImport"
 				},
 				{
 					"Source": {
-						"Text": "Original-path import root: "
+						"Text": "Original-path import root: {0}\n{1}"
 					},
 					"Translation": {
-						"Text": "原路径导入根："
+						"Text": "原路径导入根：{0}\n{1}"
 					},
 					"Key": "OriginalPathImportRoot"
 				},
@@ -1510,10 +1780,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Override · Replace matching assets"
+						"Text": "Override · Replace Matching Assets"
 					},
 					"Translation": {
-						"Text": "Override · 覆盖同名资产"
+						"Text": "覆盖 · 替换匹配资产"
 					},
 					"Key": "OverrideReplaceMatchingAssets"
 				},
@@ -1525,6 +1795,15 @@
 						"Text": "此类型暂不支持解析与导入"
 					},
 					"Key": "ParsingAndImportAreNotSupportedForThisType"
+				},
+				{
+					"Source": {
+						"Text": "Path"
+					},
+					"Translation": {
+						"Text": "路径"
+					},
+					"Key": "ColumnPath"
 				},
 				{
 					"Source": {
@@ -1582,12 +1861,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Provide a binding ID, library, DD2 / stm, absolute extracted folder and import root under /Game"
+						"Text": "Provide a binding ID, library, game, platform, absolute extracted folder and import root under /Game"
 					},
 					"Translation": {
-						"Text": "请填写明确的绑定 ID、库、DD2 / stm、绝对解压目录及 /Game 下导入根目录"
+						"Text": "请提供绑定 ID、库、游戏、平台、绝对解压目录以及 /Game 下的导入根目录"
 					},
-					"Key": "ProvideABindingIDLibraryDD2StmAbsoluteExtracted"
+					"Key": "ProvideABindingIDLibraryGamePlatformAbsoluteExtracted"
 				},
 				{
 					"Source": {
@@ -1681,12 +1960,57 @@
 				},
 				{
 					"Source": {
+						"Text": "Remove From {0}"
+					},
+					"Translation": {
+						"Text": "从 {0} 移除"
+					},
+					"Key": "RemoveFromCollectionFmt"
+				},
+				{
+					"Source": {
 						"Text": "Remove from Favorites"
 					},
 					"Translation": {
 						"Text": "从收藏夹移除"
 					},
 					"Key": "RemoveFromFavorites"
+				},
+				{
+					"Source": {
+						"Text": "Removes the selected items from the current collection."
+					},
+					"Translation": {
+						"Text": "从当前集合中移除所选项目。"
+					},
+					"Key": "RemoveFromCollectionTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Rename Collection"
+					},
+					"Translation": {
+						"Text": "重命名集合"
+					},
+					"Key": "RenameCollection"
+				},
+				{
+					"Source": {
+						"Text": "Rename this collection."
+					},
+					"Translation": {
+						"Text": "重命名此集合。"
+					},
+					"Key": "RenameCollectionTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Rename…"
+					},
+					"Translation": {
+						"Text": "重命名…"
+					},
+					"Key": "Rename"
 				},
 				{
 					"Source": {
@@ -1723,6 +2047,24 @@
 						"Text": "必需 · "
 					},
 					"Key": "Required"
+				},
+				{
+					"Source": {
+						"Text": "Reset Filters"
+					},
+					"Translation": {
+						"Text": "重置筛选"
+					},
+					"Key": "ResetFilters"
+				},
+				{
+					"Source": {
+						"Text": "Resets the current filter selection"
+					},
+					"Translation": {
+						"Text": "重置当前筛选选择"
+					},
+					"Key": "ResetFiltersToolTip"
 				},
 				{
 					"Source": {
@@ -1801,7 +2143,7 @@
 						"Text": "Right click a folder to add it to your favorites."
 					},
 					"Translation": {
-						"Text": "右键点击文件夹可将其添加到收藏夹。"
+						"Text": "右键点击文件夹以将其添加到收藏夹。"
 					},
 					"Key": "RightClickAFolderToAddItToYour"
 				},
@@ -1825,12 +2167,39 @@
 				},
 				{
 					"Source": {
-						"Text": "Save binding"
+						"Text": "Search"
 					},
 					"Translation": {
-						"Text": "保存绑定"
+						"Text": "搜索"
 					},
-					"Key": "SaveBinding"
+					"Key": "SearchHeading"
+				},
+				{
+					"Source": {
+						"Text": "Search Asset Type Names"
+					},
+					"Translation": {
+						"Text": "搜索资产类型名称"
+					},
+					"Key": "IncludeAssetTypeOption"
+				},
+				{
+					"Source": {
+						"Text": "Search Category and Tag Names"
+					},
+					"Translation": {
+						"Text": "搜索分类和标签名称"
+					},
+					"Key": "IncludeCategoryTagOption"
+				},
+				{
+					"Source": {
+						"Text": "Search Collections"
+					},
+					"Translation": {
+						"Text": "搜索集合"
+					},
+					"Key": "SearchCollections"
 				},
 				{
 					"Source": {
@@ -1849,6 +2218,15 @@
 						"Text": "搜索路径"
 					},
 					"Key": "SearchPaths"
+				},
+				{
+					"Source": {
+						"Text": "Search Source Paths"
+					},
+					"Translation": {
+						"Text": "搜索源路径"
+					},
+					"Key": "IncludeSourcePathOption"
 				},
 				{
 					"Source": {
@@ -1879,12 +2257,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Select a library"
+						"Text": "Select a game"
 					},
 					"Translation": {
-						"Text": "选择资产库"
+						"Text": "选择游戏"
 					},
-					"Key": "SelectALibrary"
+					"Key": "SelectAGame"
 				},
 				{
 					"Source": {
@@ -1960,21 +2338,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Select assets of a single type to filter by selection"
+					},
+					"Translation": {
+						"Text": "请选择单一类型的资产以按选择筛选"
+					},
+					"Key": "FilterBySelectionNeedsOneType"
+				},
+				{
+					"Source": {
+						"Text": "Select the Extracted Root Folder Containing Natives"
+					},
+					"Translation": {
+						"Text": "选择含 natives 的解压根目录"
+					},
+					"Key": "SelectTheExtractedRootFolderContainingNatives"
+				},
+				{
+					"Source": {
 						"Text": "Select the associated MESH"
 					},
 					"Translation": {
 						"Text": "选择关联 MESH"
 					},
 					"Key": "SelectTheAssociatedMESH"
-				},
-				{
-					"Source": {
-						"Text": "Select the extracted root folder containing natives"
-					},
-					"Translation": {
-						"Text": "选择含 natives 的解压根目录"
-					},
-					"Key": "SelectTheExtractedRootFolderContainingNatives"
 				},
 				{
 					"Source": {
@@ -1987,6 +2374,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Show"
+					},
+					"Translation": {
+						"Text": "显示"
+					},
+					"Key": "ShowHeading"
+				},
+				{
+					"Source": {
+						"Text": "Show folders in the view as well as assets?"
+					},
+					"Translation": {
+						"Text": "在视图中同时显示文件夹和资产？"
+					},
+					"Key": "ShowFoldersOptionToolTip"
+				},
+				{
+					"Source": {
 						"Text": "Show in Browser"
 					},
 					"Translation": {
@@ -1996,12 +2401,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Sizes reported by the library publisher. RE2UE keeps the compressed package; unpacked size is not its actual disk usage and does not include extracted game files."
+						"Text": "Show or hide favorite folders"
 					},
 					"Translation": {
-						"Text": "大小由资产库发布者提供。RE2UE 保留压缩库包；解压大小并非本插件的实际占用，也不包含已解压的游戏文件。"
+						"Text": "显示或隐藏收藏夹文件夹"
 					},
-					"Key": "LibrarySizeExplanation"
+					"Key": "ShowFavoriteOptionsToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Show or hide the sources panel"
+					},
+					"Translation": {
+						"Text": "显示或隐藏源面板"
+					},
+					"Key": "ToggleSourcesView_Tooltip"
 				},
 				{
 					"Source": {
@@ -2032,21 +2446,66 @@
 				},
 				{
 					"Source": {
-						"Text": "Sort"
+						"Text": "Sort By"
 					},
 					"Translation": {
-						"Text": "排序"
+						"Text": "排序依据"
 					},
-					"Key": "Sort"
+					"Key": "SortByHeading"
 				},
 				{
 					"Source": {
-						"Text": "Source"
+						"Text": "Sort Type"
 					},
 					"Translation": {
-						"Text": "来源"
+						"Text": "排序类型"
 					},
-					"Key": "Source"
+					"Key": "SortTypeHeading"
+				},
+				{
+					"Source": {
+						"Text": "Sort the items in Ascending order"
+					},
+					"Translation": {
+						"Text": "按升序排列项目"
+					},
+					"Key": "AscendingOrderToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Sort the items in Descending order"
+					},
+					"Translation": {
+						"Text": "按降序排列项目"
+					},
+					"Key": "DescendingOrderToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Sorting options for the current asset view."
+					},
+					"Translation": {
+						"Text": "当前资产视图的排序选项。"
+					},
+					"Key": "SortToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Sorts the items by {0}"
+					},
+					"Translation": {
+						"Text": "按 {0} 排序项目"
+					},
+					"Key": "SortByOptionToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Source Path"
+					},
+					"Translation": {
+						"Text": "源路径"
+					},
+					"Key": "SortByOptionLabel_SourcePath"
 				},
 				{
 					"Source": {
@@ -2077,30 +2536,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Source path ascending"
-					},
-					"Translation": {
-						"Text": "源路径升序"
-					},
-					"Key": "SourcePathAscending"
-				},
-				{
-					"Source": {
-						"Text": "Source path descending"
-					},
-					"Translation": {
-						"Text": "源路径降序"
-					},
-					"Key": "SourcePathDescending"
-				},
-				{
-					"Source": {
 						"Text": "Source unknown; run Validate"
 					},
 					"Translation": {
 						"Text": "来源未知；请运行 Validate"
 					},
 					"Key": "SourceUnknownRunValidate"
+				},
+				{
+					"Source": {
+						"Text": "Sources Panel"
+					},
+					"Translation": {
+						"Text": "源面板"
+					},
+					"Key": "ToggleSourcesView_NewStyle"
 				},
 				{
 					"Source": {
@@ -2131,12 +2581,39 @@
 				},
 				{
 					"Source": {
+						"Text": "Steam (stm)"
+					},
+					"Translation": {
+						"Text": "Steam (stm)"
+					},
+					"Key": "SteamStm"
+				},
+				{
+					"Source": {
 						"Text": "Streaming and base texture dimensions or formats do not match"
 					},
 					"Translation": {
 						"Text": "streaming 与基础贴图的尺寸或格式不匹配"
 					},
 					"Key": "StreamingAndBaseTextureDimensionsOrFormatsDoNot"
+				},
+				{
+					"Source": {
+						"Text": "Swap to a Horizontal layout for the filter bar"
+					},
+					"Translation": {
+						"Text": "将筛选栏切换为水平布局"
+					},
+					"Key": "FilterListHorizontalLayoutToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Swap to a vertical layout for the filter bar"
+					},
+					"Translation": {
+						"Text": "将筛选栏切换为垂直布局"
+					},
+					"Key": "FilterListVerticalLayoutToolTip"
 				},
 				{
 					"Source": {
@@ -2293,6 +2770,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Thumbnails"
+					},
+					"Translation": {
+						"Text": "缩略图"
+					},
+					"Key": "ThumbnailsHeading"
+				},
+				{
+					"Source": {
 						"Text": "Tiny"
 					},
 					"Translation": {
@@ -2302,12 +2788,21 @@
 				},
 				{
 					"Source": {
+						"Text": "Toggle Asset and Folder tooltip expansion default state"
+					},
+					"Translation": {
+						"Text": "切换资产和文件夹工具提示的默认展开状态"
+					},
+					"Key": "ThumbnailTooltipExpandedTooltip"
+				},
+				{
+					"Source": {
 						"Text": "Type"
 					},
 					"Translation": {
 						"Text": "类型"
 					},
-					"Key": "Type"
+					"Key": "ColumnType"
 				},
 				{
 					"Source": {
@@ -2317,6 +2812,15 @@
 						"Text": "类型未记录"
 					},
 					"Key": "TypeNotRecorded"
+				},
+				{
+					"Source": {
+						"Text": "UE Import Target…"
+					},
+					"Translation": {
+						"Text": "UE 导入目标…"
+					},
+					"Key": "UEImportTarget"
 				},
 				{
 					"Source": {
@@ -2338,15 +2842,6 @@
 				},
 				{
 					"Source": {
-						"Text": "UE import target…"
-					},
-					"Translation": {
-						"Text": "UE 导入目标…"
-					},
-					"Key": "UEImportTarget"
-				},
-				{
-					"Source": {
 						"Text": "Unknown"
 					},
 					"Translation": {
@@ -2365,10 +2860,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Unsupported base shading semantics: "
+						"Text": "Unsupported base shading semantics: {0}"
 					},
 					"Translation": {
-						"Text": "未覆盖基础着色语义："
+						"Text": "未覆盖基础着色语义：{0}"
 					},
 					"Key": "UnsupportedBaseShadingSemantics"
 				},
@@ -2380,6 +2875,15 @@
 						"Text": "更新"
 					},
 					"Key": "Update"
+				},
+				{
+					"Source": {
+						"Text": "Update available"
+					},
+					"Translation": {
+						"Text": "可更新"
+					},
+					"Key": "UpdateAvailable"
 				},
 				{
 					"Source": {
@@ -2410,6 +2914,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Use Add → Bind Existing Extracted Folder to bind an extracted folder; choose the UE import target in Settings → Import Options"
+					},
+					"Translation": {
+						"Text": "使用“添加”→“绑定现有解压目录”绑定解压目录；在“设置”→“导入选项”中选择 UE 导入目标"
+					},
+					"Key": "UseAddBindExistingExtractedFolder"
+				},
+				{
+					"Source": {
 						"Text": "Use original-path import or select a different target"
 					},
 					"Translation": {
@@ -2425,15 +2938,6 @@
 						"Text": "选择原路径模式或分开目标目录"
 					},
 					"Key": "UseOriginalPathModeOrSeparateTargetFolders"
-				},
-				{
-					"Source": {
-						"Text": "Use the bottom-right library menu → Source to bind an extracted folder; choose the UE import target in Settings → Import options"
-					},
-					"Translation": {
-						"Text": "请从右下角资产库 → 来源绑定已有解压目录；UE 导入目标在设置 → 导入选项中选择"
-					},
-					"Key": "UseTheBottomRightLibraryMenuSourceToBind"
 				},
 				{
 					"Source": {
@@ -2536,12 +3040,48 @@
 				},
 				{
 					"Source": {
-						"Text": "View and search"
+						"Text": "Vertical"
 					},
 					"Translation": {
-						"Text": "显示与搜索"
+						"Text": "垂直"
 					},
-					"Key": "ViewAndSearch"
+					"Key": "FilterListVerticalLayout"
+				},
+				{
+					"Source": {
+						"Text": "View Type"
+					},
+					"Translation": {
+						"Text": "视图类型"
+					},
+					"Key": "ViewTypeHeading"
+				},
+				{
+					"Source": {
+						"Text": "View assets as tiles in a grid."
+					},
+					"Translation": {
+						"Text": "以网格平铺方式查看资产。"
+					},
+					"Key": "TileViewOptionToolTip"
+				},
+				{
+					"Source": {
+						"Text": "View assets in a list with columns of details."
+					},
+					"Translation": {
+						"Text": "以带详细信息列的列表方式查看资产。"
+					},
+					"Key": "ColumnViewOptionToolTip"
+				},
+				{
+					"Source": {
+						"Text": "View assets in a list with thumbnails."
+					},
+					"Translation": {
+						"Text": "以带缩略图的列表方式查看资产。"
+					},
+					"Key": "ListViewOptionToolTip"
 				},
 				{
 					"Source": {
@@ -2599,6 +3139,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0}   {1}"
+					},
+					"Translation": {
+						"Text": "{0}   {1}"
+					},
+					"Key": "AssetCountWithStatus"
+				},
+				{
+					"Source": {
 						"Text": "{0} RE assets"
 					},
 					"Translation": {
@@ -2617,12 +3166,30 @@
 				},
 				{
 					"Source": {
-						"Text": "{0} items · {1} selected   {2}"
+						"Text": "{0} is missing BaseDielectricMap or a supported normal slot"
 					},
 					"Translation": {
-						"Text": "{0} 项 · 已选 {1} 项   {2}"
+						"Text": "{0} 缺少 BaseDielectricMap 或已支持的法线槽"
 					},
-					"Key": "ItemCountSummary"
+					"Key": "IsMissingBaseDielectricMapOrASupportedNormalSlot"
+				},
+				{
+					"Source": {
+						"Text": "{0} items"
+					},
+					"Translation": {
+						"Text": "{0} 项"
+					},
+					"Key": "AssetCountLabelPlural"
+				},
+				{
+					"Source": {
+						"Text": "{0} items ({1} selected)"
+					},
+					"Translation": {
+						"Text": "{0} 项（已选 {1} 项）"
+					},
+					"Key": "AssetCountLabelPluralPlusSelection"
 				},
 				{
 					"Source": {
@@ -2650,6 +3217,24 @@
 						"Text": "{0} · {1} 可浏览条目 · 加载 {2} 秒{3}"
 					},
 					"Key": "LibraryLoadSummary"
+				},
+				{
+					"Source": {
+						"Text": "{0}:"
+					},
+					"Translation": {
+						"Text": "{0}："
+					},
+					"Key": "TooltipEntryFormat"
+				},
+				{
+					"Source": {
+						"Text": "{0}: not reproduced in the first pass: {1}"
+					},
+					"Translation": {
+						"Text": "{0}：首轮未还原 {1}"
+					},
+					"Key": "NotReproducedInTheFirstPass"
 				}
 			]
 		}

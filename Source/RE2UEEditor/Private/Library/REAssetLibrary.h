@@ -10,21 +10,44 @@ struct FRELibraryQuery
 {
 	FString CatalogPath, Search, Type, Category, Tag;
 	bool bRecursive = true;
+	bool bSearchClassNames = false;
+	bool bSearchAssetPaths = true;
+	bool bSearchCollectionNames = false;
+	bool bRestrictToKeys = false;
+	bool bIgnoreCatalogPath = false;
+	TSet<FString> Keys;
 };
 
-enum class ERELibraryPhase : uint8 { Reading, Indexing, Copying, Committing };
+enum class ERELibraryPhase : uint8
+{
+	Reading,
+	Indexing,
+	Copying,
+	Committing
+};
 
 struct FRELibraryWork
 {
+	// Load: Reading -> Indexing. Install then adds Copying -> Committing.
+	// Cancellation is observed by the worker until the final rename starts.
 	TAtomic<bool> bCancel{false};
 	TAtomic<ERELibraryPhase> Phase{ERELibraryPhase::Reading};
 	TAtomic<int32> Completed{0}, Total{0};
-	bool CanCancel() const { return Phase.Load() != ERELibraryPhase::Committing; }
+	bool CanCancel() const
+	{
+		return Phase.Load() != ERELibraryPhase::Committing;
+	}
 
 	bool CheckCancelled(FString& Error) const
 	{
-		if (!bCancel.Load()) return false;
-		Error = NSLOCTEXT("RE2UE", "OperationCancelledTheOriginalLibraryWasPreserved", "Operation cancelled; the original library was preserved").ToString();
+		if (!bCancel.Load())
+		{
+			return false;
+		}
+		Error = NSLOCTEXT("RE2UE",
+		    "OperationCancelledTheOriginalLibraryWasPreserved",
+		    "Operation cancelled; the original library was preserved")
+		            .ToString();
 		return true;
 	}
 };
@@ -43,9 +66,14 @@ public:
 	bool Load(const FString& Path, const FString& LibraryId, FString& Error, FRELibraryWork* Work = nullptr);
 	bool ParseCatalog(const FString& Text, FString& Error, FRELibraryWork* Work = nullptr);
 	TArray<TSharedPtr<FREAssetEntry>> Query(const FRELibraryQuery& Query) const;
-	bool SourcePath(const FREAssetEntry& Entry, const FString& Root, const FString& Platform, FString& Out, FString& Error) const;
+	bool SourcePath(
+	    const FREAssetEntry& Entry, const FString& Root, const FString& Platform, FString& Out, FString& Error) const;
 	FString ThumbnailMember(const FREAssetEntry& Entry) const;
 	bool SaveCache(const FString& CachePath) const;
 	bool ReadCache(const FString& CachePath, FRELibraryWork* Work = nullptr);
-	static bool Install(const FString& Source, const FString& LibraryId, const FString& Destination, FString& Error, FRELibraryWork* Work = nullptr);
+	static bool Install(const FString& Source,
+	    const FString& LibraryId,
+	    const FString& Destination,
+	    FString& Error,
+	    FRELibraryWork* Work = nullptr);
 };

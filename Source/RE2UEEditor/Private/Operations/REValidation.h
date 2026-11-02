@@ -45,7 +45,17 @@ namespace RE2UE
 		TSet<FString> Textures, Materials;
 	};
 
-	FREPreparedAsset Prepare(const FREAssetLibrary& Library, const FREAssetEntry& Entry, const FRESourceBinding& Binding, bool bDecode, const FREPrepareReuse* Reuse = nullptr);
-	void Issue(FREItemResult& Result, const FString& Code, const FString& Stage, const FString& Path, const FString& Message, const FString& Action, bool bBlocking = true);
+	FREPreparedAsset Prepare(const FREAssetLibrary& Library,
+	    const FREAssetEntry& Entry,
+	    const FRESourceBinding& Binding,
+	    bool bDecode,
+	    const FREPrepareReuse* Reuse = nullptr);
+	void Issue(FREItemResult& Result,
+	    const FString& Code,
+	    const FString& Stage,
+	    const FString& Path,
+	    const FString& Message,
+	    const FString& Action,
+	    bool bBlocking = true);
 	FString TargetPackage(const FREOperationRequest& Request, const FString& LogicalPath, const FString& Prefix);
-}
+} // namespace RE2UE

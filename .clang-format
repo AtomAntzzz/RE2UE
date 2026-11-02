@@ -1,0 +1,34 @@
+BasedOnStyle: LLVM
+Language: Cpp
+IndentWidth: 4
+TabWidth: 4
+UseTab: ForIndentation
+BreakBeforeBraces: Allman
+ColumnLimit: 200
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+InsertBraces: true
+PointerAlignment: Left
+AccessModifierOffset: -4
+NamespaceIndentation: All
+SortIncludes: Never
+BreakStringLiterals: false
+BinPackArguments: false
+BinPackParameters: false
+AlignAfterOpenBracket: DontAlign
+LambdaBodyIndentation: OuterScope
+StatementMacros:
+  - GENERATED_BODY
+  - UCLASS
+  - USTRUCT
+  - UENUM
+  - UPROPERTY
+  - UFUNCTION
+  - IMPLEMENT_SIMPLE_AUTOMATION_TEST
+  - DECLARE_MULTICAST_DELEGATE
+  - DECLARE_LOG_CATEGORY_EXTERN
+  - DEFINE_LOG_CATEGORY
+MacroBlockBegin: '^SLATE_BEGIN_ARGS$'
+MacroBlockEnd: '^SLATE_END_ARGS$'

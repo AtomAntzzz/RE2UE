@@ -30,12 +30,19 @@ public:
 	int64 Received = 0, Total = 0;
 	bool bBusy = false, bSucceeded = false, bFailed = false;
 	void Start(const FRELibraryCard& InCard, bool bDownload = true);
-	const FRELibraryCard& GetCard() const { return Card; }
+	const FRELibraryCard& GetCard() const
+	{
+		return Card;
+	}
 	bool bInstalled = false, bUpdateAvailable = false, bUpdateKnown = false;
 	void Cancel();
-	bool CanCancel() const { return bBusy && (!InstallWork || InstallWork->CanCancel()); }
+	bool CanCancel() const
+	{
+		return bBusy && (!InstallWork || InstallWork->CanCancel());
+	}
 	void Tick();
 	static bool ReadMetadata(const FString& Text, FRELibraryCard& Card, FString& Error);
-	static FString InstallDownloaded(const FString& Source, const FString& Destination, const FRELibraryCard& Info, FRELibraryWork* Work = nullptr);
+	static FString InstallDownloaded(
+	    const FString& Source, const FString& Destination, const FRELibraryCard& Info, FRELibraryWork* Work = nullptr);
 	static TArray<FRELibraryCard> ConfiguredCards();
 };

@@ -12,29 +12,45 @@ class FREBinaryReader
 
 public:
 	FREBinaryReader(TConstArrayView<uint8> InBytes, const FString& InSource, FString& InError)
-		: Bytes(InBytes), Source(InSource), Error(InError) { Error.Reset(); }
+	    : Bytes(InBytes), Source(InSource), Error(InError)
+	{
+		Error.Reset();
+	}
 
-	bool Ok() const { return Error.IsEmpty(); }
+	bool Ok() const
+	{
+		return Error.IsEmpty();
+	}
 
 	bool Fail(const TCHAR* Field, uint64 Offset, const TCHAR* Reason)
 	{
-		if (Ok()) Error = FString::Printf(TEXT("%s: %s at offset 0x%llx: %s"), *Source, Field, Offset, Reason);
+		if (Ok())
+		{
+			Error = FString::Printf(TEXT("%s: %s at offset 0x%llx: %s"), *Source, Field, Offset, Reason);
+		}
 		return false;
 	}
 
 	bool Range(uint64 Offset, uint64 Count, uint64 Stride, const TCHAR* Field)
 	{
-		if (!Ok()) return false;
+		if (!Ok())
+		{
+			return false;
+		}
 		if (Offset > uint64(Bytes.Num()) || (Stride && Count > (uint64(Bytes.Num()) - Offset) / Stride))
+		{
 			return Fail(Field, Offset, TEXT("out of bounds"));
+		}
 		return true;
 	}
 
-	template <typename T>
-	T Read(uint64 Offset, const TCHAR* Field)
+	template <typename T> T Read(uint64 Offset, const TCHAR* Field)
 	{
 		T Value{};
-		if (Range(Offset, 1, sizeof(T), Field)) FMemory::Memcpy(&Value, Bytes.GetData() + Offset, sizeof(T));
+		if (Range(Offset, 1, sizeof(T), Field))
+		{
+			FMemory::Memcpy(&Value, Bytes.GetData() + Offset, sizeof(T));
+		}
 		return Value;
 	}
 
@@ -56,7 +72,10 @@ public:
 		for (uint64 P = Offset; Ok(); P += bUTF16 ? 2 : 1)
 		{
 			uint16 C = bUTF16 ? Read<uint16>(P, Field) : Read<uint8>(P, Field);
-			if (!C) return Out;
+			if (!C)
+			{
+				return Out;
+			}
 			Out.AppendChar(TCHAR(C));
 		}
 		return Out;
@@ -64,6 +83,7 @@ public:
 
 	TConstArrayView<uint8> View(uint64 Offset, uint64 Size, const TCHAR* Field)
 	{
+		// TConstArrayView uses int32 lengths; Range bounds both values before narrowing.
 		return Range(Offset, Size, 1, Field) ? Bytes.Slice(int32(Offset), int32(Size)) : TConstArrayView<uint8>();
 	}
 };

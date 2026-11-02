@@ -29,10 +29,22 @@ namespace
 			SLATE_ATTRIBUTE(float, Ratio)
 		SLATE_END_ARGS()
 
-		void Construct(const FArguments& Args) { Ratio = Args._Ratio; }
-		virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(52, 52); }
+		void Construct(const FArguments& Args)
+		{
+			Ratio = Args._Ratio;
+		}
+		virtual FVector2D ComputeDesiredSize(float) const override
+		{
+			return FVector2D(52, 52);
+		}
 
-		virtual int32 OnPaint(const FPaintArgs&, const FGeometry& Geometry, const FSlateRect&, FSlateWindowElementList& Elements, int32 Layer, const FWidgetStyle&, bool) const override
+		virtual int32 OnPaint(const FPaintArgs&,
+		    const FGeometry& Geometry,
+		    const FSlateRect&,
+		    FSlateWindowElementList& Elements,
+		    int32 Layer,
+		    const FWidgetStyle&,
+		    bool) const override
 		{
 			const FVector2D Center = Geometry.GetLocalSize() * .5;
 			const float Radius = FMath::Min(Center.X, Center.Y) - 4;
@@ -46,7 +58,14 @@ namespace
 					const float Angle = -PI / 2 + 2 * PI * Fraction * I / Segments;
 					Points.Add(Center + FVector2D(FMath::Cos(Angle), FMath::Sin(Angle)) * Radius);
 				}
-				FSlateDrawElement::MakeLines(Elements, Layer + Pass, Geometry.ToPaintGeometry(), Points, ESlateDrawEffect::None, Pass == 0 ? FLinearColor(.1f, .1f, .1f, .9f) : FLinearColor(.2f, .6f, 1), true, 4);
+				FSlateDrawElement::MakeLines(Elements,
+				    Layer + Pass,
+				    Geometry.ToPaintGeometry(),
+				    Points,
+				    ESlateDrawEffect::None,
+				    Pass == 0 ? FLinearColor(.1f, .1f, .1f, .9f) : FLinearColor(.2f, .6f, 1),
+				    true,
+				    4);
 			}
 			return Layer + 1;
 		}
@@ -54,8 +73,9 @@ namespace
 	private:
 		TAttribute<float> Ratio;
 	};
-}
+} // namespace
 
+// clang-format off
 void SRELibraryInstaller::Construct(const FArguments& Args)
 {
 	Browse = Args._OnBrowse;
@@ -75,7 +95,7 @@ void SRELibraryInstaller::Construct(const FArguments& Args)
 	if (!Cards.IsEmpty()) Selected = Cards[0];
 	ChildSlot
 	[
-		SNew(SBorder).BorderImage(FAppStyle::GetBrush(TEXT("Brushes.Panel"))).Padding(FMargin(10, 0))
+		SNew(SBorder).BorderImage(FAppStyle::GetBrush(TEXT("Brushes.Panel"))).Padding(FMargin(10, 5))
 		[
 			SNew(SVerticalBox)
 			+ SVerticalBox::Slot().FillHeight(1)
@@ -130,6 +150,23 @@ void SRELibraryInstaller::Construct(const FArguments& Args)
 					]
 					+ SScrollBox::Slot().Padding(10, 0, 0, 5)
 					[
+						SNew(SHorizontalBox)
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+						[
+							SNew(SBox).WidthOverride(16).HeightOverride(16)
+							[
+								SNew(SImage)
+								.Image_Lambda([this] { return CardStatusIcon(Selected); })
+								.ColorAndOpacity_Lambda([this] { return CardStatusColor(Selected); })
+							]
+						]
+						+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).Padding(5, 0, 0, 0)
+						[
+							SNew(STextBlock).AutoWrapText(true).Text_Lambda([this] { return FText::FromString(Selected ? Selected->Job->Status : FString()); })
+						]
+					]
+					+ SScrollBox::Slot().Padding(10, 0, 0, 5)
+					[
 						SNew(STextBlock).AutoWrapText(true).Text_Lambda([this] { return FText::FromString(Selected ? Selected->Job->GetCard().Description + TEXT("\n\n") + Selected->Job->GetCard().Timestamp : FString()); })
 					]
 					+ SScrollBox::Slot().Padding(10, 0, 0, 5)
@@ -143,17 +180,12 @@ void SRELibraryInstaller::Construct(const FArguments& Args)
 							                     Info.Size > 0 ? FText::AsMemory(Info.Size) : NSLOCTEXT("RE2UE", "SizeUnknown", "Unknown"),
 							                     Info.UncompressedSize > 0 ? FText::AsMemory(Info.UncompressedSize) : NSLOCTEXT("RE2UE", "SizeUnknown", "Unknown"));
 						})
-						.ToolTipText(NSLOCTEXT("RE2UE", "LibrarySizeExplanation", "Sizes reported by the library publisher. RE2UE keeps the compressed package; unpacked size is not its actual disk usage and does not include extracted game files."))
-					]
-					+ SScrollBox::Slot().Padding(10, 0, 0, 5)
-					[
-						SNew(STextBlock).AutoWrapText(true).Text_Lambda([this] { return FText::FromString(Selected ? Selected->Job->Status : FString()); })
 					]
 					+ SScrollBox::Slot().Padding(10, 0, 0, 5).HAlign(HAlign_Left)
 					[
 						SNew(SButton)
 						.ButtonStyle(FAppStyle::Get(),TEXT("SimpleButton"))
-						.Text(NSLOCTEXT("RE2UE", "CheckForUpdatesAgain", "Check for updates again"))
+						.Text(NSLOCTEXT("RE2UE", "CheckForUpdates", "Check for Updates"))
 						.IsEnabled_Lambda([this] { return Selected && !Selected->Job->bBusy; })
 						.OnClicked_Lambda([this]
 						{
@@ -181,7 +213,7 @@ void SRELibraryInstaller::Construct(const FArguments& Args)
 				[
 					SNew(SButton)
 					.TextStyle(FAppStyle::Get(),TEXT("DialogButtonText"))
-					.Text_Lambda([this] { return IsDownloading() ? NSLOCTEXT("RE2UE", "Cancel", "Cancel") : NSLOCTEXT("RE2UE", "Close", "Close"); })
+					.Text(NSLOCTEXT("RE2UE", "Cancel", "Cancel"))
 					.IsEnabled_Lambda([this] { return !IsDownloading() || ActiveDownload->Job->CanCancel(); })
 					.OnClicked_Lambda([this]
 					{
@@ -195,12 +227,19 @@ void SRELibraryInstaller::Construct(const FArguments& Args)
 	];
 	if (Selected) TileView->SetSelection(Selected);
 }
+// clang-format on
 
-bool SRELibraryInstaller::IsDownloading() const { return ActiveDownload && ActiveDownload->Job->bBusy; }
+bool SRELibraryInstaller::IsDownloading() const
+{
+	return ActiveDownload && ActiveDownload->Job->bBusy;
+}
 
 FReply SRELibraryInstaller::PrimaryAction()
 {
-	if (Selected->Job->bInstalled && !Selected->Job->bUpdateAvailable) Browse.ExecuteIfBound(Selected->Job->InstalledPath);
+	if (Selected->Job->bInstalled && !Selected->Job->bUpdateAvailable)
+	{
+		Browse.ExecuteIfBound(Selected->Job->InstalledPath);
+	}
 	else
 	{
 		ActiveDownload = Selected;
@@ -210,17 +249,28 @@ FReply SRELibraryInstaller::PrimaryAction()
 	return FReply::Handled();
 }
 
+// clang-format off
+FLinearColor SRELibraryInstaller::CardStatusColor(const TSharedPtr<FCard>& Card)
+{
+	if (!Card.IsValid()) return FLinearColor(.6f, .6f, .6f);
+	const FRELibraryDownload& Job = *Card->Job;
+	if (Job.bBusy) return FLinearColor(.2f, .6f, 1);
+	if (Job.bFailed) return FLinearColor(.9f, .25f, .2f);
+	if (Job.bUpdateAvailable) return FLinearColor(.2f, .6f, 1);
+	if (Job.bInstalled || Job.bSucceeded) return FLinearColor(.3f, .8f, .4f);
+	return FLinearColor(.6f, .6f, .6f);
+}
+
+const FSlateBrush* SRELibraryInstaller::CardStatusIcon(const TSharedPtr<FCard>& Card)
+{
+	if (!Card.IsValid()) return FAppStyle::GetBrush(TEXT("Icons.Info"));
+	const FRELibraryDownload& Job = *Card->Job;
+	return FAppStyle::GetBrush(
+	    Job.bUpdateAvailable ? TEXT("Icons.Download") : Job.bInstalled ? TEXT("Icons.Success") : TEXT("Icons.Info"));
+}
+
 TSharedRef<ITableRow> SRELibraryInstaller::MakeCard(TSharedPtr<FCard> Card, const TSharedRef<STableViewBase>& Owner)
 {
-	const auto StatusColor = [Card]()
-	{
-		const auto& Job = *Card->Job;
-		if (Job.bBusy) return FLinearColor(.2f, .6f, 1);
-		if (Job.bFailed) return FLinearColor(.9f, .25f, .2f);
-		if (Job.bUpdateAvailable) return FLinearColor(.2f, .6f, 1);
-		if (Job.bInstalled || Job.bSucceeded) return FLinearColor(.3f, .8f, .4f);
-		return FLinearColor(.6f, .6f, .6f);
-	};
 	auto Row = SNew(STableRow<TSharedPtr<FCard>>, Owner).Style(FAppStyle::Get(),TEXT("ProjectBrowser.TableRow")).Padding(2);
 	TWeakPtr<STableRow<TSharedPtr<FCard>>> WeakRow = Row;
 	Row->SetContent(SNew(SBox).VAlign(VAlign_Top)
@@ -281,13 +331,13 @@ TSharedRef<ITableRow> SRELibraryInstaller::MakeCard(TSharedPtr<FCard> Card, cons
 									SNew(SBox).WidthOverride(12).HeightOverride(12)
 									[
 										SNew(SImage)
-										.Image_Lambda([Card] { return FAppStyle::GetBrush(Card->Job->bUpdateAvailable ? TEXT("Icons.Download") : Card->Job->bInstalled ? TEXT("Icons.Success") : TEXT("Icons.Info")); })
-										.ColorAndOpacity_Lambda(StatusColor)
+										.Image_Lambda([Card] { return CardStatusIcon(Card); })
+										.ColorAndOpacity_Lambda([Card] { return CardStatusColor(Card); })
 									]
 								]
 								+ SHorizontalBox::Slot().FillWidth(1).Padding(3, 0)
 								[
-									SNew(STextBlock).Font(FAppStyle::GetFontStyle(TEXT("SmallFont"))).ColorAndOpacity_Lambda(StatusColor).OverflowPolicy(ETextOverflowPolicy::Ellipsis).ToolTipText_Lambda([Card] { return FText::FromString(Card->Job->Status); }).Text_Lambda([Card] { return FText::FromString(Card->Job->Status); })
+									SNew(STextBlock).Font(FAppStyle::GetFontStyle(TEXT("SmallFont"))).ColorAndOpacity_Lambda([Card] { return CardStatusColor(Card); }).OverflowPolicy(ETextOverflowPolicy::Ellipsis).ToolTipText_Lambda([Card] { return FText::FromString(Card->Job->Status); }).Text_Lambda([Card] { return FText::FromString(Card->Job->Status); })
 								]
 							]
 						]
@@ -299,14 +349,15 @@ TSharedRef<ITableRow> SRELibraryInstaller::MakeCard(TSharedPtr<FCard> Card, cons
 				SNew(SImage).Visibility(EVisibility::HitTestInvisible).Image_Lambda([this,Card,WeakRow]
 				{
 					const auto Row = WeakRow.Pin();
-					const bool Hover = Row && Row->IsHovered();
-					return FAppStyle::GetBrush(TileView->IsItemSelected(Card) ? (Hover ? TEXT("ProjectBrowser.ProjectTile.SelectedHoverBorder") : TEXT("ProjectBrowser.ProjectTile.SelectedBorder")) : (Hover ? TEXT("ProjectBrowser.ProjectTile.HoverBorder") : TEXT("NoBrush")));
+					const bool bHovered = Row && Row->IsHovered();
+					return FAppStyle::GetBrush(TileView->IsItemSelected(Card) ? (bHovered ? TEXT("ProjectBrowser.ProjectTile.SelectedHoverBorder") : TEXT("ProjectBrowser.ProjectTile.SelectedBorder")) : (bHovered ? TEXT("ProjectBrowser.ProjectTile.HoverBorder") : TEXT("NoBrush")));
 				})
 			]
 		]
 	]);
 	return Row;
 }
+// clang-format on
 
 void SRELibraryInstaller::Tick(const FGeometry&, double, float)
 {
@@ -323,7 +374,8 @@ void SRELibraryInstaller::Tick(const FGeometry&, double, float)
 	auto Window = FSlateApplication::Get().FindWidgetWindow(SharedThis(this));
 	if (!bWindowHooked && Window)
 	{
-		Window->SetRequestDestroyWindowOverride(FRequestDestroyWindowOverride::CreateSPLambda(this, [this](const TSharedRef<SWindow>& Closing)
+		Window->SetRequestDestroyWindowOverride(FRequestDestroyWindowOverride::CreateSPLambda(this,
+		    [this](const TSharedRef<SWindow>& Closing)
 		{
 			if (IsDownloading())
 			{
@@ -345,4 +397,10 @@ void SRELibraryInstaller::Tick(const FGeometry&, double, float)
 	}
 }
 
-SRELibraryInstaller::~SRELibraryInstaller() { for (const auto& Card : Cards)Card->Job->Cancel(); }
+SRELibraryInstaller::~SRELibraryInstaller()
+{
+	for (const auto& Card : Cards)
+	{
+		Card->Job->Cancel();
+	}
+}

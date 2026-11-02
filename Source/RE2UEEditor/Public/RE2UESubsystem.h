@@ -5,6 +5,8 @@
 class FREAssetLibrary;
 struct FRE2UEService;
 
+// Editor task service. Preparation runs on a worker; object writes and publication run in Tick.
+// Start methods return task IDs; GetTask returns a snapshot. Cancellation stops at safe boundaries.
 UCLASS()
 class RE2UEEDITOR_API URE2UESubsystem : public UEditorSubsystem
 {
@@ -15,23 +17,23 @@ public:
 	virtual ~URE2UESubsystem() override;
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void Deinitialize() override;
-	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	UFUNCTION(BlueprintCallable, Category = "RE2UE")
 	bool SetBinding(const FRESourceBinding& Binding, FString& Error);
-	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	UFUNCTION(BlueprintCallable, Category = "RE2UE")
 	FRESourceBinding GetBinding(const FString& BindingId) const;
-	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	UFUNCTION(BlueprintCallable, Category = "RE2UE")
 	FString StartValidate(const FREOperationRequest& Request);
-	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	UFUNCTION(BlueprintCallable, Category = "RE2UE")
 	FString StartImport(const FREOperationRequest& Request);
-	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	UFUNCTION(BlueprintCallable, Category = "RE2UE")
 	FRETaskResult GetTask(const FString& TaskId) const;
-	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	UFUNCTION(BlueprintCallable, Category = "RE2UE")
 	bool CancelTask(const FString& TaskId);
-	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	UFUNCTION(BlueprintCallable, Category = "RE2UE")
 	FREItemResult GetEntryStatus(const FString& BindingId, const FString& AssetKey) const;
-	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	UFUNCTION(BlueprintCallable, Category = "RE2UE")
 	TArray<FString> GetMappings(const FString& AssetKey) const;
-	UFUNCTION(BlueprintCallable, Category="RE2UE")
+	UFUNCTION(BlueprintCallable, Category = "RE2UE")
 	TArray<FREImportMapping> GetMappingDetails(const FString& AssetKey) const;
 	DECLARE_MULTICAST_DELEGATE(FOnResultsChanged);
 	FOnResultsChanged OnResultsChanged;

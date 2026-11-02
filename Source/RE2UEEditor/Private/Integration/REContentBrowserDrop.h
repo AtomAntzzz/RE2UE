@@ -10,7 +10,8 @@ public:
 	FString ImportRoot;
 	bool bOverride = false;
 	TFunction<void(bool, const FString&)> Import;
-	static TSharedRef<FREAssetDragDropOp> New(int32 Count, const FString& Root, TFunction<void(bool, const FString&)> Callback);
+	static TSharedRef<FREAssetDragDropOp> New(
+	    int32 Count, const FString& Root, TFunction<void(bool, const FString&)> Callback);
 };
 
 class FREContentBrowserDrop

@@ -36,6 +36,8 @@ private:
 	FOnREBrowseLibrary Browse, Installed;
 	bool bCloseRequested = false, bWindowHooked = false;
 	TSharedRef<ITableRow> MakeCard(TSharedPtr<FCard> Card, const TSharedRef<STableViewBase>& Owner);
+	static FLinearColor CardStatusColor(const TSharedPtr<FCard>& Card);
+	static const FSlateBrush* CardStatusIcon(const TSharedPtr<FCard>& Card);
 	FReply PrimaryAction();
 	bool IsDownloading() const;
 };

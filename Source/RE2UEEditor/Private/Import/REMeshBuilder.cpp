@@ -31,7 +31,7 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh)
 	for (const auto& V : Mesh.Vertices)
 	{
 		const auto Id = Description.CreateVertex();
-		Positions[Id] = RE2UE::Position(V.Position);
+		Positions[Id] = RE2UE::ConvertPositionToUE(V.Position);
 		Vertices.Add(Id);
 	}
 	TArray<FPolygonGroupID> Groups;
@@ -42,6 +42,7 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh)
 		Groups.Add(Id);
 	}
 	for (const auto& Sub : Mesh.SubMeshes)
+	{
 		for (int32 I = 0; I < Sub.Indices.Num(); I += 3)
 		{
 			TArray<FVertexInstanceID, TInlineAllocator<3>> Corners;
@@ -52,14 +53,18 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh)
 				const auto& V = Mesh.Vertices[Index];
 				auto Id = Description.CreateVertexInstance(Vertices[Index]);
 				Corners.Add(Id);
-				Normals[Id] = RE2UE::Direction(V.Normal).GetSafeNormal();
-				Tangents[Id] = RE2UE::Direction(V.Tangent).GetSafeNormal();
+				Normals[Id] = RE2UE::ConvertDirectionToUE(V.Normal).GetSafeNormal();
+				Tangents[Id] = RE2UE::ConvertDirectionToUE(V.Tangent).GetSafeNormal();
 				Signs[Id] = -V.TangentSign;
 				Colors[Id] = FVector4f(V.Color.R / 255.f, V.Color.G / 255.f, V.Color.B / 255.f, V.Color.A / 255.f);
-				for (int32 UV = 0; UV < Mesh.UVChannels; ++UV) UVs.Set(Id, UV, V.UV[UV]);
+				for (int32 UV = 0; UV < Mesh.UVChannels; ++UV)
+				{
+					UVs.Set(Id, UV, V.UV[UV]);
+				}
 			}
 			Description.CreatePolygon(Groups[Sub.Material], Corners);
 		}
+	}
 	if (!Mesh.Bones.IsEmpty())
 	{
 		FSkeletalMeshAttributes Skeletal(Description);
@@ -69,8 +74,12 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh)
 		{
 			TArray<UE::AnimationCore::FBoneWeight, TInlineAllocator<8>> Values;
 			for (int32 B = 0; B < 8; ++B)
+			{
 				if (Mesh.Vertices[I].Weights[B] > 0)
+				{
 					Values.Emplace(Mesh.Vertices[I].Bones[B], Mesh.Vertices[I].Weights[B]);
+				}
+			}
 			Weights.Set(Vertices[I], MakeArrayView(Values));
 		}
 		for (const auto& Bone : Mesh.Bones)
@@ -78,12 +87,16 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh)
 			auto Id = Skeletal.CreateBone();
 			Skeletal.GetBoneNames()[Id] = FName(Bone.Name);
 			Skeletal.GetBoneParentIndices()[Id] = Bone.Parent;
-			Skeletal.GetBonePoses()[Id] = RE2UE::BoneTransform(Bone.Local);
+			Skeletal.GetBonePoses()[Id] = RE2UE::ConvertBoneTransformToUE(Bone.Local);
 		}
 	}
 }
 
-bool RE2UE::BuildStatic(UStaticMesh* Asset, const FREMesh& Mesh, const TArray<UMaterialInterface*>& Materials, const FString& Source, FString& Error)
+bool RE2UE::BuildStatic(UStaticMesh* Asset,
+    const FREMesh& Mesh,
+    const TArray<UMaterialInterface*>& Materials,
+    const FString& Source,
+    FString& Error)
 {
 	Asset->PreEditChange(nullptr);
 	Asset->SetNumSourceModels(1);
@@ -92,7 +105,10 @@ bool RE2UE::BuildStatic(UStaticMesh* Asset, const FREMesh& Mesh, const TArray<UM
 	Asset->CreateMeshDescription(0, MoveTemp(Description));
 	Asset->CommitMeshDescription(0);
 	Asset->GetStaticMaterials().Reset();
-	for (int32 I = 0; I < Materials.Num(); ++I) Asset->GetStaticMaterials().Emplace(Materials[I], FName(Mesh.Materials[I]), FName(Mesh.Materials[I]));
+	for (int32 I = 0; I < Materials.Num(); ++I)
+	{
+		Asset->GetStaticMaterials().Emplace(Materials[I], FName(Mesh.Materials[I]), FName(Mesh.Materials[I]));
+	}
 	auto& Settings = Asset->GetSourceModel(0).BuildSettings;
 	Settings.bRecomputeNormals = false;
 	Settings.bRecomputeTangents = false;
@@ -106,20 +122,32 @@ bool RE2UE::BuildStatic(UStaticMesh* Asset, const FREMesh& Mesh, const TArray<UM
 		Error = TEXT("StaticMesh build produced no render data");
 		return false;
 	}
-	if (!Asset->GetAssetImportData()) Asset->SetAssetImportData(NewObject<UAssetImportData>(Asset));
+	if (!Asset->GetAssetImportData())
+	{
+		Asset->SetAssetImportData(NewObject<UAssetImportData>(Asset));
+	}
 	Asset->GetAssetImportData()->Update(Source);
 	Asset->MarkPackageDirty();
 	return true;
 }
 
-bool RE2UE::BuildSkeletal(USkeletalMesh* Asset, USkeleton* Skeleton, const FREMesh& Mesh, const TArray<UMaterialInterface*>& Materials, const FString& Source, FString& Error, bool bUpdateSkeleton)
+bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
+    USkeleton* Skeleton,
+    const FREMesh& Mesh,
+    const TArray<UMaterialInterface*>& Materials,
+    const FString& Source,
+    FString& Error,
+    bool bUpdateSkeleton)
 {
 	if (!bUpdateSkeleton)
 	{
 		const auto& Ref = Skeleton->GetReferenceSkeleton();
 		bool bCompatible = Ref.GetRawBoneNum() == Mesh.Bones.Num();
 		for (int32 I = 0; bCompatible && I < Mesh.Bones.Num(); ++I)
-			bCompatible = Ref.GetBoneName(I) == FName(Mesh.Bones[I].Name) && Ref.GetParentIndex(I) == Mesh.Bones[I].Parent;
+		{
+			bCompatible =
+			    Ref.GetBoneName(I) == FName(Mesh.Bones[I].Name) && Ref.GetParentIndex(I) == Mesh.Bones[I].Parent;
+		}
 		if (!bCompatible)
 		{
 			Error = TEXT("Existing Skeleton hierarchy differs; enable Override to update it");
@@ -133,11 +161,17 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset, USkeleton* Skeleton, const FREMe
 	Asset->GetRefSkeleton().Empty();
 	{
 		FReferenceSkeletonModifier Modifier(Asset->GetRefSkeleton(), Skeleton);
-		for (const auto& Bone : Mesh.Bones) Modifier.Add(FMeshBoneInfo(FName(Bone.Name), Bone.Name, Bone.Parent), BoneTransform(Bone.Local));
+		for (const auto& Bone : Mesh.Bones)
+		{
+			Modifier.Add(FMeshBoneInfo(FName(Bone.Name), Bone.Name, Bone.Parent), ConvertBoneTransformToUE(Bone.Local));
+		}
 	}
 	Asset->SetSkeleton(Skeleton);
 	Asset->GetMaterials().Reset();
-	for (int32 I = 0; I < Materials.Num(); ++I) Asset->GetMaterials().Emplace(Materials[I], false, false, FName(Mesh.Materials[I]), FName(Mesh.Materials[I]));
+	for (int32 I = 0; I < Materials.Num(); ++I)
+	{
+		Asset->GetMaterials().Emplace(Materials[I], false, false, FName(Mesh.Materials[I]), FName(Mesh.Materials[I]));
+	}
 	FMeshDescription Description;
 	FillDescription(Description, Mesh);
 	Asset->CreateMeshDescription(0, MoveTemp(Description));
@@ -151,7 +185,10 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset, USkeleton* Skeleton, const FREMe
 	LODInfo->BuildSettings.bRemoveDegenerates = false;
 	LODInfo->BuildSettings.bUseFullPrecisionUVs = true;
 	FBox Box(ForceInit);
-	for (const auto& V : Mesh.Vertices) Box += FVector(Position(V.Position));
+	for (const auto& V : Mesh.Vertices)
+	{
+		Box += FVector(ConvertPositionToUE(V.Position));
+	}
 	Asset->SetImportedBounds(FBoxSphereBounds(Box));
 	Asset->SetHasVertexColors(true);
 	Asset->GetRefBasesInvMatrix().Reset();
@@ -169,9 +206,15 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset, USkeleton* Skeleton, const FREMe
 		Error = TEXT("Skeleton rejected bone hierarchy");
 		return false;
 	}
-	if (!Asset->GetAssetImportData()) Asset->SetAssetImportData(NewObject<UAssetImportData>(Asset));
+	if (!Asset->GetAssetImportData())
+	{
+		Asset->SetAssetImportData(NewObject<UAssetImportData>(Asset));
+	}
 	Asset->GetAssetImportData()->Update(Source);
 	Asset->MarkPackageDirty();
-	if (bUpdateSkeleton) Skeleton->MarkPackageDirty();
+	if (bUpdateSkeleton)
+	{
+		Skeleton->MarkPackageDirty();
+	}
 	return true;
 }

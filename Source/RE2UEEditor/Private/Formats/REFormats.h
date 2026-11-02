@@ -56,4 +56,4 @@ namespace RE2UE
 	bool ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error);
 	bool ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FREMaterial>& Out, FString& Error);
 	bool ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FRETexture& Out, FString& Error);
-}
+} // namespace RE2UE

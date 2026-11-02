@@ -51,8 +51,11 @@ bool RE2UE::DecodeThumbnail(TConstArrayView<uint8> Data, FImage& Image, FString&
 	}
 	Image.Init(FreeImage_GetWidth(Bitmap), FreeImage_GetHeight(Bitmap), ERawImageFormat::BGRA8, EGammaSpace::sRGB);
 	for (int32 Y = 0; Y < Image.SizeY; ++Y)
+	{
 		FMemory::Memcpy(Image.RawData.GetData() + int64(Y) * Image.SizeX * 4,
-		                FreeImage_GetScanLine(Bitmap, Image.SizeY - Y - 1), Image.SizeX * 4);
+		    FreeImage_GetScanLine(Bitmap, Image.SizeY - Y - 1),
+		    Image.SizeX * 4);
+	}
 	FreeImage_Unload(Bitmap);
 	return true;
 }

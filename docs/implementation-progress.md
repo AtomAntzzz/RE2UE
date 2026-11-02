@@ -1,5 +1,13 @@
 # 首轮实施记录
 
+## 2026-11-01 Collections 搜索开关与分隔条
+
+对照 UE 5.8 原生 SourceTree/Collections 实现，接入 `SSearchToggleButton`，补齐搜索显隐、清空筛选和折叠联动。Collections 展开时始终按比例分配，空集合也可拖动；折叠时不再强制可调整，避免把像素高度写入比例。最终编译通过，5 项浏览器回归通过（1 项既有缺文件警告），详见 [验证记录](acceptance/2026-11-01-collections-controls.md)。
+
+## 2026-10-31 代码风格报告复核
+
+按实际代码采纳普通 C++ 排版、命名、日志、本地化参数、二进制常量与注释改进，保留 Slate 手工布局及现有持久化接口。加载摘要继续仅写日志；报告中的视图截断风险无可达证据，不增重复检查。保留用户正在编辑的译文与下载窗口删文。最终构建成功，全套 35 项回归通过（5 项带警告），中英文各 292 条译文校验通过；详见 [复核与验证记录](acceptance/2026-10-31-code-style-review.md) 和 [维护约定](coding-style.md)。
+
 ## 2026-10-31 本地化脚本乱码修复
 
 脚本末尾未指定读取编码，Windows PowerShell 5.1 会误读 UE 输出的无 BOM UTF-8，随后把乱码写回中文 archive，破坏 JSON。已显式使用 UTF-8，并从本次仍完好的 locres 恢复全部 294 条译文；旧脚本的错误已复现，修复后的 UTF-8/UTF-16 读写在 PowerShell 5.1 和 7 均通过。实际用 5.1 执行收集和生成成功，生成的中英文 locres 与恢复前逐字节一致。证据位于 `Saved/Acceptance/2026-10-31-localization-encoding/`，保留了损坏文件备份。

@@ -38,14 +38,23 @@ bool FREAssetLibrary::ReadCache(const FString& CachePath, FRELibraryWork* Work)
 {
 	TArray<uint8> Bytes;
 	CacheMissReason = NSLOCTEXT("RE2UE", "CacheIsMissingOrUnreadable", "Cache is missing or unreadable").ToString();
-	if (!FFileHelper::LoadFileToArray(Bytes, *CachePath)) return false;
+	if (!FFileHelper::LoadFileToArray(Bytes, *CachePath))
+	{
+		return false;
+	}
 	CacheMissReason = NSLOCTEXT("RE2UE", "CacheIsCorrupt", "Cache is corrupt").ToString();
-	if (Bytes.Num() < 8) return false;
+	if (Bytes.Num() < 8)
+	{
+		return false;
+	}
 	FMemoryReader Ar(Bytes);
 	Ar.ArMaxSerializeSize = 1024 * 1024;
 	uint32 Magic = 0, Schema = 0;
 	Ar << Magic << Schema;
-	if (Magic != 0x32455249) return false;
+	if (Magic != 0x32455249)
+	{
+		return false;
+	}
 	if (Schema != 2)
 	{
 		CacheMissReason = NSLOCTEXT("RE2UE", "CacheVersionMismatch", "Cache version mismatch").ToString();
@@ -54,10 +63,14 @@ bool FREAssetLibrary::ReadCache(const FString& CachePath, FRELibraryWork* Work)
 	FString Source, LibraryId, GameName, Rev;
 	int64 Size = 0, Time = 0;
 	Ar << Source << Size << Time << LibraryId << GameName << Rev;
-	if (Ar.IsError() || Source != PackagePath || LibraryId != Id || Size != IFileManager::Get().FileSize(*PackagePath) ||
-		Time != IFileManager::Get().GetTimeStamp(*PackagePath).GetTicks())
+	if (Ar.IsError() || Source != PackagePath || LibraryId != Id ||
+	    Size != IFileManager::Get().FileSize(*PackagePath) ||
+	    Time != IFileManager::Get().GetTimeStamp(*PackagePath).GetTicks())
 	{
-		CacheMissReason = NSLOCTEXT("RE2UE", "TheLibraryPackageChangedOrTheCacheIsCorrupt", "The library package changed or the cache is corrupt").ToString();
+		CacheMissReason = NSLOCTEXT("RE2UE",
+		    "TheLibraryPackageChangedOrTheCacheIsCorrupt",
+		    "The library package changed or the cache is corrupt")
+		                      .ToString();
 		return false;
 	}
 	CacheMissReason = NSLOCTEXT("RE2UE", "CacheIsCorrupt", "Cache is corrupt").ToString();
@@ -65,7 +78,10 @@ bool FREAssetLibrary::ReadCache(const FString& CachePath, FRELibraryWork* Work)
 	// Validate serialized collection counts before asking FArchive to allocate strings.
 	int32 VersionCount = 0;
 	Ar << VersionCount;
-	if (VersionCount < 0 || VersionCount > (Bytes.Num() - Ar.Tell()) / 8) return false;
+	if (VersionCount < 0 || VersionCount > (Bytes.Num() - Ar.Tell()) / 8)
+	{
+		return false;
+	}
 	for (int32 I = 0; I < VersionCount && !Ar.IsError(); ++I)
 	{
 		FString Key, Value;
@@ -74,7 +90,10 @@ bool FREAssetLibrary::ReadCache(const FString& CachePath, FRELibraryWork* Work)
 	}
 	int32 TypeCount = 0;
 	Ar << TypeCount;
-	if (Ar.IsError() || TypeCount < 0 || TypeCount > (Bytes.Num() - Ar.Tell()) / 4) return false;
+	if (Ar.IsError() || TypeCount < 0 || TypeCount > (Bytes.Num() - Ar.Tell()) / 4)
+	{
+		return false;
+	}
 	FileTypeWhiteList.Reset();
 	for (int32 I = 0; I < TypeCount && !Ar.IsError(); ++I)
 	{
@@ -84,21 +103,33 @@ bool FREAssetLibrary::ReadCache(const FString& CachePath, FRELibraryWork* Work)
 	}
 	int32 Count = 0;
 	Ar << Count;
-	if (Ar.IsError() || Count < 0 || Count > (Bytes.Num() - Ar.Tell()) / 24) return false;
+	if (Ar.IsError() || Count < 0 || Count > (Bytes.Num() - Ar.Tell()) / 24)
+	{
+		return false;
+	}
 	FString Catalog = TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\n");
 	Catalog.Reserve(Bytes.Num() / 2);
 	for (int32 I = 0; I < Count && !Ar.IsError(); ++I)
 	{
-		if (Work && I % 1024 == 0 && Work->CheckCancelled(CacheMissReason)) return false;
+		if (Work && I % 1024 == 0 && Work->CheckCancelled(CacheMissReason))
+		{
+			return false;
+		}
 		FString Fields[6];
-		for (FString& Field : Fields) Ar << Field;
+		for (FString& Field : Fields)
+		{
+			Ar << Field;
+		}
 		for (int32 J = 0; J < 6; ++J)
 		{
 			Catalog += Fields[J];
 			Catalog += J == 5 ? TEXT("\n") : TEXT("\t");
 		}
 	}
-	if (Ar.IsError() || Ar.Tell() != Bytes.Num()) return false;
+	if (Ar.IsError() || Ar.Tell() != Bytes.Num())
+	{
+		return false;
+	}
 	Game = GameName;
 	Revision = Rev;
 	Versions = MoveTemp(VersionMap);
@@ -112,11 +143,23 @@ bool FREAssetLibrary::ReadCache(const FString& CachePath, FRELibraryWork* Work)
 	return true;
 }
 
-bool FREAssetLibrary::Install(const FString& Source, const FString& LibraryId, const FString& Destination, FString& Error, FRELibraryWork* Work)
+namespace
+{
+	constexpr int32 CopyChunkBytes = 1024 * 1024;
+}
+
+bool FREAssetLibrary::Install(
+    const FString& Source, const FString& LibraryId, const FString& Destination, FString& Error, FRELibraryWork* Work)
 {
 	FREAssetLibrary Candidate;
-	if (!Candidate.Load(Source, LibraryId, Error, Work)) return false;
-	if (FPaths::IsSamePath(Source, Destination)) return true;
+	if (!Candidate.Load(Source, LibraryId, Error, Work))
+	{
+		return false;
+	}
+	if (FPaths::IsSamePath(Source, Destination))
+	{
+		return true;
+	}
 	IFileManager::Get().MakeDirectory(*FPaths::GetPath(Destination), true);
 	const FString Temporary = Destination + TEXT(".pending");
 	bool bCopied = false;
@@ -128,18 +171,24 @@ bool FREAssetLibrary::Install(const FString& Source, const FString& LibraryId, c
 			if (Work)
 			{
 				Work->Phase = ERELibraryPhase::Copying;
-				Work->Total = int32((Reader->TotalSize() + 1048575) / 1048576);
+				Work->Total = int32((Reader->TotalSize() + CopyChunkBytes - 1) / CopyChunkBytes);
 				Work->Completed = 0;
 			}
 			TArray<uint8> Buffer;
-			Buffer.SetNumUninitialized(1048576);
+			Buffer.SetNumUninitialized(CopyChunkBytes);
 			while (!Reader->AtEnd() && !Reader->IsError() && !Writer->IsError())
 			{
-				if (Work && Work->CheckCancelled(Error)) break;
+				if (Work && Work->CheckCancelled(Error))
+				{
+					break;
+				}
 				const int64 Count = FMath::Min<int64>(Buffer.Num(), Reader->TotalSize() - Reader->Tell());
 				Reader->Serialize(Buffer.GetData(), Count);
 				Writer->Serialize(Buffer.GetData(), Count);
-				if (Work) ++Work->Completed;
+				if (Work)
+				{
+					++Work->Completed;
+				}
 			}
 			bCopied = Error.IsEmpty() && !Reader->IsError() && Writer->Close();
 		}
@@ -147,7 +196,11 @@ bool FREAssetLibrary::Install(const FString& Source, const FString& LibraryId, c
 	if (!bCopied)
 	{
 		IFileManager::Get().Delete(*Temporary);
-		if (Error.IsEmpty()) Error = NSLOCTEXT("RE2UE", "CouldNotCopyTheLibraryPackage", "Could not copy the library package").ToString();
+		if (Error.IsEmpty())
+		{
+			Error =
+			    NSLOCTEXT("RE2UE", "CouldNotCopyTheLibraryPackage", "Could not copy the library package").ToString();
+		}
 		return false;
 	}
 	if (Work)
@@ -176,7 +229,7 @@ namespace
 		TArray<FString> Parts;
 		Path.ParseIntoArray(Parts, TEXT("/"), false);
 		return !Path.IsEmpty() && !Path.Contains(TEXT(":")) && !Path.Contains(TEXT("|")) &&
-			!Parts.Contains(TEXT("..")) && !Parts.Contains(TEXT(".")) && !Parts.Contains(TEXT(""));
+		       !Parts.Contains(TEXT("..")) && !Parts.Contains(TEXT(".")) && !Parts.Contains(TEXT(""));
 	}
 
 	FString Utf8Text(const TArray<uint8>& Bytes)
@@ -185,14 +238,17 @@ namespace
 		FFileHelper::BufferToString(Text, Bytes.GetData(), Bytes.Num());
 		return Text;
 	}
-}
+} // namespace
 
 bool FREAssetLibrary::Load(const FString& Path, const FString& LibraryId, FString& Error, FRELibraryWork* Work)
 {
 	if (Work)
 	{
 		Work->Phase = ERELibraryPhase::Reading;
-		if (Work->CheckCancelled(Error)) return false;
+		if (Work->CheckCancelled(Error))
+		{
+			return false;
+		}
 	}
 	Id = LibraryId;
 	PackagePath = Path;
@@ -211,7 +267,10 @@ bool FREAssetLibrary::Load(const FString& Path, const FString& LibraryId, FStrin
 	FString GameFile, CatalogFile, PackageFile;
 	for (FString Name : Archive.GetFileNames())
 	{
-		if (Work && Work->CheckCancelled(Error)) return false;
+		if (Work && Work->CheckCancelled(Error))
+		{
+			return false;
+		}
 		Name.ReplaceInline(TEXT("\\"), TEXT("/"));
 		FString Checked = Name;
 		Checked.RemoveFromEnd(TEXT("/"));
@@ -230,13 +289,19 @@ bool FREAssetLibrary::Load(const FString& Path, const FString& LibraryId, FStrin
 			}
 			GameFile = Name;
 		}
-		else if (Base.StartsWith(TEXT("REAssetCatalog_")) && Base.EndsWith(TEXT(".tsv"))) CatalogFile = Name;
-		else if (Base.StartsWith(TEXT("packageInfo_")) && Base.EndsWith(TEXT(".json"))) PackageFile = Name;
+		else if (Base.StartsWith(TEXT("REAssetCatalog_")) && Base.EndsWith(TEXT(".tsv")))
+		{
+			CatalogFile = Name;
+		}
+		else if (Base.StartsWith(TEXT("packageInfo_")) && Base.EndsWith(TEXT(".json")))
+		{
+			PackageFile = Name;
+		}
 	}
 	TArray<uint8> Bytes;
 	TSharedPtr<FJsonObject> Json;
 	if (GameFile.IsEmpty() || !Archive.TryReadFile(GameFile, Bytes) ||
-		!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Utf8Text(Bytes)), Json))
+	    !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Utf8Text(Bytes)), Json))
 	{
 		Error = TEXT("Missing or invalid GameInfo JSON");
 		return false;
@@ -244,8 +309,8 @@ bool FREAssetLibrary::Load(const FString& Path, const FString& LibraryId, FStrin
 	double Version;
 	const TSharedPtr<FJsonObject>* VersionObject;
 	if (!Json->TryGetStringField(TEXT("GameName"), Game) || !SafeRelative(Game) || Game.Contains(TEXT("/")) ||
-		!Json->TryGetNumberField(TEXT("GameInfoVersion"), Version) || Version != 1 ||
-		!Json->TryGetObjectField(TEXT("fileVersionDict"), VersionObject))
+	    !Json->TryGetNumberField(TEXT("GameInfoVersion"), Version) || Version != 1 ||
+	    !Json->TryGetObjectField(TEXT("fileVersionDict"), VersionObject))
 	{
 		Error = TEXT("Unsupported GameInfo schema");
 		return false;
@@ -253,7 +318,10 @@ bool FREAssetLibrary::Load(const FString& Path, const FString& LibraryId, FStrin
 	const TArray<TSharedPtr<FJsonValue>>* Types;
 	if (!Json->TryGetArrayField(TEXT("fileTypeWhiteList"), Types))
 	{
-		Error = NSLOCTEXT("RE2UE", "GameInfoFileTypeWhiteListMustBeAnArrayOfStrings", "GameInfo fileTypeWhiteList must be an array of strings").ToString();
+		Error = NSLOCTEXT("RE2UE",
+		    "GameInfoFileTypeWhiteListMustBeAnArrayOfStrings",
+		    "GameInfo fileTypeWhiteList must be an array of strings")
+		            .ToString();
 		return false;
 	}
 	FileTypeWhiteList.Reset();
@@ -262,7 +330,10 @@ bool FREAssetLibrary::Load(const FString& Path, const FString& LibraryId, FStrin
 		FString Value;
 		if (Type->Type != EJson::String || !Type->TryGetString(Value))
 		{
-			Error = NSLOCTEXT("RE2UE", "GameInfoFileTypeWhiteListContainsANonStringValue", "GameInfo fileTypeWhiteList contains a non-string value").ToString();
+			Error = NSLOCTEXT("RE2UE",
+			    "GameInfoFileTypeWhiteListContainsANonStringValue",
+			    "GameInfo fileTypeWhiteList contains a non-string value")
+			            .ToString();
 			return false;
 		}
 		FileTypeWhiteList.Add(MoveTemp(Value));
@@ -279,8 +350,8 @@ bool FREAssetLibrary::Load(const FString& Path, const FString& LibraryId, FStrin
 		Versions.Add(FString(Pair.Key), Value);
 	}
 	if (PackageFile.IsEmpty() || !Archive.TryReadFile(PackageFile, Bytes) ||
-		!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Utf8Text(Bytes)), Json) ||
-		!Json->TryGetStringField(TEXT("timestamp"), Revision))
+	    !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Utf8Text(Bytes)), Json) ||
+	    !Json->TryGetStringField(TEXT("timestamp"), Revision))
 	{
 		Error = TEXT("Missing package timestamp");
 		return false;
@@ -318,7 +389,10 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 		if (Work && I % 1024 == 1)
 		{
 			Work->Completed = I - 1;
-			if (Work->CheckCancelled(Error)) return false;
+			if (Work->CheckCancelled(Error))
+			{
+				return false;
+			}
 		}
 		Lines[I].ReplaceInline(TEXT("\r"), TEXT(""));
 		TArray<FString> Columns;
@@ -342,22 +416,27 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 		Entry->Platform = Columns[4].ToLower();
 		Entry->Language = Columns[5].ToLower();
 		for (const FString* Variant : {&Entry->Platform, &Entry->Language})
+		{
 			if (!Variant->IsEmpty() && (!SafeRelative(*Variant) || Variant->Contains(TEXT("/"))))
 			{
 				Error = TEXT("Invalid platform/language variant");
 				return false;
 			}
-		Entry->Key = Id + TEXT("|") + Game + TEXT("|") + Entry->Path.ToLower() + TEXT("|") + Entry->Platform + TEXT("|") + Entry->Language;
+		}
+		Entry->Key = Id + TEXT("|") + Game + TEXT("|") + Entry->Path.ToLower() + TEXT("|") + Entry->Platform +
+		             TEXT("|") + Entry->Language;
 		if (const auto* Existing = ByKey.Find(Entry->Key))
 		{
 			// Published catalogs can repeat the same row (including visible chain2 assets in MHWILDS).
 			// Platform and language already match through the key; keep conflicting metadata an error.
 			const FREAssetEntry& Previous = **Existing;
 			if (Previous.Path.Equals(Entry->Path, ESearchCase::CaseSensitive) &&
-				Previous.DisplayName.Equals(Entry->DisplayName, ESearchCase::CaseSensitive) &&
-				Previous.Category.Equals(Entry->Category, ESearchCase::CaseSensitive) &&
-				Previous.Tags.Equals(Entry->Tags, ESearchCase::CaseSensitive))
+			    Previous.DisplayName.Equals(Entry->DisplayName, ESearchCase::CaseSensitive) &&
+			    Previous.Category.Equals(Entry->Category, ESearchCase::CaseSensitive) &&
+			    Previous.Tags.Equals(Entry->Tags, ESearchCase::CaseSensitive))
+			{
 				continue;
+			}
 			Error = TEXT("Duplicate catalog entry: ") + Entry->Key;
 			return false;
 		}
@@ -375,7 +454,10 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 		ByKey.Add(Entry->Key, Entry);
 		Entries.Add(MoveTemp(Entry));
 	}
-	if (Work) Work->Completed = Work->Total.Load();
+	if (Work)
+	{
+		Work->Completed = Work->Total.Load();
+	}
 	return true;
 }
 
@@ -385,17 +467,55 @@ TArray<TSharedPtr<FREAssetEntry>> FREAssetLibrary::Query(const FRELibraryQuery& 
 	const FString Prefix = Q.CatalogPath + TEXT("/");
 	for (const auto& E : BrowseEntries)
 	{
-		if (E->Category != Q.CatalogPath && (!Q.bRecursive || (!Q.CatalogPath.IsEmpty() && !E->Category.StartsWith(Prefix, ESearchCase::CaseSensitive)))) continue;
-		if (!Q.Search.IsEmpty() && !E->DisplayName.Contains(Q.Search) && !E->Path.Contains(Q.Search)) continue;
-		if (!Q.Type.IsEmpty() && E->Type != Q.Type) continue;
-		if (!Q.Category.IsEmpty() && !E->Category.Contains(Q.Category)) continue;
-		if (!Q.Tag.IsEmpty() && !E->Tags.Contains(Q.Tag)) continue;
+		if (!Q.bIgnoreCatalogPath && E->Category != Q.CatalogPath &&
+		    (!Q.bRecursive ||
+		        (!Q.CatalogPath.IsEmpty() && !E->Category.StartsWith(Prefix, ESearchCase::CaseSensitive))))
+		{
+			continue;
+		}
+		if (Q.bRestrictToKeys && !Q.Keys.Contains(E->Key))
+		{
+			continue;
+		}
+		if (!Q.Search.IsEmpty())
+		{
+			bool bMatches = E->DisplayName.Contains(Q.Search);
+			if (!bMatches && Q.bSearchClassNames)
+			{
+				bMatches = E->Type.Contains(Q.Search);
+			}
+			if (!bMatches && Q.bSearchAssetPaths)
+			{
+				bMatches = E->Path.Contains(Q.Search);
+			}
+			if (!bMatches && Q.bSearchCollectionNames)
+			{
+				bMatches = E->Category.Contains(Q.Search) || E->Tags.Contains(Q.Search);
+			}
+			if (!bMatches)
+			{
+				continue;
+			}
+		}
+		if (!Q.Type.IsEmpty() && E->Type != Q.Type)
+		{
+			continue;
+		}
+		if (!Q.Category.IsEmpty() && !E->Category.Contains(Q.Category))
+		{
+			continue;
+		}
+		if (!Q.Tag.IsEmpty() && !E->Tags.Contains(Q.Tag))
+		{
+			continue;
+		}
 		Result.Add(E);
 	}
 	return Result;
 }
 
-bool FREAssetLibrary::SourcePath(const FREAssetEntry& E, const FString& Root, const FString& Platform, FString& Out, FString& Error) const
+bool FREAssetLibrary::SourcePath(
+    const FREAssetEntry& E, const FString& Root, const FString& Platform, FString& Out, FString& Error) const
 {
 	const FString* Version = Versions.Find(E.Type.ToUpper() + TEXT("_VERSION"));
 	if (!Version)
@@ -410,8 +530,14 @@ bool FREAssetLibrary::SourcePath(const FREAssetEntry& E, const FString& Root, co
 	}
 	Out = Root / TEXT("natives") / Platform / E.Path.ToLower();
 	Out += TEXT(".") + *Version;
-	if (!E.Platform.IsEmpty()) Out += TEXT(".") + E.Platform.Replace(TEXT("stm"), *Platform);
-	if (!E.Language.IsEmpty()) Out += TEXT(".") + E.Language;
+	if (!E.Platform.IsEmpty())
+	{
+		Out += TEXT(".") + E.Platform.Replace(TEXT("stm"), *Platform);
+	}
+	if (!E.Language.IsEmpty())
+	{
+		Out += TEXT(".") + E.Language;
+	}
 	FPaths::NormalizeFilename(Out);
 	return true;
 }
@@ -421,5 +547,6 @@ FString FREAssetLibrary::ThumbnailMember(const FREAssetEntry& E) const
 	const FString Lower = E.Path.ToLower();
 	FTCHARToUTF8 Utf8(*Lower);
 	return Game / (TEXT("REAssetLibrary_") + Game + TEXT("_thumbnails")) /
-		FString::Printf(TEXT("%s-%u.jp2"), *FPaths::GetCleanFilename(Lower), FCrc::MemCrc32(Utf8.Get(), Utf8.Length()));
+	       FString::Printf(
+	           TEXT("%s-%u.jp2"), *FPaths::GetCleanFilename(Lower), FCrc::MemCrc32(Utf8.Get(), Utf8.Length()));
 }

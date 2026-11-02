@@ -7,15 +7,6 @@
 			"Children": [
 				{
 					"Source": {
-						"Text": "\n\nLibrary packages contain indexes and thumbnails. Models and textures come from the bound extracted folder."
-					},
-					"Translation": {
-						"Text": "\n\nLibrary packages contain indexes and thumbnails. Models and textures come from the bound extracted folder."
-					},
-					"Key": "NNLibraryPackagesContainIndexesAndThumbnailsModelsAnd"
-				},
-				{
-					"Source": {
 						"Text": "\nGame / revision: "
 					},
 					"Translation": {
@@ -67,15 +58,6 @@
 						"Text": "\nSource at import: "
 					},
 					"Key": "NSourceAtImport"
-				},
-				{
-					"Source": {
-						"Text": " is missing BaseDielectricMap or a supported normal slot"
-					},
-					"Translation": {
-						"Text": " is missing BaseDielectricMap or a supported normal slot"
-					},
-					"Key": "IsMissingBaseDielectricMapOrASupportedNormalSlot"
 				},
 				{
 					"Source": {
@@ -133,12 +115,21 @@
 				},
 				{
 					"Source": {
-						"Text": ": not reproduced in the first pass: "
+						"Text": "1 item"
 					},
 					"Translation": {
-						"Text": ": not reproduced in the first pass: "
+						"Text": "1 item"
 					},
-					"Key": "NotReproducedInTheFirstPass"
+					"Key": "AssetCountLabelSingular"
+				},
+				{
+					"Source": {
+						"Text": "1 item ({0} selected)"
+					},
+					"Translation": {
+						"Text": "1 item ({0} selected)"
+					},
+					"Key": "AssetCountLabelSingularPlusSelection"
 				},
 				{
 					"Source": {
@@ -166,6 +157,15 @@
 						"Text": "; failed to save validation or mapping records"
 					},
 					"Key": "FailedToSaveValidationOrMappingRecords"
+				},
+				{
+					"Source": {
+						"Text": "A collection with this name already exists."
+					},
+					"Translation": {
+						"Text": "A collection with this name already exists."
+					},
+					"Key": "CollectionAlreadyExists"
 				},
 				{
 					"Source": {
@@ -259,12 +259,57 @@
 				},
 				{
 					"Source": {
+						"Text": "Advanced"
+					},
+					"Translation": {
+						"Text": "Advanced"
+					},
+					"Key": "FilterAdvancedSection"
+				},
+				{
+					"Source": {
+						"Text": "Always Expand Tooltips"
+					},
+					"Translation": {
+						"Text": "Always Expand Tooltips"
+					},
+					"Key": "ThumbnailTooltipExpanded"
+				},
+				{
+					"Source": {
 						"Text": "An explicit import target under /Game is required"
 					},
 					"Translation": {
 						"Text": "An explicit import target under /Game is required"
 					},
 					"Key": "AnExplicitImportTargetUnderGameIsRequired"
+				},
+				{
+					"Source": {
+						"Text": "Apply the current filter selection recursively, relevant to the current path"
+					},
+					"Translation": {
+						"Text": "Apply the current filter selection recursively, relevant to the current path"
+					},
+					"Key": "FilterRecursivelyToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Ascending"
+					},
+					"Translation": {
+						"Text": "Ascending"
+					},
+					"Key": "AscendingOrder"
+				},
+				{
+					"Source": {
+						"Text": "Asset Details"
+					},
+					"Translation": {
+						"Text": "Asset Details"
+					},
+					"Key": "AssetDetailsName"
 				},
 				{
 					"Source": {
@@ -295,6 +340,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Bind Existing Extracted Folder"
+					},
+					"Translation": {
+						"Text": "Bind Existing Extracted Folder"
+					},
+					"Key": "BindExistingExtractedFolder"
+				},
+				{
+					"Source": {
 						"Text": "Bind an existing extracted folder"
 					},
 					"Translation": {
@@ -304,48 +358,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Bind existing extracted folder"
-					},
-					"Translation": {
-						"Text": "Bind existing extracted folder"
-					},
-					"Key": "BindExistingExtractedFolder"
-				},
-				{
-					"Source": {
-						"Text": "Bind existing extracted folder — "
-					},
-					"Translation": {
-						"Text": "Bind existing extracted folder — "
-					},
-					"Key": "BindExistingExtractedFolder2"
-				},
-				{
-					"Source": {
-						"Text": "Bind existing extracted folder…"
-					},
-					"Translation": {
-						"Text": "Bind existing extracted folder…"
-					},
-					"Key": "BindExistingExtractedFolder3"
-				},
-				{
-					"Source": {
 						"Text": "Both static and skeletal main asset targets exist"
 					},
 					"Translation": {
 						"Text": "Both static and skeletal main asset targets exist"
 					},
 					"Key": "BothStaticAndSkeletalMainAssetTargetsExist"
-				},
-				{
-					"Source": {
-						"Text": "Browse "
-					},
-					"Translation": {
-						"Text": "Browse "
-					},
-					"Key": "Browse"
 				},
 				{
 					"Source": {
@@ -466,21 +484,21 @@
 				},
 				{
 					"Source": {
+						"Text": "Check for Updates"
+					},
+					"Translation": {
+						"Text": "Check for Updates"
+					},
+					"Key": "CheckForUpdates"
+				},
+				{
+					"Source": {
 						"Text": "Check for leftover assets"
 					},
 					"Translation": {
 						"Text": "Check for leftover assets"
 					},
 					"Key": "CheckForLeftoverAssets"
-				},
-				{
-					"Source": {
-						"Text": "Check for updates again"
-					},
-					"Translation": {
-						"Text": "Check for updates again"
-					},
-					"Key": "CheckForUpdatesAgain"
 				},
 				{
 					"Source": {
@@ -493,21 +511,57 @@
 				},
 				{
 					"Source": {
-						"Text": "Clear all filters"
+						"Text": "Click the + in the section header to create a collection."
 					},
 					"Translation": {
-						"Text": "Clear all filters"
+						"Text": "Click the + in the section header to create a collection."
 					},
-					"Key": "ClearAllFilters"
+					"Key": "CollectionsEmpty"
 				},
 				{
 					"Source": {
-						"Text": "Close"
+						"Text": "Collection Name"
 					},
 					"Translation": {
-						"Text": "Close"
+						"Text": "Collection Name"
 					},
-					"Key": "Close"
+					"Key": "CollectionName"
+				},
+				{
+					"Source": {
+						"Text": "Collections"
+					},
+					"Translation": {
+						"Text": "Collections"
+					},
+					"Key": "Collections"
+				},
+				{
+					"Source": {
+						"Text": "Collections: {0}"
+					},
+					"Translation": {
+						"Text": "Collections: {0}"
+					},
+					"Key": "CollectionsTooltipFormat"
+				},
+				{
+					"Source": {
+						"Text": "Column"
+					},
+					"Translation": {
+						"Text": "Column"
+					},
+					"Key": "ColumnViewOption"
+				},
+				{
+					"Source": {
+						"Text": "Common Filters"
+					},
+					"Translation": {
+						"Text": "Common Filters"
+					},
+					"Key": "FilterCommonSection"
 				},
 				{
 					"Source": {
@@ -592,12 +646,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Create a library (deferred)"
+						"Text": "Create a Library (Deferred)"
 					},
 					"Translation": {
-						"Text": "Create a library (deferred)"
+						"Text": "Create a Library (Deferred)"
 					},
 					"Key": "CreateALibraryDeferred"
+				},
+				{
+					"Source": {
+						"Text": "Create a collection."
+					},
+					"Translation": {
+						"Text": "Create a collection."
+					},
+					"Key": "NewCollection_Tooltip"
 				},
 				{
 					"Source": {
@@ -607,15 +670,6 @@
 						"Text": "Creating and saving assets"
 					},
 					"Key": "CreatingAndSavingAssets"
-				},
-				{
-					"Source": {
-						"Text": "Current source: "
-					},
-					"Translation": {
-						"Text": "Current source: "
-					},
-					"Key": "CurrentSource"
 				},
 				{
 					"Source": {
@@ -646,12 +700,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Delete"
+					},
+					"Translation": {
+						"Text": "Delete"
+					},
+					"Key": "Delete"
+				},
+				{
+					"Source": {
+						"Text": "Delete collection \"{0}\"?"
+					},
+					"Translation": {
+						"Text": "Delete collection \"{0}\"?"
+					},
+					"Key": "DeleteCollectionConfirm"
+				},
+				{
+					"Source": {
+						"Text": "Delete this collection."
+					},
+					"Translation": {
+						"Text": "Delete this collection."
+					},
+					"Key": "DeleteCollectionTooltip"
+				},
+				{
+					"Source": {
 						"Text": "Dependencies"
 					},
 					"Translation": {
 						"Text": "Dependencies"
 					},
 					"Key": "Dependencies"
+				},
+				{
+					"Source": {
+						"Text": "Descending"
+					},
+					"Translation": {
+						"Text": "Descending"
+					},
+					"Key": "DescendingOrder"
 				},
 				{
 					"Source": {
@@ -682,10 +772,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Download RE Asset libraries"
+						"Text": "Download RE Asset Libraries"
 					},
 					"Translation": {
-						"Text": "Download RE Asset libraries"
+						"Text": "Download RE Asset Libraries"
 					},
 					"Key": "DownloadREAssetLibraries"
 				},
@@ -736,6 +826,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Enter a collection name."
+					},
+					"Translation": {
+						"Text": "Enter a collection name."
+					},
+					"Key": "CollectionNameRequired"
+				},
+				{
+					"Source": {
 						"Text": "Entry key is missing or duplicated: "
 					},
 					"Translation": {
@@ -754,10 +853,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Extracted root folder"
+						"Text": "Extracted Root Folder"
 					},
 					"Translation": {
-						"Text": "Extracted root folder"
+						"Text": "Extracted Root Folder"
 					},
 					"Key": "ExtractedRootFolder"
 				},
@@ -778,6 +877,51 @@
 						"Text": "Favorites"
 					},
 					"Key": "Favorites"
+				},
+				{
+					"Source": {
+						"Text": "Favorites"
+					},
+					"Translation": {
+						"Text": "Favorites"
+					},
+					"Key": "ShowFavoriteOptions_NewStyle"
+				},
+				{
+					"Source": {
+						"Text": "Filter Display"
+					},
+					"Translation": {
+						"Text": "Filter Display"
+					},
+					"Key": "FilterDisplaySection"
+				},
+				{
+					"Source": {
+						"Text": "Filter Recursively"
+					},
+					"Translation": {
+						"Text": "Filter Recursively"
+					},
+					"Key": "FilterRecursively"
+				},
+				{
+					"Source": {
+						"Text": "Filter by Selection"
+					},
+					"Translation": {
+						"Text": "Filter by Selection"
+					},
+					"Key": "FilterBySelection"
+				},
+				{
+					"Source": {
+						"Text": "Filter the view by the type of the selected assets"
+					},
+					"Translation": {
+						"Text": "Filter the view by the type of the selected assets"
+					},
+					"Key": "FilterBySelectionToolTip"
 				},
 				{
 					"Source": {
@@ -844,10 +988,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Flat Import asks for a separate UE target folder.\n"
+						"Text": "Flat Import asks for a separate UE target folder.\n{0}"
 					},
 					"Translation": {
-						"Text": "Flat Import asks for a separate UE target folder.\n"
+						"Text": "Flat Import asks for a separate UE target folder.\n{0}"
 					},
 					"Key": "FlatImportAsksForASeparateUETargetFolder"
 				},
@@ -871,6 +1015,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Folders"
+					},
+					"Translation": {
+						"Text": "Folders"
+					},
+					"Key": "ShowFoldersOption_NewStyle"
+				},
+				{
+					"Source": {
 						"Text": "Found · "
 					},
 					"Translation": {
@@ -880,21 +1033,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Full setup and extraction (deferred)"
+						"Text": "Full Setup and Extraction (Deferred)"
 					},
 					"Translation": {
-						"Text": "Full setup and extraction (deferred)"
+						"Text": "Full Setup and Extraction (Deferred)"
 					},
 					"Key": "FullSetupAndExtractionDeferred"
-				},
-				{
-					"Source": {
-						"Text": "GET"
-					},
-					"Translation": {
-						"Text": "GET"
-					},
-					"Key": "GET"
 				},
 				{
 					"Source": {
@@ -925,6 +1069,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Get"
+					},
+					"Translation": {
+						"Text": "Get"
+					},
+					"Key": "GetSection"
+				},
+				{
+					"Source": {
+						"Text": "Grid"
+					},
+					"Translation": {
+						"Text": "Grid"
+					},
+					"Key": "TileViewOption"
+				},
+				{
+					"Source": {
 						"Text": "HTTP file streaming is unavailable"
 					},
 					"Translation": {
@@ -940,6 +1102,15 @@
 						"Text": "Hold"
 					},
 					"Key": "Hold"
+				},
+				{
+					"Source": {
+						"Text": "Horizontal"
+					},
+					"Translation": {
+						"Text": "Horizontal"
+					},
+					"Key": "FilterListHorizontalLayout"
 				},
 				{
 					"Source": {
@@ -961,6 +1132,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Options"
+					},
+					"Translation": {
+						"Text": "Import Options"
+					},
+					"Key": "ImportOptionsHeading"
+				},
+				{
+					"Source": {
 						"Text": "Import and place at the current level origin"
 					},
 					"Translation": {
@@ -979,15 +1159,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Import options"
-					},
-					"Translation": {
-						"Text": "Import options"
-					},
-					"Key": "ImportOptions"
-				},
-				{
-					"Source": {
 						"Text": "Import standalone MDF through its associated MESH"
 					},
 					"Translation": {
@@ -997,10 +1168,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Import to "
+						"Text": "Import to {0}"
 					},
 					"Translation": {
-						"Text": "Import to "
+						"Text": "Import to {0}"
 					},
 					"Key": "ImportTo"
 				},
@@ -1033,12 +1204,39 @@
 				},
 				{
 					"Source": {
-						"Text": "Include subcategories"
+						"Text": "Include asset type names in search criteria? (e.g. mesh, mdf2, tex)"
 					},
 					"Translation": {
-						"Text": "Include subcategories"
+						"Text": "Include asset type names in search criteria? (e.g. mesh, mdf2, tex)"
 					},
-					"Key": "IncludeSubcategories"
+					"Key": "IncludeAssetTypeOptionTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Include category and tag names in search criteria?"
+					},
+					"Translation": {
+						"Text": "Include category and tag names in search criteria?"
+					},
+					"Key": "IncludeCategoryTagOptionTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Include source paths in search criteria?"
+					},
+					"Translation": {
+						"Text": "Include source paths in search criteria?"
+					},
+					"Key": "IncludeSourcePathOptionTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Install Local Library Package"
+					},
+					"Translation": {
+						"Text": "Install Local Library Package"
+					},
+					"Key": "InstallLocalLibraryPackage"
 				},
 				{
 					"Source": {
@@ -1048,15 +1246,6 @@
 						"Text": "Install an existing RE asset library"
 					},
 					"Key": "InstallAnExistingREAssetLibrary"
-				},
-				{
-					"Source": {
-						"Text": "Install local library package"
-					},
-					"Translation": {
-						"Text": "Install local library package"
-					},
-					"Key": "InstallLocalLibraryPackage"
 				},
 				{
 					"Source": {
@@ -1078,21 +1267,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Installed · No known updates"
+						"Text": "Installed"
 					},
 					"Translation": {
-						"Text": "Installed · No known updates"
+						"Text": "Installed"
 					},
-					"Key": "InstalledNoKnownUpdates"
+					"Key": "Installed"
 				},
 				{
 					"Source": {
-						"Text": "Installed · Update available"
+						"Text": "Installed Libraries"
 					},
 					"Translation": {
-						"Text": "Installed · Update available"
+						"Text": "Installed Libraries"
 					},
-					"Key": "InstalledUpdateAvailable"
+					"Key": "InstalledLibrariesHeading"
 				},
 				{
 					"Source": {
@@ -1258,6 +1447,15 @@
 				},
 				{
 					"Source": {
+						"Text": "List"
+					},
+					"Translation": {
+						"Text": "List"
+					},
+					"Key": "ListViewOption"
+				},
+				{
+					"Source": {
 						"Text": "Local source available"
 					},
 					"Translation": {
@@ -1276,19 +1474,46 @@
 				},
 				{
 					"Source": {
-						"Text": "MDF is missing a material used by the mesh: "
+						"Text": "MDF is missing a material used by the mesh: {0}"
 					},
 					"Translation": {
-						"Text": "MDF is missing a material used by the mesh: "
+						"Text": "MDF is missing a material used by the mesh: {0}"
 					},
 					"Key": "MDFIsMissingAMaterialUsedByTheMesh"
 				},
 				{
 					"Source": {
-						"Text": "Material effect not reproduced in the first pass: "
+						"Text": "Manage"
 					},
 					"Translation": {
-						"Text": "Material effect not reproduced in the first pass: "
+						"Text": "Manage"
+					},
+					"Key": "FilterManageSection"
+				},
+				{
+					"Source": {
+						"Text": "Manage Collections"
+					},
+					"Translation": {
+						"Text": "Manage Collections"
+					},
+					"Key": "ManageCollections"
+				},
+				{
+					"Source": {
+						"Text": "Manage the collections that the selected items belong to."
+					},
+					"Translation": {
+						"Text": "Manage the collections that the selected items belong to."
+					},
+					"Key": "ManageCollectionsTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Material effect not reproduced in the first pass: {0}"
+					},
+					"Translation": {
+						"Text": "Material effect not reproduced in the first pass: {0}"
 					},
 					"Key": "MaterialEffectNotReproducedInTheFirstPass"
 				},
@@ -1321,6 +1546,42 @@
 				},
 				{
 					"Source": {
+						"Text": "Name"
+					},
+					"Translation": {
+						"Text": "Name"
+					},
+					"Key": "ColumnName"
+				},
+				{
+					"Source": {
+						"Text": "Name"
+					},
+					"Translation": {
+						"Text": "Name"
+					},
+					"Key": "SortByOptionLabel_Name"
+				},
+				{
+					"Source": {
+						"Text": "New Collection"
+					},
+					"Translation": {
+						"Text": "New Collection"
+					},
+					"Key": "NewCollectionTitle"
+				},
+				{
+					"Source": {
+						"Text": "New Collection…"
+					},
+					"Translation": {
+						"Text": "New Collection…"
+					},
+					"Key": "NewCollection"
+				},
+				{
+					"Source": {
 						"Text": "New assets could not be cleaned up"
 					},
 					"Translation": {
@@ -1330,12 +1591,30 @@
 				},
 				{
 					"Source": {
+						"Text": "No Libraries Installed"
+					},
+					"Translation": {
+						"Text": "No Libraries Installed"
+					},
+					"Key": "NoLibrariesInstalled"
+				},
+				{
+					"Source": {
 						"Text": "No asset libraries configured"
 					},
 					"Translation": {
 						"Text": "No asset libraries configured"
 					},
 					"Key": "NoAssetLibrariesConfigured"
+				},
+				{
+					"Source": {
+						"Text": "No collections found."
+					},
+					"Translation": {
+						"Text": "No collections found."
+					},
+					"Key": "NoCollectionsFound"
 				},
 				{
 					"Source": {
@@ -1354,15 +1633,6 @@
 						"Text": "No extracted folder bound"
 					},
 					"Key": "NoExtractedFolderBound"
-				},
-				{
-					"Source": {
-						"Text": "No extracted folder bound yet"
-					},
-					"Translation": {
-						"Text": "No extracted folder bound yet"
-					},
-					"Key": "NoExtractedFolderBoundYet"
 				},
 				{
 					"Source": {
@@ -1456,19 +1726,19 @@
 				},
 				{
 					"Source": {
-						"Text": "Original-path Import → "
+						"Text": "Original-path Import → {0}"
 					},
 					"Translation": {
-						"Text": "Original-path Import → "
+						"Text": "Original-path Import → {0}"
 					},
 					"Key": "OriginalPathImport"
 				},
 				{
 					"Source": {
-						"Text": "Original-path import root: "
+						"Text": "Original-path import root: {0}\n{1}"
 					},
 					"Translation": {
-						"Text": "Original-path import root: "
+						"Text": "Original-path import root: {0}\n{1}"
 					},
 					"Key": "OriginalPathImportRoot"
 				},
@@ -1510,10 +1780,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Override · Replace matching assets"
+						"Text": "Override · Replace Matching Assets"
 					},
 					"Translation": {
-						"Text": "Override · Replace matching assets"
+						"Text": "Override · Replace Matching Assets"
 					},
 					"Key": "OverrideReplaceMatchingAssets"
 				},
@@ -1525,6 +1795,15 @@
 						"Text": "Parsing and import are not supported for this type"
 					},
 					"Key": "ParsingAndImportAreNotSupportedForThisType"
+				},
+				{
+					"Source": {
+						"Text": "Path"
+					},
+					"Translation": {
+						"Text": "Path"
+					},
+					"Key": "ColumnPath"
 				},
 				{
 					"Source": {
@@ -1582,12 +1861,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Provide a binding ID, library, DD2 / stm, absolute extracted folder and import root under /Game"
+						"Text": "Provide a binding ID, library, game, platform, absolute extracted folder and import root under /Game"
 					},
 					"Translation": {
-						"Text": "Provide a binding ID, library, DD2 / stm, absolute extracted folder and import root under /Game"
+						"Text": "Provide a binding ID, library, game, platform, absolute extracted folder and import root under /Game"
 					},
-					"Key": "ProvideABindingIDLibraryDD2StmAbsoluteExtracted"
+					"Key": "ProvideABindingIDLibraryGamePlatformAbsoluteExtracted"
 				},
 				{
 					"Source": {
@@ -1681,12 +1960,57 @@
 				},
 				{
 					"Source": {
+						"Text": "Remove From {0}"
+					},
+					"Translation": {
+						"Text": "Remove From {0}"
+					},
+					"Key": "RemoveFromCollectionFmt"
+				},
+				{
+					"Source": {
 						"Text": "Remove from Favorites"
 					},
 					"Translation": {
 						"Text": "Remove from Favorites"
 					},
 					"Key": "RemoveFromFavorites"
+				},
+				{
+					"Source": {
+						"Text": "Removes the selected items from the current collection."
+					},
+					"Translation": {
+						"Text": "Removes the selected items from the current collection."
+					},
+					"Key": "RemoveFromCollectionTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Rename Collection"
+					},
+					"Translation": {
+						"Text": "Rename Collection"
+					},
+					"Key": "RenameCollection"
+				},
+				{
+					"Source": {
+						"Text": "Rename this collection."
+					},
+					"Translation": {
+						"Text": "Rename this collection."
+					},
+					"Key": "RenameCollectionTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Rename…"
+					},
+					"Translation": {
+						"Text": "Rename…"
+					},
+					"Key": "Rename"
 				},
 				{
 					"Source": {
@@ -1723,6 +2047,24 @@
 						"Text": "Required · "
 					},
 					"Key": "Required"
+				},
+				{
+					"Source": {
+						"Text": "Reset Filters"
+					},
+					"Translation": {
+						"Text": "Reset Filters"
+					},
+					"Key": "ResetFilters"
+				},
+				{
+					"Source": {
+						"Text": "Resets the current filter selection"
+					},
+					"Translation": {
+						"Text": "Resets the current filter selection"
+					},
+					"Key": "ResetFiltersToolTip"
 				},
 				{
 					"Source": {
@@ -1825,12 +2167,39 @@
 				},
 				{
 					"Source": {
-						"Text": "Save binding"
+						"Text": "Search"
 					},
 					"Translation": {
-						"Text": "Save binding"
+						"Text": "Search"
 					},
-					"Key": "SaveBinding"
+					"Key": "SearchHeading"
+				},
+				{
+					"Source": {
+						"Text": "Search Asset Type Names"
+					},
+					"Translation": {
+						"Text": "Search Asset Type Names"
+					},
+					"Key": "IncludeAssetTypeOption"
+				},
+				{
+					"Source": {
+						"Text": "Search Category and Tag Names"
+					},
+					"Translation": {
+						"Text": "Search Category and Tag Names"
+					},
+					"Key": "IncludeCategoryTagOption"
+				},
+				{
+					"Source": {
+						"Text": "Search Collections"
+					},
+					"Translation": {
+						"Text": "Search Collections"
+					},
+					"Key": "SearchCollections"
 				},
 				{
 					"Source": {
@@ -1849,6 +2218,15 @@
 						"Text": "Search Paths"
 					},
 					"Key": "SearchPaths"
+				},
+				{
+					"Source": {
+						"Text": "Search Source Paths"
+					},
+					"Translation": {
+						"Text": "Search Source Paths"
+					},
+					"Key": "IncludeSourcePathOption"
 				},
 				{
 					"Source": {
@@ -1879,12 +2257,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Select a library"
+						"Text": "Select a game"
 					},
 					"Translation": {
-						"Text": "Select a library"
+						"Text": "Select a game"
 					},
-					"Key": "SelectALibrary"
+					"Key": "SelectAGame"
 				},
 				{
 					"Source": {
@@ -1960,6 +2338,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select assets of a single type to filter by selection"
+					},
+					"Translation": {
+						"Text": "Select assets of a single type to filter by selection"
+					},
+					"Key": "FilterBySelectionNeedsOneType"
+				},
+				{
+					"Source": {
 						"Text": "Select the associated MESH"
 					},
 					"Translation": {
@@ -1987,6 +2374,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Show"
+					},
+					"Translation": {
+						"Text": "Show"
+					},
+					"Key": "ShowHeading"
+				},
+				{
+					"Source": {
+						"Text": "Show folders in the view as well as assets?"
+					},
+					"Translation": {
+						"Text": "Show folders in the view as well as assets?"
+					},
+					"Key": "ShowFoldersOptionToolTip"
+				},
+				{
+					"Source": {
 						"Text": "Show in Browser"
 					},
 					"Translation": {
@@ -1996,12 +2401,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Sizes reported by the library publisher. RE2UE keeps the compressed package; unpacked size is not its actual disk usage and does not include extracted game files."
+						"Text": "Show or hide favorite folders"
 					},
 					"Translation": {
-						"Text": "Sizes reported by the library publisher. RE2UE keeps the compressed package; unpacked size is not its actual disk usage and does not include extracted game files."
+						"Text": "Show or hide favorite folders"
 					},
-					"Key": "LibrarySizeExplanation"
+					"Key": "ShowFavoriteOptionsToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Show or hide the sources panel"
+					},
+					"Translation": {
+						"Text": "Show or hide the sources panel"
+					},
+					"Key": "ToggleSourcesView_Tooltip"
 				},
 				{
 					"Source": {
@@ -2032,21 +2446,66 @@
 				},
 				{
 					"Source": {
-						"Text": "Sort"
+						"Text": "Sort By"
 					},
 					"Translation": {
-						"Text": "Sort"
+						"Text": "Sort By"
 					},
-					"Key": "Sort"
+					"Key": "SortByHeading"
 				},
 				{
 					"Source": {
-						"Text": "Source"
+						"Text": "Sort Type"
 					},
 					"Translation": {
-						"Text": "Source"
+						"Text": "Sort Type"
 					},
-					"Key": "Source"
+					"Key": "SortTypeHeading"
+				},
+				{
+					"Source": {
+						"Text": "Sort the items in Ascending order"
+					},
+					"Translation": {
+						"Text": "Sort the items in Ascending order"
+					},
+					"Key": "AscendingOrderToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Sort the items in Descending order"
+					},
+					"Translation": {
+						"Text": "Sort the items in Descending order"
+					},
+					"Key": "DescendingOrderToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Sorting options for the current asset view."
+					},
+					"Translation": {
+						"Text": "Sorting options for the current asset view."
+					},
+					"Key": "SortToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Sorts the items by {0}"
+					},
+					"Translation": {
+						"Text": "Sorts the items by {0}"
+					},
+					"Key": "SortByOptionToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Source Path"
+					},
+					"Translation": {
+						"Text": "Source Path"
+					},
+					"Key": "SortByOptionLabel_SourcePath"
 				},
 				{
 					"Source": {
@@ -2077,30 +2536,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Source path ascending"
-					},
-					"Translation": {
-						"Text": "Source path ascending"
-					},
-					"Key": "SourcePathAscending"
-				},
-				{
-					"Source": {
-						"Text": "Source path descending"
-					},
-					"Translation": {
-						"Text": "Source path descending"
-					},
-					"Key": "SourcePathDescending"
-				},
-				{
-					"Source": {
 						"Text": "Source unknown; run Validate"
 					},
 					"Translation": {
 						"Text": "Source unknown; run Validate"
 					},
 					"Key": "SourceUnknownRunValidate"
+				},
+				{
+					"Source": {
+						"Text": "Sources Panel"
+					},
+					"Translation": {
+						"Text": "Sources Panel"
+					},
+					"Key": "ToggleSourcesView_NewStyle"
 				},
 				{
 					"Source": {
@@ -2131,12 +2581,39 @@
 				},
 				{
 					"Source": {
+						"Text": "Steam (stm)"
+					},
+					"Translation": {
+						"Text": "Steam (stm)"
+					},
+					"Key": "SteamStm"
+				},
+				{
+					"Source": {
 						"Text": "Streaming and base texture dimensions or formats do not match"
 					},
 					"Translation": {
 						"Text": "Streaming and base texture dimensions or formats do not match"
 					},
 					"Key": "StreamingAndBaseTextureDimensionsOrFormatsDoNot"
+				},
+				{
+					"Source": {
+						"Text": "Swap to a Horizontal layout for the filter bar"
+					},
+					"Translation": {
+						"Text": "Swap to a Horizontal layout for the filter bar"
+					},
+					"Key": "FilterListHorizontalLayoutToolTip"
+				},
+				{
+					"Source": {
+						"Text": "Swap to a vertical layout for the filter bar"
+					},
+					"Translation": {
+						"Text": "Swap to a vertical layout for the filter bar"
+					},
+					"Key": "FilterListVerticalLayoutToolTip"
 				},
 				{
 					"Source": {
@@ -2293,6 +2770,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Thumbnails"
+					},
+					"Translation": {
+						"Text": "Thumbnails"
+					},
+					"Key": "ThumbnailsHeading"
+				},
+				{
+					"Source": {
 						"Text": "Tiny"
 					},
 					"Translation": {
@@ -2302,12 +2788,21 @@
 				},
 				{
 					"Source": {
+						"Text": "Toggle Asset and Folder tooltip expansion default state"
+					},
+					"Translation": {
+						"Text": "Toggle Asset and Folder tooltip expansion default state"
+					},
+					"Key": "ThumbnailTooltipExpandedTooltip"
+				},
+				{
+					"Source": {
 						"Text": "Type"
 					},
 					"Translation": {
 						"Text": "Type"
 					},
-					"Key": "Type"
+					"Key": "ColumnType"
 				},
 				{
 					"Source": {
@@ -2317,6 +2812,15 @@
 						"Text": "Type not recorded"
 					},
 					"Key": "TypeNotRecorded"
+				},
+				{
+					"Source": {
+						"Text": "UE Import Target…"
+					},
+					"Translation": {
+						"Text": "UE Import Target…"
+					},
+					"Key": "UEImportTarget"
 				},
 				{
 					"Source": {
@@ -2338,15 +2842,6 @@
 				},
 				{
 					"Source": {
-						"Text": "UE import target…"
-					},
-					"Translation": {
-						"Text": "UE import target…"
-					},
-					"Key": "UEImportTarget"
-				},
-				{
-					"Source": {
 						"Text": "Unknown"
 					},
 					"Translation": {
@@ -2365,10 +2860,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Unsupported base shading semantics: "
+						"Text": "Unsupported base shading semantics: {0}"
 					},
 					"Translation": {
-						"Text": "Unsupported base shading semantics: "
+						"Text": "Unsupported base shading semantics: {0}"
 					},
 					"Key": "UnsupportedBaseShadingSemantics"
 				},
@@ -2380,6 +2875,15 @@
 						"Text": "Update"
 					},
 					"Key": "Update"
+				},
+				{
+					"Source": {
+						"Text": "Update available"
+					},
+					"Translation": {
+						"Text": "Update available"
+					},
+					"Key": "UpdateAvailable"
 				},
 				{
 					"Source": {
@@ -2410,6 +2914,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Use Add → Bind Existing Extracted Folder to bind an extracted folder; choose the UE import target in Settings → Import Options"
+					},
+					"Translation": {
+						"Text": "Use Add → Bind Existing Extracted Folder to bind an extracted folder; choose the UE import target in Settings → Import Options"
+					},
+					"Key": "UseAddBindExistingExtractedFolder"
+				},
+				{
+					"Source": {
 						"Text": "Use original-path import or select a different target"
 					},
 					"Translation": {
@@ -2425,15 +2938,6 @@
 						"Text": "Use original-path mode or separate target folders"
 					},
 					"Key": "UseOriginalPathModeOrSeparateTargetFolders"
-				},
-				{
-					"Source": {
-						"Text": "Use the bottom-right library menu → Source to bind an extracted folder; choose the UE import target in Settings → Import options"
-					},
-					"Translation": {
-						"Text": "Use the bottom-right library menu → Source to bind an extracted folder; choose the UE import target in Settings → Import options"
-					},
-					"Key": "UseTheBottomRightLibraryMenuSourceToBind"
 				},
 				{
 					"Source": {
@@ -2536,12 +3040,48 @@
 				},
 				{
 					"Source": {
-						"Text": "View and search"
+						"Text": "Vertical"
 					},
 					"Translation": {
-						"Text": "View and search"
+						"Text": "Vertical"
 					},
-					"Key": "ViewAndSearch"
+					"Key": "FilterListVerticalLayout"
+				},
+				{
+					"Source": {
+						"Text": "View Type"
+					},
+					"Translation": {
+						"Text": "View Type"
+					},
+					"Key": "ViewTypeHeading"
+				},
+				{
+					"Source": {
+						"Text": "View assets as tiles in a grid."
+					},
+					"Translation": {
+						"Text": "View assets as tiles in a grid."
+					},
+					"Key": "TileViewOptionToolTip"
+				},
+				{
+					"Source": {
+						"Text": "View assets in a list with columns of details."
+					},
+					"Translation": {
+						"Text": "View assets in a list with columns of details."
+					},
+					"Key": "ColumnViewOptionToolTip"
+				},
+				{
+					"Source": {
+						"Text": "View assets in a list with thumbnails."
+					},
+					"Translation": {
+						"Text": "View assets in a list with thumbnails."
+					},
+					"Key": "ListViewOptionToolTip"
 				},
 				{
 					"Source": {
@@ -2599,6 +3139,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0}   {1}"
+					},
+					"Translation": {
+						"Text": "{0}   {1}"
+					},
+					"Key": "AssetCountWithStatus"
+				},
+				{
+					"Source": {
 						"Text": "{0} RE assets"
 					},
 					"Translation": {
@@ -2617,12 +3166,30 @@
 				},
 				{
 					"Source": {
-						"Text": "{0} items · {1} selected   {2}"
+						"Text": "{0} is missing BaseDielectricMap or a supported normal slot"
 					},
 					"Translation": {
-						"Text": "{0} items · {1} selected   {2}"
+						"Text": "{0} is missing BaseDielectricMap or a supported normal slot"
 					},
-					"Key": "ItemCountSummary"
+					"Key": "IsMissingBaseDielectricMapOrASupportedNormalSlot"
+				},
+				{
+					"Source": {
+						"Text": "{0} items"
+					},
+					"Translation": {
+						"Text": "{0} items"
+					},
+					"Key": "AssetCountLabelPlural"
+				},
+				{
+					"Source": {
+						"Text": "{0} items ({1} selected)"
+					},
+					"Translation": {
+						"Text": "{0} items ({1} selected)"
+					},
+					"Key": "AssetCountLabelPluralPlusSelection"
 				},
 				{
 					"Source": {
@@ -2650,6 +3217,24 @@
 						"Text": "{0} · {1} browsable entries · loaded in {2} s{3}"
 					},
 					"Key": "LibraryLoadSummary"
+				},
+				{
+					"Source": {
+						"Text": "{0}:"
+					},
+					"Translation": {
+						"Text": "{0}:"
+					},
+					"Key": "TooltipEntryFormat"
+				},
+				{
+					"Source": {
+						"Text": "{0}: not reproduced in the first pass: {1}"
+					},
+					"Translation": {
+						"Text": "{0}: not reproduced in the first pass: {1}"
+					},
+					"Key": "NotReproducedInTheFirstPass"
 				}
 			]
 		}

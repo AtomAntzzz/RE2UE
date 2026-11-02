@@ -3,22 +3,60 @@
 #include "RE2UETypes.generated.h"
 
 UENUM(BlueprintType)
-enum class ERESourceState : uint8 { Unknown, Unconfigured, Available, Missing };
+enum class ERESourceState : uint8
+{
+	Unknown,
+	Unconfigured,
+	Available,
+	Missing
+};
 
 UENUM(BlueprintType)
-enum class ERECheckState : uint8 { Unchecked, Passed, Warning, Blocked, Unsupported };
+enum class ERECheckState : uint8
+{
+	Unchecked,
+	Passed,
+	Warning,
+	Blocked,
+	Unsupported
+};
 
 UENUM(BlueprintType)
-enum class EREImportMode : uint8 { OriginalPath, Flat };
+enum class EREImportMode : uint8
+{
+	OriginalPath,
+	Flat
+};
 
 UENUM(BlueprintType)
-enum class ERETaskState : uint8 { Preparing, Running, Completed, Cancelled, InvalidRequest };
+enum class ERETaskState : uint8
+{
+	Preparing,
+	Running,
+	Completed,
+	Cancelled,
+	InvalidRequest
+};
 
 UENUM(BlueprintType)
-enum class EREItemOutcome : uint8 { Pending, Validated, Imported, Skipped, Failed, Cancelled };
+enum class EREItemOutcome : uint8
+{
+	Pending,
+	Validated,
+	Imported,
+	Skipped,
+	Failed,
+	Cancelled
+};
 
 UENUM(BlueprintType)
-enum class EREMappingState : uint8 { Valid, Missing, WrongType, Unrecorded };
+enum class EREMappingState : uint8
+{
+	Valid,
+	Missing,
+	WrongType,
+	Unrecorded
+};
 
 USTRUCT(BlueprintType)
 struct RE2UEEDITOR_API FREImportSource

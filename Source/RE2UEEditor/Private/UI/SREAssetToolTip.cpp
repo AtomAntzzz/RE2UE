@@ -2,6 +2,8 @@
 #include "SREAssetBrowser.h"
 #include "SDocumentationToolTip.h"
 #include "Settings/ContentBrowserSettings.h"
+#include "Styling/AppStyle.h"
+#include "Styling/StyleColors.h"
 #include "RE2UESubsystem.h"
 #include "Editor.h"
 #include "Widgets/Images/SImage.h"
@@ -9,13 +11,14 @@
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SSeparator.h"
-#include "Widgets/Layout/SScrollBox.h"
 
 void SREAssetToolTip::Construct(const FArguments& Args)
 {
 	Browser = Args._Browser;
 	Key = Args._Key;
-	SToolTip::Construct(SToolTip::FArguments().TextMargin(FMargin(1, -3)).BorderImage(FAppStyle::GetBrush(TEXT("AssetThumbnail.Tooltip.Border"))));
+	SToolTip::Construct(SToolTip::FArguments()
+	        .TextMargin(FMargin(1, -3))
+	        .BorderImage(FAppStyle::GetBrush(TEXT("AssetThumbnail.Tooltip.Border"))));
 }
 
 bool SREAssetToolTip::IsEmpty() const
@@ -35,6 +38,7 @@ bool SREAssetToolTip::IsInteractive() const
 	return !IsEmpty() && Content && !GetDefault<UContentBrowserSettings>()->GetAlwaysExpandTooltips() && Content->IsInteractive();
 }
 
+// clang-format off
 void SREAssetToolTip::OnOpening()
 {
 	if (IsEmpty()) return;
@@ -46,6 +50,8 @@ void SREAssetToolTip::OnOpening()
 	const auto Binding = Service->GetBinding(Host->BindingId);
 	const auto Mappings = Service->GetMappingDetails(Key);
 	const auto Presentation = Host->EntryPresentation(Key);
+	const TArray<FString> AssetCollections = Host->GetAssetCollections(Key);
+	const FString CollectionNames = FString::Join(AssetCollections, TEXT(", "));
 	const FString MappingLabels[] = {NSLOCTEXT("RE2UE", "Valid", "Valid").ToString(),NSLOCTEXT("RE2UE", "TargetMissing", "Target missing").ToString(),NSLOCTEXT("RE2UE", "WrongType", "Wrong type").ToString(),NSLOCTEXT("RE2UE", "TypeNotRecorded", "Type not recorded").ToString()};
 	FString SourcePath, Error;
 	if (!Library.SourcePath(Entry, Binding.Root, Binding.Platform, SourcePath, Error)) SourcePath = NSLOCTEXT("RE2UE", "NotConfiguredOrUndetermined", "Not configured or undetermined").ToString();
@@ -79,28 +85,41 @@ void SREAssetToolTip::OnOpening()
 			int32 Problems = 0;
 			for (const auto& Mapping : Mappings) Problems += Mapping.bNeedsRecheck || Mapping.State == EREMappingState::Missing || Mapping.State == EREMappingState::WrongType;
 			Box->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[SNew(STextBlock).Text(FText::Format(NSLOCTEXT("RE2UE", "ImportLocationCount", "{0} import locations · {1} problems"), Mappings.Num(), Problems))];
-			Box->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[SNew(SSeparator).Thickness(1).ColorAndOpacity(FLinearColor(FColor::FromHex(TEXT("484848FF")))).SeparatorImage(FAppStyle::GetBrush(TEXT("WhiteBrush")))];
-		}
-		if (bExtended)
-		{
-			auto Field = [&](const FString& Label, const FString& Value)
+			if (!AssetCollections.IsEmpty())
 			{
 				Box->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[SNew(SHorizontalBox)
 				+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)
 				[
 					SNew(SBox).WidthOverride(16).HeightOverride(16)
 					[
-						SNew(SImage).Image(FAppStyle::GetBrush(TEXT("ContentBrowser.ColumnViewAssetIcon")))
+						SNew(SImage).Image(FAppStyle::GetBrush(TEXT("ContentBrowser.Sources.Collections")))
 					]
-				]
-				+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)
-				[
-					SNew(STextBlock).Text(FText::FromString(Label))
 				]
 				+ SHorizontalBox::Slot().FillWidth(1)
 				[
-					SNew(STextBlock).Text(FText::FromString(Value)).ColorAndOpacity(FLinearColor::White).WrapTextAt(700)
+					SNew(STextBlock).Text(FText::Format(NSLOCTEXT("RE2UE", "CollectionsTooltipFormat", "Collections: {0}"), FText::FromString(CollectionNames))).WrapTextAt(700)
 				]];
+			}
+			Box->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[SNew(SSeparator).Thickness(1).ColorAndOpacity(FLinearColor(FColor::FromHex(TEXT("484848FF")))).SeparatorImage(FAppStyle::GetBrush(TEXT("WhiteBrush")))];
+		}
+		if (bExtended)
+		{
+			// Mirror SAssetThumbnail::AddToExtendedToolTipInfoBox. The native
+			// extra-info rows are text only; their optional icon slot is collapsed.
+			auto Field = [&](const FString& Label, const FString& Value)
+			{
+				Box->AddSlot().AutoHeight().Padding(0.f, 0.f, 0.f, 6.f)
+					[
+						SNew(SHorizontalBox)
+						+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 0.f, 4.f, 0.f)
+						[
+							SNew(STextBlock).Text(FText::Format(NSLOCTEXT("RE2UE", "TooltipEntryFormat", "{0}:"), FText::FromString(Label)))
+						]
+						+ SHorizontalBox::Slot().AutoWidth()
+						[
+							SNew(STextBlock).Text(FText::FromString(Value)).ColorAndOpacity(FStyleColors::White).WrapTextAt(700.f)
+						]
+					];
 			};
 			Field(NSLOCTEXT("RE2UE", "Category", "Category").ToString(), Entry.Category.IsEmpty() ? NSLOCTEXT("RE2UE", "LibraryRoot", "Library root").ToString() : Entry.Category);
 			Field(NSLOCTEXT("RE2UE", "Tags", "Tags").ToString(), Entry.Tags.IsEmpty() ? NSLOCTEXT("RE2UE", "None", "None").ToString() : Entry.Tags);
@@ -121,13 +140,16 @@ void SREAssetToolTip::OnOpening()
 				Field(Mapping.Mode.IsEmpty() ? NSLOCTEXT("RE2UE", "ModeNotRecorded", "Mode not recorded").ToString() : Mapping.Mode, Mapping.Target + TEXT("\n") + MappingLabels[int32(Mapping.State)] + (Mapping.bNeedsRecheck ? NSLOCTEXT("RE2UE", "ReimportRequired", " · Reimport required").ToString() : TEXT("")));
 				Field(NSLOCTEXT("RE2UE", "SourceAtImport", "Source at import").ToString(), Mapping.Source.Root.IsEmpty() ? NSLOCTEXT("RE2UE", "NotRecorded", "Not recorded").ToString() : Mapping.Source.Game + TEXT(" · ") + Mapping.Source.LibraryRevision + TEXT("\n") + Mapping.Source.SourcePath);
 			}
-			return SNew(SBox).MaxDesiredWidth(700).MaxDesiredHeight(500)
+			if (!AssetCollections.IsEmpty())
+			{
+				Box->AddSlot().AutoHeight().Padding(0.f, 0.f, 0.f, 6.f)[SNew(SSeparator).Thickness(1).ColorAndOpacity(FLinearColor(FColor::FromHex(TEXT("484848FF")))).SeparatorImage(FAppStyle::GetBrush(TEXT("WhiteBrush")))];
+				Field(NSLOCTEXT("RE2UE", "Collections", "Collections").ToString(), CollectionNames);
+			}
+			// Match the native extended-tooltip inset. The simple content is already
+			// padded by SDocumentationToolTip, so the top inset is negative.
+			return SNew(SBox).Padding(FMargin(9.f, -9.f, 10.f, 6.f))
 				[
-					SNew(SScrollBox)
-					+ SScrollBox::Slot()
-					[
-						Box
-					]
+					Box
 				];
 		}
 		return Box;
@@ -159,3 +181,4 @@ void SREAssetToolTip::OnOpening()
 		];
 	SetContentWidget(Content.ToSharedRef());
 }
+// clang-format on
