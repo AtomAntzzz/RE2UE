@@ -13,6 +13,7 @@ public class RE2UEEditor : ModuleRules
 			"FileUtilities", "ImageCore", "TextureFormat", "TextureFormatOodle", "RenderCore", "RHI",
 			"MeshDescription", "StaticMeshDescription", "SkeletalMeshDescription", "MeshBuilder", "AnimationCore"
 		});
-		AddEngineThirdPartyPrivateStaticDependencies(Target, "FreeImage");
+		PrivateIncludePaths.Add(System.IO.Path.Combine(ModuleDirectory, "../ThirdParty/zstd"));
+		AddEngineThirdPartyPrivateStaticDependencies(Target, "FreeImage", "zlib", "OpenSSL");
 	}
 }

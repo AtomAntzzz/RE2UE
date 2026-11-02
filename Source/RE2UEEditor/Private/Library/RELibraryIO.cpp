@@ -2,7 +2,9 @@
 #include "FileUtilities/ZipArchiveReader.h"
 #include "HAL/PlatformFileManager.h"
 THIRD_PARTY_INCLUDES_START
+#include "Windows/AllowWindowsPlatformTypes.h"
 #include "FreeImage.h"
+#include "Windows/HideWindowsPlatformTypes.h"
 THIRD_PARTY_INCLUDES_END
 
 bool RE2UE::ReadArchiveFile(const FString& Path, const FString& Member, TArray<uint8>& Data, FString& Error)
