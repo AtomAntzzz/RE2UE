@@ -144,6 +144,22 @@ bool URE2UESubsystem::SetBinding(const FRESourceBinding& Binding, FString& Error
 	}
 	FString Json;
 	FRESourceBinding Machine = Binding;
+	if (!Machine.GameExecutable.IsEmpty())
+	{
+		if (FPaths::IsRelative(Machine.GameExecutable) || !FPaths::GetExtension(Machine.GameExecutable).Equals(TEXT("exe"), ESearchCase::IgnoreCase) ||
+		    !IFileManager::Get().FileExists(*Machine.GameExecutable))
+		{
+			Error = NSLOCTEXT("RE2UE", "InvalidGameExecutable", "Select an existing game EXE, or leave it empty to use an already extracted folder.").ToString();
+			return false;
+		}
+		Machine.ExecutableSize = IFileManager::Get().FileSize(*Machine.GameExecutable);
+		Machine.ExecutableTimestamp = IFileManager::Get().GetTimeStamp(*Machine.GameExecutable).GetTicks();
+	}
+	else
+	{
+		Machine.ExecutableSize = 0;
+		Machine.ExecutableTimestamp = 0;
+	}
 	Machine.ImportRoot.Reset();
 	FJsonObjectConverter::UStructToJsonObjectString(Machine, Json, 0, 0, 0, nullptr, false);
 	IFileManager::Get().MakeDirectory(*FPaths::GetPath(MachineConfig()), true);

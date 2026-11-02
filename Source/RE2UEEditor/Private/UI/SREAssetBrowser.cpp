@@ -37,6 +37,8 @@
 #include "Integration/REContentBrowserDrop.h"
 #include "Import/REAssetBuilder.h"
 #include "SRELibraryInstaller.h"
+#include "SRELibraryCreator.h"
+#include "SREGameExtractor.h"
 #include "RE2UESubsystem.h"
 #include "Editor.h"
 #include "Subsystems/AssetEditorSubsystem.h"
@@ -131,8 +133,8 @@ void SREAssetBrowser::Construct(const FArguments&)
 	GConfig->GetBool(TEXT("Browser"),TEXT("SearchCollectionNames"), FilterQuery.bSearchCollectionNames, Config);
 	GConfig->GetBool(TEXT("Browser"),TEXT("CollectionsExpanded"), bCollectionsExpanded, Config);
 	GConfig->GetFloat(TEXT("Browser"),TEXT("CollectionsFraction"), CollectionsFraction, Config);
-	CollectionsFraction = FMath::Clamp(CollectionsFraction, .1f, .8f);
-	FavoritesFraction = FMath::Clamp(FavoritesFraction, .1f, .8f);
+	CollectionsFraction = FMath::Clamp(CollectionsFraction, KINDA_SMALL_NUMBER, 1.f - KINDA_SMALL_NUMBER);
+	FavoritesFraction = FMath::Clamp(FavoritesFraction, KINDA_SMALL_NUMBER, 1.f - KINDA_SMALL_NUMBER);
 	ThumbnailPreset = FMath::Clamp(ThumbnailPreset, 0, 5);
 	ZoomScale = FMath::Clamp(ZoomScale, 0.f, 1.f);
 	TreeWidth = FMath::Max(95.f, TreeWidth);
@@ -1272,15 +1274,73 @@ TSharedRef<SWidget> SREAssetBrowser::AddMenu()
 		FSlateApplication::Get().AddWindow(Window);
 	})));
 	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "InstallLocalLibraryPackage", "Install Local Library Package"), FText(), FSlateIcon(), FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::InstallLocal)));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "CreateALibraryDeferred", "Create a Library (Deferred)"), FText(), FSlateIcon(), FUIAction(FExecuteAction(), FCanExecuteAction::CreateLambda([] { return false; })));
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "CreateNewAssetLibrary", "Create New Asset Library"), FText(), FSlateIcon(), FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::CreateLibrary)));
 	Menu.EndSection();
 	Menu.BeginSection(TEXT("Unpack"), NSLOCTEXT("RE2UE", "Unpack", "Unpack"));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "BindExistingExtractedFolder", "Bind Existing Extracted Folder"), FText(), FSlateIcon(), FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::BindSource), FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid(); })));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "FullSetupAndExtractionDeferred", "Full Setup and Extraction (Deferred)"), FText(), FSlateIcon(), FUIAction(FExecuteAction(), FCanExecuteAction::CreateLambda([] { return false; })));
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "SetGameExtractPaths", "Set Game Extract Paths"), FText(), FSlateIcon(), FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::BindSource), FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid(); })));
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ExtractGameFiles", "Extract Game Files"), FText(), FSlateIcon(), FUIAction(
+		FExecuteAction::CreateSP(this, &SREAssetBrowser::ExtractGameFiles),
+		FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid() && !bTaskWasRunning && !Loading.IsValid(); })));
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "OpenExtractFolder", "Open Extract Folder"), FText(), FSlateIcon(), FUIAction(
+		FExecuteAction::CreateSPLambda(this, [this] { FPlatformProcess::ExploreFolder(*Operations()->GetBinding(BindingId).Root); }),
+		FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid() && IFileManager::Get().DirectoryExists(*Operations()->GetBinding(BindingId).Root); })));
 	Menu.EndSection();
 	return Menu.MakeWidget();
 }
 // clang-format on
+
+void SREAssetBrowser::CreateLibrary()
+{
+	if (const TSharedPtr<SWindow> Existing = CreatorWindow.Pin())
+	{
+		Existing->BringToFront();
+		return;
+	}
+	const TSharedRef<SWindow> Window = SNew(SWindow)
+		.Title(NSLOCTEXT("RE2UE", "CreateNewAssetLibrary", "Create New Asset Library"))
+		.ClientSize(FVector2D(900, 700)).SupportsMinimize(false).SupportsMaximize(true);
+	Window->SetContent(SNew(SRELibraryCreator)
+		.DestinationDirectory(LibraryDirectory())
+		.OnCreated(FOnRELibraryCreated::CreateSPLambda(this, [this](const FString& Path)
+		{
+			LibraryInstalled(Path);
+			LoadLibrary(Path, false);
+		})));
+	CreatorWindow = Window;
+	Windows.Add(Window);
+	FSlateApplication::Get().AddWindow(Window);
+}
+
+void SREAssetBrowser::ExtractGameFiles()
+{
+	if (const TSharedPtr<SWindow> Existing = ExtractWindow.Pin())
+	{
+		Existing->BringToFront();
+		return;
+	}
+	const FRESourceBinding Binding = Operations()->GetBinding(BindingId);
+	if (Binding.GameExecutable.IsEmpty() || Binding.Root.IsEmpty())
+	{
+		Status = NSLOCTEXT("RE2UE", "ExtractionNeedsPaths", "Set the game EXE and extract folder before extracting files.").ToString();
+		BindSource();
+		return;
+	}
+	const TSharedRef<SWindow> Window = SNew(SWindow)
+		.Title(NSLOCTEXT("RE2UE", "ExtractGameFiles", "Extract Game Files"))
+		.ClientSize(FVector2D(780, 600)).SupportsMinimize(false).SupportsMaximize(true);
+	const TSharedRef<SREGameExtractor> ExtractWidget = SNew(SREGameExtractor)
+		.Library(Library).Binding(Binding).SelectedKeys(GetSelectedAssetKeys())
+		.OnExtracted(FOnREGameExtracted::CreateSPLambda(this, [this, LibraryId = Library->Id]
+		{
+			Operations()->InvalidateLibrary(LibraryId);
+			Refresh();
+		}));
+	Window->SetContent(ExtractWidget);
+	Extractor = ExtractWidget;
+	ExtractWindow = Window;
+	Windows.Add(Window);
+	FSlateApplication::Get().AddWindow(Window);
+}
 
 void SREAssetBrowser::InstallLocal()
 {
@@ -1334,24 +1394,12 @@ void SREAssetBrowser::BindSource()
 	}
 	auto Binding = MakeShared<FRESourceBinding>(Operations()->GetBinding(BindingId));
 	Binding->LibraryId = Library->Id;
-	if (Binding->Game.IsEmpty())Binding->Game = Library->Game;
+	Binding->Game = Library->Game;
 	if (Binding->Platform.IsEmpty())Binding->Platform = TEXT("stm");
 	if (Binding->ImportRoot.IsEmpty())Binding->ImportRoot = TEXT("/Game/") + Library->Game;
-	TArray<FInstalledLibrary> InstalledGames = GetInstalledLibraries();
-	// The open library knows its real game name even when it is not a configured card.
-	InstalledGames.RemoveAll([&](const FInstalledLibrary& Choice) { return Choice.Id == Library->Id; });
-	InstalledGames.Add({Library->Id, Library->Game.IsEmpty() ? Library->Id : Library->Game});
-	InstalledGames.Sort([](const FInstalledLibrary& A, const FInstalledLibrary& B)
-	{
-		return A.Game == B.Game ? A.Id < B.Id : A.Game < B.Game;
-	});
-	auto EntryLabel = [](const FInstalledLibrary& Choice)
-	{
-		return Choice.Game == Choice.Id ? Choice.Game : Choice.Game + TEXT(" (") + Choice.Id + TEXT(")");
-	};
 
 	auto Window = SNew(SWindow)
-		.Title(NSLOCTEXT("RE2UE", "BindExistingExtractedFolder", "Bind Existing Extracted Folder"))
+		.Title(NSLOCTEXT("RE2UE", "SetGameExtractPaths", "Set Game Extract Paths"))
 		.SizingRule(ESizingRule::Autosized)
 		.SupportsMaximize(false)
 		.SupportsMinimize(false);
@@ -1363,40 +1411,12 @@ void SREAssetBrowser::BindSource()
 		Fields->AddSlot().AutoHeight().Padding(0, 0, 0, 10)[SNew(SHorizontalBox)
 		+ SHorizontalBox::Slot().FillWidth(1).HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(0, 0, 16, 0)
 		[
-			SNew(STextBlock).Text(Label)
+			SNew(STextBlock).Text(Label).WrapTextAt(180).Justification(ETextJustify::Right)
 		]
 		+ SHorizontalBox::Slot().FillWidth(2)
 		[
 			Value
 		]];
-	};
-	auto GameChoice = [Binding, InstalledGames, EntryLabel]() -> TSharedRef<SWidget>
-	{
-		return SNew(SComboButton).ButtonContent()
-			[
-				SNew(STextBlock).Text_Lambda([Binding] { return FText::FromString(Binding->Game.IsEmpty() ? NSLOCTEXT("RE2UE", "SelectAGame", "Select a game").ToString() : Binding->Game); })
-			]
-			.OnGetMenuContent_Lambda([Binding, InstalledGames, EntryLabel]
-			{
-				FMenuBuilder Menu(true, nullptr);
-				for (const FInstalledLibrary& Choice : InstalledGames)
-				{
-					Menu.AddMenuEntry(FText::FromString(EntryLabel(Choice)), FText(), FSlateIcon(), FUIAction(
-						FExecuteAction::CreateLambda([Binding, Choice]
-						{
-							FRESourceBinding Selected = Operations()->GetBinding(Choice.Id);
-							Selected.Id = Choice.Id;
-							Selected.LibraryId = Choice.Id;
-							Selected.Game = Choice.Game;
-							if (Selected.Platform.IsEmpty()) Selected.Platform = TEXT("stm");
-							if (Selected.ImportRoot.IsEmpty()) Selected.ImportRoot = TEXT("/Game/") + Choice.Game;
-							*Binding = Selected;
-						}),
-						FCanExecuteAction(),
-						FIsActionChecked::CreateLambda([Binding, Choice] { return Binding->LibraryId == Choice.Id; })), NAME_None, EUserInterfaceActionType::RadioButton);
-				}
-				return Menu.MakeWidget();
-			});
 	};
 	auto PlatformChoice = [Binding]() -> TSharedRef<SWidget>
 	{
@@ -1414,8 +1434,34 @@ void SREAssetBrowser::BindSource()
 				return Menu.MakeWidget();
 			});
 	};
-	Field(NSLOCTEXT("RE2UE", "Game", "Game"), GameChoice());
+	Field(NSLOCTEXT("RE2UE", "Game", "Game"), SNew(STextBlock).Text(FText::FromString(Binding->Game + TEXT(" (") + Binding->LibraryId + TEXT(")"))));
 	Field(NSLOCTEXT("RE2UE", "Platform", "Platform"), PlatformChoice());
+	Field(NSLOCTEXT("RE2UE", "GameExecutable", "Game EXE (optional for extracted files)"), SNew(SHorizontalBox)
+	+ SHorizontalBox::Slot().FillWidth(1)
+	[
+		SNew(SEditableTextBox).MinDesiredWidth(260)
+		.Text_Lambda([Binding] { return FText::FromString(Binding->GameExecutable); })
+		.OnTextChanged_Lambda([Binding](const FText& Value) { Binding->GameExecutable = Value.ToString(); })
+	]
+	+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0, 0, 0)
+	[
+		SNew(SButton).Text(FText::FromString(TEXT("…")))
+		.OnClicked_Lambda([Binding, WeakWindow = TWeakPtr<SWindow>(Window)]
+		{
+			TArray<FString> Files;
+			if (FDesktopPlatformModule::Get()->OpenFileDialog(WeakWindow.Pin()->GetNativeWindow()->GetOSWindowHandle(),
+				NSLOCTEXT("RE2UE", "SelectGameExecutable", "Select the game executable").ToString(),
+				FPaths::GetPath(Binding->GameExecutable), TEXT(""), TEXT("Game EXE|*.exe"), 0, Files))
+			{
+				Binding->GameExecutable = FPaths::ConvertRelativePathToFull(Files[0]);
+				if (Binding->Root.IsEmpty())
+				{
+					Binding->Root = FPaths::GetPath(Binding->GameExecutable) / (Binding->Game + TEXT("_EXTRACT")) / TEXT("re_chunk_000");
+				}
+			}
+			return FReply::Handled();
+		})
+	]);
 	Field(NSLOCTEXT("RE2UE", "ExtractedRootFolder", "Extracted Root Folder"),SNew(SHorizontalBox)
 	+ SHorizontalBox::Slot().FillWidth(1)
 	[

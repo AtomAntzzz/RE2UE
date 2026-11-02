@@ -1,4 +1,4 @@
-﻿{
+{
 	"FormatVersion": 2,
 	"Namespace": "",
 	"Subnamespaces": [
@@ -187,6 +187,15 @@
 				},
 				{
 					"Source": {
+						"Text": "A package with this library name already exists. Choose another name and preview again."
+					},
+					"Translation": {
+						"Text": "A package with this library name already exists. Choose another name and preview again."
+					},
+					"Key": "CreatorPackageAlreadyExists"
+				},
+				{
+					"Source": {
 						"Text": "A plugin parent material is missing"
 					},
 					"Translation": {
@@ -268,6 +277,15 @@
 				},
 				{
 					"Source": {
+						"Text": "All"
+					},
+					"Translation": {
+						"Text": "All"
+					},
+					"Key": "SelectAllChoices"
+				},
+				{
+					"Source": {
 						"Text": "Always Expand Tooltips"
 					},
 					"Translation": {
@@ -295,6 +313,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Archives (patches take priority)"
+					},
+					"Translation": {
+						"Text": "Archives (patches take priority)"
+					},
+					"Key": "ExtractArchives"
+				},
+				{
+					"Source": {
 						"Text": "Ascending"
 					},
 					"Translation": {
@@ -310,6 +337,15 @@
 						"Text": "Asset Details"
 					},
 					"Key": "AssetDetailsName"
+				},
+				{
+					"Source": {
+						"Text": "Asset lists (*.list;*.txt)|*.list;*.txt|All files (*.*)|*.*"
+					},
+					"Translation": {
+						"Text": "Asset lists (*.list;*.txt)|*.list;*.txt|All files (*.*)|*.*"
+					},
+					"Key": "CreatorListFilter"
 				},
 				{
 					"Source": {
@@ -337,15 +373,6 @@
 						"Text": "Available"
 					},
 					"Key": "Available"
-				},
-				{
-					"Source": {
-						"Text": "Bind Existing Extracted Folder"
-					},
-					"Translation": {
-						"Text": "Bind Existing Extracted Folder"
-					},
-					"Key": "BindExistingExtractedFolder"
 				},
 				{
 					"Source": {
@@ -421,6 +448,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Cancel"
+					},
+					"Translation": {
+						"Text": "Cancel"
+					},
+					"Key": "CancelTask"
+				},
+				{
+					"Source": {
 						"Text": "Cancel loading"
 					},
 					"Translation": {
@@ -457,6 +493,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Cancelled. {0}"
+					},
+					"Translation": {
+						"Text": "Cancelled. {0}"
+					},
+					"Key": "CreatorThumbnailCancelled"
+				},
+				{
+					"Source": {
 						"Text": "Cancelling download…"
 					},
 					"Translation": {
@@ -472,6 +517,123 @@
 						"Text": "Cancelling; main assets already being saved will finish first"
 					},
 					"Key": "CancellingMainAssetsAlreadyBeingSavedWillFinishFirst"
+				},
+				{
+					"Source": {
+						"Text": "Cancelling…"
+					},
+					"Translation": {
+						"Text": "Cancelling…"
+					},
+					"Key": "CreatorCancelling"
+				},
+				{
+					"Source": {
+						"Text": "Cannot allocate the thumbnail encoding buffer."
+					},
+					"Translation": {
+						"Text": "Cannot allocate the thumbnail encoding buffer."
+					},
+					"Key": "ThumbnailMemoryFailed"
+				},
+				{
+					"Source": {
+						"Text": "Cannot allocate the thumbnail image."
+					},
+					"Translation": {
+						"Text": "Cannot allocate the thumbnail image."
+					},
+					"Key": "ThumbnailAllocationFailed"
+				},
+				{
+					"Source": {
+						"Text": "Cannot encode the rendered thumbnail as JP2."
+					},
+					"Translation": {
+						"Text": "Cannot encode the rendered thumbnail as JP2."
+					},
+					"Key": "ThumbnailEncodingFailed"
+				},
+				{
+					"Source": {
+						"Text": "Cannot publish library package: {0}"
+					},
+					"Translation": {
+						"Text": "Cannot publish library package: {0}"
+					},
+					"Key": "CreationCommitFailed"
+				},
+				{
+					"Source": {
+						"Text": "Cannot read a valid JP2 thumbnail: {0}"
+					},
+					"Translation": {
+						"Text": "Cannot read a valid JP2 thumbnail: {0}"
+					},
+					"Key": "CreationBadThumbnail"
+				},
+				{
+					"Source": {
+						"Text": "Cannot read model file"
+					},
+					"Translation": {
+						"Text": "Cannot read model file"
+					},
+					"Key": "CreatorUnreadableMesh"
+				},
+				{
+					"Source": {
+						"Text": "Cannot read source list: {0}"
+					},
+					"Translation": {
+						"Text": "Cannot read source list: {0}"
+					},
+					"Key": "CreationUnreadableList"
+				},
+				{
+					"Source": {
+						"Text": "Cannot read the completed library package."
+					},
+					"Translation": {
+						"Text": "Cannot read the completed library package."
+					},
+					"Key": "CreationUnreadableOutput"
+				},
+				{
+					"Source": {
+						"Text": "Cannot scan natives directory: {0}"
+					},
+					"Translation": {
+						"Text": "Cannot scan natives directory: {0}"
+					},
+					"Key": "CreationScanFailed"
+				},
+				{
+					"Source": {
+						"Text": "Cannot write library package: {0}"
+					},
+					"Translation": {
+						"Text": "Cannot write library package: {0}"
+					},
+					"Key": "CreationCannotWrite"
+				},
+				{
+					"Source": {
+						"Text": "Cannot write thumbnail (existing files are not replaced): {0}"
+					},
+					"Translation": {
+						"Text": "Cannot write thumbnail (existing files are not replaced): {0}"
+					},
+					"Key": "CreatorCannotWriteThumbnail"
+				},
+				{
+					"Source": {
+						"Text": "Cannot write thumbnail temporary file: {0}"
+					},
+					"Translation": {
+						"Text": "Cannot write thumbnail temporary file: {0}"
+					},
+					"Key": "CreatorCannotWriteThumbnailTemporary"
 				},
 				{
 					"Source": {
@@ -508,6 +670,87 @@
 						"Text": "Check out the file or select a writable folder"
 					},
 					"Key": "CheckOutTheFileOrSelectAWritableFolder"
+				},
+				{
+					"Source": {
+						"Text": "Choose JP2 thumbnail directory"
+					},
+					"Translation": {
+						"Text": "Choose JP2 thumbnail directory"
+					},
+					"Key": "CreatorChooseThumbnailDirectory"
+				},
+				{
+					"Source": {
+						"Text": "Choose a new .reassetlib filename; existing packages are never overwritten."
+					},
+					"Translation": {
+						"Text": "Choose a new .reassetlib filename; existing packages are never overwritten."
+					},
+					"Key": "CreationOutputExists"
+				},
+				{
+					"Source": {
+						"Text": "Choose a source and preview its index before creating a library."
+					},
+					"Translation": {
+						"Text": "Choose a source and preview its index before creating a library."
+					},
+					"Key": "CreatorInitialStatus"
+				},
+				{
+					"Source": {
+						"Text": "Choose asset list"
+					},
+					"Translation": {
+						"Text": "Choose asset list"
+					},
+					"Key": "CreatorChooseList"
+				},
+				{
+					"Source": {
+						"Text": "Choose file types and archives, then preview the extraction."
+					},
+					"Translation": {
+						"Text": "Choose file types and archives, then preview the extraction."
+					},
+					"Key": "ExtractChoose"
+				},
+				{
+					"Source": {
+						"Text": "Choose natives or its parent directory"
+					},
+					"Translation": {
+						"Text": "Choose natives or its parent directory"
+					},
+					"Key": "CreatorChooseNatives"
+				},
+				{
+					"Source": {
+						"Text": "Choose natives or its parent directory, or a list containing natives/<platform>/ paths. Lists index names without verifying local files."
+					},
+					"Translation": {
+						"Text": "Choose natives or its parent directory, or a list containing natives/<platform>/ paths. Lists index names without verifying local files."
+					},
+					"Key": "CreatorSourceTip"
+				},
+				{
+					"Source": {
+						"Text": "Choose source"
+					},
+					"Translation": {
+						"Text": "Choose source"
+					},
+					"Key": "CreatorBrowseSource"
+				},
+				{
+					"Source": {
+						"Text": "Choose thumbnail directory"
+					},
+					"Translation": {
+						"Text": "Choose thumbnail directory"
+					},
+					"Key": "CreatorBrowseThumbnails"
 				},
 				{
 					"Source": {
@@ -646,12 +889,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Create a Library (Deferred)"
+						"Text": "Create New Asset Library"
 					},
 					"Translation": {
-						"Text": "Create a Library (Deferred)"
+						"Text": "Create New Asset Library"
 					},
-					"Key": "CreateALibraryDeferred"
+					"Key": "CreateNewAssetLibrary"
 				},
 				{
 					"Source": {
@@ -661,6 +904,33 @@
 						"Text": "Create a collection."
 					},
 					"Key": "NewCollection_Tooltip"
+				},
+				{
+					"Source": {
+						"Text": "Create and add to browser"
+					},
+					"Translation": {
+						"Text": "Create and add to browser"
+					},
+					"Key": "CreatorCreate"
+				},
+				{
+					"Source": {
+						"Text": "Created: {0}"
+					},
+					"Translation": {
+						"Text": "Created: {0}"
+					},
+					"Key": "CreatorCreated"
+				},
+				{
+					"Source": {
+						"Text": "Created: {0}\n{1}"
+					},
+					"Translation": {
+						"Text": "Created: {0}\n{1}"
+					},
+					"Key": "CreatorCreatedWithThumbnails"
 				},
 				{
 					"Source": {
@@ -835,12 +1105,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Enter a library name and a game ID containing only letters, numbers, underscores or hyphens."
+					},
+					"Translation": {
+						"Text": "Enter a library name and a game ID containing only letters, numbers, underscores or hyphens."
+					},
+					"Key": "CreationInvalidName"
+				},
+				{
+					"Source": {
 						"Text": "Entry key is missing or duplicated: "
 					},
 					"Translation": {
 						"Text": "Entry key is missing or duplicated: "
 					},
 					"Key": "EntryKeyIsMissingOrDuplicated"
+				},
+				{
+					"Source": {
+						"Text": "Existing JP2 thumbnails use the RE Asset Library filename and path CRC32 convention. Generated thumbnails are also saved here."
+					},
+					"Translation": {
+						"Text": "Existing JP2 thumbnails use the RE Asset Library filename and path CRC32 convention. Generated thumbnails are also saved here."
+					},
+					"Key": "CreatorThumbnailDirectoryTip"
 				},
 				{
 					"Source": {
@@ -853,12 +1141,57 @@
 				},
 				{
 					"Source": {
+						"Text": "Extract"
+					},
+					"Translation": {
+						"Text": "Extract"
+					},
+					"Key": "ExtractNow"
+				},
+				{
+					"Source": {
+						"Text": "Extract Game Files"
+					},
+					"Translation": {
+						"Text": "Extract Game Files"
+					},
+					"Key": "ExtractGameFiles"
+				},
+				{
+					"Source": {
 						"Text": "Extracted Root Folder"
 					},
 					"Translation": {
 						"Text": "Extracted Root Folder"
 					},
 					"Key": "ExtractedRootFolder"
+				},
+				{
+					"Source": {
+						"Text": "Extracted natives directory"
+					},
+					"Translation": {
+						"Text": "Extracted natives directory"
+					},
+					"Key": "CreatorDirectorySource"
+				},
+				{
+					"Source": {
+						"Text": "Extracting files…"
+					},
+					"Translation": {
+						"Text": "Extracting files…"
+					},
+					"Key": "ExtractRunning"
+				},
+				{
+					"Source": {
+						"Text": "Extraction cancelled."
+					},
+					"Translation": {
+						"Text": "Extraction cancelled."
+					},
+					"Key": "ExtractionCancelled"
 				},
 				{
 					"Source": {
@@ -889,6 +1222,33 @@
 				},
 				{
 					"Source": {
+						"Text": "File dialogs are unavailable; enter the path directly."
+					},
+					"Translation": {
+						"Text": "File dialogs are unavailable; enter the path directly."
+					},
+					"Key": "CreatorNoDesktopDialogs"
+				},
+				{
+					"Source": {
+						"Text": "File type {0} has conflicting versions {1} and {2}. Use a source containing one version per type; the library format cannot represent both."
+					},
+					"Translation": {
+						"Text": "File type {0} has conflicting versions {1} and {2}. Use a source containing one version per type; the library format cannot represent both."
+					},
+					"Key": "CreationMixedVersions"
+				},
+				{
+					"Source": {
+						"Text": "File types"
+					},
+					"Translation": {
+						"Text": "File types"
+					},
+					"Key": "ExtractFileTypes"
+				},
+				{
+					"Source": {
 						"Text": "Filter Display"
 					},
 					"Translation": {
@@ -913,6 +1273,15 @@
 						"Text": "Filter by Selection"
 					},
 					"Key": "FilterBySelection"
+				},
+				{
+					"Source": {
+						"Text": "Filter by source path (optional)"
+					},
+					"Translation": {
+						"Text": "Filter by source path (optional)"
+					},
+					"Key": "ExtractPathFilter"
 				},
 				{
 					"Source": {
@@ -1033,21 +1402,30 @@
 				},
 				{
 					"Source": {
-						"Text": "Full Setup and Extraction (Deferred)"
-					},
-					"Translation": {
-						"Text": "Full Setup and Extraction (Deferred)"
-					},
-					"Key": "FullSetupAndExtractionDeferred"
-				},
-				{
-					"Source": {
 						"Text": "Game"
 					},
 					"Translation": {
 						"Text": "Game"
 					},
 					"Key": "Game"
+				},
+				{
+					"Source": {
+						"Text": "Game EXE (optional for extracted files)"
+					},
+					"Translation": {
+						"Text": "Game EXE (optional for extracted files)"
+					},
+					"Key": "GameExecutable"
+				},
+				{
+					"Source": {
+						"Text": "Game ID"
+					},
+					"Translation": {
+						"Text": "Game ID"
+					},
+					"Key": "CreatorGameID"
 				},
 				{
 					"Source": {
@@ -1066,6 +1444,15 @@
 						"Text": "GameInfo fileTypeWhiteList must be an array of strings"
 					},
 					"Key": "GameInfoFileTypeWhiteListMustBeAnArrayOfStrings"
+				},
+				{
+					"Source": {
+						"Text": "Generate missing model thumbnails (supported DD2 meshes only)"
+					},
+					"Translation": {
+						"Text": "Generate missing model thumbnails (supported DD2 meshes only)"
+					},
+					"Key": "CreatorGenerateThumbnails"
 				},
 				{
 					"Source": {
@@ -1321,6 +1708,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Invalid source path on line {0}: {1}. Expected natives/<platform>/<file>."
+					},
+					"Translation": {
+						"Text": "Invalid source path on line {0}: {1}. Expected natives/<platform>/<file>."
+					},
+					"Key": "CreationInvalidSourcePath"
+				},
+				{
+					"Source": {
 						"Text": "Invalid upstream library directory"
 					},
 					"Translation": {
@@ -1330,12 +1726,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Invalid versioned filename: {0}"
+					},
+					"Translation": {
+						"Text": "Invalid versioned filename: {0}"
+					},
+					"Key": "CreationInvalidExtension"
+				},
+				{
+					"Source": {
 						"Text": "InvalidRequest: a valid request JSON file and explicit LibraryId / BindingId / AssetKeys are required; import also requires Mode / target / bReplaceExisting"
 					},
 					"Translation": {
 						"Text": "InvalidRequest: a valid request JSON file and explicit LibraryId / BindingId / AssetKeys are required; import also requires Mode / target / bReplaceExisting"
 					},
 					"Key": "InvalidRequestAValidRequestJSONFileAndExplicitLibraryId"
+				},
+				{
+					"Source": {
+						"Text": "JP2 thumbnails"
+					},
+					"Translation": {
+						"Text": "JP2 thumbnails"
+					},
+					"Key": "CreatorThumbnailDirectory"
 				},
 				{
 					"Source": {
@@ -1399,6 +1813,24 @@
 						"Text": "Layered effects such as Dirt are deferred"
 					},
 					"Key": "LayeredEffectsSuchAsDirtAreDeferred"
+				},
+				{
+					"Source": {
+						"Text": "Library file types must be lowercase extension names."
+					},
+					"Translation": {
+						"Text": "Library file types must be lowercase extension names."
+					},
+					"Key": "CreationInvalidWhitelist"
+				},
+				{
+					"Source": {
+						"Text": "Library name"
+					},
+					"Translation": {
+						"Text": "Library name"
+					},
+					"Key": "CreatorLibraryName"
 				},
 				{
 					"Source": {
@@ -1546,6 +1978,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Model thumbnails: {0} / {1}\n{2}"
+					},
+					"Translation": {
+						"Text": "Model thumbnails: {0} / {1}\n{2}"
+					},
+					"Key": "CreatorRendering"
+				},
+				{
+					"Source": {
 						"Text": "Name"
 					},
 					"Translation": {
@@ -1636,12 +2077,30 @@
 				},
 				{
 					"Source": {
+						"Text": "No versioned assets were found in the source."
+					},
+					"Translation": {
+						"Text": "No versioned assets were found in the source."
+					},
+					"Key": "CreationEmptySource"
+				},
+				{
+					"Source": {
 						"Text": "None"
 					},
 					"Translation": {
 						"Text": "None"
 					},
 					"Key": "None"
+				},
+				{
+					"Source": {
+						"Text": "None"
+					},
+					"Translation": {
+						"Text": "None"
+					},
+					"Key": "SelectNoChoices"
 				},
 				{
 					"Source": {
@@ -1690,6 +2149,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Only assets selected in the browser"
+					},
+					"Translation": {
+						"Text": "Only assets selected in the browser"
+					},
+					"Key": "ExtractSelectedOnly"
+				},
+				{
+					"Source": {
+						"Text": "Open Extract Folder"
+					},
+					"Translation": {
+						"Text": "Open Extract Folder"
+					},
+					"Key": "OpenExtractFolder"
+				},
+				{
+					"Source": {
 						"Text": "Open UE asset"
 					},
 					"Translation": {
@@ -1705,6 +2182,15 @@
 						"Text": "Operation cancelled; the original library was preserved"
 					},
 					"Key": "OperationCancelledTheOriginalLibraryWasPreserved"
+				},
+				{
+					"Source": {
+						"Text": "Optional existing folder"
+					},
+					"Translation": {
+						"Text": "Optional existing folder"
+					},
+					"Key": "CreatorThumbnailHint"
 				},
 				{
 					"Source": {
@@ -1861,6 +2347,69 @@
 				},
 				{
 					"Source": {
+						"Text": "Preview"
+					},
+					"Translation": {
+						"Text": "Preview"
+					},
+					"Key": "ExtractPreview"
+				},
+				{
+					"Source": {
+						"Text": "Preview cancelled."
+					},
+					"Translation": {
+						"Text": "Preview cancelled."
+					},
+					"Key": "CreatorPreviewCancelled"
+				},
+				{
+					"Source": {
+						"Text": "Preview index"
+					},
+					"Translation": {
+						"Text": "Preview index"
+					},
+					"Key": "CreatorPreview"
+				},
+				{
+					"Source": {
+						"Text": "Preview ready. Review the entries, then create the package."
+					},
+					"Translation": {
+						"Text": "Preview ready. Review the entries, then create the package."
+					},
+					"Key": "CreatorPreviewReady"
+				},
+				{
+					"Source": {
+						"Text": "Preview the index to check the updated settings."
+					},
+					"Translation": {
+						"Text": "Preview the index to check the updated settings."
+					},
+					"Key": "CreatorChangedStatus"
+				},
+				{
+					"Source": {
+						"Text": "Preview this library before creating its package."
+					},
+					"Translation": {
+						"Text": "Preview this library before creating its package."
+					},
+					"Key": "CreationNeedsPreview"
+				},
+				{
+					"Source": {
+						"Text": "Processed {0} files; skipped {1} existing files. {2} requested files were not found in the selected archives."
+					},
+					"Translation": {
+						"Text": "Processed {0} files; skipped {1} existing files. {2} requested files were not found in the selected archives."
+					},
+					"Key": "ExtractFinished"
+				},
+				{
+					"Source": {
 						"Text": "Provide a binding ID, library, game, platform, absolute extracted folder and import root under /Game"
 					},
 					"Translation": {
@@ -1915,6 +2464,15 @@
 				},
 				{
 					"Source": {
+						"Text": "RE asset list (.list)"
+					},
+					"Translation": {
+						"Text": "RE asset list (.list)"
+					},
+					"Key": "CreatorListSource"
+				},
+				{
+					"Source": {
 						"Text": "RE2UE Task Results"
 					},
 					"Translation": {
@@ -1930,6 +2488,15 @@
 						"Text": "RE2UE Validation and Dependencies"
 					},
 					"Key": "RE2UEValidationAndDependencies"
+				},
+				{
+					"Source": {
+						"Text": "Reading archive indexes and checking selected files…"
+					},
+					"Translation": {
+						"Text": "Reading archive indexes and checking selected files…"
+					},
+					"Key": "ExtractReadingArchives"
 				},
 				{
 					"Source": {
@@ -2023,6 +2590,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Replace existing files"
+					},
+					"Translation": {
+						"Text": "Replace existing files"
+					},
+					"Key": "ExtractReplaceExisting"
+				},
+				{
+					"Source": {
 						"Text": "Replace main assets and dependencies; keep existing assets when disabled"
 					},
 					"Translation": {
@@ -2047,6 +2623,15 @@
 						"Text": "Required · "
 					},
 					"Key": "Required"
+				},
+				{
+					"Source": {
+						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported DD2 meshes using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
+					},
+					"Translation": {
+						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported DD2 meshes using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
+					},
+					"Key": "CreatorGenerateThumbnailsTip"
 				},
 				{
 					"Source": {
@@ -2167,6 +2752,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Scanning and indexing source"
+					},
+					"Translation": {
+						"Text": "Scanning and indexing source"
+					},
+					"Key": "CreatorScanning"
+				},
+				{
+					"Source": {
 						"Text": "Search"
 					},
 					"Translation": {
@@ -2248,6 +2842,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Search preview paths"
+					},
+					"Translation": {
+						"Text": "Search preview paths"
+					},
+					"Key": "CreatorSearchPreview"
+				},
+				{
+					"Source": {
 						"Text": "Select Flat Import folder"
 					},
 					"Translation": {
@@ -2290,6 +2893,33 @@
 						"Text": "Select an asset library first"
 					},
 					"Key": "SelectAnAssetLibraryFirst"
+				},
+				{
+					"Source": {
+						"Text": "Select an existing game EXE, or leave it empty to use an already extracted folder."
+					},
+					"Translation": {
+						"Text": "Select an existing game EXE, or leave it empty to use an already extracted folder."
+					},
+					"Key": "InvalidGameExecutable"
+				},
+				{
+					"Source": {
+						"Text": "Select an extracted natives directory or a list file."
+					},
+					"Translation": {
+						"Text": "Select an extracted natives directory or a list file."
+					},
+					"Key": "CreationMissingSource"
+				},
+				{
+					"Source": {
+						"Text": "Select an extracted natives directory or its parent: {0}"
+					},
+					"Translation": {
+						"Text": "Select an extracted natives directory or its parent: {0}"
+					},
+					"Key": "CreationMissingNatives"
 				},
 				{
 					"Source": {
@@ -2347,6 +2977,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select at least one archive and file type."
+					},
+					"Translation": {
+						"Text": "Select at least one archive and file type."
+					},
+					"Key": "ExtractNothingSelected"
+				},
+				{
+					"Source": {
 						"Text": "Select the associated MESH"
 					},
 					"Translation": {
@@ -2362,6 +3001,33 @@
 						"Text": "Select the extracted root folder containing natives"
 					},
 					"Key": "SelectTheExtractedRootFolderContainingNatives"
+				},
+				{
+					"Source": {
+						"Text": "Select the game executable"
+					},
+					"Translation": {
+						"Text": "Select the game executable"
+					},
+					"Key": "SelectGameExecutable"
+				},
+				{
+					"Source": {
+						"Text": "Set Game Extract Paths"
+					},
+					"Translation": {
+						"Text": "Set Game Extract Paths"
+					},
+					"Key": "SetGameExtractPaths"
+				},
+				{
+					"Source": {
+						"Text": "Set the game EXE and extract folder before extracting files."
+					},
+					"Translation": {
+						"Text": "Set the game EXE and extract folder before extracting files."
+					},
+					"Key": "ExtractionNeedsPaths"
 				},
 				{
 					"Source": {
@@ -2500,6 +3166,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Source"
+					},
+					"Translation": {
+						"Text": "Source"
+					},
+					"Key": "CreatorSource"
+				},
+				{
+					"Source": {
 						"Text": "Source Path"
 					},
 					"Translation": {
@@ -2533,6 +3208,15 @@
 						"Text": "Source file missing"
 					},
 					"Key": "SourceFileMissing"
+				},
+				{
+					"Source": {
+						"Text": "Source type"
+					},
+					"Translation": {
+						"Text": "Source type"
+					},
+					"Key": "CreatorSourceType"
 				},
 				{
 					"Source": {
@@ -2653,6 +3337,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The editor did not return a rendered thumbnail"
+					},
+					"Translation": {
+						"Text": "The editor did not return a rendered thumbnail"
+					},
+					"Key": "CreatorEmptyRender"
+				},
+				{
+					"Source": {
 						"Text": "The first pass does not preserve every game mip"
 					},
 					"Translation": {
@@ -2695,6 +3388,15 @@
 						"Text": "The original category was removed; returned to the library root"
 					},
 					"Key": "TheOriginalCategoryWasRemovedReturnedToTheLibrary2"
+				},
+				{
+					"Source": {
+						"Text": "The preview will show versions, platforms, languages and browsable entries. File types: mesh, chain, chain2."
+					},
+					"Translation": {
+						"Text": "The preview will show versions, platforms, languages and browsable entries. File types: mesh, chain, chain2."
+					},
+					"Key": "CreatorPreviewEmpty"
 				},
 				{
 					"Source": {
@@ -2770,12 +3472,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Thumbnail data could not be verified in the completed library package."
+					},
+					"Translation": {
+						"Text": "Thumbnail data could not be verified in the completed library package."
+					},
+					"Key": "CreationThumbnailWriteFailed"
+				},
+				{
+					"Source": {
+						"Text": "Thumbnail directory does not exist: {0}"
+					},
+					"Translation": {
+						"Text": "Thumbnail directory does not exist: {0}"
+					},
+					"Key": "CreationMissingThumbnailDirectory"
+				},
+				{
+					"Source": {
+						"Text": "Thumbnail encoding requires one non-empty image."
+					},
+					"Translation": {
+						"Text": "Thumbnail encoding requires one non-empty image."
+					},
+					"Key": "ThumbnailRequiresOneImage"
+				},
+				{
+					"Source": {
 						"Text": "Thumbnails"
 					},
 					"Translation": {
 						"Text": "Thumbnails"
 					},
 					"Key": "ThumbnailsHeading"
+				},
+				{
+					"Source": {
+						"Text": "Thumbnails: {0} generated, {1} existing, {2} skipped (see details above)."
+					},
+					"Translation": {
+						"Text": "Thumbnails: {0} generated, {1} existing, {2} skipped (see details above)."
+					},
+					"Key": "CreatorThumbnailSummary"
 				},
 				{
 					"Source": {
@@ -2851,6 +3589,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Unknown platform or language suffix: {0}"
+					},
+					"Translation": {
+						"Text": "Unknown platform or language suffix: {0}"
+					},
+					"Key": "CreationUnknownVariant"
+				},
+				{
+					"Source": {
 						"Text": "Unpack"
 					},
 					"Translation": {
@@ -2914,10 +3661,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Use Add → Bind Existing Extracted Folder to bind an extracted folder; choose the UE import target in Settings → Import Options"
+						"Text": "Use Add → Set Game Extract Paths to configure the game; choose the UE import target in Settings → Import Options"
 					},
 					"Translation": {
-						"Text": "Use Add → Bind Existing Extracted Folder to bind an extracted folder; choose the UE import target in Settings → Import Options"
+						"Text": "Use Add → Set Game Extract Paths to configure the game; choose the UE import target in Settings → Import Options"
 					},
 					"Key": "UseAddBindExistingExtractedFolder"
 				},
@@ -3112,6 +3859,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Writing and validating library package"
+					},
+					"Translation": {
+						"Text": "Writing and validating library package"
+					},
+					"Key": "CreatorPackaging"
+				},
+				{
+					"Source": {
 						"Text": "Wrong type"
 					},
 					"Translation": {
@@ -3130,12 +3886,30 @@
 				},
 				{
 					"Source": {
+						"Text": "e.g. DD2"
+					},
+					"Translation": {
+						"Text": "e.g. DD2"
+					},
+					"Key": "CreatorGameIDHint"
+				},
+				{
+					"Source": {
 						"Text": "for more information"
 					},
 					"Translation": {
 						"Text": "for more information"
 					},
 					"Key": "ForMoreInformation"
+				},
+				{
+					"Source": {
+						"Text": "language-neutral"
+					},
+					"Translation": {
+						"Text": "language-neutral"
+					},
+					"Key": "CreatorLanguageNeutral"
 				},
 				{
 					"Source": {
@@ -3148,6 +3922,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} ({1} processed)"
+					},
+					"Translation": {
+						"Text": "{0} ({1} processed)"
+					},
+					"Key": "CreatorWorking"
+				},
+				{
+					"Source": {
 						"Text": "{0} RE assets"
 					},
 					"Translation": {
@@ -3157,12 +3940,30 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} files, {1} unpacked. {2} requested files not found in the selected archives."
+					},
+					"Translation": {
+						"Text": "{0} files, {1} unpacked. {2} requested files not found in the selected archives."
+					},
+					"Key": "ExtractPreviewSummary"
+				},
+				{
+					"Source": {
 						"Text": "{0} import locations · {1} problems"
 					},
 					"Translation": {
 						"Text": "{0} import locations · {1} problems"
 					},
 					"Key": "ImportLocationCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} indexed entries / {1} browsable entries / {2} existing thumbnails\nVersions: {3}\nNative platforms: {4} | Languages: {5}\nIgnored files: {6} | Duplicate paths: {7}"
+					},
+					"Translation": {
+						"Text": "{0} indexed entries / {1} browsable entries / {2} existing thumbnails\nVersions: {3}\nNative platforms: {4} | Languages: {5}\nIgnored files: {6} | Duplicate paths: {7}"
+					},
+					"Key": "CreatorPreviewSummary"
 				},
 				{
 					"Source": {
@@ -3220,6 +4021,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} → {1}"
+					},
+					"Translation": {
+						"Text": "{0} → {1}"
+					},
+					"Key": "ExtractTarget"
+				},
+				{
+					"Source": {
 						"Text": "{0}:"
 					},
 					"Translation": {
@@ -3235,6 +4045,15 @@
 						"Text": "{0}: not reproduced in the first pass: {1}"
 					},
 					"Key": "NotReproducedInTheFirstPass"
+				},
+				{
+					"Source": {
+						"Text": "{0}: {1}"
+					},
+					"Translation": {
+						"Text": "{0}: {1}"
+					},
+					"Key": "CreatorThumbnailFailure"
 				}
 			]
 		}

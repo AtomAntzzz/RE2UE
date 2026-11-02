@@ -1,4 +1,5 @@
 #include "SREAssetBrowser.h"
+#include "SREGameExtractor.h"
 #include "RE2UESubsystem.h"
 #include "Editor.h"
 #include "Framework/MultiBox/MultiBoxBuilder.h"
@@ -17,7 +18,8 @@
 
 bool SREAssetBrowser::CanRunSelection() const
 {
-	return Library && !Loading.IsValid() && !bTaskWasRunning &&
+	const TSharedPtr<SREGameExtractor> ExtractWidget = Extractor.Pin();
+	return Library && !Loading.IsValid() && !bTaskWasRunning && (!ExtractWidget || !ExtractWidget->IsBusy()) &&
 	       !GEditor->GetEditorSubsystem<URE2UESubsystem>()->GetBinding(BindingId).Root.IsEmpty() &&
 	       !SelectionRequest().ImportRoot.IsEmpty() && !SelectionRequest().AssetKeys.IsEmpty();
 }
@@ -28,7 +30,8 @@ FText SREAssetBrowser::ActionHint(bool bImport) const
 	{
 		return NSLOCTEXT("RE2UE", "WaitForTheLibraryToFinishLoading", "Wait for the library to finish loading");
 	}
-	if (bTaskWasRunning)
+	const TSharedPtr<SREGameExtractor> ExtractWidget = Extractor.Pin();
+	if (bTaskWasRunning || (ExtractWidget && ExtractWidget->IsBusy()))
 	{
 		return NSLOCTEXT("RE2UE",
 		    "ATaskIsRunningWaitOrCancelBeforeRunning",
@@ -43,7 +46,7 @@ FText SREAssetBrowser::ActionHint(bool bImport) const
 	{
 		return NSLOCTEXT("RE2UE",
 		    "UseAddBindExistingExtractedFolder",
-		    "Use Add → Bind Existing Extracted Folder to bind an extracted folder; choose the UE import target in Settings → Import Options");
+		    "Use Add → Set Game Extract Paths to configure the game; choose the UE import target in Settings → Import Options");
 	}
 	if (SelectionRequest().AssetKeys.IsEmpty())
 	{

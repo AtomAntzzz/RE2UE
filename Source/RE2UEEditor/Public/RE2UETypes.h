@@ -133,6 +133,12 @@ struct RE2UEEDITOR_API FRESourceBinding
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString Root;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString GameExecutable;
+	UPROPERTY(BlueprintReadOnly)
+	int64 ExecutableSize = 0;
+	UPROPERTY(BlueprintReadOnly)
+	int64 ExecutableTimestamp = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString Note;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString ImportRoot;

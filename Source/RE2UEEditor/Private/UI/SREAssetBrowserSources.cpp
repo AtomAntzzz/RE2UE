@@ -291,7 +291,7 @@ TSharedPtr<SWidget> SREAssetBrowser::DirectoryMenu(bool bFavorites)
 	    FUIAction(FExecuteAction::CreateSPLambda(this, [this, Item] { ToggleFavorite(Item); })));
 	if (!bFavorites)
 	{
-		Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "BindExistingExtractedFolder", "Bind Existing Extracted Folder"),
+		Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "SetGameExtractPaths", "Set Game Extract Paths"),
 		    FText(),
 		    FSlateIcon(),
 		    FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::BindSource),

@@ -56,6 +56,8 @@ private:
 	// Window and library lifetime.
 	TArray<TWeakPtr<SWindow>> Windows;
 	TWeakPtr<SWindow> BindingWindow, InstallerWindow;
+	TWeakPtr<SWindow> ExtractWindow, CreatorWindow;
+	TWeakPtr<class SREGameExtractor> Extractor;
 	bool bShutdown = false;
 	TSharedPtr<FREAssetLibrary> Library;
 	TSharedPtr<FREThumbnailCache> Thumbnails;
@@ -91,8 +93,7 @@ private:
 	void CreateCollection(const TArray<FString>& InitialAssets = TArray<FString>());
 	void RenameCollection(const TSharedPtr<FRECollection>& Collection);
 	void DeleteCollection(const TSharedPtr<FRECollection>& Collection);
-	void ShowCollectionNameDialog(
-	    const FText& Title, const FString& InitialName, TFunction<bool(const FString&, FString&)> Commit);
+	void ShowCollectionNameDialog(const FText& Title, const FString& InitialName, TFunction<bool(const FString&, FString&)> Commit);
 	TArray<FString> GetSelectedAssetKeys() const;
 	TArray<FString> GetAssetCollections(const FString& Key) const;
 	TSharedPtr<FRECollection> FindActiveCollection() const;
@@ -173,9 +174,7 @@ private:
 	FRELibraryQuery FilterQuery;
 
 	// Task feedback and current source binding.
-	FString Status = NSLOCTEXT(
-	    "RE2UE", "UseAddToInstallAnExistingReassetlibPackage", "Use Add to install an existing .reassetlib package")
-	                     .ToString();
+	FString Status = NSLOCTEXT("RE2UE", "UseAddToInstallAnExistingReassetlibPackage", "Use Add to install an existing .reassetlib package").ToString();
 	FString BindingId;
 	FString LastTask;
 	FREOperationRequest LastRequest;
@@ -211,6 +210,8 @@ private:
 	void Refresh();
 	void BuildTree();
 	void BindSource();
+	void ExtractGameFiles();
+	void CreateLibrary();
 	void InstallLocal();
 
 	struct FInstalledLibrary
@@ -225,8 +226,7 @@ private:
 	TSharedRef<ITableRow> MakeDirectory(TSharedPtr<FREDirectory>, const TSharedRef<STableViewBase>&);
 	TSharedRef<ITableRow> MakeTile(TSharedPtr<FREAssetEntry>, const TSharedRef<STableViewBase>&);
 	FReply BeginDrag(const FGeometry&, const FPointerEvent&);
-	void RunSelection(
-	    bool bValidate, bool bFlat, const FString& Target = FString(), bool bRecheck = false, bool bPlace = false);
+	void RunSelection(bool bValidate, bool bFlat, const FString& Target = FString(), bool bRecheck = false, bool bPlace = false);
 	FREOperationRequest SelectionRequest() const;
 	void Submit(FREOperationRequest Request, bool bValidate);
 	void ShowTask(const FString& Id, const FREOperationRequest& Request, bool bValidate);

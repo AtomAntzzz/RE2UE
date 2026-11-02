@@ -1,0 +1,240 @@
+#include "UI/SREGameExtractor.h"
+#include "HAL/FileManager.h"
+#include "Misc/AutomationTest.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Misc/ScopeExit.h"
+#include "Serialization/MemoryWriter.h"
+#include "Widgets/Input/SCheckBox.h"
+#include "Widgets/Input/SEditableTextBox.h"
+#include "Widgets/Text/STextBlock.h"
+
+namespace
+{
+	// Find controls by the label users see, so the test exercises their real change delegates.
+	bool ContainsText(const TSharedRef<SWidget>& Widget, const FText& Text)
+	{
+		if (Widget->GetTypeAsString() == TEXT("STextBlock") && StaticCastSharedRef<STextBlock>(Widget)->GetText().EqualTo(Text))
+		{
+			return true;
+		}
+		FChildren* Children = Widget->GetChildren();
+		for (int32 Index = 0; Index < Children->Num(); ++Index)
+		{
+			if (ContainsText(Children->GetChildAt(Index), Text))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	TSharedPtr<SWidget> FindControl(const TSharedRef<SWidget>& Widget, const FString& Type, const FText& Label = FText::GetEmpty())
+	{
+		if (Widget->GetTypeAsString() == Type && (Label.IsEmpty() || ContainsText(Widget, Label)))
+		{
+			return Widget;
+		}
+		FChildren* Children = Widget->GetChildren();
+		for (int32 Index = 0; Index < Children->Num(); ++Index)
+		{
+			TSharedPtr<SWidget> Found = FindControl(Children->GetChildAt(Index), Type, Label);
+			if (Found)
+			{
+				return Found;
+			}
+		}
+		return nullptr;
+	}
+} // namespace
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREGameExtractorInteractionTest, "RE2UE.UI.GameExtractorSelectionAndOutput", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREGameExtractorInteractionTest::RunTest(const FString&)
+{
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/ExtractorUI") / FGuid::NewGuid().ToString();
+	IFileManager::Get().MakeDirectory(*Root, true);
+	ON_SCOPE_EXIT
+	{
+		IFileManager::Get().DeleteDirectory(*Root, false, true);
+	};
+	const TArray<FString> Resources{TEXT("natives/stm/characters/hero.mesh.1"),
+	    TEXT("natives/stm/characters/rival.mesh.1"),
+	    TEXT("natives/stm/characters/hero.tex.2"),
+	    TEXT("natives/stm/streaming/characters/hero.tex.2"),
+	    TEXT("natives/stm/props/box.mesh.1"),
+	    TEXT("natives/stm/characters/hero.chain.3")};
+	// An uncompressed v4 archive: 16-byte header, 48-byte directory entries, one distinct byte per resource.
+	// Codec and hash correctness are independently covered by REPakFixtures; this fixture tests UI selection.
+	TArray<uint8> PakBytes;
+	FMemoryWriter Writer(PakBytes);
+	uint32 Magic = 0x414b504b;
+	uint32 Version = 4;
+	uint32 Count = Resources.Num();
+	uint32 Reserved = 0;
+	Writer << Magic << Version << Count << Reserved;
+	for (int32 Index = 0; Index < Resources.Num(); ++Index)
+	{
+		const uint64 Hash = FREPakArchive::HashPath(Resources[Index]);
+		uint32 UpperHash = uint32(Hash >> 32);
+		uint32 LowerHash = uint32(Hash);
+		uint64 Offset = 16 + Resources.Num() * 48 + Index;
+		uint64 Size = 1;
+		uint64 Flags = 0;
+		uint64 Checksum = 0;
+		Writer << UpperHash << LowerHash << Offset << Size << Size << Flags << Checksum;
+	}
+	for (uint8 Index = 0; Index < Resources.Num(); ++Index)
+	{
+		uint8 Payload = Index + 0x10;
+		Writer << Payload;
+	}
+	Writer.Close();
+	const FString PakPath = Root / TEXT("re_chunk_000.pak");
+	if (!TestTrue(TEXT("Write UI fixture PAK"), FFileHelper::SaveArrayToFile(PakBytes, *PakPath)))
+	{
+		return false;
+	}
+	auto Library = MakeShared<FREAssetLibrary>();
+	Library->Id = TEXT("TEST");
+	Library->Game = TEXT("TEST");
+	Library->Versions = {{TEXT("MESH_VERSION"), TEXT("1")}, {TEXT("TEX_VERSION"), TEXT("2")}, {TEXT("CHAIN_VERSION"), TEXT("3")}};
+	FString Error;
+	if (!TestTrue(TEXT("Parse UI fixture catalog"),
+	        Library->ParseCatalog(TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\n") TEXT("characters/hero.mesh\tHero\tCharacters\t\t\t\n")
+	                                  TEXT("characters/rival.mesh\tRival\tCharacters\t\t\t\n") TEXT("characters/hero.tex\tHero texture\tCharacters\t\t\t\n") TEXT("props/box.mesh\tBox\tProps\t\t\t\n")
+	                                      TEXT("characters/hero.chain\tHero chain\tCharacters\t\t\t\n"),
+	            Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	const TSharedPtr<FREAssetEntry>* Selected = Library->Entries.FindByPredicate([](const TSharedPtr<FREAssetEntry>& Entry) { return Entry->Path == TEXT("characters/hero.tex"); });
+	if (!TestNotNull(TEXT("Selected texture exists in catalog"), Selected))
+	{
+		return false;
+	}
+	FRESourceBinding Binding;
+	Binding.Game = TEXT("TEST");
+	Binding.Platform = TEXT("stm");
+	Binding.GameExecutable = Root / TEXT("fixture.exe");
+	Binding.Root = Root / TEXT("Extracted");
+	int32 RefreshCount = 0;
+	auto Extractor = SNew(SREGameExtractor).Library(Library).Binding(Binding).SelectedKeys(TArray<FString>{(*Selected)->Key}).OnExtracted_Lambda([&RefreshCount] { ++RefreshCount; });
+	auto MeshToggle = StaticCastSharedPtr<SCheckBox>(FindControl(Extractor, TEXT("SCheckBox"), FText::FromString(TEXT("MESH"))));
+	auto SelectedToggle = StaticCastSharedPtr<SCheckBox>(FindControl(Extractor, TEXT("SCheckBox"), NSLOCTEXT("RE2UE", "ExtractSelectedOnly", "Only assets selected in the browser")));
+	auto ReplaceToggle = StaticCastSharedPtr<SCheckBox>(FindControl(Extractor, TEXT("SCheckBox"), NSLOCTEXT("RE2UE", "ExtractReplaceExisting", "Replace existing files")));
+	auto PakToggle = StaticCastSharedPtr<SCheckBox>(FindControl(Extractor, TEXT("SCheckBox"), FText::FromString(FPaths::GetCleanFilename(PakPath))));
+	auto Filter = StaticCastSharedPtr<SEditableTextBox>(FindControl(Extractor, TEXT("SEditableTextBox")));
+	if (!TestTrue(TEXT("Find user-facing extraction controls"), MeshToggle && SelectedToggle && ReplaceToggle && PakToggle && Filter))
+	{
+		return false;
+	}
+	auto Preview = [&]()
+	{
+		Extractor->Preview();
+		if (Extractor->Future.IsValid())
+		{
+			Extractor->Future.Wait();
+			Extractor->Tick(FGeometry(), 0, 0);
+		}
+		if (!TestTrue(TEXT("Preview completes: ") + Extractor->Status.ToString(), Extractor->bPreviewReady))
+		{
+			return false;
+		}
+		return true;
+	};
+	if (!Preview())
+	{
+		return false;
+	}
+	TestEqual(TEXT("Default types include meshes, texture and its streaming payload, excluding chain"), Extractor->Plan.Items.Num(), 5);
+	TestTrue(TEXT("All selected paths resolve inside fixture archive"), Extractor->Plan.MissingPaths.IsEmpty());
+	MeshToggle->ToggleCheckedState();
+	TestFalse(TEXT("Changing file types invalidates preview through the checkbox delegate"), Extractor->bPreviewReady);
+	TestTrue(TEXT("Old planned files are removed"), Extractor->Plan.Items.IsEmpty());
+	if (!Preview())
+	{
+		return false;
+	}
+	TestEqual(TEXT("Texture type keeps regular and streaming files together"), Extractor->Plan.Items.Num(), 2);
+	MeshToggle->ToggleCheckedState();
+	if (!Preview())
+	{
+		return false;
+	}
+	Filter->SetText(FText::FromString(TEXT("characters/hero")));
+	TestFalse(TEXT("Path editing invalidates preview"), Extractor->bPreviewReady);
+	if (!Preview())
+	{
+		return false;
+	}
+	TestEqual(TEXT("Path filter removes rival and prop but retains hero mesh and textures"), Extractor->Plan.Items.Num(), 3);
+	SelectedToggle->ToggleCheckedState();
+	TestFalse(TEXT("Browser selection toggle invalidates preview"), Extractor->bPreviewReady);
+	if (!Preview())
+	{
+		return false;
+	}
+	TestEqual(TEXT("Selected browser key restricts output to texture and its streaming companion"), Extractor->Plan.Items.Num(), 2);
+	TestTrue(TEXT("Selected regular texture is planned"), Extractor->Plan.Items.ContainsByPredicate([&](const FREPakExtractItem& Item) { return Item.ResourcePath == Resources[2]; }));
+	TestTrue(TEXT("Selected streaming texture is planned"), Extractor->Plan.Items.ContainsByPredicate([&](const FREPakExtractItem& Item) { return Item.ResourcePath == Resources[3]; }));
+	PakToggle->ToggleCheckedState();
+	TestFalse(TEXT("Changing archives invalidates preview"), Extractor->bPreviewReady);
+	Extractor->Preview();
+	TestFalse(TEXT("No archives cannot start extraction preview"), Extractor->IsBusy());
+	PakToggle->ToggleCheckedState();
+	if (!Preview())
+	{
+		return false;
+	}
+	Extractor->Extract();
+	Extractor->Future.Wait();
+	Extractor->Tick(FGeometry(), 0, 0);
+	TestFalse(TEXT("Extraction returns to idle"), Extractor->IsBusy());
+	TestEqual(TEXT("Successful extraction refreshes browser"), RefreshCount, 1);
+	TestEqual(TEXT("Both selected resources written"), Extractor->Work->CompletedFiles.load(), 2);
+	for (int32 Index = 0; Index < Resources.Num(); ++Index)
+	{
+		const FString Output = Binding.Root / Resources[Index];
+		if (Index == 2 || Index == 3)
+		{
+			TArray<uint8> Actual;
+			TestTrue(TEXT("Read selected output: ") + Resources[Index], FFileHelper::LoadFileToArray(Actual, *Output));
+			TestTrue(TEXT("Output matches selected PAK bytes"), Actual == TArray<uint8>{uint8(Index + 0x10)});
+		}
+		else
+		{
+			TestFalse(TEXT("Unselected resource not written: ") + Resources[Index], IFileManager::Get().FileExists(*Output));
+		}
+	}
+	const FString TextureOutput = Binding.Root / Resources[2];
+	const TArray<uint8> Sentinel{0xaa, 0xbb};
+	TestTrue(TEXT("Set existing user content"), FFileHelper::SaveArrayToFile(Sentinel, *TextureOutput));
+	Extractor->Extract();
+	Extractor->Future.Wait();
+	Extractor->Tick(FGeometry(), 0, 0);
+	TestEqual(TEXT("Default mode skips both existing files"), Extractor->Work->SkippedFiles.load(), 2);
+	TestEqual(TEXT("Skipped files are not counted as writes"), Extractor->Work->CompletedFiles.load(), 0);
+	TArray<uint8> Actual;
+	FFileHelper::LoadFileToArray(Actual, *TextureOutput);
+	TestTrue(TEXT("Default mode preserves existing user content"), Actual == Sentinel);
+	ReplaceToggle->ToggleCheckedState();
+	Extractor->Extract();
+	Extractor->Future.Wait();
+	Extractor->Tick(FGeometry(), 0, 0);
+	FFileHelper::LoadFileToArray(Actual, *TextureOutput);
+	TestTrue(TEXT("Explicit replace checkbox restores archive content"), Actual == TArray<uint8>{0x12});
+
+	Extractor->Preview();
+	Extractor->Future.Wait();
+	// A completed worker can still be awaiting the next UI tick when the user presses Cancel.
+	Extractor->Work->bCancel = true;
+	Extractor->Tick(FGeometry(), 0, 0);
+	TestFalse(TEXT("Cancellation before UI consumption does not publish a stale preview"), Extractor->bPreviewReady);
+	TestFalse(TEXT("Cancelled preview returns to idle"), Extractor->IsBusy());
+	TestTrue(TEXT("Cancelled preview has no extractable plan"), Extractor->Plan.Items.IsEmpty());
+	TArray<FString> Pending;
+	IFileManager::Get().FindFilesRecursive(Pending, *Binding.Root, TEXT("*.pending"), true, false);
+	TestTrue(TEXT("Workflow leaves no partial output files"), Pending.IsEmpty());
+	return true;
+}

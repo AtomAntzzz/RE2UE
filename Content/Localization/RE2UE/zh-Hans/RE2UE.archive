@@ -1,4 +1,4 @@
-﻿{
+{
 	"FormatVersion": 2,
 	"Namespace": "",
 	"Subnamespaces": [
@@ -187,6 +187,15 @@
 				},
 				{
 					"Source": {
+						"Text": "A package with this library name already exists. Choose another name and preview again."
+					},
+					"Translation": {
+						"Text": "已存在同名资产库包。请换一个名称后重新预览。"
+					},
+					"Key": "CreatorPackageAlreadyExists"
+				},
+				{
+					"Source": {
 						"Text": "A plugin parent material is missing"
 					},
 					"Translation": {
@@ -268,6 +277,15 @@
 				},
 				{
 					"Source": {
+						"Text": "All"
+					},
+					"Translation": {
+						"Text": "全选"
+					},
+					"Key": "SelectAllChoices"
+				},
+				{
+					"Source": {
 						"Text": "Always Expand Tooltips"
 					},
 					"Translation": {
@@ -295,6 +313,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Archives (patches take priority)"
+					},
+					"Translation": {
+						"Text": "PAK 文件（补丁优先）"
+					},
+					"Key": "ExtractArchives"
+				},
+				{
+					"Source": {
 						"Text": "Ascending"
 					},
 					"Translation": {
@@ -310,6 +337,15 @@
 						"Text": "资产详细信息"
 					},
 					"Key": "AssetDetailsName"
+				},
+				{
+					"Source": {
+						"Text": "Asset lists (*.list;*.txt)|*.list;*.txt|All files (*.*)|*.*"
+					},
+					"Translation": {
+						"Text": "资产清单 (*.list;*.txt)|*.list;*.txt|所有文件 (*.*)|*.*"
+					},
+					"Key": "CreatorListFilter"
 				},
 				{
 					"Source": {
@@ -337,15 +373,6 @@
 						"Text": "可下载"
 					},
 					"Key": "Available"
-				},
-				{
-					"Source": {
-						"Text": "Bind Existing Extracted Folder"
-					},
-					"Translation": {
-						"Text": "绑定现有解压目录"
-					},
-					"Key": "BindExistingExtractedFolder"
 				},
 				{
 					"Source": {
@@ -421,6 +448,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Cancel"
+					},
+					"Translation": {
+						"Text": "取消"
+					},
+					"Key": "CancelTask"
+				},
+				{
+					"Source": {
 						"Text": "Cancel loading"
 					},
 					"Translation": {
@@ -457,6 +493,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Cancelled. {0}"
+					},
+					"Translation": {
+						"Text": "已取消。{0}"
+					},
+					"Key": "CreatorThumbnailCancelled"
+				},
+				{
+					"Source": {
 						"Text": "Cancelling download…"
 					},
 					"Translation": {
@@ -472,6 +517,123 @@
 						"Text": "正在取消；已经开始保存的主资产会先完成"
 					},
 					"Key": "CancellingMainAssetsAlreadyBeingSavedWillFinishFirst"
+				},
+				{
+					"Source": {
+						"Text": "Cancelling…"
+					},
+					"Translation": {
+						"Text": "正在取消…"
+					},
+					"Key": "CreatorCancelling"
+				},
+				{
+					"Source": {
+						"Text": "Cannot allocate the thumbnail encoding buffer."
+					},
+					"Translation": {
+						"Text": "无法为缩略图编码分配缓冲区。"
+					},
+					"Key": "ThumbnailMemoryFailed"
+				},
+				{
+					"Source": {
+						"Text": "Cannot allocate the thumbnail image."
+					},
+					"Translation": {
+						"Text": "无法为缩略图分配图像内存。"
+					},
+					"Key": "ThumbnailAllocationFailed"
+				},
+				{
+					"Source": {
+						"Text": "Cannot encode the rendered thumbnail as JP2."
+					},
+					"Translation": {
+						"Text": "无法将渲染的缩略图编码为 JP2。"
+					},
+					"Key": "ThumbnailEncodingFailed"
+				},
+				{
+					"Source": {
+						"Text": "Cannot publish library package: {0}"
+					},
+					"Translation": {
+						"Text": "无法保存最终资产库包：{0}"
+					},
+					"Key": "CreationCommitFailed"
+				},
+				{
+					"Source": {
+						"Text": "Cannot read a valid JP2 thumbnail: {0}"
+					},
+					"Translation": {
+						"Text": "无法读取有效的 JP2 缩略图：{0}"
+					},
+					"Key": "CreationBadThumbnail"
+				},
+				{
+					"Source": {
+						"Text": "Cannot read model file"
+					},
+					"Translation": {
+						"Text": "无法读取模型文件"
+					},
+					"Key": "CreatorUnreadableMesh"
+				},
+				{
+					"Source": {
+						"Text": "Cannot read source list: {0}"
+					},
+					"Translation": {
+						"Text": "无法读取源文件清单：{0}"
+					},
+					"Key": "CreationUnreadableList"
+				},
+				{
+					"Source": {
+						"Text": "Cannot read the completed library package."
+					},
+					"Translation": {
+						"Text": "无法读取已生成的资产库包。"
+					},
+					"Key": "CreationUnreadableOutput"
+				},
+				{
+					"Source": {
+						"Text": "Cannot scan natives directory: {0}"
+					},
+					"Translation": {
+						"Text": "无法扫描 natives 目录：{0}"
+					},
+					"Key": "CreationScanFailed"
+				},
+				{
+					"Source": {
+						"Text": "Cannot write library package: {0}"
+					},
+					"Translation": {
+						"Text": "无法写入资产库包：{0}"
+					},
+					"Key": "CreationCannotWrite"
+				},
+				{
+					"Source": {
+						"Text": "Cannot write thumbnail (existing files are not replaced): {0}"
+					},
+					"Translation": {
+						"Text": "无法写入缩略图（不会覆盖已有文件）：{0}"
+					},
+					"Key": "CreatorCannotWriteThumbnail"
+				},
+				{
+					"Source": {
+						"Text": "Cannot write thumbnail temporary file: {0}"
+					},
+					"Translation": {
+						"Text": "无法写入缩略图临时文件：{0}"
+					},
+					"Key": "CreatorCannotWriteThumbnailTemporary"
 				},
 				{
 					"Source": {
@@ -508,6 +670,87 @@
 						"Text": "检出文件或选择可写目录"
 					},
 					"Key": "CheckOutTheFileOrSelectAWritableFolder"
+				},
+				{
+					"Source": {
+						"Text": "Choose JP2 thumbnail directory"
+					},
+					"Translation": {
+						"Text": "选择 JP2 缩略图目录"
+					},
+					"Key": "CreatorChooseThumbnailDirectory"
+				},
+				{
+					"Source": {
+						"Text": "Choose a new .reassetlib filename; existing packages are never overwritten."
+					},
+					"Translation": {
+						"Text": "请使用新的 .reassetlib 文件名；不会覆盖已有资产库包。"
+					},
+					"Key": "CreationOutputExists"
+				},
+				{
+					"Source": {
+						"Text": "Choose a source and preview its index before creating a library."
+					},
+					"Translation": {
+						"Text": "请选择来源并预览索引，再创建资产库。"
+					},
+					"Key": "CreatorInitialStatus"
+				},
+				{
+					"Source": {
+						"Text": "Choose asset list"
+					},
+					"Translation": {
+						"Text": "选择资产清单"
+					},
+					"Key": "CreatorChooseList"
+				},
+				{
+					"Source": {
+						"Text": "Choose file types and archives, then preview the extraction."
+					},
+					"Translation": {
+						"Text": "请选择文件类型和 PAK 文件，然后预览解压内容。"
+					},
+					"Key": "ExtractChoose"
+				},
+				{
+					"Source": {
+						"Text": "Choose natives or its parent directory"
+					},
+					"Translation": {
+						"Text": "选择 natives 目录或其上级目录"
+					},
+					"Key": "CreatorChooseNatives"
+				},
+				{
+					"Source": {
+						"Text": "Choose natives or its parent directory, or a list containing natives/<platform>/ paths. Lists index names without verifying local files."
+					},
+					"Translation": {
+						"Text": "选择 natives 目录、其上级目录，或包含 natives/<platform>/ 路径的清单。清单仅用于建立名称索引，不会验证本地文件是否存在。"
+					},
+					"Key": "CreatorSourceTip"
+				},
+				{
+					"Source": {
+						"Text": "Choose source"
+					},
+					"Translation": {
+						"Text": "选择来源"
+					},
+					"Key": "CreatorBrowseSource"
+				},
+				{
+					"Source": {
+						"Text": "Choose thumbnail directory"
+					},
+					"Translation": {
+						"Text": "选择缩略图目录"
+					},
+					"Key": "CreatorBrowseThumbnails"
 				},
 				{
 					"Source": {
@@ -646,12 +889,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Create a Library (Deferred)"
+						"Text": "Create New Asset Library"
 					},
 					"Translation": {
-						"Text": "创建库（暂缓）"
+						"Text": "创建新资产库"
 					},
-					"Key": "CreateALibraryDeferred"
+					"Key": "CreateNewAssetLibrary"
 				},
 				{
 					"Source": {
@@ -661,6 +904,33 @@
 						"Text": "创建集合。"
 					},
 					"Key": "NewCollection_Tooltip"
+				},
+				{
+					"Source": {
+						"Text": "Create and add to browser"
+					},
+					"Translation": {
+						"Text": "创建并添加到浏览器"
+					},
+					"Key": "CreatorCreate"
+				},
+				{
+					"Source": {
+						"Text": "Created: {0}"
+					},
+					"Translation": {
+						"Text": "已创建：{0}"
+					},
+					"Key": "CreatorCreated"
+				},
+				{
+					"Source": {
+						"Text": "Created: {0}\n{1}"
+					},
+					"Translation": {
+						"Text": "已创建：{0}\n{1}"
+					},
+					"Key": "CreatorCreatedWithThumbnails"
 				},
 				{
 					"Source": {
@@ -835,12 +1105,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Enter a library name and a game ID containing only letters, numbers, underscores or hyphens."
+					},
+					"Translation": {
+						"Text": "请输入资产库名称和游戏 ID；游戏 ID 只能包含字母、数字、下划线或连字符。"
+					},
+					"Key": "CreationInvalidName"
+				},
+				{
+					"Source": {
 						"Text": "Entry key is missing or duplicated: "
 					},
 					"Translation": {
 						"Text": "条目键不存在或重复："
 					},
 					"Key": "EntryKeyIsMissingOrDuplicated"
+				},
+				{
+					"Source": {
+						"Text": "Existing JP2 thumbnails use the RE Asset Library filename and path CRC32 convention. Generated thumbnails are also saved here."
+					},
+					"Translation": {
+						"Text": "已有 JP2 缩略图须遵循 RE Asset Library 的命名规则，使用文件名和路径的 CRC32 校验值。新生成的缩略图也会保存在此目录。"
+					},
+					"Key": "CreatorThumbnailDirectoryTip"
 				},
 				{
 					"Source": {
@@ -853,12 +1141,57 @@
 				},
 				{
 					"Source": {
+						"Text": "Extract"
+					},
+					"Translation": {
+						"Text": "解压"
+					},
+					"Key": "ExtractNow"
+				},
+				{
+					"Source": {
+						"Text": "Extract Game Files"
+					},
+					"Translation": {
+						"Text": "解压游戏文件"
+					},
+					"Key": "ExtractGameFiles"
+				},
+				{
+					"Source": {
 						"Text": "Extracted Root Folder"
 					},
 					"Translation": {
 						"Text": "解压根目录"
 					},
 					"Key": "ExtractedRootFolder"
+				},
+				{
+					"Source": {
+						"Text": "Extracted natives directory"
+					},
+					"Translation": {
+						"Text": "已解压的 natives 目录"
+					},
+					"Key": "CreatorDirectorySource"
+				},
+				{
+					"Source": {
+						"Text": "Extracting files…"
+					},
+					"Translation": {
+						"Text": "正在解压文件…"
+					},
+					"Key": "ExtractRunning"
+				},
+				{
+					"Source": {
+						"Text": "Extraction cancelled."
+					},
+					"Translation": {
+						"Text": "已取消解压。"
+					},
+					"Key": "ExtractionCancelled"
 				},
 				{
 					"Source": {
@@ -889,6 +1222,33 @@
 				},
 				{
 					"Source": {
+						"Text": "File dialogs are unavailable; enter the path directly."
+					},
+					"Translation": {
+						"Text": "文件选择窗口不可用，请直接输入路径。"
+					},
+					"Key": "CreatorNoDesktopDialogs"
+				},
+				{
+					"Source": {
+						"Text": "File type {0} has conflicting versions {1} and {2}. Use a source containing one version per type; the library format cannot represent both."
+					},
+					"Translation": {
+						"Text": "文件类型 {0} 同时存在版本 {1} 和 {2}，两者冲突。资产库格式无法同时记录这两个版本，请确保来源中每种文件类型只有一个版本。"
+					},
+					"Key": "CreationMixedVersions"
+				},
+				{
+					"Source": {
+						"Text": "File types"
+					},
+					"Translation": {
+						"Text": "文件类型"
+					},
+					"Key": "ExtractFileTypes"
+				},
+				{
+					"Source": {
 						"Text": "Filter Display"
 					},
 					"Translation": {
@@ -913,6 +1273,15 @@
 						"Text": "按选择筛选"
 					},
 					"Key": "FilterBySelection"
+				},
+				{
+					"Source": {
+						"Text": "Filter by source path (optional)"
+					},
+					"Translation": {
+						"Text": "按源文件路径筛选（可选）"
+					},
+					"Key": "ExtractPathFilter"
 				},
 				{
 					"Source": {
@@ -1033,21 +1402,30 @@
 				},
 				{
 					"Source": {
-						"Text": "Full Setup and Extraction (Deferred)"
-					},
-					"Translation": {
-						"Text": "完整设置与解压（暂缓）"
-					},
-					"Key": "FullSetupAndExtractionDeferred"
-				},
-				{
-					"Source": {
 						"Text": "Game"
 					},
 					"Translation": {
 						"Text": "游戏"
 					},
 					"Key": "Game"
+				},
+				{
+					"Source": {
+						"Text": "Game EXE (optional for extracted files)"
+					},
+					"Translation": {
+						"Text": "游戏 EXE（使用已解压文件时可留空）"
+					},
+					"Key": "GameExecutable"
+				},
+				{
+					"Source": {
+						"Text": "Game ID"
+					},
+					"Translation": {
+						"Text": "游戏 ID"
+					},
+					"Key": "CreatorGameID"
 				},
 				{
 					"Source": {
@@ -1066,6 +1444,15 @@
 						"Text": "GameInfo fileTypeWhiteList 必须是字符串数组"
 					},
 					"Key": "GameInfoFileTypeWhiteListMustBeAnArrayOfStrings"
+				},
+				{
+					"Source": {
+						"Text": "Generate missing model thumbnails (supported DD2 meshes only)"
+					},
+					"Translation": {
+						"Text": "生成缺失的模型缩略图（仅支持部分 DD2 网格格式）"
+					},
+					"Key": "CreatorGenerateThumbnails"
 				},
 				{
 					"Source": {
@@ -1321,6 +1708,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Invalid source path on line {0}: {1}. Expected natives/<platform>/<file>."
+					},
+					"Translation": {
+						"Text": "第 {0} 行的源路径无效：{1}。应使用 natives/<platform>/<file> 格式。"
+					},
+					"Key": "CreationInvalidSourcePath"
+				},
+				{
+					"Source": {
 						"Text": "Invalid upstream library directory"
 					},
 					"Translation": {
@@ -1330,12 +1726,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Invalid versioned filename: {0}"
+					},
+					"Translation": {
+						"Text": "带版本号的文件名无效：{0}"
+					},
+					"Key": "CreationInvalidExtension"
+				},
+				{
+					"Source": {
 						"Text": "InvalidRequest: a valid request JSON file and explicit LibraryId / BindingId / AssetKeys are required; import also requires Mode / target / bReplaceExisting"
 					},
 					"Translation": {
 						"Text": "InvalidRequest: 需要有效请求 JSON 文件和显式字段 LibraryId / BindingId / AssetKeys；导入还需 Mode / 目标 / bReplaceExisting"
 					},
 					"Key": "InvalidRequestAValidRequestJSONFileAndExplicitLibraryId"
+				},
+				{
+					"Source": {
+						"Text": "JP2 thumbnails"
+					},
+					"Translation": {
+						"Text": "JP2 缩略图"
+					},
+					"Key": "CreatorThumbnailDirectory"
 				},
 				{
 					"Source": {
@@ -1399,6 +1813,24 @@
 						"Text": "Dirt 等分层效果后续还原"
 					},
 					"Key": "LayeredEffectsSuchAsDirtAreDeferred"
+				},
+				{
+					"Source": {
+						"Text": "Library file types must be lowercase extension names."
+					},
+					"Translation": {
+						"Text": "资产库文件类型必须填写小写扩展名。"
+					},
+					"Key": "CreationInvalidWhitelist"
+				},
+				{
+					"Source": {
+						"Text": "Library name"
+					},
+					"Translation": {
+						"Text": "资产库名称"
+					},
+					"Key": "CreatorLibraryName"
 				},
 				{
 					"Source": {
@@ -1546,6 +1978,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Model thumbnails: {0} / {1}\n{2}"
+					},
+					"Translation": {
+						"Text": "模型缩略图：{0} / {1}\n{2}"
+					},
+					"Key": "CreatorRendering"
+				},
+				{
+					"Source": {
 						"Text": "Name"
 					},
 					"Translation": {
@@ -1636,12 +2077,30 @@
 				},
 				{
 					"Source": {
+						"Text": "No versioned assets were found in the source."
+					},
+					"Translation": {
+						"Text": "来源中未找到带版本号的资产文件。"
+					},
+					"Key": "CreationEmptySource"
+				},
+				{
+					"Source": {
 						"Text": "None"
 					},
 					"Translation": {
 						"Text": "无"
 					},
 					"Key": "None"
+				},
+				{
+					"Source": {
+						"Text": "None"
+					},
+					"Translation": {
+						"Text": "全不选"
+					},
+					"Key": "SelectNoChoices"
 				},
 				{
 					"Source": {
@@ -1690,6 +2149,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Only assets selected in the browser"
+					},
+					"Translation": {
+						"Text": "仅解压浏览器中选中的资产"
+					},
+					"Key": "ExtractSelectedOnly"
+				},
+				{
+					"Source": {
+						"Text": "Open Extract Folder"
+					},
+					"Translation": {
+						"Text": "打开解压目录"
+					},
+					"Key": "OpenExtractFolder"
+				},
+				{
+					"Source": {
 						"Text": "Open UE asset"
 					},
 					"Translation": {
@@ -1705,6 +2182,15 @@
 						"Text": "操作已取消，原库保留"
 					},
 					"Key": "OperationCancelledTheOriginalLibraryWasPreserved"
+				},
+				{
+					"Source": {
+						"Text": "Optional existing folder"
+					},
+					"Translation": {
+						"Text": "已有文件夹（可选）"
+					},
+					"Key": "CreatorThumbnailHint"
 				},
 				{
 					"Source": {
@@ -1861,6 +2347,69 @@
 				},
 				{
 					"Source": {
+						"Text": "Preview"
+					},
+					"Translation": {
+						"Text": "预览"
+					},
+					"Key": "ExtractPreview"
+				},
+				{
+					"Source": {
+						"Text": "Preview cancelled."
+					},
+					"Translation": {
+						"Text": "已取消预览。"
+					},
+					"Key": "CreatorPreviewCancelled"
+				},
+				{
+					"Source": {
+						"Text": "Preview index"
+					},
+					"Translation": {
+						"Text": "预览索引"
+					},
+					"Key": "CreatorPreview"
+				},
+				{
+					"Source": {
+						"Text": "Preview ready. Review the entries, then create the package."
+					},
+					"Translation": {
+						"Text": "预览已就绪。请检查条目，然后创建资产库包。"
+					},
+					"Key": "CreatorPreviewReady"
+				},
+				{
+					"Source": {
+						"Text": "Preview the index to check the updated settings."
+					},
+					"Translation": {
+						"Text": "设置已更改，请重新预览索引进行检查。"
+					},
+					"Key": "CreatorChangedStatus"
+				},
+				{
+					"Source": {
+						"Text": "Preview this library before creating its package."
+					},
+					"Translation": {
+						"Text": "请先预览此资产库，再创建资产库包。"
+					},
+					"Key": "CreationNeedsPreview"
+				},
+				{
+					"Source": {
+						"Text": "Processed {0} files; skipped {1} existing files. {2} requested files were not found in the selected archives."
+					},
+					"Translation": {
+						"Text": "已处理 {0} 个文件，跳过 {1} 个已有文件。另有 {2} 个所需文件未在选中的 PAK 文件中找到。"
+					},
+					"Key": "ExtractFinished"
+				},
+				{
+					"Source": {
 						"Text": "Provide a binding ID, library, game, platform, absolute extracted folder and import root under /Game"
 					},
 					"Translation": {
@@ -1915,6 +2464,15 @@
 				},
 				{
 					"Source": {
+						"Text": "RE asset list (.list)"
+					},
+					"Translation": {
+						"Text": "RE 资产清单 (.list)"
+					},
+					"Key": "CreatorListSource"
+				},
+				{
+					"Source": {
 						"Text": "RE2UE Task Results"
 					},
 					"Translation": {
@@ -1930,6 +2488,15 @@
 						"Text": "RE2UE 检查与依赖结果"
 					},
 					"Key": "RE2UEValidationAndDependencies"
+				},
+				{
+					"Source": {
+						"Text": "Reading archive indexes and checking selected files…"
+					},
+					"Translation": {
+						"Text": "正在读取 PAK 索引并检查选中的文件…"
+					},
+					"Key": "ExtractReadingArchives"
 				},
 				{
 					"Source": {
@@ -2023,6 +2590,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Replace existing files"
+					},
+					"Translation": {
+						"Text": "覆盖已有文件"
+					},
+					"Key": "ExtractReplaceExisting"
+				},
+				{
+					"Source": {
 						"Text": "Replace main assets and dependencies; keep existing assets when disabled"
 					},
 					"Translation": {
@@ -2047,6 +2623,15 @@
 						"Text": "必需 · "
 					},
 					"Key": "Required"
+				},
+				{
+					"Source": {
+						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported DD2 meshes using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
+					},
+					"Translation": {
+						"Text": "需要先预览仅含一个平台的来源，并选择缩略图目录。对支持的 DD2 网格使用素色材质渲染，其他网格格式会列为已跳过。已有 JP2 文件会保留；取消后，已生成的文件也会保留在此目录。不会保存虚幻资产。"
+					},
+					"Key": "CreatorGenerateThumbnailsTip"
 				},
 				{
 					"Source": {
@@ -2167,6 +2752,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Scanning and indexing source"
+					},
+					"Translation": {
+						"Text": "正在扫描来源并建立索引"
+					},
+					"Key": "CreatorScanning"
+				},
+				{
+					"Source": {
 						"Text": "Search"
 					},
 					"Translation": {
@@ -2248,6 +2842,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Search preview paths"
+					},
+					"Translation": {
+						"Text": "搜索预览中的路径"
+					},
+					"Key": "CreatorSearchPreview"
+				},
+				{
+					"Source": {
 						"Text": "Select Flat Import folder"
 					},
 					"Translation": {
@@ -2290,6 +2893,33 @@
 						"Text": "请先选择资产库"
 					},
 					"Key": "SelectAnAssetLibraryFirst"
+				},
+				{
+					"Source": {
+						"Text": "Select an existing game EXE, or leave it empty to use an already extracted folder."
+					},
+					"Translation": {
+						"Text": "请选择已有的游戏 EXE，或留空以使用已解压的目录。"
+					},
+					"Key": "InvalidGameExecutable"
+				},
+				{
+					"Source": {
+						"Text": "Select an extracted natives directory or a list file."
+					},
+					"Translation": {
+						"Text": "请选择已解压的 natives 目录或清单文件。"
+					},
+					"Key": "CreationMissingSource"
+				},
+				{
+					"Source": {
+						"Text": "Select an extracted natives directory or its parent: {0}"
+					},
+					"Translation": {
+						"Text": "请选择已解压的 natives 目录或其上级目录：{0}"
+					},
+					"Key": "CreationMissingNatives"
 				},
 				{
 					"Source": {
@@ -2347,6 +2977,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select at least one archive and file type."
+					},
+					"Translation": {
+						"Text": "请至少选择一个 PAK 文件和一种文件类型。"
+					},
+					"Key": "ExtractNothingSelected"
+				},
+				{
+					"Source": {
 						"Text": "Select the Extracted Root Folder Containing Natives"
 					},
 					"Translation": {
@@ -2362,6 +3001,33 @@
 						"Text": "选择关联 MESH"
 					},
 					"Key": "SelectTheAssociatedMESH"
+				},
+				{
+					"Source": {
+						"Text": "Select the game executable"
+					},
+					"Translation": {
+						"Text": "选择游戏 EXE"
+					},
+					"Key": "SelectGameExecutable"
+				},
+				{
+					"Source": {
+						"Text": "Set Game Extract Paths"
+					},
+					"Translation": {
+						"Text": "设置游戏解压路径"
+					},
+					"Key": "SetGameExtractPaths"
+				},
+				{
+					"Source": {
+						"Text": "Set the game EXE and extract folder before extracting files."
+					},
+					"Translation": {
+						"Text": "请先设置游戏 EXE 和解压目录，再解压文件。"
+					},
+					"Key": "ExtractionNeedsPaths"
 				},
 				{
 					"Source": {
@@ -2500,6 +3166,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Source"
+					},
+					"Translation": {
+						"Text": "来源"
+					},
+					"Key": "CreatorSource"
+				},
+				{
+					"Source": {
 						"Text": "Source Path"
 					},
 					"Translation": {
@@ -2533,6 +3208,15 @@
 						"Text": "来源文件缺失"
 					},
 					"Key": "SourceFileMissing"
+				},
+				{
+					"Source": {
+						"Text": "Source type"
+					},
+					"Translation": {
+						"Text": "来源类型"
+					},
+					"Key": "CreatorSourceType"
 				},
 				{
 					"Source": {
@@ -2653,6 +3337,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The editor did not return a rendered thumbnail"
+					},
+					"Translation": {
+						"Text": "编辑器未返回渲染后的缩略图"
+					},
+					"Key": "CreatorEmptyRender"
+				},
+				{
+					"Source": {
 						"Text": "The first pass does not preserve every game mip"
 					},
 					"Translation": {
@@ -2695,6 +3388,15 @@
 						"Text": "原分类已删除，返回库根"
 					},
 					"Key": "TheOriginalCategoryWasRemovedReturnedToTheLibrary2"
+				},
+				{
+					"Source": {
+						"Text": "The preview will show versions, platforms, languages and browsable entries. File types: mesh, chain, chain2."
+					},
+					"Translation": {
+						"Text": "预览将显示版本、平台、语言和可浏览条目。文件类型：mesh、chain、chain2。"
+					},
+					"Key": "CreatorPreviewEmpty"
 				},
 				{
 					"Source": {
@@ -2770,12 +3472,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Thumbnail data could not be verified in the completed library package."
+					},
+					"Translation": {
+						"Text": "无法验证已生成资产库包中的缩略图数据。"
+					},
+					"Key": "CreationThumbnailWriteFailed"
+				},
+				{
+					"Source": {
+						"Text": "Thumbnail directory does not exist: {0}"
+					},
+					"Translation": {
+						"Text": "缩略图目录不存在：{0}"
+					},
+					"Key": "CreationMissingThumbnailDirectory"
+				},
+				{
+					"Source": {
+						"Text": "Thumbnail encoding requires one non-empty image."
+					},
+					"Translation": {
+						"Text": "缩略图编码需要一张非空图像。"
+					},
+					"Key": "ThumbnailRequiresOneImage"
+				},
+				{
+					"Source": {
 						"Text": "Thumbnails"
 					},
 					"Translation": {
 						"Text": "缩略图"
 					},
 					"Key": "ThumbnailsHeading"
+				},
+				{
+					"Source": {
+						"Text": "Thumbnails: {0} generated, {1} existing, {2} skipped (see details above)."
+					},
+					"Translation": {
+						"Text": "缩略图：已生成 {0} 张，已有 {1} 张，跳过 {2} 张（详见上方）。"
+					},
+					"Key": "CreatorThumbnailSummary"
 				},
 				{
 					"Source": {
@@ -2848,6 +3586,15 @@
 						"Text": "未知"
 					},
 					"Key": "SizeUnknown"
+				},
+				{
+					"Source": {
+						"Text": "Unknown platform or language suffix: {0}"
+					},
+					"Translation": {
+						"Text": "无法识别的平台或语言后缀：{0}"
+					},
+					"Key": "CreationUnknownVariant"
 				},
 				{
 					"Source": {
@@ -3112,6 +3859,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Writing and validating library package"
+					},
+					"Translation": {
+						"Text": "正在写入并验证资产库包"
+					},
+					"Key": "CreatorPackaging"
+				},
+				{
+					"Source": {
 						"Text": "Wrong type"
 					},
 					"Translation": {
@@ -3130,12 +3886,30 @@
 				},
 				{
 					"Source": {
+						"Text": "e.g. DD2"
+					},
+					"Translation": {
+						"Text": "例如 DD2"
+					},
+					"Key": "CreatorGameIDHint"
+				},
+				{
+					"Source": {
 						"Text": "for more information"
 					},
 					"Translation": {
 						"Text": "查看更多"
 					},
 					"Key": "ForMoreInformation"
+				},
+				{
+					"Source": {
+						"Text": "language-neutral"
+					},
+					"Translation": {
+						"Text": "不区分语言"
+					},
+					"Key": "CreatorLanguageNeutral"
 				},
 				{
 					"Source": {
@@ -3148,6 +3922,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} ({1} processed)"
+					},
+					"Translation": {
+						"Text": "{0}（已处理 {1} 项）"
+					},
+					"Key": "CreatorWorking"
+				},
+				{
+					"Source": {
 						"Text": "{0} RE assets"
 					},
 					"Translation": {
@@ -3157,12 +3940,30 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} files, {1} unpacked. {2} requested files not found in the selected archives."
+					},
+					"Translation": {
+						"Text": "共 {0} 个文件，解压后占用 {1}。另有 {2} 个所需文件未在选中的 PAK 文件中找到。"
+					},
+					"Key": "ExtractPreviewSummary"
+				},
+				{
+					"Source": {
 						"Text": "{0} import locations · {1} problems"
 					},
 					"Translation": {
 						"Text": "导入位置 {0} · 异常 {1}"
 					},
 					"Key": "ImportLocationCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} indexed entries / {1} browsable entries / {2} existing thumbnails\nVersions: {3}\nNative platforms: {4} | Languages: {5}\nIgnored files: {6} | Duplicate paths: {7}"
+					},
+					"Translation": {
+						"Text": "索引条目：{0} / 可浏览条目：{1} / 已有缩略图：{2}\n版本：{3}\n来源平台：{4} | 语言：{5}\n已忽略文件：{6} | 重复路径：{7}"
+					},
+					"Key": "CreatorPreviewSummary"
 				},
 				{
 					"Source": {
@@ -3220,6 +4021,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} → {1}"
+					},
+					"Translation": {
+						"Text": "{0} → {1}"
+					},
+					"Key": "ExtractTarget"
+				},
+				{
+					"Source": {
 						"Text": "{0}:"
 					},
 					"Translation": {
@@ -3235,6 +4045,15 @@
 						"Text": "{0}：首轮未还原 {1}"
 					},
 					"Key": "NotReproducedInTheFirstPass"
+				},
+				{
+					"Source": {
+						"Text": "{0}: {1}"
+					},
+					"Translation": {
+						"Text": "{0}：{1}"
+					},
+					"Key": "CreatorThumbnailFailure"
 				}
 			]
 		}
