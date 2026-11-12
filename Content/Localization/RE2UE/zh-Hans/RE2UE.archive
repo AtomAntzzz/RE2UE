@@ -205,12 +205,30 @@
 				},
 				{
 					"Source": {
+						"Text": "A mesh could not be imported. Its scene node is retained without this mesh component."
+					},
+					"Translation": {
+						"Text": "一个模型未能导入，已保留其场景节点，不创建该模型组件。"
+					},
+					"Key": "SceneMeshImportFailed"
+				},
+				{
+					"Source": {
 						"Text": "A plugin parent material is missing"
 					},
 					"Translation": {
 						"Text": "插件母材质缺失"
 					},
 					"Key": "APluginParentMaterialIsMissing"
+				},
+				{
+					"Source": {
+						"Text": "A recursive scene reference was skipped. The containing folder is retained."
+					},
+					"Translation": {
+						"Text": "已跳过循环引用的场景，并保留所在文件夹。"
+					},
+					"Key": "SceneReferenceCycle"
 				},
 				{
 					"Source": {
@@ -499,6 +517,15 @@
 						"Text": "请绑定已有解压目录"
 					},
 					"Key": "BindAnExistingExtractedFolder"
+				},
+				{
+					"Source": {
+						"Text": "Bone '{0}' becomes an empty or duplicate Unreal Engine bone name."
+					},
+					"Translation": {
+						"Text": "骨骼“{0}”转换后得到空名称或重复的虚幻引擎骨骼名称。"
+					},
+					"Key": "InvalidUEBoneName"
 				},
 				{
 					"Source": {
@@ -1195,6 +1222,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Could not read a referenced scene. The containing folder is retained."
+					},
+					"Translation": {
+						"Text": "无法读取引用的场景，已保留所在文件夹。"
+					},
+					"Key": "MissingNestedScene"
+				},
+				{
+					"Source": {
+						"Text": "Could not read scene dependency '{0}'."
+					},
+					"Translation": {
+						"Text": "无法读取场景依赖“{0}”。"
+					},
+					"Key": "SceneDependencyReadFailed"
+				},
+				{
+					"Source": {
 						"Text": "Could not read the source file"
 					},
 					"Translation": {
@@ -1291,6 +1336,15 @@
 						"Text": "正在创建可编辑资产库"
 					},
 					"Key": "CreatorPackaging"
+				},
+				{
+					"Source": {
+						"Text": "Custom light attenuation is approximated with Unreal Engine falloff and the source reference effective range."
+					},
+					"Translation": {
+						"Text": "自定义灯光衰减使用虚幻引擎的衰减方式和源参考有效范围作近似。"
+					},
+					"Key": "SceneLightAttenuation"
 				},
 				{
 					"Source": {
@@ -1426,6 +1480,15 @@
 						"Text": "不同来源映射到相同目标"
 					},
 					"Key": "DifferentSourcesMapToTheSameTarget"
+				},
+				{
+					"Source": {
+						"Text": "Directional lights use the serialized direction and intensity as a static approximation. Weather, time of day and shadow projection textures are not recreated."
+					},
+					"Translation": {
+						"Text": "方向光使用文件保存的方向和强度作静态近似，不重建天气、时间变化和阴影投影贴图。"
+					},
+					"Key": "SceneDirectionalApproximation"
 				},
 				{
 					"Source": {
@@ -2086,6 +2149,15 @@
 				},
 				{
 					"Source": {
+						"Text": "IES light profiles are not imported. The lights are retained without the profiles."
+					},
+					"Translation": {
+						"Text": "暂不导入 IES 配光文件，灯光会保留但不使用该配光文件。"
+					},
+					"Key": "SceneLightIES"
+				},
+				{
+					"Source": {
 						"Text": "Import"
 					},
 					"Translation": {
@@ -2374,6 +2446,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Joint attachments use the authored local transform; source joint constraints are not recreated."
+					},
+					"Translation": {
+						"Text": "关节挂接使用文件保存的局部变换，不重建源关节约束。"
+					},
+					"Key": "SceneJointConstraint"
+				},
+				{
+					"Source": {
 						"Text": "Keep new dependencies referenced by modified objects"
 					},
 					"Translation": {
@@ -2506,6 +2587,15 @@
 						"Text": "需要 LibraryId、BindingId 与 AssetKeys"
 					},
 					"Key": "LibraryIdBindingIdAndAssetKeysAreRequired"
+				},
+				{
+					"Source": {
+						"Text": "Lights use native Unreal Engine components. Source brightness, color response, attenuation, lighting targets and controller-driven changes may differ from the game."
+					},
+					"Translation": {
+						"Text": "灯光使用虚幻引擎原生组件。源亮度、颜色响应、衰减、照明对象及控制器驱动的变化可能与游戏不同。"
+					},
+					"Key": "SceneLightApproximation"
 				},
 				{
 					"Source": {
@@ -2986,6 +3076,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Open a different level before replacing this scene, or choose another import folder."
+					},
+					"Translation": {
+						"Text": "替换此场景前请先打开其他关卡，或选择其他导入文件夹。"
+					},
+					"Key": "CloseSceneBeforeOverride"
+				},
+				{
+					"Source": {
 						"Text": "Open extract folder when finished"
 					},
 					"Translation": {
@@ -3292,6 +3391,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Projection spotlights are imported as spotlights without their projection textures."
+					},
+					"Translation": {
+						"Text": "投影聚光灯导入为普通聚光灯，不包含投影贴图。"
+					},
+					"Key": "SceneProjectionLight"
+				},
+				{
+					"Source": {
 						"Text": "Provide a binding ID, library, game, platform, absolute extracted folder and import root under /Game"
 					},
 					"Translation": {
@@ -3352,6 +3460,15 @@
 						"Text": "RE 资产清单 (.list)"
 					},
 					"Key": "CreatorListSource"
+				},
+				{
+					"Source": {
+						"Text": "RE unitless light intensities are retained as Unreal Engine unitless values; their visual brightness is approximate."
+					},
+					"Translation": {
+						"Text": "RE 无单位灯光强度保留为虚幻引擎的无单位数值，实际亮度为近似效果。"
+					},
+					"Key": "SceneUnitlessLight"
 				},
 				{
 					"Source": {
@@ -3715,6 +3832,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Review the imported level and the reported source dependencies."
+					},
+					"Translation": {
+						"Text": "请检查导入的关卡及报告中的源依赖项。"
+					},
+					"Key": "ReviewSceneImport"
+				},
+				{
+					"Source": {
 						"Text": "Review the reported chain data. Other supported chains can still be imported."
 					},
 					"Translation": {
@@ -3820,6 +3946,15 @@
 						"Text": "正在扫描来源并建立索引"
 					},
 					"Key": "CreatorScanning"
+				},
+				{
+					"Source": {
+						"Text": "Scene Node {0}"
+					},
+					"Translation": {
+						"Text": "场景节点 {0}"
+					},
+					"Key": "UnnamedSceneNode"
 				},
 				{
 					"Source": {
@@ -4327,6 +4462,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Source '{0}' changed after validation. Start the import again."
+					},
+					"Translation": {
+						"Text": "源文件“{0}”在验证后发生变化，请重新开始导入。"
+					},
+					"Key": "SceneDependencyChanged"
+				},
+				{
+					"Source": {
 						"Text": "Source Path"
 					},
 					"Translation": {
@@ -4405,6 +4549,15 @@
 						"Text": "源面板"
 					},
 					"Key": "ToggleSourcesView_NewStyle"
+				},
+				{
+					"Source": {
+						"Text": "Spotlight cone and spread are approximated with Unreal Engine inner and outer cone angles; the source edge falloff is not reproduced."
+					},
+					"Translation": {
+						"Text": "聚光灯锥角和扩散使用虚幻引擎的内外锥角作近似，不重建源边缘衰减。"
+					},
+					"Key": "SceneSpotApproximation"
 				},
 				{
 					"Source": {
@@ -4552,6 +4705,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The affected material input is disabled. Review the imported appearance and the reported texture."
+					},
+					"Translation": {
+						"Text": "已禁用受影响的材质输入，请检查导入后的外观及报告中的纹理。"
+					},
+					"Key": "SceneTextureFallback"
+				},
+				{
+					"Source": {
 						"Text": "The animation source changed after preparation."
 					},
 					"Translation": {
@@ -4585,6 +4747,15 @@
 						"Text": "资产库包已更改。当前目录已重新加载，不包含旧修改。之前的修改保留在：{0}"
 					},
 					"Key": "WorkspaceSourceChanged"
+				},
+				{
+					"Source": {
+						"Text": "The mesh could not be prepared. Its scene node will be retained without this mesh component."
+					},
+					"Translation": {
+						"Text": "无法准备模型，将保留其场景节点，不创建该模型组件。"
+					},
+					"Key": "SceneMeshUnavailable"
 				},
 				{
 					"Source": {
@@ -4873,6 +5044,15 @@
 						"Text": "解压"
 					},
 					"Key": "Unpack"
+				},
+				{
+					"Source": {
+						"Text": "Unreal Engine could not save the level. The generated level remains in memory for inspection."
+					},
+					"Translation": {
+						"Text": "虚幻引擎无法保存关卡。生成的关卡仍保留在内存中，可供检查。"
+					},
+					"Key": "SceneSaveFailed"
 				},
 				{
 					"Source": {
@@ -5380,6 +5560,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0}: a light has invalid parameters and was skipped. The scene node is retained."
+					},
+					"Translation": {
+						"Text": "{0}：一个灯光的参数无效，已跳过该灯光并保留场景节点。"
+					},
+					"Key": "SceneInvalidLight"
+				},
+				{
+					"Source": {
 						"Text": "{0}: assets / total assets in this task"
 					},
 					"Translation": {
@@ -5413,6 +5602,15 @@
 						"Text": "{0}：已索引 {1} 个条目。导入和生成的缩略图保存在此资产库的可编辑目录中。"
 					},
 					"Key": "CreatorMaintenanceSummary"
+				},
+				{
+					"Source": {
+						"Text": "{0}: {1} source components are not recreated. Their scene nodes are retained."
+					},
+					"Translation": {
+						"Text": "{0}：未重建 {1} 个源组件，已保留其场景节点。"
+					},
+					"Key": "UnsupportedSceneComponentCount"
 				}
 			]
 		}

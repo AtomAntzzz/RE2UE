@@ -71,7 +71,7 @@ bool FRESceneSurveyTest::RunTest(const FString&)
 	TArray<FString> Paths;
 	IFileManager::Get().FindFilesRecursive(Paths, *Root, TEXT("*.scn.21"), true, false);
 	TestTrue(TEXT("Source scenes found"), !Paths.IsEmpty());
-	int32 Passed = 0, Nodes = 0, Meshes = 0, Nested = 0;
+	int32 Passed = 0, Nodes = 0, Meshes = 0, Nested = 0, Lights = 0, SkippedLights = 0;
 	TArray<TSharedPtr<FJsonValue>> Failures;
 	for (const auto& Path : Paths)
 	{
@@ -87,11 +87,13 @@ bool FRESceneSurveyTest::RunTest(const FString&)
 			continue;
 		}
 		++Passed;
+		for (const auto& Diagnostic : Scene.Diagnostics) SkippedLights += Diagnostic.Contains(TEXT("a light has invalid parameters"));
 		Nodes += Scene.Nodes.Num();
 		for (const auto& Node : Scene.Nodes)
 		{
 			Meshes += Node.Meshes.Num();
 			Nested += !Node.NestedScene.IsEmpty();
+			Lights += Node.Lights.Num();
 		}
 	}
 	auto Report = MakeShared<FJsonObject>();
@@ -100,12 +102,14 @@ bool FRESceneSurveyTest::RunTest(const FString&)
 	Report->SetNumberField(TEXT("nodes"), Nodes);
 	Report->SetNumberField(TEXT("meshes"), Meshes);
 	Report->SetNumberField(TEXT("nested_scenes"), Nested);
+	Report->SetNumberField(TEXT("lights"), Lights);
+	Report->SetNumberField(TEXT("skipped_lights"), SkippedLights);
 	Report->SetArrayField(TEXT("failures"), Failures);
 	FString Json;
 	FJsonSerializer::Serialize(Report, TJsonWriterFactory<>::Create(&Json));
 	const FString Output = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Saved/Acceptance/scn-2026-11-12/native-survey.json");
 	TestTrue(TEXT("Write survey"), FFileHelper::SaveStringToFile(Json, *Output));
-	AddInfo(FString::Printf(TEXT("SCN: %d/%d readable, %d nodes, %d mesh components, %d nested references"), Passed, Paths.Num(), Nodes, Meshes, Nested));
+	AddInfo(FString::Printf(TEXT("SCN: %d/%d readable, %d nodes, %d mesh components, %d nested references, %d lights, %d skipped lights"), Passed, Paths.Num(), Nodes, Meshes, Nested, Lights, SkippedLights));
 	TestEqual(TEXT("Declared corpus readable"), Passed, Paths.Num());
 	return true;
 }

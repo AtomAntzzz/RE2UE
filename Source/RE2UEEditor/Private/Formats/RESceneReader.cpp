@@ -9,6 +9,11 @@
 namespace
 {
 	constexpr uint32 GameObjectType = 0xc902a417, TransformType = 0xdfac3046, MeshType = 0xbe980941, FolderType = 0xaea2d9cc;
+	constexpr uint32 PointLightType = 0xb4370344, SpotLightType = 0x08d6f0e8, ProjectionSpotLightType = 0x6c397362, DirectionalLightType = 0x47a4237d;
+	bool IsLight(uint32 Type)
+	{
+		return Type == PointLightType || Type == SpotLightType || Type == ProjectionSpotLightType || Type == DirectionalLightType;
+	}
 	struct FSceneField
 	{
 		uint32 Size, Alignment;
@@ -156,7 +161,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 		{
 			return R.Fail(TEXT("RSZ layout"), Info + I * 8, *FString::Printf(TEXT("unsupported type %08x / CRC %08x; update the DD2 schema"), Instance.Type, CRC));
 		}
-		const bool bCapture = Instance.Type == GameObjectType || Instance.Type == TransformType || Instance.Type == MeshType || Instance.Type == FolderType;
+		const bool bCapture = Instance.Type == GameObjectType || Instance.Type == TransformType || Instance.Type == MeshType || Instance.Type == FolderType || IsLight(Instance.Type);
 		for (int32 F = 0; F < Type->Fields.Num(); ++F)
 		{
 			const auto& Field = Type->Fields[F];
@@ -288,6 +293,99 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				if (!ScenePath(Mesh.Mesh, TEXT("mesh"), R) || !ScenePath(Mesh.Material, TEXT("mdf2"), R))
 				{
 					return false;
+				}
+			}
+			else if (IsLight(Instance.Type))
+			{
+				FRESceneLight Light;
+				const bool bDirectional = Instance.Type == DirectionalLightType;
+				Light.Type = bDirectional                      ? ERESceneLightType::Directional
+				             : Instance.Type == PointLightType ? ERESceneLightType::Point
+				             : Instance.Type == SpotLightType  ? ERESceneLightType::Spot
+				                                               : ERESceneLightType::ProjectionSpot;
+				auto Float = [&](int32 F) { return R.Read<float>(Instance.Fields[F], TEXT("light parameter")); };
+				auto Flag = [&](int32 F) { return R.Read<uint8>(Instance.Fields[F], TEXT("light flag")) != 0; };
+				Light.bEnabled = Flag(0);
+				Light.Intensity = Float(1);
+				const FVector3f RGB = R.Read<FVector3f>(Instance.Fields[3], TEXT("light color"));
+				Light.Color = FLinearColor(RGB.X, RGB.Y, RGB.Z);
+				Light.bTemperature = Flag(4);
+				Light.Temperature = Float(5);
+				Light.BounceIntensity = Float(6);
+				Light.SpecularScale = Float(7);
+				if (bDirectional)
+				{
+					// The dump calls this field v26. Treat it as a vector toward the sun in world space;
+					// its sign/space are inferred from DD2 samples, not a verified runtime API contract.
+					const FVector3f SourceDirection = R.Read<FVector3f>(Instance.Fields[26], TEXT("light direction"));
+					Light.Direction = FVector(SourceDirection.X, -SourceDirection.Z, -SourceDirection.Y);
+					Light.SourceAngle = Float(27);
+					Light.bShadow = Flag(28);
+				}
+				else
+				{
+					Light.Unit = R.Read<int32>(Instance.Fields[26], TEXT("light power unit"));
+					Light.Range = Float(29) * 100.f;
+					Light.SourceRadius = Float(28) * 100.f;
+					Light.bShadow = Flag(Instance.Type == PointLightType ? 37 : 40);
+					if (Instance.Type != PointLightType)
+					{
+						Light.Cone = Float(35);
+						Light.Spread = Float(36);
+					}
+				}
+				bool bValid = !RGB.ContainsNaN() && RGB.GetMin() >= 0 && !Light.Direction.ContainsNaN() && !Light.Direction.IsNearlyZero();
+				for (float Value : {Light.Intensity, Light.BounceIntensity, Light.SpecularScale, Light.Range, Light.SourceRadius, Light.Cone, Light.Spread, Light.SourceAngle})
+				{
+					bValid &= FMath::IsFinite(Value) && Value >= 0;
+				}
+				bValid &= FMath::IsFinite(Light.Temperature) && (!Light.bTemperature || Light.Temperature > 0) && Light.Unit >= 0 && Light.Unit <= 2;
+				if (!bValid)
+				{
+					Scene.Diagnostics.Add(
+					    FText::Format(NSLOCTEXT("RE2UE", "SceneInvalidLight", "{0}: a light has invalid parameters and was skipped. The scene node is retained."), FText::FromString(Node->Name))
+					        .ToString());
+					continue;
+				}
+				Node->Lights.Add(Light);
+				Scene.Diagnostics.AddUnique(NSLOCTEXT("RE2UE",
+				    "SceneLightApproximation",
+				    "Lights use native Unreal Engine components. Source brightness, color response, attenuation, lighting targets and controller-driven changes may differ from the game.")
+				        .ToString());
+				if (bDirectional)
+				{
+					Scene.Diagnostics.AddUnique(NSLOCTEXT("RE2UE",
+					    "SceneDirectionalApproximation",
+					    "Directional lights use the serialized direction and intensity as a static approximation. Weather, time of day and shadow projection textures are not recreated.")
+					        .ToString());
+				}
+				else
+				{
+					if (Light.Unit == 2)
+					{
+						Scene.Diagnostics.AddUnique(
+						    NSLOCTEXT("RE2UE", "SceneUnitlessLight", "RE unitless light intensities are retained as Unreal Engine unitless values; their visual brightness is approximate.")
+						        .ToString());
+					}
+					if (Flag(31))
+					{
+						Scene.Diagnostics.AddUnique(
+						    NSLOCTEXT("RE2UE", "SceneLightAttenuation", "Custom light attenuation is approximated with Unreal Engine falloff and the source reference effective range.").ToString());
+					}
+					if (!Instance.Strings.FindChecked(Instance.Type == PointLightType ? 35 : 38).IsEmpty())
+					{
+						Scene.Diagnostics.AddUnique(NSLOCTEXT("RE2UE", "SceneLightIES", "IES light profiles are not imported. The lights are retained without the profiles.").ToString());
+					}
+					if (Instance.Type != PointLightType)
+					{
+						Scene.Diagnostics.AddUnique(NSLOCTEXT(
+						    "RE2UE", "SceneSpotApproximation", "Spotlight cone and spread are approximated with Unreal Engine inner and outer cone angles; the source edge falloff is not reproduced.")
+						        .ToString());
+					}
+				}
+				if (Instance.Type == ProjectionSpotLightType)
+				{
+					Scene.Diagnostics.AddUnique(NSLOCTEXT("RE2UE", "SceneProjectionLight", "Projection spotlights are imported as spotlights without their projection textures.").ToString());
 				}
 			}
 			else

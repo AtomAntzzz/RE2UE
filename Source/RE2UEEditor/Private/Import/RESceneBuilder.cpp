@@ -13,6 +13,9 @@
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/PointLightComponent.h"
+#include "Components/SpotLightComponent.h"
+#include "Components/DirectionalLightComponent.h"
 #include "Factories/WorldFactory.h"
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "HAL/FileManager.h"
@@ -36,24 +39,41 @@ static bool LoadSceneMeshPayload(FREPreparedAsset& Child, const FREOperationRequ
 	TArray<uint8> Bytes;
 	auto Read = [&](const FString& Path)
 	{
-		if (FFileHelper::LoadFileToArray(Bytes, *Path)) return true;
+		if (FFileHelper::LoadFileToArray(Bytes, *Path))
+		{
+			return true;
+		}
 		Error = FText::Format(NSLOCTEXT("RE2UE", "SceneDependencyReadFailed", "Could not read scene dependency '{0}'."), FText::FromString(Path)).ToString();
 		return false;
 	};
-	if (!Read(Child.Source)) return false;
-	if (!(Bytes.Num() > 1 && Bytes[1] == 'P' ? RE2UE::ReadMply(Bytes, Child.Source, Child.Mesh, Error) : RE2UE::ReadMesh(Bytes, Child.Source, Child.Mesh, Error))) return false;
+	if (!Read(Child.Source))
+	{
+		return false;
+	}
+	if (!(Bytes.Num() > 1 && Bytes[1] == 'P' ? RE2UE::ReadMply(Bytes, Child.Source, Child.Mesh, Error) : RE2UE::ReadMesh(Bytes, Child.Source, Child.Mesh, Error)))
+	{
+		return false;
+	}
 	TSet<FString> FailedTextures;
 	for (auto& Texture : Child.Textures)
 	{
 		const FString Package = RE2UE::TextureTargetPackage(Request, Texture.LogicalPath, Texture.bSRGB);
-		if (Completed.Contains(Package) || (!Request.bReplaceExisting && RE2UE::ExistingAsset(Package))) continue;
+		if (Completed.Contains(Package) || (!Request.bReplaceExisting && RE2UE::ExistingAsset(Package)))
+		{
+			continue;
+		}
 		FRETexture Source;
 		if (!Read(Texture.UsedSource) || !RE2UE::ReadTex(Bytes, Texture.UsedSource, Source, Error) ||
-			!RE2UE::DecodeBC(Source.Blocks, Source.Width, Source.Height, Source.Format, Texture.bSRGB, Texture.Image, Error))
+		    !RE2UE::DecodeBC(Source.Blocks, Source.Width, Source.Height, Source.Format, Texture.bSRGB, Texture.Image, Error))
 		{
 			FailedTextures.Add(Package);
-			RE2UE::Issue(Result, TEXT("SceneTextureUnavailable"), TEXT("SceneImport"), Texture.UsedSource, Error,
-				NSLOCTEXT("RE2UE", "SceneTextureFallback", "The affected material input is disabled. Review the imported appearance and the reported texture.").ToString(), false);
+			RE2UE::Issue(Result,
+			    TEXT("SceneTextureUnavailable"),
+			    TEXT("SceneImport"),
+			    Texture.UsedSource,
+			    Error,
+			    NSLOCTEXT("RE2UE", "SceneTextureFallback", "The affected material input is disabled. Review the imported appearance and the reported texture.").ToString(),
+			    false);
 			Error.Reset();
 		}
 	}
@@ -65,7 +85,8 @@ static bool LoadSceneMeshPayload(FREPreparedAsset& Child, const FREOperationRequ
 		{
 			if (!Path.IsEmpty() && FailedTextures.Contains(RE2UE::TextureTargetPackage(Request, Path, bColor)))
 			{
-				Path.Reset(); bChanged = true;
+				Path.Reset();
+				bChanged = true;
 			}
 		};
 		RemoveFailed(Material.BaseTexture, true);
@@ -75,9 +96,15 @@ static bool LoadSceneMeshPayload(FREPreparedAsset& Child, const FREOperationRequ
 		for (auto It = Material.ExtraTextures.CreateIterator(); It; ++It)
 		{
 			RemoveFailed(It.Value(), Material.ExtraSRGBTextures.Contains(It.Key()));
-			if (It.Value().IsEmpty()) It.RemoveCurrent();
+			if (It.Value().IsEmpty())
+			{
+				It.RemoveCurrent();
+			}
 		}
-		if (bChanged) RE2UE::FinalizeMaterialInputs(Material, Result);
+		if (bChanged)
+		{
+			RE2UE::FinalizeMaterialInputs(Material, Result);
+		}
 	}
 	return true;
 }
@@ -162,7 +189,10 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 			    false);
 		}
 		Child.Mesh.LODs.Empty();
-		for (auto& Texture : Child.Textures) Texture.Image = FImage();
+		for (auto& Texture : Child.Textures)
+		{
+			Texture.Image = FImage();
+		}
 		for (const auto& Message : ChildResult.Issues)
 		{
 			if (Message.Stage != TEXT("Validate") && Message.Stage != TEXT("Material"))
@@ -231,6 +261,58 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 		Root->SetAbsolute(false, false, Node.bAbsoluteScale);
 		Root->SetRelativeTransform(Node.LocalTransform);
 		Actors.Add(Actor);
+		for (int32 L = 0; L < Node.Lights.Num(); ++L)
+		{
+			const auto& Ref = Node.Lights[L];
+			const FName Name(*FString::Printf(TEXT("Light_%d"), L));
+			ULightComponent* Light;
+			if (Ref.Type == ERESceneLightType::Directional)
+			{
+				auto* C = NewObject<UDirectionalLightComponent>(Actor, Name, RF_Transactional);
+				C->SetLightSourceAngle(Ref.SourceAngle);
+				C->SetAbsolute(false, true, true);
+				C->SetRelativeRotation(Ref.Direction.Rotation());
+				Light = C;
+			}
+			else
+			{
+				UPointLightComponent* C;
+				if (Ref.Type == ERESceneLightType::Point)
+				{
+					C = NewObject<UPointLightComponent>(Actor, Name, RF_Transactional);
+				}
+				else
+				{
+					auto* Spot = NewObject<USpotLightComponent>(Actor, Name, RF_Transactional);
+					// DD2 cone/spread has a different edge profile. This is an explicitly reported approximation.
+					const float Outer = FMath::Clamp(Ref.Cone * .5f, .001f, 89.f);
+					Spot->SetOuterConeAngle(Outer);
+					Spot->SetInnerConeAngle(Outer * (1.f - FMath::Clamp(Ref.Spread / 100.f, 0.f, 1.f)));
+					C = Spot;
+				}
+				C->SetIntensityUnits(Ref.Unit == 0 ? ELightUnits::Lumens : Ref.Unit == 1 ? ELightUnits::Candelas : ELightUnits::Unitless);
+				C->SetAttenuationRadius(Ref.Range);
+				C->SetSourceRadius(Ref.SourceRadius);
+				C->SetAbsolute(false, false, true);
+				// RE +Z becomes UE +Y; UE light components emit along local +X.
+				C->SetRelativeRotation(FRotator(0, 90, 0));
+				Light = C;
+			}
+			Light->SetupAttachment(Root);
+			Light->SetMobility(EComponentMobility::Movable);
+			// UE stores light color as FColor. Normalize HDR colors and preserve energy in intensity.
+			const float ColorScale = FMath::Max(1.f, Ref.Color.GetMax());
+			Light->SetLightColor(FLinearColor(Ref.Color.R / ColorScale, Ref.Color.G / ColorScale, Ref.Color.B / ColorScale));
+			Light->SetIntensity(Ref.Intensity * ColorScale);
+			Light->SetUseTemperature(Ref.bTemperature);
+			Light->SetTemperature(Ref.Temperature);
+			Light->SetIndirectLightingIntensity(Ref.BounceIntensity);
+			Light->SetSpecularScale(Ref.SpecularScale);
+			Light->SetCastShadows(Ref.bShadow);
+			Light->SetVisibility(Ref.bEnabled);
+			Actor->AddInstanceComponent(Light);
+			Light->RegisterComponent();
+		}
 		for (int32 M = 0; M < Node.Meshes.Num(); ++M)
 		{
 			const auto& Ref = Node.Meshes[M];

@@ -1,0 +1,129 @@
+{
+  "game": "DD2",
+  "scene_version": 21,
+  "rsz_version": 16,
+  "engine": "5.8.4",
+  "date": "2026-11-13",
+  "source_root": "F:/Reverse/REEngine/DD2",
+  "survey": {
+    "total": 53345,
+    "readable": 53345,
+    "nodes": 416626,
+    "meshes": 153734,
+    "nested_scenes": 55653,
+    "lights": 19391,
+    "skipped_lights": 0,
+    "failures": []
+  },
+  "source_light_types": {
+    "point": 9945,
+    "spot": 9431,
+    "projection_spot": 13,
+    "directional": 2
+  },
+  "automation": {
+    "regression": {
+      "succeeded": 5,
+      "succeededWithWarnings": 2,
+      "failed": 0,
+      "notRun": 0,
+      "inProcess": 0,
+      "tests": [
+        {
+          "name": "RE2UE.Scene.Dependencies",
+          "state": "Success"
+        },
+        {
+          "name": "RE2UE.Scene.Import",
+          "state": "Success"
+        },
+        {
+          "name": "RE2UE.Scene.Reader",
+          "state": "Success"
+        },
+        {
+          "name": "RE2UE.Scene.RealSamples",
+          "state": "Success"
+        },
+        {
+          "name": "RE2UE.Scene.TextureFailure",
+          "state": "Success"
+        },
+        {
+          "name": "RE2UE.SceneLights.Import",
+          "state": "Success"
+        },
+        {
+          "name": "RE2UE.SceneLights.ReaderBoundary",
+          "state": "Success"
+        }
+      ]
+    },
+    "contents": {
+      "succeeded": 1,
+      "succeededWithWarnings": 0,
+      "failed": 0,
+      "notRun": 0,
+      "inProcess": 0,
+      "tests": [
+        {
+          "name": "RE2UE.SceneContents.Import",
+          "state": "Success"
+        }
+      ]
+    },
+    "reload": {
+      "succeeded": 3,
+      "succeededWithWarnings": 0,
+      "failed": 0,
+      "notRun": 0,
+      "inProcess": 0,
+      "tests": [
+        {
+          "name": "RE2UE.SceneContentsReload.Real",
+          "state": "Success"
+        },
+        {
+          "name": "RE2UE.SceneLightsReload.Real",
+          "state": "Success"
+        },
+        {
+          "name": "RE2UE.SceneReload.SavedMaps",
+          "state": "Success"
+        }
+      ]
+    }
+  },
+  "contents": {
+    "nodes": 37067,
+    "meshes": 9840,
+    "lights": 3676,
+    "mesh_bindings_ready": 646,
+    "mesh_bindings_failed": 0,
+    "peak_physical_mib_nullrhi": 19282.5
+  },
+  "visual": {
+    "editor_pid": 65944,
+    "map": "/Game/RE2UEAcceptance/SCNLights/L_LightPreview",
+    "source_light": "Spot_Indoorfill",
+    "added_test_geometry": [
+      "Plane",
+      "Sphere"
+    ],
+    "observed": [
+      "Native Spot Light Component properties",
+      "Lit warm illumination",
+      "Light off produces darkness",
+      "Light restored produces illumination"
+    ],
+    "final_light_enabled": true,
+    "dirty_maps": []
+  },
+  "limits": [
+    "Photometric/color/cone/attenuation approximations",
+    "Directional v26 sign and world-space semantics inferred",
+    "No IES or projection texture import",
+    "No gameplay/weather/time controllers",
+    "No full-corpus world import or in-game image matching"
+  ]
+}

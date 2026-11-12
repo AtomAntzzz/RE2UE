@@ -3,6 +3,7 @@
 #include "Engine/World.h"
 #include "Engine/Level.h"
 #include "Components/MeshComponent.h"
+#include "Components/LightComponent.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -54,18 +55,20 @@ bool FRESceneContentsTest::RunTest(const FString&)
     FFileHelper::SaveStringToFile(Json, *(ReportDirectory / TEXT("result.json")));
     if (!TestTrue(TEXT("Import root contents scene"), Imported)) return false;
     auto* World = CastChecked<UWorld>(RE2UE::ExistingAsset(Result.MainAsset));
-    int32 Nodes = 0, Components = 0;
+    int32 Nodes = 0, Components = 0, Lights = 0;
     for (AActor* Actor : World->PersistentLevel->Actors)
     {
         if (!Actor || !Actor->Tags.Contains(TEXT("RE2UE.SceneNode"))) continue;
         ++Nodes;
         TArray<UMeshComponent*> Meshes; Actor->GetComponents(Meshes); Components += Meshes.Num();
+        TArray<ULightComponent*> Found; Actor->GetComponents(Found); Lights += Found.Num();
     }
     TestEqual(TEXT("Every scene node retained"), Nodes, Prepared.Scene.Nodes.Num());
     TestEqual(TEXT("Every validated mesh instance imported"), Components, ExpectedComponents);
+    TestEqual(TEXT("Authored root scene lights imported"), Lights, 3676);
     const auto Stats = FPlatformMemory::GetStats();
-    const FString Summary = FString::Printf(TEXT("nodes=%d components=%d mesh_bindings=%d ready=%d failed=%d texture_references=%d physical_mib=%.1f peak_physical_mib=%.1f"),
-        Nodes, Components, Prepared.SceneMeshes.Num(), Ready, Failed, Textures, Stats.UsedPhysical / 1048576., Stats.PeakUsedPhysical / 1048576.);
+    const FString Summary = FString::Printf(TEXT("nodes=%d components=%d lights=%d mesh_bindings=%d ready=%d failed=%d texture_references=%d physical_mib=%.1f peak_physical_mib=%.1f"),
+        Nodes, Components, Lights, Prepared.SceneMeshes.Num(), Ready, Failed, Textures, Stats.UsedPhysical / 1048576., Stats.PeakUsedPhysical / 1048576.);
     AddInfo(Summary);
     FFileHelper::SaveStringToFile(Summary, *(ReportDirectory / TEXT("summary.txt")));
     FFileHelper::SaveStringToFile(FString::Printf(TEXT("%d %d"), Nodes, Components), *(ReportDirectory / TEXT("reload-counts.txt")));
@@ -80,14 +83,16 @@ bool FRESceneContentsReloadTest::RunTest(const FString&)
     FString NodeCount, ComponentCount; Counts.Split(TEXT(" "), &NodeCount, &ComponentCount);
     auto* World = Cast<UWorld>(RE2UE::ExistingAsset(TEXT("/Game/RE2UEAcceptance/SCNContents/L_contents")));
     if (!TestNotNull(TEXT("Reload saved root scene"), World)) return false;
-    int32 Nodes = 0, Components = 0;
+    int32 Nodes = 0, Components = 0, Lights = 0;
     for (AActor* Actor : World->PersistentLevel->Actors)
     {
         if (!Actor || !Actor->Tags.Contains(TEXT("RE2UE.SceneNode"))) continue;
         ++Nodes;
         TArray<UMeshComponent*> Meshes; Actor->GetComponents(Meshes); Components += Meshes.Num();
+        TArray<ULightComponent*> Found; Actor->GetComponents(Found); Lights += Found.Num();
     }
     TestEqual(TEXT("Saved node count"), Nodes, FCString::Atoi(*NodeCount));
     TestEqual(TEXT("Saved component count"), Components, FCString::Atoi(*ComponentCount));
+    TestEqual(TEXT("Saved root scene lights"), Lights, 3676);
     return true;
 }

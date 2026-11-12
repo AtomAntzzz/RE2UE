@@ -205,12 +205,30 @@
 				},
 				{
 					"Source": {
+						"Text": "A mesh could not be imported. Its scene node is retained without this mesh component."
+					},
+					"Translation": {
+						"Text": "A mesh could not be imported. Its scene node is retained without this mesh component."
+					},
+					"Key": "SceneMeshImportFailed"
+				},
+				{
+					"Source": {
 						"Text": "A plugin parent material is missing"
 					},
 					"Translation": {
 						"Text": "A plugin parent material is missing"
 					},
 					"Key": "APluginParentMaterialIsMissing"
+				},
+				{
+					"Source": {
+						"Text": "A recursive scene reference was skipped. The containing folder is retained."
+					},
+					"Translation": {
+						"Text": "A recursive scene reference was skipped. The containing folder is retained."
+					},
+					"Key": "SceneReferenceCycle"
 				},
 				{
 					"Source": {
@@ -499,6 +517,15 @@
 						"Text": "Bind an existing extracted folder"
 					},
 					"Key": "BindAnExistingExtractedFolder"
+				},
+				{
+					"Source": {
+						"Text": "Bone '{0}' becomes an empty or duplicate Unreal Engine bone name."
+					},
+					"Translation": {
+						"Text": "Bone '{0}' becomes an empty or duplicate Unreal Engine bone name."
+					},
+					"Key": "InvalidUEBoneName"
 				},
 				{
 					"Source": {
@@ -1132,10 +1159,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Comma-separated extensions, for example mesh, chain, chain2, pfb. All file types stay indexed for dependencies."
+						"Text": "Comma-separated extensions, for example mesh, motlist, chain, chain2, scn. All file types stay indexed for dependencies."
 					},
 					"Translation": {
-						"Text": "Comma-separated extensions, for example mesh, chain, chain2, pfb. All file types stay indexed for dependencies."
+						"Text": "Comma-separated extensions, for example mesh, motlist, chain, chain2, scn. All file types stay indexed for dependencies."
 					},
 					"Key": "CreatorFileTypesTip"
 				},
@@ -1192,6 +1219,24 @@
 						"Text": "Could not create the temporary download file"
 					},
 					"Key": "CouldNotCreateTheTemporaryDownloadFile"
+				},
+				{
+					"Source": {
+						"Text": "Could not read a referenced scene. The containing folder is retained."
+					},
+					"Translation": {
+						"Text": "Could not read a referenced scene. The containing folder is retained."
+					},
+					"Key": "MissingNestedScene"
+				},
+				{
+					"Source": {
+						"Text": "Could not read scene dependency '{0}'."
+					},
+					"Translation": {
+						"Text": "Could not read scene dependency '{0}'."
+					},
+					"Key": "SceneDependencyReadFailed"
 				},
 				{
 					"Source": {
@@ -1291,6 +1336,15 @@
 						"Text": "Creating the editable library"
 					},
 					"Key": "CreatorPackaging"
+				},
+				{
+					"Source": {
+						"Text": "Custom light attenuation is approximated with Unreal Engine falloff and the source reference effective range."
+					},
+					"Translation": {
+						"Text": "Custom light attenuation is approximated with Unreal Engine falloff and the source reference effective range."
+					},
+					"Key": "SceneLightAttenuation"
 				},
 				{
 					"Source": {
@@ -1426,6 +1480,15 @@
 						"Text": "Different sources map to the same target"
 					},
 					"Key": "DifferentSourcesMapToTheSameTarget"
+				},
+				{
+					"Source": {
+						"Text": "Directional lights use the serialized direction and intensity as a static approximation. Weather, time of day and shadow projection textures are not recreated."
+					},
+					"Translation": {
+						"Text": "Directional lights use the serialized direction and intensity as a static approximation. Weather, time of day and shadow projection textures are not recreated."
+					},
+					"Key": "SceneDirectionalApproximation"
 				},
 				{
 					"Source": {
@@ -2086,6 +2149,15 @@
 				},
 				{
 					"Source": {
+						"Text": "IES light profiles are not imported. The lights are retained without the profiles."
+					},
+					"Translation": {
+						"Text": "IES light profiles are not imported. The lights are retained without the profiles."
+					},
+					"Key": "SceneLightIES"
+				},
+				{
+					"Source": {
 						"Text": "Import"
 					},
 					"Translation": {
@@ -2374,6 +2446,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Joint attachments use the authored local transform; source joint constraints are not recreated."
+					},
+					"Translation": {
+						"Text": "Joint attachments use the authored local transform; source joint constraints are not recreated."
+					},
+					"Key": "SceneJointConstraint"
+				},
+				{
+					"Source": {
 						"Text": "Keep new dependencies referenced by modified objects"
 					},
 					"Translation": {
@@ -2506,6 +2587,15 @@
 						"Text": "LibraryId, BindingId and AssetKeys are required"
 					},
 					"Key": "LibraryIdBindingIdAndAssetKeysAreRequired"
+				},
+				{
+					"Source": {
+						"Text": "Lights use native Unreal Engine components. Source brightness, color response, attenuation, lighting targets and controller-driven changes may differ from the game."
+					},
+					"Translation": {
+						"Text": "Lights use native Unreal Engine components. Source brightness, color response, attenuation, lighting targets and controller-driven changes may differ from the game."
+					},
+					"Key": "SceneLightApproximation"
 				},
 				{
 					"Source": {
@@ -2986,6 +3076,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Open a different level before replacing this scene, or choose another import folder."
+					},
+					"Translation": {
+						"Text": "Open a different level before replacing this scene, or choose another import folder."
+					},
+					"Key": "CloseSceneBeforeOverride"
+				},
+				{
+					"Source": {
 						"Text": "Open extract folder when finished"
 					},
 					"Translation": {
@@ -3292,6 +3391,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Projection spotlights are imported as spotlights without their projection textures."
+					},
+					"Translation": {
+						"Text": "Projection spotlights are imported as spotlights without their projection textures."
+					},
+					"Key": "SceneProjectionLight"
+				},
+				{
+					"Source": {
 						"Text": "Provide a binding ID, library, game, platform, absolute extracted folder and import root under /Game"
 					},
 					"Translation": {
@@ -3352,6 +3460,15 @@
 						"Text": "RE asset list (.list)"
 					},
 					"Key": "CreatorListSource"
+				},
+				{
+					"Source": {
+						"Text": "RE unitless light intensities are retained as Unreal Engine unitless values; their visual brightness is approximate."
+					},
+					"Translation": {
+						"Text": "RE unitless light intensities are retained as Unreal Engine unitless values; their visual brightness is approximate."
+					},
+					"Key": "SceneUnitlessLight"
 				},
 				{
 					"Source": {
@@ -3715,6 +3832,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Review the imported level and the reported source dependencies."
+					},
+					"Translation": {
+						"Text": "Review the imported level and the reported source dependencies."
+					},
+					"Key": "ReviewSceneImport"
+				},
+				{
+					"Source": {
 						"Text": "Review the reported chain data. Other supported chains can still be imported."
 					},
 					"Translation": {
@@ -3820,6 +3946,15 @@
 						"Text": "Scanning and indexing source"
 					},
 					"Key": "CreatorScanning"
+				},
+				{
+					"Source": {
+						"Text": "Scene Node {0}"
+					},
+					"Translation": {
+						"Text": "Scene Node {0}"
+					},
+					"Key": "UnnamedSceneNode"
 				},
 				{
 					"Source": {
@@ -4327,6 +4462,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Source '{0}' changed after validation. Start the import again."
+					},
+					"Translation": {
+						"Text": "Source '{0}' changed after validation. Start the import again."
+					},
+					"Key": "SceneDependencyChanged"
+				},
+				{
+					"Source": {
 						"Text": "Source Path"
 					},
 					"Translation": {
@@ -4405,6 +4549,15 @@
 						"Text": "Sources Panel"
 					},
 					"Key": "ToggleSourcesView_NewStyle"
+				},
+				{
+					"Source": {
+						"Text": "Spotlight cone and spread are approximated with Unreal Engine inner and outer cone angles; the source edge falloff is not reproduced."
+					},
+					"Translation": {
+						"Text": "Spotlight cone and spread are approximated with Unreal Engine inner and outer cone angles; the source edge falloff is not reproduced."
+					},
+					"Key": "SceneSpotApproximation"
 				},
 				{
 					"Source": {
@@ -4552,6 +4705,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The affected material input is disabled. Review the imported appearance and the reported texture."
+					},
+					"Translation": {
+						"Text": "The affected material input is disabled. Review the imported appearance and the reported texture."
+					},
+					"Key": "SceneTextureFallback"
+				},
+				{
+					"Source": {
 						"Text": "The animation source changed after preparation."
 					},
 					"Translation": {
@@ -4585,6 +4747,15 @@
 						"Text": "The library package changed. Its current catalog is loaded without old edits. Previous edits are preserved at: {0}"
 					},
 					"Key": "WorkspaceSourceChanged"
+				},
+				{
+					"Source": {
+						"Text": "The mesh could not be prepared. Its scene node will be retained without this mesh component."
+					},
+					"Translation": {
+						"Text": "The mesh could not be prepared. Its scene node will be retained without this mesh component."
+					},
+					"Key": "SceneMeshUnavailable"
 				},
 				{
 					"Source": {
@@ -4873,6 +5044,15 @@
 						"Text": "Unpack"
 					},
 					"Key": "Unpack"
+				},
+				{
+					"Source": {
+						"Text": "Unreal Engine could not save the level. The generated level remains in memory for inspection."
+					},
+					"Translation": {
+						"Text": "Unreal Engine could not save the level. The generated level remains in memory for inspection."
+					},
+					"Key": "SceneSaveFailed"
 				},
 				{
 					"Source": {
@@ -5380,6 +5560,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0}: a light has invalid parameters and was skipped. The scene node is retained."
+					},
+					"Translation": {
+						"Text": "{0}: a light has invalid parameters and was skipped. The scene node is retained."
+					},
+					"Key": "SceneInvalidLight"
+				},
+				{
+					"Source": {
 						"Text": "{0}: assets / total assets in this task"
 					},
 					"Translation": {
@@ -5413,6 +5602,15 @@
 						"Text": "{0}: {1} indexed entries. Imported and generated thumbnails are saved to this library's editable folder."
 					},
 					"Key": "CreatorMaintenanceSummary"
+				},
+				{
+					"Source": {
+						"Text": "{0}: {1} source components are not recreated. Their scene nodes are retained."
+					},
+					"Translation": {
+						"Text": "{0}: {1} source components are not recreated. Their scene nodes are retained."
+					},
+					"Key": "UnsupportedSceneComponentCount"
 				}
 			]
 		}
