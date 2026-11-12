@@ -79,7 +79,7 @@ bool FREMaterialSurfaceImportTest::RunTest(const FString&)
 		}
 		if (SampleIndex == 2)
 		{
-			TestEqual(TEXT("Beard AO honors Occlusion_UseSecondaryUV"), Surface.Scalars.FindChecked(TEXT("UseAOUV1")), Prepared.Mesh.UVChannels > 1 ? 1.f : 0.f);
+			TestEqual(TEXT("Beard AO honors Occlusion_UseSecondaryUV"), Surface.Scalars.FindChecked(TEXT("UseAOUV1")), Prepared.Mesh.LODs[0].UVChannels > 1 ? 1.f : 0.f);
 			TestTrue(TEXT("Hair uses source Color_Base without inventing a base texture"), Surface.bConstantColor && Surface.BaseTexture.IsEmpty());
 		}
 		if (SampleIndex == 3)

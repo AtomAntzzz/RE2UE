@@ -109,9 +109,10 @@ public:
 		Test->TestEqual(TEXT("A real registered import uses the checkout icon"), Browser->EntryPresentation(Key).Badge, FName(TEXT("Perforce.CheckedOut")));
 		FREImportSource Source;
 		Source.SourcePath = TEXT("fixture.mesh.260421070");
+		Source.ImporterVersion = FREImportSource::CurrentImporterVersion - 1;
 		FJsonObjectConverter::UStructToJsonObjectString(Source, Json);
 		GConfig->SetString(*Target, TEXT("Source"), *Json, Mappings);
-		Test->TestEqual(TEXT("Old coordinate/material import requires reimport"), Browser->EntryPresentation(Key).Badge, FName(TEXT("Perforce.NotAtHeadRevision")));
+		Test->TestEqual(TEXT("Previous LOD0-only importer requires reimport"), Browser->EntryPresentation(Key).Badge, FName(TEXT("Perforce.NotAtHeadRevision")));
 		Source.ImporterVersion = FREImportSource::CurrentImporterVersion;
 		FJsonObjectConverter::UStructToJsonObjectString(Source, Json);
 		GConfig->SetString(*Target, TEXT("Source"), *Json, Mappings);

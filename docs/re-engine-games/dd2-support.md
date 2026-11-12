@@ -1,5 +1,9 @@
 # DD2 覆盖记录
 
+## 2026-11-12 模型全部 LOD
+
+当前 MESH260421070 的普通 MESH / MPLY 均逐级读取，并在同一个 StaticMesh / SkeletalMesh 中生成全部源 LOD。覆盖内嵌和外部 streaming 数据、末级专用材质槽及共享骨架权重；同时修正骨骼网格第二套 UV 在属性注册时被缩减的问题。源几何实导专项覆盖 5 件模型、18 级 LOD，另检查覆盖重导和保存重载。具体测试、目测结果及未验证范围见 [LOD 验收记录](../acceptance/2026-11-12-mesh-lods.md)。下方“额外 LOD 不在范围”仅保留为各轮历史记录。
+
 ## 2026-11-12 CHAIN / CHAIN2 骨骼链物理
 
 新增 chain55 / chain2.17 的读取、Validate、目标 Skeletal Mesh 选择及原生 PA/后处理 ABP 生成。368/368 源文件 Validate 可用，均明确提示物理近似；真实保存重载覆盖 2 组网格，ch54 后处理图执行 120 步通过有限性、锚点和骨段长度检查。弹簧、摩擦、风、links、部分角度/碰撞语义尚未还原，不能把 Validate 通过视为原游戏效果一致。使用方式、测试范围及目测限制见 [Chain 验收报告](../acceptance/2026-11-12-chain-import.md)。

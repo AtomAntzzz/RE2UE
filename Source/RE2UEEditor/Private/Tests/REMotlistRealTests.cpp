@@ -180,7 +180,7 @@ bool FREMotlistRealImportTest::RunTest(const FString&)
 		return false;
 	}
 	TestEqual(TEXT("Character source has 105 bones"), MeshPrepared.Mesh.Bones.Num(), 105);
-	TestTrue(TEXT("Character source has renderable geometry"), !MeshPrepared.Mesh.Vertices.IsEmpty() && !MeshPrepared.Mesh.SubMeshes.IsEmpty());
+	TestTrue(TEXT("Character source has renderable geometry"), !MeshPrepared.Mesh.LODs[0].Vertices.IsEmpty() && !MeshPrepared.Mesh.LODs[0].SubMeshes.IsEmpty());
 	for (const FString& Name : MeshPrepared.Mesh.Materials)
 	{
 		// Same default-material descriptor used by Prepare for a missing MDF slot.

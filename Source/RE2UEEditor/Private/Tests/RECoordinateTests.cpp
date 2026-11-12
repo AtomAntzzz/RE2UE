@@ -65,14 +65,16 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRECoordinateMeshSkinningTest,
 bool FRECoordinateMeshSkinningTest::RunTest(const FString&)
 {
 	FREMesh Source;
+	Source.LODs.AddDefaulted();
+	Source.SourceLODCount = 1;
 	Source.Materials.Add(TEXT("Orientation"));
-	Source.Vertices.SetNum(3);
+	Source.LODs[0].Vertices.SetNum(3);
 	const FVector3f SourcePositions[] = {FVector3f(1, 2, 5), FVector3f(2, 2, 5), FVector3f(1, 3, 5)};
 	const FVector3f ExpectedPositions[] = {FVector3f(-100, 500, 200), FVector3f(-200, 500, 200), FVector3f(-100, 500, 300)};
 	const FVector3f ExpectedPosed[] = {FVector3f(-100, 500, 200), FVector3f(-100, 400, 200), FVector3f(-100, 500, 300)};
 	for (int32 I = 0; I < 3; ++I)
 	{
-		auto& Vertex = Source.Vertices[I];
+		auto& Vertex = Source.LODs[0].Vertices[I];
 		Vertex.Position = SourcePositions[I];
 		Vertex.Normal = FVector3f(0, 0, 1);
 		Vertex.Tangent = FVector3f(1, 0, 0);
@@ -87,7 +89,7 @@ bool FRECoordinateMeshSkinningTest::RunTest(const FString&)
 	FRESubMesh SubMesh;
 	SubMesh.VertexCount = 3;
 	SubMesh.Indices = {0, 1, 2};
-	Source.SubMeshes.Add(SubMesh);
+	Source.LODs[0].SubMeshes.Add(SubMesh);
 	const TArray<UMaterialInterface*> Materials = {UMaterial::GetDefaultMaterial(MD_Surface)};
 	FString Error;
 	auto* StaticMesh = NewObject<UStaticMesh>();

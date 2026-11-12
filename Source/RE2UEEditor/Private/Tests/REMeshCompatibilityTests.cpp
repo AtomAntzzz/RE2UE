@@ -54,29 +54,29 @@ bool FRECurrentMeshTest::RunTest(const FString&)
 			AddError(Error);
 			return false;
 		}
-		TestEqual(TEXT("LOD0 vertices"), Mesh.Vertices.Num(), Sample.Vertices);
-		TestEqual(TEXT("LOD0 submeshes"), Mesh.SubMeshes.Num(), Sample.Subs);
+		TestEqual(TEXT("LOD0 vertices"), Mesh.LODs[0].Vertices.Num(), Sample.Vertices);
+		TestEqual(TEXT("LOD0 submeshes"), Mesh.LODs[0].SubMeshes.Num(), Sample.Subs);
 		TestEqual(TEXT("Materials"), Mesh.Materials.Num(), Sample.Materials);
 		TestEqual(TEXT("Skin bones (attachment-only bones do not create skinning)"), Mesh.Bones.Num(), Sample.Bones);
 		TestEqual(TEXT("Source LOD count"), Mesh.SourceLODCount, Sample.LODs);
-		TestEqual(TEXT("UV channels"), Mesh.UVChannels, Sample.UVs);
+		TestEqual(TEXT("UV channels"), Mesh.LODs[0].UVChannels, Sample.UVs);
 		int32 Indices = 0;
-		for (const FRESubMesh& Sub : Mesh.SubMeshes)
+		for (const FRESubMesh& Sub : Mesh.LODs[0].SubMeshes)
 		{
 			Indices += Sub.Indices.Num();
 		}
 		TestEqual(TEXT("LOD0 triangles"), Indices / 3, Sample.Triangles);
-		if (!TestTrue(TEXT("Nonempty vertices"), !Mesh.Vertices.IsEmpty()))
+		if (!TestTrue(TEXT("Nonempty vertices"), !Mesh.LODs[0].Vertices.IsEmpty()))
 		{
 			return false;
 		}
-		const FREVertex& First = Mesh.Vertices[0];
+		const FREVertex& First = Mesh.LODs[0].Vertices[0];
 		TestTrue(TEXT("Independent first position"), First.Position.Equals(Sample.FirstPosition, 1.e-6f));
 		TestTrue(TEXT("Independent first UV"), First.UV[0].Equals(Sample.FirstUV, 1.e-6f));
 		TestEqual(TEXT("Independent first bone"), First.Bones[0], Sample.FirstBone);
 		TestTrue(TEXT("Independent first weight"), FMath::IsNearlyEqual(First.Weights[0], Sample.FirstWeight / 255.f, 1.e-6f));
 		bool bValidWeights = true;
-		for (const FREVertex& Vertex : Mesh.Vertices)
+		for (const FREVertex& Vertex : Mesh.LODs[0].Vertices)
 		{
 			float Sum = 0;
 			for (float Weight : Vertex.Weights)

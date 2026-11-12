@@ -35,14 +35,14 @@ bool FREMeshReadTest::RunTest(const FString&)
 			AddInfo(Error);
 			return false;
 		}
-		TestEqual(TEXT("Vertices"), Mesh.Vertices.Num(), VertexCounts[I]);
+		TestEqual(TEXT("Vertices"), Mesh.LODs[0].Vertices.Num(), VertexCounts[I]);
 		int32 IndexCount = 0;
-		for (const auto& S : Mesh.SubMeshes)
+		for (const auto& S : Mesh.LODs[0].SubMeshes)
 		{
 			IndexCount += S.Indices.Num();
 		}
 		TestEqual(TEXT("Triangles"), IndexCount / 3, Triangles[I]);
-		TestEqual(TEXT("Submeshes"), Mesh.SubMeshes.Num(), Subs[I]);
+		TestEqual(TEXT("Submeshes"), Mesh.LODs[0].SubMeshes.Num(), Subs[I]);
 		TestEqual(TEXT("Materials"), Mesh.Materials.Num(), Mats[I]);
 		TestEqual(TEXT("Bones"), Mesh.Bones.Num(), Bones[I]);
 		FString ReferenceText;
@@ -60,9 +60,9 @@ bool FREMeshReadTest::RunTest(const FString&)
 			return false;
 		}
 		const auto& SubsRef = Reference->GetArrayField(TEXT("submeshes"));
-		for (int32 S = 0; S < Mesh.SubMeshes.Num(); ++S)
+		for (int32 S = 0; S < Mesh.LODs[0].SubMeshes.Num(); ++S)
 		{
-			const auto& Sub = Mesh.SubMeshes[S];
+			const auto& Sub = Mesh.LODs[0].SubMeshes[S];
 			const auto Ref = SubsRef[S]->AsObject();
 			TestEqual(TEXT("Material binding"), Sub.Material, int32(Ref->GetNumberField(TEXT("material"))));
 			const auto& Positions = Ref->GetArrayField(TEXT("vertices"));
@@ -70,7 +70,7 @@ bool FREMeshReadTest::RunTest(const FString&)
 			const auto& UVs = Ref->GetArrayField(TEXT("uv"));
 			for (int32 V = 0; V < Sub.VertexCount; ++V)
 			{
-				const auto& Vertex = Mesh.Vertices[Sub.FirstVertex + V];
+				const auto& Vertex = Mesh.LODs[0].Vertices[Sub.FirstVertex + V];
 				for (int32 C = 0; C < 3; ++C)
 				{
 					if (!TestTrue(TEXT("Reference position"),
@@ -126,7 +126,7 @@ bool FREMeshReadTest::RunTest(const FString&)
 		{
 			TestEqual(TEXT("Root bone"), Mesh.Bones[0].Name, FString(TEXT("root")));
 			TestEqual(TEXT("Last bone"), Mesh.Bones[3].Name, FString(TEXT("Eff")));
-			for (const auto& V : Mesh.Vertices)
+			for (const auto& V : Mesh.LODs[0].Vertices)
 			{
 				float Sum = 0;
 				for (float W : V.Weights)

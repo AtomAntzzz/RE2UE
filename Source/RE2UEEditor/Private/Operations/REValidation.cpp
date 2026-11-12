@@ -468,6 +468,8 @@ FREPreparedAsset RE2UE::Prepare(
 			}
 		}
 		bOptionalDependency = true;
+		// Standalone MDF imports have no mesh UV layout.
+		const int32 UVChannels = Out.Mesh.LODs.IsEmpty() ? 1 : Out.Mesh.LODs[0].UVChannels;
 		TArray<FString> Names = Out.Mesh.Materials;
 		if (Entry.Type == TEXT("mdf2"))
 		{
@@ -501,12 +503,12 @@ FREPreparedAsset RE2UE::Prepare(
 				Warn(TEXT("KeptDependency"), Name, NSLOCTEXT("RE2UE", "ReusedMaterialSourceUnchecked", "An existing material will be reused. Its dependencies were not checked."));
 				continue;
 			}
-			DescribeSurface(Material, Out.Mesh.UVChannels);
+			DescribeSurface(Material, UVChannels);
 			for (const FString& Message : Material.SurfaceWarnings)
 			{
 				Warn(TEXT("SurfaceApproximation"), Name, FText::FromString(Message));
 			}
-			if (Out.Mesh.UVChannels < 2)
+			if (UVChannels < 2)
 			{
 				for (const TCHAR* UVParameter : {TEXT("BaseLayer_UseSecondaryUV"),
 				         TEXT("BaseDielectricMap_UseSecondaryUV"),

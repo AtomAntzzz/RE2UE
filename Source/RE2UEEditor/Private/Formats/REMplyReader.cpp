@@ -116,222 +116,226 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	{
 		Mesh.Materials.Add(ReadName(MaterialIndices + I * 2));
 	}
-	const uint32 ClusterCount = R.Read<uint16>(BVH + 32, TEXT("LOD0 cluster count"));
-	const uint64 CompactBase = R.Read<uint64>(BVH, TEXT("compact headers"));
-	if (!R.Range(CompactBase, 1, 1, TEXT("compact headers")))
+	for (int32 LODIndex = 0; LODIndex < Mesh.SourceLODCount; ++LODIndex)
 	{
-		return false;
-	}
-	const uint64 Compact = CompactBase + R.Read<uint32>(BVH + 64, TEXT("LOD0 compact offset"));
-	const uint64 Table = GPU + R.Read<uint32>(Layout + 40, TEXT("LOD0 table offset"));
-	if (!ClusterCount || !R.Range(Compact, ClusterCount, 16, TEXT("compact headers")) ||
-	    !R.Range(Table, uint64(ClusterCount) + 1, 4, TEXT("LOD0 table")))
-	{
-		return R.Fail(TEXT("LOD0"), Table, TEXT("empty or invalid cluster table"));
-	}
-	if (R.Read<uint32>(Table, TEXT("LOD0 entry count")) != ClusterCount)
-	{
-		return R.Fail(TEXT("LOD0 entry count"), Table, TEXT("cluster counts disagree"));
-	}
-	for (uint32 I = 0; I < ClusterCount; ++I)
-	{
-		const uint64 Entry = GPU + R.Read<uint32>(Table + 4 + I * 4, TEXT("cluster offset"));
-		if (!R.Range(Entry, 32, 1, TEXT("cluster header")))
+		auto& LOD = Mesh.LODs.AddDefaulted_GetRef();
+		const uint32 ClusterCount = R.Read<uint16>(BVH + 32 + LODIndex * 4, TEXT("LOD cluster count"));
+		const uint64 CompactBase = R.Read<uint64>(BVH, TEXT("compact headers"));
+		if (!R.Range(CompactBase, 1, 1, TEXT("compact headers")))
 		{
 			return false;
 		}
-		const uint32 VertexCount = R.Read<uint8>(Entry + 12, TEXT("cluster vertex count"));
-		const uint32 IndexCount = uint32(R.Read<uint8>(Entry + 13, TEXT("cluster face count"))) * 3;
-		const uint32 Material = R.Read<uint8>(Entry + 14, TEXT("cluster material"));
-		const uint64 Packed = R.Read<uint64>(Compact + I * 16, TEXT("compact cluster"));
-		const uint32 Flags = R.Read<uint32>(Entry + 28, TEXT("cluster flags"));
-		if (!VertexCount || !IndexCount || Material >= MaterialCount || VertexCount != (Packed & 255) ||
-		    IndexCount != ((Packed >> 8) & 511) || Material != ((Packed >> 23) & 255))
+		const uint64 Compact = CompactBase + R.Read<uint32>(BVH + 64 + LODIndex * 4, TEXT("LOD compact offset"));
+		const uint64 Table = GPU + R.Read<uint32>(Layout + 40 + LODIndex * 4, TEXT("LOD table offset"));
+		if (!ClusterCount || !R.Range(Compact, ClusterCount, 16, TEXT("compact headers")) ||
+		    !R.Range(Table, uint64(ClusterCount) + 1, 4, TEXT("LOD table")))
 		{
-			return R.Fail(TEXT("cluster header"), Entry, TEXT("invalid or inconsistent geometry counts/material"));
+			return R.Fail(TEXT("LOD"), Table, TEXT("empty or invalid cluster table"));
 		}
-		// 0x4000 changes the meshlet metadata, not the attribute lengths. 0x8000
-		// stores a tangent bitset only for the normal-only layout in this version.
-		if ((Flags & 0x3000) == 0x3000 || (Flags & 0x800))
+		if (R.Read<uint32>(Table, TEXT("LOD entry count")) != ClusterCount)
 		{
-			return R.Fail(TEXT("cluster flags"), Entry + 28, TEXT("unsupported position or skin encoding"));
+			return R.Fail(TEXT("LOD entry count"), Table, TEXT("cluster counts disagree"));
 		}
-		if (!Palette.IsEmpty() && !(Flags & 0x40))
+		for (uint32 I = 0; I < ClusterCount; ++I)
 		{
-			return R.Fail(TEXT("cluster skin"), Entry + 28, TEXT("deforming meshlet is missing weights"));
-		}
-		const uint32 PositionBits = Flags & 0x2000 ? 8 : Flags & 0x1000 ? 10 : 16;
-		const uint32 PositionStride = PositionBits == 8 ? 3 : PositionBits == 10 ? 4 : 6;
-		const uint64 Positions = GPU + R.Read<uint32>(Compact + I * 16 + 8, TEXT("cluster positions"));
-		if (Positions != Align(Entry + 32 + IndexCount, uint64(4)))
-		{
-			return R.Fail(TEXT("cluster positions"), Positions, TEXT("position pointer disagrees with cluster layout"));
-		}
-		if (!R.Range(Entry + 32, IndexCount, 1, TEXT("cluster indices")) ||
-		    !R.Range(Positions, VertexCount, PositionStride, TEXT("cluster positions")))
-		{
-			return false;
-		}
-		uint64 Cursor = Align(Positions + VertexCount * PositionStride, uint64(4));
-		const uint64 Normals = Cursor;
-		const uint32 NormalStride = Flags & 0x20 ? 4 : 8;
-		const uint32 NormalCount = Flags & 1 ? 1 : VertexCount;
-		if (!R.Range(Cursor, NormalCount, NormalStride, TEXT("cluster normals")))
-		{
-			return false;
-		}
-		Cursor += NormalCount * NormalStride;
-		Mesh.bRecomputeTangents |= NormalStride == 4;
-		if ((Flags & 0x8020) == 0x8020)
-		{
-			const uint32 Size = ((VertexCount + 31) / 32) * 4;
-			if (!R.Range(Cursor, Size, 1, TEXT("tangent bitset")))
+			const uint64 Entry = GPU + R.Read<uint32>(Table + 4 + I * 4, TEXT("cluster offset"));
+			if (!R.Range(Entry, 32, 1, TEXT("cluster header")))
 			{
 				return false;
 			}
-			Cursor += Size;
-		}
-		uint64 UVs[3] = {};
-		for (uint32 Channel = 0; Channel < 3; ++Channel)
-		{
-			if (Channel == 0 || (Flags & (0x100 << Channel)))
+			const uint32 VertexCount = R.Read<uint8>(Entry + 12, TEXT("cluster vertex count"));
+			const uint32 IndexCount = uint32(R.Read<uint8>(Entry + 13, TEXT("cluster face count"))) * 3;
+			const uint32 Material = R.Read<uint8>(Entry + 14, TEXT("cluster material"));
+			const uint64 Packed = R.Read<uint64>(Compact + I * 16, TEXT("compact cluster"));
+			const uint32 Flags = R.Read<uint32>(Entry + 28, TEXT("cluster flags"));
+			if (!VertexCount || !IndexCount || Material >= MaterialCount || VertexCount != (Packed & 255) ||
+			    IndexCount != ((Packed >> 8) & 511) || Material != ((Packed >> 23) & 255))
 			{
-				UVs[Channel] = Cursor;
-				const uint32 Count = Flags & (2 << Channel) ? 1 : VertexCount;
-				if (!R.Range(Cursor, Count, 4, TEXT("cluster UVs")))
+				return R.Fail(TEXT("cluster header"), Entry, TEXT("invalid or inconsistent geometry counts/material"));
+			}
+			// 0x4000 changes the meshlet metadata, not the attribute lengths. 0x8000
+			// stores a tangent bitset only for the normal-only layout in this version.
+			if ((Flags & 0x3000) == 0x3000 || (Flags & 0x800))
+			{
+				return R.Fail(TEXT("cluster flags"), Entry + 28, TEXT("unsupported position or skin encoding"));
+			}
+			if (!Palette.IsEmpty() && !(Flags & 0x40))
+			{
+				return R.Fail(TEXT("cluster skin"), Entry + 28, TEXT("deforming meshlet is missing weights"));
+			}
+			const uint32 PositionBits = Flags & 0x2000 ? 8 : Flags & 0x1000 ? 10 : 16;
+			const uint32 PositionStride = PositionBits == 8 ? 3 : PositionBits == 10 ? 4 : 6;
+			const uint64 Positions = GPU + R.Read<uint32>(Compact + I * 16 + 8, TEXT("cluster positions"));
+			if (Positions != Align(Entry + 32 + IndexCount, uint64(4)))
+			{
+				return R.Fail(TEXT("cluster positions"), Positions, TEXT("position pointer disagrees with cluster layout"));
+			}
+			if (!R.Range(Entry + 32, IndexCount, 1, TEXT("cluster indices")) ||
+			    !R.Range(Positions, VertexCount, PositionStride, TEXT("cluster positions")))
+			{
+				return false;
+			}
+			uint64 Cursor = Align(Positions + VertexCount * PositionStride, uint64(4));
+			const uint64 Normals = Cursor;
+			const uint32 NormalStride = Flags & 0x20 ? 4 : 8;
+			const uint32 NormalCount = Flags & 1 ? 1 : VertexCount;
+			if (!R.Range(Cursor, NormalCount, NormalStride, TEXT("cluster normals")))
+			{
+				return false;
+			}
+			Cursor += NormalCount * NormalStride;
+			LOD.bRecomputeTangents |= NormalStride == 4;
+			if ((Flags & 0x8020) == 0x8020)
+			{
+				const uint32 Size = ((VertexCount + 31) / 32) * 4;
+				if (!R.Range(Cursor, Size, 1, TEXT("tangent bitset")))
+				{
+					return false;
+				}
+				Cursor += Size;
+			}
+			uint64 UVs[3] = {};
+			for (uint32 Channel = 0; Channel < 3; ++Channel)
+			{
+				if (Channel == 0 || (Flags & (0x100 << Channel)))
+				{
+					UVs[Channel] = Cursor;
+					const uint32 Count = Flags & (2 << Channel) ? 1 : VertexCount;
+					if (!R.Range(Cursor, Count, 4, TEXT("cluster UVs")))
+					{
+						return false;
+					}
+					Cursor += Count * 4;
+					LOD.UVChannels = FMath::Max(LOD.UVChannels, int32(Channel + 1));
+				}
+			}
+			const uint64 Skin = Cursor;
+			if (Flags & 0x40)
+			{
+				const uint32 Count = Flags & 0x80 ? 1 : VertexCount;
+				if (!R.Range(Cursor, Count, 16, TEXT("cluster skin")))
+				{
+					return false;
+				}
+				Cursor += Count * 16;
+			}
+			const uint64 Colors = Cursor;
+			if (Flags & 0x100)
+			{
+				const uint32 Count = Flags & 0x10 ? 1 : VertexCount;
+				if (!R.Range(Cursor, Count, 4, TEXT("cluster colors")))
 				{
 					return false;
 				}
 				Cursor += Count * 4;
-				Mesh.UVChannels = FMath::Max(Mesh.UVChannels, int32(Channel + 1));
 			}
-		}
-		const uint64 Skin = Cursor;
-		if (Flags & 0x40)
-		{
-			const uint32 Count = Flags & 0x80 ? 1 : VertexCount;
-			if (!R.Range(Cursor, Count, 16, TEXT("cluster skin")))
+			if (I + 1 < ClusterCount && Cursor != GPU + R.Read<uint32>(Table + 8 + I * 4, TEXT("next cluster")))
 			{
-				return false;
+				return R.Fail(TEXT("cluster attributes"), Cursor, TEXT("attribute sizes disagree with next cluster"));
 			}
-			Cursor += Count * 16;
-		}
-		const uint64 Colors = Cursor;
-		if (Flags & 0x100)
-		{
-			const uint32 Count = Flags & 0x10 ? 1 : VertexCount;
-			if (!R.Range(Cursor, Count, 4, TEXT("cluster colors")))
+			const double PositionStep = FMath::Pow(2.0, int32(Flags >> 24) - 127) / 65535.0;
+			const double CenterScale = FMath::Pow(2.0, int32((Flags >> 16) & 255) - 127);
+			const double Midpoint = ((1u << PositionBits) - 1) * 0.5;
+			FVector3d Center;
+			for (int32 Axis = 0; Axis < 3; ++Axis)
 			{
-				return false;
+				Center[Axis] = R.Read<float>(Entry + Axis * 4, TEXT("part center")) +
+				               (R.Read<uint16>(Entry + 16 + Axis * 4, TEXT("cluster center")) / 65535.0 - 0.5) * CenterScale;
 			}
-			Cursor += Count * 4;
-		}
-		if (I + 1 < ClusterCount && Cursor != GPU + R.Read<uint32>(Table + 8 + I * 4, TEXT("next cluster")))
-		{
-			return R.Fail(TEXT("cluster attributes"), Cursor, TEXT("attribute sizes disagree with next cluster"));
-		}
-		const double PositionStep = FMath::Pow(2.0, int32(Flags >> 24) - 127) / 65535.0;
-		const double CenterScale = FMath::Pow(2.0, int32((Flags >> 16) & 255) - 127);
-		const double Midpoint = ((1u << PositionBits) - 1) * 0.5;
-		FVector3d Center;
-		for (int32 Axis = 0; Axis < 3; ++Axis)
-		{
-			Center[Axis] = R.Read<float>(Entry + Axis * 4, TEXT("part center")) +
-			               (R.Read<uint16>(Entry + 16 + Axis * 4, TEXT("cluster center")) / 65535.0 - 0.5) * CenterScale;
-		}
-		FRESubMesh Sub;
-		Sub.Material = Material;
-		Sub.FirstVertex = Mesh.Vertices.Num();
-		Sub.VertexCount = VertexCount;
-		for (uint32 V = 0; V < VertexCount; ++V)
-		{
-			FREVertex Vertex{};
-			Vertex.Tangent = FVector3f::ZeroVector;
-			for (FVector2f& UV : Vertex.UV)
+			FRESubMesh Sub;
+			Sub.Material = Material;
+			Sub.FirstVertex = LOD.Vertices.Num();
+			Sub.VertexCount = VertexCount;
+			for (uint32 V = 0; V < VertexCount; ++V)
 			{
-				UV = FVector2f::ZeroVector;
-			}
-			const uint64 P = Positions + V * PositionStride;
-			const uint32 PositionWord = PositionBits == 10 ? R.Read<uint32>(P, TEXT("packed position")) : 0;
-			const uint64 N = Normals + (Flags & 1 ? 0 : V * NormalStride);
-			for (uint32 Axis = 0; Axis < 3; ++Axis)
-			{
-				const uint32 Raw = PositionBits == 8 ? R.Read<uint8>(P + Axis, TEXT("position")) :
-				                   PositionBits == 10 ? ((PositionWord >> (Axis * 10)) & 1023) :
-				                   R.Read<uint16>(P + Axis * 2, TEXT("position"));
-				Vertex.Position[Axis] = float(Center[Axis] + (double(Raw) - Midpoint) * PositionStep);
-				Vertex.Normal[Axis] = FMath::Max(-1.f, R.Read<int8>(N + Axis, TEXT("normal")) / 127.f);
+				FREVertex Vertex{};
+				Vertex.Tangent = FVector3f::ZeroVector;
+				for (FVector2f& UV : Vertex.UV)
+				{
+					UV = FVector2f::ZeroVector;
+				}
+				const uint64 P = Positions + V * PositionStride;
+				const uint32 PositionWord = PositionBits == 10 ? R.Read<uint32>(P, TEXT("packed position")) : 0;
+				const uint64 N = Normals + (Flags & 1 ? 0 : V * NormalStride);
+				for (uint32 Axis = 0; Axis < 3; ++Axis)
+				{
+					const uint32 Raw = PositionBits == 8 ? R.Read<uint8>(P + Axis, TEXT("position")) :
+					                   PositionBits == 10 ? ((PositionWord >> (Axis * 10)) & 1023) :
+					                   R.Read<uint16>(P + Axis * 2, TEXT("position"));
+					Vertex.Position[Axis] = float(Center[Axis] + (double(Raw) - Midpoint) * PositionStep);
+					Vertex.Normal[Axis] = FMath::Max(-1.f, R.Read<int8>(N + Axis, TEXT("normal")) / 127.f);
+					if (NormalStride == 8)
+					{
+						Vertex.Tangent[Axis] = FMath::Max(-1.f, R.Read<int8>(N + 4 + Axis, TEXT("tangent")) / 127.f);
+					}
+				}
+				if (Vertex.Position.ContainsNaN())
+				{
+					return R.Fail(TEXT("position"), P, TEXT("non-finite position"));
+				}
 				if (NormalStride == 8)
 				{
-					Vertex.Tangent[Axis] = FMath::Max(-1.f, R.Read<int8>(N + 4 + Axis, TEXT("tangent")) / 127.f);
+					Vertex.TangentSign = R.Read<int8>(N + 7, TEXT("tangent sign")) < 0 ? -1.f : 1.f;
 				}
-			}
-			if (Vertex.Position.ContainsNaN())
-			{
-				return R.Fail(TEXT("position"), P, TEXT("non-finite position"));
-			}
-			if (NormalStride == 8)
-			{
-				Vertex.TangentSign = R.Read<int8>(N + 7, TEXT("tangent sign")) < 0 ? -1.f : 1.f;
-			}
-			for (uint32 Channel = 0; Channel < 3; ++Channel)
-			{
-				if (UVs[Channel])
+				for (uint32 Channel = 0; Channel < 3; ++Channel)
 				{
-					const uint64 U = UVs[Channel] + (Flags & (2 << Channel) ? 0 : V * 4);
-					Vertex.UV[Channel] = FVector2f(R.Half(U, TEXT("UV")), R.Half(U + 2, TEXT("UV")));
-					if (Vertex.UV[Channel].ContainsNaN())
+					if (UVs[Channel])
 					{
-						return R.Fail(TEXT("UV"), U, TEXT("non-finite UV"));
+						const uint64 U = UVs[Channel] + (Flags & (2 << Channel) ? 0 : V * 4);
+						Vertex.UV[Channel] = FVector2f(R.Half(U, TEXT("UV")), R.Half(U + 2, TEXT("UV")));
+						if (Vertex.UV[Channel].ContainsNaN())
+						{
+							return R.Fail(TEXT("UV"), U, TEXT("non-finite UV"));
+						}
 					}
 				}
-			}
-			if (Flags & 0x40)
-			{
-				const uint64 W = Skin + (Flags & 0x80 ? 0 : V * 16);
-				uint32 Sum = 0;
-				for (uint32 Influence = 0; Influence < 8; ++Influence)
+				if (Flags & 0x40)
 				{
-					const uint8 Weight = R.Read<uint8>(W + 8 + Influence, TEXT("weight"));
-					const uint8 Bone = R.Read<uint8>(W + Influence, TEXT("weight bone"));
-					if (Weight && !Palette.IsValidIndex(Bone))
+					const uint64 W = Skin + (Flags & 0x80 ? 0 : V * 16);
+					uint32 Sum = 0;
+					for (uint32 Influence = 0; Influence < 8; ++Influence)
 					{
-						return R.Fail(TEXT("weight bone"), W + Influence, TEXT("outside bone palette"));
+						const uint8 Weight = R.Read<uint8>(W + 8 + Influence, TEXT("weight"));
+						const uint8 Bone = R.Read<uint8>(W + Influence, TEXT("weight bone"));
+						if (Weight && !Palette.IsValidIndex(Bone))
+						{
+							return R.Fail(TEXT("weight bone"), W + Influence, TEXT("outside bone palette"));
+						}
+						Vertex.Bones[Influence] = Weight ? Palette[Bone] : 0;
+						Vertex.Weights[Influence] = Weight / 255.f;
+						Sum += Weight;
 					}
-					Vertex.Bones[Influence] = Weight ? Palette[Bone] : 0;
-					Vertex.Weights[Influence] = Weight / 255.f;
-					Sum += Weight;
-				}
-				if (!Sum && !Palette.IsEmpty())
-				{
-					return R.Fail(TEXT("weights"), W, TEXT("zero total weight"));
-				}
-				if (Sum)
-				{
-					for (float& Weight : Vertex.Weights)
+					if (!Sum && !Palette.IsEmpty())
 					{
-						Weight *= 255.f / Sum;
+						return R.Fail(TEXT("weights"), W, TEXT("zero total weight"));
+					}
+					if (Sum)
+					{
+						for (float& Weight : Vertex.Weights)
+						{
+							Weight *= 255.f / Sum;
+						}
 					}
 				}
+				if (Flags & 0x100)
+				{
+					const uint64 C = Colors + (Flags & 0x10 ? 0 : V * 4);
+					Vertex.Color = FColor(R.Read<uint8>(C, TEXT("color")), R.Read<uint8>(C + 1, TEXT("color")),
+					    R.Read<uint8>(C + 2, TEXT("color")), R.Read<uint8>(C + 3, TEXT("color")));
+				}
+				LOD.Vertices.Add(Vertex);
 			}
-			if (Flags & 0x100)
+			for (uint32 Index = 0; Index < IndexCount; ++Index)
 			{
-				const uint64 C = Colors + (Flags & 0x10 ? 0 : V * 4);
-				Vertex.Color = FColor(R.Read<uint8>(C, TEXT("color")), R.Read<uint8>(C + 1, TEXT("color")),
-				    R.Read<uint8>(C + 2, TEXT("color")), R.Read<uint8>(C + 3, TEXT("color")));
+				const uint8 Local = R.Read<uint8>(Entry + 32 + Index, TEXT("triangle index"));
+				if (Local >= VertexCount)
+				{
+					return R.Fail(TEXT("triangle index"), Entry + 32 + Index, TEXT("outside cluster"));
+				}
+				Sub.Indices.Add(uint32(Sub.FirstVertex) + Local);
 			}
-			Mesh.Vertices.Add(Vertex);
+			LOD.SubMeshes.Add(MoveTemp(Sub));
 		}
-		for (uint32 Index = 0; Index < IndexCount; ++Index)
-		{
-			const uint8 Local = R.Read<uint8>(Entry + 32 + Index, TEXT("triangle index"));
-			if (Local >= VertexCount)
-			{
-				return R.Fail(TEXT("triangle index"), Entry + 32 + Index, TEXT("outside cluster"));
-			}
-			Sub.Indices.Add(uint32(Sub.FirstVertex) + Local);
-		}
-		Mesh.SubMeshes.Add(MoveTemp(Sub));
 	}
 	if (!R.Ok())
 	{

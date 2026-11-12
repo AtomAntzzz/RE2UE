@@ -4,6 +4,8 @@ UE 5.8 / Win64 编辑器插件：浏览 `.reassetlib` 索引和缩略图，从�
 
 首轮验证范围是 DD2：MESH `240423143`、MDF `40`、TEX `760230703`，普通 LOD0 静态/骨骼网格、Skeleton、基础材质实例和 2D BC1/BC4/BC7 贴图。首轮不包含动画、全部游戏格式、完整特殊材质、PAK 解压或创建新库。详细证据与限制见 [实施记录](docs/implementation-progress.md) 和 [执行计划](docs/superpowers/plans/2026-10-29-re2ue-first-pass.md)。
 
+后续接入范围见 [DD2 覆盖记录](docs/re-engine-games/dd2-support.md)。当前普通 MESH 与 MPLY 会把源文件的全部 LOD 导入同一个静态/骨骼网格资产；旧的 LOD0-only 资产需启用 Override 重新导入，详见 [LOD 验收记录](docs/acceptance/2026-11-12-mesh-lods.md)。
+
 ## 使用
 
 1. 把插件放入项目 `Plugins/RE2UE`，编译 Development Editor；随附 `Content/Materials` 必须保留。

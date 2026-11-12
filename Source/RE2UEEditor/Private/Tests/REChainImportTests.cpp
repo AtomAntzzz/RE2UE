@@ -116,7 +116,7 @@ bool FREChainRealImportTest::RunTest(const FString&)
             AddError(Error);
             return false;
         }
-        if (!TestTrue(TEXT("Fixture has a real skeleton and renderable geometry"), !MeshPrepared.Mesh.Bones.IsEmpty() && !MeshPrepared.Mesh.Vertices.IsEmpty())) return false;
+        if (!TestTrue(TEXT("Fixture has a real skeleton and renderable geometry"), !MeshPrepared.Mesh.Bones.IsEmpty() && !MeshPrepared.Mesh.LODs[0].Vertices.IsEmpty())) return false;
         // Physics tests need geometry and bone hierarchy; ordinary default materials avoid texture dependencies.
         for (const FString& Name : MeshPrepared.Mesh.Materials)
         {

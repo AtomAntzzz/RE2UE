@@ -25,15 +25,20 @@ struct FREBone
 	FMatrix44f Local;
 };
 
-struct FREMesh
+struct FREMeshLOD
 {
 	TArray<FREVertex> Vertices;
 	TArray<FRESubMesh> SubMeshes;
+	int32 UVChannels = 1;
+	bool bRecomputeTangents = false;
+};
+
+struct FREMesh
+{
+	TArray<FREMeshLOD> LODs;
 	TArray<FString> Materials;
 	TArray<FREBone> Bones;
 	int32 SourceLODCount = 0;
-	int32 UVChannels = 1;
-	bool bRecomputeTangents = false;
 };
 
 struct FREMaterial

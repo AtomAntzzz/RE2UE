@@ -42,7 +42,7 @@ bool FREGeometryBuildTest::RunTest(const FString&)
 		TArray<UMaterialInterface*> Materials;
 		Materials.Init(UMaterial::GetDefaultMaterial(MD_Surface), Mesh.Materials.Num());
 		FBox3f Expected(ForceInit);
-		for (const auto& V : Mesh.Vertices)
+		for (const auto& V : Mesh.LODs[0].Vertices)
 		{
 			Expected += FVector3f(-V.Position.X * 100.f, V.Position.Z * 100.f, V.Position.Y * 100.f);
 		}
@@ -74,7 +74,7 @@ bool FREGeometryBuildTest::RunTest(const FString&)
 			}
 			TestEqual(TEXT("Skeleton retained"), Skeleton->GetReferenceSkeleton().GetNum(), 4);
 			const auto* Render = Asset->GetResourceForRendering();
-			if (!TestTrue(TEXT("Skeletal render LOD0"), Render && Render->LODRenderData.Num() == 1))
+			if (!TestTrue(TEXT("All skeletal source LODs"), Render && Render->LODRenderData.Num() == Mesh.SourceLODCount))
 			{
 				return false;
 			}

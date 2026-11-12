@@ -73,7 +73,7 @@ bool FRECurrentNativeImportTest::RunTest(const FString&)
 			}
 			return false;
 		}
-		TestEqual(TEXT("Real source vertex count"), Prepared.Mesh.Vertices.Num(), VertexCounts[Sample]);
+		TestEqual(TEXT("Real source vertex count"), Prepared.Mesh.LODs[0].Vertices.Num(), VertexCounts[Sample]);
 		if (Sample == 0)
 		{
 			TestEqual(TEXT("MPLY preparation retains three bones"), Prepared.Mesh.Bones.Num(), 3);

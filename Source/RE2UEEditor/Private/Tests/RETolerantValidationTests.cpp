@@ -38,7 +38,7 @@ bool FRETolerantValidationTest::RunTest(const FString&)
 	TestEqual(TEXT("Missing MDF preserves valid geometry"), Prepared.Result.Outcome, EREItemOutcome::Validated);
 	TestEqual(TEXT("Appearance warning remains explicit"), Prepared.Result.Check, ERECheckState::Warning);
 	TestEqual(TEXT("Default material preserves every mesh slot"), Prepared.Materials.Num(), Prepared.Mesh.Materials.Num());
-	TestEqual(TEXT("All original triangles preserved"), Prepared.Mesh.SubMeshes[0].Indices.Num(), 600);
+	TestEqual(TEXT("All original triangles preserved"), Prepared.Mesh.LODs[0].SubMeshes[0].Indices.Num(), 600);
 	FREOperationRequest Request;
 	Request.Mode = EREImportMode::Flat;
 	Request.FlatTarget = TEXT("/Game/RE2UEAcceptance/Tolerant_") + Token;

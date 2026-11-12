@@ -14,7 +14,7 @@
 #include "Rendering/SkeletalMeshRenderData.h"
 #include "StaticMeshResources.h"
 
-static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh)
+static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, const FREMeshLOD& LOD)
 {
 	FStaticMeshAttributes Attributes(Description);
 	Attributes.Register();
@@ -24,11 +24,11 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh)
 	auto Signs = Attributes.GetVertexInstanceBinormalSigns();
 	auto Colors = Attributes.GetVertexInstanceColors();
 	auto UVs = Attributes.GetVertexInstanceUVs();
-	UVs.SetNumChannels(Mesh.UVChannels);
+	UVs.SetNumChannels(LOD.UVChannels);
 	auto Slots = Attributes.GetPolygonGroupMaterialSlotNames();
 	TArray<FVertexID> Vertices;
-	Vertices.Reserve(Mesh.Vertices.Num());
-	for (const auto& V : Mesh.Vertices)
+	Vertices.Reserve(LOD.Vertices.Num());
+	for (const auto& V : LOD.Vertices)
 	{
 		const auto Id = Description.CreateVertex();
 		Positions[Id] = RE2UE::ConvertPositionToUE(V.Position);
@@ -41,7 +41,7 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh)
 		Slots[Id] = FName(Name);
 		Groups.Add(Id);
 	}
-	for (const auto& Sub : Mesh.SubMeshes)
+	for (const auto& Sub : LOD.SubMeshes)
 	{
 		for (int32 I = 0; I < Sub.Indices.Num(); I += 3)
 		{
@@ -50,14 +50,14 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh)
 			for (int32 C : {0, 2, 1})
 			{
 				uint32 Index = Sub.Indices[I + C];
-				const auto& V = Mesh.Vertices[Index];
+				const auto& V = LOD.Vertices[Index];
 				auto Id = Description.CreateVertexInstance(Vertices[Index]);
 				Corners.Add(Id);
 				Normals[Id] = RE2UE::ConvertDirectionToUE(V.Normal).GetSafeNormal();
 				Tangents[Id] = RE2UE::ConvertDirectionToUE(V.Tangent).GetSafeNormal();
 				Signs[Id] = -V.TangentSign;
 				Colors[Id] = FVector4f(V.Color.R / 255.f, V.Color.G / 255.f, V.Color.B / 255.f, V.Color.A / 255.f);
-				for (int32 UV = 0; UV < Mesh.UVChannels; ++UV)
+				for (int32 UV = 0; UV < LOD.UVChannels; ++UV)
 				{
 					UVs.Set(Id, UV, V.UV[UV]);
 				}
@@ -68,16 +68,16 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh)
 	if (!Mesh.Bones.IsEmpty())
 	{
 		FSkeletalMeshAttributes Skeletal(Description);
-		Skeletal.Register();
+		Skeletal.Register(/*bKeepExistingAttribute=*/true);
 		auto Weights = Skeletal.GetVertexSkinWeights();
-		for (int32 I = 0; I < Mesh.Vertices.Num(); ++I)
+		for (int32 I = 0; I < LOD.Vertices.Num(); ++I)
 		{
 			TArray<UE::AnimationCore::FBoneWeight, TInlineAllocator<8>> Values;
 			for (int32 B = 0; B < 8; ++B)
 			{
-				if (Mesh.Vertices[I].Weights[B] > 0)
+				if (LOD.Vertices[I].Weights[B] > 0)
 				{
-					Values.Emplace(Mesh.Vertices[I].Bones[B], Mesh.Vertices[I].Weights[B]);
+					Values.Emplace(LOD.Vertices[I].Bones[B], LOD.Vertices[I].Weights[B]);
 				}
 			}
 			Weights.Set(Vertices[I], MakeArrayView(Values));
@@ -99,27 +99,41 @@ bool RE2UE::BuildStatic(UStaticMesh* Asset,
     FString& Error)
 {
 	Asset->PreEditChange(nullptr);
-	Asset->SetNumSourceModels(1);
-	FMeshDescription Description;
-	FillDescription(Description, Mesh);
-	Asset->CreateMeshDescription(0, MoveTemp(Description));
-	Asset->CommitMeshDescription(0);
+	Asset->SetNumSourceModels(0);
+	Asset->SetNumSourceModels(Mesh.LODs.Num());
+	Asset->SetAutoComputeLODScreenSize(false);
+	Asset->GetSectionInfoMap().Clear();
+	Asset->GetOriginalSectionInfoMap().Clear();
 	Asset->GetStaticMaterials().Reset();
 	for (int32 I = 0; I < Materials.Num(); ++I)
 	{
 		Asset->GetStaticMaterials().Emplace(Materials[I], FName(Mesh.Materials[I]), FName(Mesh.Materials[I]));
 	}
-	auto& Settings = Asset->GetSourceModel(0).BuildSettings;
-	Settings.bRecomputeNormals = false;
-	Settings.bRecomputeTangents = Mesh.bRecomputeTangents;
-	Settings.bGenerateLightmapUVs = false;
-	Settings.bRemoveDegenerates = false;
-	Settings.bUseFullPrecisionUVs = true;
+	for (int32 LODIndex = 0; LODIndex < Mesh.LODs.Num(); ++LODIndex)
+	{
+		const auto& LOD = Mesh.LODs[LODIndex];
+		FMeshDescription Description;
+		FillDescription(Description, Mesh, LOD);
+		Asset->CreateMeshDescription(LODIndex, MoveTemp(Description));
+		Asset->CommitMeshDescription(LODIndex);
+		auto& Model = Asset->GetSourceModel(LODIndex);
+		// RE distances are not UE projected screen sizes. Keep each authored LOD
+		// and use editable, decreasing screen coverage thresholds.
+		Model.ScreenSize = FMath::Pow(0.5f, LODIndex);
+		Model.ReductionSettings.PercentTriangles = 1.f;
+		Model.ReductionSettings.PercentVertices = 1.f;
+		Model.ReductionSettings.BaseLODModel = LODIndex;
+		Model.BuildSettings.bRecomputeNormals = false;
+		Model.BuildSettings.bRecomputeTangents = LOD.bRecomputeTangents;
+		Model.BuildSettings.bGenerateLightmapUVs = false;
+		Model.BuildSettings.bRemoveDegenerates = false;
+		Model.BuildSettings.bUseFullPrecisionUVs = true;
+	}
 	Asset->Build(true);
 	FAssetCompilingManager::Get().FinishCompilationForObjects({Asset});
-	if (!Asset->GetRenderData() || Asset->GetRenderData()->LODResources.IsEmpty())
+	if (!Asset->GetRenderData() || Asset->GetRenderData()->LODResources.Num() != Mesh.LODs.Num())
 	{
-		Error = TEXT("StaticMesh build produced no render data");
+		Error = TEXT("StaticMesh build did not produce all source LODs");
 		return false;
 	}
 	if (!Asset->GetAssetImportData())
@@ -155,9 +169,9 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 		}
 	}
 	Asset->PreEditChange(nullptr);
-	Asset->SetNumSourceModels(1);
+	Asset->SetNumSourceModels(0);
+	Asset->SetNumSourceModels(Mesh.LODs.Num());
 	Asset->GetImportedModel()->LODModels.Empty();
-	Asset->GetImportedModel()->LODModels.Add(new FSkeletalMeshLODModel());
 	Asset->GetRefSkeleton().Empty();
 	{
 		FReferenceSkeletonModifier Modifier(Asset->GetRefSkeleton(), Skeleton);
@@ -172,20 +186,27 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 	{
 		Asset->GetMaterials().Emplace(Materials[I], false, false, FName(Mesh.Materials[I]), FName(Mesh.Materials[I]));
 	}
-	FMeshDescription Description;
-	FillDescription(Description, Mesh);
-	Asset->CreateMeshDescription(0, MoveTemp(Description));
-	Asset->CommitMeshDescription(0);
-	auto* LODInfo = Asset->GetLODInfo(0);
-	LODInfo->ReductionSettings.NumOfTrianglesPercentage = 1.f;
-	LODInfo->ReductionSettings.NumOfVertPercentage = 1.f;
-	LODInfo->ReductionSettings.MaxBonesPerVertex = 8;
-	LODInfo->BuildSettings.bRecomputeNormals = false;
-	LODInfo->BuildSettings.bRecomputeTangents = Mesh.bRecomputeTangents;
-	LODInfo->BuildSettings.bRemoveDegenerates = false;
-	LODInfo->BuildSettings.bUseFullPrecisionUVs = true;
+	for (int32 LODIndex = 0; LODIndex < Mesh.LODs.Num(); ++LODIndex)
+	{
+		const auto& LOD = Mesh.LODs[LODIndex];
+		Asset->GetImportedModel()->LODModels.Add(new FSkeletalMeshLODModel());
+		FMeshDescription Description;
+		FillDescription(Description, Mesh, LOD);
+		Asset->CreateMeshDescription(LODIndex, MoveTemp(Description));
+		Asset->CommitMeshDescription(LODIndex);
+		auto* LODInfo = Asset->GetLODInfo(LODIndex);
+		LODInfo->ScreenSize = FMath::Pow(0.5f, LODIndex);
+		LODInfo->ReductionSettings.BaseLOD = LODIndex;
+		LODInfo->ReductionSettings.NumOfTrianglesPercentage = 1.f;
+		LODInfo->ReductionSettings.NumOfVertPercentage = 1.f;
+		LODInfo->ReductionSettings.MaxBonesPerVertex = 8;
+		LODInfo->BuildSettings.bRecomputeNormals = false;
+		LODInfo->BuildSettings.bRecomputeTangents = LOD.bRecomputeTangents;
+		LODInfo->BuildSettings.bRemoveDegenerates = false;
+		LODInfo->BuildSettings.bUseFullPrecisionUVs = true;
+	}
 	FBox Box(ForceInit);
-	for (const auto& V : Mesh.Vertices)
+	for (const auto& V : Mesh.LODs[0].Vertices)
 	{
 		Box += FVector(ConvertPositionToUE(V.Position));
 	}
@@ -196,9 +217,9 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 	Asset->InvalidateDeriveDataCacheGUID();
 	Asset->Build();
 	FAssetCompilingManager::Get().FinishCompilationForObjects({Asset});
-	if (!Asset->GetResourceForRendering() || Asset->GetResourceForRendering()->LODRenderData.IsEmpty())
+	if (!Asset->GetResourceForRendering() || Asset->GetResourceForRendering()->LODRenderData.Num() != Mesh.LODs.Num())
 	{
-		Error = TEXT("SkeletalMesh build produced no render data");
+		Error = TEXT("SkeletalMesh build did not produce all source LODs");
 		return false;
 	}
 	if (bUpdateSkeleton && !Skeleton->RecreateBoneTree(Asset))
