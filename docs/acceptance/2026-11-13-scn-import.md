@@ -65,11 +65,42 @@
 
 ## Rider 启动后的库配置复查
 
-2026-11-13 用户反馈 Rider 启动后没有 SCN。核对运行进程后，两个 Editor 的工程和插件 DLL 路径相同，但 Rider 进程实际读取的 `DD2.reassetlib` 为 162,825,135 字节，白名单仍没有 `scn`，日志显示 15,462 条可浏览记录；终端检查同名路径得到的则是 162,825,141 字节、包含 `scn` 的文件。此前单独启动的编辑器验证不能代替用户实际进程的验证。造成文件视图差异的底层原因未确定，不将其归因于 Rider 编译或插件版本。
+2026-11-13 用户反馈 Rider 启动后没有 SCN。核对运行进程后，两个 Editor 的工程和插件 DLL 路径相同，但 Rider 进程实际读取的 `DD2.reassetlib` 为 162,825,135 字节，白名单仍没有 `scn`，日志显示 15,462 条可浏览记录；终端检查同名路径得到的则是 162,825,141 字节、包含 `scn` 的文件。此前单独启动的编辑器验证不能代替用户实际进程的验证。当时尚未确定底层原因；后续句柄核对已定位，见下一节。
 
 直接在用户运行的 Editor 进程中备份并更新库白名单，校验其余 5,395 个成员 SHA256 不变。重新打开浏览器后，该进程日志确认 68,808 条总记录，界面筛选 `scn` 显示 53,346 条。另发现该进程 DD2 的源目录绑定为空，已通过子系统补回 `F:/Reverse/REEngine/DD2` / `stm`，保留其现有导入目标。
 
 同一进程中 `fieldhlod_52.scn` Validate：1 项带材质近似提示通过、0 失败、0 取消；源 SCN、mesh、MDF 和相关贴图可读。此次只修复运行环境的库/绑定配置，没有改动插件代码，也未重新解包或编译。证据为 `Saved/Acceptance/scn-2026-11-12/rider-repair.json`、`rider-scn-fixed.jpg` 及 G004 的该进程日志。原库备份名为 `DD2.reassetlib.before-scn-runtime-4dff0bb704714f6384591aca1c8d4100.bak`。
+
+## 根因：Windows 对 Codex 环境的 AppData 重定向
+
+通过打开文件的句柄调用 `GetFinalPathNameByHandleW`，确认两个环境实际访问不同的物理文件：
+
+| 环境 | 请求相同路径后，句柄返回的真实文件 | 文件 ID |
+| --- | --- | --- |
+| Codex 终端 | `C:/Users/14382/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/RE2UE/Libraries/DD2.reassetlib` | 40250921669927083 |
+| Rider 启动的 Editor | `C:/Users/14382/AppData/Local/RE2UE/Libraries/DD2.reassetlib` | 15481123720789246 |
+
+`Bindings.ini` 同样发生重定向；F 盘 `G004.uproject` 在两侧的实际路径、文件 ID、SHA256 完全相同。修补后两份库的白名单内容相同，但文件 ID 仍不同，证明此前不是内存缓存未刷新。该行为对应 [Microsoft 的打包桌面应用文件系统说明](https://learn.microsoft.com/en-us/windows/msix/desktop/desktop-to-uwp-behind-the-scenes) 中的 AppData 重定向。无需修改 Rider 编译配置或重新 Extract。
+
+持久修复采用运行进程内维护：新增 `scripts/library_runtime.py`，`enable_types(package, types, expected_pid=...)` 必须在指定 UE 进程执行；通过文件句柄识别重定向并拒绝误写。操作前备份、校验未修改 ZIP 成员，完成后原子替换；已具备类型或空白名单（允许全部类型）时不写入。调用后仍需 Reload；库身份变化对 workspace 的处理沿用浏览器已有规则，原本地目录编辑文件不会删除。
+
+在目标 Editor 的 Python / Remote Execution 中执行（PID 需实时确认）：
+
+```python
+import sys
+sys.path.insert(0, '<RE2UE插件目录>/scripts')
+import library_runtime
+print(library_runtime.inspect_library('<实际安装库路径>'))
+print(library_runtime.enable_types('<实际安装库路径>', ['scn'], expected_pid=<目标Editor进程ID>))
+```
+
+4 个维护专项测试通过：错误 PID、重定向拒绝、备份/其他成员/重复运行保留、空白名单语义。终端实测 `redirected=True`，Rider 中为 `False`。一个新 Python 子进程读到同一真实文件 ID。未删除私有副本或关闭 Windows 隔离；以后白名单修改走该维护入口，机器绑定走目标 Editor 的子系统，不能以终端的同名路径作为验收证据。
+
+注意：`Path.resolve()` 本身会跟随该重定向，比较前使用它会把请求路径也替换为实际路径，导致漏报。`GetCurrentPackageFullName` 在本次子进程返回“无包身份”，同样不能据此断言没有重定向。
+
+本地证据：`terminal-file-view.json`、`rider-file-view.json`、`runtime-maintenance-tests.json`、`fresh-process-file-view.json`，均在本报告证据目录内。
+
+另从用户 Editor 启动独立的 UE 命令行验证进程（没有关闭用户窗口）：Python 检查脚本执行成功，确认同一真实库文件 ID、`motlist/scn` 白名单及持久化 DD2 根目录/`stm` 绑定，结果为 `fresh-editor-file-view.json`。该命令行进程整体退出有错误，因为项目启动时已记录 3 条 `PlayerStateConstruct/PawnConstruct` Error；不能将其声称为整个项目无错误启动。库配置断言全部通过，详见 `fresh-editor.log`。
 
 ## 证据与知识更新
 
