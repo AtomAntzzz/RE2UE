@@ -3,6 +3,7 @@
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
 #include "Library/RELibraryCreation.h"
+#include "Operations/REExtractionCatalog.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -12,6 +13,7 @@
 #include "Serialization/JsonSerializer.h"
 #include "Widgets/Input/SCheckBox.h"
 #include "Widgets/Input/SEditableTextBox.h"
+#include "Widgets/Layout/SExpandableArea.h"
 #include "Widgets/Text/STextBlock.h"
 
 namespace
@@ -262,6 +264,29 @@ bool FREGameExtractorInteractionTest::RunTest(const FString&)
 	TestTrue(TEXT("Detailed report exists"), FFileHelper::LoadFileToString(Report, *Extractor->ReportPath));
 	TestTrue(TEXT("Report identifies failed file and reason"), Report.Contains(Resources[1]) && Report.Contains(TEXT("compression 99")));
 	IFileManager::Get().Delete(*Extractor->ReportPath);
+	// A readable but malformed supplement must not be replaced by a successful preview.
+	Library->Id = TEXT("UnreadableCatalogTest-") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	Library->Game = TEXT("DD2");
+	Binding.Game = TEXT("DD2");
+	const FString CatalogPath = RE2UE::ExtractionCatalogPath(*Library, Binding);
+	const FString BrokenCatalog = TEXT("{ malformed catalog: retain this content }");
+	IFileManager::Get().MakeDirectory(*FPaths::GetPath(CatalogPath), true);
+	TestTrue(TEXT("Write malformed supplemental catalog"), FFileHelper::SaveStringToFile(BrokenCatalog, *CatalogPath));
+	auto InvalidCatalogExtractor = SNew(SREGameExtractor).Library(Library).Binding(Binding).SelectedKeys(TArray<FString>{(*Selected)->Key});
+	ON_SCOPE_EXIT
+	{
+		IFileManager::Get().Delete(*CatalogPath);
+		IFileManager::Get().Delete(*InvalidCatalogExtractor->ReportPath);
+	};
+	InvalidCatalogExtractor->bOnlySelected = true;
+	InvalidCatalogExtractor->Preview();
+	InvalidCatalogExtractor->Future.Wait();
+	InvalidCatalogExtractor->Tick(FGeometry(), 0, 0);
+	TestTrue(TEXT("Catalog load failure does not block usable files"), InvalidCatalogExtractor->bPreviewReady && InvalidCatalogExtractor->Plan.Items.Num() == 2);
+	FString PreservedCatalog;
+	TestTrue(TEXT("Original malformed supplement still exists"), FFileHelper::LoadFileToString(PreservedCatalog, *CatalogPath));
+	TestEqual(TEXT("Catalog load failure never overwrites original contents"), PreservedCatalog, BrokenCatalog);
+	TestTrue(TEXT("Ignored supplemental catalog is reported"), InvalidCatalogExtractor->Plan.Issues.ContainsByPredicate([&](const FREPakIssue& Issue) { return Issue.ResourcePath == CatalogPath; }));
 	return true;
 }
 
@@ -359,12 +384,12 @@ bool FREGameExtractorDD2Test::RunTest(const FString&)
 	{
 		return false;
 	}
-	TestEqual(TEXT("Selected assets and streaming companion are planned"), Extractor->Plan.Items.Num(), 5);
+	TestTrue(TEXT("Selected assets, streaming companion and material texture dependencies are planned"), Extractor->Plan.Items.Num() >= 5);
 	TestTrue(TEXT("All selected assets found"), Extractor->Plan.MissingPaths.IsEmpty());
 	Extractor->Extract();
 	Extractor->Future.Wait();
 	Extractor->Tick(FGeometry(), 0, 0);
-	TestEqual(TEXT("All five DD2 files including encrypted user data written"), Extractor->Work->CompletedFiles.load(), 5);
+	TestEqual(TEXT("All DD2 files including material dependencies and encrypted user data written"), Extractor->Work->CompletedFiles.load(), Extractor->Plan.Items.Num());
 	for (const auto& Pair : ExpectedPaths)
 	{
 		TArray<uint8> Actual, Expected;
@@ -374,5 +399,82 @@ bool FREGameExtractorDD2Test::RunTest(const FString&)
 	}
 	// Keep real-game evidence outside the plugin source tree for inspection and library installation.
 	AddInfo(TEXT("DD2 current library and extracted evidence: ") + FPaths::ConvertRelativePathToFull(Root));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREGameExtractorDependencyReportTest, "RE2UE.UI.GameExtractorDependencyReport", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREGameExtractorDependencyReportTest::RunTest(const FString&)
+{
+	auto Library = MakeShared<FREAssetLibrary>();
+	Library->Id = TEXT("DependencyReportTest-") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	Library->Game = TEXT("DD2");
+	Library->Versions.Add(TEXT("MDF_VERSION"), TEXT("40"));
+	FRESourceBinding Binding;
+	Binding.Game = TEXT("DD2");
+	Binding.Platform = TEXT("stm");
+	Binding.GameExecutable = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/no-game/fixture.exe");
+	Binding.Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/DependencyReport");
+	const FString CatalogPath = RE2UE::ExtractionCatalogPath(*Library, Binding);
+	auto Extractor = SNew(SREGameExtractor).Library(Library).Binding(Binding);
+	ON_SCOPE_EXIT
+	{
+		IFileManager::Get().Delete(*CatalogPath);
+		if (!Extractor->ReportPath.IsEmpty())
+		{
+			IFileManager::Get().Delete(*Extractor->ReportPath);
+		}
+	};
+	// Slate visibility attributes are evaluated during the layout pass, not by GetVisibility or Tick.
+	Extractor->SlatePrepass(1.f);
+	auto Details = StaticCastSharedPtr<SExpandableArea>(FindControl(Extractor, TEXT("SExpandableArea")));
+	TestTrue(TEXT("Dependency details are initially collapsed"), Details && !Details->IsExpanded());
+	TestTrue(TEXT("Dependency counts stay hidden until a successful DD2 preview"), Details && Details->GetVisibility() == EVisibility::Collapsed);
+	const FString Material = TEXT("natives/stm/test/hero.mdf2.40");
+	const FString OldMaterial = TEXT("natives/stm/test/old.mdf2.40");
+	auto Publish = [&](bool bCancel)
+	{
+		Extractor->InvalidatePreview();
+		Extractor->Work = MakeShared<FREPakWorkState>();
+		Extractor->Work->bCancel = bCancel;
+		SREGameExtractor::FResult Result;
+		Result.bSuccess = true;
+		Result.bCatalogLoaded = true;
+		Result.CatalogPaths = {OldMaterial, Material, Material};
+		Result.DependencyReport.Records.Add({Material, TEXT("natives/stm/test/hero.mesh.230517984"), TEXT("Material"), TEXT("Added"), false});
+		Result.DependencyReport.DiscoveredPaths = {Material};
+		Result.DependencyReport.AddedFiles = 1;
+		TPromise<SREGameExtractor::FResult> Promise;
+		Extractor->Future = Promise.GetFuture();
+		Promise.SetValue(MoveTemp(Result));
+		Extractor->Tick(FGeometry(), 0, 0);
+		Extractor->SlatePrepass(1.f);
+	};
+	Publish(true);
+	TestFalse(TEXT("Cancelled preview never writes a catalog"), IFileManager::Get().FileExists(*CatalogPath));
+	TestTrue(TEXT("Cancelled preview never publishes dependency records"), Extractor->DependencyReport.Records.IsEmpty());
+	Publish(false);
+	TestTrue(TEXT("Successful preview remains available"), Extractor->bPreviewReady);
+	TestTrue(TEXT("Successful DD2 preview exposes dependency counts"), Details && Details->GetVisibility() == EVisibility::Visible);
+	TArray<FString> Saved;
+	FString Error, Report;
+	TestTrue(TEXT("Successful preview saves the supplement"), RE2UE::LoadExtractionCatalog(CatalogPath, *Library, Binding, Saved, Error));
+	TestTrue(TEXT("Old and newly discovered paths survive together without duplicates"), Saved == TArray<FString>({Material, OldMaterial}));
+	TestTrue(TEXT("Preview report is available before Extract"), FFileHelper::LoadFileToString(Report, *Extractor->ReportPath));
+	TestTrue(TEXT("Report identifies dependency and its referring mesh"), Report.Contains(Material) && Report.Contains(TEXT("natives/stm/test/hero.mesh.230517984")));
+	TestTrue(TEXT("Report distinguishes omitted catalog entries"), Report.Contains(TEXT("Not in catalog")));
+	TestEqual(TEXT("Dependency statistics are published"), Extractor->DependencyReport.AddedFiles, 1);
+	const FString FirstReport = Extractor->ReportPath;
+	Publish(true);
+	TestFalse(TEXT("Cancel after a previous success clears preview availability"), Extractor->bPreviewReady);
+	TestTrue(TEXT("Invalidation removes old dependency details"), Extractor->DependencyReport.Records.IsEmpty());
+	TestTrue(TEXT("Cancelled preview hides dependency counts"), Details && Details->GetVisibility() == EVisibility::Collapsed);
+	IFileManager::Get().Delete(*FirstReport);
+	// A file at the parent path makes persistence fail without relying on platform-specific permissions.
+	Extractor->CatalogPath = CatalogPath / TEXT("cannot-write.json");
+	Publish(false);
+	TestTrue(TEXT("A catalog save failure preserves the available extraction preview"), Extractor->bPreviewReady);
+	TestTrue(TEXT("A catalog save failure is reported in the UI"), Extractor->Status.ToString().Contains(TEXT("Cannot save supplemental extraction catalog")));
+	TestTrue(TEXT("A catalog save failure appears in the detailed report"),
+	    Extractor->Plan.Issues.ContainsByPredicate([&](const FREPakIssue& Issue) { return Issue.ResourcePath == Extractor->CatalogPath; }));
 	return true;
 }

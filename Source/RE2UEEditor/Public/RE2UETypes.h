@@ -62,6 +62,9 @@ USTRUCT(BlueprintType)
 struct RE2UEEDITOR_API FREImportSource
 {
 	GENERATED_BODY()
+	static constexpr int32 CurrentImporterVersion = 1;
+	UPROPERTY(BlueprintReadOnly)
+	int32 ImporterVersion = 0;
 	UPROPERTY(BlueprintReadOnly)
 	FString Game;
 	UPROPERTY(BlueprintReadOnly)
@@ -160,6 +163,9 @@ struct RE2UEEDITOR_API FREOperationRequest
 	FString ImportRoot;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString FlatTarget;
+	// Explicit animation binding; importing animations never modifies this skeleton.
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString AnimationSkeleton;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bReplaceExisting = false;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)

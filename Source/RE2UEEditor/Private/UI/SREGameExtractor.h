@@ -3,6 +3,7 @@
 #include "Async/Future.h"
 #include "Formats/REPakReader.h"
 #include "Library/REAssetLibrary.h"
+#include "Operations/REExtractionDependencies.h"
 #include "RE2UETypes.h"
 #include "Widgets/SCompoundWidget.h"
 
@@ -31,6 +32,7 @@ public:
 private:
 	friend class FREGameExtractorInteractionTest;
 	friend class FREGameExtractorDD2Test;
+	friend class FREGameExtractorDependencyReportTest;
 	struct FChoice
 	{
 		FString Value;
@@ -41,8 +43,11 @@ private:
 	struct FResult
 	{
 		FREPakExtractPlan Plan;
+		FREExtractionDependencyReport DependencyReport;
+		TArray<FString> CatalogPaths;
 		FString Error;
 		bool bSuccess = false;
+		bool bCatalogLoaded = false;
 	};
 	TSharedPtr<FREAssetLibrary> Library;
 	FRESourceBinding Binding;
@@ -51,6 +56,9 @@ private:
 	TSharedPtr<FREPakWorkState> Work;
 	TFuture<FResult> Future;
 	FREPakExtractPlan Plan;
+	FREExtractionDependencyReport DependencyReport;
+	FString DependencyDetails;
+	FString CatalogPath;
 	FOnREGameExtracted OnExtracted;
 	FString PathFilter;
 	FString ReportPath;

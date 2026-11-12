@@ -227,7 +227,7 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 				]
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0, 0, 0, 10)
 				[
-					SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorDownloadLists", "Download list files"))
+					SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorDownloadLists", "Download List Files"))
 					.OnClicked_Lambda([] { FPlatformProcess::LaunchURL(TEXT("https://github.com/Ekey/REE.PAK.Tool/tree/main/Projects"), nullptr, nullptr); return FReply::Handled(); })
 				]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
@@ -324,18 +324,18 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 								if (Platform) { NativePlatform = *Platform; Preview.NativePlatforms = {NativePlatform}; }
 							})
 							[
-								SNew(STextBlock).Text_Lambda([this] { return NativePlatform.IsEmpty() ? NSLOCTEXT("RE2UE", "CreatorChooseNativePlatform", "Choose platform") : FText::FromString(NativePlatform); })
+								SNew(STextBlock).Text_Lambda([this] { return NativePlatform.IsEmpty() ? NSLOCTEXT("RE2UE", "CreatorChooseNativePlatform", "Choose Platform") : FText::FromString(NativePlatform); })
 							]
 						]
 					]
 					+ SHorizontalBox::Slot().AutoWidth().Padding(8, 0)
 					[
-						SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorChooseSource", "Choose source"))
+						SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorChooseSource", "Choose Source"))
 						.OnClicked(this, &SRELibraryCreator::BrowseSource)
 					]
 					+ SHorizontalBox::Slot().AutoWidth()
 					[
-						SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorImportThumbnails", "Import JP2 folder"))
+						SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorImportThumbnails", "Import JP2 Folder"))
 						.OnClicked(this, &SRELibraryCreator::BrowseThumbnailImport)
 					]
 				]
@@ -423,13 +423,13 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 				SNew(SHorizontalBox)
 				+ SHorizontalBox::Slot().AutoWidth()
 				[
-					SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorPreview", "Preview index"))
+					SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorPreview", "Preview Index"))
 					.Visibility(MaintenanceLibrary ? EVisibility::Collapsed : EVisibility::Visible)
 					.IsEnabled_Lambda([this] { return !IsBusy(); }).OnClicked(this, &SRELibraryCreator::StartPreview)
 				]
 				+ SHorizontalBox::Slot().AutoWidth().Padding(8, 0)
 				[
-					SNew(SPrimaryButton).Text(MaintenanceLibrary ? NSLOCTEXT("RE2UE", "CreatorRenderMissing", "Render missing thumbnails") : NSLOCTEXT("RE2UE", "CreatorCreate", "Create editable library"))
+					SNew(SPrimaryButton).Text(MaintenanceLibrary ? NSLOCTEXT("RE2UE", "CreatorRenderMissing", "Render Missing Thumbnails") : NSLOCTEXT("RE2UE", "CreatorCreate", "Create Editable Library"))
 					.IsEnabled_Lambda([this] { return !IsBusy() && (MaintenanceLibrary ? CanGenerateThumbnails() : bHasPreview); }).OnClicked(this, &SRELibraryCreator::StartCreation)
 				]
 				+ SHorizontalBox::Slot().AutoWidth()
@@ -596,13 +596,13 @@ FReply SRELibraryCreator::BrowseSource()
 	bool bSelected = false;
 	if (Request.Source == ERELibraryCreationSource::NativesDirectory)
 	{
-		bSelected = Desktop->OpenDirectoryDialog(Parent, NSLOCTEXT("RE2UE", "CreatorChooseNatives", "Choose natives or its parent directory").ToString(), Request.SourcePath, Selected);
+		bSelected = Desktop->OpenDirectoryDialog(Parent, NSLOCTEXT("RE2UE", "CreatorChooseNatives", "Choose Natives or Its Parent Directory").ToString(), Request.SourcePath, Selected);
 	}
 	else
 	{
 		TArray<FString> Files;
 		bSelected = Desktop->OpenFileDialog(Parent,
-		    NSLOCTEXT("RE2UE", "CreatorChooseList", "Choose asset list").ToString(),
+		    NSLOCTEXT("RE2UE", "CreatorChooseList", "Choose Asset List").ToString(),
 		    FPaths::GetPath(Request.SourcePath),
 		    FString(),
 		    NSLOCTEXT("RE2UE", "CreatorListFilter", "Asset lists (*.list;*.txt)|*.list;*.txt|All files (*.*)|*.*").ToString(),
@@ -638,7 +638,7 @@ FReply SRELibraryCreator::BrowseThumbnails()
 	}
 	FString Selected;
 	if (Desktop->OpenDirectoryDialog(FSlateApplication::Get().FindBestParentWindowHandleForDialogs(SharedThis(this)),
-	        NSLOCTEXT("RE2UE", "CreatorChooseThumbnailDirectory", "Choose JP2 thumbnail directory").ToString(),
+	        NSLOCTEXT("RE2UE", "CreatorChooseThumbnailDirectory", "Choose JP2 Thumbnail Directory").ToString(),
 	        Request.ThumbnailDirectory,
 	        Selected))
 	{
@@ -658,7 +658,7 @@ FReply SRELibraryCreator::BrowseThumbnailImport()
 	}
 	FString Directory;
 	if (Desktop->OpenDirectoryDialog(FSlateApplication::Get().FindBestParentWindowHandleForDialogs(SharedThis(this)),
-	        NSLOCTEXT("RE2UE", "CreatorImportFolder", "Choose existing JP2 thumbnails").ToString(),
+	        NSLOCTEXT("RE2UE", "CreatorImportFolder", "Choose Existing JP2 Thumbnails").ToString(),
 	        FString(),
 	        Directory))
 	{

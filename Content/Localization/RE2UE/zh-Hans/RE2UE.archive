@@ -79,24 +79,6 @@
 				},
 				{
 					"Source": {
-						"Text": " · Override disabled"
-					},
-					"Translation": {
-						"Text": " · Override 关闭"
-					},
-					"Key": "OverrideDisabled"
-				},
-				{
-					"Source": {
-						"Text": " · Override enabled"
-					},
-					"Translation": {
-						"Text": " · Override 开启"
-					},
-					"Key": "OverrideEnabled"
-				},
-				{
-					"Source": {
 						"Text": " · Reimport required"
 					},
 					"Translation": {
@@ -118,7 +100,7 @@
 						"Text": " — unsaved"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": " — 未保存"
 					},
 					"Key": "LibraryEditorUnsaved"
 				},
@@ -163,7 +145,7 @@
 						"Text": "; failed to save validation or mapping records"
 					},
 					"Translation": {
-						"Text": "；验证或映射记录保存失败"
+						"Text": "；检查或映射记录保存失败"
 					},
 					"Key": "FailedToSaveValidationOrMappingRecords"
 				},
@@ -187,21 +169,39 @@
 				},
 				{
 					"Source": {
+						"Text": "A library with this name already exists. Choose another name and preview again."
+					},
+					"Translation": {
+						"Text": "已存在同名资产库。请换一个名称后重新预览。"
+					},
+					"Key": "CreatorPackageAlreadyExists"
+				},
+				{
+					"Source": {
+						"Text": "A material definition was matched through a scene or prefab resource reference and the mesh's material names."
+					},
+					"Translation": {
+						"Text": "已根据场景或预制体的资源引用，以及网格的材质名称匹配材质定义。"
+					},
+					"Key": "RelatedMaterialFileMatched"
+				},
+				{
+					"Source": {
+						"Text": "A material file in the same folder was matched by material name."
+					},
+					"Translation": {
+						"Text": "已按材质名称匹配同一文件夹中的材质文件。"
+					},
+					"Key": "SharedMaterialFileMatched"
+				},
+				{
+					"Source": {
 						"Text": "A material reused during preparation was removed"
 					},
 					"Translation": {
 						"Text": "准备阶段复用的材质已被移除"
 					},
 					"Key": "AMaterialReusedDuringPreparationWasRemoved"
-				},
-				{
-					"Source": {
-						"Text": "A package with this library name already exists. Choose another name and preview again."
-					},
-					"Translation": {
-						"Text": "已存在同名资产库包。请换一个名称后重新预览。"
-					},
-					"Key": "CreatorPackageAlreadyExists"
 				},
 				{
 					"Source": {
@@ -214,12 +214,21 @@
 				},
 				{
 					"Source": {
-						"Text": "A required file with the specified version is missing"
+						"Text": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
 					},
 					"Translation": {
-						"Text": "缺少指定版本的必需文件"
+						"Text": "某个表面输入不可用，将使用固定颜色或平面法线代替该输入。"
 					},
-					"Key": "ARequiredFileWithTheSpecifiedVersionIsMissing"
+					"Key": "UnavailableSurfaceInput"
+				},
+				{
+					"Source": {
+						"Text": "A target Skeleton is required to import animations."
+					},
+					"Translation": {
+						"Text": "导入动画前需要选择目标骨架。"
+					},
+					"Key": "SelectAnimationSkeleton"
 				},
 				{
 					"Source": {
@@ -277,6 +286,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Added"
+					},
+					"Translation": {
+						"Text": "新增"
+					},
+					"Key": "ExtractDependencyAdded"
+				},
+				{
+					"Source": {
 						"Text": "Advanced"
 					},
 					"Translation": {
@@ -304,12 +322,57 @@
 				},
 				{
 					"Source": {
+						"Text": "An existing animation uses a different Skeleton."
+					},
+					"Translation": {
+						"Text": "已有动画使用了不同的骨架。"
+					},
+					"Key": "ExistingAnimationSkeletonDiffers"
+				},
+				{
+					"Source": {
+						"Text": "An existing material will be reused. Its dependencies were not checked."
+					},
+					"Translation": {
+						"Text": "将复用已有材质，尚未检查其依赖文件。"
+					},
+					"Key": "ReusedMaterialSourceUnchecked"
+				},
+				{
+					"Source": {
+						"Text": "An existing texture will be reused. Its source was not checked."
+					},
+					"Translation": {
+						"Text": "将复用已有纹理，尚未检查其源文件。"
+					},
+					"Key": "ReusedTextureSourceUnchecked"
+				},
+				{
+					"Source": {
 						"Text": "An explicit import target under /Game is required"
 					},
 					"Translation": {
 						"Text": "需要 /Game 下的明确导入目标"
 					},
 					"Key": "AnExplicitImportTargetUnderGameIsRequired"
+				},
+				{
+					"Source": {
+						"Text": "Animation Import Options"
+					},
+					"Translation": {
+						"Text": "动画导入选项"
+					},
+					"Key": "AnimationImportOptions"
+				},
+				{
+					"Source": {
+						"Text": "Animation compression did not produce valid playback data."
+					},
+					"Translation": {
+						"Text": "动画压缩未生成有效的播放数据。"
+					},
+					"Key": "AnimationCompressionFailed"
 				},
 				{
 					"Source": {
@@ -376,6 +439,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Assets with warnings that can still be imported. These are also included in the successful asset counts."
+					},
+					"Translation": {
+						"Text": "这些资产存在警告，但仍可导入；它们也计入成功资产数量。"
+					},
+					"Key": "TaskWarningsHelp"
+				},
+				{
+					"Source": {
+						"Text": "Associated resources contain different versions of this material. A default material will be used."
+					},
+					"Translation": {
+						"Text": "关联资源中存在内容不同的同名材质，将使用默认材质。"
+					},
+					"Key": "AmbiguousMaterialVariants"
+				},
+				{
+					"Source": {
 						"Text": "Available"
 					},
 					"Translation": {
@@ -394,6 +475,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Bone '{0}' differs in case from target bone '{1}'; exact source names are required"
+					},
+					"Translation": {
+						"Text": "源骨骼“{0}”与目标骨骼“{1}”的大小写不同；骨骼名称必须完全一致。"
+					},
+					"Key": "AnimationBoneCaseMismatch"
+				},
+				{
+					"Source": {
+						"Text": "Bone '{0}' has a different or missing parent in the target Skeleton"
+					},
+					"Translation": {
+						"Text": "骨骼“{0}”在目标骨架中的父骨骼不同或缺失。"
+					},
+					"Key": "AnimationBoneParentMismatch"
+				},
+				{
+					"Source": {
+						"Text": "Bone '{0}' uses a translation retargeting mode other than Animation; importing without changing the Skeleton cannot guarantee source motion"
+					},
+					"Translation": {
+						"Text": "骨骼“{0}”的平移重定向模式不是 Animation；在不修改目标骨架的情况下，无法保证保留源动画的位移。"
+					},
+					"Key": "AnimationRetargetModeMismatch"
+				},
+				{
+					"Source": {
 						"Text": "Both static and skeletal main asset targets exist"
 					},
 					"Translation": {
@@ -406,7 +514,7 @@
 						"Text": "Browsable file types"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "可浏览文件类型"
 					},
 					"Key": "CreatorFileTypes"
 				},
@@ -505,7 +613,7 @@
 						"Text": "Cancelled"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "已取消"
 					},
 					"Key": "ExtractOutcomeCancelled"
 				},
@@ -577,7 +685,7 @@
 						"Text": "Cannot create the thumbnail output folder."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "无法创建缩略图输出目录。"
 					},
 					"Key": "CreatorThumbnailFolderFailed"
 				},
@@ -622,7 +730,7 @@
 						"Text": "Cannot read saved catalog: {0}"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "无法读取已保存的目录：{0}"
 					},
 					"Key": "WorkspaceCannotRead"
 				},
@@ -649,7 +757,7 @@
 						"Text": "Cannot read the existing library package."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "无法读取现有资产库包。"
 					},
 					"Key": "CreatorUnreadableLibrary"
 				},
@@ -658,7 +766,7 @@
 						"Text": "Cannot save catalog: {0}"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "无法保存目录：{0}"
 					},
 					"Key": "WorkspaceCannotSave"
 				},
@@ -703,9 +811,18 @@
 						"Text": "Categories"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "分类"
 					},
 					"Key": "ExtractCategories"
+				},
+				{
+					"Source": {
+						"Text": "Categories, paths and browser selection choose the starting files. DD2 material and texture dependencies are included automatically."
+					},
+					"Translation": {
+						"Text": "类别、路径和浏览器中的选择用于确定起始文件。DD2 的材质和贴图依赖会自动包含在内。"
+					},
+					"Key": "ExtractDependencyFilterHint"
 				},
 				{
 					"Source": {
@@ -721,7 +838,7 @@
 						"Text": "Category / subcategory"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "分类 / 子分类"
 					},
 					"Key": "LibraryEditorCategory"
 				},
@@ -754,7 +871,25 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose JP2 thumbnail directory"
+						"Text": "Choose Asset List"
+					},
+					"Translation": {
+						"Text": "选择资产清单"
+					},
+					"Key": "CreatorChooseList"
+				},
+				{
+					"Source": {
+						"Text": "Choose Existing JP2 Thumbnails"
+					},
+					"Translation": {
+						"Text": "选择已有 JP2 缩略图"
+					},
+					"Key": "CreatorImportFolder"
+				},
+				{
+					"Source": {
+						"Text": "Choose JP2 Thumbnail Directory"
 					},
 					"Translation": {
 						"Text": "选择 JP2 缩略图目录"
@@ -763,10 +898,46 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose Natives or Its Parent Directory"
+					},
+					"Translation": {
+						"Text": "选择 natives 目录或其上级目录"
+					},
+					"Key": "CreatorChooseNatives"
+				},
+				{
+					"Source": {
+						"Text": "Choose Platform"
+					},
+					"Translation": {
+						"Text": "选择平台"
+					},
+					"Key": "CreatorChooseNativePlatform"
+				},
+				{
+					"Source": {
+						"Text": "Choose Source"
+					},
+					"Translation": {
+						"Text": "选择来源"
+					},
+					"Key": "CreatorChooseSource"
+				},
+				{
+					"Source": {
+						"Text": "Choose a Skeleton with matching source bone names and hierarchy."
+					},
+					"Translation": {
+						"Text": "请选择骨骼名称和层级与源动画匹配的骨架。"
+					},
+					"Key": "ChooseMatchingSkeleton"
+				},
+				{
+					"Source": {
 						"Text": "Choose a natives directory (or its parent) containing a platform folder such as stm. JP2 import does not need model files."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "请选择包含 stm 等平台文件夹的 natives 目录（或其上级目录）。导入 JP2 不需要模型文件。"
 					},
 					"Key": "CreatorNoNativePlatforms"
 				},
@@ -784,7 +955,7 @@
 						"Text": "Choose a new .reassetlib filename; existing packages are never replaced."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "请选择新的 .reassetlib 文件名；不会替换已有库包。"
 					},
 					"Key": "WorkspaceNewPackagePath"
 				},
@@ -793,7 +964,7 @@
 						"Text": "Choose a new .zip filename; existing files are never replaced."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "请选择新的 .zip 文件名；不会替换已有文件。"
 					},
 					"Key": "WorkspaceNewDiffPath"
 				},
@@ -808,39 +979,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose asset list"
+						"Text": "Choose categories and archives, then preview the extraction."
 					},
 					"Translation": {
-						"Text": "选择资产清单"
-					},
-					"Key": "CreatorChooseList"
-				},
-				{
-					"Source": {
-						"Text": "Choose existing JP2 thumbnails"
-					},
-					"Translation": {
-						"Text": ""
-					},
-					"Key": "CreatorImportFolder"
-				},
-				{
-					"Source": {
-						"Text": "Choose file types and archives, then preview the extraction."
-					},
-					"Translation": {
-						"Text": "请选择文件类型和 PAK 文件，然后预览解压内容。"
+						"Text": "请选择分类和 PAK 文件，然后预览解压内容。"
 					},
 					"Key": "ExtractChoose"
-				},
-				{
-					"Source": {
-						"Text": "Choose natives or its parent directory"
-					},
-					"Translation": {
-						"Text": "选择 natives 目录或其上级目录"
-					},
-					"Key": "CreatorChooseNatives"
 				},
 				{
 					"Source": {
@@ -853,30 +997,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose platform"
-					},
-					"Translation": {
-						"Text": ""
-					},
-					"Key": "CreatorChooseNativePlatform"
-				},
-				{
-					"Source": {
 						"Text": "Choose source"
 					},
 					"Translation": {
 						"Text": "选择来源"
 					},
 					"Key": "CreatorBrowseSource"
-				},
-				{
-					"Source": {
-						"Text": "Choose source"
-					},
-					"Translation": {
-						"Text": ""
-					},
-					"Key": "CreatorChooseSource"
 				},
 				{
 					"Source": {
@@ -901,7 +1027,7 @@
 						"Text": "Close without saving the catalog edits?"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "不保存目录修改并关闭？"
 					},
 					"Key": "LibraryEditorDiscard"
 				},
@@ -934,6 +1060,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Color variation blends SecondaryBaseMap with local ColorVariationMaskMap red. WorldColorMaskMap, world-space levels and HSBC adjustments are not reproduced; local mixing is a native approximation."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "ApproximateLocalColorVariation"
+				},
+				{
+					"Source": {
 						"Text": "Column"
 					},
 					"Translation": {
@@ -946,7 +1081,7 @@
 						"Text": "Comma-separated extensions, for example mesh, chain, chain2, pfb. All file types stay indexed for dependencies."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "以逗号分隔的扩展名，例如 mesh、chain、chain2、pfb。所有文件类型仍会建立依赖索引。"
 					},
 					"Key": "CreatorFileTypesTip"
 				},
@@ -1042,6 +1177,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Create Editable Library"
+					},
+					"Translation": {
+						"Text": "创建可编辑资产库"
+					},
+					"Key": "CreatorCreate"
+				},
+				{
+					"Source": {
 						"Text": "Create New Asset Library"
 					},
 					"Translation": {
@@ -1057,15 +1201,6 @@
 						"Text": "创建集合。"
 					},
 					"Key": "NewCollection_Tooltip"
-				},
-				{
-					"Source": {
-						"Text": "Create and add to browser"
-					},
-					"Translation": {
-						"Text": "创建并添加到浏览器"
-					},
-					"Key": "CreatorCreate"
 				},
 				{
 					"Source": {
@@ -1096,19 +1231,19 @@
 				},
 				{
 					"Source": {
-						"Text": "DD2BasicV1 reproduces basic PBR; Dirt, Detail, dynamic effects and special shading are incomplete"
+						"Text": "Creating the editable library"
 					},
 					"Translation": {
-						"Text": "DD2BasicV1 还原基础 PBR；Dirt、Detail、动态效果及特殊着色未完整还原"
+						"Text": "正在创建可编辑资产库"
 					},
-					"Key": "DD2BasicV1ReproducesBasicPBRDirtDetailDynamicEffectsAnd"
+					"Key": "CreatorPackaging"
 				},
 				{
 					"Source": {
 						"Text": "Dead Rising"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Dead Rising"
 					},
 					"Key": "CreatorGameDR"
 				},
@@ -1168,6 +1303,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Dependencies: {0} added, {1} missing, {2} absent from catalog; {3} meshes unresolved, {4} ambiguous"
+					},
+					"Translation": {
+						"Text": "依赖：新增 {0} 个，缺失 {1} 个，目录未收录 {2} 个；{3} 个模型的材质未确定，{4} 个模型有多个候选"
+					},
+					"Key": "ExtractDependencySummary"
+				},
+				{
+					"Source": {
+						"Text": "Dependency scan cancelled."
+					},
+					"Translation": {
+						"Text": "已取消依赖扫描。"
+					},
+					"Key": "ExtractDependencyCancelled"
+				},
+				{
+					"Source": {
 						"Text": "Descending"
 					},
 					"Translation": {
@@ -1177,10 +1330,28 @@
 				},
 				{
 					"Source": {
-						"Text": "Devil May Cry 5"
+						"Text": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
 					},
 					"Translation": {
 						"Text": ""
+					},
+					"Key": "ApproximateDetailRoughness"
+				},
+				{
+					"Source": {
+						"Text": "DetailMap_Rotation is nonzero; its source rotation units are unverified, so detail UV rotation is not reproduced."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "UnverifiedDetailRotation"
+				},
+				{
+					"Source": {
+						"Text": "Devil May Cry 5"
+					},
+					"Translation": {
+						"Text": "Devil May Cry 5"
 					},
 					"Key": "CreatorGameDMC5"
 				},
@@ -1207,7 +1378,7 @@
 						"Text": "Display name"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "显示名称"
 					},
 					"Key": "LibraryEditorName"
 				},
@@ -1219,6 +1390,15 @@
 						"Text": "下载"
 					},
 					"Key": "Download"
+				},
+				{
+					"Source": {
+						"Text": "Download List Files"
+					},
+					"Translation": {
+						"Text": "下载清单文件"
+					},
+					"Key": "CreatorDownloadLists"
 				},
 				{
 					"Source": {
@@ -1249,15 +1429,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Download list files"
-					},
-					"Translation": {
-						"Text": ""
-					},
-					"Key": "CreatorDownloadLists"
-				},
-				{
-					"Source": {
 						"Text": "Download size: {0}\nUnpacked library size: {1}"
 					},
 					"Translation": {
@@ -1279,7 +1450,7 @@
 						"Text": "Dragon's Dogma 2"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Dragon's Dogma 2"
 					},
 					"Key": "CreatorGameDD2"
 				},
@@ -1288,7 +1459,7 @@
 						"Text": "Edit / Save / Package Library"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "编辑 / 保存 / 打包资产库"
 					},
 					"Key": "EditLibraryCatalog"
 				},
@@ -1297,7 +1468,7 @@
 						"Text": "Edit Library Catalog"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "编辑资产库目录"
 					},
 					"Key": "EditLibraryCatalogTitle"
 				},
@@ -1306,7 +1477,7 @@
 						"Text": "Edit names, categories and comma-separated tags. Save Changes writes the catalog; Package exports a new library and resets its diff baseline."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "可编辑名称、分类和以逗号分隔的标签。“保存目录更改”会写入目录；“打包资产库”会导出新资产库并重置差异基线。"
 					},
 					"Key": "LibraryEditorReady"
 				},
@@ -1315,9 +1486,18 @@
 						"Text": "Enable Override to update existing assets"
 					},
 					"Translation": {
-						"Text": "需要更新时开启 Override"
+						"Text": "需要更新时开启“覆盖”"
 					},
 					"Key": "EnableOverrideToUpdateExistingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Enable Override to update the animation, or choose another import folder."
+					},
+					"Translation": {
+						"Text": "启用覆盖以更新动画，或选择其他导入目录。"
+					},
+					"Key": "OverrideAnimationSkeleton"
 				},
 				{
 					"Source": {
@@ -1369,7 +1549,7 @@
 						"Text": "Export library diff"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "导出资产库差异"
 					},
 					"Key": "LibraryEditorDiffDialog"
 				},
@@ -1378,7 +1558,7 @@
 						"Text": "Export library package"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "导出资产库包"
 					},
 					"Key": "LibraryEditorPackageDialog"
 				},
@@ -1423,7 +1603,7 @@
 						"Text": "Extracted natives directory (only needed to render models)"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "已解压的 natives 目录（仅在渲染模型时需要）"
 					},
 					"Key": "CreatorMaintenanceSource"
 				},
@@ -1441,7 +1621,7 @@
 						"Text": "Extracting: {0} written, {1} skipped, {2} failed / {3} files"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "正在解压：已写入 {0}，已跳过 {1}，失败 {2} / 共 {3} 个文件"
 					},
 					"Key": "ExtractLiveProgress"
 				},
@@ -1453,6 +1633,15 @@
 						"Text": "已取消解压。"
 					},
 					"Key": "ExtractionCancelled"
+				},
+				{
+					"Source": {
+						"Text": "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "ApproximateEyeSurface"
 				},
 				{
 					"Source": {
@@ -1486,7 +1675,7 @@
 						"Text": "File / variant"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "文件 / 变体"
 					},
 					"Key": "LibraryEditorPath"
 				},
@@ -1495,7 +1684,7 @@
 						"Text": "File dialogs are unavailable."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "文件选择窗口不可用。"
 					},
 					"Key": "LibraryEditorNoDialogs"
 				},
@@ -1576,7 +1765,7 @@
 						"Text": "Find in Content Browser"
 					},
 					"Translation": {
-						"Text": "在 Content Browser 中定位"
+						"Text": "在内容浏览器中定位"
 					},
 					"Key": "FindInContentBrowser"
 				},
@@ -1585,7 +1774,7 @@
 						"Text": "Finished"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "已完成"
 					},
 					"Key": "ExtractOutcomeFinished"
 				},
@@ -1630,7 +1819,7 @@
 						"Text": "Flat Import asks for a separate UE target folder.\n{0}"
 					},
 					"Translation": {
-						"Text": "Flat Import 将另选 UE 目标目录。\n{0}"
+						"Text": "平铺导入将另选 UE 目标目录。\n{0}"
 					},
 					"Key": "FlatImportAsksForASeparateUETargetFolder"
 				},
@@ -1645,19 +1834,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Flat → "
-					},
-					"Translation": {
-						"Text": "平铺导入 → "
-					},
-					"Key": "FlatTargetPrefix"
-				},
-				{
-					"Source": {
 						"Text": "Folder selection is unavailable."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "目录选择窗口不可用。"
 					},
 					"Key": "CreatorImportNoDialog"
 				},
@@ -1672,12 +1852,39 @@
 				},
 				{
 					"Source": {
+						"Text": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "UnverifiedFoliageDynamics"
+				},
+				{
+					"Source": {
+						"Text": "Found"
+					},
+					"Translation": {
+						"Text": "已找到"
+					},
+					"Key": "TaskDependencyFound"
+				},
+				{
+					"Source": {
 						"Text": "Found · "
 					},
 					"Translation": {
 						"Text": "已找到 · "
 					},
 					"Key": "Found"
+				},
+				{
+					"Source": {
+						"Text": "Fractional end frame {0} is rounded up to {1}; the last source pose is stored at the final UE key, extending duration by less than one source frame"
+					},
+					"Translation": {
+						"Text": "源结束帧 {0} 向上取整为 {1}；源最后姿势保存在 UE 最后一个关键帧，时长增加不足一个源帧。"
+					},
+					"Key": "AnimationFractionalDuration"
 				},
 				{
 					"Source": {
@@ -1729,7 +1936,7 @@
 						"Text": "Generate Library Diff"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "生成资产库差异"
 					},
 					"Key": "LibraryEditorDiff"
 				},
@@ -1771,6 +1978,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "ApproximateHairSurface"
+				},
+				{
+					"Source": {
 						"Text": "Hold"
 					},
 					"Translation": {
@@ -1807,12 +2023,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Import JP2 folder"
+						"Text": "Import JP2 Folder"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "导入 JP2 目录"
 					},
 					"Key": "CreatorImportThumbnails"
+				},
+				{
+					"Source": {
+						"Text": "Import Log"
+					},
+					"Translation": {
+						"Text": "导入日志"
+					},
+					"Key": "ImportLog"
 				},
 				{
 					"Source": {
@@ -1822,6 +2047,15 @@
 						"Text": "导入选项"
 					},
 					"Key": "ImportOptionsHeading"
+				},
+				{
+					"Source": {
+						"Text": "Import RE animation"
+					},
+					"Translation": {
+						"Text": "导入 RE 动画"
+					},
+					"Key": "ImportMotion"
 				},
 				{
 					"Source": {
@@ -1837,7 +2071,7 @@
 						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported DD2 meshes with a neutral material. Existing files are preserved."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "导入已有 JP2 缩略图，或使用素色材质为支持的 DD2 网格渲染缺失的缩略图。现有文件会保留。"
 					},
 					"Key": "CreatorMaintainThumbnails"
 				},
@@ -1870,15 +2104,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Import → "
-					},
-					"Translation": {
-						"Text": "导入 → "
-					},
-					"Key": "ImportTargetPrefix"
-				},
-				{
-					"Source": {
 						"Text": "Imported"
 					},
 					"Translation": {
@@ -1891,7 +2116,7 @@
 						"Text": "Imported {0} thumbnails. {1} files skipped with errors."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "已导入 {0} 张缩略图。{1} 个文件因错误被跳过。"
 					},
 					"Key": "CreatorImportedThumbnails"
 				},
@@ -1900,7 +2125,7 @@
 						"Text": "Imported {0} · Validated {1} · Skipped {2} · Failed {3} · Cancelled {4}"
 					},
 					"Translation": {
-						"Text": "导入 {0} · 验证 {1} · 跳过 {2} · 失败 {3} · 取消 {4}"
+						"Text": "导入 {0} · 检查 {1} · 跳过 {2} · 失败 {3} · 取消 {4}"
 					},
 					"Key": "TaskCountSummary"
 				},
@@ -1909,7 +2134,7 @@
 						"Text": "Importing existing thumbnails"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "正在导入已有缩略图"
 					},
 					"Key": "CreatorImportingThumbnails"
 				},
@@ -1939,6 +2164,15 @@
 						"Text": "在搜索条件中包含源路径吗？"
 					},
 					"Key": "IncludeSourcePathOptionTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Included"
+					},
+					"Translation": {
+						"Text": "已包含"
+					},
+					"Key": "ExtractDependencyIncluded"
 				},
 				{
 					"Source": {
@@ -2077,15 +2311,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Keep the base layer; these effects are deferred"
-					},
-					"Translation": {
-						"Text": "保留基础层；这些效果留待后续支持"
-					},
-					"Key": "KeepTheBaseLayerTheseEffectsAreDeferred"
-				},
-				{
-					"Source": {
 						"Text": "Kept the existing main asset without comparing its content to the source"
 					},
 					"Translation": {
@@ -2116,7 +2341,7 @@
 						"Text": "Kunitsu-Gami"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Kunitsu-Gami"
 					},
 					"Key": "CreatorGameKG"
 				},
@@ -2131,19 +2356,19 @@
 				},
 				{
 					"Source": {
-						"Text": "Layered effects such as Dirt are deferred"
+						"Text": "LayerMask_HeightBlend1 is active. V3 blends the two surfaces with LDOA/vertex red; source height blending is not reproduced."
 					},
 					"Translation": {
-						"Text": "Dirt 等分层效果后续还原"
+						"Text": ""
 					},
-					"Key": "LayeredEffectsSuchAsDirtAreDeferred"
+					"Key": "SourceHeightBlendNotReproduced"
 				},
 				{
 					"Source": {
 						"Text": "Library"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "资产库"
 					},
 					"Key": "MaintainLibrary"
 				},
@@ -2239,19 +2464,10 @@
 				},
 				{
 					"Source": {
-						"Text": "MDF is missing a material used by the mesh: {0}"
-					},
-					"Translation": {
-						"Text": "MDF 缺少网格使用的材质：{0}"
-					},
-					"Key": "MDFIsMissingAMaterialUsedByTheMesh"
-				},
-				{
-					"Source": {
 						"Text": "Maintain Library — {0}"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "维护资产库 — {0}"
 					},
 					"Key": "LibraryEditorTitle"
 				},
@@ -2284,12 +2500,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Material effect not reproduced in the first pass: {0}"
+						"Text": "Material"
 					},
 					"Translation": {
-						"Text": "首轮未还原材质效果：{0}"
+						"Text": "材质"
 					},
-					"Key": "MaterialEffectNotReproducedInTheFirstPass"
+					"Key": "ExtractKindMaterial"
+				},
+				{
+					"Source": {
+						"Text": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+					},
+					"Translation": {
+						"Text": "材质采用基础表面近似。分层效果和游戏专用着色的外观可能有所不同。"
+					},
+					"Key": "BasicMaterialApproximation"
 				},
 				{
 					"Source": {
@@ -2299,6 +2524,33 @@
 						"Text": "中"
 					},
 					"Key": "Medium"
+				},
+				{
+					"Source": {
+						"Text": "Mesh"
+					},
+					"Translation": {
+						"Text": "模型"
+					},
+					"Key": "ExtractKindMesh"
+				},
+				{
+					"Source": {
+						"Text": "Missing"
+					},
+					"Translation": {
+						"Text": "缺失"
+					},
+					"Key": "TaskDependencyMissing"
+				},
+				{
+					"Source": {
+						"Text": "Missing from selected archives"
+					},
+					"Translation": {
+						"Text": "所选资源包中缺失"
+					},
+					"Key": "ExtractDependencyMissing"
 				},
 				{
 					"Source": {
@@ -2332,7 +2584,7 @@
 						"Text": "Monster Hunter Rise"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Monster Hunter Rise"
 					},
 					"Key": "CreatorGameMHRSB"
 				},
@@ -2341,7 +2593,7 @@
 						"Text": "Monster Hunter Stories 3"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Monster Hunter Stories 3"
 					},
 					"Key": "CreatorGameMHS3"
 				},
@@ -2350,9 +2602,27 @@
 						"Text": "Monster Hunter Wilds"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Monster Hunter Wilds"
 					},
 					"Key": "CreatorGameMHWILDS"
+				},
+				{
+					"Source": {
+						"Text": "Motion slot {0}: {1}"
+					},
+					"Translation": {
+						"Text": "动作槽位 {0}：{1}"
+					},
+					"Key": "MotionDiagnostic"
+				},
+				{
+					"Source": {
+						"Text": "Multiple material definitions match. All candidates are included; the binding remains unresolved."
+					},
+					"Translation": {
+						"Text": "多个材质定义都匹配，已纳入全部候选；尚未确定对应关系。"
+					},
+					"Key": "ExtractMaterialAmbiguous"
 				},
 				{
 					"Source": {
@@ -2377,7 +2647,7 @@
 						"Text": "Names, categories and tags cannot contain tabs or line breaks: {0}"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "名称、分类和标签不能包含制表符或换行符：{0}"
 					},
 					"Key": "WorkspaceInvalidField"
 				},
@@ -2431,7 +2701,7 @@
 						"Text": "No catalog changes since the last package."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "自上次打包以来目录没有变化。"
 					},
 					"Key": "WorkspaceNoDiff"
 				},
@@ -2449,7 +2719,7 @@
 						"Text": "No dependency analysis is stored; run Validate explicitly.\n"
 					},
 					"Translation": {
-						"Text": "尚未保留依赖分析，请显式运行 Validate。\n"
+						"Text": "尚未保留依赖分析，请显式运行“检查”。\n"
 					},
 					"Key": "NoDependencyAnalysisIsStoredRunValidateExplicitlyN"
 				},
@@ -2461,6 +2731,51 @@
 						"Text": "未绑定已有解压目录"
 					},
 					"Key": "NoExtractedFolderBound"
+				},
+				{
+					"Source": {
+						"Text": "No material definition was found for {0}. A default material will be used."
+					},
+					"Translation": {
+						"Text": "未找到 {0} 的材质定义，将使用默认材质。"
+					},
+					"Key": "MissingMaterialUseDefault"
+				},
+				{
+					"Source": {
+						"Text": "No material definition with matching names was found."
+					},
+					"Translation": {
+						"Text": "未找到材质名称匹配的材质定义。"
+					},
+					"Key": "ExtractMaterialUnresolved"
+				},
+				{
+					"Source": {
+						"Text": "No source animation bones map to the selected Skeleton"
+					},
+					"Translation": {
+						"Text": "所选骨架中没有与源动画匹配的骨骼。"
+					},
+					"Key": "AnimationNoMappedBones"
+				},
+				{
+					"Source": {
+						"Text": "No supported motions can be bound to the selected Skeleton."
+					},
+					"Translation": {
+						"Text": "没有可绑定到所选骨架的受支持动作。"
+					},
+					"Key": "NoMotionsMatchSkeleton"
+				},
+				{
+					"Source": {
+						"Text": "No supported opacity mask is available. The material will be imported as opaque."
+					},
+					"Translation": {
+						"Text": "没有可用的受支持透明度遮罩，将按不透明材质导入。"
+					},
+					"Key": "MissingAlphaUseOpaque"
 				},
 				{
 					"Source": {
@@ -2494,9 +2809,18 @@
 						"Text": "Not analyzed; run Validate explicitly"
 					},
 					"Translation": {
-						"Text": "尚未分析；请显式运行 Validate"
+						"Text": "尚未分析；请显式运行“检查”"
 					},
 					"Key": "NotAnalyzedRunValidateExplicitly"
+				},
+				{
+					"Source": {
+						"Text": "Not checked"
+					},
+					"Translation": {
+						"Text": "未检查"
+					},
+					"Key": "TaskDependencyNotChecked"
 				},
 				{
 					"Source": {
@@ -2530,7 +2854,7 @@
 						"Text": "Not validated; run Validate"
 					},
 					"Translation": {
-						"Text": "尚未检查；请运行 Validate"
+						"Text": "尚未检查；请运行“检查”"
 					},
 					"Key": "NotValidatedRunValidate"
 				},
@@ -2539,7 +2863,7 @@
 						"Text": "Onimusha 2"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Onimusha 2"
 					},
 					"Key": "CreatorGameONI2"
 				},
@@ -2566,9 +2890,18 @@
 						"Text": "Open Report"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "打开报告"
 					},
 					"Key": "ExtractOpenReport"
+				},
+				{
+					"Source": {
+						"Text": "Open Supplemental Catalog"
+					},
+					"Translation": {
+						"Text": "打开补充目录"
+					},
+					"Key": "ExtractOpenCatalog"
 				},
 				{
 					"Source": {
@@ -2584,7 +2917,7 @@
 						"Text": "Open extract folder when finished"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "完成后打开解压目录"
 					},
 					"Key": "ExtractOpenWhenFinished"
 				},
@@ -2593,7 +2926,7 @@
 						"Text": "Opening library catalog…"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "正在打开资产库目录…"
 					},
 					"Key": "LibraryEditorOpening"
 				},
@@ -2605,6 +2938,15 @@
 						"Text": "操作已取消，原库保留"
 					},
 					"Key": "OperationCancelledTheOriginalLibraryWasPreserved"
+				},
+				{
+					"Source": {
+						"Text": "Optional"
+					},
+					"Translation": {
+						"Text": "可选"
+					},
+					"Key": "TaskDependencyOptional"
 				},
 				{
 					"Source": {
@@ -2620,7 +2962,7 @@
 						"Text": "Optional streaming file is missing; using the base texture"
 					},
 					"Translation": {
-						"Text": "可选 streaming 不存在，使用基础贴图"
+						"Text": "缺少可选的流式文件，将使用基础贴图"
 					},
 					"Key": "OptionalStreamingFileIsMissingUsingTheBaseTexture"
 				},
@@ -2638,7 +2980,7 @@
 						"Text": "Original-path Import → {0}"
 					},
 					"Translation": {
-						"Text": "按原路径 Import → {0}"
+						"Text": "按原路径导入 → {0}"
 					},
 					"Key": "OriginalPathImport"
 				},
@@ -2653,10 +2995,19 @@
 				},
 				{
 					"Source": {
+						"Text": "Override disabled"
+					},
+					"Translation": {
+						"Text": "不覆盖已有资产"
+					},
+					"Key": "TaskOverrideDisabled"
+				},
+				{
+					"Source": {
 						"Text": "Override disabled: keep existing assets"
 					},
 					"Translation": {
-						"Text": "Override 关闭：保留已有资产"
+						"Text": "覆盖关闭：保留已有资产"
 					},
 					"Key": "OverrideDisabledKeepExistingAssets"
 				},
@@ -2665,16 +3016,25 @@
 						"Text": "Override disabled: keep matching assets"
 					},
 					"Translation": {
-						"Text": "Override 关闭：保留同名资产"
+						"Text": "覆盖关闭：保留同名资产"
 					},
 					"Key": "OverrideDisabledKeepMatchingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Override enabled"
+					},
+					"Translation": {
+						"Text": "覆盖已有资产"
+					},
+					"Key": "TaskOverrideEnabled"
 				},
 				{
 					"Source": {
 						"Text": "Override enabled: update matching main assets and dependencies"
 					},
 					"Translation": {
-						"Text": "Override 开启：更新同名主资产及依赖"
+						"Text": "覆盖开启：更新同名主资产及依赖"
 					},
 					"Key": "OverrideEnabledUpdateMatchingMainAssetsAndDependencies"
 				},
@@ -2683,7 +3043,7 @@
 						"Text": "Override enabled: update matching main assets and dependencies"
 					},
 					"Translation": {
-						"Text": "Override 开启：将更新同名主资产及依赖"
+						"Text": "覆盖开启：更新同名主资产及依赖"
 					},
 					"Key": "OverrideEnabledUpdateMatchingMainAssetsAndDependencies2"
 				},
@@ -2701,7 +3061,7 @@
 						"Text": "Package Library"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "打包资产库"
 					},
 					"Key": "LibraryEditorPackage"
 				},
@@ -2710,7 +3070,7 @@
 						"Text": "Package created at {0}, but the diff baseline could not be saved: {1}"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "库包已创建于 {0}，但无法保存差异基线：{1}"
 					},
 					"Key": "WorkspaceBaselineFailed"
 				},
@@ -2773,7 +3133,7 @@
 						"Text": "Pragmata"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Pragmata"
 					},
 					"Key": "CreatorGamePRAG"
 				},
@@ -2806,6 +3166,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Preview Index"
+					},
+					"Translation": {
+						"Text": "预览索引"
+					},
+					"Key": "CreatorPreview"
+				},
+				{
+					"Source": {
 						"Text": "Preview cancelled."
 					},
 					"Translation": {
@@ -2815,19 +3184,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Preview index"
+						"Text": "Preview ready. Review the entries, then create the editable library."
 					},
 					"Translation": {
-						"Text": "预览索引"
-					},
-					"Key": "CreatorPreview"
-				},
-				{
-					"Source": {
-						"Text": "Preview ready. Review the entries, then create the package."
-					},
-					"Translation": {
-						"Text": "预览已就绪。请检查条目，然后创建资产库包。"
+						"Text": "预览已就绪。请检查条目，然后创建可编辑资产库。"
 					},
 					"Key": "CreatorPreviewReady"
 				},
@@ -2968,10 +3328,37 @@
 				},
 				{
 					"Source": {
-						"Text": "Reload Catalog and Thumbnails"
+						"Text": "Ready to Import"
+					},
+					"Translation": {
+						"Text": "可导入"
+					},
+					"Key": "TaskReadyToImport"
+				},
+				{
+					"Source": {
+						"Text": "Ready to import"
+					},
+					"Translation": {
+						"Text": "可导入"
+					},
+					"Key": "ReadyToImport"
+				},
+				{
+					"Source": {
+						"Text": "Recolor uses the two RGB masks and Color0-6 as a native region-color approximation. Source Roughness0-6 and dielectric-mask alpha behavior are not yet reproduced."
 					},
 					"Translation": {
 						"Text": ""
+					},
+					"Key": "ApproximateRecolorRegions"
+				},
+				{
+					"Source": {
+						"Text": "Reload Catalog and Thumbnails"
+					},
+					"Translation": {
+						"Text": "重新加载目录和缩略图"
 					},
 					"Key": "ReloadLibraryCatalog"
 				},
@@ -3034,16 +3421,16 @@
 						"Text": "Render / Import Thumbnails"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "渲染 / 导入缩略图"
 					},
 					"Key": "ManageLibraryThumbnails"
 				},
 				{
 					"Source": {
-						"Text": "Render missing thumbnails"
+						"Text": "Render Missing Thumbnails"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "渲染缺失的缩略图"
 					},
 					"Key": "CreatorRenderMissing"
 				},
@@ -3076,12 +3463,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Required source file found"
+						"Text": "Required"
 					},
 					"Translation": {
-						"Text": "必需源文件已找到"
+						"Text": "必需"
 					},
-					"Key": "RequiredSourceFileFound"
+					"Key": "TaskDependencyRequired"
 				},
 				{
 					"Source": {
@@ -3124,7 +3511,7 @@
 						"Text": "Resident Evil 2"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Resident Evil 2"
 					},
 					"Key": "CreatorGameRE2"
 				},
@@ -3133,7 +3520,7 @@
 						"Text": "Resident Evil 2 Ray Tracing"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Resident Evil 2 Ray Tracing"
 					},
 					"Key": "CreatorGameRE2RT"
 				},
@@ -3142,7 +3529,7 @@
 						"Text": "Resident Evil 3"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Resident Evil 3"
 					},
 					"Key": "CreatorGameRE3"
 				},
@@ -3151,7 +3538,7 @@
 						"Text": "Resident Evil 3 Ray Tracing"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Resident Evil 3 Ray Tracing"
 					},
 					"Key": "CreatorGameRE3RT"
 				},
@@ -3160,7 +3547,7 @@
 						"Text": "Resident Evil 4"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Resident Evil 4"
 					},
 					"Key": "CreatorGameRE4"
 				},
@@ -3169,7 +3556,7 @@
 						"Text": "Resident Evil 7 Ray Tracing"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Resident Evil 7 Ray Tracing"
 					},
 					"Key": "CreatorGameRE7RT"
 				},
@@ -3178,7 +3565,7 @@
 						"Text": "Resident Evil 8"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Resident Evil 8"
 					},
 					"Key": "CreatorGameRE8"
 				},
@@ -3187,7 +3574,7 @@
 						"Text": "Resident Evil 9"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Resident Evil 9"
 					},
 					"Key": "CreatorGameRE9"
 				},
@@ -3202,30 +3589,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Reused an existing material and its references without analyzing dependencies"
+						"Text": "Resource references"
 					},
 					"Translation": {
-						"Text": "复用已有材质及引用，未分析其依赖"
+						"Text": "资源引用"
 					},
-					"Key": "ReusedAnExistingMaterialAndItsReferencesWithoutAnalyzing"
-				},
-				{
-					"Source": {
-						"Text": "Reused an existing material instance and its references without checking source content"
-					},
-					"Translation": {
-						"Text": "复用已有材质实例及其引用，未检查其源内容"
-					},
-					"Key": "ReusedAnExistingMaterialInstanceAndItsReferencesWithout"
-				},
-				{
-					"Source": {
-						"Text": "Reused an existing texture without checking its source content"
-					},
-					"Translation": {
-						"Text": "复用已有贴图，未检查其源内容"
-					},
-					"Key": "ReusedAnExistingTextureWithoutCheckingItsSourceContent"
+					"Key": "ExtractKindReferences"
 				},
 				{
 					"Source": {
@@ -3238,21 +3607,39 @@
 				},
 				{
 					"Source": {
-						"Text": "Review the base appearance in the UE material editor"
-					},
-					"Translation": {
-						"Text": "在 UE 材质编辑器核对基础效果"
-					},
-					"Key": "ReviewTheBaseAppearanceInTheUEMaterialEditor"
-				},
-				{
-					"Source": {
 						"Text": "Review the changes and retry the import"
 					},
 					"Translation": {
 						"Text": "核对后重试导入"
 					},
 					"Key": "ReviewTheChangesAndRetryTheImport"
+				},
+				{
+					"Source": {
+						"Text": "Review the imported appearance in the Material Editor."
+					},
+					"Translation": {
+						"Text": "请在材质编辑器中检查导入后的外观。"
+					},
+					"Key": "ReviewImportedAppearance"
+				},
+				{
+					"Source": {
+						"Text": "Review the source and target skeletons. Automatic retargeting is not applied."
+					},
+					"Translation": {
+						"Text": "请检查源骨架和目标骨架；本次导入不会自动重定向。"
+					},
+					"Key": "ReviewAnimationSkeletonBinding"
+				},
+				{
+					"Source": {
+						"Text": "Review the unsupported motion. Other supported motions can still be imported."
+					},
+					"Translation": {
+						"Text": "请检查未支持的动作；其他受支持动作仍可导入。"
+					},
+					"Key": "ReviewUnsupportedMotion"
 				},
 				{
 					"Source": {
@@ -3277,7 +3664,7 @@
 						"Text": "Root folder for original-path imports; Flat Import asks for a separate target"
 					},
 					"Translation": {
-						"Text": "按原游戏目录导入的根目录；Flat 另选目标"
+						"Text": "按原游戏路径导入的根目录；平铺导入会另选目标"
 					},
 					"Key": "RootFolderForOriginalPathImportsFlatImportAsks"
 				},
@@ -3295,7 +3682,7 @@
 						"Text": "Save Changes to Catalog"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "保存目录更改"
 					},
 					"Key": "LibraryEditorSave"
 				},
@@ -3304,7 +3691,7 @@
 						"Text": "Saved catalog changes. The installed package is unchanged."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "已保存目录更改。已安装的库包未改变。"
 					},
 					"Key": "LibraryEditorSaved"
 				},
@@ -3313,7 +3700,7 @@
 						"Text": "Saved: {0}"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "已保存：{0}"
 					},
 					"Key": "LibraryEditorExported"
 				},
@@ -3322,7 +3709,7 @@
 						"Text": "Saving catalog and preparing output…"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "正在保存目录并准备输出…"
 					},
 					"Key": "LibraryEditorWorking"
 				},
@@ -3403,7 +3790,7 @@
 						"Text": "Search all catalog records, including dependency files"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "搜索所有目录记录，包括依赖文件"
 					},
 					"Key": "LibraryEditorSearch"
 				},
@@ -3439,7 +3826,7 @@
 						"Text": "Select Flat Import folder"
 					},
 					"Translation": {
-						"Text": "选择 Flat Import 目录"
+						"Text": "选择平铺导入目录"
 					},
 					"Key": "SelectFlatImportFolder"
 				},
@@ -3451,6 +3838,15 @@
 						"Text": "请先选择库"
 					},
 					"Key": "SelectALibraryFirst"
+				},
+				{
+					"Source": {
+						"Text": "Select a target Skeleton before importing animations"
+					},
+					"Translation": {
+						"Text": "导入动画前请选择目标骨架。"
+					},
+					"Key": "AnimationSelectSkeleton"
 				},
 				{
 					"Source": {
@@ -3520,7 +3916,7 @@
 						"Text": "Select another import folder, or enable Override to update using the source type"
 					},
 					"Translation": {
-						"Text": "选择其他导入目录或开启 Override 后按源类型更新"
+						"Text": "选择其他导入目录，或开启“覆盖”后按源类型更新"
 					},
 					"Key": "SelectAnotherImportFolderOrEnableOverrideToUpdate"
 				},
@@ -3544,10 +3940,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Select at least one archive and file type."
+						"Text": "Select at least one archive and category."
 					},
 					"Translation": {
-						"Text": "请至少选择一个 PAK 文件和一种文件类型。"
+						"Text": "请至少选择一个 PAK 文件和一个分类。"
 					},
 					"Key": "ExtractNothingSelected"
 				},
@@ -3571,12 +3967,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."
+					},
+					"Translation": {
+						"Text": "请选择角色的骨架。每个受支持动作会生成一个动画序列，所选骨架不会被修改。"
+					},
+					"Key": "AnimationSkeletonHelp"
+				},
+				{
+					"Source": {
 						"Text": "Select the game executable"
 					},
 					"Translation": {
 						"Text": "选择游戏 EXE"
 					},
 					"Key": "SelectGameExecutable"
+				},
+				{
+					"Source": {
+						"Text": "Select the imported character's Skeleton in Animation Import Options."
+					},
+					"Translation": {
+						"Text": "请在动画导入选项中选择已导入角色的骨架。"
+					},
+					"Key": "ChooseCharacterSkeleton"
 				},
 				{
 					"Source": {
@@ -3610,7 +4024,7 @@
 						"Text": "Several native platforms were found. Choose the platform containing the models to render."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "找到多个来源平台。请选择包含待渲染模型的平台。"
 					},
 					"Key": "CreatorMultipleNativePlatforms"
 				},
@@ -3661,12 +4075,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Showing the first 100 dependency records. Choose Open Report to view all records."
+					},
+					"Translation": {
+						"Text": "此处仅显示前 100 条依赖记录。点击“打开报告”可查看全部记录。"
+					},
+					"Key": "ExtractDependencyMore"
+				},
+				{
+					"Source": {
 						"Text": "Skeletal mesh placed"
 					},
 					"Translation": {
 						"Text": "已放置骨骼网格"
 					},
 					"Key": "SkeletalMeshPlaced"
+				},
+				{
+					"Source": {
+						"Text": "Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "UnverifiedSkinCustomization"
 				},
 				{
 					"Source": {
@@ -3682,7 +4114,7 @@
 						"Text": "Skipped invalid JP2 thumbnail: {0}"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "已跳过无效的 JP2 缩略图：{0}"
 					},
 					"Key": "CreatorInvalidImportedThumbnail"
 				},
@@ -3691,7 +4123,7 @@
 						"Text": "Skipped invalid source path: {0}. Expected natives/<platform>/<file>."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "已跳过无效来源路径：{0}。应为 natives/<platform>/<file>。"
 					},
 					"Key": "CreationSkippedSourcePath"
 				},
@@ -3700,7 +4132,7 @@
 						"Text": "Skipped unversioned filename: {0}"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "已跳过不含版本号的文件名：{0}"
 					},
 					"Key": "CreationSkippedUnversioned"
 				},
@@ -3805,12 +4237,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Source file found."
+					},
+					"Translation": {
+						"Text": "已找到源文件。"
+					},
+					"Key": "SourceFileFound"
+				},
+				{
+					"Source": {
 						"Text": "Source file missing"
 					},
 					"Translation": {
 						"Text": "来源文件缺失"
 					},
 					"Key": "SourceFileMissing"
+				},
+				{
+					"Source": {
+						"Text": "Source file not found."
+					},
+					"Translation": {
+						"Text": "未找到源文件。"
+					},
+					"Key": "SourceFileNotFound"
 				},
 				{
 					"Source": {
@@ -3826,7 +4276,7 @@
 						"Text": "Source unknown; run Validate"
 					},
 					"Translation": {
-						"Text": "来源未知；请运行 Validate"
+						"Text": "来源未知；请运行“检查”"
 					},
 					"Key": "SourceUnknownRunValidate"
 				},
@@ -3880,27 +4330,36 @@
 						"Text": "Stopped"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "已停止"
 					},
 					"Key": "ExtractOutcomeStopped"
 				},
 				{
 					"Source": {
-						"Text": "Streaming and base texture dimensions or formats do not match"
+						"Text": "Streaming"
 					},
 					"Translation": {
-						"Text": "streaming 与基础贴图的尺寸或格式不匹配"
+						"Text": "流送文件"
 					},
-					"Key": "StreamingAndBaseTextureDimensionsOrFormatsDoNot"
+					"Key": "ExtractKindStreaming"
 				},
 				{
 					"Source": {
 						"Text": "Street Fighter 6"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "Street Fighter 6"
 					},
 					"Key": "CreatorGameSF6"
+				},
+				{
+					"Source": {
+						"Text": "Supplemental catalog ignored: "
+					},
+					"Translation": {
+						"Text": "已忽略补充目录："
+					},
+					"Key": "ExtractCatalogIgnored"
 				},
 				{
 					"Source": {
@@ -3931,12 +4390,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Tags (comma separated)"
+						"Text": "Tags (comma-separated)"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "标签（以逗号分隔）"
 					},
 					"Key": "LibraryEditorTags"
+				},
+				{
+					"Source": {
+						"Text": "Target Skeleton omits {0} source bones in complete branches; skipped {1} animation tracks"
+					},
+					"Translation": {
+						"Text": "目标骨架缺少源骨架的完整分支，共 {0} 个骨骼；已跳过 {1} 条动画轨道。"
+					},
+					"Key": "AnimationOmittedBranches"
 				},
 				{
 					"Source": {
@@ -3949,6 +4417,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Texture"
+					},
+					"Translation": {
+						"Text": "贴图"
+					},
+					"Key": "ExtractKindTexture"
+				},
+				{
+					"Source": {
 						"Text": "The UE main asset type does not match the import record"
 					},
 					"Translation": {
@@ -3958,12 +4435,12 @@
 				},
 				{
 					"Source": {
-						"Text": "The base layer specifies UV1, but the mesh only has UV0; the approximation uses UV0"
+						"Text": "The animation source changed after preparation."
 					},
 					"Translation": {
-						"Text": "该基础层指定 UV1，但网格仅含 UV0；基础近似使用 UV0"
+						"Text": "动画源文件在准备完成后发生了变化。"
 					},
-					"Key": "TheBaseLayerSpecifiesUV1ButTheMeshOnly"
+					"Key": "AnimationSourceChanged"
 				},
 				{
 					"Source": {
@@ -3973,24 +4450,6 @@
 						"Text": "编辑器未返回渲染后的缩略图"
 					},
 					"Key": "CreatorEmptyRender"
-				},
-				{
-					"Source": {
-						"Text": "The first pass does not preserve every game mip"
-					},
-					"Translation": {
-						"Text": "首轮不逐层保留游戏 mip"
-					},
-					"Key": "TheFirstPassDoesNotPreserveEveryGameMip"
-				},
-				{
-					"Source": {
-						"Text": "The first pass only supports validated DD2 MESH240423143 / MDF40 / TEX760230703"
-					},
-					"Translation": {
-						"Text": "首轮仅支持已验证的 DD2 MESH240423143 / MDF40 / TEX760230703"
-					},
-					"Key": "TheFirstPassOnlySupportsValidatedDD2MESH240423143MDF40"
 				},
 				{
 					"Source": {
@@ -4006,18 +4465,9 @@
 						"Text": "The library package changed. Its current catalog is loaded without old edits. Previous edits are preserved at: {0}"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "资产库包已更改。当前目录已重新加载，不包含旧修改。之前的修改保留在：{0}"
 					},
 					"Key": "WorkspaceSourceChanged"
-				},
-				{
-					"Source": {
-						"Text": "The masked material has no recognized alpha channel"
-					},
-					"Translation": {
-						"Text": "裁切材质缺少已识别的 alpha 通道"
-					},
-					"Key": "TheMaskedMaterialHasNoRecognizedAlphaChannel"
 				},
 				{
 					"Source": {
@@ -4030,10 +4480,10 @@
 				},
 				{
 					"Source": {
-						"Text": "The preview will show versions, platforms, languages and browsable entries. File types: mesh, chain, chain2."
+						"Text": "The preview shows versions, platforms, languages and the selected browsable file types."
 					},
 					"Translation": {
-						"Text": "预览将显示版本、平台、语言和可浏览条目。文件类型：mesh、chain、chain2。"
+						"Text": "预览将显示版本、平台、语言和选定的可浏览文件类型。"
 					},
 					"Key": "CreatorPreviewEmpty"
 				},
@@ -4048,19 +4498,19 @@
 				},
 				{
 					"Source": {
-						"Text": "The same texture is used for both color and linear data"
+						"Text": "The second layer has neither the selected vertex-color mask nor a supported LDOA texture. Layer blending is disabled."
 					},
 					"Translation": {
-						"Text": "同一贴图被同时用于颜色和线性数据"
+						"Text": ""
 					},
-					"Key": "TheSameTextureIsUsedForBothColorAnd"
+					"Key": "MissingLayerBlendInput"
 				},
 				{
 					"Source": {
 						"Text": "The source package changed. Your edits were saved at {0}. Reopen the current library before packaging."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "来源库包已更改。修改已保存至 {0}。打包前请重新打开当前资产库。"
 					},
 					"Key": "WorkspaceCannotPackageChangedSource"
 				},
@@ -4072,6 +4522,15 @@
 						"Text": "缺少指定版本文件，不会自动使用其他版本"
 					},
 					"Key": "TheSpecifiedFileVersionIsMissingOtherVersionsWill"
+				},
+				{
+					"Source": {
+						"Text": "The streaming texture does not match the base texture. The base texture will be used."
+					},
+					"Translation": {
+						"Text": "流送纹理与基础纹理不匹配，将使用基础纹理。"
+					},
+					"Key": "StreamingMismatchUseBase"
 				},
 				{
 					"Source": {
@@ -4093,12 +4552,48 @@
 				},
 				{
 					"Source": {
+						"Text": "The {0} input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "MissingExtraSurfaceInput"
+				},
+				{
+					"Source": {
 						"Text": "This favorite folder is no longer in the library; remove it from Favorites"
 					},
 					"Translation": {
-						"Text": "收藏的目录已不在此库中，可在 Favorites 中移除"
+						"Text": "收藏的目录已不在此库中，可从“收藏夹”中移除"
 					},
 					"Key": "ThisFavoriteFolderIsNoLongerInTheLibrary"
+				},
+				{
+					"Source": {
+						"Text": "This material effect is not reproduced: {0}"
+					},
+					"Translation": {
+						"Text": "未还原此材质效果：{0}"
+					},
+					"Key": "AdditionalMaterialEffect"
+				},
+				{
+					"Source": {
+						"Text": "This material requests a second UV channel, but the mesh has only one. The first UV channel will be used."
+					},
+					"Translation": {
+						"Text": "此材质需要第二套 UV，但网格只有一套，将使用第一套 UV。"
+					},
+					"Key": "MissingSurfaceSecondaryUV"
+				},
+				{
+					"Source": {
+						"Text": "This motion list contains no supported skeletal animation clips to import."
+					},
+					"Translation": {
+						"Text": "此动作列表中没有可导入的受支持骨骼动画。"
+					},
+					"Key": "NoSupportedAnimationClips"
 				},
 				{
 					"Source": {
@@ -4228,6 +4723,15 @@
 				},
 				{
 					"Source": {
+						"Text": "UE rejected animation keys for bone '{0}'"
+					},
+					"Translation": {
+						"Text": "UE 未接受骨骼“{0}”的动画关键帧。"
+					},
+					"Key": "AnimationKeysRejected"
+				},
+				{
+					"Source": {
 						"Text": "Unknown"
 					},
 					"Translation": {
@@ -4243,15 +4747,6 @@
 						"Text": "解压"
 					},
 					"Key": "Unpack"
-				},
-				{
-					"Source": {
-						"Text": "Unsupported base shading semantics: {0}"
-					},
-					"Translation": {
-						"Text": "未覆盖基础着色语义：{0}"
-					},
-					"Key": "UnsupportedBaseShadingSemantics"
 				},
 				{
 					"Source": {
@@ -4294,16 +4789,16 @@
 						"Text": "Use Add to install an existing .reassetlib package"
 					},
 					"Translation": {
-						"Text": "使用 Add 安装现有 .reassetlib 库包"
+						"Text": "使用“添加”安装现有 .reassetlib 库包"
 					},
 					"Key": "UseAddToInstallAnExistingReassetlibPackage"
 				},
 				{
 					"Source": {
-						"Text": "Use Add → Bind Existing Extracted Folder to bind an extracted folder; choose the UE import target in Settings → Import Options"
+						"Text": "Use Add → Set Game Extract Paths to configure the game; choose the UE import target in Settings → Import Options"
 					},
 					"Translation": {
-						"Text": "使用“添加”→“绑定现有解压目录”绑定解压目录；在“设置”→“导入选项”中选择 UE 导入目标"
+						"Text": "使用“添加”→“设置游戏解压路径”配置游戏；在“设置”→“导入选项”中选择 UE 导入目标"
 					},
 					"Key": "UseAddBindExistingExtractedFolder"
 				},
@@ -4327,12 +4822,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Using the highest complete mip; UE generates the remaining mips"
+						"Text": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
 					},
 					"Translation": {
-						"Text": "使用最高完整 mip，其他 mip 由 UE 生成"
+						"Text": ""
 					},
-					"Key": "UsingTheHighestCompleteMipUEGeneratesTheRemaining"
+					"Key": "ApproximateVFXSurface"
 				},
 				{
 					"Source": {
@@ -4381,10 +4876,19 @@
 				},
 				{
 					"Source": {
+						"Text": "Validation Log"
+					},
+					"Translation": {
+						"Text": "验证日志"
+					},
+					"Key": "ValidationLog"
+				},
+				{
+					"Source": {
 						"Text": "Validation blocked"
 					},
 					"Translation": {
-						"Text": "检查阻塞"
+						"Text": "检查受阻"
 					},
 					"Key": "ValidationBlocked"
 				},
@@ -4393,9 +4897,18 @@
 						"Text": "Validation has warnings"
 					},
 					"Translation": {
-						"Text": "检查有警告"
+						"Text": "检查存在警告"
 					},
 					"Key": "ValidationHasWarnings"
+				},
+				{
+					"Source": {
+						"Text": "Validation is currently supported for Dragon's Dogma 2 assets."
+					},
+					"Translation": {
+						"Text": "目前支持验证 Dragon’s Dogma 2 资产。"
+					},
+					"Key": "SupportedGameValidation"
 				},
 				{
 					"Source": {
@@ -4498,12 +5011,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Writing and validating library package"
+						"Text": "Warnings"
 					},
 					"Translation": {
-						"Text": "正在写入并验证资产库包"
+						"Text": "有警告"
 					},
-					"Key": "CreatorPackaging"
+					"Key": "TaskWarnings"
+				},
+				{
+					"Source": {
+						"Text": "Water retains source base color and opacity. Depth-color textures, normal sequences, foam, flow and runtime ripple textures are not reproduced; source depth units are unverified."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "UnverifiedWaterDynamics"
 				},
 				{
 					"Source": {
@@ -4522,6 +5044,15 @@
 						"Text": "很大"
 					},
 					"Key": "XLarge"
+				},
+				{
+					"Source": {
+						"Text": "Zero-duration source pose is represented by one constant UE frame interval"
+					},
+					"Translation": {
+						"Text": "零时长源姿势在 UE 中表示为持续一个帧间隔的固定姿势。"
+					},
+					"Key": "AnimationConstantPoseDuration"
 				},
 				{
 					"Source": {
@@ -4561,6 +5092,24 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} / {1}"
+					},
+					"Translation": {
+						"Text": "{0} / {1}"
+					},
+					"Key": "TaskFraction"
+				},
+				{
+					"Source": {
+						"Text": "{0} = {1} is not a UV0/UV1 selection. V3 uses UV0; the original value is retained in source metadata."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "UnsupportedSurfaceUVSelection"
+				},
+				{
+					"Source": {
 						"Text": "{0} RE assets"
 					},
 					"Translation": {
@@ -4573,7 +5122,7 @@
 						"Text": "{0} files, {1} unpacked. {2} missing, {3} issues. Available files can still be extracted."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "共 {0} 个文件，已解包 {1} 个。缺失 {2} 个，问题 {3} 个。可用文件仍可解压。"
 					},
 					"Key": "ExtractPreviewWithIssues"
 				},
@@ -4594,15 +5143,6 @@
 						"Text": "索引条目：{0} / 可浏览条目：{1} / 已有缩略图：{2}\n版本：{3}\n来源平台：{4} | 语言：{5}\n已忽略文件：{6} | 重复路径：{7}"
 					},
 					"Key": "CreatorPreviewSummary"
-				},
-				{
-					"Source": {
-						"Text": "{0} is missing BaseDielectricMap or a supported normal slot"
-					},
-					"Translation": {
-						"Text": "{0} 缺少 BaseDielectricMap 或已支持的法线槽"
-					},
-					"Key": "IsMissingBaseDielectricMapOrASupportedNormalSlot"
 				},
 				{
 					"Source": {
@@ -4636,7 +5176,7 @@
 						"Text": "{0} of {1} records{2}"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "{0} / {1} 条记录{2}"
 					},
 					"Key": "LibraryEditorCount"
 				},
@@ -4654,9 +5194,18 @@
 						"Text": "{0} {1}"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "{0} {1}"
 					},
 					"Key": "CreatorImportInterrupted"
+				},
+				{
+					"Source": {
+						"Text": "{0} · {1}"
+					},
+					"Translation": {
+						"Text": "{0} · {1}"
+					},
+					"Key": "TaskHeader"
 				},
 				{
 					"Source": {
@@ -4669,12 +5218,30 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} · {1} · {2}\n  {3}\n"
+					},
+					"Translation": {
+						"Text": "{0} · {1} · {2}\n  {3}\n"
+					},
+					"Key": "TaskDependencyLine"
+				},
+				{
+					"Source": {
 						"Text": "{0} → {1}"
 					},
 					"Translation": {
 						"Text": "{0} → {1}"
 					},
 					"Key": "ExtractTarget"
+				},
+				{
+					"Source": {
+						"Text": "{0} → {1} · {2}"
+					},
+					"Translation": {
+						"Text": "{0} → {1} · {2}"
+					},
+					"Key": "TaskImportTarget"
 				},
 				{
 					"Source": {
@@ -4687,12 +5254,12 @@
 				},
 				{
 					"Source": {
-						"Text": "{0}: not reproduced in the first pass: {1}"
+						"Text": "{0}: assets / total assets in this task"
 					},
 					"Translation": {
-						"Text": "{0}：首轮未还原 {1}"
+						"Text": "{0}：资产数量 / 此任务的资产总数"
 					},
-					"Key": "NotReproducedInTheFirstPass"
+					"Key": "TaskCountHelp"
 				},
 				{
 					"Source": {
@@ -4708,7 +5275,7 @@
 						"Text": "{0}: {1} extracted, {2} existing files skipped, {3} failed, {4} missing; {5} preview issues. See Open Report for details."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "{0}：已解压 {1} 个，跳过已有文件 {2} 个，失败 {3} 个，缺失 {4} 个；预览问题 {5} 个。详见“打开报告”。"
 					},
 					"Key": "ExtractResultSummary"
 				},
@@ -4717,7 +5284,7 @@
 						"Text": "{0}: {1} indexed entries. Imported and generated thumbnails are saved to this library's editable folder."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "{0}：已索引 {1} 个条目。导入和生成的缩略图保存在此资产库的可编辑目录中。"
 					},
 					"Key": "CreatorMaintenanceSummary"
 				}

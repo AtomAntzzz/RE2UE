@@ -1,8 +1,11 @@
 #pragma once
 #include "RE2UETypes.h"
 #include "Formats/REFormats.h"
+#include "Formats/REMotlistReader.h"
 #include "Library/REAssetLibrary.h"
 #include "ImageCore.h"
+
+class FREMaterialResolver;
 
 struct FREFileStamp
 {
@@ -22,8 +25,16 @@ struct FREPreparedTexture
 struct FREPreparedMaterial
 {
 	FREMaterial Data;
-	FString BaseTexture, NormalTexture;
-	bool bNRRA = false, bMasked = false, bTwoSided = false;
+	FString BaseTexture, NormalTexture, MaskTexture, EmissiveTexture;
+	FString BaseSlot, NormalSlot, MaskSlot, EmissiveSlot;
+	FString Parent = TEXT("M_DD2SurfaceV3");
+	TMap<FName, FString> ExtraTextureSlots, ExtraTextures;
+	TSet<FName> ExtraSRGBTextures;
+	TArray<FString> SurfaceWarnings;
+	TMap<FName, float> Scalars;
+	TMap<FName, FLinearColor> Vectors;
+	bool bMasked = false, bTwoSided = false, bTranslucent = false;
+	bool bConstantColor = false;
 	bool bReuseExisting = false;
 };
 
@@ -32,6 +43,8 @@ struct FREPreparedAsset
 	FREItemResult Result;
 	FString Source, LogicalPath, Type;
 	FREMesh Mesh;
+	FREMotionList Motions;
+	bool bAnimationMetadataOnly = false;
 	TArray<FREPreparedMaterial> Materials;
 	TArray<FREPreparedTexture> Textures;
 	TArray<FREFileStamp> Files;
@@ -49,13 +62,12 @@ namespace RE2UE
 	    const FREAssetEntry& Entry,
 	    const FRESourceBinding& Binding,
 	    bool bDecode,
-	    const FREPrepareReuse* Reuse = nullptr);
-	void Issue(FREItemResult& Result,
-	    const FString& Code,
-	    const FString& Stage,
-	    const FString& Path,
-	    const FString& Message,
-	    const FString& Action,
-	    bool bBlocking = true);
+	    const FREPrepareReuse* Reuse = nullptr,
+	    FREMaterialResolver* MaterialResolver = nullptr);
+	void Issue(FREItemResult& Result, const FString& Code, const FString& Stage, const FString& Path, const FString& Message, const FString& Action, bool bBlocking = true);
 	FString TargetPackage(const FREOperationRequest& Request, const FString& LogicalPath, const FString& Prefix);
+	inline FString TextureTargetPackage(const FREOperationRequest& Request, const FString& LogicalPath, bool bSRGB)
+	{
+		return TargetPackage(Request, LogicalPath, bSRGB ? TEXT("T_") : TEXT("T_Linear_"));
+	}
 } // namespace RE2UE

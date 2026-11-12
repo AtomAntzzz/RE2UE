@@ -69,8 +69,13 @@ public:
 					{
 						Test->AddInfo(Issue.Code + TEXT(": ") + Issue.Message + TEXT(" ") + Issue.Path);
 					}
+					return true;
 				}
-				Test->TestTrue(TEXT("Main asset exists"), RE2UE::ExistingAsset(Result.Items[I].MainAsset) != nullptr);
+				if (!Test->TestTrue(TEXT("Main asset exists"),
+				        !Result.Items[I].MainAsset.IsEmpty() && RE2UE::ExistingAsset(Result.Items[I].MainAsset) != nullptr))
+				{
+					return true;
+				}
 			}
 			Test->TestEqual(
 			    TEXT("Unsupported isolated from successes"), Result.Items[2].Check, ERECheckState::Unsupported);
@@ -91,6 +96,10 @@ public:
 					LockedTexture = Path;
 					break;
 				}
+			}
+			if (!Test->TestFalse(TEXT("Imported texture dependency available for later override lock"), LockedTexture.IsEmpty()))
+			{
+				return true;
 			}
 			for (int32 I = 0; I < 2; ++I)
 			{
@@ -281,7 +290,7 @@ bool FREQueuedImportTest::RunTest(const FString&)
 	    {TEXT("TEX_VERSION"), TEXT("760230703")}};
 	const FString Paths[] = {TEXT("environment/props/sm8x/sm82/sm82_025/sm82_025_00.mesh"),
 	    TEXT("character/wp/wp05/009/wp05_009.mesh"),
-	    TEXT("test.motlist")};
+	    TEXT("test.motbank")};
 	FREOperationRequest Request;
 	Request.LibraryId = Library->Id;
 	Request.BindingId = Library->Id;
@@ -293,7 +302,7 @@ bool FREQueuedImportTest::RunTest(const FString&)
 		auto Entry = MakeShared<FREAssetEntry>();
 		Entry->Key = Request.AssetKeys[I];
 		Entry->Path = Paths[I];
-		Entry->Type = I < 2 ? TEXT("mesh") : TEXT("motlist");
+		Entry->Type = I < 2 ? TEXT("mesh") : TEXT("motbank");
 		Library->ByKey.Add(Entry->Key, Entry);
 	}
 	Service->RegisterLibrary(Library);
@@ -354,6 +363,8 @@ public:
 		}
 		Test->TestNull(
 		    TEXT("No object published before collision check"), RE2UE::ExistingAsset(Target / TEXT("T_duplicate")));
+		Test->TestNull(
+		    TEXT("No linear object published before collision check"), RE2UE::ExistingAsset(Target / TEXT("T_Linear_duplicate")));
 		return true;
 	}
 };

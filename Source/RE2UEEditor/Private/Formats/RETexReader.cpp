@@ -4,9 +4,12 @@
 bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FRETexture& Out, FString& Error)
 {
 	constexpr uint32 DD2TexVersion = 760230703;
+	constexpr uint32 CurrentDD2TexVersion = 251211553;
 	// On-disk DXGI identifiers; do not confuse these with UE's EPixelFormat values.
 	enum class EDxgiFormat : uint32
 	{
+		RGBA8Unorm = 28,
+		RGBA8UnormSRGB = 29,
 		BC1Unorm = 71,
 		BC1UnormSRGB = 72,
 		BC4Unorm = 80,
@@ -20,7 +23,9 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	{
 		return false;
 	}
-	if (R.Read<uint32>(0, TEXT("magic")) != 0x00584554 || R.Read<uint32>(4, TEXT("version")) != DD2TexVersion)
+	const uint32 Version = R.Read<uint32>(4, TEXT("version"));
+	if (R.Read<uint32>(0, TEXT("magic")) != 0x00584554 ||
+	    (Version != DD2TexVersion && Version != CurrentDD2TexVersion))
 	{
 		return R.Fail(TEXT("header"), 0, TEXT("unsupported TEX profile"));
 	}
@@ -34,9 +39,16 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 		return R.Fail(TEXT("dimensions"), 8, TEXT("only nonempty 2D single-image textures are supported"));
 	}
 	const EDxgiFormat Format = static_cast<EDxgiFormat>(R.Read<uint32>(16, TEXT("DXGI format")));
-	int32 BlockSize = 16;
+	int32 BlockSize = 16, BlockWidth = 4;
 	switch (Format)
 	{
+	case EDxgiFormat::RGBA8Unorm:
+	case EDxgiFormat::RGBA8UnormSRGB:
+		Texture.Format = PF_R8G8B8A8;
+		Texture.bSRGB = Format == EDxgiFormat::RGBA8UnormSRGB;
+		BlockSize = 4;
+		BlockWidth = 1;
+		break;
 	case EDxgiFormat::BC1Unorm:
 	case EDxgiFormat::BC1UnormSRGB:
 		Texture.Format = PF_DXT1;
@@ -66,14 +78,15 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 		const uint32 Pitch = R.Read<uint32>(Header + 8, TEXT("mip row pitch")),
 		             Size = R.Read<uint32>(Header + 12, TEXT("mip size"));
 		const int32 Width = FMath::Max(1, Texture.Width >> Mip), Height = FMath::Max(1, Texture.Height >> Mip);
-		const int32 Row = ((Width + 3) / 4) * BlockSize, Rows = (Height + 3) / 4;
+		const int32 Row = ((Width + BlockWidth - 1) / BlockWidth) * BlockSize,
+		            Rows = (Height + BlockWidth - 1) / BlockWidth;
 		if (!R.Range(Offset, Size, 1, TEXT("mip data")))
 		{
 			return false;
 		}
 		if (Pitch < uint32(Row) || uint64(Pitch) * Rows > Size)
 		{
-			return R.Fail(TEXT("mip pitch/size"), Header, TEXT("incomplete BC rows"));
+			return R.Fail(TEXT("mip pitch/size"), Header, TEXT("incomplete texture rows"));
 		}
 		if (Mip == 0)
 		{

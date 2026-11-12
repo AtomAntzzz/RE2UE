@@ -6,7 +6,7 @@ struct FREVertex
 {
 	FVector3f Position, Normal, Tangent;
 	float TangentSign = 1;
-	FVector2f UV[2];
+	FVector2f UV[3];
 	FColor Color = FColor::White;
 	uint16 Bones[8] = {};
 	float Weights[8] = {};
@@ -33,6 +33,7 @@ struct FREMesh
 	TArray<FREBone> Bones;
 	int32 SourceLODCount = 0;
 	int32 UVChannels = 1;
+	bool bRecomputeTangents = false;
 };
 
 struct FREMaterial
@@ -54,6 +55,7 @@ struct FRETexture
 namespace RE2UE
 {
 	bool ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error);
+	bool ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error);
 	bool ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FREMaterial>& Out, FString& Error);
 	bool ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FRETexture& Out, FString& Error);
 } // namespace RE2UE

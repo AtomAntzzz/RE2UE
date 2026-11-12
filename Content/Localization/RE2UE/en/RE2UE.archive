@@ -79,24 +79,6 @@
 				},
 				{
 					"Source": {
-						"Text": " · Override disabled"
-					},
-					"Translation": {
-						"Text": " · Override disabled"
-					},
-					"Key": "OverrideDisabled"
-				},
-				{
-					"Source": {
-						"Text": " · Override enabled"
-					},
-					"Translation": {
-						"Text": " · Override enabled"
-					},
-					"Key": "OverrideEnabled"
-				},
-				{
-					"Source": {
 						"Text": " · Reimport required"
 					},
 					"Translation": {
@@ -196,6 +178,24 @@
 				},
 				{
 					"Source": {
+						"Text": "A material definition was matched through a scene or prefab resource reference and the mesh's material names."
+					},
+					"Translation": {
+						"Text": "A material definition was matched through a scene or prefab resource reference and the mesh's material names."
+					},
+					"Key": "RelatedMaterialFileMatched"
+				},
+				{
+					"Source": {
+						"Text": "A material file in the same folder was matched by material name."
+					},
+					"Translation": {
+						"Text": "A material file in the same folder was matched by material name."
+					},
+					"Key": "SharedMaterialFileMatched"
+				},
+				{
+					"Source": {
 						"Text": "A material reused during preparation was removed"
 					},
 					"Translation": {
@@ -214,12 +214,21 @@
 				},
 				{
 					"Source": {
-						"Text": "A required file with the specified version is missing"
+						"Text": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
 					},
 					"Translation": {
-						"Text": "A required file with the specified version is missing"
+						"Text": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
 					},
-					"Key": "ARequiredFileWithTheSpecifiedVersionIsMissing"
+					"Key": "UnavailableSurfaceInput"
+				},
+				{
+					"Source": {
+						"Text": "A target Skeleton is required to import animations."
+					},
+					"Translation": {
+						"Text": "A target Skeleton is required to import animations."
+					},
+					"Key": "SelectAnimationSkeleton"
 				},
 				{
 					"Source": {
@@ -277,6 +286,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Added"
+					},
+					"Translation": {
+						"Text": "Added"
+					},
+					"Key": "ExtractDependencyAdded"
+				},
+				{
+					"Source": {
 						"Text": "Advanced"
 					},
 					"Translation": {
@@ -304,12 +322,57 @@
 				},
 				{
 					"Source": {
+						"Text": "An existing animation uses a different Skeleton."
+					},
+					"Translation": {
+						"Text": "An existing animation uses a different Skeleton."
+					},
+					"Key": "ExistingAnimationSkeletonDiffers"
+				},
+				{
+					"Source": {
+						"Text": "An existing material will be reused. Its dependencies were not checked."
+					},
+					"Translation": {
+						"Text": "An existing material will be reused. Its dependencies were not checked."
+					},
+					"Key": "ReusedMaterialSourceUnchecked"
+				},
+				{
+					"Source": {
+						"Text": "An existing texture will be reused. Its source was not checked."
+					},
+					"Translation": {
+						"Text": "An existing texture will be reused. Its source was not checked."
+					},
+					"Key": "ReusedTextureSourceUnchecked"
+				},
+				{
+					"Source": {
 						"Text": "An explicit import target under /Game is required"
 					},
 					"Translation": {
 						"Text": "An explicit import target under /Game is required"
 					},
 					"Key": "AnExplicitImportTargetUnderGameIsRequired"
+				},
+				{
+					"Source": {
+						"Text": "Animation Import Options"
+					},
+					"Translation": {
+						"Text": "Animation Import Options"
+					},
+					"Key": "AnimationImportOptions"
+				},
+				{
+					"Source": {
+						"Text": "Animation compression did not produce valid playback data."
+					},
+					"Translation": {
+						"Text": "Animation compression did not produce valid playback data."
+					},
+					"Key": "AnimationCompressionFailed"
 				},
 				{
 					"Source": {
@@ -376,6 +439,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Assets with warnings that can still be imported. These are also included in the successful asset counts."
+					},
+					"Translation": {
+						"Text": "Assets with warnings that can still be imported. These are also included in the successful asset counts."
+					},
+					"Key": "TaskWarningsHelp"
+				},
+				{
+					"Source": {
+						"Text": "Associated resources contain different versions of this material. A default material will be used."
+					},
+					"Translation": {
+						"Text": "Associated resources contain different versions of this material. A default material will be used."
+					},
+					"Key": "AmbiguousMaterialVariants"
+				},
+				{
+					"Source": {
 						"Text": "Available"
 					},
 					"Translation": {
@@ -391,6 +472,33 @@
 						"Text": "Bind an existing extracted folder"
 					},
 					"Key": "BindAnExistingExtractedFolder"
+				},
+				{
+					"Source": {
+						"Text": "Bone '{0}' differs in case from target bone '{1}'; exact source names are required"
+					},
+					"Translation": {
+						"Text": "Bone '{0}' differs in case from target bone '{1}'; exact source names are required"
+					},
+					"Key": "AnimationBoneCaseMismatch"
+				},
+				{
+					"Source": {
+						"Text": "Bone '{0}' has a different or missing parent in the target Skeleton"
+					},
+					"Translation": {
+						"Text": "Bone '{0}' has a different or missing parent in the target Skeleton"
+					},
+					"Key": "AnimationBoneParentMismatch"
+				},
+				{
+					"Source": {
+						"Text": "Bone '{0}' uses a translation retargeting mode other than Animation; importing without changing the Skeleton cannot guarantee source motion"
+					},
+					"Translation": {
+						"Text": "Bone '{0}' uses a translation retargeting mode other than Animation; importing without changing the Skeleton cannot guarantee source motion"
+					},
+					"Key": "AnimationRetargetModeMismatch"
 				},
 				{
 					"Source": {
@@ -709,6 +817,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Categories, paths and browser selection choose the starting files. DD2 material and texture dependencies are included automatically."
+					},
+					"Translation": {
+						"Text": "Categories, paths and browser selection choose the starting files. DD2 material and texture dependencies are included automatically."
+					},
+					"Key": "ExtractDependencyFilterHint"
+				},
+				{
+					"Source": {
 						"Text": "Category"
 					},
 					"Translation": {
@@ -754,12 +871,66 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose JP2 thumbnail directory"
+						"Text": "Choose Asset List"
 					},
 					"Translation": {
-						"Text": "Choose JP2 thumbnail directory"
+						"Text": "Choose Asset List"
+					},
+					"Key": "CreatorChooseList"
+				},
+				{
+					"Source": {
+						"Text": "Choose Existing JP2 Thumbnails"
+					},
+					"Translation": {
+						"Text": "Choose Existing JP2 Thumbnails"
+					},
+					"Key": "CreatorImportFolder"
+				},
+				{
+					"Source": {
+						"Text": "Choose JP2 Thumbnail Directory"
+					},
+					"Translation": {
+						"Text": "Choose JP2 Thumbnail Directory"
 					},
 					"Key": "CreatorChooseThumbnailDirectory"
+				},
+				{
+					"Source": {
+						"Text": "Choose Natives or Its Parent Directory"
+					},
+					"Translation": {
+						"Text": "Choose Natives or Its Parent Directory"
+					},
+					"Key": "CreatorChooseNatives"
+				},
+				{
+					"Source": {
+						"Text": "Choose Platform"
+					},
+					"Translation": {
+						"Text": "Choose Platform"
+					},
+					"Key": "CreatorChooseNativePlatform"
+				},
+				{
+					"Source": {
+						"Text": "Choose Source"
+					},
+					"Translation": {
+						"Text": "Choose Source"
+					},
+					"Key": "CreatorChooseSource"
+				},
+				{
+					"Source": {
+						"Text": "Choose a Skeleton with matching source bone names and hierarchy."
+					},
+					"Translation": {
+						"Text": "Choose a Skeleton with matching source bone names and hierarchy."
+					},
+					"Key": "ChooseMatchingSkeleton"
 				},
 				{
 					"Source": {
@@ -808,39 +979,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose asset list"
-					},
-					"Translation": {
-						"Text": "Choose asset list"
-					},
-					"Key": "CreatorChooseList"
-				},
-				{
-					"Source": {
 						"Text": "Choose categories and archives, then preview the extraction."
 					},
 					"Translation": {
 						"Text": "Choose categories and archives, then preview the extraction."
 					},
 					"Key": "ExtractChoose"
-				},
-				{
-					"Source": {
-						"Text": "Choose existing JP2 thumbnails"
-					},
-					"Translation": {
-						"Text": "Choose existing JP2 thumbnails"
-					},
-					"Key": "CreatorImportFolder"
-				},
-				{
-					"Source": {
-						"Text": "Choose natives or its parent directory"
-					},
-					"Translation": {
-						"Text": "Choose natives or its parent directory"
-					},
-					"Key": "CreatorChooseNatives"
 				},
 				{
 					"Source": {
@@ -853,30 +997,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose platform"
-					},
-					"Translation": {
-						"Text": "Choose platform"
-					},
-					"Key": "CreatorChooseNativePlatform"
-				},
-				{
-					"Source": {
 						"Text": "Choose source"
 					},
 					"Translation": {
 						"Text": "Choose source"
 					},
 					"Key": "CreatorBrowseSource"
-				},
-				{
-					"Source": {
-						"Text": "Choose source"
-					},
-					"Translation": {
-						"Text": "Choose source"
-					},
-					"Key": "CreatorChooseSource"
 				},
 				{
 					"Source": {
@@ -931,6 +1057,15 @@
 						"Text": "Collections: {0}"
 					},
 					"Key": "CollectionsTooltipFormat"
+				},
+				{
+					"Source": {
+						"Text": "Color variation blends SecondaryBaseMap with local ColorVariationMaskMap red. WorldColorMaskMap, world-space levels and HSBC adjustments are not reproduced; local mixing is a native approximation."
+					},
+					"Translation": {
+						"Text": "Color variation blends SecondaryBaseMap with local ColorVariationMaskMap red. WorldColorMaskMap, world-space levels and HSBC adjustments are not reproduced; local mixing is a native approximation."
+					},
+					"Key": "ApproximateLocalColorVariation"
 				},
 				{
 					"Source": {
@@ -1042,6 +1177,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Create Editable Library"
+					},
+					"Translation": {
+						"Text": "Create Editable Library"
+					},
+					"Key": "CreatorCreate"
+				},
+				{
+					"Source": {
 						"Text": "Create New Asset Library"
 					},
 					"Translation": {
@@ -1057,15 +1201,6 @@
 						"Text": "Create a collection."
 					},
 					"Key": "NewCollection_Tooltip"
-				},
-				{
-					"Source": {
-						"Text": "Create editable library"
-					},
-					"Translation": {
-						"Text": "Create editable library"
-					},
-					"Key": "CreatorCreate"
 				},
 				{
 					"Source": {
@@ -1102,15 +1237,6 @@
 						"Text": "Creating the editable library"
 					},
 					"Key": "CreatorPackaging"
-				},
-				{
-					"Source": {
-						"Text": "DD2BasicV1 reproduces basic PBR; Dirt, Detail, dynamic effects and special shading are incomplete"
-					},
-					"Translation": {
-						"Text": "DD2BasicV1 reproduces basic PBR; Dirt, Detail, dynamic effects and special shading are incomplete"
-					},
-					"Key": "DD2BasicV1ReproducesBasicPBRDirtDetailDynamicEffectsAnd"
 				},
 				{
 					"Source": {
@@ -1177,12 +1303,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Dependencies: {0} added, {1} missing, {2} absent from catalog; {3} meshes unresolved, {4} ambiguous"
+					},
+					"Translation": {
+						"Text": "Dependencies: {0} added, {1} missing, {2} absent from catalog; {3} meshes unresolved, {4} ambiguous"
+					},
+					"Key": "ExtractDependencySummary"
+				},
+				{
+					"Source": {
+						"Text": "Dependency scan cancelled."
+					},
+					"Translation": {
+						"Text": "Dependency scan cancelled."
+					},
+					"Key": "ExtractDependencyCancelled"
+				},
+				{
+					"Source": {
 						"Text": "Descending"
 					},
 					"Translation": {
 						"Text": "Descending"
 					},
 					"Key": "DescendingOrder"
+				},
+				{
+					"Source": {
+						"Text": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+					},
+					"Translation": {
+						"Text": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+					},
+					"Key": "ApproximateDetailRoughness"
+				},
+				{
+					"Source": {
+						"Text": "DetailMap_Rotation is nonzero; its source rotation units are unverified, so detail UV rotation is not reproduced."
+					},
+					"Translation": {
+						"Text": "DetailMap_Rotation is nonzero; its source rotation units are unverified, so detail UV rotation is not reproduced."
+					},
+					"Key": "UnverifiedDetailRotation"
 				},
 				{
 					"Source": {
@@ -1231,6 +1393,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Download List Files"
+					},
+					"Translation": {
+						"Text": "Download List Files"
+					},
+					"Key": "CreatorDownloadLists"
+				},
+				{
+					"Source": {
 						"Text": "Download RE Asset Libraries"
 					},
 					"Translation": {
@@ -1255,15 +1426,6 @@
 						"Text": "Download failed or returned a confirmation/permission page; retry or install a local package"
 					},
 					"Key": "DownloadFailedOrReturnedAConfirmationPermissionPageRetry"
-				},
-				{
-					"Source": {
-						"Text": "Download list files"
-					},
-					"Translation": {
-						"Text": "Download list files"
-					},
-					"Key": "CreatorDownloadLists"
 				},
 				{
 					"Source": {
@@ -1327,6 +1489,15 @@
 						"Text": "Enable Override to update existing assets"
 					},
 					"Key": "EnableOverrideToUpdateExistingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Enable Override to update the animation, or choose another import folder."
+					},
+					"Translation": {
+						"Text": "Enable Override to update the animation, or choose another import folder."
+					},
+					"Key": "OverrideAnimationSkeleton"
 				},
 				{
 					"Source": {
@@ -1462,6 +1633,15 @@
 						"Text": "Extraction cancelled."
 					},
 					"Key": "ExtractionCancelled"
+				},
+				{
+					"Source": {
+						"Text": "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced."
+					},
+					"Translation": {
+						"Text": "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced."
+					},
+					"Key": "ApproximateEyeSurface"
 				},
 				{
 					"Source": {
@@ -1654,15 +1834,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Flat → "
-					},
-					"Translation": {
-						"Text": "Flat → "
-					},
-					"Key": "FlatTargetPrefix"
-				},
-				{
-					"Source": {
 						"Text": "Folder selection is unavailable."
 					},
 					"Translation": {
@@ -1681,12 +1852,39 @@
 				},
 				{
 					"Source": {
+						"Text": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+					},
+					"Translation": {
+						"Text": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+					},
+					"Key": "UnverifiedFoliageDynamics"
+				},
+				{
+					"Source": {
+						"Text": "Found"
+					},
+					"Translation": {
+						"Text": "Found"
+					},
+					"Key": "TaskDependencyFound"
+				},
+				{
+					"Source": {
 						"Text": "Found · "
 					},
 					"Translation": {
 						"Text": "Found · "
 					},
 					"Key": "Found"
+				},
+				{
+					"Source": {
+						"Text": "Fractional end frame {0} is rounded up to {1}; the last source pose is stored at the final UE key, extending duration by less than one source frame"
+					},
+					"Translation": {
+						"Text": "Fractional end frame {0} is rounded up to {1}; the last source pose is stored at the final UE key, extending duration by less than one source frame"
+					},
+					"Key": "AnimationFractionalDuration"
 				},
 				{
 					"Source": {
@@ -1780,6 +1978,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced."
+					},
+					"Translation": {
+						"Text": "Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced."
+					},
+					"Key": "ApproximateHairSurface"
+				},
+				{
+					"Source": {
 						"Text": "Hold"
 					},
 					"Translation": {
@@ -1816,12 +2023,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Import JP2 folder"
+						"Text": "Import JP2 Folder"
 					},
 					"Translation": {
-						"Text": "Import JP2 folder"
+						"Text": "Import JP2 Folder"
 					},
 					"Key": "CreatorImportThumbnails"
+				},
+				{
+					"Source": {
+						"Text": "Import Log"
+					},
+					"Translation": {
+						"Text": "Import Log"
+					},
+					"Key": "ImportLog"
 				},
 				{
 					"Source": {
@@ -1831,6 +2047,15 @@
 						"Text": "Import Options"
 					},
 					"Key": "ImportOptionsHeading"
+				},
+				{
+					"Source": {
+						"Text": "Import RE animation"
+					},
+					"Translation": {
+						"Text": "Import RE animation"
+					},
+					"Key": "ImportMotion"
 				},
 				{
 					"Source": {
@@ -1876,15 +2101,6 @@
 						"Text": "Import to {0}"
 					},
 					"Key": "ImportTo"
-				},
-				{
-					"Source": {
-						"Text": "Import → "
-					},
-					"Translation": {
-						"Text": "Import → "
-					},
-					"Key": "ImportTargetPrefix"
 				},
 				{
 					"Source": {
@@ -1948,6 +2164,15 @@
 						"Text": "Include source paths in search criteria?"
 					},
 					"Key": "IncludeSourcePathOptionTooltip"
+				},
+				{
+					"Source": {
+						"Text": "Included"
+					},
+					"Translation": {
+						"Text": "Included"
+					},
+					"Key": "ExtractDependencyIncluded"
 				},
 				{
 					"Source": {
@@ -2086,15 +2311,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Keep the base layer; these effects are deferred"
-					},
-					"Translation": {
-						"Text": "Keep the base layer; these effects are deferred"
-					},
-					"Key": "KeepTheBaseLayerTheseEffectsAreDeferred"
-				},
-				{
-					"Source": {
 						"Text": "Kept the existing main asset without comparing its content to the source"
 					},
 					"Translation": {
@@ -2140,12 +2356,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Layered effects such as Dirt are deferred"
+						"Text": "LayerMask_HeightBlend1 is active. V3 blends the two surfaces with LDOA/vertex red; source height blending is not reproduced."
 					},
 					"Translation": {
-						"Text": "Layered effects such as Dirt are deferred"
+						"Text": "LayerMask_HeightBlend1 is active. V3 blends the two surfaces with LDOA/vertex red; source height blending is not reproduced."
 					},
-					"Key": "LayeredEffectsSuchAsDirtAreDeferred"
+					"Key": "SourceHeightBlendNotReproduced"
 				},
 				{
 					"Source": {
@@ -2248,15 +2464,6 @@
 				},
 				{
 					"Source": {
-						"Text": "MDF is missing a material used by the mesh: {0}"
-					},
-					"Translation": {
-						"Text": "MDF is missing a material used by the mesh: {0}"
-					},
-					"Key": "MDFIsMissingAMaterialUsedByTheMesh"
-				},
-				{
-					"Source": {
 						"Text": "Maintain Library — {0}"
 					},
 					"Translation": {
@@ -2293,12 +2500,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Material effect not reproduced in the first pass: {0}"
+						"Text": "Material"
 					},
 					"Translation": {
-						"Text": "Material effect not reproduced in the first pass: {0}"
+						"Text": "Material"
 					},
-					"Key": "MaterialEffectNotReproducedInTheFirstPass"
+					"Key": "ExtractKindMaterial"
+				},
+				{
+					"Source": {
+						"Text": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+					},
+					"Translation": {
+						"Text": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+					},
+					"Key": "BasicMaterialApproximation"
 				},
 				{
 					"Source": {
@@ -2308,6 +2524,33 @@
 						"Text": "Medium"
 					},
 					"Key": "Medium"
+				},
+				{
+					"Source": {
+						"Text": "Mesh"
+					},
+					"Translation": {
+						"Text": "Mesh"
+					},
+					"Key": "ExtractKindMesh"
+				},
+				{
+					"Source": {
+						"Text": "Missing"
+					},
+					"Translation": {
+						"Text": "Missing"
+					},
+					"Key": "TaskDependencyMissing"
+				},
+				{
+					"Source": {
+						"Text": "Missing from selected archives"
+					},
+					"Translation": {
+						"Text": "Missing from selected archives"
+					},
+					"Key": "ExtractDependencyMissing"
 				},
 				{
 					"Source": {
@@ -2362,6 +2605,24 @@
 						"Text": "Monster Hunter Wilds"
 					},
 					"Key": "CreatorGameMHWILDS"
+				},
+				{
+					"Source": {
+						"Text": "Motion slot {0}: {1}"
+					},
+					"Translation": {
+						"Text": "Motion slot {0}: {1}"
+					},
+					"Key": "MotionDiagnostic"
+				},
+				{
+					"Source": {
+						"Text": "Multiple material definitions match. All candidates are included; the binding remains unresolved."
+					},
+					"Translation": {
+						"Text": "Multiple material definitions match. All candidates are included; the binding remains unresolved."
+					},
+					"Key": "ExtractMaterialAmbiguous"
 				},
 				{
 					"Source": {
@@ -2473,6 +2734,51 @@
 				},
 				{
 					"Source": {
+						"Text": "No material definition was found for {0}. A default material will be used."
+					},
+					"Translation": {
+						"Text": "No material definition was found for {0}. A default material will be used."
+					},
+					"Key": "MissingMaterialUseDefault"
+				},
+				{
+					"Source": {
+						"Text": "No material definition with matching names was found."
+					},
+					"Translation": {
+						"Text": "No material definition with matching names was found."
+					},
+					"Key": "ExtractMaterialUnresolved"
+				},
+				{
+					"Source": {
+						"Text": "No source animation bones map to the selected Skeleton"
+					},
+					"Translation": {
+						"Text": "No source animation bones map to the selected Skeleton"
+					},
+					"Key": "AnimationNoMappedBones"
+				},
+				{
+					"Source": {
+						"Text": "No supported motions can be bound to the selected Skeleton."
+					},
+					"Translation": {
+						"Text": "No supported motions can be bound to the selected Skeleton."
+					},
+					"Key": "NoMotionsMatchSkeleton"
+				},
+				{
+					"Source": {
+						"Text": "No supported opacity mask is available. The material will be imported as opaque."
+					},
+					"Translation": {
+						"Text": "No supported opacity mask is available. The material will be imported as opaque."
+					},
+					"Key": "MissingAlphaUseOpaque"
+				},
+				{
+					"Source": {
 						"Text": "No versioned assets were found in the source."
 					},
 					"Translation": {
@@ -2506,6 +2812,15 @@
 						"Text": "Not analyzed; run Validate explicitly"
 					},
 					"Key": "NotAnalyzedRunValidateExplicitly"
+				},
+				{
+					"Source": {
+						"Text": "Not checked"
+					},
+					"Translation": {
+						"Text": "Not checked"
+					},
+					"Key": "TaskDependencyNotChecked"
 				},
 				{
 					"Source": {
@@ -2581,6 +2896,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Open Supplemental Catalog"
+					},
+					"Translation": {
+						"Text": "Open Supplemental Catalog"
+					},
+					"Key": "ExtractOpenCatalog"
+				},
+				{
+					"Source": {
 						"Text": "Open UE asset"
 					},
 					"Translation": {
@@ -2614,6 +2938,15 @@
 						"Text": "Operation cancelled; the original library was preserved"
 					},
 					"Key": "OperationCancelledTheOriginalLibraryWasPreserved"
+				},
+				{
+					"Source": {
+						"Text": "Optional"
+					},
+					"Translation": {
+						"Text": "Optional"
+					},
+					"Key": "TaskDependencyOptional"
 				},
 				{
 					"Source": {
@@ -2662,6 +2995,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Override disabled"
+					},
+					"Translation": {
+						"Text": "Override disabled"
+					},
+					"Key": "TaskOverrideDisabled"
+				},
+				{
+					"Source": {
 						"Text": "Override disabled: keep existing assets"
 					},
 					"Translation": {
@@ -2677,6 +3019,15 @@
 						"Text": "Override disabled: keep matching assets"
 					},
 					"Key": "OverrideDisabledKeepMatchingAssets"
+				},
+				{
+					"Source": {
+						"Text": "Override enabled"
+					},
+					"Translation": {
+						"Text": "Override enabled"
+					},
+					"Key": "TaskOverrideEnabled"
 				},
 				{
 					"Source": {
@@ -2815,21 +3166,21 @@
 				},
 				{
 					"Source": {
+						"Text": "Preview Index"
+					},
+					"Translation": {
+						"Text": "Preview Index"
+					},
+					"Key": "CreatorPreview"
+				},
+				{
+					"Source": {
 						"Text": "Preview cancelled."
 					},
 					"Translation": {
 						"Text": "Preview cancelled."
 					},
 					"Key": "CreatorPreviewCancelled"
-				},
-				{
-					"Source": {
-						"Text": "Preview index"
-					},
-					"Translation": {
-						"Text": "Preview index"
-					},
-					"Key": "CreatorPreview"
 				},
 				{
 					"Source": {
@@ -2977,6 +3328,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Ready to Import"
+					},
+					"Translation": {
+						"Text": "Ready to Import"
+					},
+					"Key": "TaskReadyToImport"
+				},
+				{
+					"Source": {
+						"Text": "Ready to import"
+					},
+					"Translation": {
+						"Text": "Ready to import"
+					},
+					"Key": "ReadyToImport"
+				},
+				{
+					"Source": {
+						"Text": "Recolor uses the two RGB masks and Color0-6 as a native region-color approximation. Source Roughness0-6 and dielectric-mask alpha behavior are not yet reproduced."
+					},
+					"Translation": {
+						"Text": "Recolor uses the two RGB masks and Color0-6 as a native region-color approximation. Source Roughness0-6 and dielectric-mask alpha behavior are not yet reproduced."
+					},
+					"Key": "ApproximateRecolorRegions"
+				},
+				{
+					"Source": {
 						"Text": "Reload Catalog and Thumbnails"
 					},
 					"Translation": {
@@ -3049,10 +3427,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Render missing thumbnails"
+						"Text": "Render Missing Thumbnails"
 					},
 					"Translation": {
-						"Text": "Render missing thumbnails"
+						"Text": "Render Missing Thumbnails"
 					},
 					"Key": "CreatorRenderMissing"
 				},
@@ -3085,12 +3463,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Required source file found"
+						"Text": "Required"
 					},
 					"Translation": {
-						"Text": "Required source file found"
+						"Text": "Required"
 					},
-					"Key": "RequiredSourceFileFound"
+					"Key": "TaskDependencyRequired"
 				},
 				{
 					"Source": {
@@ -3211,30 +3589,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Reused an existing material and its references without analyzing dependencies"
+						"Text": "Resource references"
 					},
 					"Translation": {
-						"Text": "Reused an existing material and its references without analyzing dependencies"
+						"Text": "Resource references"
 					},
-					"Key": "ReusedAnExistingMaterialAndItsReferencesWithoutAnalyzing"
-				},
-				{
-					"Source": {
-						"Text": "Reused an existing material instance and its references without checking source content"
-					},
-					"Translation": {
-						"Text": "Reused an existing material instance and its references without checking source content"
-					},
-					"Key": "ReusedAnExistingMaterialInstanceAndItsReferencesWithout"
-				},
-				{
-					"Source": {
-						"Text": "Reused an existing texture without checking its source content"
-					},
-					"Translation": {
-						"Text": "Reused an existing texture without checking its source content"
-					},
-					"Key": "ReusedAnExistingTextureWithoutCheckingItsSourceContent"
+					"Key": "ExtractKindReferences"
 				},
 				{
 					"Source": {
@@ -3247,21 +3607,39 @@
 				},
 				{
 					"Source": {
-						"Text": "Review the base appearance in the UE material editor"
-					},
-					"Translation": {
-						"Text": "Review the base appearance in the UE material editor"
-					},
-					"Key": "ReviewTheBaseAppearanceInTheUEMaterialEditor"
-				},
-				{
-					"Source": {
 						"Text": "Review the changes and retry the import"
 					},
 					"Translation": {
 						"Text": "Review the changes and retry the import"
 					},
 					"Key": "ReviewTheChangesAndRetryTheImport"
+				},
+				{
+					"Source": {
+						"Text": "Review the imported appearance in the Material Editor."
+					},
+					"Translation": {
+						"Text": "Review the imported appearance in the Material Editor."
+					},
+					"Key": "ReviewImportedAppearance"
+				},
+				{
+					"Source": {
+						"Text": "Review the source and target skeletons. Automatic retargeting is not applied."
+					},
+					"Translation": {
+						"Text": "Review the source and target skeletons. Automatic retargeting is not applied."
+					},
+					"Key": "ReviewAnimationSkeletonBinding"
+				},
+				{
+					"Source": {
+						"Text": "Review the unsupported motion. Other supported motions can still be imported."
+					},
+					"Translation": {
+						"Text": "Review the unsupported motion. Other supported motions can still be imported."
+					},
+					"Key": "ReviewUnsupportedMotion"
 				},
 				{
 					"Source": {
@@ -3463,6 +3841,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select a target Skeleton before importing animations"
+					},
+					"Translation": {
+						"Text": "Select a target Skeleton before importing animations"
+					},
+					"Key": "AnimationSelectSkeleton"
+				},
+				{
+					"Source": {
 						"Text": "Select a writable folder under /Game"
 					},
 					"Translation": {
@@ -3562,6 +3949,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select the Extracted Root Folder Containing Natives"
+					},
+					"Translation": {
+						"Text": "Select the Extracted Root Folder Containing Natives"
+					},
+					"Key": "SelectTheExtractedRootFolderContainingNatives"
+				},
+				{
+					"Source": {
 						"Text": "Select the associated MESH"
 					},
 					"Translation": {
@@ -3571,12 +3967,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Select the extracted root folder containing natives"
+						"Text": "Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."
 					},
 					"Translation": {
-						"Text": "Select the extracted root folder containing natives"
+						"Text": "Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."
 					},
-					"Key": "SelectTheExtractedRootFolderContainingNatives"
+					"Key": "AnimationSkeletonHelp"
 				},
 				{
 					"Source": {
@@ -3586,6 +3982,15 @@
 						"Text": "Select the game executable"
 					},
 					"Key": "SelectGameExecutable"
+				},
+				{
+					"Source": {
+						"Text": "Select the imported character's Skeleton in Animation Import Options."
+					},
+					"Translation": {
+						"Text": "Select the imported character's Skeleton in Animation Import Options."
+					},
+					"Key": "ChooseCharacterSkeleton"
 				},
 				{
 					"Source": {
@@ -3670,12 +4075,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Showing the first 100 dependency records. Choose Open Report to view all records."
+					},
+					"Translation": {
+						"Text": "Showing the first 100 dependency records. Choose Open Report to view all records."
+					},
+					"Key": "ExtractDependencyMore"
+				},
+				{
+					"Source": {
 						"Text": "Skeletal mesh placed"
 					},
 					"Translation": {
 						"Text": "Skeletal mesh placed"
 					},
 					"Key": "SkeletalMeshPlaced"
+				},
+				{
+					"Source": {
+						"Text": "Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced."
+					},
+					"Translation": {
+						"Text": "Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced."
+					},
+					"Key": "UnverifiedSkinCustomization"
 				},
 				{
 					"Source": {
@@ -3814,12 +4237,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Source file found."
+					},
+					"Translation": {
+						"Text": "Source file found."
+					},
+					"Key": "SourceFileFound"
+				},
+				{
+					"Source": {
 						"Text": "Source file missing"
 					},
 					"Translation": {
 						"Text": "Source file missing"
 					},
 					"Key": "SourceFileMissing"
+				},
+				{
+					"Source": {
+						"Text": "Source file not found."
+					},
+					"Translation": {
+						"Text": "Source file not found."
+					},
+					"Key": "SourceFileNotFound"
 				},
 				{
 					"Source": {
@@ -3895,12 +4336,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Streaming and base texture dimensions or formats do not match"
+						"Text": "Streaming"
 					},
 					"Translation": {
-						"Text": "Streaming and base texture dimensions or formats do not match"
+						"Text": "Streaming"
 					},
-					"Key": "StreamingAndBaseTextureDimensionsOrFormatsDoNot"
+					"Key": "ExtractKindStreaming"
 				},
 				{
 					"Source": {
@@ -3910,6 +4351,15 @@
 						"Text": "Street Fighter 6"
 					},
 					"Key": "CreatorGameSF6"
+				},
+				{
+					"Source": {
+						"Text": "Supplemental catalog ignored: "
+					},
+					"Translation": {
+						"Text": "Supplemental catalog ignored: "
+					},
+					"Key": "ExtractCatalogIgnored"
 				},
 				{
 					"Source": {
@@ -3940,12 +4390,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Tags (comma separated)"
+						"Text": "Tags (comma-separated)"
 					},
 					"Translation": {
-						"Text": "Tags (comma separated)"
+						"Text": "Tags (comma-separated)"
 					},
 					"Key": "LibraryEditorTags"
+				},
+				{
+					"Source": {
+						"Text": "Target Skeleton omits {0} source bones in complete branches; skipped {1} animation tracks"
+					},
+					"Translation": {
+						"Text": "Target Skeleton omits {0} source bones in complete branches; skipped {1} animation tracks"
+					},
+					"Key": "AnimationOmittedBranches"
 				},
 				{
 					"Source": {
@@ -3958,6 +4417,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Texture"
+					},
+					"Translation": {
+						"Text": "Texture"
+					},
+					"Key": "ExtractKindTexture"
+				},
+				{
+					"Source": {
 						"Text": "The UE main asset type does not match the import record"
 					},
 					"Translation": {
@@ -3967,12 +4435,12 @@
 				},
 				{
 					"Source": {
-						"Text": "The base layer specifies UV1, but the mesh only has UV0; the approximation uses UV0"
+						"Text": "The animation source changed after preparation."
 					},
 					"Translation": {
-						"Text": "The base layer specifies UV1, but the mesh only has UV0; the approximation uses UV0"
+						"Text": "The animation source changed after preparation."
 					},
-					"Key": "TheBaseLayerSpecifiesUV1ButTheMeshOnly"
+					"Key": "AnimationSourceChanged"
 				},
 				{
 					"Source": {
@@ -3982,24 +4450,6 @@
 						"Text": "The editor did not return a rendered thumbnail"
 					},
 					"Key": "CreatorEmptyRender"
-				},
-				{
-					"Source": {
-						"Text": "The first pass does not preserve every game mip"
-					},
-					"Translation": {
-						"Text": "The first pass does not preserve every game mip"
-					},
-					"Key": "TheFirstPassDoesNotPreserveEveryGameMip"
-				},
-				{
-					"Source": {
-						"Text": "The first pass only supports validated DD2 MESH240423143 / MDF40 / TEX760230703"
-					},
-					"Translation": {
-						"Text": "The first pass only supports validated DD2 MESH240423143 / MDF40 / TEX760230703"
-					},
-					"Key": "TheFirstPassOnlySupportsValidatedDD2MESH240423143MDF40"
 				},
 				{
 					"Source": {
@@ -4018,15 +4468,6 @@
 						"Text": "The library package changed. Its current catalog is loaded without old edits. Previous edits are preserved at: {0}"
 					},
 					"Key": "WorkspaceSourceChanged"
-				},
-				{
-					"Source": {
-						"Text": "The masked material has no recognized alpha channel"
-					},
-					"Translation": {
-						"Text": "The masked material has no recognized alpha channel"
-					},
-					"Key": "TheMaskedMaterialHasNoRecognizedAlphaChannel"
 				},
 				{
 					"Source": {
@@ -4057,12 +4498,12 @@
 				},
 				{
 					"Source": {
-						"Text": "The same texture is used for both color and linear data"
+						"Text": "The second layer has neither the selected vertex-color mask nor a supported LDOA texture. Layer blending is disabled."
 					},
 					"Translation": {
-						"Text": "The same texture is used for both color and linear data"
+						"Text": "The second layer has neither the selected vertex-color mask nor a supported LDOA texture. Layer blending is disabled."
 					},
-					"Key": "TheSameTextureIsUsedForBothColorAnd"
+					"Key": "MissingLayerBlendInput"
 				},
 				{
 					"Source": {
@@ -4084,6 +4525,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The streaming texture does not match the base texture. The base texture will be used."
+					},
+					"Translation": {
+						"Text": "The streaming texture does not match the base texture. The base texture will be used."
+					},
+					"Key": "StreamingMismatchUseBase"
+				},
+				{
+					"Source": {
 						"Text": "The target file is read-only"
 					},
 					"Translation": {
@@ -4102,12 +4552,48 @@
 				},
 				{
 					"Source": {
+						"Text": "The {0} input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+					},
+					"Translation": {
+						"Text": "The {0} input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+					},
+					"Key": "MissingExtraSurfaceInput"
+				},
+				{
+					"Source": {
 						"Text": "This favorite folder is no longer in the library; remove it from Favorites"
 					},
 					"Translation": {
 						"Text": "This favorite folder is no longer in the library; remove it from Favorites"
 					},
 					"Key": "ThisFavoriteFolderIsNoLongerInTheLibrary"
+				},
+				{
+					"Source": {
+						"Text": "This material effect is not reproduced: {0}"
+					},
+					"Translation": {
+						"Text": "This material effect is not reproduced: {0}"
+					},
+					"Key": "AdditionalMaterialEffect"
+				},
+				{
+					"Source": {
+						"Text": "This material requests a second UV channel, but the mesh has only one. The first UV channel will be used."
+					},
+					"Translation": {
+						"Text": "This material requests a second UV channel, but the mesh has only one. The first UV channel will be used."
+					},
+					"Key": "MissingSurfaceSecondaryUV"
+				},
+				{
+					"Source": {
+						"Text": "This motion list contains no supported skeletal animation clips to import."
+					},
+					"Translation": {
+						"Text": "This motion list contains no supported skeletal animation clips to import."
+					},
+					"Key": "NoSupportedAnimationClips"
 				},
 				{
 					"Source": {
@@ -4237,6 +4723,15 @@
 				},
 				{
 					"Source": {
+						"Text": "UE rejected animation keys for bone '{0}'"
+					},
+					"Translation": {
+						"Text": "UE rejected animation keys for bone '{0}'"
+					},
+					"Key": "AnimationKeysRejected"
+				},
+				{
+					"Source": {
 						"Text": "Unknown"
 					},
 					"Translation": {
@@ -4252,15 +4747,6 @@
 						"Text": "Unpack"
 					},
 					"Key": "Unpack"
-				},
-				{
-					"Source": {
-						"Text": "Unsupported base shading semantics: {0}"
-					},
-					"Translation": {
-						"Text": "Unsupported base shading semantics: {0}"
-					},
-					"Key": "UnsupportedBaseShadingSemantics"
 				},
 				{
 					"Source": {
@@ -4336,12 +4822,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Using the highest complete mip; UE generates the remaining mips"
+						"Text": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
 					},
 					"Translation": {
-						"Text": "Using the highest complete mip; UE generates the remaining mips"
+						"Text": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
 					},
-					"Key": "UsingTheHighestCompleteMipUEGeneratesTheRemaining"
+					"Key": "ApproximateVFXSurface"
 				},
 				{
 					"Source": {
@@ -4390,6 +4876,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Validation Log"
+					},
+					"Translation": {
+						"Text": "Validation Log"
+					},
+					"Key": "ValidationLog"
+				},
+				{
+					"Source": {
 						"Text": "Validation blocked"
 					},
 					"Translation": {
@@ -4405,6 +4900,15 @@
 						"Text": "Validation has warnings"
 					},
 					"Key": "ValidationHasWarnings"
+				},
+				{
+					"Source": {
+						"Text": "Validation is currently supported for Dragon's Dogma 2 assets."
+					},
+					"Translation": {
+						"Text": "Validation is currently supported for Dragon's Dogma 2 assets."
+					},
+					"Key": "SupportedGameValidation"
 				},
 				{
 					"Source": {
@@ -4507,6 +5011,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Warnings"
+					},
+					"Translation": {
+						"Text": "Warnings"
+					},
+					"Key": "TaskWarnings"
+				},
+				{
+					"Source": {
+						"Text": "Water retains source base color and opacity. Depth-color textures, normal sequences, foam, flow and runtime ripple textures are not reproduced; source depth units are unverified."
+					},
+					"Translation": {
+						"Text": "Water retains source base color and opacity. Depth-color textures, normal sequences, foam, flow and runtime ripple textures are not reproduced; source depth units are unverified."
+					},
+					"Key": "UnverifiedWaterDynamics"
+				},
+				{
+					"Source": {
 						"Text": "Wrong type"
 					},
 					"Translation": {
@@ -4522,6 +5044,15 @@
 						"Text": "X Large"
 					},
 					"Key": "XLarge"
+				},
+				{
+					"Source": {
+						"Text": "Zero-duration source pose is represented by one constant UE frame interval"
+					},
+					"Translation": {
+						"Text": "Zero-duration source pose is represented by one constant UE frame interval"
+					},
+					"Key": "AnimationConstantPoseDuration"
 				},
 				{
 					"Source": {
@@ -4561,6 +5092,24 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} / {1}"
+					},
+					"Translation": {
+						"Text": "{0} / {1}"
+					},
+					"Key": "TaskFraction"
+				},
+				{
+					"Source": {
+						"Text": "{0} = {1} is not a UV0/UV1 selection. V3 uses UV0; the original value is retained in source metadata."
+					},
+					"Translation": {
+						"Text": "{0} = {1} is not a UV0/UV1 selection. V3 uses UV0; the original value is retained in source metadata."
+					},
+					"Key": "UnsupportedSurfaceUVSelection"
+				},
+				{
+					"Source": {
 						"Text": "{0} RE assets"
 					},
 					"Translation": {
@@ -4594,15 +5143,6 @@
 						"Text": "{0} indexed entries / {1} browsable entries / {2} existing thumbnails\nVersions: {3}\nNative platforms: {4} | Languages: {5}\nIgnored files: {6} | Duplicate paths: {7}"
 					},
 					"Key": "CreatorPreviewSummary"
-				},
-				{
-					"Source": {
-						"Text": "{0} is missing BaseDielectricMap or a supported normal slot"
-					},
-					"Translation": {
-						"Text": "{0} is missing BaseDielectricMap or a supported normal slot"
-					},
-					"Key": "IsMissingBaseDielectricMapOrASupportedNormalSlot"
 				},
 				{
 					"Source": {
@@ -4660,12 +5200,30 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} · {1}"
+					},
+					"Translation": {
+						"Text": "{0} · {1}"
+					},
+					"Key": "TaskHeader"
+				},
+				{
+					"Source": {
 						"Text": "{0} · {1} browsable entries · loaded in {2} s{3}"
 					},
 					"Translation": {
 						"Text": "{0} · {1} browsable entries · loaded in {2} s{3}"
 					},
 					"Key": "LibraryLoadSummary"
+				},
+				{
+					"Source": {
+						"Text": "{0} · {1} · {2}\n  {3}\n"
+					},
+					"Translation": {
+						"Text": "{0} · {1} · {2}\n  {3}\n"
+					},
+					"Key": "TaskDependencyLine"
 				},
 				{
 					"Source": {
@@ -4678,6 +5236,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} → {1} · {2}"
+					},
+					"Translation": {
+						"Text": "{0} → {1} · {2}"
+					},
+					"Key": "TaskImportTarget"
+				},
+				{
+					"Source": {
 						"Text": "{0}:"
 					},
 					"Translation": {
@@ -4687,12 +5254,12 @@
 				},
 				{
 					"Source": {
-						"Text": "{0}: not reproduced in the first pass: {1}"
+						"Text": "{0}: assets / total assets in this task"
 					},
 					"Translation": {
-						"Text": "{0}: not reproduced in the first pass: {1}"
+						"Text": "{0}: assets / total assets in this task"
 					},
-					"Key": "NotReproducedInTheFirstPass"
+					"Key": "TaskCountHelp"
 				},
 				{
 					"Source": {

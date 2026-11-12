@@ -1,0 +1,226 @@
+#include "Import/REAnimationBuilder.h"
+#include "Import/RECoordinates.h"
+#include "Formats/REMotlistReader.h"
+#include "Animation/AnimSequence.h"
+#include "Animation/AnimData/IAnimationDataController.h"
+#include "Animation/Skeleton.h"
+#include "EditorFramework/AssetImportData.h"
+
+namespace
+{
+FTransform ConvertLocal(const FVector3f& Translation, const FQuat4f& Rotation, const FVector3f& Scale)
+{
+	// The RECoordinates basis is a proper rotation (determinant +1), so it also
+	// transforms a quaternion's vector part. Keeping TRS separate preserves zero scales.
+	const FVector3f Axis = RE2UE::ConvertDirectionToUE(FVector3f(Rotation.X, Rotation.Y, Rotation.Z));
+	return FTransform(FQuat(Axis.X, Axis.Y, Axis.Z, Rotation.W),
+	    FVector(RE2UE::ConvertPositionToUE(Translation)), FVector(Scale.X, Scale.Z, Scale.Y));
+}
+
+bool MapSkeleton(const FREMotionClip& Clip, const USkeleton* Skeleton,
+    TArray<int32>& TargetBones, FString& Error, TArray<FString>& Warnings)
+{
+	if (!Skeleton)
+	{
+		Error = NSLOCTEXT("RE2UE", "AnimationSelectSkeleton", "Select a target Skeleton before importing animations").ToString();
+		return false;
+	}
+	const FReferenceSkeleton& Ref = Skeleton->GetReferenceSkeleton();
+	TargetBones.Init(INDEX_NONE, Clip.Bones.Num());
+	int32 OmittedBones = 0;
+	for (int32 I = 0; I < Clip.Bones.Num(); ++I)
+	{
+		const FREMotionBone& Bone = Clip.Bones[I];
+		const int32 Target = Ref.FindRawBoneIndex(FName(Bone.Name));
+		if (Target != INDEX_NONE)
+		{
+			// Track hashes have already been resolved against the original source bone table.
+			// FName lookup alone is insufficient: it is case-insensitive.
+			if (!Bone.Name.Equals(Ref.GetBoneName(Target).ToString(), ESearchCase::CaseSensitive))
+			{
+				Error = FText::Format(NSLOCTEXT("RE2UE", "AnimationBoneCaseMismatch",
+				    "Bone '{0}' differs in case from target bone '{1}'; exact source names are required"),
+				    FText::FromString(Bone.Name), FText::FromName(Ref.GetBoneName(Target))).ToString();
+				return false;
+			}
+			TargetBones[I] = Target;
+		}
+		else
+		{
+			++OmittedBones;
+		}
+	}
+	for (int32 I = 0; I < Clip.Bones.Num(); ++I)
+	{
+		const int32 Target = TargetBones[I];
+		if (Target == INDEX_NONE)
+		{
+			continue;
+		}
+		const FREMotionBone& Bone = Clip.Bones[I];
+		const int32 Parent = Bone.ParentIndex == INDEX_NONE ? INDEX_NONE : TargetBones[Bone.ParentIndex];
+		if ((Bone.ParentIndex != INDEX_NONE && Parent == INDEX_NONE) || Ref.GetRawParentIndex(Target) != Parent)
+		{
+			Error = FText::Format(NSLOCTEXT("RE2UE", "AnimationBoneParentMismatch",
+			    "Bone '{0}' has a different or missing parent in the target Skeleton"), FText::FromString(Bone.Name)).ToString();
+			return false;
+		}
+		// MOT bone-table transforms describe the action's default pose, not the mesh
+		// neutral pose. Every matched source bone is written, including constant ones.
+		if (Skeleton->GetBoneTranslationRetargetingMode(Target) != EBoneTranslationRetargetingMode::Animation)
+		{
+			Error = FText::Format(NSLOCTEXT("RE2UE", "AnimationRetargetModeMismatch",
+			    "Bone '{0}' uses a translation retargeting mode other than Animation; importing without changing the Skeleton cannot guarantee source motion"),
+			    FText::FromString(Bone.Name)).ToString();
+			return false;
+		}
+	}
+	if (OmittedBones == Clip.Bones.Num())
+	{
+		Error = NSLOCTEXT("RE2UE", "AnimationNoMappedBones", "No source animation bones map to the selected Skeleton").ToString();
+		return false;
+	}
+	if (OmittedBones > 0)
+	{
+		int32 OmittedTracks = 0;
+		for (const FREMotionTrack& Track : Clip.Tracks)
+		{
+			OmittedTracks += TargetBones[Track.BoneIndex] == INDEX_NONE ? 1 : 0;
+		}
+		Warnings.Add(FText::Format(NSLOCTEXT("RE2UE", "AnimationOmittedBranches",
+		    "Target Skeleton omits {0} source bones in complete branches; skipped {1} animation tracks"),
+		    FText::AsNumber(OmittedBones), FText::AsNumber(OmittedTracks)).ToString());
+	}
+	if (Clip.EndFrame == 0)
+	{
+		Warnings.Add(NSLOCTEXT("RE2UE", "AnimationConstantPoseDuration",
+		    "Zero-duration source pose is represented by one constant UE frame interval").ToString());
+	}
+	else if (Clip.EndFrame != FMath::FloorToFloat(Clip.EndFrame))
+	{
+		Warnings.Add(FText::Format(NSLOCTEXT("RE2UE", "AnimationFractionalDuration",
+		    "Fractional end frame {0} is rounded up to {1}; the last source pose is stored at the final UE key, extending duration by less than one source frame"),
+		    FText::FromString(FString::Printf(TEXT("%.6f"), Clip.EndFrame)),
+		    FText::AsNumber(FMath::CeilToInt(Clip.EndFrame))).ToString());
+	}
+	return true;
+}
+
+FVector3f Sample(const TArray<FREMotionVectorKey>& Keys, float Frame, int32& Cursor, const FVector3f& DefaultValue)
+{
+	if (Keys.IsEmpty())
+	{
+		return DefaultValue;
+	}
+	while (Cursor + 1 < Keys.Num() && Keys[Cursor + 1].Frame <= Frame)
+	{
+		++Cursor;
+	}
+	if (Frame <= Keys[Cursor].Frame || Cursor + 1 == Keys.Num())
+	{
+		return Keys[Cursor].Value;
+	}
+	const auto& A = Keys[Cursor];
+	const auto& B = Keys[Cursor + 1];
+	return FMath::Lerp(A.Value, B.Value, (Frame - A.Frame) / (B.Frame - A.Frame));
+}
+
+FQuat4f Sample(const TArray<FREMotionRotationKey>& Keys, float Frame, int32& Cursor, const FQuat4f& DefaultValue)
+{
+	if (Keys.IsEmpty())
+	{
+		return DefaultValue;
+	}
+	while (Cursor + 1 < Keys.Num() && Keys[Cursor + 1].Frame <= Frame)
+	{
+		++Cursor;
+	}
+	if (Frame <= Keys[Cursor].Frame || Cursor + 1 == Keys.Num())
+	{
+		return Keys[Cursor].Value;
+	}
+	const auto& A = Keys[Cursor];
+	const auto& B = Keys[Cursor + 1];
+	return FQuat4f::Slerp(A.Value, B.Value, (Frame - A.Frame) / (B.Frame - A.Frame)).GetNormalized();
+}
+}
+
+bool RE2UE::CheckAnimationSkeleton(const FREMotionClip& Clip, const USkeleton* Skeleton,
+    FString& Error, TArray<FString>& Warnings)
+{
+	TArray<int32> TargetBones;
+	return MapSkeleton(Clip, Skeleton, TargetBones, Error, Warnings);
+}
+
+bool RE2UE::BuildAnimation(UAnimSequence* Asset, USkeleton* Skeleton, const FREMotionClip& Clip,
+    const FString& Source, FString& Error)
+{
+	TArray<int32> TargetBones;
+	TArray<FString> Warnings;
+	if (!MapSkeleton(Clip, Skeleton, TargetBones, Error, Warnings))
+	{
+		return false;
+	}
+	Asset->SetSkeleton(Skeleton);
+	IAnimationDataController& Controller = Asset->GetController();
+	Controller.InitializeModel();
+	// Use at least the one interval used by UE's own AnimSequence factory.
+	// Zero-duration source poses are duplicated; fractional endings reach the last pose
+	// at the next integer frame, with the duration difference reported during preflight.
+	const int32 NumFrames = FMath::Max(1, FMath::CeilToInt(Clip.EndFrame));
+	TArray<const FREMotionTrack*> TracksByBone;
+	TracksByBone.Init(nullptr, Clip.Bones.Num());
+	for (const FREMotionTrack& Track : Clip.Tracks)
+	{
+		TracksByBone[Track.BoneIndex] = &Track;
+	}
+	const FREMotionTrack ConstantTrack;
+	{
+		IAnimationDataController::FScopedBracket Bracket(Controller,
+		    NSLOCTEXT("RE2UE", "ImportMotion", "Import RE animation"), false);
+		Controller.RemoveAllBoneTracks(false);
+		Controller.SetFrameRate(FFrameRate(FMath::RoundToInt(Clip.FrameRate), 1), false);
+		Controller.SetNumberOfFrames(FFrameNumber(NumFrames), false);
+		for (int32 BoneIndex = 0; BoneIndex < Clip.Bones.Num(); ++BoneIndex)
+		{
+			if (TargetBones[BoneIndex] == INDEX_NONE)
+			{
+				continue;
+			}
+			const FREMotionBone& Bone = Clip.Bones[BoneIndex];
+			const FREMotionTrack& Track = TracksByBone[BoneIndex] ? *TracksByBone[BoneIndex] : ConstantTrack;
+			TArray<FVector3f> Positions, Scales;
+			TArray<FQuat4f> Rotations;
+			Positions.Reserve(NumFrames + 1);
+			Rotations.Reserve(NumFrames + 1);
+			Scales.Reserve(NumFrames + 1);
+			int32 PositionCursor = 0, RotationCursor = 0, ScaleCursor = 0;
+			for (int32 Key = 0; Key <= NumFrames; ++Key)
+			{
+				const float Frame = FMath::Min(static_cast<float>(Key), Clip.EndFrame);
+				const FTransform Local = ConvertLocal(
+				    Sample(Track.Translations, Frame, PositionCursor, Bone.Translation),
+				    Sample(Track.Rotations, Frame, RotationCursor, Bone.Rotation),
+				    Sample(Track.Scales, Frame, ScaleCursor, Bone.Scale));
+				Positions.Add(FVector3f(Local.GetTranslation()));
+				Rotations.Add(FQuat4f(Local.GetRotation()));
+				Scales.Add(FVector3f(Local.GetScale3D()));
+			}
+			const FName Name(Bone.Name);
+			if (!Controller.AddBoneCurve(Name, false) || !Controller.SetBoneTrackKeys(Name, Positions, Rotations, Scales, false))
+			{
+				Error = FText::Format(NSLOCTEXT("RE2UE", "AnimationKeysRejected",
+				    "UE rejected animation keys for bone '{0}'"), FText::FromString(Bone.Name)).ToString();
+				return false;
+			}
+		}
+		Controller.NotifyPopulated();
+	}
+	if (!Asset->AssetImportData)
+	{
+		Asset->AssetImportData = NewObject<UAssetImportData>(Asset);
+	}
+	Asset->AssetImportData->Update(Source);
+	Asset->MarkPackageDirty();
+	return true;
+}

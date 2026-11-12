@@ -105,7 +105,7 @@ void SRELibraryEditor::Construct(const FArguments& Args)
 				+ SHeaderRow::Column(TEXT("Path")).DefaultLabel(NSLOCTEXT("RE2UE", "LibraryEditorPath", "File / variant")).FillWidth(.4f)
 				+ SHeaderRow::Column(TEXT("Name")).DefaultLabel(NSLOCTEXT("RE2UE", "LibraryEditorName", "Display name")).FillWidth(.2f)
 				+ SHeaderRow::Column(TEXT("Category")).DefaultLabel(NSLOCTEXT("RE2UE", "LibraryEditorCategory", "Category / subcategory")).FillWidth(.2f)
-				+ SHeaderRow::Column(TEXT("Tags")).DefaultLabel(NSLOCTEXT("RE2UE", "LibraryEditorTags", "Tags (comma separated)")).FillWidth(.2f)
+				+ SHeaderRow::Column(TEXT("Tags")).DefaultLabel(NSLOCTEXT("RE2UE", "LibraryEditorTags", "Tags (comma-separated)")).FillWidth(.2f)
 			)
 		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(8)

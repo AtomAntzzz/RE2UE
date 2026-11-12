@@ -1,5 +1,6 @@
 #include "RE2UESubsystem.h"
 #include "REValidation.h"
+#include "REMaterialResolver.h"
 #include "Import/REAssetBuilder.h"
 #include "Async/Async.h"
 #include "Containers/Ticker.h"
@@ -49,11 +50,8 @@ static bool IsTargetDirectory(const FString& Path)
 
 static FString BindingSignature(const FRESourceBinding& B, const FREAssetLibrary& L)
 {
-	return B.LibraryId + TEXT("|") + B.Game + TEXT("|") + B.Platform + TEXT("|") + B.Root + TEXT("|") + L.Revision +
-	       TEXT("|") +
-	       FString::Printf(TEXT("%lld|%lld|parser1"),
-	           IFileManager::Get().FileSize(*L.PackagePath),
-	           IFileManager::Get().GetTimeStamp(*L.PackagePath).GetTicks());
+	return B.LibraryId + TEXT("|") + B.Game + TEXT("|") + B.Platform + TEXT("|") + B.Root + TEXT("|") + L.Revision + TEXT("|") +
+	       FString::Printf(TEXT("%lld|%lld|parser4"), IFileManager::Get().FileSize(*L.PackagePath), IFileManager::Get().GetTimeStamp(*L.PackagePath).GetTicks());
 }
 
 struct FREJob
@@ -106,8 +104,7 @@ void URE2UESubsystem::Initialize(FSubsystemCollectionBase& C)
 		GConfig->Add(Path, File);
 		IFileManager::Get().MakeDirectory(*FPaths::GetPath(Path), true);
 	}
-	Service->TickHandle =
-	    FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateUObject(this, &URE2UESubsystem::Tick));
+	Service->TickHandle = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateUObject(this, &URE2UESubsystem::Tick));
 	IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir() / TEXT("RE2UE/Tasks")), true);
 }
 
@@ -131,14 +128,10 @@ void URE2UESubsystem::Deinitialize()
 
 bool URE2UESubsystem::SetBinding(const FRESourceBinding& Binding, FString& Error)
 {
-	if (Binding.Id.IsEmpty() || Binding.Id.Contains(TEXT("|")) || Binding.Id.Contains(TEXT("[")) ||
-	    Binding.Id.Contains(TEXT("]")) || Binding.LibraryId.IsEmpty() || Binding.Game.IsEmpty() ||
-	    Binding.Platform.IsEmpty() || Binding.Root.IsEmpty() || FPaths::IsRelative(Binding.Root) ||
-	    !IsTargetDirectory(Binding.ImportRoot))
+	if (Binding.Id.IsEmpty() || Binding.Id.Contains(TEXT("|")) || Binding.Id.Contains(TEXT("[")) || Binding.Id.Contains(TEXT("]")) || Binding.LibraryId.IsEmpty() || Binding.Game.IsEmpty() ||
+	    Binding.Platform.IsEmpty() || Binding.Root.IsEmpty() || FPaths::IsRelative(Binding.Root) || !IsTargetDirectory(Binding.ImportRoot))
 	{
-		Error = NSLOCTEXT("RE2UE",
-		    "ProvideABindingIDLibraryGamePlatformAbsoluteExtracted",
-		    "Provide a binding ID, library, game, platform, absolute extracted folder and import root under /Game")
+		Error = NSLOCTEXT("RE2UE", "ProvideABindingIDLibraryGamePlatformAbsoluteExtracted", "Provide a binding ID, library, game, platform, absolute extracted folder and import root under /Game")
 		            .ToString();
 		return false;
 	}
@@ -165,13 +158,9 @@ bool URE2UESubsystem::SetBinding(const FRESourceBinding& Binding, FString& Error
 	IFileManager::Get().MakeDirectory(*FPaths::GetPath(MachineConfig()), true);
 	GConfig->SetString(*Binding.Id, TEXT("Binding"), *Json, MachineConfig());
 	GConfig->SetString(*Binding.Id, TEXT("ImportRoot"), *Binding.ImportRoot, ProjectConfig());
-	if (!GConfig->FindConfigFile(MachineConfig())->Write(MachineConfig()) ||
-	    !GConfig->FindConfigFile(ProjectConfig())->Write(ProjectConfig()))
+	if (!GConfig->FindConfigFile(MachineConfig())->Write(MachineConfig()) || !GConfig->FindConfigFile(ProjectConfig())->Write(ProjectConfig()))
 	{
-		Error = NSLOCTEXT("RE2UE",
-		    "CouldNotSaveTheBindingCheckConfigurationFolderPermissions",
-		    "Could not save the binding; check configuration folder permissions")
-		            .ToString();
+		Error = NSLOCTEXT("RE2UE", "CouldNotSaveTheBindingCheckConfigurationFolderPermissions", "Could not save the binding; check configuration folder permissions").ToString();
 		return false;
 	}
 	Error.Reset();
@@ -228,7 +217,8 @@ void URE2UESubsystem::InvalidateLibrary(const FString& LibraryId)
 		}
 	}
 	TArray<FString> Remove;
-	for (const auto& Section : *GConfig->FindConfigFile(ValidationConfig()))
+	FConfigFile* Validation = GConfig->FindConfigFile(ValidationConfig());
+	for (const auto& Section : *Validation)
 	{
 		for (const auto& Binding : Bindings)
 		{
@@ -241,9 +231,12 @@ void URE2UESubsystem::InvalidateLibrary(const FString& LibraryId)
 	}
 	for (const auto& Section : Remove)
 	{
-		GConfig->EmptySection(*Section, ValidationConfig());
+		// EmptySection flushes the whole file on each call. A library can have
+		// thousands of cached results; remove them in memory and save once.
+		Validation->Remove(Section);
 	}
-	GConfig->FindConfigFile(ValidationConfig())->Write(ValidationConfig());
+	Validation->Dirty = true;
+	Validation->Write(ValidationConfig());
 	OnResultsChanged.Broadcast();
 }
 
@@ -284,20 +277,15 @@ FString URE2UESubsystem::Start(const FREOperationRequest& Request, bool bImport)
 	};
 	if (Request.LibraryId.IsEmpty() || Request.BindingId.IsEmpty() || Request.AssetKeys.IsEmpty())
 	{
-		return Invalid(NSLOCTEXT(
-		    "RE2UE", "LibraryIdBindingIdAndAssetKeysAreRequired", "LibraryId, BindingId and AssetKeys are required")
-		        .ToString());
+		return Invalid(NSLOCTEXT("RE2UE", "LibraryIdBindingIdAndAssetKeysAreRequired", "LibraryId, BindingId and AssetKeys are required").ToString());
 	}
-	if (Request.LibraryId.Contains(TEXT("/")) || Request.LibraryId.Contains(TEXT("\\")) ||
-	    Request.LibraryId.Contains(TEXT("..")))
+	if (Request.LibraryId.Contains(TEXT("/")) || Request.LibraryId.Contains(TEXT("\\")) || Request.LibraryId.Contains(TEXT("..")))
 	{
 		return Invalid(NSLOCTEXT("RE2UE", "InvalidLibraryID", "Invalid library ID").ToString());
 	}
 	if (bImport && !IsTargetDirectory(Request.Mode == EREImportMode::Flat ? Request.FlatTarget : Request.ImportRoot))
 	{
-		return Invalid(NSLOCTEXT(
-		    "RE2UE", "AnExplicitImportTargetUnderGameIsRequired", "An explicit import target under /Game is required")
-		        .ToString());
+		return Invalid(NSLOCTEXT("RE2UE", "AnExplicitImportTargetUnderGameIsRequired", "An explicit import target under /Game is required").ToString());
 	}
 	if (bImport && Request.bPlace && Request.Placement.ContainsNaN())
 	{
@@ -309,8 +297,7 @@ FString URE2UESubsystem::Start(const FREOperationRequest& Request, bool bImport)
 	}
 	else
 	{
-		const FString Path = FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Libraries") /
-		                     (Request.LibraryId + TEXT(".reassetlib"));
+		const FString Path = FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Libraries") / (Request.LibraryId + TEXT(".reassetlib"));
 		Job->Library = MakeShared<FREAssetLibrary>();
 		Job->Library->Id = Request.LibraryId;
 		Job->Library->PackagePath = Path;
@@ -338,9 +325,7 @@ FString URE2UESubsystem::Start(const FREOperationRequest& Request, bool bImport)
 	{
 		if (!Job->Library->ByKey.Contains(Key) || Unique.Contains(Key))
 		{
-			return Invalid(
-			    NSLOCTEXT("RE2UE", "EntryKeyIsMissingOrDuplicated", "Entry key is missing or duplicated: ").ToString() +
-			    Key);
+			return Invalid(NSLOCTEXT("RE2UE", "EntryKeyIsMissingOrDuplicated", "Entry key is missing or duplicated: ").ToString() + Key);
 		}
 		Unique.Add(Key);
 		FREItemResult Item;
@@ -355,9 +340,7 @@ FString URE2UESubsystem::Start(const FREOperationRequest& Request, bool bImport)
 			Job->Level = Job->World->GetCurrentLevel();
 		}
 	}
-	Job->Result.Message =
-	    NSLOCTEXT("RE2UE", "Queued", "Queued: ").ToString() +
-	    (bImport ? (Request.Mode == EREImportMode::Flat ? Request.FlatTarget : Request.ImportRoot) : TEXT("Validate"));
+	Job->Result.Message = NSLOCTEXT("RE2UE", "Queued", "Queued: ").ToString() + (bImport ? (Request.Mode == EREImportMode::Flat ? Request.FlatTarget : Request.ImportRoot) : TEXT("Validate"));
 	Job->Result.Phase = NSLOCTEXT("RE2UE", "Queued2", "Queued").ToString();
 	Job->Result.Total = Request.AssetKeys.Num();
 	return Job->Result.Id;
@@ -365,12 +348,9 @@ FString URE2UESubsystem::Start(const FREOperationRequest& Request, bool bImport)
 
 FRETaskResult URE2UESubsystem::GetTask(const FString& Id) const
 {
-	for (const auto& Job : Service->Jobs)
+	if (const FRETaskResult* Result = FindTask(Id))
 	{
-		if (Job->Result.Id == Id)
-		{
-			return Job->Result;
-		}
+		return *Result;
 	}
 	FRETaskResult Out;
 	Out.Id = Id;
@@ -379,18 +359,26 @@ FRETaskResult URE2UESubsystem::GetTask(const FString& Id) const
 	return Out;
 }
 
+const FRETaskResult* URE2UESubsystem::FindTask(const FString& Id) const
+{
+	for (const auto& Job : Service->Jobs)
+	{
+		if (Job->Result.Id == Id)
+		{
+			return &Job->Result;
+		}
+	}
+	return nullptr;
+}
+
 bool URE2UESubsystem::CancelTask(const FString& Id)
 {
 	for (auto& Job : Service->Jobs)
 	{
-		if (Job->Result.Id == Id &&
-		    (Job->Result.State == ERETaskState::Preparing || Job->Result.State == ERETaskState::Running))
+		if (Job->Result.Id == Id && (Job->Result.State == ERETaskState::Preparing || Job->Result.State == ERETaskState::Running))
 		{
 			Job->bCancel = true;
-			Job->Result.Message = NSLOCTEXT("RE2UE",
-			    "CancellingMainAssetsAlreadyBeingSavedWillFinishFirst",
-			    "Cancelling; main assets already being saved will finish first")
-			                          .ToString();
+			Job->Result.Message = NSLOCTEXT("RE2UE", "CancellingMainAssetsAlreadyBeingSavedWillFinishFirst", "Cancelling; main assets already being saved will finish first").ToString();
 			return true;
 		}
 	}
@@ -414,8 +402,7 @@ FREItemResult URE2UESubsystem::GetEntryStatus(const FString& BindingId, const FS
 	}
 	const FString Section = CacheSection(BindingId, Key);
 	FString Signature, Json;
-	if (!GConfig->GetString(*Section, TEXT("Signature"), Signature, ValidationConfig()) ||
-	    Signature != BindingSignature(Binding, **Library))
+	if (!GConfig->GetString(*Section, TEXT("Signature"), Signature, ValidationConfig()) || Signature != BindingSignature(Binding, **Library))
 	{
 		return Result;
 	}
@@ -428,8 +415,7 @@ FREItemResult URE2UESubsystem::GetEntryStatus(const FString& BindingId, const FS
 		{
 			return Result;
 		}
-		if (IFileManager::Get().FileSize(*Path) != FCString::Atoi64(*SizeText) ||
-		    IFileManager::Get().GetTimeStamp(*Path).GetTicks() != FCString::Atoi64(*TicksText))
+		if (IFileManager::Get().FileSize(*Path) != FCString::Atoi64(*SizeText) || IFileManager::Get().GetTimeStamp(*Path).GetTicks() != FCString::Atoi64(*TicksText))
 		{
 			return Result;
 		}
@@ -472,9 +458,12 @@ TArray<FREImportMapping> URE2UESubsystem::GetMappingDetails(const FString& Key) 
 		}
 		GConfig->GetString(*Target, TEXT("ExpectedClass"), Mapping.ExpectedClass, MappingConfig());
 		GConfig->GetBool(*Target, TEXT("NeedsRecheck"), Mapping.bNeedsRecheck, MappingConfig());
+		if (Mapping.Source.SourcePath.Contains(TEXT(".mesh.")) || Mapping.Source.SourcePath.Contains(TEXT(".mdf2.")))
+		{
+			Mapping.bNeedsRecheck |= Mapping.Source.ImporterVersion != FREImportSource::CurrentImporterVersion;
+		}
 		FREItemResult Imported;
-		if (GConfig->GetString(*Target, TEXT("Result"), Json, MappingConfig()) &&
-		    FJsonObjectConverter::JsonObjectStringToUStruct(Json, &Imported))
+		if (GConfig->GetString(*Target, TEXT("Result"), Json, MappingConfig()) && FJsonObjectConverter::JsonObjectStringToUStruct(Json, &Imported))
 		{
 			for (const auto& Dependency : Imported.Assets)
 			{
@@ -483,8 +472,7 @@ TArray<FREImportMapping> URE2UESubsystem::GetMappingDetails(const FString& Key) 
 				Mapping.bNeedsRecheck |= bSuspect;
 			}
 		}
-		const FAssetData Asset =
-		    Registry.GetAssetByObjectPath(FSoftObjectPath(Target + TEXT(".") + FPackageName::GetShortName(Target)));
+		const FAssetData Asset = Registry.GetAssetByObjectPath(FSoftObjectPath(Target + TEXT(".") + FPackageName::GetShortName(Target)));
 		if (!Asset.IsValid())
 		{
 			Mapping.State = EREMappingState::Missing;
@@ -495,8 +483,7 @@ TArray<FREImportMapping> URE2UESubsystem::GetMappingDetails(const FString& Key) 
 		}
 		else
 		{
-			Mapping.State = Asset.AssetClassPath.ToString() == Mapping.ExpectedClass ? EREMappingState::Valid
-			                                                                         : EREMappingState::WrongType;
+			Mapping.State = Asset.AssetClassPath.ToString() == Mapping.ExpectedClass ? EREMappingState::Valid : EREMappingState::WrongType;
 		}
 		Mappings.Add(MoveTemp(Mapping));
 	}
@@ -510,21 +497,15 @@ static void AddMappingIssues(FREItemResult& Result, const TArray<FREImportMappin
 		FString Reason;
 		if (Mapping.State == EREMappingState::Missing)
 		{
-			Reason = NSLOCTEXT("RE2UE", "TheRecordedUEMainAssetIsMissing", "The recorded UE main asset is missing")
-			             .ToString();
+			Reason = NSLOCTEXT("RE2UE", "TheRecordedUEMainAssetIsMissing", "The recorded UE main asset is missing").ToString();
 		}
 		else if (Mapping.State == EREMappingState::WrongType)
 		{
-			Reason = NSLOCTEXT(
-			    "RE2UE", "TheUEMainAssetTypeDoesNotMatchThe", "The UE main asset type does not match the import record")
-			             .ToString();
+			Reason = NSLOCTEXT("RE2UE", "TheUEMainAssetTypeDoesNotMatchThe", "The UE main asset type does not match the import record").ToString();
 		}
 		if (Mapping.bNeedsRecheck)
 		{
-			Reason += NSLOCTEXT("RE2UE",
-			    "APreviousOverwriteDidNotFinishSuccessfullyReimportIs",
-			    "; a previous overwrite did not finish successfully; reimport is required")
-			              .ToString();
+			Reason += NSLOCTEXT("RE2UE", "APreviousOverwriteDidNotFinishSuccessfullyReimportIs", "; a previous overwrite did not finish successfully; reimport is required").ToString();
 		}
 		if (Reason.IsEmpty())
 		{
@@ -536,10 +517,7 @@ static void AddMappingIssues(FREItemResult& Result, const TArray<FREImportMappin
 		    TEXT("Mapping"),
 		    Mapping.Target,
 		    Reason,
-		    NSLOCTEXT("RE2UE",
-		        "ConfirmTheTargetAndReimportSourceValidationDoesNot",
-		        "Confirm the target and reimport; source validation does not clear incomplete overwrite warnings")
-		        .ToString(),
+		    NSLOCTEXT("RE2UE", "ConfirmTheTargetAndReimportSourceValidationDoesNot", "Confirm the target and reimport; source validation does not clear incomplete overwrite warnings").ToString(),
 		    false);
 		if (PreviousCheck == ERECheckState::Unchecked || PreviousCheck == ERECheckState::Unsupported)
 		{
@@ -567,8 +545,7 @@ bool URE2UESubsystem::Tick(float)
 	{
 		Job->Result.State = bCancelled ? ERETaskState::Cancelled : ERETaskState::Completed;
 		Job->Result.Progress = 1;
-		Job->Result.Phase = bCancelled ? NSLOCTEXT("RE2UE", "Cancelled", "Cancelled").ToString()
-		                               : NSLOCTEXT("RE2UE", "Completed", "Completed").ToString();
+		Job->Result.Phase = bCancelled ? NSLOCTEXT("RE2UE", "Cancelled", "Cancelled").ToString() : NSLOCTEXT("RE2UE", "Completed", "Completed").ToString();
 		Job->Result.Current = Job->Next;
 		int32 Imported = 0, Skipped = 0, Failed = 0, Validated = 0, Cancelled = 0;
 		for (auto& Item : Job->Result.Items)
@@ -583,29 +560,18 @@ bool URE2UESubsystem::Tick(float)
 			Validated += Item.Outcome == EREItemOutcome::Validated;
 			Cancelled += Item.Outcome == EREItemOutcome::Cancelled;
 		}
-		Job->Result.Message = FText::Format(
-		    NSLOCTEXT(
-		        "RE2UE", "TaskCountSummary", "Imported {0} · Validated {1} · Skipped {2} · Failed {3} · Cancelled {4}"),
-		    Imported,
-		    Validated,
-		    Skipped,
-		    Failed,
-		    Cancelled)
-		                          .ToString();
-		if (!GConfig->FindConfigFile(ValidationConfig())->Write(ValidationConfig()) ||
-		    !GConfig->FindConfigFile(MappingConfig())->Write(MappingConfig()))
+		Job->Result.Message =
+		    FText::Format(NSLOCTEXT("RE2UE", "TaskCountSummary", "Imported {0} · Validated {1} · Skipped {2} · Failed {3} · Cancelled {4}"), Imported, Validated, Skipped, Failed, Cancelled)
+		        .ToString();
+		if (!GConfig->FindConfigFile(ValidationConfig())->Write(ValidationConfig()) || !GConfig->FindConfigFile(MappingConfig())->Write(MappingConfig()))
 		{
-			Job->Result.Message += NSLOCTEXT(
-			    "RE2UE", "FailedToSaveValidationOrMappingRecords", "; failed to save validation or mapping records")
-			                           .ToString();
+			Job->Result.Message += NSLOCTEXT("RE2UE", "FailedToSaveValidationOrMappingRecords", "; failed to save validation or mapping records").ToString();
 		}
 		FString Json;
 		FJsonObjectConverter::UStructToJsonObjectString(Job->Result, Json);
-		if (!FFileHelper::SaveStringToFile(
-		        Json, *(FPaths::ProjectSavedDir() / TEXT("RE2UE/Tasks") / (Job->Result.Id + TEXT(".json")))))
+		if (!FFileHelper::SaveStringToFile(Json, *(FPaths::ProjectSavedDir() / TEXT("RE2UE/Tasks") / (Job->Result.Id + TEXT(".json")))))
 		{
-			Job->Result.Message +=
-			    NSLOCTEXT("RE2UE", "FailedToSaveTheTaskReport", "; failed to save the task report").ToString();
+			Job->Result.Message += NSLOCTEXT("RE2UE", "FailedToSaveTheTaskReport", "; failed to save the task report").ToString();
 		}
 		Job->Prepared.Reset();
 		OnResultsChanged.Broadcast();
@@ -618,9 +584,7 @@ bool URE2UESubsystem::Tick(float)
 			return true;
 		}
 		Job->bStarted = true;
-		Job->Result.Phase =
-		    NSLOCTEXT("RE2UE", "PreparingReadingAndParsingSources", "Preparing: reading and parsing sources")
-		        .ToString();
+		Job->Result.Phase = NSLOCTEXT("RE2UE", "PreparingReadingAndParsingSources", "Preparing: reading and parsing sources").ToString();
 		TArray<FREPreparedAsset> Seeds;
 		Seeds.SetNum(Job->Request.AssetKeys.Num());
 		RE2UE::FREPrepareReuse Reuse;
@@ -629,10 +593,7 @@ bool URE2UESubsystem::Tick(float)
 		{
 			TArray<FAssetData> Assets;
 			auto& Registry = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get();
-			Registry.GetAssetsByPath(
-			    FName(Job->Request.Mode == EREImportMode::Flat ? Job->Request.FlatTarget : Job->Request.ImportRoot),
-			    Assets,
-			    true);
+			Registry.GetAssetsByPath(FName(Job->Request.Mode == EREImportMode::Flat ? Job->Request.FlatTarget : Job->Request.ImportRoot), Assets, true);
 			for (const auto& Asset : Assets)
 			{
 				if (Asset.AssetClassPath == UTexture2D::StaticClass()->GetClassPathName())
@@ -654,28 +615,44 @@ bool URE2UESubsystem::Tick(float)
 			{
 				auto Cached = GetEntryStatus(Job->Binding.Id, Entry.Key);
 				if (Cached.Check != ERECheckState::Unchecked && !Cached.Issues.ContainsByPredicate([](const auto& Issue)
-				{ return Issue.Code == TEXT("KeptDependency"); }))
+				{
+					return Issue.Code == TEXT("KeptDependency") || Issue.Code == TEXT("MissingMaterial") || Issue.Code == TEXT("SharedMaterialFile") || Issue.Code == TEXT("RelatedMaterialFile") ||
+					       Issue.Code == TEXT("InvalidMdf");
+				}))
 				{
 					Seed.Result = Cached;
 					continue;
 				}
 			}
-			if (Job->bImport && !Job->Request.bReplaceExisting &&
-			    (Entry.Type == TEXT("mesh") || Entry.Type == TEXT("tex")))
+			if (Job->bImport && !Job->Request.bReplaceExisting && Entry.Type == TEXT("tex"))
+			{
+				const FString ColorTarget = RE2UE::TextureTargetPackage(Job->Request, Entry.Path, true);
+				const FString LinearTarget = RE2UE::TextureTargetPackage(Job->Request, Entry.Path, false);
+				UObject* Color = RE2UE::ExistingAsset(ColorTarget);
+				UObject* Linear = RE2UE::ExistingAsset(LinearTarget);
+				// Preserve the existing keep-without-reading-source contract when there
+				// is one texture. With both usages present, Prepare reads the header.
+				UObject* OnlyTexture = Color && !Linear ? Color : (Linear && !Color ? Linear : nullptr);
+				if (OnlyTexture && OnlyTexture->GetClass() == UTexture2D::StaticClass())
+				{
+					Seed.Result.MainAsset = Color ? ColorTarget : LinearTarget;
+					Seed.Result.Outcome = EREItemOutcome::Skipped;
+					RE2UE::Issue(Seed.Result,
+					    TEXT("KeptExisting"),
+					    TEXT("Import"),
+					    Seed.Result.MainAsset,
+					    NSLOCTEXT("RE2UE", "KeptTheExistingMainAssetWithoutReadingSourcesOr", "Kept the existing main asset without reading sources or dependencies").ToString(),
+					    NSLOCTEXT("RE2UE", "EnableOverrideToUpdateExistingAssets", "Enable Override to update existing assets").ToString(),
+					    false);
+					Seed.Result.Check = ERECheckState::Unchecked;
+					continue;
+				}
+			}
+			if (Job->bImport && !Job->Request.bReplaceExisting && Entry.Type == TEXT("mesh"))
 			{
 				TArray<TPair<FString, UClass*>> Candidates;
-				if (Entry.Type == TEXT("tex"))
-				{
-					Candidates.Emplace(
-					    RE2UE::TargetPackage(Job->Request, Entry.Path, TEXT("T_")), UTexture2D::StaticClass());
-				}
-				else
-				{
-					Candidates.Emplace(
-					    RE2UE::TargetPackage(Job->Request, Entry.Path, TEXT("SM_")), UStaticMesh::StaticClass());
-					Candidates.Emplace(
-					    RE2UE::TargetPackage(Job->Request, Entry.Path, TEXT("SK_")), USkeletalMesh::StaticClass());
-				}
+				Candidates.Emplace(RE2UE::TargetPackage(Job->Request, Entry.Path, TEXT("SM_")), UStaticMesh::StaticClass());
+				Candidates.Emplace(RE2UE::TargetPackage(Job->Request, Entry.Path, TEXT("SK_")), USkeletalMesh::StaticClass());
 				int32 Matches = 0;
 				for (const auto& Candidate : Candidates)
 				{
@@ -688,10 +665,7 @@ bool URE2UESubsystem::Tick(float)
 							    TEXT("TypeConflict"),
 							    TEXT("Preflight"),
 							    Candidate.Key,
-							    NSLOCTEXT("RE2UE",
-							        "ADifferentAssetTypeAlreadyExistsAtTheTarget",
-							        "A different asset type already exists at the target")
-							        .ToString(),
+							    NSLOCTEXT("RE2UE", "ADifferentAssetTypeAlreadyExistsAtTheTarget", "A different asset type already exists at the target").ToString(),
 							    NSLOCTEXT("RE2UE", "SelectAnotherFolder", "Select another folder").ToString());
 						}
 						else
@@ -707,14 +681,8 @@ bool URE2UESubsystem::Tick(float)
 					    TEXT("AmbiguousTarget"),
 					    TEXT("Preflight"),
 					    Entry.Path,
-					    NSLOCTEXT("RE2UE",
-					        "BothStaticAndSkeletalMainAssetTargetsExist",
-					        "Both static and skeletal main asset targets exist")
-					        .ToString(),
-					    NSLOCTEXT("RE2UE",
-					        "SelectAnotherImportFolderOrEnableOverrideToUpdate",
-					        "Select another import folder, or enable Override to update using the source type")
-					        .ToString());
+					    NSLOCTEXT("RE2UE", "BothStaticAndSkeletalMainAssetTargetsExist", "Both static and skeletal main asset targets exist").ToString(),
+					    NSLOCTEXT("RE2UE", "SelectAnotherImportFolderOrEnableOverrideToUpdate", "Select another import folder, or enable Override to update using the source type").ToString());
 				}
 				if (Seed.Result.Outcome == EREItemOutcome::Skipped)
 				{
@@ -722,14 +690,8 @@ bool URE2UESubsystem::Tick(float)
 					    TEXT("KeptExisting"),
 					    TEXT("Import"),
 					    Seed.Result.MainAsset,
-					    NSLOCTEXT("RE2UE",
-					        "KeptTheExistingMainAssetWithoutReadingSourcesOr",
-					        "Kept the existing main asset without reading sources or dependencies")
-					        .ToString(),
-					    NSLOCTEXT("RE2UE",
-					        "EnableOverrideToUpdateExistingAssets",
-					        "Enable Override to update existing assets")
-					        .ToString(),
+					    NSLOCTEXT("RE2UE", "KeptTheExistingMainAssetWithoutReadingSourcesOr", "Kept the existing main asset without reading sources or dependencies").ToString(),
+					    NSLOCTEXT("RE2UE", "EnableOverrideToUpdateExistingAssets", "Enable Override to update existing assets").ToString(),
 					    false);
 					Seed.Result.Check = ERECheckState::Unchecked;
 				}
@@ -738,6 +700,7 @@ bool URE2UESubsystem::Tick(float)
 		Job->Preparing = Async(EAsyncExecution::ThreadPool,
 		    [Job, Seeds = MoveTemp(Seeds), Reuse = MoveTemp(Reuse)]() mutable
 		{
+			FREMaterialResolver MaterialResolver(Job->Binding.Root / TEXT("natives") / Job->Binding.Platform, Job->Library->Versions.FindRef(TEXT("MDF2_VERSION")));
 			for (int32 I = 0; I < Seeds.Num(); ++I)
 			{
 				if (Job->bCancel)
@@ -750,7 +713,29 @@ bool URE2UESubsystem::Tick(float)
 					    *Job->Library->ByKey.FindChecked(Job->Request.AssetKeys[I]),
 					    Job->Binding,
 					    Job->bImport,
-					    Job->bImport && !Job->Request.bReplaceExisting ? &Reuse : nullptr);
+					    Job->bImport && !Job->Request.bReplaceExisting ? &Reuse : nullptr,
+					    &MaterialResolver);
+					if (!Job->bImport)
+					{
+						// Validation publishes diagnostics and file stamps only. Keeping
+						// every decoded model here makes a whole-library check retain
+						// the geometry of the entire game until the task finishes.
+						Seeds[I].Mesh = FREMesh();
+						Seeds[I].Motions = FREMotionList();
+						Seeds[I].Materials.Empty();
+						Seeds[I].Textures.Empty();
+					}
+					else if (Seeds[I].Type == TEXT("motlist"))
+					{
+						// Keep identities for batch collision checks, not every decoded curve.
+						// Import reloads the unchanged file one container at a time.
+						for (auto& Clip : Seeds[I].Motions.Clips)
+						{
+							Clip.Bones.Empty();
+							Clip.Tracks.Empty();
+						}
+						Seeds[I].bAnimationMetadataOnly = true;
+					}
 				}
 				Job->PreparedCount = I + 1;
 			}
@@ -764,8 +749,7 @@ bool URE2UESubsystem::Tick(float)
 		{
 			Job->Result.Current = Job->PreparedCount.Load();
 			Job->Result.Progress = float(Job->Result.Current) / Job->Result.Total;
-			Job->Result.Message =
-			    FString::Printf(TEXT("%s · %d / %d"), *Job->Result.Phase, Job->Result.Current, Job->Result.Total);
+			Job->Result.Message = FString::Printf(TEXT("%s · %d / %d"), *Job->Result.Phase, Job->Result.Current, Job->Result.Total);
 			return true;
 		}
 		Job->Prepared = Job->Preparing.Consume();
@@ -786,10 +770,8 @@ bool URE2UESubsystem::Tick(float)
 			return true;
 		}
 		Job->Result.State = ERETaskState::Running;
-		Job->Result.Phase =
-		    Job->bImport
-		        ? NSLOCTEXT("RE2UE", "CreatingAndSavingAssets", "Creating and saving assets").ToString()
-		        : NSLOCTEXT("RE2UE", "PublishingValidationResults", "Publishing validation results").ToString();
+		Job->Result.Phase = Job->bImport ? NSLOCTEXT("RE2UE", "CreatingAndSavingAssets", "Creating and saving assets").ToString()
+		                                 : NSLOCTEXT("RE2UE", "PublishingValidationResults", "Publishing validation results").ToString();
 		Job->Result.Progress = 0;
 		Job->Result.Current = 0;
 		Job->Result.Message = FString::Printf(TEXT("%s · 0 / %d"), *Job->Result.Phase, Job->Result.Total);
@@ -801,8 +783,7 @@ bool URE2UESubsystem::Tick(float)
 				const FString Section = CacheSection(Job->Binding.Id, Prepared.Result.Key);
 				FString Json;
 				FJsonObjectConverter::UStructToJsonObjectString(Prepared.Result, Json, 0, 0, 0, nullptr, false);
-				GConfig->SetString(
-				    *Section, TEXT("Signature"), *BindingSignature(Job->Binding, *Job->Library), ValidationConfig());
+				GConfig->SetString(*Section, TEXT("Signature"), *BindingSignature(Job->Binding, *Job->Library), ValidationConfig());
 				GConfig->SetString(*Section, TEXT("Result"), *Json, ValidationConfig());
 				TArray<FString> Files;
 				for (const auto& File : Prepared.Files)
@@ -831,26 +812,14 @@ bool URE2UESubsystem::Tick(float)
 						    TEXT("BatchTargetCollision"),
 						    TEXT("Preflight"),
 						    Target.Package,
-						    NSLOCTEXT("RE2UE",
-						        "DifferentSourcesInThisBatchMapToTheSame",
-						        "Different sources in this batch map to the same target")
-						        .ToString(),
-						    NSLOCTEXT("RE2UE",
-						        "UseOriginalPathModeOrSeparateTargetFolders",
-						        "Use original-path mode or separate target folders")
-						        .ToString());
+						    NSLOCTEXT("RE2UE", "DifferentSourcesInThisBatchMapToTheSame", "Different sources in this batch map to the same target").ToString(),
+						    NSLOCTEXT("RE2UE", "UseOriginalPathModeOrSeparateTargetFolders", "Use original-path mode or separate target folders").ToString());
 						RE2UE::Issue(Job->Prepared[Old->Value].Result,
 						    TEXT("BatchTargetCollision"),
 						    TEXT("Preflight"),
 						    Target.Package,
-						    NSLOCTEXT("RE2UE",
-						        "DifferentSourcesInThisBatchMapToTheSame",
-						        "Different sources in this batch map to the same target")
-						        .ToString(),
-						    NSLOCTEXT("RE2UE",
-						        "UseOriginalPathModeOrSeparateTargetFolders",
-						        "Use original-path mode or separate target folders")
-						        .ToString());
+						    NSLOCTEXT("RE2UE", "DifferentSourcesInThisBatchMapToTheSame", "Different sources in this batch map to the same target").ToString(),
+						    NSLOCTEXT("RE2UE", "UseOriginalPathModeOrSeparateTargetFolders", "Use original-path mode or separate target folders").ToString());
 					}
 					else
 					{
@@ -880,22 +849,27 @@ bool URE2UESubsystem::Tick(float)
 	}
 	auto& Prepared = Job->Prepared[Job->Next];
 	FREItemResult Result = Prepared.Result;
+	TSet<FString> KeptAnimationTargets;
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Validated)
 	{
+		if (Prepared.Type == TEXT("motlist") && !Job->Request.bReplaceExisting)
+		{
+			for (const auto& Target : RE2UE::Targets(Prepared, Job->Request))
+			{
+				if (RE2UE::ExistingAsset(Target.Package)) KeptAnimationTargets.Add(Target.Package);
+			}
+		}
 		RE2UE::ImportPrepared(Prepared, Job->Request, Job->CompletedDependencies, Result);
 	}
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Imported)
 	{
 		TArray<FString> Paths;
 		GConfig->GetArray(*Result.Key, TEXT("Targets"), Paths, MappingConfig());
-		Paths.AddUnique(Result.MainAsset);
-		GConfig->SetArray(*Result.Key, TEXT("Targets"), Paths, MappingConfig());
-		FString Json;
-		FJsonObjectConverter::UStructToJsonObjectString(Result, Json, 0, 0, 0, nullptr, false);
-		GConfig->SetString(*Result.MainAsset, TEXT("Result"), *Json, MappingConfig());
-		FJsonObjectConverter::UStructToJsonObjectString(Job->Request, Json, 0, 0, 0, nullptr, false);
-		GConfig->SetString(*Result.MainAsset, TEXT("Request"), *Json, MappingConfig());
+		const TArray<FString> MainTargets = Prepared.Type == TEXT("motlist") ? Result.Assets : TArray<FString>{Result.MainAsset};
+		FString RequestJson;
+		FJsonObjectConverter::UStructToJsonObjectString(Job->Request, RequestJson, 0, 0, 0, nullptr, false);
 		FREImportSource Source;
+		Source.ImporterVersion = FREImportSource::CurrentImporterVersion;
 		const auto& Entry = *Job->Library->ByKey.FindChecked(Result.Key);
 		Source.Game = Job->Library->Game;
 		Source.LibraryRevision = Job->Library->Revision;
@@ -907,14 +881,28 @@ bool URE2UESubsystem::Tick(float)
 		Source.Language = Entry.Language;
 		Source.SourcePath = Prepared.Source;
 		Source.UsedVersions = Prepared.Result.UsedVersions;
-		FJsonObjectConverter::UStructToJsonObjectString(Source, Json, 0, 0, 0, nullptr, false);
-		GConfig->SetString(*Result.MainAsset, TEXT("Source"), *Json, MappingConfig());
-		const auto Asset = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry"))
-		                       .Get()
-		                       .GetAssetByObjectPath(FSoftObjectPath(
-		                           Result.MainAsset + TEXT(".") + FPackageName::GetShortName(Result.MainAsset)));
-		GConfig->SetString(*Result.MainAsset, TEXT("ExpectedClass"), *Asset.AssetClassPath.ToString(), MappingConfig());
-		GConfig->SetBool(*Result.MainAsset, TEXT("NeedsRecheck"), false, MappingConfig());
+		FString SourceJson;
+		FJsonObjectConverter::UStructToJsonObjectString(Source, SourceJson, 0, 0, 0, nullptr, false);
+		for (const FString& Target : MainTargets)
+		{
+			Paths.AddUnique(Target);
+			// Keeping an old clip does not verify its contents or repair an earlier
+			// failed Override. Preserve its provenance and NeedsRecheck flag.
+			if (KeptAnimationTargets.Contains(Target)) continue;
+			FREItemResult Recorded = Result;
+			Recorded.MainAsset = Target;
+			if (Prepared.Type == TEXT("motlist")) Recorded.Assets = {Target};
+			FString ResultJson;
+			FJsonObjectConverter::UStructToJsonObjectString(Recorded, ResultJson, 0, 0, 0, nullptr, false);
+			GConfig->SetString(*Target, TEXT("Result"), *ResultJson, MappingConfig());
+			GConfig->SetString(*Target, TEXT("Request"), *RequestJson, MappingConfig());
+			GConfig->SetString(*Target, TEXT("Source"), *SourceJson, MappingConfig());
+			const auto Asset = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry"))
+				.Get().GetAssetByObjectPath(FSoftObjectPath(Target + TEXT(".") + FPackageName::GetShortName(Target)));
+			GConfig->SetString(*Target, TEXT("ExpectedClass"), *Asset.AssetClassPath.ToString(), MappingConfig());
+			GConfig->SetBool(*Target, TEXT("NeedsRecheck"), false, MappingConfig());
+		}
+		GConfig->SetArray(*Result.Key, TEXT("Targets"), Paths, MappingConfig());
 		if (Job->Request.bReplaceExisting)
 		{
 			for (const auto& Target : Result.Assets)
@@ -930,25 +918,19 @@ bool URE2UESubsystem::Tick(float)
 			GConfig->SetBool(*Target.Package, TEXT("NeedsRecheck"), true, MappingConfig());
 		}
 	}
-	if (Job->bImport && Job->Request.bPlace &&
-	    (Result.Outcome == EREItemOutcome::Imported || Result.Outcome == EREItemOutcome::Skipped))
+	if (Job->bImport && Job->Request.bPlace && (Result.Outcome == EREItemOutcome::Imported || Result.Outcome == EREItemOutcome::Skipped))
 	{
 		UWorld* Current = GEditor->GetEditorWorldContext().World();
-		if (!Job->World.IsValid() || !Job->Level.IsValid() || Job->World.Get() != Current ||
-		    Current->GetCurrentLevel() != Job->Level.Get())
+		if (!Job->World.IsValid() || !Job->Level.IsValid() || Job->World.Get() != Current || Current->GetCurrentLevel() != Job->Level.Get())
 		{
-			Result.PlacementResult = NSLOCTEXT("RE2UE",
-			    "AssetRetainedTheTargetLevelChangedSoPlacementWas",
-			    "Asset retained; the target level changed, so placement was skipped")
-			                             .ToString();
+			Result.PlacementResult = NSLOCTEXT("RE2UE", "AssetRetainedTheTargetLevelChangedSoPlacementWas", "Asset retained; the target level changed, so placement was skipped").ToString();
 		}
 		else
 		{
 			UObject* Asset = RE2UE::ExistingAsset(Result.MainAsset);
 			if (auto* Mesh = Cast<UStaticMesh>(Asset))
 			{
-				auto* Actor = Cast<AStaticMeshActor>(
-				    GEditor->AddActor(Job->Level.Get(), AStaticMeshActor::StaticClass(), Job->Request.Placement));
+				auto* Actor = Cast<AStaticMeshActor>(GEditor->AddActor(Job->Level.Get(), AStaticMeshActor::StaticClass(), Job->Request.Placement));
 				if (Actor)
 				{
 					Actor->GetStaticMeshComponent()->SetStaticMesh(Mesh);
@@ -958,22 +940,17 @@ bool URE2UESubsystem::Tick(float)
 			}
 			else if (auto* SkinnedMesh = Cast<USkeletalMesh>(Asset))
 			{
-				auto* Actor = Cast<ASkeletalMeshActor>(
-				    GEditor->AddActor(Job->Level.Get(), ASkeletalMeshActor::StaticClass(), Job->Request.Placement));
+				auto* Actor = Cast<ASkeletalMeshActor>(GEditor->AddActor(Job->Level.Get(), ASkeletalMeshActor::StaticClass(), Job->Request.Placement));
 				if (Actor)
 				{
 					Actor->GetSkeletalMeshComponent()->SetSkeletalMeshAsset(SkinnedMesh);
 					Actor->SetActorLabel(SkinnedMesh->GetName());
-					Result.PlacementResult =
-					    NSLOCTEXT("RE2UE", "SkeletalMeshPlaced", "Skeletal mesh placed").ToString();
+					Result.PlacementResult = NSLOCTEXT("RE2UE", "SkeletalMeshPlaced", "Skeletal mesh placed").ToString();
 				}
 			}
 			if (Result.PlacementResult.IsEmpty())
 			{
-				Result.PlacementResult = NSLOCTEXT("RE2UE",
-				    "AssetRetainedThisResourceCannotBePlacedOrActor",
-				    "Asset retained; this resource cannot be placed or Actor creation failed")
-				                             .ToString();
+				Result.PlacementResult = NSLOCTEXT("RE2UE", "AssetRetainedThisResourceCannotBePlacedOrActor", "Asset retained; this resource cannot be placed or Actor creation failed").ToString();
 			}
 		}
 	}
@@ -982,6 +959,8 @@ bool URE2UESubsystem::Tick(float)
 		AddMappingIssues(Result, GetMappingDetails(Result.Key));
 	}
 	Job->Result.Items[Job->Next] = MoveTemp(Result);
+	// Animation keys are no longer needed after this item's result is published.
+	Prepared.Motions = FREMotionList();
 	++Job->Next;
 	Job->Result.Current = Job->Next;
 	OnResultsChanged.Broadcast();

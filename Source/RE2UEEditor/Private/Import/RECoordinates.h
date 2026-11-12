@@ -3,10 +3,10 @@
 
 namespace RE2UE
 {
-	// DD2 +Y up, +Z forward; UE +Z up, +X forward. Metres -> centimetres.
+	// DD2 +Y up, +Z forward; imported UE +Z up, +Y forward. Metres -> centimetres.
 	inline FVector3f ConvertDirectionToUE(const FVector3f& V)
 	{
-		return FVector3f(V.Z, V.X, V.Y);
+		return FVector3f(-V.X, V.Z, V.Y);
 	}
 	inline FVector3f ConvertPositionToUE(const FVector3f& V)
 	{
@@ -15,7 +15,8 @@ namespace RE2UE
 
 	inline FTransform ConvertBoneTransformToUE(const FMatrix44f& Local)
 	{
-		const FMatrix C(FPlane(0, 1, 0, 0), FPlane(0, 0, 1, 0), FPlane(1, 0, 0, 0), FPlane(0, 0, 0, 1));
+		// Row-vector basis: source X -> -X, Y -> Z, Z -> Y. Determinant stays +1.
+		const FMatrix C(FPlane(-1, 0, 0, 0), FPlane(0, 0, 1, 0), FPlane(0, 1, 0, 0), FPlane(0, 0, 0, 1));
 		FMatrix Converted = C.GetTransposed() * FMatrix(Local) * C;
 		Converted.SetOrigin(Converted.GetOrigin() * 100.);
 		return FTransform(Converted);

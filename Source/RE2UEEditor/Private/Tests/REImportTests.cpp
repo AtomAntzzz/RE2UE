@@ -44,7 +44,7 @@ bool FREGeometryBuildTest::RunTest(const FString&)
 		FBox3f Expected(ForceInit);
 		for (const auto& V : Mesh.Vertices)
 		{
-			Expected += RE2UE::ConvertPositionToUE(V.Position);
+			Expected += FVector3f(-V.Position.X * 100.f, V.Position.Z * 100.f, V.Position.Y * 100.f);
 		}
 		if (I == 0)
 		{
@@ -331,15 +331,15 @@ bool FRECleanupTest::RunTest(const FString&)
 	FREAssetLibrary Library;
 	Library.Id = TEXT("DD2");
 	Library.Game = TEXT("DD2");
-	Library.Versions = {{TEXT("MESH_VERSION"), TEXT("240423143")},
-	    {TEXT("MDF2_VERSION"), TEXT("40")},
-	    {TEXT("TEX_VERSION"), TEXT("760230703")}};
+	Library.Versions = {{TEXT("MESH_VERSION"), TEXT("260421070")},
+	    {TEXT("MDF2_VERSION"), TEXT("51")},
+	    {TEXT("TEX_VERSION"), TEXT("251211553")}};
 	FRESourceBinding Binding;
 	Binding.Id = TEXT("DD2");
 	Binding.LibraryId = TEXT("DD2");
 	Binding.Game = TEXT("DD2");
 	Binding.Platform = TEXT("stm");
-	Binding.Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_SOURCE_ROOT"));
+	Binding.Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT"));
 	FREAssetEntry Entry;
 	Entry.Path = TEXT("character/wp/wp05/009/wp05_009.mesh");
 	Entry.Key = Entry.Path;
@@ -391,9 +391,16 @@ bool FRECleanupTest::RunTest(const FString&)
 		TestTrue(TEXT("New objects removed after save failure"), RE2UE::ExistingAsset(Target.Package) == nullptr);
 		TestFalse(TEXT("No failed save mapped as asset"), FPackageName::DoesPackageExist(Target.Package));
 	}
-	Request.FlatTarget = TEXT("/Game/RE2UEAcceptance/Automated");
+	Request.FlatTarget = TEXT("/Game/RE2UEAcceptance/LockedOverwrite_") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
 	Request.bReplaceExisting = true;
-	const FString LockedPackage = RE2UE::TargetPackage(Request, Prepared.Textures[0].LogicalPath, TEXT("T_"));
+	Result = Prepared.Result;
+	Completed.Reset();
+	if (!TestTrue(TEXT("Create isolated existing output for overwrite failure"), RE2UE::ImportPrepared(Prepared, Request, Completed, Result)))
+	{
+		return false;
+	}
+	Completed.Reset();
+	const FString LockedPackage = RE2UE::TextureTargetPackage(Request, Prepared.Textures[0].LogicalPath, Prepared.Textures[0].bSRGB);
 	const FString LockedFilename =
 	    FPackageName::LongPackageNameToFilename(LockedPackage, FPackageName::GetAssetPackageExtension());
 	TUniquePtr<IFileHandle> Lock(FPlatformFileManager::Get().GetPlatformFile().OpenRead(*LockedFilename, false));
@@ -417,7 +424,7 @@ bool FRECleanupTest::RunTest(const FString&)
 		        ? RE2UE::TargetPackage(Request,
 		              FPaths::GetPath(Prepared.LogicalPath) / (Prepared.Materials[0].Data.Name + TEXT(".material")),
 		              TEXT("MI_"))
-		        : RE2UE::TargetPackage(Request, Prepared.Textures[0].LogicalPath, TEXT("T_"));
+		        : RE2UE::TextureTargetPackage(Request, Prepared.Textures[0].LogicalPath, Prepared.Textures[0].bSRGB);
 		UObject* Existing = NewObject<UObject>(CreatePackage(*ExistingPath),
 		    bExistingMaterial ? UMaterialInstanceConstant::StaticClass() : UTexture2D::StaticClass(),
 		    FName(FPackageName::GetShortName(ExistingPath)),
@@ -436,12 +443,26 @@ bool FRECleanupTest::RunTest(const FString&)
 		    RE2UE::ExistingAsset(RE2UE::TargetPackage(Request, Entry.Path, TEXT("SK_"))));
 		for (const auto& Texture : Prepared.Textures)
 		{
-			const FString Target = RE2UE::TargetPackage(Request, Texture.LogicalPath, TEXT("T_"));
-			const bool bNeeded = bExistingMaterial && (Texture.LogicalPath == Prepared.Materials[0].BaseTexture ||
-			                                              Texture.LogicalPath == Prepared.Materials[0].NormalTexture);
+			const FString Target = RE2UE::TextureTargetPackage(Request, Texture.LogicalPath, Texture.bSRGB);
+			const auto& Material = Prepared.Materials[0];
+			bool bExtraNeeded = false;
+			for (const auto& Extra : Material.ExtraTextures)
+			{
+				bExtraNeeded |= Extra.Value == Texture.LogicalPath && Material.ExtraSRGBTextures.Contains(Extra.Key) == Texture.bSRGB;
+			}
+			const bool bNeeded = bExistingMaterial &&
+			    ((Texture.bSRGB ? (Texture.LogicalPath == Material.BaseTexture || Texture.LogicalPath == Material.EmissiveTexture)
+			                   : (Texture.LogicalPath == Material.NormalTexture || Texture.LogicalPath == Material.MaskTexture)) ||
+			        bExtraNeeded);
 			TestEqual(TEXT("Only existing or actually referenced textures survive"),
 			    RE2UE::ExistingAsset(Target) != nullptr,
 			    Target == ExistingPath || bNeeded);
+		}
+		Result = Prepared.Result;
+		TestTrue(TEXT("Retry after removing the save obstruction succeeds"), RE2UE::ImportPrepared(Prepared, Request, Completed, Result));
+		for (const FString& Asset : Result.Assets)
+		{
+			TestTrue(TEXT("Retry saves retained dependencies, including MR parents"), FPackageName::DoesPackageExist(Asset));
 		}
 	}
 	return true;

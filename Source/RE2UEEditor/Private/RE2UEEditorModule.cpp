@@ -9,9 +9,6 @@
 #include "Widgets/Docking/SDockTab.h"
 #include "ToolMenus.h"
 #include "HAL/IConsoleManager.h"
-#include "Styling/SlateStyle.h"
-#include "Styling/SlateStyleRegistry.h"
-#include "Brushes/SlateImageBrush.h"
 
 DEFINE_LOG_CATEGORY(LogRE2UE);
 
@@ -23,7 +20,6 @@ class FRE2UEEditorModule : public IModuleInterface
 	IConsoleObject* OpenCommand = nullptr;
 	TWeakPtr<SDockTab> BrowserTab;
 	TWeakPtr<SREAssetBrowser> Browser;
-	TSharedPtr<FSlateStyleSet> Style;
 
 	void RegisterMenus()
 	{
@@ -47,16 +43,7 @@ public:
 		FreeImageHandle = FPlatformProcess::GetDllHandle(
 		    *(FPaths::EngineDir() / TEXT("Binaries/ThirdParty/FreeImage/Win64/FreeImage.dll")));
 		checkf(FreeImageHandle, TEXT("RE2UE requires the engine FreeImage library"));
-		Style = MakeShared<FSlateStyleSet>(TEXT("RE2UE"));
-		const FString Icons = FPaths::EngineContentDir() / TEXT("Slate/Starship/SourceControl/Status");
-		Style->Set("Source", new FSlateVectorImageBrush(Icons / TEXT("RevisionControl.svg"), FVector2D(16)));
-		Style->Set("Source.Connected",
-		    new FSlateVectorImageBrush(
-		        Icons / TEXT("RevisionControlBadgeConnected.svg"), FVector2D(16), FStyleColors::Success));
-		Style->Set("Source.Warning",
-		    new FSlateVectorImageBrush(
-		        Icons / TEXT("RevisionControlBadgeWarning.svg"), FVector2D(16), FStyleColors::Warning));
-		FSlateStyleRegistry::RegisterSlateStyle(*Style);
+
 		Drop.Register();
 		Automation.Register();
 		FGlobalTabmanager::Get()
@@ -96,8 +83,6 @@ public:
 		}
 		FGlobalTabmanager::Get()->UnregisterNomadTabSpawner(TEXT("REAssetBrowser"));
 		IConsoleManager::Get().UnregisterConsoleObject(OpenCommand);
-		FSlateStyleRegistry::UnRegisterSlateStyle(*Style);
-		Style.Reset();
 		FPlatformProcess::FreeDllHandle(FreeImageHandle);
 	}
 };

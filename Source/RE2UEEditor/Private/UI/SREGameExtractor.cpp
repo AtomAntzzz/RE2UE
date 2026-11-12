@@ -1,6 +1,8 @@
 #include "SREGameExtractor.h"
 #include "RE2UELog.h"
 #include "Formats/REPakCategories.h"
+#include "Operations/REExtractionDependencies.h"
+#include "Operations/REExtractionCatalog.h"
 #include "Misc/FileHelper.h"
 #include "HAL/FileManager.h"
 #include "Async/Async.h"
@@ -12,6 +14,8 @@
 #include "Widgets/Input/SEditableTextBox.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SScrollBox.h"
+#include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SExpandableArea.h"
 #include "Widgets/Notifications/SProgressBar.h"
 #include "Widgets/Text/STextBlock.h"
 
@@ -20,6 +24,7 @@ void SREGameExtractor::Construct(const FArguments& Args)
 {
 	Library = Args._Library;
 	Binding = Args._Binding;
+	CatalogPath = RE2UE::ExtractionCatalogPath(*Library, Binding);
 	SelectedKeys.Append(Args._SelectedKeys);
 	OnExtracted = Args._OnExtracted;
 	TArray<FString> PakPaths;
@@ -75,6 +80,11 @@ void SREGameExtractor::Construct(const FArguments& Args)
 					+ SVerticalBox::Slot().FillHeight(1)[MakeChoices(PakChoices)]
 				]
 			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 4)
+			[
+				SNew(STextBlock).AutoWrapText(true)
+				.Text(NSLOCTEXT("RE2UE", "ExtractDependencyFilterHint", "Categories, paths and browser selection choose the starting files. DD2 material and texture dependencies are included automatically."))
+			]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)
 			[
 				SNew(SCheckBox)
@@ -119,9 +129,39 @@ void SREGameExtractor::Construct(const FArguments& Args)
 					return Status;
 				})
 			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 4)
+			[
+				SNew(SExpandableArea)
+				.Visibility_Lambda([this] { return bPreviewReady && Binding.Game.Equals(TEXT("DD2"), ESearchCase::IgnoreCase) ? EVisibility::Visible : EVisibility::Collapsed; })
+				.InitiallyCollapsed(true)
+				.HeaderContent()
+				[
+					SNew(STextBlock).AutoWrapText(true).Text_Lambda([this]
+					{
+						return FText::Format(NSLOCTEXT("RE2UE", "ExtractDependencySummary", "Dependencies: {0} added, {1} missing, {2} absent from catalog; {3} meshes unresolved, {4} ambiguous"),
+							FText::AsNumber(DependencyReport.AddedFiles), FText::AsNumber(DependencyReport.MissingFiles),
+							FText::AsNumber(DependencyReport.DiscoveredPaths.Num()),
+							FText::AsNumber(DependencyReport.UnresolvedMeshes), FText::AsNumber(DependencyReport.AmbiguousMeshes));
+					})
+				]
+				.BodyContent()
+				[
+					SNew(SBox).MaxDesiredHeight(160)
+					[
+						SNew(SScrollBox)
+						+ SScrollBox::Slot()[SNew(STextBlock).AutoWrapText(true).Text_Lambda([this] { return FText::FromString(DependencyDetails); })]
+					]
+				]
+			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0, 8, 0, 0)
 			[
 				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0)
+				[
+					SNew(SButton).Text(NSLOCTEXT("RE2UE", "ExtractOpenCatalog", "Open Supplemental Catalog"))
+					.IsEnabled_Lambda([this] { return IFileManager::Get().FileExists(*CatalogPath); })
+					.OnClicked_Lambda([this] { FPlatformProcess::LaunchFileInDefaultExternalApplication(*CatalogPath); return FReply::Handled(); })
+				]
 				+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0)
 				[
 					SNew(SButton).Text(NSLOCTEXT("RE2UE", "ExtractOpenReport", "Open Report"))
@@ -222,6 +262,9 @@ void SREGameExtractor::InvalidatePreview()
 {
 	bPreviewReady = false;
 	Plan = FREPakExtractPlan();
+	DependencyReport = FREExtractionDependencyReport();
+	DependencyDetails.Reset();
+	ReportPath.Reset();
 	for (const auto& Choice : CategoryChoices)
 	{
 		Choice->Bytes = 0;
@@ -298,6 +341,18 @@ FReply SREGameExtractor::Preview()
 			}
 		}
 		Result.bSuccess = Archives.MakePlan(Resources, Result.Plan, Result.Error);
+		if (Result.bSuccess && Config.Game.Equals(TEXT("DD2"), ESearchCase::IgnoreCase))
+		{
+			FString CatalogError;
+			const FString SupplementalPath = RE2UE::ExtractionCatalogPath(*Source, Config);
+			Result.bCatalogLoaded = RE2UE::LoadExtractionCatalog(SupplementalPath, *Source, Config, Result.CatalogPaths, CatalogError);
+			if (!Result.bCatalogLoaded)
+			{
+				State->Issues.Add({SupplementalPath, FString(), NSLOCTEXT("RE2UE", "ExtractCatalogIgnored", "Supplemental catalog ignored: ").ToString() + CatalogError});
+			}
+			Result.bSuccess = RE2UE::AddDD2ExtractionDependencies(Archives, *Source, Config, Result.CatalogPaths, Result.Plan, *State, Result.DependencyReport, Result.Error);
+			Result.CatalogPaths.Append(Result.DependencyReport.DiscoveredPaths);
+		}
 		Result.Plan.Issues.Append(State->Issues);
 		if (!Result.Plan.MissingPaths.IsEmpty())
 		{
@@ -372,6 +427,24 @@ void SREGameExtractor::Tick(const FGeometry& Geometry, double CurrentTime, float
 	else
 	{
 		Plan = MoveTemp(Result.Plan);
+		DependencyReport = MoveTemp(Result.DependencyReport);
+		for (int32 Index = 0; Index < FMath::Min(DependencyReport.Records.Num(), 100); ++Index)
+		{
+			const FREExtractionDependency& Dependency = DependencyReport.Records[Index];
+			DependencyDetails += Dependency.Kind + TEXT(" | ") + Dependency.Status + TEXT(" | ") + Dependency.ResourcePath + TEXT("\n  ") + Dependency.ReferencedBy + TEXT("\n");
+		}
+		if (DependencyReport.Records.Num() > 100)
+		{
+			DependencyDetails += NSLOCTEXT("RE2UE", "ExtractDependencyMore", "Showing the first 100 dependency records. Choose Open Report to view all records.").ToString();
+		}
+		if (Result.bCatalogLoaded)
+		{
+			FString CatalogError;
+			if (!RE2UE::SaveExtractionCatalog(CatalogPath, *Library, Binding, Result.CatalogPaths, CatalogError))
+			{
+				Plan.Issues.Add({CatalogPath, FString(), CatalogError});
+			}
+		}
 		bPreviewReady = true;
 		for (const FREPakExtractItem& Item : Plan.Items)
 		{
@@ -410,6 +483,13 @@ void SREGameExtractor::Tick(const FGeometry& Geometry, double CurrentTime, float
 		    FText::AsMemory(Plan.TotalBytes),
 		    FText::AsNumber(Plan.MissingPaths.Num()),
 		    FText::AsNumber(Plan.Issues.Num()));
+		for (const FREPakIssue& Issue : Plan.Issues)
+		{
+			if (Issue.ResourcePath == CatalogPath)
+			{
+				Status = FText::FromString(Status.ToString() + TEXT("\n") + Issue.Message);
+			}
+		}
 		WriteReport(FString());
 	}
 }
@@ -420,6 +500,17 @@ void SREGameExtractor::WriteReport(const FString& OverallError)
 	if (!OverallError.IsEmpty())
 	{
 		Report += OverallError + TEXT("\n");
+	}
+	Report += FString::Printf(TEXT("\nDependencies: %d added, %d missing; %d meshes unresolved, %d ambiguous\n"),
+	    DependencyReport.AddedFiles,
+	    DependencyReport.MissingFiles,
+	    DependencyReport.UnresolvedMeshes,
+	    DependencyReport.AmbiguousMeshes);
+	Report += TEXT("Resource\tReferenced by\tKind\tStatus\tCatalog\n");
+	for (const FREExtractionDependency& Dependency : DependencyReport.Records)
+	{
+		Report += Dependency.ResourcePath + TEXT("\t") + Dependency.ReferencedBy + TEXT("\t") + Dependency.Kind + TEXT("\t") + Dependency.Status +
+		          (Dependency.bInCatalog ? TEXT("\tIn catalog\n") : TEXT("\tNot in catalog\n"));
 	}
 	Report += TEXT("\nSource\tArchive\tReason\n");
 	const auto AppendIssues = [&Report](const TArray<FREPakIssue>& Issues)

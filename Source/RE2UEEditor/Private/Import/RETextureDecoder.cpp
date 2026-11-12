@@ -11,6 +11,21 @@ bool RE2UE::DecodeBC(TConstArrayView<uint8> Bytes,
     FImage& Image,
     FString& Error)
 {
+	if (PixelFormat == PF_R8G8B8A8)
+	{
+		if (Width <= 0 || Height <= 0 || Bytes.Num() % 4 != 0 || int64(Width) * Height != Bytes.Num() / 4)
+		{
+			Error = TEXT("Invalid RGBA8 dimensions or pixel length");
+			return false;
+		}
+		Image.Init(Width, Height, ERawImageFormat::BGRA8, bSRGB ? EGammaSpace::sRGB : EGammaSpace::Linear);
+		auto Pixels = Image.AsBGRA8();
+		for (int32 I = 0; I < Bytes.Num() / 4; ++I)
+		{
+			Pixels[I] = FColor(Bytes[I * 4], Bytes[I * 4 + 1], Bytes[I * 4 + 2], Bytes[I * 4 + 3]);
+		}
+		return true;
+	}
 	FName Name;
 	int32 BlockBytes;
 	switch (PixelFormat)

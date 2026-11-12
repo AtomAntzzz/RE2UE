@@ -256,7 +256,7 @@ void SREAssetBrowser::SelectDirectory(TSharedPtr<FREDirectory> Item, ESelectInfo
 		PendingCollectionName.Reset();
 		PendingCollectionLibraryId.Reset();
 		PendingDirectory = Item;
-		LoadLibrary(FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Libraries") /
+		LoadAssetLibrary(FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Libraries") /
 		                (Item->LibraryId + TEXT(".reassetlib")),
 		    false);
 	}
@@ -499,7 +499,7 @@ void SREAssetBrowser::SelectCollection(TSharedPtr<FRECollection> Collection, ESe
 		PendingDirectory.Reset();
 		PendingCollectionName = Collection->Name;
 		PendingCollectionLibraryId = Collection->LibraryId;
-		LoadLibrary(FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Libraries") /
+		LoadAssetLibrary(FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Libraries") /
 		                (Collection->LibraryId + TEXT(".reassetlib")), false);
 		return;
 	}

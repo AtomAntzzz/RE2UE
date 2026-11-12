@@ -12,7 +12,7 @@
 					"Keys": [
 						{
 							"Key": "NGameRevision",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1982)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(2005)"
 						}
 					]
 				},
@@ -23,7 +23,7 @@
 					"Keys": [
 						{
 							"Key": "NImportTargetMissing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(957)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(961)"
 						}
 					]
 				},
@@ -34,7 +34,7 @@
 					"Keys": [
 						{
 							"Key": "NImportTargetTypeMismatch",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(963)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(967)"
 						}
 					]
 				},
@@ -45,7 +45,7 @@
 					"Keys": [
 						{
 							"Key": "NNextStep",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1975)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1998)"
 						}
 					]
 				},
@@ -56,7 +56,7 @@
 					"Keys": [
 						{
 							"Key": "NReimportRequired",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(969)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(973)"
 						}
 					]
 				},
@@ -67,7 +67,7 @@
 					"Keys": [
 						{
 							"Key": "NSourceAtImport",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1982)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(2005)"
 						}
 					]
 				},
@@ -78,7 +78,7 @@
 					"Keys": [
 						{
 							"Key": "IndexRebuiltFromTheLocalPackage",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(632)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(636)"
 						}
 					]
 				},
@@ -89,29 +89,7 @@
 					"Keys": [
 						{
 							"Key": "MissingOrWrongType",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1857)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": " · Override disabled"
-					},
-					"Keys": [
-						{
-							"Key": "OverrideDisabled",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1751)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": " · Override enabled"
-					},
-					"Keys": [
-						{
-							"Key": "OverrideEnabled",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1751)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1880)"
 						}
 					]
 				},
@@ -122,7 +100,7 @@
 					"Keys": [
 						{
 							"Key": "ReimportRequired",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1981)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(2004)"
 						}
 					]
 				},
@@ -133,7 +111,7 @@
 					"Keys": [
 						{
 							"Key": "CategoryRemovedSuffix",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(624)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(628)"
 						}
 					]
 				},
@@ -155,7 +133,7 @@
 					"Keys": [
 						{
 							"Key": "AssetCountLabelSingular",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(388)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(392)"
 						}
 					]
 				},
@@ -166,7 +144,7 @@
 					"Keys": [
 						{
 							"Key": "AssetCountLabelSingularPlusSelection",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(396)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(400)"
 						}
 					]
 				},
@@ -177,7 +155,7 @@
 					"Keys": [
 						{
 							"Key": "APreviousOverwriteDidNotFinishSuccessfullyReimportIs",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(524)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(504)"
 						}
 					]
 				},
@@ -188,7 +166,7 @@
 					"Keys": [
 						{
 							"Key": "FailedToSaveTheTaskReport",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(608)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(570)"
 						}
 					]
 				},
@@ -199,7 +177,7 @@
 					"Keys": [
 						{
 							"Key": "FailedToSaveValidationOrMappingRecords",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(598)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(564)"
 						}
 					]
 				},
@@ -221,7 +199,7 @@
 					"Keys": [
 						{
 							"Key": "ADifferentAssetTypeAlreadyExistsAtTheTarget",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(149)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(211)"
 						}
 					]
 				},
@@ -238,12 +216,34 @@
 				},
 				{
 					"Source": {
+						"Text": "A material definition was matched through a scene or prefab resource reference and the mesh's material names."
+					},
+					"Keys": [
+						{
+							"Key": "RelatedMaterialFileMatched",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(428)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "A material file in the same folder was matched by material name."
+					},
+					"Keys": [
+						{
+							"Key": "SharedMaterialFileMatched",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(401)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "A material reused during preparation was removed"
 					},
 					"Keys": [
 						{
 							"Key": "AMaterialReusedDuringPreparationWasRemoved",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(102)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(173)"
 						}
 					]
 				},
@@ -254,18 +254,29 @@
 					"Keys": [
 						{
 							"Key": "APluginParentMaterialIsMissing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(205)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(272)"
 						}
 					]
 				},
 				{
 					"Source": {
-						"Text": "A required file with the specified version is missing"
+						"Text": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
 					},
 					"Keys": [
 						{
-							"Key": "ARequiredFileWithTheSpecifiedVersionIsMissing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(130)"
+							"Key": "UnavailableSurfaceInput",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(577)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "A target Skeleton is required to import animations."
+					},
+					"Keys": [
+						{
+							"Key": "SelectAnimationSkeleton",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(89)"
 						}
 					]
 				},
@@ -276,7 +287,7 @@
 					"Keys": [
 						{
 							"Key": "ATaskIsAlreadyRunningWaitOrCancelBefore",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1732)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1751)"
 						}
 					]
 				},
@@ -298,7 +309,7 @@
 					"Keys": [
 						{
 							"Key": "ATextureReusedDuringPreparationWasRemoved",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(84)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(160)"
 						}
 					]
 				},
@@ -309,7 +320,7 @@
 					"Keys": [
 						{
 							"Key": "Add",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(100)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(104)"
 						}
 					]
 				},
@@ -320,7 +331,7 @@
 					"Keys": [
 						{
 							"Key": "AddREAssetLibraries",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1283)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1302)"
 						}
 					]
 				},
@@ -332,6 +343,17 @@
 						{
 							"Key": "AddToFavorites",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserSources.cpp(288)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Added"
+					},
+					"Keys": [
+						{
+							"Key": "ExtractDependencyAdded",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REExtractionDependencies.cpp(356)"
 						}
 					]
 				},
@@ -353,7 +375,7 @@
 					"Keys": [
 						{
 							"Key": "SelectAllChoices",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(165)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(205)"
 						}
 					]
 				},
@@ -370,12 +392,67 @@
 				},
 				{
 					"Source": {
+						"Text": "An existing animation uses a different Skeleton."
+					},
+					"Keys": [
+						{
+							"Key": "ExistingAnimationSkeletonDiffers",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(218)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "An existing material will be reused. Its dependencies were not checked."
+					},
+					"Keys": [
+						{
+							"Key": "ReusedMaterialSourceUnchecked",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(472)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "An existing texture will be reused. Its source was not checked."
+					},
+					"Keys": [
+						{
+							"Key": "ReusedTextureSourceUnchecked",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(209)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "An explicit import target under /Game is required"
 					},
 					"Keys": [
 						{
 							"Key": "AnExplicitImportTargetUnderGameIsRequired",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(298)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(284)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Animation Import Options"
+					},
+					"Keys": [
+						{
+							"Key": "AnimationImportOptions",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1766)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Animation compression did not produce valid playback data."
+					},
+					"Keys": [
+						{
+							"Key": "AnimationCompressionFailed",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(513)"
 						}
 					]
 				},
@@ -397,7 +474,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractArchives",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(74)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(79)"
 						}
 					]
 				},
@@ -441,7 +518,7 @@
 					"Keys": [
 						{
 							"Key": "AssetRetainedTheTargetLevelChangedSoPlacementWas",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(940)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(922)"
 						}
 					]
 				},
@@ -452,7 +529,29 @@
 					"Keys": [
 						{
 							"Key": "AssetRetainedThisResourceCannotBePlacedOrActor",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(973)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(949)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Assets with warnings that can still be imported. These are also included in the successful asset counts."
+					},
+					"Keys": [
+						{
+							"Key": "TaskWarningsHelp",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(40)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Associated resources contain different versions of this material. A default material will be used."
+					},
+					"Keys": [
+						{
+							"Key": "AmbiguousMaterialVariants",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(436)"
 						}
 					]
 				},
@@ -474,7 +573,40 @@
 					"Keys": [
 						{
 							"Key": "BindAnExistingExtractedFolder",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(85)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(70)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Bone '{0}' differs in case from target bone '{1}'; exact source names are required"
+					},
+					"Keys": [
+						{
+							"Key": "AnimationBoneCaseMismatch",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAnimationBuilder.cpp(41)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Bone '{0}' has a different or missing parent in the target Skeleton"
+					},
+					"Keys": [
+						{
+							"Key": "AnimationBoneParentMismatch",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAnimationBuilder.cpp(64)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Bone '{0}' uses a translation retargeting mode other than Animation; importing without changing the Skeleton cannot guarantee source motion"
+					},
+					"Keys": [
+						{
+							"Key": "AnimationRetargetModeMismatch",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAnimationBuilder.cpp(72)"
 						}
 					]
 				},
@@ -485,7 +617,7 @@
 					"Keys": [
 						{
 							"Key": "BothStaticAndSkeletalMainAssetTargetsExist",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(710)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(680)"
 						}
 					]
 				},
@@ -507,7 +639,7 @@
 					"Keys": [
 						{
 							"Key": "BrowseAndImportREAssets",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/RE2UEEditorModule.cpp(37)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/RE2UEEditorModule.cpp(33)"
 						}
 					]
 				},
@@ -518,7 +650,7 @@
 					"Keys": [
 						{
 							"Key": "BuildingIndex",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(501)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(505)"
 						}
 					]
 				},
@@ -562,11 +694,11 @@
 					"Keys": [
 						{
 							"Key": "Cancel",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1620)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1639)"
 						},
 						{
 							"Key": "CancelTask",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(143)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(183)"
 						}
 					]
 				},
@@ -577,7 +709,7 @@
 					"Keys": [
 						{
 							"Key": "CancelLoading",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(411)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(415)"
 						}
 					]
 				},
@@ -588,7 +720,7 @@
 					"Keys": [
 						{
 							"Key": "CancelRemainingItems",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1787)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(104)"
 						}
 					]
 				},
@@ -599,15 +731,15 @@
 					"Keys": [
 						{
 							"Key": "Cancelled",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(570)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(544)"
 						},
 						{
 							"Key": "ExtractOutcomeCancelled",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(343)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(398)"
 						},
 						{
 							"Key": "OutcomeCancelled",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1771)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(25)"
 						}
 					]
 				},
@@ -640,7 +772,7 @@
 					"Keys": [
 						{
 							"Key": "CancellingMainAssetsAlreadyBeingSavedWillFinishFirst",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(390)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(377)"
 						}
 					]
 				},
@@ -838,7 +970,18 @@
 					"Keys": [
 						{
 							"Key": "ExtractCategories",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(68)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(73)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Categories, paths and browser selection choose the starting files. DD2 material and texture dependencies are included automatically."
+					},
+					"Keys": [
+						{
+							"Key": "ExtractDependencyFilterHint",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(86)"
 						}
 					]
 				},
@@ -882,7 +1025,7 @@
 					"Keys": [
 						{
 							"Key": "CheckForLeftoverAssets",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(318)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(372)"
 						}
 					]
 				},
@@ -893,18 +1036,84 @@
 					"Keys": [
 						{
 							"Key": "CheckOutTheFileOrSelectAWritableFolder",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(168)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(231)"
 						}
 					]
 				},
 				{
 					"Source": {
-						"Text": "Choose JP2 thumbnail directory"
+						"Text": "Choose Asset List"
+					},
+					"Keys": [
+						{
+							"Key": "CreatorChooseList",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(605)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Choose Existing JP2 Thumbnails"
+					},
+					"Keys": [
+						{
+							"Key": "CreatorImportFolder",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(661)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Choose JP2 Thumbnail Directory"
 					},
 					"Keys": [
 						{
 							"Key": "CreatorChooseThumbnailDirectory",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(641)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Choose Natives or Its Parent Directory"
+					},
+					"Keys": [
+						{
+							"Key": "CreatorChooseNatives",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(599)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Choose Platform"
+					},
+					"Keys": [
+						{
+							"Key": "CreatorChooseNativePlatform",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(327)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Choose Source"
+					},
+					"Keys": [
+						{
+							"Key": "CreatorChooseSource",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(333)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Choose a Skeleton with matching source bone names and hierarchy."
+					},
+					"Keys": [
+						{
+							"Key": "ChooseMatchingSkeleton",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(137)"
 						}
 					]
 				},
@@ -965,45 +1174,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose asset list"
-					},
-					"Keys": [
-						{
-							"Key": "CreatorChooseList",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(605)"
-						}
-					]
-				},
-				{
-					"Source": {
 						"Text": "Choose categories and archives, then preview the extraction."
 					},
 					"Keys": [
 						{
 							"Key": "ExtractChoose",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(45)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Choose existing JP2 thumbnails"
-					},
-					"Keys": [
-						{
-							"Key": "CreatorImportFolder",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(661)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Choose natives or its parent directory"
-					},
-					"Keys": [
-						{
-							"Key": "CreatorChooseNatives",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(599)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(50)"
 						}
 					]
 				},
@@ -1020,27 +1196,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose platform"
-					},
-					"Keys": [
-						{
-							"Key": "CreatorChooseNativePlatform",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(327)"
-						}
-					]
-				},
-				{
-					"Source": {
 						"Text": "Choose source"
 					},
 					"Keys": [
 						{
 							"Key": "CreatorBrowseSource",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(221)"
-						},
-						{
-							"Key": "CreatorChooseSource",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(333)"
 						}
 					]
 				},
@@ -1095,7 +1256,7 @@
 					"Keys": [
 						{
 							"Key": "Collections",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1888)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1911)"
 						}
 					]
 				},
@@ -1107,6 +1268,17 @@
 						{
 							"Key": "CollectionsTooltipFormat",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(100)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Color variation blends SecondaryBaseMap with local ColorVariationMaskMap red. WorldColorMaskMap, world-space levels and HSBC adjustments are not reproduced; local mixing is a native approximation."
+					},
+					"Keys": [
+						{
+							"Key": "ApproximateLocalColorVariation",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(295)"
 						}
 					]
 				},
@@ -1150,7 +1322,7 @@
 					"Keys": [
 						{
 							"Key": "Completed",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(571)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(544)"
 						}
 					]
 				},
@@ -1161,7 +1333,7 @@
 					"Keys": [
 						{
 							"Key": "ConfirmTheTargetAndReimportSourceValidationDoesNot",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(539)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(516)"
 						}
 					]
 				},
@@ -1172,7 +1344,7 @@
 					"Keys": [
 						{
 							"Key": "CopyingLibraryPackage",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(504)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(508)"
 						}
 					]
 				},
@@ -1205,7 +1377,7 @@
 					"Keys": [
 						{
 							"Key": "CouldNotReadTheSourceFile",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(149)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(107)"
 						}
 					]
 				},
@@ -1216,7 +1388,7 @@
 					"Keys": [
 						{
 							"Key": "CouldNotSaveTheBindingCheckConfigurationFolderPermissions",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(171)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(163)"
 						}
 					]
 				},
@@ -1244,12 +1416,23 @@
 				},
 				{
 					"Source": {
+						"Text": "Create Editable Library"
+					},
+					"Keys": [
+						{
+							"Key": "CreatorCreate",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(432)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Create New Asset Library"
 					},
 					"Keys": [
 						{
 							"Key": "CreateNewAssetLibrary",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1293)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1312)"
 						}
 					]
 				},
@@ -1260,18 +1443,7 @@
 					"Keys": [
 						{
 							"Key": "NewCollection_Tooltip",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1938)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Create editable library"
-					},
-					"Keys": [
-						{
-							"Key": "CreatorCreate",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(432)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1961)"
 						}
 					]
 				},
@@ -1304,7 +1476,7 @@
 					"Keys": [
 						{
 							"Key": "CreatingAndSavingAssets",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(791)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(769)"
 						}
 					]
 				},
@@ -1316,17 +1488,6 @@
 						{
 							"Key": "CreatorPackaging",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(582)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "DD2BasicV1 reproduces basic PBR; Dirt, Detail, dynamic effects and special shading are incomplete"
-					},
-					"Keys": [
-						{
-							"Key": "DD2BasicV1ReproducesBasicPBRDirtDetailDynamicEffectsAnd",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(492)"
 						}
 					]
 				},
@@ -1409,12 +1570,56 @@
 				},
 				{
 					"Source": {
+						"Text": "Dependencies: {0} added, {1} missing, {2} absent from catalog; {3} meshes unresolved, {4} ambiguous"
+					},
+					"Keys": [
+						{
+							"Key": "ExtractDependencySummary",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(141)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Dependency scan cancelled."
+					},
+					"Keys": [
+						{
+							"Key": "ExtractDependencyCancelled",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REExtractionDependencies.cpp(252)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Descending"
 					},
 					"Keys": [
 						{
 							"Key": "DescendingOrder",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(333)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+					},
+					"Keys": [
+						{
+							"Key": "ApproximateDetailRoughness",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(271)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "DetailMap_Rotation is nonzero; its source rotation units are unverified, so detail UV rotation is not reproduced."
+					},
+					"Keys": [
+						{
+							"Key": "UnverifiedDetailRotation",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(267)"
 						}
 					]
 				},
@@ -1436,7 +1641,7 @@
 					"Keys": [
 						{
 							"Key": "DifferentSourcesInThisBatchMapToTheSame",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(834)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(811)"
 						}
 					]
 				},
@@ -1447,7 +1652,7 @@
 					"Keys": [
 						{
 							"Key": "DifferentSourcesMapToTheSameTarget",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(133)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(199)"
 						}
 					]
 				},
@@ -1475,12 +1680,23 @@
 				},
 				{
 					"Source": {
+						"Text": "Download List Files"
+					},
+					"Keys": [
+						{
+							"Key": "CreatorDownloadLists",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(230)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Download RE Asset Libraries"
 					},
 					"Keys": [
 						{
 							"Key": "DownloadREAssetLibraries",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1273)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1292)"
 						}
 					]
 				},
@@ -1503,17 +1719,6 @@
 						{
 							"Key": "DownloadFailedOrReturnedAConfirmationPermissionPageRetry",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(247)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Download list files"
-					},
-					"Keys": [
-						{
-							"Key": "CreatorDownloadLists",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(230)"
 						}
 					]
 				},
@@ -1557,7 +1762,7 @@
 					"Keys": [
 						{
 							"Key": "EditLibraryCatalog",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1296)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1315)"
 						}
 					]
 				},
@@ -1568,7 +1773,7 @@
 					"Keys": [
 						{
 							"Key": "EditLibraryCatalogTitle",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1349)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1368)"
 						}
 					]
 				},
@@ -1590,7 +1795,18 @@
 					"Keys": [
 						{
 							"Key": "EnableOverrideToUpdateExistingAssets",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(187)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(253)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Enable Override to update the animation, or choose another import folder."
+					},
+					"Keys": [
+						{
+							"Key": "OverrideAnimationSkeleton",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(219)"
 						}
 					]
 				},
@@ -1623,7 +1839,7 @@
 					"Keys": [
 						{
 							"Key": "EntryKeyIsMissingOrDuplicated",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(342)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(324)"
 						}
 					]
 				},
@@ -1645,7 +1861,7 @@
 					"Keys": [
 						{
 							"Key": "ExistingObjectsWereModifiedAndMayBeUnsavedOr",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(297)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(355)"
 						}
 					]
 				},
@@ -1678,7 +1894,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractNow",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(138)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(178)"
 						}
 					]
 				},
@@ -1689,7 +1905,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractGameFiles",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1308)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1327)"
 						}
 					]
 				},
@@ -1700,7 +1916,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractedRootFolder",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1552)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1571)"
 						}
 					]
 				},
@@ -1733,7 +1949,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractRunning",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(321)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(376)"
 						}
 					]
 				},
@@ -1744,7 +1960,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractLiveProgress",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(115)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(125)"
 						}
 					]
 				},
@@ -1755,7 +1971,18 @@
 					"Keys": [
 						{
 							"Key": "ExtractionCancelled",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(278)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(321)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced."
+					},
+					"Keys": [
+						{
+							"Key": "ApproximateEyeSurface",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(316)"
 						}
 					]
 				},
@@ -1766,7 +1993,7 @@
 					"Keys": [
 						{
 							"Key": "OutcomeFailed",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1771)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(23)"
 						}
 					]
 				},
@@ -1858,7 +2085,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractPathFilter",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(59)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(64)"
 						}
 					]
 				},
@@ -1880,11 +2107,11 @@
 					"Keys": [
 						{
 							"Key": "Filters",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(310)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(314)"
 						},
 						{
 							"Key": "Filters2",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(223)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(227)"
 						}
 					]
 				},
@@ -1895,7 +2122,7 @@
 					"Keys": [
 						{
 							"Key": "FindInContentBrowser",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1840)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1863)"
 						}
 					]
 				},
@@ -1906,7 +2133,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractOutcomeFinished",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(344)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(399)"
 						}
 					]
 				},
@@ -1928,7 +2155,7 @@
 					"Keys": [
 						{
 							"Key": "FixTheIssuesAndReimportSeeTheAffectedObject",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(244)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(310)"
 						}
 					]
 				},
@@ -1939,7 +2166,7 @@
 					"Keys": [
 						{
 							"Key": "FixTheSourceOrBindingThenValidateAgain",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(65)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(58)"
 						}
 					]
 				},
@@ -1950,7 +2177,7 @@
 					"Keys": [
 						{
 							"Key": "FlatImport",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(112)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(116)"
 						}
 					]
 				},
@@ -1961,7 +2188,7 @@
 					"Keys": [
 						{
 							"Key": "FlatImportAsksForASeparateUETargetFolder",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(112)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(116)"
 						}
 					]
 				},
@@ -1973,17 +2200,6 @@
 						{
 							"Key": "FlatDropTarget",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/Integration/REContentBrowserDrop.cpp(62)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Flat → "
-					},
-					"Keys": [
-						{
-							"Key": "FlatTargetPrefix",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1751)"
 						}
 					]
 				},
@@ -2011,12 +2227,45 @@
 				},
 				{
 					"Source": {
+						"Text": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+					},
+					"Keys": [
+						{
+							"Key": "UnverifiedFoliageDynamics",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(326)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Found"
+					},
+					"Keys": [
+						{
+							"Key": "TaskDependencyFound",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(174)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Found · "
 					},
 					"Keys": [
 						{
 							"Key": "Found",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1777)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(2001)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Fractional end frame {0} is rounded up to {1}; the last source pose is stored at the final UE key, extending duration by less than one source frame"
+					},
+					"Keys": [
+						{
+							"Key": "AnimationFractionalDuration",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAnimationBuilder.cpp(101)"
 						}
 					]
 				},
@@ -2027,7 +2276,7 @@
 					"Keys": [
 						{
 							"Key": "Game",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1524)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1543)"
 						}
 					]
 				},
@@ -2038,7 +2287,7 @@
 					"Keys": [
 						{
 							"Key": "GameExecutable",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1526)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1545)"
 						}
 					]
 				},
@@ -2104,7 +2353,7 @@
 					"Keys": [
 						{
 							"Key": "GetSection",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1272)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1291)"
 						}
 					]
 				},
@@ -2127,6 +2376,17 @@
 						{
 							"Key": "HTTPFileStreamingIsUnavailable",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/Library/RELibraryDownload.cpp(226)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced."
+					},
+					"Keys": [
+						{
+							"Key": "ApproximateHairSurface",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(303)"
 						}
 					]
 				},
@@ -2170,18 +2430,29 @@
 					"Keys": [
 						{
 							"Key": "Import",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(109)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(113)"
 						}
 					]
 				},
 				{
 					"Source": {
-						"Text": "Import JP2 folder"
+						"Text": "Import JP2 Folder"
 					},
 					"Keys": [
 						{
 							"Key": "CreatorImportThumbnails",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(338)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Import Log"
+					},
+					"Keys": [
+						{
+							"Key": "ImportLog",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(88)"
 						}
 					]
 				},
@@ -2198,12 +2469,23 @@
 				},
 				{
 					"Source": {
+						"Text": "Import RE animation"
+					},
+					"Keys": [
+						{
+							"Key": "ImportMotion",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAnimationBuilder.cpp(180)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Import and place at the current level origin"
 					},
 					"Keys": [
 						{
 							"Key": "ImportAndPlaceAtTheCurrentLevelOrigin",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1815)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1838)"
 						}
 					]
 				},
@@ -2225,7 +2507,7 @@
 					"Keys": [
 						{
 							"Key": "ImportIsNotSupportedForThisType",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(946)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(950)"
 						}
 					]
 				},
@@ -2236,7 +2518,7 @@
 					"Keys": [
 						{
 							"Key": "ImportStandaloneMDFThroughItsAssociatedMESH",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(68)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(147)"
 						}
 					]
 				},
@@ -2247,18 +2529,7 @@
 					"Keys": [
 						{
 							"Key": "ImportTo",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1712)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Import → "
-					},
-					"Keys": [
-						{
-							"Key": "ImportTargetPrefix",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1751)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1731)"
 						}
 					]
 				},
@@ -2269,7 +2540,7 @@
 					"Keys": [
 						{
 							"Key": "OutcomeImported",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1771)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(20)"
 						}
 					]
 				},
@@ -2291,7 +2562,7 @@
 					"Keys": [
 						{
 							"Key": "TaskCountSummary",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(587)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(560)"
 						}
 					]
 				},
@@ -2341,12 +2612,23 @@
 				},
 				{
 					"Source": {
+						"Text": "Included"
+					},
+					"Keys": [
+						{
+							"Key": "ExtractDependencyIncluded",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REExtractionDependencies.cpp(348)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Install Local Library Package"
 					},
 					"Keys": [
 						{
 							"Key": "InstallLocalLibraryPackage",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1292)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1311)"
 						}
 					]
 				},
@@ -2357,7 +2639,7 @@
 					"Keys": [
 						{
 							"Key": "InstallAnExistingREAssetLibrary",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1436)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1455)"
 						}
 					]
 				},
@@ -2379,7 +2661,7 @@
 					"Keys": [
 						{
 							"Key": "InstallationCompleteSelectTheNewLibraryOnTheLeft",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(529)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(533)"
 						}
 					]
 				},
@@ -2423,7 +2705,7 @@
 					"Keys": [
 						{
 							"Key": "InvalidLibraryID",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(294)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(280)"
 						}
 					]
 				},
@@ -2434,7 +2716,7 @@
 					"Keys": [
 						{
 							"Key": "InvalidPlacementTransform",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(304)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(288)"
 						}
 					]
 				},
@@ -2500,18 +2782,7 @@
 					"Keys": [
 						{
 							"Key": "KeepNewDependenciesReferencedByModifiedObjects",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(276)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Keep the base layer; these effects are deferred"
-					},
-					"Keys": [
-						{
-							"Key": "KeepTheBaseLayerTheseEffectsAreDeferred",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(479)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(339)"
 						}
 					]
 				},
@@ -2522,7 +2793,7 @@
 					"Keys": [
 						{
 							"Key": "KeptTheExistingMainAssetWithoutComparingItsContent",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(183)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(252)"
 						}
 					]
 				},
@@ -2533,7 +2804,7 @@
 					"Keys": [
 						{
 							"Key": "KeptTheExistingMainAssetWithoutReadingSourcesOr",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(725)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(640)"
 						}
 					]
 				},
@@ -2572,12 +2843,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Layered effects such as Dirt are deferred"
+						"Text": "LayerMask_HeightBlend1 is active. V3 blends the two surfaces with LDOA/vertex red; source height blending is not reproduced."
 					},
 					"Keys": [
 						{
-							"Key": "LayeredEffectsSuchAsDirtAreDeferred",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(402)"
+							"Key": "SourceHeightBlendNotReproduced",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(236)"
 						}
 					]
 				},
@@ -2588,7 +2859,7 @@
 					"Keys": [
 						{
 							"Key": "MaintainLibrary",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1295)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1314)"
 						}
 					]
 				},
@@ -2654,7 +2925,7 @@
 					"Keys": [
 						{
 							"Key": "LibraryGameOrPlatformBindingMismatchTheFirstPass",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(92)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(77)"
 						}
 					]
 				},
@@ -2665,7 +2936,7 @@
 					"Keys": [
 						{
 							"Key": "LibraryIdBindingIdAndAssetKeysAreRequired",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(287)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(276)"
 						}
 					]
 				},
@@ -2687,7 +2958,7 @@
 					"Keys": [
 						{
 							"Key": "LocalSourceAvailable",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(939)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(943)"
 						}
 					]
 				},
@@ -2699,17 +2970,6 @@
 						{
 							"Key": "LogicalPath",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(126)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "MDF is missing a material used by the mesh: {0}"
-					},
-					"Keys": [
-						{
-							"Key": "MDFIsMissingAMaterialUsedByTheMesh",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(363)"
 						}
 					]
 				},
@@ -2742,7 +3002,7 @@
 					"Keys": [
 						{
 							"Key": "ManageCollections",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1889)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1912)"
 						}
 					]
 				},
@@ -2753,18 +3013,29 @@
 					"Keys": [
 						{
 							"Key": "ManageCollectionsTooltip",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1890)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1913)"
 						}
 					]
 				},
 				{
 					"Source": {
-						"Text": "Material effect not reproduced in the first pass: {0}"
+						"Text": "Material"
 					},
 					"Keys": [
 						{
-							"Key": "MaterialEffectNotReproducedInTheFirstPass",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(463)"
+							"Key": "ExtractKindMaterial",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REExtractionDependencies.cpp(188)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+					},
+					"Keys": [
+						{
+							"Key": "BasicMaterialApproximation",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(602)"
 						}
 					]
 				},
@@ -2781,12 +3052,45 @@
 				},
 				{
 					"Source": {
+						"Text": "Mesh"
+					},
+					"Keys": [
+						{
+							"Key": "ExtractKindMesh",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REExtractionDependencies.cpp(167)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Missing"
+					},
+					"Keys": [
+						{
+							"Key": "TaskDependencyMissing",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(174)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Missing from selected archives"
+					},
+					"Keys": [
+						{
+							"Key": "ExtractDependencyMissing",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REExtractionDependencies.cpp(331)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Missing · "
 					},
 					"Keys": [
 						{
 							"Key": "Missing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1777)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(2001)"
 						}
 					]
 				},
@@ -2847,12 +3151,34 @@
 				},
 				{
 					"Source": {
+						"Text": "Motion slot {0}: {1}"
+					},
+					"Keys": [
+						{
+							"Key": "MotionDiagnostic",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(147)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Multiple material definitions match. All candidates are included; the binding remains unresolved."
+					},
+					"Keys": [
+						{
+							"Key": "ExtractMaterialAmbiguous",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REExtractionDependencies.cpp(195)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Name"
 					},
 					"Keys": [
 						{
 							"Key": "ColumnName",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1080)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1099)"
 						},
 						{
 							"Key": "SortByOptionLabel_Name",
@@ -2889,7 +3215,7 @@
 					"Keys": [
 						{
 							"Key": "NewCollection",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1937)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1960)"
 						}
 					]
 				},
@@ -2900,7 +3226,7 @@
 					"Keys": [
 						{
 							"Key": "NewAssetsCouldNotBeCleanedUp",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(317)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(371)"
 						}
 					]
 				},
@@ -2955,7 +3281,7 @@
 					"Keys": [
 						{
 							"Key": "NoDependencyAnalysisIsStoredRunValidateExplicitlyN",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1976)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1999)"
 						}
 					]
 				},
@@ -2966,7 +3292,62 @@
 					"Keys": [
 						{
 							"Key": "NoExtractedFolderBound",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(938)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(942)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "No material definition was found for {0}. A default material will be used."
+					},
+					"Keys": [
+						{
+							"Key": "MissingMaterialUseDefault",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(463)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "No material definition with matching names was found."
+					},
+					"Keys": [
+						{
+							"Key": "ExtractMaterialUnresolved",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REExtractionDependencies.cpp(166)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "No source animation bones map to the selected Skeleton"
+					},
+					"Keys": [
+						{
+							"Key": "AnimationNoMappedBones",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAnimationBuilder.cpp(80)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "No supported motions can be bound to the selected Skeleton."
+					},
+					"Keys": [
+						{
+							"Key": "NoMotionsMatchSkeleton",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(136)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "No supported opacity mask is available. The material will be imported as opaque."
+					},
+					"Keys": [
+						{
+							"Key": "MissingAlphaUseOpaque",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(583)"
 						}
 					]
 				},
@@ -2992,7 +3373,7 @@
 						},
 						{
 							"Key": "SelectNoChoices",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(178)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(218)"
 						}
 					]
 				},
@@ -3009,12 +3390,23 @@
 				},
 				{
 					"Source": {
+						"Text": "Not checked"
+					},
+					"Keys": [
+						{
+							"Key": "TaskDependencyNotChecked",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(173)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Not checked · "
 					},
 					"Keys": [
 						{
 							"Key": "NotChecked",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1777)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(2001)"
 						}
 					]
 				},
@@ -3036,7 +3428,7 @@
 					"Keys": [
 						{
 							"Key": "NotRecorded",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1982)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(2005)"
 						}
 					]
 				},
@@ -3047,7 +3439,7 @@
 					"Keys": [
 						{
 							"Key": "NotValidatedRunValidate",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(941)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(945)"
 						}
 					]
 				},
@@ -3069,7 +3461,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractSelectedOnly",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(84)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(94)"
 						}
 					]
 				},
@@ -3080,7 +3472,7 @@
 					"Keys": [
 						{
 							"Key": "OpenExtractFolder",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1311)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1330)"
 						}
 					]
 				},
@@ -3091,7 +3483,18 @@
 					"Keys": [
 						{
 							"Key": "ExtractOpenReport",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(127)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(167)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Open Supplemental Catalog"
+					},
+					"Keys": [
+						{
+							"Key": "ExtractOpenCatalog",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(161)"
 						}
 					]
 				},
@@ -3102,7 +3505,7 @@
 					"Keys": [
 						{
 							"Key": "OpenUEAsset",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1841)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1864)"
 						}
 					]
 				},
@@ -3113,7 +3516,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractOpenWhenFinished",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(98)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(108)"
 						}
 					]
 				},
@@ -3141,6 +3544,17 @@
 				},
 				{
 					"Source": {
+						"Text": "Optional"
+					},
+					"Keys": [
+						{
+							"Key": "TaskDependencyOptional",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(172)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Optional existing folder"
 					},
 					"Keys": [
@@ -3157,7 +3571,7 @@
 					"Keys": [
 						{
 							"Key": "OptionalStreamingFileIsMissingUsingTheBaseTexture",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(291)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(267)"
 						}
 					]
 				},
@@ -3168,7 +3582,7 @@
 					"Keys": [
 						{
 							"Key": "Optional",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1777)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(2001)"
 						}
 					]
 				},
@@ -3196,6 +3610,17 @@
 				},
 				{
 					"Source": {
+						"Text": "Override disabled"
+					},
+					"Keys": [
+						{
+							"Key": "TaskOverrideDisabled",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1811)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Override disabled: keep existing assets"
 					},
 					"Keys": [
@@ -3212,7 +3637,18 @@
 					"Keys": [
 						{
 							"Key": "OverrideDisabledKeepMatchingAssets",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1708)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1727)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Override enabled"
+					},
+					"Keys": [
+						{
+							"Key": "TaskOverrideEnabled",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1811)"
 						}
 					]
 				},
@@ -3227,7 +3663,7 @@
 						},
 						{
 							"Key": "OverrideEnabledUpdateMatchingMainAssetsAndDependencies2",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1708)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1727)"
 						}
 					]
 				},
@@ -3282,7 +3718,7 @@
 					"Keys": [
 						{
 							"Key": "ColumnPath",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1082)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1101)"
 						}
 					]
 				},
@@ -3293,7 +3729,7 @@
 					"Keys": [
 						{
 							"Key": "OutcomePending",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1771)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(24)"
 						}
 					]
 				},
@@ -3315,7 +3751,7 @@
 					"Keys": [
 						{
 							"Key": "Platform",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1525)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1544)"
 						}
 					]
 				},
@@ -3348,7 +3784,7 @@
 					"Keys": [
 						{
 							"Key": "PreparingReadingAndParsingSources",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(622)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(583)"
 						}
 					]
 				},
@@ -3370,7 +3806,18 @@
 					"Keys": [
 						{
 							"Key": "ExtractPreview",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(133)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(173)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Preview Index"
+					},
+					"Keys": [
+						{
+							"Key": "CreatorPreview",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(426)"
 						}
 					]
 				},
@@ -3382,17 +3829,6 @@
 						{
 							"Key": "CreatorPreviewCancelled",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(1020)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Preview index"
-					},
-					"Keys": [
-						{
-							"Key": "CreatorPreview",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(426)"
 						}
 					]
 				},
@@ -3436,7 +3872,7 @@
 					"Keys": [
 						{
 							"Key": "ProvideABindingIDLibraryGamePlatformAbsoluteExtracted",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(139)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(134)"
 						}
 					]
 				},
@@ -3447,7 +3883,7 @@
 					"Keys": [
 						{
 							"Key": "PublishingValidationResults",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(792)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(770)"
 						}
 					]
 				},
@@ -3458,7 +3894,7 @@
 					"Keys": [
 						{
 							"Key": "Queued2",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(361)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(340)"
 						}
 					]
 				},
@@ -3469,7 +3905,7 @@
 					"Keys": [
 						{
 							"Key": "Queued",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(359)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(339)"
 						}
 					]
 				},
@@ -3480,7 +3916,7 @@
 					"Keys": [
 						{
 							"Key": "BrowserTitle",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/RE2UEEditorModule.cpp(36)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/RE2UEEditorModule.cpp(32)"
 						}
 					]
 				},
@@ -3513,7 +3949,7 @@
 					"Keys": [
 						{
 							"Key": "RE2UETaskResults",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1752)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1814)"
 						}
 					]
 				},
@@ -3524,7 +3960,7 @@
 					"Keys": [
 						{
 							"Key": "RE2UEValidationAndDependencies",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1987)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(2010)"
 						}
 					]
 				},
@@ -3535,7 +3971,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractReadingArchives",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(261)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(304)"
 						}
 					]
 				},
@@ -3546,7 +3982,7 @@
 					"Keys": [
 						{
 							"Key": "ReadingLibraryPackage",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(498)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(502)"
 						}
 					]
 				},
@@ -3557,7 +3993,7 @@
 					"Keys": [
 						{
 							"Key": "ReadingLibrary",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(689)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(693)"
 						}
 					]
 				},
@@ -3574,12 +4010,45 @@
 				},
 				{
 					"Source": {
+						"Text": "Ready to Import"
+					},
+					"Keys": [
+						{
+							"Key": "TaskReadyToImport",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(20)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Ready to import"
+					},
+					"Keys": [
+						{
+							"Key": "ReadyToImport",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(996)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Recolor uses the two RGB masks and Color0-6 as a native region-color approximation. Source Roughness0-6 and dielectric-mask alpha behavior are not yet reproduced."
+					},
+					"Keys": [
+						{
+							"Key": "ApproximateRecolorRegions",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(285)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Reload Catalog and Thumbnails"
 					},
 					"Keys": [
 						{
 							"Key": "ReloadLibraryCatalog",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1302)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1321)"
 						}
 					]
 				},
@@ -3590,7 +4059,7 @@
 					"Keys": [
 						{
 							"Key": "RemoveFromCollectionFmt",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1946)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1969)"
 						}
 					]
 				},
@@ -3612,7 +4081,7 @@
 					"Keys": [
 						{
 							"Key": "RemoveFromCollectionTooltip",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1948)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1971)"
 						}
 					]
 				},
@@ -3656,13 +4125,13 @@
 					"Keys": [
 						{
 							"Key": "ManageLibraryThumbnails",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1299)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1318)"
 						}
 					]
 				},
 				{
 					"Source": {
-						"Text": "Render missing thumbnails"
+						"Text": "Render Missing Thumbnails"
 					},
 					"Keys": [
 						{
@@ -3678,7 +4147,7 @@
 					"Keys": [
 						{
 							"Key": "RepairThePluginContentInstallation",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(206)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(273)"
 						}
 					]
 				},
@@ -3689,7 +4158,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractReplaceExisting",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(91)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(101)"
 						}
 					]
 				},
@@ -3706,12 +4175,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Required source file found"
+						"Text": "Required"
 					},
 					"Keys": [
 						{
-							"Key": "RequiredSourceFileFound",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(129)"
+							"Key": "TaskDependencyRequired",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(172)"
 						}
 					]
 				},
@@ -3722,7 +4191,7 @@
 					"Keys": [
 						{
 							"Key": "Required",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1777)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(2001)"
 						}
 					]
 				},
@@ -3860,34 +4329,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Reused an existing material and its references without analyzing dependencies"
+						"Text": "Resource references"
 					},
 					"Keys": [
 						{
-							"Key": "ReusedAnExistingMaterialAndItsReferencesWithoutAnalyzing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(377)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Reused an existing material instance and its references without checking source content"
-					},
-					"Keys": [
-						{
-							"Key": "ReusedAnExistingMaterialInstanceAndItsReferencesWithout",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(388)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Reused an existing texture without checking its source content"
-					},
-					"Keys": [
-						{
-							"Key": "ReusedAnExistingTextureWithoutCheckingItsSourceContent",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(223)"
+							"Key": "ExtractKindReferences",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REExtractionDependencies.cpp(424)"
 						}
 					]
 				},
@@ -3898,18 +4345,7 @@
 					"Keys": [
 						{
 							"Key": "ReusedAnExistingTextureWithoutValidatingItsSource",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(212)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Review the base appearance in the UE material editor"
-					},
-					"Keys": [
-						{
-							"Key": "ReviewTheBaseAppearanceInTheUEMaterialEditor",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(496)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(205)"
 						}
 					]
 				},
@@ -3920,7 +4356,40 @@
 					"Keys": [
 						{
 							"Key": "ReviewTheChangesAndRetryTheImport",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(301)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(356)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Review the imported appearance in the Material Editor."
+					},
+					"Keys": [
+						{
+							"Key": "ReviewImportedAppearance",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(180)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Review the source and target skeletons. Automatic retargeting is not applied."
+					},
+					"Keys": [
+						{
+							"Key": "ReviewAnimationSkeletonBinding",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(129)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Review the unsupported motion. Other supported motions can still be imported."
+					},
+					"Keys": [
+						{
+							"Key": "ReviewUnsupportedMotion",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(149)"
 						}
 					]
 				},
@@ -3931,7 +4400,7 @@
 					"Keys": [
 						{
 							"Key": "ReviewTogetherWithTheAffectedAssets",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(280)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(340)"
 						}
 					]
 				},
@@ -3964,7 +4433,7 @@
 					"Keys": [
 						{
 							"Key": "Save",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1598)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1617)"
 						}
 					]
 				},
@@ -4129,7 +4598,7 @@
 					"Keys": [
 						{
 							"Key": "SearchNamesOrSourcePathsInTheCurrentCategory",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(316)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(320)"
 						}
 					]
 				},
@@ -4151,7 +4620,7 @@
 					"Keys": [
 						{
 							"Key": "SelectFlatImportFolder",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1693)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1712)"
 						}
 					]
 				},
@@ -4162,7 +4631,18 @@
 					"Keys": [
 						{
 							"Key": "SelectALibraryFirst",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1479)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1498)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select a target Skeleton before importing animations"
+					},
+					"Keys": [
+						{
+							"Key": "AnimationSelectSkeleton",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAnimationBuilder.cpp(25)"
 						}
 					]
 				},
@@ -4173,7 +4653,7 @@
 					"Keys": [
 						{
 							"Key": "SelectAWritableFolderUnderGame",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(122)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(189)"
 						}
 					]
 				},
@@ -4195,7 +4675,7 @@
 					"Keys": [
 						{
 							"Key": "InvalidGameExecutable",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(152)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(145)"
 						}
 					]
 				},
@@ -4228,7 +4708,7 @@
 					"Keys": [
 						{
 							"Key": "SelectAnotherFolder",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(695)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(665)"
 						}
 					]
 				},
@@ -4239,7 +4719,7 @@
 					"Keys": [
 						{
 							"Key": "SelectAnotherFolderExistingAssetsWillNotBeRenamed",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(153)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(212)"
 						}
 					]
 				},
@@ -4250,7 +4730,7 @@
 					"Keys": [
 						{
 							"Key": "SelectAnotherImportFolderOrEnableOverrideToUpdate",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(714)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(681)"
 						}
 					]
 				},
@@ -4261,7 +4741,7 @@
 					"Keys": [
 						{
 							"Key": "SelectAssetEntriesFirst",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1684)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1703)"
 						}
 					]
 				},
@@ -4283,7 +4763,18 @@
 					"Keys": [
 						{
 							"Key": "ExtractNothingSelected",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(255)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(298)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select the Extracted Root Folder Containing Natives"
+					},
+					"Keys": [
+						{
+							"Key": "SelectTheExtractedRootFolderContainingNatives",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1583)"
 						}
 					]
 				},
@@ -4294,18 +4785,18 @@
 					"Keys": [
 						{
 							"Key": "SelectTheAssociatedMESH",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(72)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(148)"
 						}
 					]
 				},
 				{
 					"Source": {
-						"Text": "Select the extracted root folder containing natives"
+						"Text": "Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."
 					},
 					"Keys": [
 						{
-							"Key": "SelectTheExtractedRootFolderContainingNatives",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1564)"
+							"Key": "AnimationSkeletonHelp",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1771)"
 						}
 					]
 				},
@@ -4316,7 +4807,18 @@
 					"Keys": [
 						{
 							"Key": "SelectGameExecutable",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1540)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1559)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Select the imported character's Skeleton in Animation Import Options."
+					},
+					"Keys": [
+						{
+							"Key": "ChooseCharacterSkeleton",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(90)"
 						}
 					]
 				},
@@ -4327,7 +4829,7 @@
 					"Keys": [
 						{
 							"Key": "SetGameExtractPaths",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1307)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1326)"
 						}
 					]
 				},
@@ -4338,7 +4840,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractionNeedsPaths",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1411)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1430)"
 						}
 					]
 				},
@@ -4349,7 +4851,7 @@
 					"Keys": [
 						{
 							"Key": "Settings",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(289)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(293)"
 						}
 					]
 				},
@@ -4421,12 +4923,34 @@
 				},
 				{
 					"Source": {
+						"Text": "Showing the first 100 dependency records. Choose Open Report to view all records."
+					},
+					"Keys": [
+						{
+							"Key": "ExtractDependencyMore",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(438)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Skeletal mesh placed"
 					},
 					"Keys": [
 						{
 							"Key": "SkeletalMeshPlaced",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(968)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(944)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced."
+					},
+					"Keys": [
+						{
+							"Key": "UnverifiedSkinCustomization",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(330)"
 						}
 					]
 				},
@@ -4437,7 +4961,7 @@
 					"Keys": [
 						{
 							"Key": "OutcomeSkipped",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1771)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(21)"
 						}
 					]
 				},
@@ -4536,7 +5060,7 @@
 					"Keys": [
 						{
 							"Key": "SortToolTip",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(332)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(336)"
 						}
 					]
 				},
@@ -4591,7 +5115,18 @@
 					"Keys": [
 						{
 							"Key": "SourceBindingSaved",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1609)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1628)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Source file found."
+					},
+					"Keys": [
+						{
+							"Key": "SourceFileFound",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(105)"
 						}
 					]
 				},
@@ -4602,7 +5137,18 @@
 					"Keys": [
 						{
 							"Key": "SourceFileMissing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(940)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(944)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Source file not found."
+					},
+					"Keys": [
+						{
+							"Key": "SourceFileNotFound",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(105)"
 						}
 					]
 				},
@@ -4624,7 +5170,7 @@
 					"Keys": [
 						{
 							"Key": "SourceUnknownRunValidate",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(937)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(941)"
 						}
 					]
 				},
@@ -4657,7 +5203,7 @@
 					"Keys": [
 						{
 							"Key": "StartTheImportAgain",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(88)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(100)"
 						}
 					]
 				},
@@ -4668,7 +5214,7 @@
 					"Keys": [
 						{
 							"Key": "StaticMeshPlaced",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(956)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(934)"
 						}
 					]
 				},
@@ -4679,7 +5225,7 @@
 					"Keys": [
 						{
 							"Key": "SteamStm",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1512)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1531)"
 						}
 					]
 				},
@@ -4690,18 +5236,18 @@
 					"Keys": [
 						{
 							"Key": "ExtractOutcomeStopped",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(344)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(399)"
 						}
 					]
 				},
 				{
 					"Source": {
-						"Text": "Streaming and base texture dimensions or formats do not match"
+						"Text": "Streaming"
 					},
 					"Keys": [
 						{
-							"Key": "StreamingAndBaseTextureDimensionsOrFormatsDoNot",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(273)"
+							"Key": "ExtractKindStreaming",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REExtractionDependencies.cpp(96)"
 						}
 					]
 				},
@@ -4713,6 +5259,17 @@
 						{
 							"Key": "CreatorGameSF6",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(85)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Supplemental catalog ignored: "
+					},
+					"Keys": [
+						{
+							"Key": "ExtractCatalogIgnored",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(351)"
 						}
 					]
 				},
@@ -4751,7 +5308,7 @@
 				},
 				{
 					"Source": {
-						"Text": "Tags (comma separated)"
+						"Text": "Tags (comma-separated)"
 					},
 					"Keys": [
 						{
@@ -4762,12 +5319,34 @@
 				},
 				{
 					"Source": {
+						"Text": "Target Skeleton omits {0} source bones in complete branches; skipped {1} animation tracks"
+					},
+					"Keys": [
+						{
+							"Key": "AnimationOmittedBranches",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAnimationBuilder.cpp(90)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Target missing"
 					},
 					"Keys": [
 						{
 							"Key": "TargetMissing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1970)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1993)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Texture"
+					},
+					"Keys": [
+						{
+							"Key": "ExtractKindTexture",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REExtractionDependencies.cpp(221)"
 						}
 					]
 				},
@@ -4778,18 +5357,18 @@
 					"Keys": [
 						{
 							"Key": "TheUEMainAssetTypeDoesNotMatchThe",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(518)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(500)"
 						}
 					]
 				},
 				{
 					"Source": {
-						"Text": "The base layer specifies UV1, but the mesh only has UV0; the approximation uses UV0"
+						"Text": "The animation source changed after preparation."
 					},
 					"Keys": [
 						{
-							"Key": "TheBaseLayerSpecifiesUV1ButTheMeshOnly",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(398)"
+							"Key": "AnimationSourceChanged",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(99)"
 						}
 					]
 				},
@@ -4801,28 +5380,6 @@
 						{
 							"Key": "CreatorEmptyRender",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(939)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "The first pass does not preserve every game mip"
-					},
-					"Keys": [
-						{
-							"Key": "TheFirstPassDoesNotPreserveEveryGameMip",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(510)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "The first pass only supports validated DD2 MESH240423143 / MDF40 / TEX760230703"
-					},
-					"Keys": [
-						{
-							"Key": "TheFirstPassOnlySupportsValidatedDD2MESH240423143MDF40",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(104)"
 						}
 					]
 				},
@@ -4850,23 +5407,12 @@
 				},
 				{
 					"Source": {
-						"Text": "The masked material has no recognized alpha channel"
-					},
-					"Keys": [
-						{
-							"Key": "TheMaskedMaterialHasNoRecognizedAlphaChannel",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(444)"
-						}
-					]
-				},
-				{
-					"Source": {
 						"Text": "The original category was removed; returned to the library root"
 					},
 					"Keys": [
 						{
 							"Key": "TheOriginalCategoryWasRemovedReturnedToTheLibrary2",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(638)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(642)"
 						}
 					]
 				},
@@ -4888,18 +5434,18 @@
 					"Keys": [
 						{
 							"Key": "TheRecordedUEMainAssetIsMissing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(513)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(496)"
 						}
 					]
 				},
 				{
 					"Source": {
-						"Text": "The same texture is used for both color and linear data"
+						"Text": "The second layer has neither the selected vertex-color mask nor a supported LDOA texture. Layer blending is disabled."
 					},
 					"Keys": [
 						{
-							"Key": "TheSameTextureIsUsedForBothColorAnd",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(190)"
+							"Key": "MissingLayerBlendInput",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(222)"
 						}
 					]
 				},
@@ -4921,7 +5467,18 @@
 					"Keys": [
 						{
 							"Key": "TheSpecifiedFileVersionIsMissingOtherVersionsWill",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(139)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(111)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The streaming texture does not match the base texture. The base texture will be used."
+					},
+					"Keys": [
+						{
+							"Key": "StreamingMismatchUseBase",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(249)"
 						}
 					]
 				},
@@ -4932,7 +5489,7 @@
 					"Keys": [
 						{
 							"Key": "TheTargetFileIsReadOnly",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(167)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(230)"
 						}
 					]
 				},
@@ -4949,12 +5506,56 @@
 				},
 				{
 					"Source": {
+						"Text": "The {0} input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+					},
+					"Keys": [
+						{
+							"Key": "MissingExtraSurfaceInput",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(545)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "This favorite folder is no longer in the library; remove it from Favorites"
 					},
 					"Keys": [
 						{
 							"Key": "ThisFavoriteFolderIsNoLongerInTheLibrary",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(658)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(662)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "This material effect is not reproduced: {0}"
+					},
+					"Keys": [
+						{
+							"Key": "AdditionalMaterialEffect",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(595)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "This material requests a second UV channel, but the mesh has only one. The first UV channel will be used."
+					},
+					"Keys": [
+						{
+							"Key": "MissingSurfaceSecondaryUV",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(502)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "This motion list contains no supported skeletal animation clips to import."
+					},
+					"Keys": [
+						{
+							"Key": "NoSupportedAnimationClips",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(154)"
 						}
 					]
 				},
@@ -4965,7 +5566,7 @@
 					"Keys": [
 						{
 							"Key": "ThisResourceTypeIsNotSupportedInTheFirst",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(73)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(63)"
 						}
 					]
 				},
@@ -5064,7 +5665,7 @@
 					"Keys": [
 						{
 							"Key": "ColumnType",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1081)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1100)"
 						}
 					]
 				},
@@ -5075,7 +5676,7 @@
 					"Keys": [
 						{
 							"Key": "TypeNotRecorded",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1970)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1993)"
 						}
 					]
 				},
@@ -5097,7 +5698,7 @@
 					"Keys": [
 						{
 							"Key": "UEFailedToSaveTheAsset",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(455)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(523)"
 						}
 					]
 				},
@@ -5109,6 +5710,17 @@
 						{
 							"Key": "UEImportTarget2",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(946)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "UE rejected animation keys for bone '{0}'"
+					},
+					"Keys": [
+						{
+							"Key": "AnimationKeysRejected",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAnimationBuilder.cpp(212)"
 						}
 					]
 				},
@@ -5130,18 +5742,7 @@
 					"Keys": [
 						{
 							"Key": "Unpack",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1306)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Unsupported base shading semantics: {0}"
-					},
-					"Keys": [
-						{
-							"Key": "UnsupportedBaseShadingSemantics",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(403)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1325)"
 						}
 					]
 				},
@@ -5196,7 +5797,7 @@
 					"Keys": [
 						{
 							"Key": "UseAddToInstallAnExistingReassetlibPackage",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.h(179)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.h(180)"
 						}
 					]
 				},
@@ -5218,7 +5819,7 @@
 					"Keys": [
 						{
 							"Key": "UseOriginalPathImportOrSelectADifferentTarget",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(135)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(200)"
 						}
 					]
 				},
@@ -5229,18 +5830,18 @@
 					"Keys": [
 						{
 							"Key": "UseOriginalPathModeOrSeparateTargetFolders",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(838)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(812)"
 						}
 					]
 				},
 				{
 					"Source": {
-						"Text": "Using the highest complete mip; UE generates the remaining mips"
+						"Text": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
 					},
 					"Keys": [
 						{
-							"Key": "UsingTheHighestCompleteMipUEGeneratesTheRemaining",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(506)"
+							"Key": "ApproximateVFXSurface",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(334)"
 						}
 					]
 				},
@@ -5251,7 +5852,7 @@
 					"Keys": [
 						{
 							"Key": "Valid",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1970)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1993)"
 						}
 					]
 				},
@@ -5262,7 +5863,7 @@
 					"Keys": [
 						{
 							"Key": "Validate",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(106)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(110)"
 						}
 					]
 				},
@@ -5273,7 +5874,7 @@
 					"Keys": [
 						{
 							"Key": "ValidateAgainBypassCache",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1809)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1832)"
 						}
 					]
 				},
@@ -5295,7 +5896,18 @@
 					"Keys": [
 						{
 							"Key": "OutcomeValidated",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1771)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(156)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Validation Log"
+					},
+					"Keys": [
+						{
+							"Key": "ValidationLog",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(87)"
 						}
 					]
 				},
@@ -5306,7 +5918,7 @@
 					"Keys": [
 						{
 							"Key": "ValidationBlocked",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(945)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(949)"
 						}
 					]
 				},
@@ -5317,7 +5929,18 @@
 					"Keys": [
 						{
 							"Key": "ValidationHasWarnings",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(944)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(948)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Validation is currently supported for Dragon's Dogma 2 assets."
+					},
+					"Keys": [
+						{
+							"Key": "SupportedGameValidation",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(82)"
 						}
 					]
 				},
@@ -5328,7 +5951,7 @@
 					"Keys": [
 						{
 							"Key": "ValidationPassedDoesNotMeanImported",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(942)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(946)"
 						}
 					]
 				},
@@ -5416,7 +6039,7 @@
 					"Keys": [
 						{
 							"Key": "ViewLatestTask",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1832)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1855)"
 						}
 					]
 				},
@@ -5427,7 +6050,7 @@
 					"Keys": [
 						{
 							"Key": "ViewValidationDependencyResults",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1826)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1849)"
 						}
 					]
 				},
@@ -5444,12 +6067,34 @@
 				},
 				{
 					"Source": {
+						"Text": "Warnings"
+					},
+					"Keys": [
+						{
+							"Key": "TaskWarnings",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(22)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Water retains source base color and opacity. Depth-color textures, normal sequences, foam, flow and runtime ripple textures are not reproduced; source depth units are unverified."
+					},
+					"Keys": [
+						{
+							"Key": "UnverifiedWaterDynamics",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(322)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Wrong type"
 					},
 					"Keys": [
 						{
 							"Key": "WrongType",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1970)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1993)"
 						}
 					]
 				},
@@ -5461,6 +6106,17 @@
 						{
 							"Key": "XLarge",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(512)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Zero-duration source pose is represented by one constant UE frame interval"
+					},
+					"Keys": [
+						{
+							"Key": "AnimationConstantPoseDuration",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAnimationBuilder.cpp(96)"
 						}
 					]
 				},
@@ -5493,7 +6149,7 @@
 					"Keys": [
 						{
 							"Key": "AssetCountWithStatus",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(404)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(408)"
 						}
 					]
 				},
@@ -5505,6 +6161,28 @@
 						{
 							"Key": "CreatorWorking",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(579)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "{0} / {1}"
+					},
+					"Keys": [
+						{
+							"Key": "TaskFraction",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(143)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "{0} = {1} is not a UV0/UV1 selection. V3 uses UV0; the original value is retained in source metadata."
+					},
+					"Keys": [
+						{
+							"Key": "UnsupportedSurfaceUVSelection",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(24)"
 						}
 					]
 				},
@@ -5526,7 +6204,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractPreviewWithIssues",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(408)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(481)"
 						}
 					]
 				},
@@ -5554,23 +6232,12 @@
 				},
 				{
 					"Source": {
-						"Text": "{0} is missing BaseDielectricMap or a supported normal slot"
-					},
-					"Keys": [
-						{
-							"Key": "IsMissingBaseDielectricMapOrASupportedNormalSlot",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(420)"
-						}
-					]
-				},
-				{
-					"Source": {
 						"Text": "{0} items"
 					},
 					"Keys": [
 						{
 							"Key": "AssetCountLabelPlural",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(389)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(393)"
 						}
 					]
 				},
@@ -5581,7 +6248,7 @@
 					"Keys": [
 						{
 							"Key": "AssetCountLabelPluralPlusSelection",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(399)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(403)"
 						}
 					]
 				},
@@ -5631,12 +6298,34 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} · {1}"
+					},
+					"Keys": [
+						{
+							"Key": "TaskHeader",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1812)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "{0} · {1} browsable entries · loaded in {2} s{3}"
 					},
 					"Keys": [
 						{
 							"Key": "LibraryLoadSummary",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(620)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(624)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "{0} · {1} · {2}\n  {3}\n"
+					},
+					"Keys": [
+						{
+							"Key": "TaskDependencyLine",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(171)"
 						}
 					]
 				},
@@ -5647,7 +6336,18 @@
 					"Keys": [
 						{
 							"Key": "ExtractTarget",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(53)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(58)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "{0} → {1} · {2}"
+					},
+					"Keys": [
+						{
+							"Key": "TaskImportTarget",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(1808)"
 						}
 					]
 				},
@@ -5664,12 +6364,12 @@
 				},
 				{
 					"Source": {
-						"Text": "{0}: not reproduced in the first pass: {1}"
+						"Text": "{0}: assets / total assets in this task"
 					},
 					"Keys": [
 						{
-							"Key": "NotReproducedInTheFirstPass",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(474)"
+							"Key": "TaskCountHelp",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(41)"
 						}
 					]
 				},
@@ -5691,7 +6391,7 @@
 					"Keys": [
 						{
 							"Key": "ExtractResultSummary",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(345)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(400)"
 						}
 					]
 				},

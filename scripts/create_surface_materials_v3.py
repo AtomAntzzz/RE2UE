@@ -1,0 +1,522 @@
+"""Author DD2 V3 native materials/functions in UE 5.8; V1/V2 are untouched.
+
+Run with runpy.run_path(path, run_name='__main__'). Parameter manifests and
+AGL graph/compile snapshots are written under Saved/Acceptance. This is a
+source-informed native approximation, not a reconstruction of RE shader code.
+"""
+import json
+import struct
+from pathlib import Path
+
+FOLDER = '/RE2UE/Materials'
+FUNCTION_FOLDER = FOLDER + '/FunctionsV3'
+FAMILIES = ('Surface', 'Layered', 'Foliage', 'Skin', 'Hair', 'Eye', 'Water', 'Decal', 'Unlit')
+
+
+class Graph:
+    """Small authoring helper shared by materials and material functions."""
+    def __init__(self, asset, is_function=False):
+        self.asset = asset
+        self.is_function = is_function
+        self.parameters = {}
+        self.nodes = []
+        self.group = 'Inputs'
+        self.description = ''
+        self.section = -1
+        self.row = 0
+
+    def section_start(self, title, description):
+        self.section += 1
+        self.row = 0
+        self.group = title
+        self.description = description
+
+    def op(self, cls, inputs=None, **properties):
+        lib = unreal.MaterialEditingLibrary
+        create = (lib.create_material_expression_in_function if self.is_function
+                  else lib.create_material_expression)
+        expression = create(self.asset, getattr(unreal, 'MaterialExpression' + cls),
+                            -7000 + self.section * 2100 + (self.row % 5) * 340,
+                            (self.row // 5) * 260)
+        assert expression is not None, cls
+        expression.set_editor_property('desc', self.group + (' - ' + self.description if self.row == 0 else ''))
+        self.row += 1
+        for key, value in properties.items():
+            if key in ('constant', 'default_value') and isinstance(value, tuple):
+                value = unreal.LinearColor(*value)
+            expression.set_editor_property(key, value)
+        self.nodes.append(expression)
+        for pin, source in (inputs or {}).items():
+            self.link(source, expression, pin)
+        return expression, ''
+
+    def link(self, source, destination, pin):
+        expression, output = source
+        if pin == 'Input':
+            names = unreal.MaterialEditingLibrary.get_material_expression_input_names(destination)
+            assert len(names) == 1, (destination.get_name(), names)
+            pin = str(names[0])
+        assert unreal.MaterialEditingLibrary.connect_material_expressions(
+            expression, output, destination, pin), (expression.get_name(), output, destination.get_name(), pin)
+
+    def inp(self, name, kind):
+        return self.op('FunctionInput', input_name=name,
+                       input_type=getattr(unreal.FunctionInputType, 'FUNCTION_INPUT_' + kind),
+                       sort_priority=len(self.nodes))
+
+    def out(self, name, source):
+        return self.op('FunctionOutput', output_name=name, sort_priority=len(self.nodes),
+                       inputs={'Input': source})
+
+    def param(self, name, value, kind='Scalar'):
+        self.parameters[name] = {'type': kind, 'default': value, 'group': self.group}
+        return self.op(kind + 'Parameter', parameter_name=name, default_value=value, group=self.group)
+
+    def switch(self, name, false, true, default=False):
+        self.parameters[name] = {'type': 'StaticSwitch', 'default': default, 'group': self.group}
+        return self.op('StaticSwitchParameter', parameter_name=name, default_value=default,
+                       group=self.group, inputs={'True': true, 'False': false})
+
+    def call(self, name, functions, **inputs):
+        return self.op('MaterialFunctionCall', material_function=functions[name], inputs=inputs)
+
+    def texture(self, name, texture, color=False):
+        self.parameters[name] = {'type': 'Texture', 'default': texture.get_path_name(), 'group': self.group}
+        return self.op('TextureObjectParameter', parameter_name=name, texture=texture,
+                       sampler_type=(unreal.MaterialSamplerType.SAMPLERTYPE_COLOR if color
+                                     else unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR), group=self.group)
+
+    def sample(self, texture, uv, color=False):
+        return self.op('TextureSample', sampler_type=(unreal.MaterialSamplerType.SAMPLERTYPE_COLOR if color
+                      else unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),
+                      inputs={'Tex': texture, 'UVs': uv})
+
+
+def channel(source, name):
+    return source[0], name
+
+
+def mul(g, a, b):
+    return g.op('Multiply', inputs={'A': a, 'B': b})
+
+
+def lerp(g, a, b, alpha):
+    return g.op('LinearInterpolate', inputs={'A': a, 'B': b, 'Alpha': alpha})
+
+
+def mask(g, value, channels):
+    return g.op('ComponentMask', inputs={'Input': value}, **{c: c in channels for c in 'rgba'})
+
+
+def build_uv(g):
+    uv = g.inp('UV', 'VECTOR2')
+    transform = g.inp('TilingOffset', 'VECTOR4')
+    scaled = mul(g, uv, mask(g, transform, 'rg'))
+    g.out('UV', g.op('Add', inputs={'A': scaled, 'B': mask(g, transform, 'ba')}))
+
+
+def build_normal_decode(g):
+    packed = g.inp('Packed', 'VECTOR4')
+    signed = g.op('Subtract', const_b=1, inputs={'A': g.op('Multiply', const_b=2, inputs={'A': packed})})
+    g.out('RGB', mask(g, signed, 'rgb'))
+    ag = g.op('AppendVector', inputs={'A': mask(g, signed, 'a'), 'B': mask(g, signed, 'g')})
+    g.out('AG', g.op('DeriveNormalZ', inputs={'Input': ag}))
+    g.out('RG', g.op('DeriveNormalZ', inputs={'Input': mask(g, signed, 'rg')}))
+
+
+def build_normal_blend(g):
+    # Reoriented normal mapping: t=base+(0,0,1), u=detail*(-1,-1,1),
+    # r=normalize(t*dot(t,u)/t.z-u). Flat base/detail are exact identities.
+    base = g.inp('BaseNormal', 'VECTOR3')
+    detail = g.inp('DetailNormal', 'VECTOR3')
+    t = g.op('Add', inputs={'A': base, 'B': g.op('Constant3Vector', constant=(0, 0, 1, 0))})
+    u = mul(g, detail, g.op('Constant3Vector', constant=(-1, -1, 1, 0)))
+    scale = g.op('Divide', inputs={'A': g.op('DotProduct', inputs={'A': t, 'B': u}), 'B': mask(g, t, 'b')})
+    result = g.op('Subtract', inputs={'A': mul(g, t, scale), 'B': u})
+    g.out('Normal', g.op('Normalize', inputs={'Input': result}))
+
+
+def build_detail(g, functions):
+    base = g.inp('BaseNormal', 'VECTOR3')
+    roughness = g.inp('Roughness', 'SCALAR')
+    texture = g.inp('DetailTexture', 'TEXTURE2D')
+    uv = g.inp('UV', 'VECTOR2')
+    weight = g.inp('Mask', 'SCALAR')
+    strength = mul(g, weight, g.inp('NormalStrength', 'SCALAR'))
+    rough_strength = mul(g, weight, g.inp('RoughnessStrength', 'SCALAR'))
+    sample = g.sample(texture, uv)
+    xy = g.op('Subtract', const_b=1, inputs={'A': g.op('Multiply', const_b=2, inputs={'A': mask(g, sample, 'rg')})})
+    detail = g.op('DeriveNormalZ', inputs={'Input': mul(g, xy, strength)})
+    detail = g.op('Normalize', inputs={'Input': detail})
+    normal = g.call('NormalBlend', functions, BaseNormal=base, DetailNormal=detail)
+    g.out('Normal', channel(normal, 'Normal'))
+    corrected = g.op('Saturate', inputs={'Input': g.op('Add', const_b=0.4, inputs={'A': channel(sample, 'A')})})
+    g.out('Roughness', lerp(g, roughness, mul(g, roughness, corrected), rough_strength))
+
+
+def build_recolor(g):
+    # RGB regions in each mask, remainder Color0. Normalize overlapping weights.
+    uv = g.inp('UV', 'VECTOR2')
+    masks = [g.sample(g.inp('Mask' + str(i), 'TEXTURE2D'), uv) for i in (1, 2)]
+    colors = [g.inp('Color' + str(i), 'VECTOR3') for i in range(7)]
+    weights = [channel(sample, c) for sample in masks for c in 'RGB']
+    total = weights[0]
+    for weight in weights[1:]: total = g.op('Add', inputs={'A': total, 'B': weight})
+    remaining = g.op('Saturate', inputs={'Input': g.op('OneMinus', inputs={'Input': total})})
+    color = mul(g, colors[0], remaining)
+    for tint, weight in zip(colors[1:], weights):
+        color = g.op('Add', inputs={'A': color, 'B': mul(g, tint, weight)})
+    denominator = g.op('Max', const_b=1, inputs={'A': total})
+    g.out('Color', g.op('Divide', inputs={'A': color, 'B': denominator}))
+
+
+def build_layer(g):
+    base = g.inp('Base', 'MATERIAL_ATTRIBUTES')
+    layer = g.inp('Layer', 'MATERIAL_ATTRIBUTES')
+    weight = g.op('Saturate', inputs={'Input': g.inp('Weight', 'SCALAR')})
+    g.out('Attributes', g.op('BlendMaterialAttributes', inputs={'A': base, 'B': layer, 'Alpha': weight}))
+
+
+def asset(name, folder, function=False):
+    path = folder + '/' + name
+    assets = unreal.EditorAssetLibrary
+    if assets.does_asset_exist(path):
+        result = assets.load_asset(path)
+    else:
+        cls = unreal.MaterialFunction if function else unreal.Material
+        factory = unreal.MaterialFunctionFactoryNew() if function else unreal.MaterialFactoryNew()
+        result = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, folder, cls, factory)
+    assert result is not None, path
+    lib = unreal.MaterialEditingLibrary
+    # UE 5.8 DeleteAll* iterates the live array while removing entries and
+    # therefore skips old nodes. Snapshot first; never leave duplicate inputs.
+    expressions = list((lib.get_material_function_expressions if function
+                        else lib.get_material_expressions)(result))
+    delete = lib.delete_material_expression_in_function if function else lib.delete_material_expression
+    for expression in expressions:
+        delete(result, expression)
+    count = (lib.get_num_material_expressions_in_function if function
+             else lib.get_num_material_expressions)(result)
+    assert count == 0, (path, count)
+    return result
+
+
+def create_functions(scratch):
+    result = {}
+    reports = []
+    for name, builder in [('UV', build_uv), ('NormalDecode', build_normal_decode),
+                          ('NormalBlend', build_normal_blend), ('Detail', build_detail),
+                          ('Recolor', build_recolor), ('Layer', build_layer)]:
+        function = asset('MF_DD2V3_' + name, FUNCTION_FOLDER, True)
+        graph = Graph(function, True)
+        graph.section_start(name, 'Shared native nodes; explicit inputs, no hidden instance parameters.')
+        builder(graph, result) if name == 'Detail' else builder(graph)
+        unreal.MaterialEditingLibrary.update_material_function(function)
+        assert unreal.EditorAssetLibrary.save_loaded_asset(function)
+        exported = json.loads(unreal.AgentGraphMaterialLibrary.export_material_function_graph(function.get_path_name()))
+        assert exported['success'], exported
+        assert len(exported['nodes']) == len(graph.nodes), (name, len(exported['nodes']), len(graph.nodes))
+        input_names = [n['input_name'] for n in exported['nodes'] if n['class'] == 'MaterialExpressionFunctionInput']
+        assert len(input_names) == len(set(input_names)), (name, input_names)
+        (scratch / (function.get_name() + '.graph.json')).write_text(json.dumps(exported, indent=2), encoding='utf-8')
+        reports.append({'asset': function.get_path_name(), 'nodes': len(graph.nodes)})
+        result[name] = function
+    return result, reports
+
+
+def transformed_uv(g, functions, uv, name):
+    transform = g.param(name, (1, 1, 0, 0), 'Vector')
+    # A VectorParameter's first output is RGB; explicitly append W.
+    rgba = g.op('AppendVector', inputs={'A': transform, 'B': channel(transform, 'A')})
+    return channel(g.call('UV', functions, UV=uv, TilingOffset=rgba), 'UV')
+
+
+def rgba(g, sample):
+    return g.op('AppendVector', inputs={'A': sample, 'B': channel(sample, 'A')})
+
+
+def add_detail_recolor(g, functions, textures, uv0, uv1, base, normal, roughness, base_tint):
+    g.section_start('Detail', 'DTAL RG normal + MaskMap.R; roughness alpha + 0.4 is an explicit approximation.')
+    uv = transformed_uv(g, functions, g.switch('UseDetailUV1', uv0, uv1), 'DetailUVTilingOffset')
+    mask_uv = transformed_uv(g, functions, g.switch('UseDetailMaskUV1', uv0, uv1), 'DetailMaskUVTilingOffset')
+    detail = g.texture('DetailMap', textures['normal'])
+    weight = channel(g.sample(g.texture('DetailMaskMap', textures['white_data']), mask_uv), 'R')
+    weight = g.switch('UseDetailMask', g.op('Constant', r=1), weight)
+    applied = g.call('Detail', functions, BaseNormal=normal, Roughness=roughness, DetailTexture=detail,
+                     UV=uv, Mask=weight, NormalStrength=g.param('DetailNormalStrength', 0),
+                     RoughnessStrength=g.param('DetailRoughnessStrength', 0))
+    normal = g.switch('UseDetail', normal, channel(applied, 'Normal'))
+    roughness = g.switch('UseDetail', roughness, channel(applied, 'Roughness'))
+    g.section_start('Recolor', 'Two linear RGB region masks, seven colors. Normalized native approximation.')
+    recolor_inputs = {f'Color{i}': g.param(f'RecolorColor{i}', (1, 1, 1, 1), 'Vector') for i in range(7)}
+    recolor = g.call('Recolor', functions, UV=uv0,
+                     Mask1=g.texture('RecolorMaskMap', textures['black_data']),
+                     Mask2=g.texture('RecolorMaskMap2', textures['black_data']), **recolor_inputs)
+    base = g.switch('UseRecolor', base, mul(g, channel(recolor, 'Color'), base_tint))
+    return base, normal, roughness
+
+
+def create_surface(family, functions, textures, scratch):
+    name = 'M_DD2SurfaceV3' + ('' if family == 'Surface' else '_' + family)
+    mat = asset(name, FOLDER)
+    mat.set_editor_property('tangent_space_normal', family != 'Hair')
+    mat.set_editor_property('two_sided', family in ('Foliage', 'Hair'))
+    mat.set_editor_property('used_with_skeletal_mesh', True)
+    mat.set_editor_property('material_domain', unreal.MaterialDomain.MD_DEFERRED_DECAL
+                            if family == 'Decal' else unreal.MaterialDomain.MD_SURFACE)
+    blend = ('BLEND_TRANSLUCENT' if family in ('Water', 'Decal') else
+             'BLEND_MASKED' if family in ('Foliage', 'Hair') else 'BLEND_OPAQUE')
+    mat.set_editor_property('blend_mode', getattr(unreal.BlendMode, blend))
+    model = {'Foliage': 'MSM_TWO_SIDED_FOLIAGE', 'Skin': 'MSM_SUBSURFACE',
+             'Hair': 'MSM_HAIR', 'Eye': 'MSM_CLEAR_COAT', 'Unlit': 'MSM_UNLIT'}.get(family, 'MSM_DEFAULT_LIT')
+    mat.set_editor_property('shading_model', getattr(unreal.MaterialShadingModel, model))
+    g = Graph(mat)
+    g.section_start('UV', 'UV channels and scale/offset; imported structural choices are static.')
+    one = g.op('Constant', r=1)
+    zero = g.op('Constant', r=0)
+    flat = g.op('Constant3Vector', constant=(0, 0, 1, 0))
+    uv0 = g.op('TextureCoordinate', coordinate_index=0)
+    uv1 = g.op('TextureCoordinate', coordinate_index=1)
+    uv_source = g.switch('UseUV1', uv0, uv1)
+    uv_transform = g.param('UVTilingOffset', (1, 1, 0, 0), 'Vector')
+    uv_transform_rgba = rgba(g, uv_transform)
+    uv = channel(g.call('UV', functions, UV=uv_source, TilingOffset=uv_transform_rgba), 'UV')
+    base_uv = transformed_uv(g, functions, g.switch('UseBaseUV1', uv0, uv1), 'BaseUVTilingOffset')
+    if family != 'Unlit':
+        ao_uv_source = g.switch('UseAOUV1', uv0, uv1)
+        ao_uv = channel(g.call('UV', functions, UV=ao_uv_source, TilingOffset=uv_transform_rgba), 'UV')
+
+    if family == 'Water':
+        g.section_start('Water Flow', 'Native UV/time approximation; RE sequence/RT/SDF simulation is not reconstructed.')
+        flow = mask(g, g.param('WaterFlowSpeed', (0, 0, 0, 0), 'Vector'), 'rg')
+        moving = g.op('Add', inputs={'A': uv, 'B': mul(g, flow, g.op('Time'))})
+        uv = g.switch('UseWaterFlow', uv, moving)
+
+    g.section_start('Base', 'Color + metallic from confirmed base alpha packing. Switches remove unused samples.')
+    base_texture = g.texture('BaseMap', textures['white'], True)
+    base_sample = g.sample(base_texture, base_uv, True)
+    base = g.switch('UseBaseMap', one, base_sample)
+    if family != 'Hair':
+        base_tint = g.param('BaseColor', (1, 1, 1, 1), 'Vector')
+        base = mul(g, base, base_tint)
+    packed_texture = g.texture('PackedMap', textures['normal'])
+    packed = g.sample(packed_texture, uv)
+    mask_texture = g.texture('MaskMap', textures['white_data'])
+    mask_sample = g.sample(mask_texture, uv)
+
+    g.section_start('Mask', 'Opacity channels: base A, packed B, mask R/A. AO: mask B/R or packed B.')
+    mask_opacity = g.switch('MaskOpacityAlpha', channel(mask_sample, 'R'), channel(mask_sample, 'A'))
+    opacity = mul(g, g.param('Opacity', 1), g.switch('UseBaseOpacity', one, channel(base_sample, 'A')))
+    opacity = mul(g, opacity, g.switch('UsePackedOpacity', one, channel(packed, 'B')))
+    opacity = mul(g, opacity, g.switch('UseMaskOpacity', one, mask_opacity))
+
+    g.section_start('Emission', 'Source emission color and strength; unlit also displays base color.')
+    emissive_sample = g.sample(g.texture('EmissiveMap', textures['black'], True), uv, True)
+    emissive = mul(g, mul(g, g.switch('UseEmissiveMap', one, emissive_sample),
+                         g.param('EmissiveColor', (1, 1, 1, 1), 'Vector')), g.param('EmissiveStrength', 0))
+    roots = {'Opacity': opacity, 'OpacityMask': opacity, 'EmissiveColor': emissive}
+    limitations = []
+    if family == 'Unlit':
+        roots['EmissiveColor'] = g.op('Add', inputs={'A': base, 'B': emissive})
+        limitations.append('Unlit color/opacity/emission only; no VFX simulation, distortion, or procedural animation.')
+    else:
+        g.section_start('Normal and PBR', 'RGB / AG / RG decode without green flip; continuous roughness and AO intensity.')
+        if family == 'Hair':
+            normal = g.op('VertexTangentWS')
+        else:
+            decoded = g.call('NormalDecode', functions, Packed=rgba(g, packed))
+            normal = g.switch('NormalPacking', channel(decoded, 'RGB'), channel(decoded, 'AG'))
+            normal = g.switch('NormalRG', normal, channel(decoded, 'RG'))
+            normal = g.op('Normalize', inputs={'Input': g.switch('UseNormalMap', flat, normal)})
+        packed_roughness = g.switch('NormalPacking', channel(packed, 'A'), channel(packed, 'R'))
+        roughness = g.op('Saturate', inputs={'Input': g.switch('UsePackedRoughness', g.param('Roughness', 0.5),
+                        mul(g, packed_roughness, g.param('RoughnessScale', 1)))})
+        if family in ('Hair', 'Water'):
+            metallic = zero
+        else:
+            metallic_parameter = g.param('Metallic', 0)
+            metallic_map = g.switch('InvertMetallic', channel(base_sample, 'A'),
+                                   g.op('OneMinus', inputs={'Input': channel(base_sample, 'A')}))
+            metallic = g.switch('UseMetallicMap', metallic_parameter, mul(g, metallic_map, metallic_parameter))
+        ao_mask_sample = g.sample(mask_texture, ao_uv)
+        ao_packed_sample = g.sample(packed_texture, ao_uv)
+        ao_mask = g.switch('MaskAORed', channel(ao_mask_sample, 'B'), channel(ao_mask_sample, 'R'))
+        ao = lerp(g, one, mul(g, g.switch('UseMaskAO', one, ao_mask),
+                             g.switch('UsePackedAO', one, channel(ao_packed_sample, 'B'))), g.param('AOIntensity', 1))
+        if family in ('Surface', 'Skin'):
+            base, normal, roughness = add_detail_recolor(g, functions, textures, uv0, uv1, base, normal, roughness, base_tint)
+            limitations.append('Detail roughness and seven-region recolor are documented native approximations; no dynamic weather/status effects.')
+        if family == 'Surface':
+            g.section_start('Color Variation', 'Local mask R blends secondary base. World-color projection and HSBC remain unsupported.')
+            variation = g.sample(g.texture('VariationBaseMap', textures['white'], True), base_uv, True)
+            variation_mask = g.sample(g.texture('VariationMaskMap', textures['black_data']), base_uv)
+            base = g.switch('UseColorVariation', base, lerp(g, base, mul(g, variation, base_tint), channel(variation_mask, 'R')))
+        roots.update(BaseColor=base, Normal=normal, Roughness=roughness, Metallic=metallic, AmbientOcclusion=ao)
+
+        if family in ('Foliage', 'Skin'):
+            g.section_start('Subsurface', 'Native two-sided foliage / subsurface response; no RE scattering profile recreation.')
+            translucency = g.switch('MaskTranslucencyAlpha', channel(mask_sample, 'G'), channel(mask_sample, 'A'))
+            translucency = mul(g, g.switch('UseMaskTranslucency', one, translucency),
+                               g.switch('UsePackedTranslucency', one, channel(packed, 'B')))
+            subsurface = mul(g, mul(g, base, g.param('SubsurfaceColor', (1, 1, 1, 1), 'Vector')),
+                             mul(g, g.param('SubsurfaceStrength', 0), translucency))
+            roots['SubsurfaceColor'] = subsurface
+            limitations.append('Native foliage/subsurface shading; no source wind, skin microstructure, or runtime scattering profile.')
+
+        if family == 'Layered':
+            g.section_start('Layer', 'Base + second material attributes. LDOA.R OR vertex R. Height/world projections not inferred.')
+            layer_uv = transformed_uv(g, functions, g.switch('UseLayerUV1', uv0, uv1), 'LayerUVTilingOffset')
+            layer_mask_uv = transformed_uv(g, functions, g.switch('UseLayerMaskUV1', uv0, uv1), 'LayerMaskUVTilingOffset')
+            layer_base = g.sample(g.texture('LayerBaseMap', textures['white'], True), layer_uv, True)
+            layer_base_color = mul(g, layer_base, g.param('LayerBaseColor', (1, 1, 1, 1), 'Vector'))
+            layer_packed = g.sample(g.texture('LayerPackedMap', textures['normal_ag']), layer_uv)
+            layer_decoded = g.call('NormalDecode', functions, Packed=rgba(g, layer_packed))
+            layer_normal = g.op('Normalize', inputs={'Input': channel(layer_decoded, 'AG')})
+            layer_roughness = g.op('Saturate', inputs={'Input': mul(g, channel(layer_packed, 'R'), g.param('LayerRoughness', 1))})
+            layer_metallic = mul(g, g.op('OneMinus', inputs={'Input': channel(layer_base, 'A')}), metallic_parameter)
+            layer_mask = channel(g.sample(g.texture('LayerMaskMap', textures['black_data']), layer_mask_uv), 'R')
+            weight = mul(g, g.switch('UseLayerVertexColor', layer_mask, channel(g.op('VertexColor'), 'R')),
+                         g.param('LayerBlend', 1))
+            base_attributes = g.op('MakeMaterialAttributes', inputs=roots)
+            layer_attributes = g.op('MakeMaterialAttributes', inputs={**roots, 'BaseColor': layer_base_color,
+                                     'Normal': layer_normal, 'Roughness': layer_roughness, 'Metallic': layer_metallic})
+            blended = channel(g.call('Layer', functions, Base=base_attributes, Layer=layer_attributes, Weight=weight), 'Attributes')
+            attributes = g.switch('UseLayer', base_attributes, blended)
+            # Break outputs by name; normal is normalized after continuous layer blending.
+            broken = g.op('BreakMaterialAttributes', inputs={'Input': attributes})
+            roots = {key: channel(broken, key) for key in roots}
+            roots['Normal'] = g.op('Normalize', inputs={'Input': channel(broken, 'Normal')})
+            limitations.append('Two texture layers with explicit LDOA/vertex weight; height blend, top snow and world projection remain unsupported.')
+
+        if family == 'Hair':
+            g.section_start('Hair', 'Native Hair shading; UV.V root-to-tip approximation. Mesh tangent is the strand direction.')
+            tip_uv = g.switch('UseHairTipUV1', uv0, uv1)
+            tip_start = g.param('HairTipStart', 0)
+            tip_end = g.param('HairTipEnd', 1)
+            tip_weight = g.op('Saturate', inputs={'Input': g.op('Divide', inputs={
+                'A': g.op('Subtract', inputs={'A': mask(g, tip_uv, 'g'), 'B': tip_start}),
+                'B': g.op('Max', const_b=0.0001, inputs={'A': g.op('Subtract', inputs={'A': tip_end, 'B': tip_start})})})})
+            tip_weight = mul(g, tip_weight, g.param('HairTipOpacity', 1))
+            roots['BaseColor'] = mul(g, base, lerp(g, g.param('HairRootColor', (1, 1, 1, 1), 'Vector'),
+                                                 g.param('HairTipColor', (1, 1, 1, 1), 'Vector'), tip_weight))
+            roots['Metallic'] = zero
+            limitations.append('HairMap packed channels and dual RE lobes are not inferred; UE Hair uses mesh tangent and UV root/tip colors.')
+
+        if family == 'Eye':
+            g.section_start('Eye', 'Native clear coat approximates cornea; four-region iris color, no POM or animated pupil.')
+            iris_uv = base_uv
+            iris_mask = g.texture('IrisMaskMap', textures['black_data'])
+            iris_inputs = {'Color0': g.param('IrisColor1', (1, 1, 1, 1), 'Vector')}
+            for i in range(1, 4): iris_inputs['Color' + str(i)] = g.param('IrisColor' + str(i + 1), (1, 1, 1, 1), 'Vector')
+            for i in range(4, 7): iris_inputs['Color' + str(i)] = one
+            black_texture = g.op('TextureObject', texture=textures['black_data'],
+                                 sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+            iris = channel(g.call('Recolor', functions, UV=iris_uv, Mask1=iris_mask, Mask2=black_texture, **iris_inputs), 'Color')
+            roots['BaseColor'] = g.switch('UseIrisColor', base, mul(g, base, iris))
+            roots['ClearCoat'] = one
+            roots['ClearCoatRoughness'] = g.param('EyeCoatRoughness', 0.05)
+            limitations.append('Clear-coat eye approximation; no separate cornea normal, parallax, pupil animation, or eyelid joint occlusion.')
+
+        if family == 'Water':
+            g.section_start('Water Depth', 'Native scene depth in cm; source depth/flow units require explicit mapping.')
+            distance = g.op('Subtract', inputs={'A': g.op('SceneDepth'), 'B': g.op('PixelDepth')})
+            depth_range = g.op('Max', const_b=0.001, inputs={'A': g.param('WaterDepthRange', 100)})
+            depth = g.op('Saturate', inputs={'Input': g.op('Divide', inputs={'A': distance, 'B': depth_range})})
+            depth_color = lerp(g, g.param('WaterShallowColor', (0.1, 0.3, 0.3, 1), 'Vector'),
+                              g.param('WaterDeepColor', (0.01, 0.03, 0.05, 1), 'Vector'), depth)
+            roots['BaseColor'] = g.switch('UseWaterDepth', base, mul(g, base, depth_color))
+            roots['Opacity'] = g.switch('UseWaterDepth', opacity, mul(g, opacity, depth))
+            roots.pop('OpacityMask')
+            roots['Metallic'] = zero
+            limitations.append('Native depth-color/shore fade/UV flow only; source RT modifiers, normal sequences, foam simulation and refraction are unsupported.')
+        if family == 'Decal':
+            roots.pop('OpacityMask')
+            limitations.append('Native deferred decal domain; project decal rendering settings still determine visible outputs.')
+
+    root_properties = {
+        'BaseColor': 'MP_BASE_COLOR', 'Normal': 'MP_NORMAL', 'Roughness': 'MP_ROUGHNESS',
+        'Metallic': 'MP_METALLIC', 'AmbientOcclusion': 'MP_AMBIENT_OCCLUSION',
+        'EmissiveColor': 'MP_EMISSIVE_COLOR', 'Opacity': 'MP_OPACITY',
+        'OpacityMask': 'MP_OPACITY_MASK', 'SubsurfaceColor': 'MP_SUBSURFACE_COLOR',
+    }
+    root_report = {}
+    if family == 'Eye':
+        attributes = g.op('MakeMaterialAttributes', inputs=roots)
+        mat.set_editor_property('use_material_attributes', True)
+        connected = unreal.AgentGraphMaterialLibrary.connect_to_material_attributes(
+            mat.get_path_name(), attributes[0].get_name())
+        assert connected, mat.get_path_name()
+        root_report = {key: {'node': source[0].get_name(), 'output': source[1]} for key, source in roots.items()}
+    else:
+        mat.set_editor_property('use_material_attributes', False)
+        for key, source in roots.items():
+            prop = getattr(unreal.MaterialProperty, root_properties[key])
+            assert unreal.MaterialEditingLibrary.connect_material_property(source[0], source[1], prop), (family, key)
+            assert unreal.MaterialEditingLibrary.get_material_property_input_node(mat, prop) == source[0], key
+            root_report[key] = {'node': source[0].get_name(), 'output': source[1]}
+    unreal.MaterialEditingLibrary.recompile_material(mat)
+    assert unreal.EditorAssetLibrary.save_loaded_asset(mat), name
+    exported = json.loads(unreal.AgentGraphMaterialLibrary.export_material_graph(mat.get_path_name()))
+    errors = json.loads(unreal.AgentGraphMaterialLibrary.get_material_compile_errors(mat.get_path_name()))
+    (scratch / (name + '.graph.json')).write_text(json.dumps(exported, indent=2), encoding='utf-8')
+    (scratch / (name + '.compile.json')).write_text(json.dumps(errors, indent=2), encoding='utf-8')
+    assert exported['success'], exported
+    assert len(exported['nodes']) == len(g.nodes), (name, len(exported['nodes']), len(g.nodes))
+    assert errors['success'] and errors['total_error_count'] == 0, errors
+    assert not any(n['class'] == 'MaterialExpressionCustom' for n in exported['nodes'])
+    return {'asset': mat.get_path_name(), 'family': family, 'parameters': g.parameters,
+            'static_switches': sorted(k for k, v in g.parameters.items() if v['type'] == 'StaticSwitch'),
+            'roots': root_report, 'nodes': len(g.nodes), 'shading_model': model,
+            'limitations': limitations, 'compile_errors': errors}
+
+
+def default_texture(name, color, srgb, scratch):
+    path = FOLDER + '/' + name
+    if unreal.EditorAssetLibrary.does_asset_exist(path):
+        texture = unreal.EditorAssetLibrary.load_asset(path)
+    else:
+        tga = scratch / (name + '.tga')
+        header = struct.pack('<BBBHHBHHHHBB', 0, 0, 2, 0, 0, 0, 0, 0, 4, 4, 32, 0x28)
+        tga.write_bytes(header + bytes((color[2], color[1], color[0], color[3])) * 16)
+        task = unreal.AssetImportTask()
+        task.filename = str(tga)
+        task.destination_path = FOLDER
+        task.destination_name = name
+        task.automated = True
+        task.save = False
+        unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+        texture = unreal.EditorAssetLibrary.load_asset(path)
+        assert texture is not None, path
+    texture.set_editor_property('srgb', srgb)
+    texture.set_editor_property('compression_settings', unreal.TextureCompressionSettings.TC_BC7)
+    assert unreal.EditorAssetLibrary.save_loaded_asset(texture)
+    return texture
+
+
+def main():
+    global unreal
+    import unreal
+    plugin = Path(__file__).resolve().parents[1]
+    scratch = plugin / 'Saved' / 'Acceptance' / 'materials-v3-2026-11-11' / 'authoring'
+    scratch.mkdir(parents=True, exist_ok=True)
+    # Commandlets may reach Python before mounted plugin assets enter the registry.
+    # Scan once at this boundary before deciding whether to load or create.
+    unreal.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous([FOLDER], True)
+    textures = {key: default_texture('T_SurfaceV3_' + key, color, srgb, scratch) for key, color, srgb in (
+        ('white', (255, 255, 255, 255), True), ('black', (0, 0, 0, 255), True),
+        ('white_data', (255, 255, 255, 255), False), ('black_data', (0, 0, 0, 255), False),
+        ('normal', (128, 128, 255, 255), False), ('normal_ag', (128, 128, 255, 128), False))}
+    functions, function_reports = create_functions(scratch)
+    reports = []
+    for family in FAMILIES:
+        reports.append(create_surface(family, functions, textures, scratch))
+        # Write progress after each successful family so a later compile failure
+        # leaves the validated subset inspectable.
+        report = {'materials': reports, 'functions': function_reports,
+                  'compile_note': 'Immediate compile snapshot. Final shader compilation and rendered appearance require separate UE validation.'}
+        (scratch / 'materials.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    print(json.dumps(report))
+
+
+if __name__ == '__main__':
+    main()

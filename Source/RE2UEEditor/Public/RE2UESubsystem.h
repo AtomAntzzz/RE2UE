@@ -27,6 +27,8 @@ public:
 	FString StartImport(const FREOperationRequest& Request);
 	UFUNCTION(BlueprintCallable, Category = "RE2UE")
 	FRETaskResult GetTask(const FString& TaskId) const;
+	// Game-thread view for Slate; do not retain the pointer across service changes.
+	const FRETaskResult* FindTask(const FString& TaskId) const;
 	UFUNCTION(BlueprintCallable, Category = "RE2UE")
 	bool CancelTask(const FString& TaskId);
 	UFUNCTION(BlueprintCallable, Category = "RE2UE")

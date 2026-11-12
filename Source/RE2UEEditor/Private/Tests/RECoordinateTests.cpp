@@ -1,0 +1,190 @@
+#include "Misc/AutomationTest.h"
+#include "Import/RECoordinates.h"
+#include "Import/REMeshBuilder.h"
+#include "Animation/Skeleton.h"
+#include "Components/PoseableMeshComponent.h"
+#include "Editor.h"
+#include "Engine/SkeletalMesh.h"
+#include "Engine/StaticMesh.h"
+#include "Materials/Material.h"
+#include "Rendering/SkeletalMeshRenderData.h"
+#include "StaticMeshAttributes.h"
+#include "StaticMeshResources.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRECoordinateAxesTest,
+    "RE2UE.Import.Coordinates.Axes",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRECoordinateAxesTest::RunTest(const FString&)
+{
+	TestEqual(TEXT("Source forward becomes UE +Y"),
+	    RE2UE::ConvertDirectionToUE(FVector3f(0, 0, 1)), FVector3f(0, 1, 0));
+	TestEqual(TEXT("Source up remains UE +Z"),
+	    RE2UE::ConvertDirectionToUE(FVector3f(0, 1, 0)), FVector3f(0, 0, 1));
+	TestEqual(TEXT("Source +X becomes UE -X"),
+	    RE2UE::ConvertDirectionToUE(FVector3f(1, 0, 0)), FVector3f(-1, 0, 0));
+	TestEqual(TEXT("Asymmetric position is rotated and converted to centimetres"),
+	    RE2UE::ConvertPositionToUE(FVector3f(1, 2, 3)), FVector3f(-100, 300, 200));
+	TestEqual(TEXT("Directions are not scaled"),
+	    RE2UE::ConvertDirectionToUE(FVector3f(2, -3, 4)), FVector3f(-2, 4, -3));
+	const FVector3f X = RE2UE::ConvertDirectionToUE(FVector3f(1, 0, 0));
+	const FVector3f Y = RE2UE::ConvertDirectionToUE(FVector3f(0, 1, 0));
+	const FVector3f Z = RE2UE::ConvertDirectionToUE(FVector3f(0, 0, 1));
+	TestEqual(TEXT("Basis preserves handedness and existing winding"),
+	    FVector3f::DotProduct(FVector3f::CrossProduct(X, Y), Z), 1.f);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRECoordinateBoneTransformTest,
+    "RE2UE.Import.Coordinates.BoneTransform",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRECoordinateBoneTransformTest::RunTest(const FString&)
+{
+	// Source: rotate around +Y, scale the local axes by 2/3/4, translate by (1,2,3) metres.
+	const FMatrix44f Source(FPlane4f(0, 0, -2, 0), FPlane4f(0, 3, 0, 0),
+	    FPlane4f(4, 0, 0, 0), FPlane4f(1, 2, 3, 1));
+	const FTransform Bone = RE2UE::ConvertBoneTransformToUE(Source);
+	TestTrue(TEXT("Bone translation uses the vertex basis and centimetres"),
+	    Bone.GetTranslation().Equals(FVector(-100, 300, 200), 1.e-4));
+	TestTrue(TEXT("UE X rotates to +Y with source X scale"),
+	    Bone.TransformVector(FVector(1, 0, 0)).Equals(FVector(0, 2, 0), 1.e-4));
+	TestTrue(TEXT("UE Y rotates to -X with source Z scale"),
+	    Bone.TransformVector(FVector(0, 1, 0)).Equals(FVector(-4, 0, 0), 1.e-4));
+	TestTrue(TEXT("UE Z keeps source Y scale"),
+	    Bone.TransformVector(FVector(0, 0, 1)).Equals(FVector(0, 0, 3), 1.e-4));
+	// Source point (2,3,4) becomes (17,11,-1) after the source bone transform.
+	TestTrue(TEXT("Bone rotates, scales and translates a vertex in the corrected basis"),
+	    Bone.TransformPosition(FVector(-200, 400, 300)).Equals(FVector(-1700, -100, 1100), 1.e-3));
+	TestTrue(TEXT("Inverse bind recovers the original converted vertex"),
+	    Bone.InverseTransformPosition(FVector(-1700, -100, 1100)).Equals(FVector(-200, 400, 300), 1.e-3));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRECoordinateMeshSkinningTest,
+    "RE2UE.Import.Coordinates.MeshAndSkinning",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRECoordinateMeshSkinningTest::RunTest(const FString&)
+{
+	FREMesh Source;
+	Source.Materials.Add(TEXT("Orientation"));
+	Source.Vertices.SetNum(3);
+	const FVector3f SourcePositions[] = {FVector3f(1, 2, 5), FVector3f(2, 2, 5), FVector3f(1, 3, 5)};
+	const FVector3f ExpectedPositions[] = {FVector3f(-100, 500, 200), FVector3f(-200, 500, 200), FVector3f(-100, 500, 300)};
+	const FVector3f ExpectedPosed[] = {FVector3f(-100, 500, 200), FVector3f(-100, 400, 200), FVector3f(-100, 500, 300)};
+	for (int32 I = 0; I < 3; ++I)
+	{
+		auto& Vertex = Source.Vertices[I];
+		Vertex.Position = SourcePositions[I];
+		Vertex.Normal = FVector3f(0, 0, 1);
+		Vertex.Tangent = FVector3f(1, 0, 0);
+		for (FVector2f& UV : Vertex.UV)
+		{
+			UV = FVector2f::ZeroVector;
+		}
+		Vertex.UV[0] = FVector2f(I == 1 ? 1.f : 0.f, I == 2 ? 1.f : 0.f);
+		Vertex.Bones[0] = 1;
+		Vertex.Weights[0] = 1.f;
+	}
+	FRESubMesh SubMesh;
+	SubMesh.VertexCount = 3;
+	SubMesh.Indices = {0, 1, 2};
+	Source.SubMeshes.Add(SubMesh);
+	const TArray<UMaterialInterface*> Materials = {UMaterial::GetDefaultMaterial(MD_Surface)};
+	FString Error;
+	auto* StaticMesh = NewObject<UStaticMesh>();
+	if (!TestTrue(TEXT("Build transient static orientation fixture"),
+	        RE2UE::BuildStatic(StaticMesh, Source, Materials, TEXT("Orientation.mesh"), Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	FMeshDescription& Description = *StaticMesh->GetMeshDescription(0);
+	FStaticMeshAttributes Attributes(Description);
+	const auto Positions = Attributes.GetVertexPositions();
+	const auto Normals = Attributes.GetVertexInstanceNormals();
+	const auto Tangents = Attributes.GetVertexInstanceTangents();
+	const auto Signs = Attributes.GetVertexInstanceBinormalSigns();
+	for (int32 I = 0; I < 3; ++I)
+	{
+		TestEqual(TEXT("Static mesh stores the independently expected position"), Positions[FVertexID(I)], ExpectedPositions[I]);
+	}
+	for (FVertexInstanceID Id : Description.VertexInstances().GetElementIDs())
+	{
+		TestEqual(TEXT("Static normal faces +Y"), Normals[Id], FVector3f(0, 1, 0));
+		TestEqual(TEXT("Static tangent follows the same rotation"), Tangents[Id], FVector3f(-1, 0, 0));
+		TestEqual(TEXT("Existing tangent sign convention is preserved"), Signs[Id], -1.f);
+	}
+	const auto Corners = Description.GetTriangleVertexInstances(FTriangleID(0));
+	const FVector3f A = Positions[Description.GetVertexInstanceVertex(Corners[0])];
+	const FVector3f B = Positions[Description.GetVertexInstanceVertex(Corners[1])];
+	const FVector3f C = Positions[Description.GetVertexInstanceVertex(Corners[2])];
+	TestTrue(TEXT("UE geometric normal from reversed winding still faces +Y"),
+	    FVector3f::CrossProduct(C - A, B - A).GetSafeNormal().Equals(FVector3f(0, 1, 0)));
+	TestTrue(TEXT("Static bounds follow the corrected position basis"),
+	    StaticMesh->GetBounds().Origin.Equals(FVector(-150, 500, 250), 1.e-3));
+
+	FMatrix44f Root = FMatrix44f::Identity;
+	Root.SetOrigin(FVector3f(1, 2, 3));
+	FMatrix44f Child = FMatrix44f::Identity;
+	Child.SetOrigin(FVector3f(0, 0, 2));
+	Source.Bones = {{TEXT("Root"), INDEX_NONE, Root}, {TEXT("Child"), 0, Child}};
+	auto* SkeletalMesh = NewObject<USkeletalMesh>();
+	auto* Skeleton = NewObject<USkeleton>();
+	if (!TestTrue(TEXT("Build transient skeletal orientation fixture"),
+	        RE2UE::BuildSkeletal(SkeletalMesh, Skeleton, Source, Materials, TEXT("Orientation.mesh"), Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	const auto& Reference = SkeletalMesh->GetRefSkeleton().GetRefBonePose();
+	TestTrue(TEXT("Root reference translation matches the corrected basis"),
+	    Reference[0].GetTranslation().Equals(FVector(-100, 300, 200), 1.e-4));
+	TestTrue(TEXT("Child reference translation faces +Y"),
+	    Reference[1].GetTranslation().Equals(FVector(0, 200, 0), 1.e-4));
+	TestTrue(TEXT("Skeletal bounds match static bounds"),
+	    SkeletalMesh->GetImportedBounds().Origin.Equals(FVector(-150, 500, 250), 1.e-3));
+
+	auto* Component = NewObject<UPoseableMeshComponent>();
+	Component->SetSkinnedAssetAndUpdate(SkeletalMesh);
+	Component->RegisterComponentWithWorld(GEditor->GetEditorWorldContext().World());
+	Component->RefreshBoneTransforms();
+	auto& LOD = SkeletalMesh->GetResourceForRendering()->LODRenderData[0];
+	auto* Weights = LOD.GetSkinWeightVertexBuffer();
+	TestEqual(TEXT("Skeletal render triangle retains three vertices"), LOD.GetNumVertices(), 3u);
+	TArray<int32> SourceIndices;
+	for (uint32 I = 0; I < LOD.GetNumVertices(); ++I)
+	{
+		const FVector3f Position = LOD.StaticVertexBuffers.PositionVertexBuffer.VertexPosition(I);
+		int32 SourceIndex = INDEX_NONE;
+		for (int32 J = 0; J < 3; ++J)
+		{
+			if (Position.Equals(ExpectedPositions[J], 1.e-3f))
+			{
+				SourceIndex = J;
+				break;
+			}
+		}
+		SourceIndices.Add(SourceIndex);
+		TestTrue(TEXT("Skeletal render position matches an independent expected vertex"), SourceIndex != INDEX_NONE);
+		TestTrue(TEXT("Reference pose skinning preserves the corrected position"),
+		    USkinnedMeshComponent::GetSkinnedVertexPosition(Component, I, LOD, *Weights).Equals(Position, 1.e-3f));
+		TestTrue(TEXT("Skeletal render normal faces +Y"),
+		    FVector3f(LOD.StaticVertexBuffers.StaticMeshVertexBuffer.VertexTangentZ(I)).Equals(FVector3f(0, 1, 0), .01f));
+	}
+	// Rotate the child around source +Y: its local +X vertex moves toward source -Z.
+	const FMatrix44f PosedChild(FPlane4f(0, 0, -1, 0), FPlane4f(0, 1, 0, 0),
+	    FPlane4f(1, 0, 0, 0), FPlane4f(0, 0, 2, 1));
+	Component->SetBoneTransformByName(TEXT("Child"),
+	    RE2UE::ConvertBoneTransformToUE(PosedChild) * Reference[0], EBoneSpaces::ComponentSpace);
+	Component->RefreshBoneTransforms();
+	for (int32 I = 0; I < SourceIndices.Num(); ++I)
+	{
+		if (SourceIndices[I] != INDEX_NONE)
+		{
+			TestTrue(TEXT("Rotated child skins to the independent +Y-facing pose"),
+			    USkinnedMeshComponent::GetSkinnedVertexPosition(Component, I, LOD, *Weights)
+			        .Equals(ExpectedPosed[SourceIndices[I]], 1.e-3f));
+		}
+	}
+	Component->DestroyComponent();
+	return true;
+}

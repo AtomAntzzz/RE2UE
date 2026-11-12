@@ -111,7 +111,7 @@ bool RE2UE::BuildStatic(UStaticMesh* Asset,
 	}
 	auto& Settings = Asset->GetSourceModel(0).BuildSettings;
 	Settings.bRecomputeNormals = false;
-	Settings.bRecomputeTangents = false;
+	Settings.bRecomputeTangents = Mesh.bRecomputeTangents;
 	Settings.bGenerateLightmapUVs = false;
 	Settings.bRemoveDegenerates = false;
 	Settings.bUseFullPrecisionUVs = true;
@@ -181,7 +181,7 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 	LODInfo->ReductionSettings.NumOfVertPercentage = 1.f;
 	LODInfo->ReductionSettings.MaxBonesPerVertex = 8;
 	LODInfo->BuildSettings.bRecomputeNormals = false;
-	LODInfo->BuildSettings.bRecomputeTangents = false;
+	LODInfo->BuildSettings.bRecomputeTangents = Mesh.bRecomputeTangents;
 	LODInfo->BuildSettings.bRemoveDegenerates = false;
 	LODInfo->BuildSettings.bUseFullPrecisionUVs = true;
 	FBox Box(ForceInit);

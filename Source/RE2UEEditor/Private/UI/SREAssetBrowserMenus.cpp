@@ -216,10 +216,17 @@ TSharedRef<SWidget> SREAssetBrowser::FilterMenu()
 	    NAME_None,
 	    EUserInterfaceActionType::ToggleButton);
 	Menu.AddMenuSeparator();
-	const TCHAR* KnownTypes[] = {TEXT("mesh"), TEXT("mdf2"), TEXT("tex")};
-	for (const TCHAR* Type : KnownTypes)
+	TArray<FString> Types;
+	if (Library)
 	{
-		const FString TypeValue(Type);
+		for (const auto& Entry : Library->BrowseEntries)
+		{
+			Types.AddUnique(Entry->Type);
+		}
+	}
+	Types.Sort();
+	for (const FString& TypeValue : Types)
+	{
 		Menu.AddMenuEntry(FText::FromString(TypeValue),
 		    FText(),
 		    FSlateIcon(),
@@ -443,7 +450,7 @@ TSharedRef<SWidget> SREAssetBrowser::SettingsMenu()
 			}
 			else
 			{
-				LoadLibrary(FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Libraries") /
+				LoadAssetLibrary(FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Libraries") /
 				                (Installed.Id + TEXT(".reassetlib")), false);
 			}
 		})));

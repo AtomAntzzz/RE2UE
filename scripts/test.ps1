@@ -1,8 +1,9 @@
-param([Parameter(Mandatory=$true)][string]$ProjectRoot, [string]$Filter = 'RE2UE')
+param([Parameter(Mandatory=$true)][string]$ProjectRoot, [string]$Filter = 'RE2UE', [string]$SourceRoot)
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot
 $testConfig = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Test.local.json') -Raw | ConvertFrom-Json
-$env:RE2UE_TEST_SOURCE_ROOT = $testConfig.source_root
+$env:RE2UE_TEST_SOURCE_ROOT = if ($SourceRoot) { $SourceRoot } else { $testConfig.source_root }
+$env:RE2UE_TEST_CURRENT_SOURCE_ROOT = $env:RE2UE_TEST_SOURCE_ROOT
 $cfg = Get-Content -LiteralPath (Join-Path $ProjectRoot '.ue-py-config.json') -Raw | ConvertFrom-Json
 $env:RE2UE_TEST_PACKAGE = Join-Path $repo 'docs/superpowers/plans/evidence/2026-10-29/DD2.reassetlib'
 $env:RE2UE_TEST_BC7 = Join-Path $repo 'Saved/Fixtures/sample.bc7'

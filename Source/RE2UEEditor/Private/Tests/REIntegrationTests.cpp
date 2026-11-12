@@ -81,7 +81,7 @@ bool FREBrowserInteractionTest::RunTest(const FString&)
 	Browser->Navigate(TEXT("Characters"));
 	TestEqual(TEXT("Same category does not duplicate history"), Browser->History.Num(), HistoryCount);
 	const auto CurrentLibrary = Browser->Library;
-	Browser->LoadLibrary(FPaths::ProjectSavedDir() / TEXT("RE2UE/does-not-exist.reassetlib"), false);
+	Browser->LoadAssetLibrary(FPaths::ProjectSavedDir() / TEXT("RE2UE/does-not-exist.reassetlib"), false);
 	Browser->Loading.Wait();
 	Browser->Tick(FGeometry(), 0, 0);
 	TestTrue(TEXT("Failed library load retains current library"), Browser->Library == CurrentLibrary);
@@ -104,7 +104,7 @@ bool FREBrowserInteractionTest::RunTest(const FString&)
 	Browser->Navigate(TEXT("Equipment/Weapons"));
 	Browser->MoveHistory(-1);
 	const int32 RepeatedPathIndex = Browser->HistoryIndex;
-	Browser->LoadLibrary(Browser->Library->PackagePath, false);
+	Browser->LoadAssetLibrary(Browser->Library->PackagePath, false);
 	Browser->Loading.Wait();
 	Browser->Tick(FGeometry(), 0, 0);
 	TestEqual(TEXT("Reload preserves repeated-path history cursor"), Browser->HistoryIndex, RepeatedPathIndex);

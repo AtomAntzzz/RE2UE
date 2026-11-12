@@ -52,6 +52,7 @@ private:
 	friend class FREBrowserChromeLayoutTest;
 	friend class FREBrowserStartupTest;
 	friend class FREBrowserFiltersTest;
+	friend class FREBrowserStatusCommand;
 	friend class SREAssetToolTip;
 
 	// Window and library lifetime.
@@ -209,7 +210,7 @@ private:
 	void Navigate(const FString& CatalogPath);
 	void SyncTreeSelection();
 	void LibraryInstalled(const FString& Path);
-	void LoadLibrary(const FString& Path, bool bInstall);
+	void LoadAssetLibrary(const FString& Path, bool bInstall);
 	void Refresh();
 	void BuildTree();
 	void BindSource();

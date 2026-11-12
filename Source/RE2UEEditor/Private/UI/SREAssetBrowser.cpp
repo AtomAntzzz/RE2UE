@@ -1,6 +1,10 @@
 #include "SREAssetBrowser.h"
+#include "Widgets/Layout/SExpandableArea.h"
 #include "RE2UELog.h"
 #include "SREAssetToolTip.h"
+#include "SRETaskResults.h"
+#include "Animation/Skeleton.h"
+#include "PropertyCustomizationHelpers.h"
 #include "SPositiveActionButton.h"
 #include "SActionButton.h"
 #include "Styling/SlateStyleRegistry.h"
@@ -422,7 +426,7 @@ void SREAssetBrowser::Construct(const FArguments&)
 	];
 	TArray<FString> Installed;
 	IFileManager::Get().FindFiles(Installed, *(LibraryDirectory() / TEXT("*.reassetlib")), true, false);
-	if (!Installed.IsEmpty()) LoadLibrary(LibraryDirectory() / Installed[0], false);
+	if (!Installed.IsEmpty()) LoadAssetLibrary(LibraryDirectory() / Installed[0], false);
 }
 // clang-format on
 
@@ -633,7 +637,7 @@ void SREAssetBrowser::Tick(const FGeometry& Geometry, double, float)
 			        .ToString() +
 			    Library->CacheMissReason;
 		}
-		UE_LOG(LogRE2UE, Display, TEXT("%s"), *LoadSummary);
+		UE_LOG(LogRE2UE, Display, TEXT("%s · Package: %s"), *LoadSummary, *Library->PackagePath);
 		// Keep load diagnostics in the log; the footer only retains actionable messages.
 		Status = bCategoryRemoved ? NSLOCTEXT("RE2UE",
 		                                "TheOriginalCategoryWasRemovedReturnedToTheLibrary2",
@@ -664,7 +668,7 @@ void SREAssetBrowser::Tick(const FGeometry& Geometry, double, float)
 	}
 	if (!LastTask.IsEmpty())
 	{
-		const FRETaskResult Task = Operations()->GetTask(LastTask);
+		const FRETaskResult& Task = *Operations()->FindTask(LastTask);
 		const bool bRunning = Task.State == ERETaskState::Preparing || Task.State == ERETaskState::Running;
 		if (bTaskWasRunning && !bRunning)
 		{
@@ -678,7 +682,7 @@ void SREAssetBrowser::Tick(const FGeometry& Geometry, double, float)
 	}
 }
 
-void SREAssetBrowser::LoadLibrary(const FString& Path, bool bInstall)
+void SREAssetBrowser::LoadAssetLibrary(const FString& Path, bool bInstall)
 {
 	if (Loading.IsValid())
 	{
@@ -841,7 +845,7 @@ void SREAssetBrowser::LibraryInstalled(const FString& Path)
 {
 	if (Library && Library->Id == FPaths::GetBaseFilename(Path))
 	{
-		LoadLibrary(Path, false);
+		LoadAssetLibrary(Path, false);
 	}
 	else
 	{
@@ -946,36 +950,54 @@ SREAssetBrowser::FStatusPresentation SREAssetBrowser::EntryPresentation(const FS
 	    NSLOCTEXT("RE2UE", "ImportIsNotSupportedForThisType", "Import is not supported for this type").ToString()};
 	FStatusPresentation Result;
 	Result.Text = FString(Sources[int32(State.Source)]) + TEXT(" · ") + Checks[int32(State.Check)];
-	bool bWarning = State.Source == ERESourceState::Missing || State.Check == ERECheckState::Warning ||
-	                State.Check == ERECheckState::Blocked || State.Check == ERECheckState::Unsupported;
+	bool bMappingProblem = false;
+	bool bImported = false;
 	for (const auto& Mapping : Operations()->GetMappingDetails(Key))
 	{
 		if (Mapping.State == EREMappingState::Missing)
 		{
-			bWarning = true;
+			bMappingProblem = true;
 			Result.Text +=
 			    NSLOCTEXT("RE2UE", "NImportTargetMissing", "\nImport target missing: ").ToString() + Mapping.Target;
 		}
 		if (Mapping.State == EREMappingState::WrongType)
 		{
-			bWarning = true;
+			bMappingProblem = true;
 			Result.Text +=
 			    NSLOCTEXT("RE2UE", "NImportTargetTypeMismatch", "\nImport target type mismatch: ").ToString() +
 			    Mapping.Target;
 		}
 		if (Mapping.bNeedsRecheck)
 		{
-			bWarning = true;
+			bMappingProblem = true;
 			Result.Text += NSLOCTEXT("RE2UE", "NReimportRequired", "\nReimport required: ").ToString() + Mapping.Target;
 		}
+		bImported |= Mapping.State == EREMappingState::Valid && !Mapping.bNeedsRecheck;
 	}
-	if (bWarning)
+	if (State.Source == ERESourceState::Missing || State.Check == ERECheckState::Blocked)
 	{
-		Result.Badge = TEXT("Source.Warning");
+		Result.Badge = TEXT("Perforce.MarkedForDelete");
 	}
-	else if (State.Source == ERESourceState::Available && State.Check == ERECheckState::Passed)
+	else if (State.Check == ERECheckState::Unsupported)
 	{
-		Result.Badge = TEXT("Source.Connected");
+		Result.Badge = TEXT("SourceControl.StatusIcon.Off");
+	}
+	else if (bMappingProblem)
+	{
+		Result.Badge = TEXT("Perforce.NotAtHeadRevision");
+	}
+	else if (bImported)
+	{
+		Result.Badge = TEXT("Perforce.CheckedOut");
+	}
+	else if (State.Check == ERECheckState::Passed || State.Check == ERECheckState::Warning)
+	{
+		Result.Badge = TEXT("SourceControl.StatusIcon.On");
+		Result.Text = NSLOCTEXT("RE2UE", "ReadyToImport", "Ready to import").ToString() + TEXT(" · ") + Result.Text;
+	}
+	else
+	{
+		Result.Badge = TEXT("SourceControl.StatusIcon.Unknown");
 	}
 	return Result;
 }
@@ -983,12 +1005,9 @@ SREAssetBrowser::FStatusPresentation SREAssetBrowser::EntryPresentation(const FS
 // clang-format off
 TSharedRef<SWidget> SREAssetBrowser::StatusIcon(const FStatusPresentation& State) const
 {
-	const auto* Style = FSlateStyleRegistry::FindSlateStyle(TEXT("RE2UE"));
-	auto Icon = SNew(SLayeredImage).Image(State.Badge.IsNone() ? FAppStyle::GetBrush(TEXT("SourceControl.StatusIcon.Unknown")) : Style->GetBrush(TEXT("Source")));
-	if (!State.Badge.IsNone())Icon->AddLayer(Style->GetBrush(State.Badge));
 	return SNew(SBox).WidthOverride(16).HeightOverride(16)
 		[
-			Icon
+			SNew(SImage).Image(FAppStyle::GetBrush(State.Badge))
 		];
 }
 // clang-format on
@@ -1278,7 +1297,7 @@ TSharedRef<SWidget> SREAssetBrowser::AddMenu()
 			return;
 		}
 		auto Installer = SNew(SRELibraryInstaller)
-			.OnBrowse(FOnREBrowseLibrary::CreateSPLambda(this, [this](const FString& Path) { LoadLibrary(Path, false); }))
+			.OnBrowse(FOnREBrowseLibrary::CreateSPLambda(this, [this](const FString& Path) { LoadAssetLibrary(Path, false); }))
 			.OnInstalled(FOnREBrowseLibrary::CreateSP(this, &SREAssetBrowser::LibraryInstalled));
 		auto Window = SNew(SWindow).Title(NSLOCTEXT("RE2UE", "AddREAssetLibraries", "Add RE Asset Libraries")).ClientSize(FVector2D(900, 500)).SupportsMinimize(false).SupportsMaximize(false)
 			[
@@ -1300,7 +1319,7 @@ TSharedRef<SWidget> SREAssetBrowser::AddMenu()
 		FExecuteAction::CreateSP(this, &SREAssetBrowser::ManageThumbnails),
 		FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid() && !Loading.IsValid(); })));
 	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ReloadLibraryCatalog", "Reload Catalog and Thumbnails"), FText(), FSlateIcon(), FUIAction(
-		FExecuteAction::CreateSPLambda(this, [this] { LoadLibrary(Library->PackagePath, false); }),
+		FExecuteAction::CreateSPLambda(this, [this] { LoadAssetLibrary(Library->PackagePath, false); }),
 		FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid() && !Loading.IsValid(); })));
 	Menu.EndSection();
 	Menu.BeginSection(TEXT("Unpack"), NSLOCTEXT("RE2UE", "Unpack", "Unpack"));
@@ -1331,7 +1350,7 @@ void SREAssetBrowser::CreateLibrary()
 		.OnCreated(FOnRELibraryCreated::CreateSPLambda(this, [this](const FString& Path)
 		{
 			LibraryInstalled(Path);
-			LoadLibrary(Path, false);
+			LoadAssetLibrary(Path, false);
 		})));
 	CreatorWindow = Window;
 	Windows.Add(Window);
@@ -1354,7 +1373,7 @@ void SREAssetBrowser::EditLibrary()
 	{
 		if (Library && Library->PackagePath == Path)
 		{
-			LoadLibrary(Path, false);
+			LoadAssetLibrary(Path, false);
 		}
 		else
 		{
@@ -1386,7 +1405,7 @@ void SREAssetBrowser::ManageThumbnails()
 	{
 		if (Library && Library->PackagePath == Path)
 		{
-			LoadLibrary(Path, false);
+			LoadAssetLibrary(Path, false);
 		}
 		else
 		{
@@ -1440,7 +1459,7 @@ void SREAssetBrowser::InstallLocal()
 	        0,
 	        Files))
 	{
-		LoadLibrary(Files[0], true);
+		LoadAssetLibrary(Files[0], true);
 	}
 }
 
@@ -1561,12 +1580,12 @@ void SREAssetBrowser::BindSource()
 	[
 		SNew(SButton)
 		.ButtonStyle(FAppStyle::Get(),TEXT("SimpleButton"))
-		.ToolTipText(NSLOCTEXT("RE2UE", "SelectTheExtractedRootFolderContainingNatives", "Select the extracted root folder containing natives"))
+		.ToolTipText(NSLOCTEXT("RE2UE", "SelectTheExtractedRootFolderContainingNatives", "Select the Extracted Root Folder Containing Natives"))
 		.OnClicked_Lambda([Binding,Weak=TWeakPtr<SWindow>(Window)]
 		{
 			FString Selected;
 			const auto Parent = Weak.Pin()->GetNativeWindow();
-			if (FDesktopPlatformModule::Get()->OpenDirectoryDialog(Parent->GetOSWindowHandle(),NSLOCTEXT("RE2UE", "SelectTheExtractedRootFolderContainingNatives", "Select the extracted root folder containing natives").ToString(), Binding->Root, Selected))Binding->Root = Selected;
+			if (FDesktopPlatformModule::Get()->OpenDirectoryDialog(Parent->GetOSWindowHandle(),NSLOCTEXT("RE2UE", "SelectTheExtractedRootFolderContainingNatives", "Select the Extracted Root Folder Containing Natives").ToString(), Binding->Root, Selected))Binding->Root = Selected;
 			return FReply::Handled();
 		})
 		[
@@ -1735,6 +1754,45 @@ void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 		             .ToString();
 		return;
 	}
+	const bool bHasAnimations = Request.AssetKeys.ContainsByPredicate([this](const FString& Key)
+	{
+		const auto* Entry = Library->ByKey.Find(Key);
+		return Entry && (*Entry)->Type == TEXT("motlist");
+	});
+	if (!bValidate && bHasAnimations && Request.AnimationSkeleton.IsEmpty())
+	{
+		auto Selected = MakeShared<FString>();
+		auto Window = SNew(SWindow)
+			.Title(NSLOCTEXT("RE2UE", "AnimationImportOptions", "Animation Import Options"))
+			.ClientSize(FVector2D(520, 180)).SupportsMaximize(false).SupportsMinimize(false);
+		Window->SetContent(SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().Padding(12)
+			[
+				SNew(STextBlock).AutoWrapText(true).Text(NSLOCTEXT("RE2UE", "AnimationSkeletonHelp",
+					"Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."))
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(12, 0)
+			[
+				SNew(SObjectPropertyEntryBox).AllowedClass(USkeleton::StaticClass())
+				.ObjectPath_Lambda([Selected] { return *Selected; })
+				.OnObjectChanged_Lambda([Selected](const FAssetData& Asset) { *Selected = Asset.GetSoftObjectPath().ToString(); })
+			]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(12)
+			[
+				SNew(SButton).Text(NSLOCTEXT("RE2UE", "Import", "Import"))
+				.IsEnabled_Lambda([Selected] { return !Selected->IsEmpty(); })
+				.OnClicked_Lambda([Weak = TWeakPtr<SREAssetBrowser>(SharedThis(this)), Request, Selected, WeakWindow = TWeakPtr<SWindow>(Window)]() mutable
+				{
+					Request.AnimationSkeleton = *Selected;
+					if (auto Browser = Weak.Pin()) Browser->Submit(Request, false);
+					if (auto Dialog = WeakWindow.Pin()) Dialog->RequestDestroyWindow();
+					return FReply::Handled();
+				})
+			]);
+		Windows.Add(Window);
+		FSlateApplication::Get().AddWindow(Window);
+		return;
+	}
 	LastRequest = Request;
 	bLastValidate = bValidate;
 	LastTask = bValidate ? Operations()->StartValidate(Request) : Operations()->StartImport(Request);
@@ -1746,55 +1804,20 @@ void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 // clang-format off
 void SREAssetBrowser::ShowTask(const FString& Id, const FREOperationRequest& Request, bool bValidate)
 {
-	const FString Header = Request.LibraryId + TEXT(" · ") + (bValidate
-		                                                          ? NSLOCTEXT("RE2UE", "Validate", "Validate").ToString()
-		                                                          : ((Request.Mode == EREImportMode::Flat ? NSLOCTEXT("RE2UE", "FlatTargetPrefix", "Flat → ").ToString() + Request.FlatTarget : NSLOCTEXT("RE2UE", "ImportTargetPrefix", "Import → ").ToString() + Request.ImportRoot) + (Request.bReplaceExisting ? NSLOCTEXT("RE2UE", "OverrideEnabled", " · Override enabled").ToString() : NSLOCTEXT("RE2UE", "OverrideDisabled", " · Override disabled").ToString())));
-	auto Window = SNew(SWindow).Title(NSLOCTEXT("RE2UE", "RE2UETaskResults", "RE2UE Task Results")).ClientSize(FVector2D(860, 600));
-	Window->SetContent(SNew(SVerticalBox)
-	+ SVerticalBox::Slot().AutoHeight().Padding(8)
+	const FText Action = bValidate ? NSLOCTEXT("RE2UE", "Validate", "Validate")
+		: FText::Format(NSLOCTEXT("RE2UE", "TaskImportTarget", "{0} → {1} · {2}"),
+			Request.Mode == EREImportMode::Flat ? NSLOCTEXT("RE2UE", "FlatImport", "Flat Import") : NSLOCTEXT("RE2UE", "Import", "Import"),
+			FText::FromString(Request.Mode == EREImportMode::Flat ? Request.FlatTarget : Request.ImportRoot),
+			Request.bReplaceExisting ? NSLOCTEXT("RE2UE", "TaskOverrideEnabled", "Override enabled") : NSLOCTEXT("RE2UE", "TaskOverrideDisabled", "Override disabled"));
+	const FText Header = FText::Format(NSLOCTEXT("RE2UE", "TaskHeader", "{0} · {1}"), FText::FromString(Request.LibraryId), Action);
+	auto Window = SNew(SWindow)
+		.Title(NSLOCTEXT("RE2UE", "RE2UETaskResults", "RE2UE Task Results"))
+		.SizingRule(ESizingRule::Autosized).SupportsMaximize(false).SupportsMinimize(false);
+	Window->SetContent(SNew(SBox).WidthOverride(860)
 	[
-		SNew(STextBlock).Text(FText::FromString(Header))
-	]
-	+ SVerticalBox::Slot().AutoHeight().Padding(8)
-	[
-		SNew(SProgressBar).Percent_Lambda([Id] { return Operations()->GetTask(Id).Progress; })
-	]
-	+ SVerticalBox::Slot().AutoHeight().Padding(8)
-	[
-		SNew(STextBlock).Text_Lambda([Id] { return FText::FromString(Operations()->GetTask(Id).Message); })
-	]
-	+ SVerticalBox::Slot().FillHeight(1).Padding(8)
-	[
-		SNew(SMultiLineEditableTextBox).IsReadOnly(true).Text_Lambda([Id]
-		{
-			FString Text;
-			const FText Outcomes[] = {NSLOCTEXT("RE2UE", "OutcomePending", "Pending"),NSLOCTEXT("RE2UE", "OutcomeValidated", "Validated"),NSLOCTEXT("RE2UE", "OutcomeImported", "Imported"),NSLOCTEXT("RE2UE", "OutcomeSkipped", "Skipped"),NSLOCTEXT("RE2UE", "OutcomeFailed", "Failed"),NSLOCTEXT("RE2UE", "OutcomeCancelled", "Cancelled")};
-			for (const auto& Item : Operations()->GetTask(Id).Items)
-			{
-				Text += Item.Key + TEXT("\n") + Outcomes[int32(Item.Outcome)].ToString() + TEXT(" ") + Item.MainAsset + TEXT("\n");
-				for (const auto& Issue : Item.Issues) Text += Issue.Code + TEXT(" / ") + Issue.Stage + TEXT("\n") + Issue.Path + TEXT("\n") + Issue.Message + TEXT("；") + Issue.Action + TEXT("\n");
-				for (const auto& Path : Item.Assets) Text += TEXT("  ") + Path + TEXT("\n");
-				for (const auto& Dependency : Item.Dependencies) Text += FString(Dependency.bRequired ? NSLOCTEXT("RE2UE", "Required", "Required · ").ToString() : NSLOCTEXT("RE2UE", "Optional", "Optional · ").ToString()) + (Dependency.bChecked ? (Dependency.bAvailable ? NSLOCTEXT("RE2UE", "Found", "Found · ").ToString() : NSLOCTEXT("RE2UE", "Missing", "Missing · ").ToString()) : NSLOCTEXT("RE2UE", "NotChecked", "Not checked · ").ToString()) + Dependency.Path + TEXT("\n  ") + Dependency.Reason +
-					TEXT("\n");
-				Text += Item.PlacementResult + TEXT("\n\n");
-			}
-			return FText::FromString(Text);
-		})
-	]
-	+ SVerticalBox::Slot().AutoHeight().Padding(8)
-	[
-		SNew(SButton)
-		.Text(NSLOCTEXT("RE2UE", "CancelRemainingItems", "Cancel remaining items"))
-		.IsEnabled_Lambda([Id]
-		{
-			auto State = Operations()->GetTask(Id).State;
-			return State == ERETaskState::Preparing || State == ERETaskState::Running;
-		})
-		.OnClicked_Lambda([Id]
-		{
-			Operations()->CancelTask(Id);
-			return FReply::Handled();
-		})
+		SNew(SRETaskResults).Header(Header).Validate(bValidate)
+		.OnGetTask_Lambda([Id]() -> const FRETaskResult& { return *Operations()->FindTask(Id); })
+		.OnCancel_Lambda([Id] { Operations()->CancelTask(Id); })
 	]);
 	Windows.Add(Window);
 	FSlateApplication::Get().AddWindow(Window);
