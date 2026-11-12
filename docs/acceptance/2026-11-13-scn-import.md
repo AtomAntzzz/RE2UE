@@ -63,6 +63,14 @@
 - 材质沿用当前 DD2 材质支持及其近似限制。`env_5959` 缺第二套 UV 使用第一套，不把该情况称为完全还原。
 - 其他游戏、其他 SCN/RSZ 版本、未知类型/CRC 布局未验证；不自动换用网上最新 schema。
 
+## Rider 启动后的库配置复查
+
+2026-11-13 用户反馈 Rider 启动后没有 SCN。核对运行进程后，两个 Editor 的工程和插件 DLL 路径相同，但 Rider 进程实际读取的 `DD2.reassetlib` 为 162,825,135 字节，白名单仍没有 `scn`，日志显示 15,462 条可浏览记录；终端检查同名路径得到的则是 162,825,141 字节、包含 `scn` 的文件。此前单独启动的编辑器验证不能代替用户实际进程的验证。造成文件视图差异的底层原因未确定，不将其归因于 Rider 编译或插件版本。
+
+直接在用户运行的 Editor 进程中备份并更新库白名单，校验其余 5,395 个成员 SHA256 不变。重新打开浏览器后，该进程日志确认 68,808 条总记录，界面筛选 `scn` 显示 53,346 条。另发现该进程 DD2 的源目录绑定为空，已通过子系统补回 `F:/Reverse/REEngine/DD2` / `stm`，保留其现有导入目标。
+
+同一进程中 `fieldhlod_52.scn` Validate：1 项带材质近似提示通过、0 失败、0 取消；源 SCN、mesh、MDF 和相关贴图可读。此次只修复运行环境的库/绑定配置，没有改动插件代码，也未重新解包或编译。证据为 `Saved/Acceptance/scn-2026-11-12/rider-repair.json`、`rider-scn-fixed.jpg` 及 G004 的该进程日志。原库备份名为 `DD2.reassetlib.before-scn-runtime-4dff0bb704714f6384591aca1c8d4100.bak`。
+
 ## 证据与知识更新
 
 本地原始证据：`Saved/Acceptance/scn-2026-11-12/` 中的 `native-survey.json`、`final-tests.json`、`reload-tests.json`、`runtime-validation.json`、`runtime-import.txt`、`build-runtime.log`、`catalog-update.json`。大型数据和生成 UE 验收资产不纳入插件 Git。
