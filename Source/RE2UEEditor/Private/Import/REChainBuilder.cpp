@@ -1,4 +1,5 @@
 #include "Import/REChainBuilder.h"
+#include "Import/REBoneNames.h"
 #include "Import/RECoordinates.h"
 #include "Formats/REChainReader.h"
 #include "Algo/Reverse.h"
@@ -37,7 +38,7 @@ TMap<uint32, int32> BoneHashMap(const FReferenceSkeleton& Ref)
     TMap<uint32, int32> Result;
     for (int32 Bone = 0; Bone < Ref.GetRawBoneNum(); ++Bone)
     {
-        const uint32 Hash = RE2UE::HashChainBoneName(Ref.GetBoneName(Bone).ToString());
+        const uint32 Hash = RE2UE::HashChainBoneName(RE2UE::SourceBoneName(Ref.GetRawRefBoneInfo()[Bone]));
         if (Result.Contains(Hash)) Result[Hash] = INDEX_NONE;
         else Result.Add(Hash, Bone);
     }
@@ -65,8 +66,8 @@ bool BindGroups(const FREChainFile& Chain, const USkeletalMesh* Mesh, TArray<FBo
         int32 Bone = Terminal ? *Terminal : INDEX_NONE;
         if (!Group.TerminateBoneName.IsEmpty())
         {
-            Bone = Ref.FindRawBoneIndex(FName(Group.TerminateBoneName));
-            if (Bone != INDEX_NONE && !Ref.GetBoneName(Bone).ToString().Equals(Group.TerminateBoneName, ESearchCase::CaseSensitive)) Bone = INDEX_NONE;
+            Bone = Ref.FindRawBoneIndex(RE2UE::BoneNameToUE(Group.TerminateBoneName));
+            if (Bone != INDEX_NONE && !RE2UE::SourceBoneName(Ref.GetRawRefBoneInfo()[Bone]).Equals(Group.TerminateBoneName, ESearchCase::CaseSensitive)) Bone = INDEX_NONE;
         }
         if (Settings && Settings->ChainType != 0) Reason = TEXT("source settings use a shooter chain rather than a bone chain");
         else if (Bone == INDEX_NONE) Reason = TEXT("terminal bone is missing or its hash is ambiguous");

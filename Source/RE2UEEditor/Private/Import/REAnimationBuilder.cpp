@@ -1,4 +1,5 @@
 #include "Import/REAnimationBuilder.h"
+#include "Import/REBoneNames.h"
 #include "Import/RECoordinates.h"
 #include "Formats/REMotlistReader.h"
 #include "Animation/AnimSequence.h"
@@ -31,12 +32,12 @@ bool MapSkeleton(const FREMotionClip& Clip, const USkeleton* Skeleton,
 	for (int32 I = 0; I < Clip.Bones.Num(); ++I)
 	{
 		const FREMotionBone& Bone = Clip.Bones[I];
-		const int32 Target = Ref.FindRawBoneIndex(FName(Bone.Name));
+		const int32 Target = Ref.FindRawBoneIndex(RE2UE::BoneNameToUE(Bone.Name));
 		if (Target != INDEX_NONE)
 		{
 			// Track hashes have already been resolved against the original source bone table.
 			// FName lookup alone is insufficient: it is case-insensitive.
-			if (!Bone.Name.Equals(Ref.GetBoneName(Target).ToString(), ESearchCase::CaseSensitive))
+			if (!Bone.Name.Equals(RE2UE::SourceBoneName(Ref.GetRawRefBoneInfo()[Target]), ESearchCase::CaseSensitive))
 			{
 				Error = FText::Format(NSLOCTEXT("RE2UE", "AnimationBoneCaseMismatch",
 				    "Bone '{0}' differs in case from target bone '{1}'; exact source names are required"),
@@ -206,7 +207,7 @@ bool RE2UE::BuildAnimation(UAnimSequence* Asset, USkeleton* Skeleton, const FREM
 				Rotations.Add(FQuat4f(Local.GetRotation()));
 				Scales.Add(FVector3f(Local.GetScale3D()));
 			}
-			const FName Name(Bone.Name);
+			const FName Name = BoneNameToUE(Bone.Name);
 			if (!Controller.AddBoneCurve(Name, false) || !Controller.SetBoneTrackKeys(Name, Positions, Rotations, Scales, false))
 			{
 				Error = FText::Format(NSLOCTEXT("RE2UE", "AnimationKeysRejected",

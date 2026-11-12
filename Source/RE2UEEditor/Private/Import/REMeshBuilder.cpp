@@ -1,4 +1,5 @@
 #include "REMeshBuilder.h"
+#include "REBoneNames.h"
 #include "RECoordinates.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/SkeletalMesh.h"
@@ -85,7 +86,7 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, 
 		for (const auto& Bone : Mesh.Bones)
 		{
 			auto Id = Skeletal.CreateBone();
-			Skeletal.GetBoneNames()[Id] = FName(Bone.Name);
+			Skeletal.GetBoneNames()[Id] = RE2UE::BoneNameToUE(Bone.Name);
 			Skeletal.GetBoneParentIndices()[Id] = Bone.Parent;
 			Skeletal.GetBonePoses()[Id] = RE2UE::ConvertBoneTransformToUE(Bone.Local);
 		}
@@ -153,6 +154,17 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
     FString& Error,
     bool bUpdateSkeleton)
 {
+	TSet<FName> BoneNames;
+	for (const auto& Bone : Mesh.Bones)
+	{
+		const FName Name = BoneNameToUE(Bone.Name);
+		if (Name.IsNone() || BoneNames.Contains(Name))
+		{
+			Error = FText::Format(NSLOCTEXT("RE2UE", "InvalidUEBoneName", "Bone '{0}' becomes an empty or duplicate Unreal Engine bone name."), FText::FromString(Bone.Name)).ToString();
+			return false;
+		}
+		BoneNames.Add(Name);
+	}
 	if (!bUpdateSkeleton)
 	{
 		const auto& Ref = Skeleton->GetReferenceSkeleton();
@@ -160,7 +172,7 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 		for (int32 I = 0; bCompatible && I < Mesh.Bones.Num(); ++I)
 		{
 			bCompatible =
-			    Ref.GetBoneName(I) == FName(Mesh.Bones[I].Name) && Ref.GetParentIndex(I) == Mesh.Bones[I].Parent;
+			    Ref.GetBoneName(I) == BoneNameToUE(Mesh.Bones[I].Name) && Ref.GetParentIndex(I) == Mesh.Bones[I].Parent;
 		}
 		if (!bCompatible)
 		{
@@ -177,7 +189,7 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 		FReferenceSkeletonModifier Modifier(Asset->GetRefSkeleton(), Skeleton);
 		for (const auto& Bone : Mesh.Bones)
 		{
-			Modifier.Add(FMeshBoneInfo(FName(Bone.Name), Bone.Name, Bone.Parent), ConvertBoneTransformToUE(Bone.Local));
+			Modifier.Add(FMeshBoneInfo(BoneNameToUE(Bone.Name), Bone.Name, Bone.Parent), ConvertBoneTransformToUE(Bone.Local));
 		}
 	}
 	Asset->SetSkeleton(Skeleton);
