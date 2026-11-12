@@ -99,3 +99,7 @@ Validate 只检查源数据；是否与指定角色兼容在 Import 时检查。
 验证：`browser-build.log` 构建成功；`browser-tests.json` 中 WhitelistSchema、BrowserStatus 两项通过，无警告。实际窗口中已点选 motlist 类型，并搜出 `ch20_000_comlu.motlist`；再次点击 Reload 后仍显示该结果，日志记录 15,462 个可浏览条目、加载 3.318 秒。相较原 12,722 项增加 2,740 项。重启后的 Editor 进程再次读取包，确认四项白名单及 162,825,135 字节大小。界面已保留 motlist 筛选与上述样本搜索，清空搜索框可浏览其他动画。
 
 本轮验证范围是库可见性、筛选、搜索及重载，不代表重新执行全库动画导入。相关流程已沉淀到接入 skill 的动画参考与 UE 已知问题。
+
+## MOTLIST 默认图标（同日后续）
+
+没有库缩略图的 MOTLIST 在列表中使用 `ClassIcon.AnimSequence`，卡片中使用 `ClassThumbnail.AnimSequence`。现有缩略图仍优先显示，状态角标不变。UE 5.8 `StarshipStyle.cpp` 已确认注册这两项原生样式；运行中的 G004 在 2026-11-12 07:49:10 UTC 记录 Live Coding 成功。本次未新增针对两处图标选择的自动化测试；界面工具无法恢复最小化的 Editor，未完成实际画面确认。相关默认图标约定已更新到动画接入参考。

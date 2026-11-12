@@ -1115,7 +1115,9 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeListRow(TSharedPtr<FREAssetEntry> Ite
 {
 	const bool bFolder = Item->Type == TEXT("folder");
 	auto Thumbnail = bFolder ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
-	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder ? TEXT("ContentBrowser.ListViewFolderIcon") : (Item->Type == TEXT("mesh") ? TEXT("ClassIcon.StaticMesh") : TEXT("ContentBrowser.ColumnViewAssetIcon")));
+	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder ? TEXT("ContentBrowser.ListViewFolderIcon") :
+	    Item->Type == TEXT("mesh") ? TEXT("ClassIcon.StaticMesh") :
+	    Item->Type == TEXT("motlist") ? TEXT("ClassIcon.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
 	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner)
 		.Padding(FMargin(2.f))
 		.OnDragDetected(this, &SREAssetBrowser::BeginDrag);
@@ -1168,7 +1170,9 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
 {
 	const bool bFolder = Item->Type == TEXT("folder");
 	auto Thumbnail = bFolder ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
-	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder ? TEXT("ContentBrowser.ListViewFolderIcon") : (Item->Type == TEXT("mesh") ? TEXT("ClassThumbnail.StaticMesh") : TEXT("ContentBrowser.ColumnViewAssetIcon")));
+	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder ? TEXT("ContentBrowser.ListViewFolderIcon") :
+	    Item->Type == TEXT("mesh") ? TEXT("ClassThumbnail.StaticMesh") :
+	    Item->Type == TEXT("motlist") ? TEXT("ClassThumbnail.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
 	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner)
 		.Style(FSlateStyleRegistry::FindSlateStyle(TEXT("ContentBrowser")),TEXT("ContentBrowser.AssetListView.TileTableRow"))
 		.Padding(FMargin(1, 1, 0, 1))
