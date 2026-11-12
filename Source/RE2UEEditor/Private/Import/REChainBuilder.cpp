@@ -365,10 +365,10 @@ bool RE2UE::BuildChainAnimation(UAnimBlueprint* Asset, USkeletalMesh* Mesh, UPhy
     }
     const TArray<TObjectPtr<UEdGraphNode>> OldNodes = Graph->Nodes;
     for (UEdGraphNode* Node : OldNodes) Graph->RemoveNode(Node);
-    UAnimGraphNode_LinkedInputPose* Input = AddAnimNode<UAnimGraphNode_LinkedInputPose>(Graph, -600);
+    UAnimGraphNode_LinkedInputPose* Input = AddAnimNode<UAnimGraphNode_LinkedInputPose>(Graph, -900);
     Input->Node.Name = FAnimNode_LinkedInputPose::DefaultInputPoseName;
-    UAnimGraphNode_LocalToComponentSpace* ToComponent = AddAnimNode<UAnimGraphNode_LocalToComponentSpace>(Graph, -400);
-    UAnimGraphNode_RigidBody* Rigid = AddAnimNode<UAnimGraphNode_RigidBody>(Graph, -200);
+    UAnimGraphNode_LocalToComponentSpace* ToComponent = AddAnimNode<UAnimGraphNode_LocalToComponentSpace>(Graph, -650);
+    UAnimGraphNode_RigidBody* Rigid = AddAnimNode<UAnimGraphNode_RigidBody>(Graph, -400);
     Rigid->Node.OverridePhysicsAsset = Physics;
     Rigid->Node.bDefaultToSkeletalMeshPhysicsAsset = false;
     Rigid->Node.SimulationSpace = ESimulationSpace::WorldSpace;
@@ -383,7 +383,7 @@ bool RE2UE::BuildChainAnimation(UAnimBlueprint* Asset, USkeletalMesh* Mesh, UPhy
         }
         Rigid->Node.bOverrideWorldGravity = true;
     }
-    UAnimGraphNode_ComponentToLocalSpace* ToLocal = AddAnimNode<UAnimGraphNode_ComponentToLocalSpace>(Graph, 0);
+    UAnimGraphNode_ComponentToLocalSpace* ToLocal = AddAnimNode<UAnimGraphNode_ComponentToLocalSpace>(Graph, -50);
     UAnimGraphNode_Root* Result = AddAnimNode<UAnimGraphNode_Root>(Graph, 200);
     const UEdGraphSchema* Schema = Graph->GetSchema();
     const bool bLinked = Schema->TryCreateConnection(Input->FindPinChecked(TEXT("Pose"), EGPD_Output), ToComponent->FindPinChecked(TEXT("LocalPose"), EGPD_Input))

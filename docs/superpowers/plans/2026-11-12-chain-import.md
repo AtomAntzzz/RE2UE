@@ -57,4 +57,4 @@ Files: `REValidation`, `REAssetBuilder`, `RE2UESubsystem`, `RE2UETypes`, `SREAss
 - [x] Verify native simulation on representative real mesh/chain inputs and report remaining limitations.
 - [x] Update localization and onboarding knowledge, restore interactive Editor, verify final build/tests and commit.
 
-The window activation tool failed on two attempts. Browser/dialog visual inspection remains unverified; this limitation is explicit in `docs/acceptance/2026-11-12-chain-import.md`. Native runtime pose tests and editor-state checks passed independently.
+The initial window activation failure was resolved when the user unlocked the desktop. Follow-up inspection verified the browser icon/status, native mesh picker, actual UI import, collapsed/expanded result log, generated AnimGraph, and Physics Asset simulation. A RigidBody/Component To Local node overlap was fixed in the generator and verified after successful Live Coding and real overwrite import. See `docs/acceptance/2026-11-12-chain-import.md` for the observed scope and remaining limitations.
