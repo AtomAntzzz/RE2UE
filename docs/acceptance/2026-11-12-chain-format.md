@@ -18,7 +18,7 @@ Source positions remain meters, angles radians, and vectors in source axes. Bone
 
 Build: `scripts/build.ps1 -ProjectRoot F:/UEProject/G004` succeeded. Local evidence lives in `Saved/Acceptance/chain-2026-11-12/`: `oracle.py`, `oracle.json`, `survey.json`, `reader-tests.log`, `reader-test-results.json`. Oracle generation requires the pinned upstream `modules/file_re_chain.py`, `file_re_chain2.py`, `gen_functions.py` and `pymmh3.py` in that directory's `reference` package.
 
-The same test invocation also ran a separate Validate survey; that test initially enumerated only chain2 because a second `FindFilesRecursive` replaced the first result array. Its enumeration has been corrected and its full rerun belongs to browser/import acceptance. This did not affect the independent 368-file reader comparison.
+The same test invocation also ran a separate Validate survey; that test initially enumerated only chain2 because a second `FindFilesRecursive` replaced the first result array. After correcting enumeration, its full 368-file rerun passed; the installed DD2 library also completed 368/368 Validate in the restored editor. See [integration acceptance](2026-11-12-chain-import.md). The enumeration issue did not affect the independent 368-file reader comparison.
 
 ## Conversion boundaries
 

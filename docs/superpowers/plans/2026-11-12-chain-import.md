@@ -51,8 +51,10 @@ Interfaces: check target mesh binding; populate supplied PhysicsAsset; compile s
 
 Files: `REValidation`, `REAssetBuilder`, `RE2UESubsystem`, `RE2UETypes`, `SREAssetBrowser`, dedicated chain task tests and acceptance report.
 
-- [ ] Extend Validate and import targets; add explicit target Skeletal Mesh selection using the existing options-dialog pattern.
-- [ ] Preserve multi-output mappings, overwrite behavior, source metadata and partial-success diagnostics.
-- [ ] Test representative source Validate/import, target mismatch, missing output repair and independent reload.
-- [ ] Verify native simulation on representative real mesh/chain inputs and report remaining limitations.
-- [ ] Update localization and onboarding knowledge, restore interactive Editor, verify final build/tests and commit.
+- [x] Extend Validate and import targets; add explicit target Skeletal Mesh selection using the existing options-dialog pattern.
+- [x] Preserve multi-output mappings, overwrite behavior, source metadata and partial-success diagnostics.
+- [x] Test representative source Validate/import, target mismatch, missing output repair and independent reload.
+- [x] Verify native simulation on representative real mesh/chain inputs and report remaining limitations.
+- [x] Update localization and onboarding knowledge, restore interactive Editor, verify final build/tests and commit.
+
+The window activation tool failed on two attempts. Browser/dialog visual inspection remains unverified; this limitation is explicit in `docs/acceptance/2026-11-12-chain-import.md`. Native runtime pose tests and editor-state checks passed independently.

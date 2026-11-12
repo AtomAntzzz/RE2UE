@@ -166,6 +166,9 @@ struct RE2UEEDITOR_API FREOperationRequest
 	// Explicit animation binding; importing animations never modifies this skeleton.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString AnimationSkeleton;
+	// Chain collisions and constraints use this mesh's reference pose, not a guessed skeleton.
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString ChainTargetMesh;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bReplaceExisting = false;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)

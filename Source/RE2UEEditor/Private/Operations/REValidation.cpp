@@ -58,7 +58,8 @@ FREPreparedAsset RE2UE::Prepare(
 		    NSLOCTEXT("RE2UE", "FixTheSourceOrBindingThenValidateAgain", "Fix the source or binding, then validate again").ToString(),
 		    !bOptionalDependency);
 	};
-	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && Entry.Type != TEXT("motlist"))
+	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && Entry.Type != TEXT("motlist") &&
+		Entry.Type != TEXT("chain") && Entry.Type != TEXT("chain2"))
 	{
 		Block(TEXT("UnsupportedType"), Entry.Path, NSLOCTEXT("RE2UE", "ThisResourceTypeIsNotSupportedInTheFirst", "This resource type is not supported in the first pass").ToString());
 		Out.Result.Check = ERECheckState::Unsupported;
@@ -134,6 +135,30 @@ FREPreparedAsset RE2UE::Prepare(
 	}
 	Out.Result.Source = ERESourceState::Available;
 	Out.Result.Check = ERECheckState::Passed;
+	if (Entry.Type == TEXT("chain") || Entry.Type == TEXT("chain2"))
+	{
+		if (!ReadChain(Bytes, Out.Source, Out.Chain, Error))
+		{
+			Block(TEXT("InvalidChain"), Out.Source, Error);
+			return Out;
+		}
+		for (const auto& Diagnostic : Out.Chain.Diagnostics)
+		{
+			Issue(Out.Result, TEXT("ChainDiagnostic"), TEXT("Physics"), Out.Source, Diagnostic.Message,
+				NSLOCTEXT("RE2UE", "ReviewChainDiagnostic", "Review the reported chain data. Other supported chains can still be imported.").ToString(), false);
+		}
+		if (Out.Chain.Groups.IsEmpty())
+		{
+			Block(TEXT("NoChainGroups"), Out.Source,
+				NSLOCTEXT("RE2UE", "NoSupportedChainGroups", "This file contains no supported bone chains to import.").ToString());
+			return Out;
+		}
+		Issue(Out.Result, TEXT("ChainNativeApproximation"), TEXT("Physics"), Out.Source,
+			NSLOCTEXT("RE2UE", "ChainNativeApproximation", "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import.").ToString(),
+			NSLOCTEXT("RE2UE", "ReviewChainSimulation", "Preview the generated Physics Asset and Animation Blueprint, and adjust the simulation for your character.").ToString(), false);
+		Out.Result.Outcome = EREItemOutcome::Validated;
+		return Out;
+	}
 	if (Entry.Type == TEXT("motlist"))
 	{
 		if (!ReadMotlist(Bytes, Out.Source, Out.Motions, Error))

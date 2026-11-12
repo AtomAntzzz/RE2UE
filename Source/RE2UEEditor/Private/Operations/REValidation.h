@@ -2,6 +2,7 @@
 #include "RE2UETypes.h"
 #include "Formats/REFormats.h"
 #include "Formats/REMotlistReader.h"
+#include "Formats/REChainReader.h"
 #include "Library/REAssetLibrary.h"
 #include "ImageCore.h"
 
@@ -44,6 +45,7 @@ struct FREPreparedAsset
 	FString Source, LogicalPath, Type;
 	FREMesh Mesh;
 	FREMotionList Motions;
+	FREChainFile Chain;
 	bool bAnimationMetadataOnly = false;
 	TArray<FREPreparedMaterial> Materials;
 	TArray<FREPreparedTexture> Textures;

@@ -51,7 +51,7 @@ static bool IsTargetDirectory(const FString& Path)
 static FString BindingSignature(const FRESourceBinding& B, const FREAssetLibrary& L)
 {
 	return B.LibraryId + TEXT("|") + B.Game + TEXT("|") + B.Platform + TEXT("|") + B.Root + TEXT("|") + L.Revision + TEXT("|") +
-	       FString::Printf(TEXT("%lld|%lld|parser4"), IFileManager::Get().FileSize(*L.PackagePath), IFileManager::Get().GetTimeStamp(*L.PackagePath).GetTicks());
+	       FString::Printf(TEXT("%lld|%lld|parser5"), IFileManager::Get().FileSize(*L.PackagePath), IFileManager::Get().GetTimeStamp(*L.PackagePath).GetTicks());
 }
 
 struct FREJob
@@ -722,6 +722,7 @@ bool URE2UESubsystem::Tick(float)
 						// the geometry of the entire game until the task finishes.
 						Seeds[I].Mesh = FREMesh();
 						Seeds[I].Motions = FREMotionList();
+						Seeds[I].Chain = FREChainFile();
 						Seeds[I].Materials.Empty();
 						Seeds[I].Textures.Empty();
 					}
@@ -849,14 +850,15 @@ bool URE2UESubsystem::Tick(float)
 	}
 	auto& Prepared = Job->Prepared[Job->Next];
 	FREItemResult Result = Prepared.Result;
-	TSet<FString> KeptAnimationTargets;
+	const bool bMultipleOutputs = Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
+	TSet<FString> KeptTargets;
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Validated)
 	{
-		if (Prepared.Type == TEXT("motlist") && !Job->Request.bReplaceExisting)
+		if (bMultipleOutputs && !Job->Request.bReplaceExisting)
 		{
 			for (const auto& Target : RE2UE::Targets(Prepared, Job->Request))
 			{
-				if (RE2UE::ExistingAsset(Target.Package)) KeptAnimationTargets.Add(Target.Package);
+				if (RE2UE::ExistingAsset(Target.Package)) KeptTargets.Add(Target.Package);
 			}
 		}
 		RE2UE::ImportPrepared(Prepared, Job->Request, Job->CompletedDependencies, Result);
@@ -865,7 +867,7 @@ bool URE2UESubsystem::Tick(float)
 	{
 		TArray<FString> Paths;
 		GConfig->GetArray(*Result.Key, TEXT("Targets"), Paths, MappingConfig());
-		const TArray<FString> MainTargets = Prepared.Type == TEXT("motlist") ? Result.Assets : TArray<FString>{Result.MainAsset};
+		const TArray<FString> MainTargets = bMultipleOutputs ? Result.Assets : TArray<FString>{Result.MainAsset};
 		FString RequestJson;
 		FJsonObjectConverter::UStructToJsonObjectString(Job->Request, RequestJson, 0, 0, 0, nullptr, false);
 		FREImportSource Source;
@@ -886,12 +888,12 @@ bool URE2UESubsystem::Tick(float)
 		for (const FString& Target : MainTargets)
 		{
 			Paths.AddUnique(Target);
-			// Keeping an old clip does not verify its contents or repair an earlier
+			// Keeping an old output does not verify its contents or repair an earlier
 			// failed Override. Preserve its provenance and NeedsRecheck flag.
-			if (KeptAnimationTargets.Contains(Target)) continue;
+			if (KeptTargets.Contains(Target)) continue;
 			FREItemResult Recorded = Result;
 			Recorded.MainAsset = Target;
-			if (Prepared.Type == TEXT("motlist")) Recorded.Assets = {Target};
+			if (bMultipleOutputs) Recorded.Assets = {Target};
 			FString ResultJson;
 			FJsonObjectConverter::UStructToJsonObjectString(Recorded, ResultJson, 0, 0, 0, nullptr, false);
 			GConfig->SetString(*Target, TEXT("Result"), *ResultJson, MappingConfig());
@@ -911,11 +913,18 @@ bool URE2UESubsystem::Tick(float)
 			}
 		}
 	}
-	else if (Job->bImport && Result.Outcome == EREItemOutcome::Failed && Job->Request.bReplaceExisting)
+	else if (Job->bImport && Result.Outcome == EREItemOutcome::Failed)
 	{
-		for (const auto& Target : RE2UE::Targets(Prepared, Job->Request))
+		if (Job->Request.bReplaceExisting)
 		{
-			GConfig->SetBool(*Target.Package, TEXT("NeedsRecheck"), true, MappingConfig());
+			for (const auto& Target : RE2UE::Targets(Prepared, Job->Request))
+				GConfig->SetBool(*Target.Package, TEXT("NeedsRecheck"), true, MappingConfig());
+		}
+		// Repairing a missing dependency may touch a kept graph even with Override off.
+		for (const auto& Issue : Result.Issues)
+		{
+			if (Issue.Code == TEXT("ModifiedNotRolledBack"))
+				GConfig->SetBool(*FPackageName::ObjectPathToPackageName(Issue.Path), TEXT("NeedsRecheck"), true, MappingConfig());
 		}
 	}
 	if (Job->bImport && Job->Request.bPlace && (Result.Outcome == EREItemOutcome::Imported || Result.Outcome == EREItemOutcome::Skipped))

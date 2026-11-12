@@ -4,6 +4,7 @@
 #include "SREAssetToolTip.h"
 #include "SRETaskResults.h"
 #include "Animation/Skeleton.h"
+#include "Engine/SkeletalMesh.h"
 #include "PropertyCustomizationHelpers.h"
 #include "SPositiveActionButton.h"
 #include "SActionButton.h"
@@ -1117,6 +1118,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeListRow(TSharedPtr<FREAssetEntry> Ite
 	auto Thumbnail = bFolder ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
 	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder ? TEXT("ContentBrowser.ListViewFolderIcon") :
 	    Item->Type == TEXT("mesh") ? TEXT("ClassIcon.StaticMesh") :
+	    (Item->Type == TEXT("chain") || Item->Type == TEXT("chain2")) ? TEXT("ClassIcon.PhysicsAsset") :
 	    Item->Type == TEXT("motlist") ? TEXT("ClassIcon.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
 	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner)
 		.Padding(FMargin(2.f))
@@ -1172,6 +1174,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
 	auto Thumbnail = bFolder ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
 	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder ? TEXT("ContentBrowser.ListViewFolderIcon") :
 	    Item->Type == TEXT("mesh") ? TEXT("ClassThumbnail.StaticMesh") :
+	    (Item->Type == TEXT("chain") || Item->Type == TEXT("chain2")) ? TEXT("ClassThumbnail.PhysicsAsset") :
 	    Item->Type == TEXT("motlist") ? TEXT("ClassThumbnail.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
 	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner)
 		.Style(FSlateStyleRegistry::FindSlateStyle(TEXT("ContentBrowser")),TEXT("ContentBrowser.AssetListView.TileTableRow"))
@@ -1788,6 +1791,45 @@ void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 				.OnClicked_Lambda([Weak = TWeakPtr<SREAssetBrowser>(SharedThis(this)), Request, Selected, WeakWindow = TWeakPtr<SWindow>(Window)]() mutable
 				{
 					Request.AnimationSkeleton = *Selected;
+					if (auto Browser = Weak.Pin()) Browser->Submit(Request, false);
+					if (auto Dialog = WeakWindow.Pin()) Dialog->RequestDestroyWindow();
+					return FReply::Handled();
+				})
+			]);
+		Windows.Add(Window);
+		FSlateApplication::Get().AddWindow(Window);
+		return;
+	}
+	const bool bHasChains = Request.AssetKeys.ContainsByPredicate([this](const FString& Key)
+	{
+		const auto* Entry = Library->ByKey.Find(Key);
+		return Entry && ((*Entry)->Type == TEXT("chain") || (*Entry)->Type == TEXT("chain2"));
+	});
+	if (!bValidate && bHasChains && Request.ChainTargetMesh.IsEmpty())
+	{
+		auto Selected = MakeShared<FString>();
+		auto Window = SNew(SWindow)
+			.Title(NSLOCTEXT("RE2UE", "ChainImportOptions", "Chain Import Options"))
+			.ClientSize(FVector2D(520, 210)).SupportsMaximize(false).SupportsMinimize(false);
+		Window->SetContent(SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().Padding(12)
+			[
+				SNew(STextBlock).AutoWrapText(true).Text(NSLOCTEXT("RE2UE", "ChainMeshHelp",
+					"Select the character's Skeletal Mesh. Import creates a Physics Asset and a Post Process Animation Blueprint using Unreal Engine physics. The selected mesh's existing settings are preserved."))
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(12, 0)
+			[
+				SNew(SObjectPropertyEntryBox).AllowedClass(USkeletalMesh::StaticClass())
+				.ObjectPath_Lambda([Selected] { return *Selected; })
+				.OnObjectChanged_Lambda([Selected](const FAssetData& Asset) { *Selected = Asset.GetSoftObjectPath().ToString(); })
+			]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(12)
+			[
+				SNew(SButton).Text(NSLOCTEXT("RE2UE", "Import", "Import"))
+				.IsEnabled_Lambda([Selected] { return !Selected->IsEmpty(); })
+				.OnClicked_Lambda([Weak = TWeakPtr<SREAssetBrowser>(SharedThis(this)), Request, Selected, WeakWindow = TWeakPtr<SWindow>(Window)]() mutable
+				{
+					Request.ChainTargetMesh = *Selected;
 					if (auto Browser = Weak.Pin()) Browser->Submit(Request, false);
 					if (auto Dialog = WeakWindow.Pin()) Dialog->RequestDestroyWindow();
 					return FReply::Handled();

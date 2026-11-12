@@ -223,6 +223,15 @@
 				},
 				{
 					"Source": {
+						"Text": "A target Skeletal Mesh is required to import bone physics."
+					},
+					"Translation": {
+						"Text": "导入骨骼物理需要指定目标骨骼网格体。"
+					},
+					"Key": "SelectChainMesh"
+				},
+				{
+					"Source": {
 						"Text": "A target Skeleton is required to import animations."
 					},
 					"Translation": {
@@ -328,6 +337,15 @@
 						"Text": "已有动画使用了不同的骨架。"
 					},
 					"Key": "ExistingAnimationSkeletonDiffers"
+				},
+				{
+					"Source": {
+						"Text": "An existing chain asset was created for a different or unrecorded Skeletal Mesh."
+					},
+					"Translation": {
+						"Text": "现有骨骼链资产的目标骨骼网格体不同，或没有目标记录。"
+					},
+					"Key": "ExistingChainMeshDiffers"
 				},
 				{
 					"Source": {
@@ -445,6 +463,15 @@
 						"Text": "这些资产存在警告，但仍可导入；它们也计入成功资产数量。"
 					},
 					"Key": "TaskWarningsHelp"
+				},
+				{
+					"Source": {
+						"Text": "Assign the generated Animation Blueprint as the Skeletal Mesh's Post Process Anim Blueprint to enable simulation. Existing mesh settings have not been changed."
+					},
+					"Translation": {
+						"Text": "将生成的动画蓝图设为骨骼网格体的后处理动画蓝图（Post Process Anim Blueprint）即可启用模拟。网格体原有设置未更改。"
+					},
+					"Key": "ChainSetup"
 				},
 				{
 					"Source": {
@@ -844,6 +871,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Chain Import Options"
+					},
+					"Translation": {
+						"Text": "骨骼链导入选项"
+					},
+					"Key": "ChainImportOptions"
+				},
+				{
+					"Source": {
+						"Text": "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import."
+					},
+					"Translation": {
+						"Text": "骨骼链使用虚幻引擎物理进行模拟。源求解器行为和部分参数需要近似处理；导入时会检查网格体兼容性。"
+					},
+					"Key": "ChainNativeApproximation"
+				},
+				{
+					"Source": {
 						"Text": "Check for Updates"
 					},
 					"Translation": {
@@ -922,6 +967,15 @@
 						"Text": "选择来源"
 					},
 					"Key": "CreatorChooseSource"
+				},
+				{
+					"Source": {
+						"Text": "Choose a Skeletal Mesh with matching source bone names and hierarchy."
+					},
+					"Translation": {
+						"Text": "选择源骨骼名称和层级相匹配的骨骼网格体。"
+					},
+					"Key": "ChooseMatchingChainMesh"
 				},
 				{
 					"Source": {
@@ -1483,6 +1537,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Enable Override to rebuild both chain assets from the source settings."
+					},
+					"Translation": {
+						"Text": "启用覆盖，按源设置重新生成两项骨骼链资产。"
+					},
+					"Key": "RebuildChainSettings"
+				},
+				{
+					"Source": {
 						"Text": "Enable Override to update existing assets"
 					},
 					"Translation": {
@@ -1498,6 +1561,15 @@
 						"Text": "启用覆盖以更新动画，或选择其他导入目录。"
 					},
 					"Key": "OverrideAnimationSkeleton"
+				},
+				{
+					"Source": {
+						"Text": "Enable Override to update the chain assets, or choose another import folder."
+					},
+					"Translation": {
+						"Text": "启用覆盖以更新骨骼链资产，或选择其他导入目录。"
+					},
+					"Key": "OverrideChainMesh"
 				},
 				{
 					"Source": {
@@ -3193,6 +3265,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Preview the generated Physics Asset and Animation Blueprint, and adjust the simulation for your character."
+					},
+					"Translation": {
+						"Text": "预览生成的物理资产和动画蓝图，并按角色需要调整模拟。"
+					},
+					"Key": "ReviewChainSimulation"
+				},
+				{
+					"Source": {
 						"Text": "Preview the index to check the updated settings."
 					},
 					"Translation": {
@@ -3598,6 +3679,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Restored the Physics Asset reference. Existing Animation Blueprint settings, including gravity, were preserved."
+					},
+					"Translation": {
+						"Text": "已恢复物理资产引用。现有动画蓝图设置（包括重力）已保留。"
+					},
+					"Key": "ChainReferenceRepaired"
+				},
+				{
+					"Source": {
 						"Text": "Reused an existing texture without validating its source"
 					},
 					"Translation": {
@@ -3622,6 +3712,15 @@
 						"Text": "请在材质编辑器中检查导入后的外观。"
 					},
 					"Key": "ReviewImportedAppearance"
+				},
+				{
+					"Source": {
+						"Text": "Review the reported chain data. Other supported chains can still be imported."
+					},
+					"Translation": {
+						"Text": "请检查报告中的骨骼链数据问题。其他支持的链仍可导入。"
+					},
+					"Key": "ReviewChainDiagnostic"
 				},
 				{
 					"Source": {
@@ -3967,6 +4066,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select the character's Skeletal Mesh. Import creates a Physics Asset and a Post Process Animation Blueprint using Unreal Engine physics. The selected mesh's existing settings are preserved."
+					},
+					"Translation": {
+						"Text": "选择角色的骨骼网格体。导入会生成使用虚幻引擎物理的物理资产和后处理动画蓝图，并保留所选网格体原有设置。"
+					},
+					"Key": "ChainMeshHelp"
+				},
+				{
+					"Source": {
 						"Text": "Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."
 					},
 					"Translation": {
@@ -3982,6 +4090,15 @@
 						"Text": "选择游戏 EXE"
 					},
 					"Key": "SelectGameExecutable"
+				},
+				{
+					"Source": {
+						"Text": "Select the imported character's Skeletal Mesh in Chain Import Options."
+					},
+					"Translation": {
+						"Text": "在骨骼链导入选项中选择已导入角色的骨骼网格体。"
+					},
+					"Key": "ChooseChainMesh"
 				},
 				{
 					"Source": {
@@ -4567,6 +4684,15 @@
 						"Text": "收藏的目录已不在此库中，可从“收藏夹”中移除"
 					},
 					"Key": "ThisFavoriteFolderIsNoLongerInTheLibrary"
+				},
+				{
+					"Source": {
+						"Text": "This file contains no supported bone chains to import."
+					},
+					"Translation": {
+						"Text": "此文件没有可导入的受支持骨骼链。"
+					},
+					"Key": "NoSupportedChainGroups"
 				},
 				{
 					"Source": {

@@ -223,6 +223,15 @@
 				},
 				{
 					"Source": {
+						"Text": "A target Skeletal Mesh is required to import bone physics."
+					},
+					"Translation": {
+						"Text": "A target Skeletal Mesh is required to import bone physics."
+					},
+					"Key": "SelectChainMesh"
+				},
+				{
+					"Source": {
 						"Text": "A target Skeleton is required to import animations."
 					},
 					"Translation": {
@@ -328,6 +337,15 @@
 						"Text": "An existing animation uses a different Skeleton."
 					},
 					"Key": "ExistingAnimationSkeletonDiffers"
+				},
+				{
+					"Source": {
+						"Text": "An existing chain asset was created for a different or unrecorded Skeletal Mesh."
+					},
+					"Translation": {
+						"Text": "An existing chain asset was created for a different or unrecorded Skeletal Mesh."
+					},
+					"Key": "ExistingChainMeshDiffers"
 				},
 				{
 					"Source": {
@@ -445,6 +463,15 @@
 						"Text": "Assets with warnings that can still be imported. These are also included in the successful asset counts."
 					},
 					"Key": "TaskWarningsHelp"
+				},
+				{
+					"Source": {
+						"Text": "Assign the generated Animation Blueprint as the Skeletal Mesh's Post Process Anim Blueprint to enable simulation. Existing mesh settings have not been changed."
+					},
+					"Translation": {
+						"Text": "Assign the generated Animation Blueprint as the Skeletal Mesh's Post Process Anim Blueprint to enable simulation. Existing mesh settings have not been changed."
+					},
+					"Key": "ChainSetup"
 				},
 				{
 					"Source": {
@@ -844,6 +871,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Chain Import Options"
+					},
+					"Translation": {
+						"Text": "Chain Import Options"
+					},
+					"Key": "ChainImportOptions"
+				},
+				{
+					"Source": {
+						"Text": "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import."
+					},
+					"Translation": {
+						"Text": "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import."
+					},
+					"Key": "ChainNativeApproximation"
+				},
+				{
+					"Source": {
 						"Text": "Check for Updates"
 					},
 					"Translation": {
@@ -922,6 +967,15 @@
 						"Text": "Choose Source"
 					},
 					"Key": "CreatorChooseSource"
+				},
+				{
+					"Source": {
+						"Text": "Choose a Skeletal Mesh with matching source bone names and hierarchy."
+					},
+					"Translation": {
+						"Text": "Choose a Skeletal Mesh with matching source bone names and hierarchy."
+					},
+					"Key": "ChooseMatchingChainMesh"
 				},
 				{
 					"Source": {
@@ -1483,6 +1537,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Enable Override to rebuild both chain assets from the source settings."
+					},
+					"Translation": {
+						"Text": "Enable Override to rebuild both chain assets from the source settings."
+					},
+					"Key": "RebuildChainSettings"
+				},
+				{
+					"Source": {
 						"Text": "Enable Override to update existing assets"
 					},
 					"Translation": {
@@ -1498,6 +1561,15 @@
 						"Text": "Enable Override to update the animation, or choose another import folder."
 					},
 					"Key": "OverrideAnimationSkeleton"
+				},
+				{
+					"Source": {
+						"Text": "Enable Override to update the chain assets, or choose another import folder."
+					},
+					"Translation": {
+						"Text": "Enable Override to update the chain assets, or choose another import folder."
+					},
+					"Key": "OverrideChainMesh"
 				},
 				{
 					"Source": {
@@ -3193,6 +3265,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Preview the generated Physics Asset and Animation Blueprint, and adjust the simulation for your character."
+					},
+					"Translation": {
+						"Text": "Preview the generated Physics Asset and Animation Blueprint, and adjust the simulation for your character."
+					},
+					"Key": "ReviewChainSimulation"
+				},
+				{
+					"Source": {
 						"Text": "Preview the index to check the updated settings."
 					},
 					"Translation": {
@@ -3598,6 +3679,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Restored the Physics Asset reference. Existing Animation Blueprint settings, including gravity, were preserved."
+					},
+					"Translation": {
+						"Text": "Restored the Physics Asset reference. Existing Animation Blueprint settings, including gravity, were preserved."
+					},
+					"Key": "ChainReferenceRepaired"
+				},
+				{
+					"Source": {
 						"Text": "Reused an existing texture without validating its source"
 					},
 					"Translation": {
@@ -3622,6 +3712,15 @@
 						"Text": "Review the imported appearance in the Material Editor."
 					},
 					"Key": "ReviewImportedAppearance"
+				},
+				{
+					"Source": {
+						"Text": "Review the reported chain data. Other supported chains can still be imported."
+					},
+					"Translation": {
+						"Text": "Review the reported chain data. Other supported chains can still be imported."
+					},
+					"Key": "ReviewChainDiagnostic"
 				},
 				{
 					"Source": {
@@ -3967,6 +4066,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select the character's Skeletal Mesh. Import creates a Physics Asset and a Post Process Animation Blueprint using Unreal Engine physics. The selected mesh's existing settings are preserved."
+					},
+					"Translation": {
+						"Text": "Select the character's Skeletal Mesh. Import creates a Physics Asset and a Post Process Animation Blueprint using Unreal Engine physics. The selected mesh's existing settings are preserved."
+					},
+					"Key": "ChainMeshHelp"
+				},
+				{
+					"Source": {
 						"Text": "Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."
 					},
 					"Translation": {
@@ -3982,6 +4090,15 @@
 						"Text": "Select the game executable"
 					},
 					"Key": "SelectGameExecutable"
+				},
+				{
+					"Source": {
+						"Text": "Select the imported character's Skeletal Mesh in Chain Import Options."
+					},
+					"Translation": {
+						"Text": "Select the imported character's Skeletal Mesh in Chain Import Options."
+					},
+					"Key": "ChooseChainMesh"
 				},
 				{
 					"Source": {
@@ -4567,6 +4684,15 @@
 						"Text": "This favorite folder is no longer in the library; remove it from Favorites"
 					},
 					"Key": "ThisFavoriteFolderIsNoLongerInTheLibrary"
+				},
+				{
+					"Source": {
+						"Text": "This file contains no supported bone chains to import."
+					},
+					"Translation": {
+						"Text": "This file contains no supported bone chains to import."
+					},
+					"Key": "NoSupportedChainGroups"
 				},
 				{
 					"Source": {
