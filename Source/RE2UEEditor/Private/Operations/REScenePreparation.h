@@ -8,5 +8,5 @@ namespace RE2UE
 		return Reference.Mesh + TEXT("|") + Reference.Material;
 	}
 	FREOperationRequest SceneDependencyRequest(const FREOperationRequest& Request);
-	void PrepareSceneDependencies(FREPreparedAsset& Prepared, const FREAssetLibrary& Library, const FRESourceBinding& Binding, bool bDecode, FREMaterialResolver* Resolver);
+	void PrepareSceneDependencies(FREPreparedAsset& Prepared, const FREAssetLibrary& Library, const FRESourceBinding& Binding, FREMaterialResolver* Resolver);
 } // namespace RE2UE

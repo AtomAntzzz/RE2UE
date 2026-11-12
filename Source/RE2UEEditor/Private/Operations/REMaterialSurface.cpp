@@ -334,3 +334,64 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "ApproximateVFXSurface", "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced.").ToString());
 	}
 }
+
+void RE2UE::FinalizeMaterialInputs(FREPreparedMaterial& Material, FREItemResult& Result)
+{
+	auto Warn = [&](const FString& Code, const FString& Path, const FText& Message)
+	{
+		Issue(Result, Code, TEXT("Material"), Path, Message.ToString(), NSLOCTEXT("RE2UE", "ReviewImportedAppearance", "Review the imported appearance in the Material Editor.").ToString(), false);
+	};
+	const TMap<FName, FName> ExtraEffects = {
+	    {TEXT("DetailMap"), TEXT("UseDetail")}, {TEXT("DetailMaskMap"), TEXT("UseDetail")},
+	    {TEXT("RecolorMaskMap"), TEXT("UseRecolor")}, {TEXT("RecolorMaskMap2"), TEXT("UseRecolor")},
+	    {TEXT("LayerBaseMap"), TEXT("UseLayer")}, {TEXT("LayerPackedMap"), TEXT("UseLayer")}, {TEXT("LayerMaskMap"), TEXT("UseLayer")},
+	    {TEXT("VariationBaseMap"), TEXT("UseColorVariation")}, {TEXT("VariationMaskMap"), TEXT("UseColorVariation")},
+	    {TEXT("IrisMaskMap"), TEXT("UseIrisColor")}};
+	for (const auto& Extra : Material.ExtraTextureSlots)
+	{
+		if (Material.ExtraTextures.Contains(Extra.Key)) continue;
+		// A missing source disables its complete effect, rather than sampling
+		// a default texture that would silently change the source mask.
+		Material.Scalars.Add(ExtraEffects.FindChecked(Extra.Key), 0);
+		Warn(TEXT("MissingSurfaceEffect"), Material.Data.Name,
+		    FText::Format(NSLOCTEXT("RE2UE", "MissingExtraSurfaceInput", "The {0} input could not be read or decoded. Its surface effect is disabled; the material can still be imported."), FText::FromString(Extra.Value)));
+	}
+	if (Material.BaseTexture.IsEmpty())
+	{
+		Material.Scalars.Add(TEXT("UseBaseMap"), 0);
+		Material.Scalars.Add(TEXT("UseBaseOpacity"), 0);
+		Material.Scalars.Add(TEXT("MetallicFromBase"), 0);
+		Material.Scalars.Add(TEXT("Metallic"), 0);
+	}
+	if (Material.NormalTexture.IsEmpty())
+	{
+		Material.Scalars.Add(TEXT("UseNormalMap"), 0);
+		Material.Scalars.Add(TEXT("UsePackedRoughness"), 0);
+		Material.Scalars.Add(TEXT("UsePackedOpacity"), 0);
+		Material.Scalars.Add(TEXT("UsePackedAO"), 0);
+		Material.Scalars.Add(TEXT("UsePackedTranslucency"), 0);
+	}
+	if (Material.MaskTexture.IsEmpty())
+	{
+		Material.Scalars.Add(TEXT("UseMaskOpacity"), 0);
+		Material.Scalars.Add(TEXT("UseMaskAO"), 0);
+		Material.Scalars.Add(TEXT("UseMaskTranslucency"), 0);
+	}
+	if (Material.EmissiveTexture.IsEmpty() && !Material.EmissiveSlot.IsEmpty())
+	{
+		Material.Scalars.Add(TEXT("UseEmissiveMap"), 0);
+		Material.Scalars.Add(TEXT("EmissiveStrength"), 0);
+	}
+	if ((Material.BaseTexture.IsEmpty() && !Material.bConstantColor) || (!Material.NormalSlot.IsEmpty() && Material.NormalTexture.IsEmpty()))
+	{
+		Warn(TEXT("DefaultMaterialSlot"),
+		    Material.Data.Name,
+		    NSLOCTEXT("RE2UE", "UnavailableSurfaceInput", "A surface input is unavailable. The material will use a constant color or a flat normal for that input."));
+	}
+	if (Material.bMasked && Material.Scalars.FindChecked(TEXT("UseBaseOpacity")) == 0 && Material.Scalars.FindChecked(TEXT("UsePackedOpacity")) == 0 &&
+	    Material.Scalars.FindChecked(TEXT("UseMaskOpacity")) == 0)
+	{
+		Material.bMasked = false;
+		Warn(TEXT("DefaultOpacity"), Material.Data.Name, NSLOCTEXT("RE2UE", "MissingAlphaUseOpaque", "No supported opacity mask is available. The material will be imported as opaque."));
+	}
+}

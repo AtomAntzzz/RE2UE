@@ -1,0 +1,170 @@
+{
+  "source": "natives/stm/appdata/contents.scn.21",
+  "engine": "5.8.4",
+  "mode": "UnrealEditor-Cmd NullRHI",
+  "summary": "nodes=37067 components=9840 mesh_bindings=646 ready=646 failed=0 texture_references=2377 physical_mib=19046.5 peak_physical_mib=19252.3",
+  "saved_packages": 2710,
+  "issue_counts": {
+    "ApproximateMaterial": 646,
+    "SurfaceApproximation": 86,
+    "MissingSecondaryUV": 81,
+    "MissingMaterial": 1,
+    "SceneApproximation": 1,
+    "UnsupportedSceneComponent": 221
+  },
+  "remaining_materials": [
+    {
+      "code": "MissingMaterial",
+      "stage": "Scene",
+      "path": "F:/Reverse/REEngine/DD2/natives/stm/environment/occluder_mat.mdf2.51",
+      "message": "No material definition was found for Default_Material. A default material will be used.",
+      "action": "Review the imported level and the reported source dependencies."
+    }
+  ],
+  "tests": {
+    "bones-and-scene-green": {
+      "passed": 2,
+      "passed_with_warnings": 0,
+      "failed": 0,
+      "tests": [
+        {
+          "fullTestPath": "RE2UE.BoneNames.Import",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.Scene.Import",
+          "state": "Success"
+        }
+      ]
+    },
+    "bone-names-regression": {
+      "passed": 10,
+      "passed_with_warnings": 0,
+      "failed": 0,
+      "tests": [
+        {
+          "fullTestPath": "RE2UE.Animation.Builder.CompressedPose",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.Animation.Builder.DefaultPose",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.Animation.Builder.Sampling",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.Animation.Builder.SkeletonBinding",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.Animation.Builder.Timing",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.BoneNamesReload.Real",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.Chain.Builder.AnimationGraph",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.Chain.Builder.NativeSimulation",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.Chain.Builder.PartialBinding",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.Chain.Builder.PhysicsGeometry",
+          "state": "Success"
+        }
+      ]
+    },
+    "scene-regression": {
+      "passed": 3,
+      "passed_with_warnings": 2,
+      "failed": 0,
+      "tests": [
+        {
+          "fullTestPath": "RE2UE.Scene.Dependencies",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.Scene.Import",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.Scene.Reader",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.Scene.RealSamples",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.Scene.TextureFailure",
+          "state": "Success"
+        }
+      ]
+    },
+    "scene-contents-final": {
+      "passed": 1,
+      "passed_with_warnings": 0,
+      "failed": 0,
+      "tests": [
+        {
+          "fullTestPath": "RE2UE.SceneContents.Import",
+          "state": "Success"
+        }
+      ]
+    },
+    "scene-final-reload": {
+      "passed": 3,
+      "passed_with_warnings": 0,
+      "failed": 0,
+      "tests": [
+        {
+          "fullTestPath": "RE2UE.Materials.V3RealSourceAndMissingExtras",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.SceneContentsReload.Real",
+          "state": "Success"
+        },
+        {
+          "fullTestPath": "RE2UE.SceneReload.SavedMaps",
+          "state": "Success"
+        }
+      ]
+    }
+  },
+  "editor_reload": {
+    "pid": 49648,
+    "world": "/Game/RE2UEAcceptance/SCNContents/L_contents.L_contents",
+    "actors": 37067,
+    "crash_source_actor_instances": 20,
+    "examples": [
+      {
+        "label": "sm51_161_00",
+        "position": "<Struct 'Vector' (0x0000018E4E209050) {x: -59006.115723, y: -106054.406738, z: 2865.404701}>"
+      },
+      {
+        "label": "sm51_161_00",
+        "position": "<Struct 'Vector' (0x0000018E4E209050) {x: 22944.355774, y: 111154.699707, z: 4178.735733}>"
+      },
+      {
+        "label": "sm51_161_00",
+        "position": "<Struct 'Vector' (0x0000018E4E209050) {x: 25210.946655, y: 109673.754883, z: 3161.240005}>"
+      },
+      {
+        "label": "sm51_161_00",
+        "position": "<Struct 'Vector' (0x0000018E4E209050) {x: 25023.663330, y: 109491.088867, z: 3210.967255}>"
+      }
+    ],
+    "dirty_maps": []
+  }
+}

@@ -32,6 +32,14 @@ bool FRESceneImportTest::RunTest(const FString&)
 	Entry.Path = TEXT("appdata/field/hlod/fieldhlod_52.scn");
 	Entry.Key = Entry.Path;
 	auto Prepared = RE2UE::Prepare(Library, Entry, Binding, true);
+	for (const auto& Pair : Prepared.SceneMeshes)
+	{
+		TestTrue(TEXT("Scene preparation releases decoded geometry"), Pair.Value->Mesh.LODs.IsEmpty());
+		for (const auto& Texture : Pair.Value->Textures)
+		{
+			TestTrue(TEXT("Scene preparation does not retain decoded textures"), Texture.Image.RawData.IsEmpty());
+		}
+	}
 	if (!TestEqual(TEXT("Scene preparation"), Prepared.Result.Outcome, EREItemOutcome::Validated))
 	{
 		return false;
@@ -267,7 +275,7 @@ bool FRESceneDependenciesTest::RunTest(const FString&)
 		}
 	}
 	Prepared.SceneMeshes.Empty();
-	RE2UE::PrepareSceneDependencies(Prepared, Library, Binding, true, nullptr);
+	RE2UE::PrepareSceneDependencies(Prepared, Library, Binding, nullptr);
 	TestEqual(TEXT("Different MDFs prepare separate mesh bindings"), Prepared.SceneMeshes.Num(), 2);
 	FREOperationRequest Request;
 	Request.ImportRoot = TEXT("/Game/RE2UEAcceptance/SCNVariants");
@@ -357,5 +365,51 @@ bool FRESceneReloadTest::RunTest(const FString&)
 		TestEqual(TEXT("Serialized node count"), Count, Counts[I]);
 		TestEqual(TEXT("Serialized mesh count"), Meshes, MeshCounts[I]);
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRESceneTextureFailureTest, "RE2UE.Scene.TextureFailure", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRESceneTextureFailureTest::RunTest(const FString&)
+{
+	FREAssetLibrary Library;
+	Library.Id = TEXT("DD2"); Library.Game = TEXT("DD2");
+	Library.Versions = {{TEXT("SCN_VERSION"), TEXT("21")}, {TEXT("MESH_VERSION"), TEXT("260421070")}, {TEXT("MDF2_VERSION"), TEXT("51")}, {TEXT("TEX_VERSION"), TEXT("251211553")}};
+	FRESourceBinding Binding;
+	Binding.LibraryId = Library.Id; Binding.Game = Library.Game; Binding.Platform = TEXT("stm");
+	Binding.Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT"));
+	FREAssetEntry Entry;
+	Entry.Type = TEXT("scn"); Entry.Path = TEXT("appdata/field/hlod/fieldhlod_52.scn"); Entry.Key = Entry.Path;
+	auto Prepared = RE2UE::Prepare(Library, Entry, Binding, true);
+	if (!TestEqual(TEXT("One prepared mesh"), Prepared.SceneMeshes.Num(), 1)) return false;
+	auto& Child = *Prepared.SceneMeshes.CreateIterator().Value();
+	auto* Base = Child.Textures.FindByPredicate([](const FREPreparedTexture& T) { return T.bSRGB; });
+	if (!TestNotNull(TEXT("Base color texture"), Base)) return false;
+	// Simulate a deferred texture read failure without touching the user's source files.
+	Base->UsedSource = FPaths::ProjectSavedDir() / FGuid::NewGuid().ToString() / TEXT("unreadable.tex");
+	auto& Material = Child.Materials[0];
+	Material.ExtraTextureSlots.Add(TEXT("DetailMap"), TEXT("fixture_detail"));
+	Material.ExtraTextures.Add(TEXT("DetailMap"), Base->LogicalPath);
+	Material.ExtraSRGBTextures.Add(TEXT("DetailMap"));
+	Material.Scalars.Add(TEXT("UseDetail"), 1);
+	FREOperationRequest Request;
+	Request.Mode = EREImportMode::Flat;
+	Request.FlatTarget = TEXT("/Game/RE2UEAcceptance/SCNTextureFailure");
+	Request.bReplaceExisting = true;
+	TSet<FString> Completed;
+	auto Result = Prepared.Result;
+	if (!TestTrue(TEXT("Texture failure does not reject scene"), RE2UE::ImportPrepared(Prepared, Request, Completed, Result))) return false;
+	TestTrue(TEXT("Texture failure reported"), Result.Issues.ContainsByPredicate([](const FREIssue& I) { return I.Code == TEXT("SceneTextureUnavailable"); }));
+	TestTrue(TEXT("Unavailable base binding cleared"), Material.BaseTexture.IsEmpty());
+	TestEqual(TEXT("Base effect disabled"), Material.Scalars.FindChecked(TEXT("UseBaseMap")), 0.f);
+	TestEqual(TEXT("Extra effect disabled"), Material.Scalars.FindChecked(TEXT("UseDetail")), 0.f);
+	TestFalse(TEXT("Unavailable extra binding cleared"), Material.ExtraTextures.Contains(TEXT("DetailMap")));
+	auto* World = CastChecked<UWorld>(RE2UE::ExistingAsset(Result.MainAsset));
+	int32 Components = 0;
+	for (AActor* Actor : World->PersistentLevel->Actors)
+	{
+		if (!Actor || !Actor->Tags.Contains(TEXT("RE2UE.SceneNode"))) continue;
+		TArray<UMeshComponent*> Meshes; Actor->GetComponents(Meshes); Components += Meshes.Num();
+	}
+	TestEqual(TEXT("Geometry retained despite texture failure"), Components, 1);
 	return true;
 }

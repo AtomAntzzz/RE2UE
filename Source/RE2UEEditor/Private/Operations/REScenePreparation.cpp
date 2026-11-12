@@ -13,7 +13,7 @@ FREOperationRequest RE2UE::SceneDependencyRequest(const FREOperationRequest& Req
 	return Child;
 }
 
-void RE2UE::PrepareSceneDependencies(FREPreparedAsset& Out, const FREAssetLibrary& Library, const FRESourceBinding& Binding, bool bDecode, FREMaterialResolver* Resolver)
+void RE2UE::PrepareSceneDependencies(FREPreparedAsset& Out, const FREAssetLibrary& Library, const FRESourceBinding& Binding, FREMaterialResolver* Resolver)
 {
 	auto Warn = [&](const FString& Code, const FString& Path, const FString& Message)
 	{ Issue(Out.Result, Code, TEXT("Scene"), Path, Message, NSLOCTEXT("RE2UE", "ReviewSceneImport", "Review the imported level and the reported source dependencies.").ToString(), false); };
@@ -98,6 +98,8 @@ void RE2UE::PrepareSceneDependencies(FREPreparedAsset& Out, const FREAssetLibrar
 			Out.Scene.Diagnostics.AddUnique(Message);
 		}
 	}
+	ParsedScenes.Empty();
+	Ancestry.Empty();
 	for (const auto& Node : Out.Scene.Nodes)
 	{
 		for (const auto& Ref : Node.Meshes)
@@ -117,7 +119,10 @@ void RE2UE::PrepareSceneDependencies(FREPreparedAsset& Out, const FREAssetLibrar
 			Entry.Type = TEXT("mesh");
 			// Reuse is resolved at import time. Scene MI paths include the explicit binding,
 			// so a standalone mesh's material cache cannot validate a different scene variant.
-			auto Mesh = MakeShared<FREPreparedAsset>(Prepare(Library, Entry, Binding, bDecode, nullptr, Resolver, Ref.Material));
+			// Validate each dependency, but retain only the metadata needed for target planning.
+			// The scene builder reloads one mesh at a time; shared textures decode only once.
+			auto Mesh = MakeShared<FREPreparedAsset>(Prepare(Library, Entry, Binding, false, nullptr, Resolver, Ref.Material));
+			Mesh->Mesh.LODs.Empty();
 			Mesh->LogicalPath = FPaths::GetPath(Ref.Mesh) / TEXT("Bindings") / FMD5::HashAnsiString(*Identity) / FPaths::GetCleanFilename(Ref.Mesh);
 			Out.Files.Append(Mesh->Files);
 			for (auto Dependency : Mesh->Result.Dependencies)

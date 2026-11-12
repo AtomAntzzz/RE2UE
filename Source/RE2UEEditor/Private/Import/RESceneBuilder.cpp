@@ -1,6 +1,8 @@
 #include "RESceneBuilder.h"
 #include "REAssetBuilder.h"
+#include "RETextureDecoder.h"
 #include "Operations/REScenePreparation.h"
+#include "Operations/REMaterialSurface.h"
 #include "Editor.h"
 #include "Engine/World.h"
 #include "Engine/Level.h"
@@ -15,9 +17,70 @@
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "HAL/FileManager.h"
 #include "Misc/PackageName.h"
+#include "Misc/FileHelper.h"
 #include "UObject/MetaData.h"
 #include "UObject/SavePackage.h"
 #include "UObject/StrongObjectPtr.h"
+
+static bool LoadSceneMeshPayload(FREPreparedAsset& Child, const FREOperationRequest& Request, const TSet<FString>& Completed, FREItemResult& Result, FString& Error)
+{
+	// Deferred source reads must still use the exact files that were validated.
+	for (const auto& File : Child.Files)
+	{
+		if (IFileManager::Get().FileSize(*File.Path) != File.Size || IFileManager::Get().GetTimeStamp(*File.Path) != File.Modified)
+		{
+			Error = FText::Format(NSLOCTEXT("RE2UE", "SceneDependencyChanged", "Source '{0}' changed after validation. Start the import again."), FText::FromString(File.Path)).ToString();
+			return false;
+		}
+	}
+	TArray<uint8> Bytes;
+	auto Read = [&](const FString& Path)
+	{
+		if (FFileHelper::LoadFileToArray(Bytes, *Path)) return true;
+		Error = FText::Format(NSLOCTEXT("RE2UE", "SceneDependencyReadFailed", "Could not read scene dependency '{0}'."), FText::FromString(Path)).ToString();
+		return false;
+	};
+	if (!Read(Child.Source)) return false;
+	if (!(Bytes.Num() > 1 && Bytes[1] == 'P' ? RE2UE::ReadMply(Bytes, Child.Source, Child.Mesh, Error) : RE2UE::ReadMesh(Bytes, Child.Source, Child.Mesh, Error))) return false;
+	TSet<FString> FailedTextures;
+	for (auto& Texture : Child.Textures)
+	{
+		const FString Package = RE2UE::TextureTargetPackage(Request, Texture.LogicalPath, Texture.bSRGB);
+		if (Completed.Contains(Package) || (!Request.bReplaceExisting && RE2UE::ExistingAsset(Package))) continue;
+		FRETexture Source;
+		if (!Read(Texture.UsedSource) || !RE2UE::ReadTex(Bytes, Texture.UsedSource, Source, Error) ||
+			!RE2UE::DecodeBC(Source.Blocks, Source.Width, Source.Height, Source.Format, Texture.bSRGB, Texture.Image, Error))
+		{
+			FailedTextures.Add(Package);
+			RE2UE::Issue(Result, TEXT("SceneTextureUnavailable"), TEXT("SceneImport"), Texture.UsedSource, Error,
+				NSLOCTEXT("RE2UE", "SceneTextureFallback", "The affected material input is disabled. Review the imported appearance and the reported texture.").ToString(), false);
+			Error.Reset();
+		}
+	}
+	Child.Textures.RemoveAll([&](const FREPreparedTexture& T) { return FailedTextures.Contains(RE2UE::TextureTargetPackage(Request, T.LogicalPath, T.bSRGB)); });
+	for (auto& Material : Child.Materials)
+	{
+		bool bChanged = false;
+		auto RemoveFailed = [&](FString& Path, bool bColor)
+		{
+			if (!Path.IsEmpty() && FailedTextures.Contains(RE2UE::TextureTargetPackage(Request, Path, bColor)))
+			{
+				Path.Reset(); bChanged = true;
+			}
+		};
+		RemoveFailed(Material.BaseTexture, true);
+		RemoveFailed(Material.NormalTexture, false);
+		RemoveFailed(Material.MaskTexture, false);
+		RemoveFailed(Material.EmissiveTexture, true);
+		for (auto It = Material.ExtraTextures.CreateIterator(); It; ++It)
+		{
+			RemoveFailed(It.Value(), Material.ExtraSRGBTextures.Contains(It.Key()));
+			if (It.Value().IsEmpty()) It.RemoveCurrent();
+		}
+		if (bChanged) RE2UE::FinalizeMaterialInputs(Material, Result);
+	}
+	return true;
+}
 
 bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& Completed, FREItemResult& Result)
 {
@@ -85,7 +148,9 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 			continue;
 		}
 		auto ChildResult = Child.Result;
-		if (ImportPrepared(Child, ChildRequest, Completed, ChildResult))
+		FString Error;
+		const bool bReady = (!Request.bReplaceExisting && ExistingAsset(Package)) || LoadSceneMeshPayload(Child, ChildRequest, Completed, Result, Error);
+		if (bReady && ImportPrepared(Child, ChildRequest, Completed, ChildResult))
 		{
 			Meshes.Add(Pair.Key, ExistingAsset(ChildResult.MainAsset));
 		}
@@ -93,9 +158,11 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 		{
 			Problem(TEXT("SceneMeshImportFailed"),
 			    Child.Source,
-			    NSLOCTEXT("RE2UE", "SceneMeshImportFailed", "A mesh could not be imported. Its scene node is retained without this mesh component.").ToString(),
+			    Error.IsEmpty() ? NSLOCTEXT("RE2UE", "SceneMeshImportFailed", "A mesh could not be imported. Its scene node is retained without this mesh component.").ToString() : Error,
 			    false);
 		}
+		Child.Mesh.LODs.Empty();
+		for (auto& Texture : Child.Textures) Texture.Image = FImage();
 		for (const auto& Message : ChildResult.Issues)
 		{
 			if (Message.Stage != TEXT("Validate") && Message.Stage != TEXT("Material"))
