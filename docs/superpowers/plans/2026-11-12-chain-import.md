@@ -42,10 +42,10 @@ Interface: `RE2UE::ReadChain(Bytes, Source, FREChainFile&, Error)`; source-space
 Files: `Private/Import/REChainBuilder.h/.cpp`, `Private/Tests/REChainBuilderTests.cpp`, module dependencies.
 Interfaces: check target mesh binding; populate supplied PhysicsAsset; compile supplied post-process AnimBlueprint.
 
-- [ ] Verify UE APIs and bone/constraint mapping with isolated fixtures.
-- [ ] Implement anchored chain bodies, supported collision shapes and constraint limits; record approximations.
-- [ ] Create Input Pose → Local To Component → RigidBody → Component To Local → Result graph.
-- [ ] Test graph compilation, body binding and saved output; commit the builder.
+- [x] Verify UE APIs and bone/constraint mapping with isolated fixtures.
+- [x] Implement anchored chain bodies, supported collision shapes and constraint limits; record approximations.
+- [x] Create Input Pose → Local To Component → RigidBody → Component To Local → Result graph.
+- [x] Test graph compilation, body binding and saved output; commit the builder.
 
 ## Part 3: Browser integration and real acceptance
 

@@ -11,7 +11,8 @@ public class RE2UEEditor : ModuleRules
 			"Slate", "SlateCore", "InputCore", "ToolMenus", "ToolWidgets", "Documentation", "ContentBrowser", "ContentBrowserData", "AssetRegistry",
 			"AssetTools", "PropertyEditor", "Projects", "Json", "JsonUtilities", "HTTP", "DesktopPlatform",
 			"FileUtilities", "ImageCore", "TextureFormat", "TextureFormatOodle", "RenderCore", "RHI",
-			"MeshDescription", "StaticMeshDescription", "SkeletalMeshDescription", "MeshBuilder", "AnimationCore"
+			"MeshDescription", "StaticMeshDescription", "SkeletalMeshDescription", "MeshBuilder", "AnimationCore",
+			"AnimGraph", "AnimGraphRuntime", "BlueprintGraph", "KismetCompiler", "PhysicsCore", "Chaos"
 		});
 		PrivateIncludePaths.Add(System.IO.Path.Combine(ModuleDirectory, "../ThirdParty/zstd"));
 		AddEngineThirdPartyPrivateStaticDependencies(Target, "FreeImage", "zlib", "OpenSSL");
