@@ -1,6 +1,7 @@
 #include "REValidation.h"
 #include "REMaterialSurface.h"
 #include "REMaterialResolver.h"
+#include "REScenePreparation.h"
 #include "Import/RETextureDecoder.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -41,7 +42,7 @@ FString RE2UE::TargetPackage(const FREOperationRequest& Request, const FString& 
 }
 
 FREPreparedAsset RE2UE::Prepare(
-    const FREAssetLibrary& Library, const FREAssetEntry& Entry, const FRESourceBinding& Binding, bool bDecode, const FREPrepareReuse* Reuse, FREMaterialResolver* MaterialResolver)
+    const FREAssetLibrary& Library, const FREAssetEntry& Entry, const FRESourceBinding& Binding, bool bDecode, const FREPrepareReuse* Reuse, FREMaterialResolver* MaterialResolver, const FString& ExplicitMdf)
 {
 	FREPreparedAsset Out;
 	Out.Result.Key = Entry.Key;
@@ -59,7 +60,7 @@ FREPreparedAsset RE2UE::Prepare(
 		    !bOptionalDependency);
 	};
 	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && Entry.Type != TEXT("motlist") &&
-		Entry.Type != TEXT("chain") && Entry.Type != TEXT("chain2"))
+		Entry.Type != TEXT("chain") && Entry.Type != TEXT("chain2") && Entry.Type != TEXT("scn"))
 	{
 		Block(TEXT("UnsupportedType"), Entry.Path, NSLOCTEXT("RE2UE", "ThisResourceTypeIsNotSupportedInTheFirst", "This resource type is not supported in the first pass").ToString());
 		Out.Result.Check = ERECheckState::Unsupported;
@@ -135,6 +136,16 @@ FREPreparedAsset RE2UE::Prepare(
 	}
 	Out.Result.Source = ERESourceState::Available;
 	Out.Result.Check = ERECheckState::Passed;
+	if (Entry.Type == TEXT("scn"))
+	{
+		if (!ReadScene(Bytes, Out.Source, Out.Scene, Error))
+		{
+			Block(TEXT("InvalidScene"), Out.Source, Error); return Out;
+		}
+		PrepareSceneDependencies(Out, Library, Binding, bDecode, MaterialResolver);
+		Out.Result.Outcome = EREItemOutcome::Validated;
+		return Out;
+	}
 	if (Entry.Type == TEXT("chain") || Entry.Type == TEXT("chain2"))
 	{
 		if (!ReadChain(Bytes, Out.Source, Out.Chain, Error))
@@ -322,7 +333,7 @@ FREPreparedAsset RE2UE::Prepare(
 		{
 			bOptionalDependency = true;
 			FREAssetEntry MdfEntry = Entry;
-			MdfEntry.Path = FPaths::ChangeExtension(Entry.Path, TEXT("mdf2"));
+			MdfEntry.Path = ExplicitMdf.IsEmpty() ? FPaths::ChangeExtension(Entry.Path, TEXT("mdf2")) : ExplicitMdf;
 			MdfEntry.Type = TEXT("mdf2");
 			if (!Library.SourcePath(MdfEntry, Binding.Root, Binding.Platform, MdfSource, Error))
 			{
@@ -343,7 +354,7 @@ FREPreparedAsset RE2UE::Prepare(
 		}
 		// Equipment variants and generated meshes can share a sibling MDF. Select
 		// by actual material names, then filename proximity; never by list order.
-		if (Entry.Type == TEXT("mesh"))
+		if (Entry.Type == TEXT("mesh") && ExplicitMdf.IsEmpty())
 		{
 			TArray<FString> SiblingAmbiguous;
 			auto Matches = [&](const TArray<FREMaterial>& Candidate)

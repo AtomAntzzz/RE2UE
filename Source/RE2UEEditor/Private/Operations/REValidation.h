@@ -3,6 +3,7 @@
 #include "Formats/REFormats.h"
 #include "Formats/REMotlistReader.h"
 #include "Formats/REChainReader.h"
+#include "Formats/RESceneReader.h"
 #include "Library/REAssetLibrary.h"
 #include "ImageCore.h"
 
@@ -46,6 +47,8 @@ struct FREPreparedAsset
 	FREMesh Mesh;
 	FREMotionList Motions;
 	FREChainFile Chain;
+	FREScene Scene;
+	TMap<FString, TSharedPtr<FREPreparedAsset>> SceneMeshes;
 	bool bAnimationMetadataOnly = false;
 	TArray<FREPreparedMaterial> Materials;
 	TArray<FREPreparedTexture> Textures;
@@ -65,7 +68,8 @@ namespace RE2UE
 	    const FRESourceBinding& Binding,
 	    bool bDecode,
 	    const FREPrepareReuse* Reuse = nullptr,
-	    FREMaterialResolver* MaterialResolver = nullptr);
+	    FREMaterialResolver* MaterialResolver = nullptr,
+	    const FString& ExplicitMdf = FString());
 	void Issue(FREItemResult& Result, const FString& Code, const FString& Stage, const FString& Path, const FString& Message, const FString& Action, bool bBlocking = true);
 	FString TargetPackage(const FREOperationRequest& Request, const FString& LogicalPath, const FString& Prefix);
 	inline FString TextureTargetPackage(const FREOperationRequest& Request, const FString& LogicalPath, bool bSRGB)

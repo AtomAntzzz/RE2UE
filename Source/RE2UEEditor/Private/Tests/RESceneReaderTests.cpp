@@ -11,18 +11,31 @@
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRESceneReaderTest, "RE2UE.Scene.Reader", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FRESceneReaderTest::RunTest(const FString&)
 {
-	const FString Source = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT")) /
-		TEXT("natives/stm/appdata/field/hlod/fieldhlod_52.scn.21");
+	const FString Source = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT")) / TEXT("natives/stm/appdata/field/hlod/fieldhlod_52.scn.21");
 	TArray<uint8> Bytes;
-	if (!TestTrue(TEXT("Real SCN source"), FFileHelper::LoadFileToArray(Bytes, *Source))) return false;
-	FREScene Scene; FString Error;
-	if (!TestTrue(*Error, RE2UE::ReadScene(Bytes, Source, Scene, Error))) { AddError(Error); return false; }
-	if (!TestEqual(TEXT("One object"), Scene.Nodes.Num(), 1)) return false;
+	if (!TestTrue(TEXT("Real SCN source"), FFileHelper::LoadFileToArray(Bytes, *Source)))
+	{
+		return false;
+	}
+	FREScene Scene;
+	FString Error;
+	if (!TestTrue(*Error, RE2UE::ReadScene(Bytes, Source, Scene, Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	if (!TestEqual(TEXT("One object"), Scene.Nodes.Num(), 1))
+	{
+		return false;
+	}
 	const auto& Node = Scene.Nodes[0];
 	TestEqual(TEXT("Source name"), Node.Name, FString(TEXT("FieldHLOD_52")));
 	TestEqual(TEXT("Root"), Node.Parent, INDEX_NONE);
 	TestTrue(TEXT("Identity placement"), Node.LocalTransform.Equals(FTransform::Identity));
-	if (!TestEqual(TEXT("One render mesh"), Node.Meshes.Num(), 1)) return false;
+	if (!TestEqual(TEXT("One render mesh"), Node.Meshes.Num(), 1))
+	{
+		return false;
+	}
 	TestEqual(TEXT("Normalize resource marker"), Node.Meshes[0].Mesh, FString(TEXT("appdata/field/_hlod/out_instanced_merged_52_mul_0_4.mesh")));
 	TestEqual(TEXT("Explicit MDF"), Node.Meshes[0].Material, FString(TEXT("appdata/field/_hlod/fieldhlod_52.mdf2")));
 	// The source transform begins at absolute 544. Modify the input, not the parsed result.
@@ -33,18 +46,20 @@ bool FRESceneReaderTest::RunTest(const FString&)
 	TestTrue(TEXT("Changed transform"), RE2UE::ReadScene(Moved, Source, Scene, Error));
 	if (!Scene.Nodes.IsEmpty())
 	{
-		TestTrue(TEXT("Meters and coordinate basis"), Scene.Nodes[0].LocalTransform.GetTranslation().Equals(FVector(-100,300,200)));
-		TestTrue(TEXT("Scale axes"), Scene.Nodes[0].LocalTransform.GetScale3D().Equals(FVector(2,4,3)));
+		TestTrue(TEXT("Meters and coordinate basis"), Scene.Nodes[0].LocalTransform.GetTranslation().Equals(FVector(-100, 300, 200)));
+		TestTrue(TEXT("Scale axes"), Scene.Nodes[0].LocalTransform.GetScale3D().Equals(FVector(2, 4, 3)));
 	}
 	TArray<uint8> Invalid = Bytes;
 	const int32 SelfParent = 0;
 	FMemory::Memcpy(Invalid.GetData() + 84, &SelfParent, 4);
 	TestFalse(TEXT("Reject hierarchy cycle"), RE2UE::ReadScene(Invalid, Source, Scene, Error));
 	TestTrue(TEXT("Failure publishes no nodes"), Scene.Nodes.IsEmpty());
-	Invalid = Bytes; Invalid.SetNum(Bytes.Num() - 8);
+	Invalid = Bytes;
+	Invalid.SetNum(Bytes.Num() - 8);
 	TestFalse(TEXT("Reject truncated instance"), RE2UE::ReadScene(Invalid, Source, Scene, Error));
-	Invalid = Bytes; const uint64 Huge = MAX_uint64;
-	FMemory::Memcpy(Invalid.GetData()+56, &Huge, 8);
+	Invalid = Bytes;
+	const uint64 Huge = MAX_uint64;
+	FMemory::Memcpy(Invalid.GetData() + 56, &Huge, 8);
 	TestFalse(TEXT("Reject out of range RSZ offset"), RE2UE::ReadScene(Invalid, Source, Scene, Error));
 	return true;
 }
@@ -56,27 +71,41 @@ bool FRESceneSurveyTest::RunTest(const FString&)
 	TArray<FString> Paths;
 	IFileManager::Get().FindFilesRecursive(Paths, *Root, TEXT("*.scn.21"), true, false);
 	TestTrue(TEXT("Source scenes found"), !Paths.IsEmpty());
-	int32 Passed=0, Nodes=0, Meshes=0, Nested=0;
+	int32 Passed = 0, Nodes = 0, Meshes = 0, Nested = 0;
 	TArray<TSharedPtr<FJsonValue>> Failures;
 	for (const auto& Path : Paths)
 	{
-		TArray<uint8> Bytes; FREScene Scene; FString Error;
-		if (!FFileHelper::LoadFileToArray(Bytes,*Path) || !RE2UE::ReadScene(Bytes,Path,Scene,Error))
+		TArray<uint8> Bytes;
+		FREScene Scene;
+		FString Error;
+		if (!FFileHelper::LoadFileToArray(Bytes, *Path) || !RE2UE::ReadScene(Bytes, Path, Scene, Error))
 		{
-			auto Detail=MakeShared<FJsonObject>(); Detail->SetStringField(TEXT("path"),Path); Detail->SetStringField(TEXT("error"),Error);
-			Failures.Add(MakeShared<FJsonValueObject>(Detail)); continue;
+			auto Detail = MakeShared<FJsonObject>();
+			Detail->SetStringField(TEXT("path"), Path);
+			Detail->SetStringField(TEXT("error"), Error);
+			Failures.Add(MakeShared<FJsonValueObject>(Detail));
+			continue;
 		}
-		++Passed; Nodes+=Scene.Nodes.Num();
-		for (const auto& Node : Scene.Nodes) { Meshes+=Node.Meshes.Num(); Nested+=!Node.NestedScene.IsEmpty(); }
+		++Passed;
+		Nodes += Scene.Nodes.Num();
+		for (const auto& Node : Scene.Nodes)
+		{
+			Meshes += Node.Meshes.Num();
+			Nested += !Node.NestedScene.IsEmpty();
+		}
 	}
-	auto Report=MakeShared<FJsonObject>();
-	Report->SetNumberField(TEXT("total"),Paths.Num()); Report->SetNumberField(TEXT("readable"),Passed);
-	Report->SetNumberField(TEXT("nodes"),Nodes); Report->SetNumberField(TEXT("meshes"),Meshes); Report->SetNumberField(TEXT("nested_scenes"),Nested);
-	Report->SetArrayField(TEXT("failures"),Failures);
-	FString Json; FJsonSerializer::Serialize(Report,TJsonWriterFactory<>::Create(&Json));
-	const FString Output=IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir()/TEXT("Saved/Acceptance/scn-2026-11-12/native-survey.json");
-	TestTrue(TEXT("Write survey"),FFileHelper::SaveStringToFile(Json,*Output));
-	AddInfo(FString::Printf(TEXT("SCN: %d/%d readable, %d nodes, %d mesh components, %d nested references"),Passed,Paths.Num(),Nodes,Meshes,Nested));
-	TestEqual(TEXT("Declared corpus readable"),Passed,Paths.Num());
+	auto Report = MakeShared<FJsonObject>();
+	Report->SetNumberField(TEXT("total"), Paths.Num());
+	Report->SetNumberField(TEXT("readable"), Passed);
+	Report->SetNumberField(TEXT("nodes"), Nodes);
+	Report->SetNumberField(TEXT("meshes"), Meshes);
+	Report->SetNumberField(TEXT("nested_scenes"), Nested);
+	Report->SetArrayField(TEXT("failures"), Failures);
+	FString Json;
+	FJsonSerializer::Serialize(Report, TJsonWriterFactory<>::Create(&Json));
+	const FString Output = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Saved/Acceptance/scn-2026-11-12/native-survey.json");
+	TestTrue(TEXT("Write survey"), FFileHelper::SaveStringToFile(Json, *Output));
+	AddInfo(FString::Printf(TEXT("SCN: %d/%d readable, %d nodes, %d mesh components, %d nested references"), Passed, Paths.Num(), Nodes, Meshes, Nested));
+	TestEqual(TEXT("Declared corpus readable"), Passed, Paths.Num());
 	return true;
 }

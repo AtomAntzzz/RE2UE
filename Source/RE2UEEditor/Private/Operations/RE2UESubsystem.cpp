@@ -51,7 +51,7 @@ static bool IsTargetDirectory(const FString& Path)
 static FString BindingSignature(const FRESourceBinding& B, const FREAssetLibrary& L)
 {
 	return B.LibraryId + TEXT("|") + B.Game + TEXT("|") + B.Platform + TEXT("|") + B.Root + TEXT("|") + L.Revision + TEXT("|") +
-	       FString::Printf(TEXT("%lld|%lld|parser5"), IFileManager::Get().FileSize(*L.PackagePath), IFileManager::Get().GetTimeStamp(*L.PackagePath).GetTicks());
+	       FString::Printf(TEXT("%lld|%lld|parser6"), IFileManager::Get().FileSize(*L.PackagePath), IFileManager::Get().GetTimeStamp(*L.PackagePath).GetTicks());
 }
 
 struct FREJob
@@ -723,6 +723,8 @@ bool URE2UESubsystem::Tick(float)
 						Seeds[I].Mesh = FREMesh();
 						Seeds[I].Motions = FREMotionList();
 						Seeds[I].Chain = FREChainFile();
+						Seeds[I].Scene = FREScene();
+						Seeds[I].SceneMeshes.Empty();
 						Seeds[I].Materials.Empty();
 						Seeds[I].Textures.Empty();
 					}
@@ -927,7 +929,7 @@ bool URE2UESubsystem::Tick(float)
 				GConfig->SetBool(*FPackageName::ObjectPathToPackageName(Issue.Path), TEXT("NeedsRecheck"), true, MappingConfig());
 		}
 	}
-	if (Job->bImport && Job->Request.bPlace && (Result.Outcome == EREItemOutcome::Imported || Result.Outcome == EREItemOutcome::Skipped))
+	if (Job->bImport && Job->Request.bPlace && Prepared.Type != TEXT("scn") && (Result.Outcome == EREItemOutcome::Imported || Result.Outcome == EREItemOutcome::Skipped))
 	{
 		UWorld* Current = GEditor->GetEditorWorldContext().World();
 		if (!Job->World.IsValid() || !Job->Level.IsValid() || Job->World.Get() != Current || Current->GetCurrentLevel() != Job->Level.Get())

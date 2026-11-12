@@ -30,9 +30,9 @@
 
 ## Part 2: independent level import
 
-- [ ] Extend `REValidation` with scene preparation and explicit MDF selection for child meshes.
-- [ ] Add `Import/RESceneBuilder.h/.cpp`, integrate target planning and saved world output in `REAssetBuilder`.
-- [ ] Expose SCN in the library/browser using native World icons; update the installed catalog view as needed.
-- [ ] Add import tests covering repeated references, missing mesh, hierarchy, current-world preservation, save/reload and keep/override.
-- [ ] Build and run tests; import representative real scenes and inspect the editor visually.
-- [ ] Record limitations and user operations, update the onboarding skill, review diff and commit.
+- [x] Extend `REValidation` with scene preparation and explicit MDF selection for child meshes.
+- [x] Add `Import/RESceneBuilder.h/.cpp`, integrate target planning and saved world output in `REAssetBuilder`.
+- [x] Expose SCN in the library/browser using native World icons; update the installed catalog view as needed.
+- [x] Add import tests covering repeated references, missing mesh, hierarchy, current-world preservation, save/reload and keep/override.
+- [x] Build and run tests; import representative real scenes and inspect the editor visually.
+- [x] Record limitations and user operations, update the onboarding skill, review diff and commit.

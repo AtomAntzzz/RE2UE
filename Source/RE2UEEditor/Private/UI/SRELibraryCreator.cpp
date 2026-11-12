@@ -243,7 +243,7 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 					+ SHorizontalBox::Slot().FillWidth(1)
 					[
 						SNew(SEditableTextBox).Text_Lambda([this] { return FText::FromString(FString::Join(Request.FileTypeWhiteList, TEXT(", "))); })
-						.ToolTipText(NSLOCTEXT("RE2UE", "CreatorFileTypesTip", "Comma-separated extensions, for example mesh, chain, chain2, pfb. All file types stay indexed for dependencies."))
+						.ToolTipText(NSLOCTEXT("RE2UE", "CreatorFileTypesTip", "Comma-separated extensions, for example mesh, motlist, chain, chain2, scn. All file types stay indexed for dependencies."))
 						.OnTextCommitted_Lambda([this](const FText& Text, ETextCommit::Type)
 						{
 							TArray<FString> Types;

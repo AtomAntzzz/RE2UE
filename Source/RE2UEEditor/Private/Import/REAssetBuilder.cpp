@@ -3,6 +3,9 @@
 #include "REMaterialRoute.h"
 #include "REAnimationBuilder.h"
 #include "REChainBuilder.h"
+#include "RESceneBuilder.h"
+#include "Operations/REScenePreparation.h"
+#include "Engine/World.h"
 #include "Animation/AnimBlueprint.h"
 #include "Animation/AnimBlueprintGeneratedClass.h"
 #include "Animation/AnimInstance.h"
@@ -45,6 +48,16 @@ static FString MotionLogicalPath(const FREPreparedAsset& Prepared, const FREMoti
 TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FREOperationRequest& Request)
 {
 	TArray<FREAssetTarget> Out;
+	if (Prepared.Type == TEXT("scn"))
+	{
+		const auto ChildRequest = SceneDependencyRequest(Request);
+		for (const auto& Pair : Prepared.SceneMeshes)
+		{
+			if (Pair.Value->Result.Outcome == EREItemOutcome::Validated) Out.Append(Targets(*Pair.Value, ChildRequest));
+		}
+		Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("L_")), Prepared.Source, UWorld::StaticClass()});
+		return Out;
+	}
 	if (Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2"))
 	{
 		Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("PA_")), Prepared.Source + TEXT("|physics"), UPhysicsAsset::StaticClass()});
@@ -92,6 +105,7 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 
 bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& Completed, FREItemResult& Result)
 {
+	if (Prepared.Type == TEXT("scn")) return ImportScene(Prepared, Request, Completed, Result);
 	const bool bChain = Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
 	USkeletalMesh* ChainMesh = nullptr;
 	if (bChain)

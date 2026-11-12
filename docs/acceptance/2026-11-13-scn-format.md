@@ -21,4 +21,4 @@ Coordinates use the existing proper rotation `(-x,z,y)` and meters to centimeter
 
 ## Remaining work / limits
 
-This part is `readable`, not yet `previewable`. UE level generation, nested scene expansion, mesh/material imports, save/reload and visible verification are the next part. This does not implement source scripts, AI, physics, lights, audio, VFX, runtime streaming or per-instance material overrides. Other games and future type/CRC profiles remain unverified.
+At the reader-only checkpoint this part was `readable`, not yet `previewable`. The subsequent [independent level import report](2026-11-13-scn-import.md) records completed level generation, nested scene expansion, representative mesh/material imports, save/reload and visible verification. This does not implement source scripts, AI, physics, lights, audio, VFX, runtime streaming or per-instance material overrides. Other games and future type/CRC profiles remain unverified.
