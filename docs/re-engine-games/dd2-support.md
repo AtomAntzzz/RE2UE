@@ -1,5 +1,35 @@
 # DD2 覆盖记录
 
+## 当前摘要（核对于 2026-11-13）
+
+本节是当前 DD2 支持入口，下方按日期保留各轮历史范围。验证环境为 UE 5.8 / Win64，最近实导为 UE 5.8.4；Steam build 未记录，不能仅凭游戏名称认定所有版本可用。数量是所链接报告中的验证集合，不随本机文件增减自动更新。
+
+| 内容 / 源版本 | 当前结果 | 证据与主要边界 |
+| --- | --- | --- |
+| 库浏览、PAK 提取、建库 | 可安装/创建 `.reassetlib`、预览与提取资源，主动检查已知材质依赖 | [工作流](../acceptance/2026-11-03-workflow-alignment.md)、[依赖补提](../acceptance/2026-11-10-extraction-dependencies.md)；未确认的 MDF 关系仍报告歧义，不保证发现所有未知依赖 |
+| MESH `260421070` / 内部 `251205828`，普通 MESH 与 MPLY | StaticMesh / SkeletalMesh、Skeleton、全部源 LOD | [LOD](../acceptance/2026-11-12-mesh-lods.md)：实导 5 件 / 18 级；此前 12,354 mesh 的 LOD0 Validate 不能当作全库全部 LOD 实导证明 |
+| MDF `51`、TEX `251211553` | 九类 V3 母材质，`M → MR_ → MI_`；已知贴图输入与缺项降级 | [材质继承与验证](../acceptance/2026-11-11-material-v3-routes.md)、[通道约定](../acceptance/2026-11-11-material-v3-graph-contract.md)；特殊表面仍有近似，不等于游戏 shader 复刻 |
+| MOTLIST `1057` / MOT `993` | 选择已有角色 Skeleton，每个兼容动作生成 AnimSequence | [动画](../acceptance/2026-11-12-motlist-import.md)：2,740 容器结构可读，2,116 完整、164 部分、86 无可用动作、374 空；真实角色实导覆盖 2 个动作，MTRE 等未支持 |
+| CHAIN `55` / CHAIN2 `17` | 选择 Skeletal Mesh，生成 PA 与后处理 ABP 的原生物理近似 | [物理链](../acceptance/2026-11-12-chain-import.md)：368/368 Validate 可用且带近似提示；2 套实导/重载，不自动替换角色原有后处理设置 |
+| SCN `21` / RSZ `16` | 独立 `L_` 关卡、层级、模型放置、显式 MDF、嵌套场景 | [格式](../acceptance/2026-11-13-scn-format.md)、[导入](../acceptance/2026-11-13-scn-import.md)、[根场景与崩溃修复](../acceptance/2026-11-13-scn-crash.md)；53,345 文件结构可读，根 contents 实导 37,067 节点 / 9,840 模型组件，不是全库场景实导 |
+| SCN 四类灯光 | UE 原生点光、聚光、方向光；投影聚光按普通聚光近似 | [灯光](../acceptance/2026-11-13-scn-lights.md)：19,391 源灯光可读，根 contents 的 3,676 灯光实导/重载通过；亮度、锥角、衰减及方向光 v26 语义仍有近似或推断，IES/投影贴图未恢复 |
+| PFB `18`、SCN 资源表、RTEX 路径 | 用于已知提取依赖与材质关联 | [依赖范围](../acceptance/2026-11-10-extraction-dependencies.md)；不据此宣称 PFB 场景导入或 RTEX 动态渲染支持 |
+
+旧 MESH `240423143` / MDF `40` / TEX `760230703` 的首轮样本证据继续有效，但不自动覆盖后续全部 LOD 或新功能。Morph、完整特殊材质、玩法/天气/时间控制器、RE 写回及全游戏运行效果不在当前已验证支持声明内。
+
+其他游戏：MHWILDS 已有[库安装/浏览证据](../acceptance/2026-10-31-mhwilds-duplicates.md)，不等于其模型、材质、动画或场景导入已验收。新增游戏必须单独记录版本与样本验证。
+
+## 更新与排查
+
+- 新版导入逻辑不会由 Reload 自动应用到旧 UE 资产；需要按对应报告启用 Override 重导。SCN Override 前先离开目标关卡，或换导入目录。
+- 材质、LOD 和灯光升级本身不要求重新 Extract；缺真实依赖时再补提。补提依赖使用本地补充目录，不直接改原 `.reassetlib`。
+- 类型不可见先核对目标 Editor 实际使用的白名单、源绑定和文件视图。本机 MOTLIST/SCN 曾出现 Windows AppData 重定向，详见[进程与库排查](../acceptance/2026-11-13-scn-import.md)，不要把终端中的同名路径当作已更新用户 Editor 的库。
+- `ReferenceSkeleton.h:220` 的已复现原因是 `_10` 等骨骼名经 FName 数字拆分后变空；已统一映射并保留源名。大场景另需逐模型释放临时几何和解码贴图，不能将二者混称为同一个内存故障；见[修复证据](../acceptance/2026-11-13-scn-crash.md)。
+
+## 历史记录
+
+以下段落只说明对应日期的范围与结果；其中“首轮不包含”“当前范围”等旧表述不能覆盖上方当前摘要。
+
 ## 2026-11-12 模型全部 LOD
 
 当前 MESH260421070 的普通 MESH / MPLY 均逐级读取，并在同一个 StaticMesh / SkeletalMesh 中生成全部源 LOD。覆盖内嵌和外部 streaming 数据、末级专用材质槽及共享骨架权重；同时修正骨骼网格第二套 UV 在属性注册时被缩减的问题。源几何实导专项覆盖 5 件模型、18 级 LOD，另检查覆盖重导和保存重载。具体测试、目测结果及未验证范围见 [LOD 验收记录](../acceptance/2026-11-12-mesh-lods.md)。下方“额外 LOD 不在范围”仅保留为各轮历史记录。
@@ -38,7 +68,7 @@ Extract 预览现在从 mesh 主动查找 MDF 及其全部贴图引用；必要�
 - 缺少同名材质时，按材质名匹配同目录的共享 MDF；找不到时保留槽位并使用默认材质。缺少贴图不阻止有效几何进入 UE。基础材质不等于完整还原游戏着色效果。
 - 解包预览读取已选 MDF，自动加入其纹理引用和可用 streaming 纹理；本次使用原生 PAK 读取器补提取1,527个遗漏文件。
 
-完整验收计数、残留警告、测试限制与本机证据见 [本轮验收记录](../acceptance/2026-11-03-dd2-validation.md)。当前范围不含动画、额外 LOD、Morph、完整游戏着色、RE 写回或游戏运行时验证。
+完整验收计数、残留警告、测试限制与本机证据见 [本轮验收记录](../acceptance/2026-11-03-dd2-validation.md)。该轮范围不含动画、额外 LOD、Morph、完整游戏着色、RE 写回或游戏运行时验证。
 
 ## 历史首轮覆盖
 
@@ -46,7 +76,7 @@ Extract 预览现在从 mesh 主动查找 MDF 及其全部贴图引用；必要�
 
 来源根由 scripts/Test.local.json 的 source_root 设置（测试脚本传入 RE2UE_TEST_SOURCE_ROOT），插件使用用户的本机绑定，不内置机器路径。
 
-## 当前证据
+## 首轮证据（历史）
 
 - 已验证：真实库包索引、JP2 引擎解码、已盘点纹理的 BC7 mip 经 Oodle 解码；对应自动化日志在实施记录中。
 - 既有独立解析和样本库存复用计划中的证据，不重新盘点、不逐阶段重新哈希。

@@ -1,0 +1,52 @@
+# RE2UE 开发入口
+
+本仓库是 UE 5.8 / Win64 编辑器插件，通过 RE Asset Browser 浏览资源库、提取文件并生成原生 UE 资产。当前资产导入验收以 **DD2** 为主；能安装、浏览或解包某游戏的库，不代表能导入该游戏的全部格式。
+
+## 按需读取
+
+1. 使用方法与任务接口读 [README](README.md)。判断“现在支持什么”读 [DD2 覆盖记录的当前摘要](docs/re-engine-games/dd2-support.md)，不要从首轮报告或计划推断当前能力。
+2. 只读取本次工作对应的下表资料，再定位源码与测试；无需开工就读完全部历史报告。
+3. 动手前确认工作区改动、游戏与文件版本、源目录、目标项目和正在运行的 Editor。机器路径来自项目 `.ue-py-config.json`、本机测试配置及实际绑定，不照抄报告中的路径。
+
+| 本次工作 | 首先读取 | 代码入口 |
+| --- | --- | --- |
+| 库安装、浏览、筛选、提取、创建库 | [流程验收](docs/acceptance/2026-11-03-workflow-alignment.md) | `Private/Library/`、`Private/UI/` |
+| 缺依赖、补提贴图、MDF 对应 | [提取与依赖](docs/acceptance/2026-11-10-extraction-dependencies.md) | `Private/Library/`、`Private/Operations/` |
+| MESH / MPLY、全部 LOD | [LOD 验收](docs/acceptance/2026-11-12-mesh-lods.md) | `Private/Formats/`、`Private/Import/` |
+| MDF / TEX、母材质、MR / MI | [V3 材质与继承](docs/acceptance/2026-11-11-material-v3-routes.md)，改通道映射再读[图输入约定](docs/acceptance/2026-11-11-material-v3-graph-contract.md) | `Private/Operations/REMaterialSurface.cpp`、`Private/Import/`、`scripts/` |
+| MOTLIST、角色骨架、AnimSequence | [动画验收](docs/acceptance/2026-11-12-motlist-import.md) | `Private/Formats/`、`Private/Import/` |
+| CHAIN / CHAIN2、骨骼链物理 | [Chain 验收](docs/acceptance/2026-11-12-chain-import.md)，按其中链接查格式和生成器 | `Private/Formats/`、`Private/Import/` |
+| SCN、嵌套场景、独立关卡 | [场景导入](docs/acceptance/2026-11-13-scn-import.md)，改解析再读[格式证据](docs/acceptance/2026-11-13-scn-format.md) | `Private/Formats/RESceneReader.cpp`、`Private/Operations/REScenePreparation.cpp`、`Private/Import/RESceneBuilder.cpp` |
+| SCN 灯光 | [灯光范围与近似](docs/acceptance/2026-11-13-scn-lights.md) | `Private/Formats/RESceneReader.cpp`、`Private/Import/RESceneBuilder.cpp` |
+| 大场景内存、ReferenceSkeleton 断言、特殊骨骼名 | [崩溃修复与验证](docs/acceptance/2026-11-13-scn-crash.md) | `Private/Operations/REScenePreparation.cpp`、`Private/Import/REBoneNames.h` |
+| Rider / 用户启动的 Editor 看不到新增类型 | [场景导入报告中的库更新与进程文件视图说明](docs/acceptance/2026-11-13-scn-import.md) | `scripts/library_runtime.py` |
+
+表内 `Private/` 均相对 `Source/RE2UEEditor/`；对应回归在 `Source/RE2UEEditor/Private/Tests/`。旧 UI/工作流变化按需查 [实施记录](docs/implementation-progress.md)，它是历史记录，不是完整的当前支持表。
+
+## 实现约定
+
+- 简单直接，不预加通用框架、兼容层或猜测性兜底。二进制边界校验保留；已验证的数据不逐层重复检查。代码风格读 [维护约定](docs/coding-style.md)，具体排版以 `.clang-format` 为准。
+- 保留可用内容：缺可选材质输入、个别动作/链组或场景依赖时，按已有规则只降级受影响部分并报告。结构损坏、版本未知或绑定歧义不得静默装作成功。不要为跳过未知 RSZ 布局而扫描字符串猜测后续数据。
+- 新 MI 继承 `MR_` 中继实例。静态开关、Blend Mode、Two Sided、Mask 阈值归 MR；资产贴图和连续参数归 MI。沿用已有材质家族与生成器。
+- 保持 UI 的 UE 原生风格；界面文案使用稳定本地化键与 `FText`，英文按 UE 术语表达。改文案时依 [本地化说明](Content/Localization/RE2UE/README.md) 更新资源。
+- 原游戏文件只读；操作目标 Editor 前核对进程和未保存内容。新增类型不可见时先检查该 Editor 实际读取的库、白名单与绑定；本机已有 AppData 重定向故障证据，不能只反复 Reload 或认定 DLL 过旧。
+
+## 验证与支持声明
+
+区分 **结构可读 → Validate → 实导 → 保存重载 → 正常渲染/界面 → 游戏效果对照**。上一层通过不能代替下一层；NullRHI 不证明 shader 或画面通过。近似可用与完整还原分别说明，统计写清游戏、版本、集合和分母。
+
+构建和测试从插件根目录运行；先按实际环境设置 `$projectRoot`、`$sourceRoot`，并检查本机 `scripts/Test.local.json` 与项目 `.ue-py-config.json`：
+
+```powershell
+./scripts/build.ps1 -ProjectRoot $projectRoot
+./scripts/test.ps1 -ProjectRoot $projectRoot -SourceRoot $sourceRoot -Filter 'RE2UE.SceneLights.'
+```
+
+测试筛选只是示例，应按修改选择。`test.ps1` 使用 NullRHI，报告写入 `Saved/Tests/index.json`，下次会覆盖；需保留的证据另存。测试会写 `/Game/RE2UEAcceptance` 和隔离夹具，不能当成只读操作。旧格式用例可能需要旧源数据，缺样本不计通过。UI 改动补界面目测；纯文档改动检查内容和链接，不重跑引擎。
+
+## 每个功能完成时
+
+1. 更新对应验收报告，列出已验证范围、剩余限制和旧资产更新方式；支持状态变化同步更新 `docs/re-engine-games/dd2-support.md`，新增游戏再新增对应游戏页。只在新增工作类别时扩展本页导航，不把逐次日志堆进本文件。
+2. 历史报告保留当时事实，已解除的限制由当前摘要链接到新证据。计划是意图，源码是实现，验收报告才说明实际验证范围；有矛盾时核对后修正，不只按日期猜测。
+3. 若环境提供 `onboard-re2ue-game`，使用其接入与知识迭代流程，把可复用的新发现同步到相关参考。仓库文档保持自足，不依赖个人 skill 才能理解；仓库外 skill 的修改不冒称已包含在项目提交中。
+4. 每完成一个可独立验收的功能部分，验证并整理相关知识后立即执行本地 Git 提交。只提交本次相关改动，保留用户的其他改动；核对提交结果并报告提交号。不默认 push、合并或改写历史。

@@ -2,9 +2,9 @@
 
 UE 5.8 / Win64 编辑器插件：浏览 `.reassetlib` 索引和缩略图，从已经解压的 RE Engine 文件直接创建 UE 资产。
 
-首轮验证范围是 DD2：MESH `240423143`、MDF `40`、TEX `760230703`，普通 LOD0 静态/骨骼网格、Skeleton、基础材质实例和 2D BC1/BC4/BC7 贴图。首轮不包含动画、全部游戏格式、完整特殊材质、PAK 解压或创建新库。详细证据与限制见 [实施记录](docs/implementation-progress.md) 和 [执行计划](docs/superpowers/plans/2026-10-29-re2ue-first-pass.md)。
+当前 DD2 接入包括普通 MESH / MPLY 全部源 LOD、V3 材质与 MR/MI 继承、MOTLIST 骨骼动画、CHAIN/CHAIN2 初步物理，以及带层级、模型和近似灯光的 SCN 独立关卡。另支持库浏览、PAK 提取与创建库。各功能的版本、实测范围和未还原项见 [DD2 当前覆盖记录](docs/re-engine-games/dd2-support.md)；不代表其他游戏或原游戏效果完整还原。
 
-后续接入范围见 [DD2 覆盖记录](docs/re-engine-games/dd2-support.md)。当前普通 MESH 与 MPLY 会把源文件的全部 LOD 导入同一个静态/骨骼网格资产；旧的 LOD0-only 资产需启用 Override 重新导入，详见 [LOD 验收记录](docs/acceptance/2026-11-12-mesh-lods.md)。
+开发和继续接入时先读 [AGENTS.md](AGENTS.md)，按任务进入对应资料。首轮范围与过程保留在 [历史实施记录](docs/implementation-progress.md) 中，不作为当前功能清单。
 
 ## 使用
 
