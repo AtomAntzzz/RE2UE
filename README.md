@@ -6,6 +6,8 @@ UE 5.8 / Win64 编辑器插件：浏览 `.reassetlib` 索引和缩略图，从�
 
 开发和继续接入时先读 [AGENTS.md](AGENTS.md)，按任务进入对应资料。首轮范围与过程保留在 [历史实施记录](docs/implementation-progress.md) 中，不作为当前功能清单。
 
+要求接入一款新游戏时，默认以 [新游戏交付标准](docs/re-engine-games/delivery-standard.md) 为最低范围：至少覆盖当前 DD2 的全部适用能力和验证深度，不能只做 mesh 后称整款游戏接入完成。后续新增格式或深化已有格式支持，必须同步提升该标准。历史要求与范围演进见 [DD2 跨对话盘点](docs/acceptance/2026-11-13-dd2-delivery-baseline.md)。
+
 ## 使用
 
 1. 把插件放入项目 `Plugins/RE2UE`，编译 Development Editor；随附 `Content/Materials` 必须保留。
