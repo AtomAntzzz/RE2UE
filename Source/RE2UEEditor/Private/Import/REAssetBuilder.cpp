@@ -40,9 +40,9 @@ UObject* RE2UE::ExistingAsset(const FString& Package)
 
 static FString MotionLogicalPath(const FREPreparedAsset& Prepared, const FREMotionClip& Clip)
 {
+	const FString BankPart = Clip.BankEntryIndex == INDEX_NONE ? FString() : FString::Printf(TEXT("_bank%d"), Clip.BankEntryIndex);
 	return FPaths::GetPath(Prepared.LogicalPath) /
-		(FPaths::GetBaseFilename(Prepared.LogicalPath) + FString::Printf(TEXT("_%d_%u_"), Clip.SlotIndex, Clip.MotionId) +
-			ObjectTools::SanitizeObjectName(Clip.Name) + TEXT(".anim"));
+	       (FPaths::GetBaseFilename(Prepared.LogicalPath) + BankPart + FString::Printf(TEXT("_%d_%u_"), Clip.SlotIndex, Clip.MotionId) + ObjectTools::SanitizeObjectName(Clip.Name) + TEXT(".anim"));
 }
 
 TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FREOperationRequest& Request)
@@ -64,12 +64,13 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 		Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("ABP_")), Prepared.Source + TEXT("|postprocess"), UAnimBlueprint::StaticClass()});
 		return Out;
 	}
-	if (Prepared.Type == TEXT("motlist"))
+	if (Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank"))
 	{
 		for (const auto& Clip : Prepared.Motions.Clips)
 		{
 			const FString Logical = MotionLogicalPath(Prepared, Clip);
-			Out.Add({TargetPackage(Request, Logical, TEXT("A_")), Prepared.Source + FString::Printf(TEXT("|motion:%d"), Clip.SlotIndex), UAnimSequence::StaticClass()});
+			const FString BankPart = Clip.BankEntryIndex == INDEX_NONE ? FString() : FString::Printf(TEXT("|bank:%d"), Clip.BankEntryIndex);
+			Out.Add({TargetPackage(Request, Logical, TEXT("A_")), Prepared.Source + BankPart + FString::Printf(TEXT("|motion:%d"), Clip.SlotIndex), UAnimSequence::StaticClass()});
 		}
 		return Out;
 	}
@@ -128,7 +129,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		}
 	}
 	USkeleton* AnimationSkeleton = nullptr;
-	if (Prepared.Type == TEXT("motlist"))
+	if (Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank"))
 	{
 		AnimationSkeleton = Request.AnimationSkeleton.IsEmpty() ? nullptr : LoadObject<USkeleton>(nullptr, *Request.AnimationSkeleton);
 		if (!AnimationSkeleton)
@@ -140,9 +141,12 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		}
 		if (Prepared.bAnimationMetadataOnly)
 		{
-			const FREFileStamp& Stamp = Prepared.Files[0];
-			if (IFileManager::Get().FileSize(*Stamp.Path) != Stamp.Size || IFileManager::Get().GetTimeStamp(*Stamp.Path) != Stamp.Modified)
+			for (const FREFileStamp& Stamp : Prepared.Files)
 			{
+				if (IFileManager::Get().FileSize(*Stamp.Path) == Stamp.Size && IFileManager::Get().GetTimeStamp(*Stamp.Path) == Stamp.Modified)
+				{
+					continue;
+				}
 				Issue(Result, TEXT("AnimationSourceChanged"), TEXT("Preflight"), Prepared.Source,
 					NSLOCTEXT("RE2UE", "AnimationSourceChanged", "The animation source changed after preparation.").ToString(),
 					NSLOCTEXT("RE2UE", "StartTheImportAgain", "Start the import again").ToString());
@@ -150,7 +154,40 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			}
 			TArray<uint8> Bytes;
 			FString Error;
-			if (!FFileHelper::LoadFileToArray(Bytes, *Prepared.Source))
+			if (Prepared.Type == TEXT("motbank"))
+			{
+				FREMotionList Reloaded;
+				for (int32 I = 0; I < Prepared.MotionBank.Entries.Num(); ++I)
+				{
+					const FString* Source = Prepared.MotionBankSources.Find(I);
+					if (!Source)
+					{
+						continue; // References which failed preparation remain diagnosed and omitted.
+					}
+					FREMotionList List;
+					if (!FFileHelper::LoadFileToArray(Bytes, **Source))
+					{
+						Error = TEXT("Could not reload MOTLIST: ") + *Source;
+						break;
+					}
+					if (!ReadMotlist(Bytes, *Source, List, Error))
+					{
+						break;
+					}
+					for (auto& Clip : List.Clips)
+					{
+						Clip.BankEntryIndex = I;
+						Clip.MotlistSource = *Source;
+						Reloaded.Clips.Add(MoveTemp(Clip));
+					}
+				}
+				if (Error.IsEmpty())
+				{
+					Prepared.Motions.Clips = MoveTemp(Reloaded.Clips);
+					Prepared.bAnimationMetadataOnly = false;
+				}
+			}
+			else if (!FFileHelper::LoadFileToArray(Bytes, *Prepared.Source))
 			{
 				Error = NSLOCTEXT("RE2UE", "CouldNotReadTheSourceFile", "Could not read the source file").ToString();
 			}
@@ -291,7 +328,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		}
 	}
 	const FString MainPackage = Plan.Last().Package;
-	const bool bMultipleOutputs = Prepared.Type == TEXT("motlist") || bChain;
+	const bool bMultipleOutputs = Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || bChain;
 	const bool bAllOutputsExist = !bMultipleOutputs || !Plan.ContainsByPredicate([](const FREAssetTarget& Target)
 	{
 		return !ExistingAsset(Target.Package) || !FPackageName::DoesPackageExist(Target.Package);
@@ -557,7 +594,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			NSLOCTEXT("RE2UE", "ChainSetup", "Assign the generated Animation Blueprint as the Skeletal Mesh's Post Process Anim Blueprint to enable simulation. Existing mesh settings have not been changed.").ToString(),
 			NSLOCTEXT("RE2UE", "ReviewChainSimulation", "Preview the generated Physics Asset and Animation Blueprint, and adjust the simulation for your character.").ToString(), false);
 	}
-	if (Prepared.Type == TEXT("motlist"))
+	if (Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank"))
 	{
 		for (const auto& Clip : Prepared.Motions.Clips)
 		{
@@ -567,7 +604,20 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			if (bWrite)
 			{
 				FString Error;
-				if (!BuildAnimation(Sequence, AnimationSkeleton, Clip, Prepared.Source, Error)) return Fail(Package, Error);
+				const FString& MotionSource = Clip.BankEntryIndex == INDEX_NONE ? Prepared.Source : Clip.MotlistSource;
+				if (!BuildAnimation(Sequence, AnimationSkeleton, Clip, MotionSource, Error))
+				{
+					return Fail(Package, Error);
+				}
+				if (Clip.BankEntryIndex != INDEX_NONE)
+				{
+					const auto& Entry = Prepared.MotionBank.Entries[Clip.BankEntryIndex];
+					auto& Metadata = Sequence->GetOutermost()->GetMetaData();
+					Metadata.SetValue(Sequence, TEXT("RE2UE.Motbank.Source"), *Prepared.Source);
+					Metadata.SetValue(Sequence, TEXT("RE2UE.Motbank.Entry"), *FString::FromInt(Clip.BankEntryIndex));
+					Metadata.SetValue(Sequence, TEXT("RE2UE.Motbank.Identity"), *FString::Printf(TEXT("%llu"), Entry.Identity));
+					Metadata.SetValue(Sequence, TEXT("RE2UE.Motbank.Attributes"), *FString::Printf(TEXT("%llu"), Entry.Attributes));
+				}
 			}
 		}
 	}

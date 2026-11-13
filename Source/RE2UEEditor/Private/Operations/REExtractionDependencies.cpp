@@ -1,5 +1,6 @@
 #include "REExtractionDependencies.h"
 #include "Formats/REDependencyReader.h"
+#include "Formats/REMotbankReader.h"
 #include "Formats/REFormats.h"
 #include "Library/REAssetLibrary.h"
 #include "Operations/REMaterialResolver.h"
@@ -70,8 +71,13 @@ namespace
 				}
 				IndexPath(Normalized.ToLower());
 			}
+			TArray<FString> MotionBanks;
 			for (const FREPakExtractItem& Item : Plan.Items)
 			{
+				if (Item.ResourcePath.EndsWith(TEXT(".motbank.4")))
+				{
+					MotionBanks.Add(Item.ResourcePath);
+				}
 				Seen.Add(Item.ResourcePath.ToLower());
 				IndexPath(Item.ResourcePath.ToLower());
 				if (IsMdf(Item.ResourcePath))
@@ -86,6 +92,45 @@ namespace
 			for (const FString& Path : Plan.MissingPaths)
 			{
 				Missing.Add(Path.ToLower());
+			}
+			for (const FString& Source : MotionBanks)
+			{
+				if (Cancelled())
+				{
+					return false;
+				}
+				TArray<uint8> Bytes;
+				FREMotionBank Bank;
+				FString BankError;
+				if (!Archives.Read(Source, Bytes, BankError) || !RE2UE::ReadMotbank(Bytes, Source, Bank, BankError))
+				{
+					Plan.Issues.Add({Source, FString(), BankError});
+					continue;
+				}
+				TArray<FString> References;
+				for (const auto& Entry : Bank.Entries)
+				{
+					References.AddUnique(Entry.Path);
+				}
+				if (!Bank.UserVariables.IsEmpty())
+				{
+					References.Add(Bank.UserVariables);
+				}
+				if (!Bank.JointMap.IsEmpty())
+				{
+					References.Add(Bank.JointMap);
+				}
+				for (const FString& Path : References)
+				{
+					const FString Type = FPaths::GetExtension(Path);
+					const FString* Version = Library.Versions.Find(Type.ToUpper() + TEXT("_VERSION"));
+					if (!Version)
+					{
+						Plan.Issues.Add({Path, FString(), TEXT("No declared version for ") + Type});
+						continue;
+					}
+					Add(Prefix + Path + TEXT(".") + *Version, Source, TEXT("MOTBANK"), false);
+				}
 			}
 			for (FMeshDependencies& Mesh : Meshes)
 			{

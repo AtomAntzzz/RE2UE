@@ -10,6 +10,7 @@
 | MESH `260421070` / 内部 `251205828`，普通 MESH 与 MPLY | StaticMesh / SkeletalMesh、Skeleton、全部源 LOD | [LOD](../acceptance/2026-11-12-mesh-lods.md)：实导 5 件 / 18 级；此前 12,354 mesh 的 LOD0 Validate 不能当作全库全部 LOD 实导证明 |
 | MDF `51`、TEX `251211553` | 九类 V3 母材质，`M → MR_ → MI_`；已知贴图输入与缺项降级 | [材质继承与验证](../acceptance/2026-11-11-material-v3-routes.md)、[通道约定](../acceptance/2026-11-11-material-v3-graph-contract.md)；特殊表面仍有近似，不等于游戏 shader 复刻 |
 | MOTLIST `1057` / MOT `993` | 选择已有角色 Skeleton，每个兼容动作生成 AnimSequence | [动画](../acceptance/2026-11-12-motlist-import.md)：2,740 容器结构可读，2,116 完整、164 部分、86 无可用动作、374 空；真实角色实导覆盖 2 个动作，MTRE 等未支持 |
+| MOTBANK `4` → MOTLIST `1057` / MOT `993` | 浏览、提取引用、Validate、选择 Skeleton 逐动作导入 | [动作库](../acceptance/2026-11-13-motbank-import.md)：301 个结构可读，212 个动作全可读、79 个部分、6 个无受支持动作、4 个空；真实 bank 的 371 段兼容动画实导/保存重载通过。保留重复引用，不执行 bank 选择、混合、UVAR/JMAP 规则 |
 | CHAIN `55` / CHAIN2 `17` | 选择 Skeletal Mesh，生成 PA 与后处理 ABP 的原生物理近似 | [物理链](../acceptance/2026-11-12-chain-import.md)：368/368 Validate 可用且带近似提示；2 套实导/重载，不自动替换角色原有后处理设置 |
 | SCN `21` / RSZ `16` | 独立 `L_` 关卡、层级、模型放置、显式 MDF、嵌套场景 | [格式](../acceptance/2026-11-13-scn-format.md)、[导入](../acceptance/2026-11-13-scn-import.md)、[根场景与崩溃修复](../acceptance/2026-11-13-scn-crash.md)；53,345 文件结构可读，根 contents 实导 37,067 节点 / 9,840 模型组件，不是全库场景实导 |
 | SCN 四类灯光 | UE 原生点光、聚光、方向光；投影聚光按普通聚光近似 | [灯光](../acceptance/2026-11-13-scn-lights.md)：19,391 源灯光可读，根 contents 的 3,676 灯光实导/重载通过；亮度、锥角、衰减及方向光 v26 语义仍有近似或推断，IES/投影贴图未恢复 |

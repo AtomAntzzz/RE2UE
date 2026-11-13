@@ -2770,6 +2770,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
+					},
+					"Translation": {
+						"Text": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
+					},
+					"Key": "MotbankRuntimeSemantics"
+				},
+				{
+					"Source": {
 						"Text": "Motion slot {0}: {1}"
 					},
 					"Translation": {

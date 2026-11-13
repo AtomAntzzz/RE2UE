@@ -1,0 +1,21 @@
+#pragma once
+#include "CoreMinimal.h"
+
+struct FREMotionBankEntry
+{
+	FString Path;
+	// Preserve raw identity/attribute words; runtime selection semantics are not applied.
+	uint64 Identity = 0;
+	uint64 Attributes = 0;
+};
+
+struct FREMotionBank
+{
+	FString UserVariables, JointMap;
+	TArray<FREMotionBankEntry> Entries;
+};
+
+namespace RE2UE
+{
+	bool ReadMotbank(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionBank& Out, FString& Error);
+}

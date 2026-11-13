@@ -2,7 +2,7 @@
 
 UE 5.8 / Win64 编辑器插件：浏览 `.reassetlib` 索引和缩略图，从已经解压的 RE Engine 文件直接创建 UE 资产。
 
-当前 DD2 接入包括普通 MESH / MPLY 全部源 LOD、V3 材质与 MR/MI 继承、MOTLIST 骨骼动画、CHAIN/CHAIN2 初步物理，以及带层级、模型和近似灯光的 SCN 独立关卡。另支持库浏览、PAK 提取与创建库。各功能的版本、实测范围和未还原项见 [DD2 当前覆盖记录](docs/re-engine-games/dd2-support.md)；不代表其他游戏或原游戏效果完整还原。
+当前 DD2 接入包括普通 MESH / MPLY 全部源 LOD、V3 材质与 MR/MI 继承、MOTLIST / MOTBANK 骨骼动画、CHAIN/CHAIN2 初步物理，以及带层级、模型和近似灯光的 SCN 独立关卡。另支持库浏览、PAK 提取与创建库。各功能的版本、实测范围和未还原项见 [DD2 当前覆盖记录](docs/re-engine-games/dd2-support.md)；不代表其他游戏或原游戏效果完整还原。
 
 开发和继续接入时先读 [AGENTS.md](AGENTS.md)，按任务进入对应资料。首轮范围与过程保留在 [历史实施记录](docs/implementation-progress.md) 中，不作为当前功能清单。
 
@@ -15,6 +15,8 @@ UE 5.8 / Win64 编辑器插件：浏览 `.reassetlib` 索引和缩略图，从�
 5. Import 在 ImportRoot 下保留原目录；Flat Import 把主资产和新依赖放进选定目录。拖入原生 Content Browser 后也可以选这两种模式，菜单显示最终目标。
 
 Override 默认关闭：已有主资产跳过，兼容依赖复用，不比较内容哈希。开启则更新同类型对象，保留引用；类型不匹配和同批不同来源撞目标会阻塞。引擎来源信息直接使用 `UAssetImportData::Update()`，其原生 MD5 不做特殊绕行。
+
+MOTLIST / MOTBANK 导入时选择已有角色 Skeleton。MOTBANK 展开所引用的动作列表，每个兼容动作生成 AnimSequence；重复引用保留独立输出。提取会补充 MOTLIST、UVAR 和 JMAP 依赖，但不执行动作库的选择、混合、变量或骨骼映射规则，详见 [MOTBANK 验收](docs/acceptance/2026-11-13-motbank-import.md)。
 
 结果窗口逐项显示生成路径、警告和错误。关闭结果窗口不会取消任务；取消在解析后或主资产之间响应，已开始保存的主资产先完成。新建失败会清理本次产物；覆盖失败明确报告已修改/已保存对象，不能保证恢复覆盖前内容。
 

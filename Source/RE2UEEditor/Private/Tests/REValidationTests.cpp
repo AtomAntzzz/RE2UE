@@ -105,8 +105,8 @@ bool FREValidationTest::RunTest(const FString&)
 	}
 	FREAssetEntry Unsupported;
 	Unsupported.Key = TEXT("animation");
-	Unsupported.Type = TEXT("motbank");
-	Unsupported.Path = TEXT("test.motbank");
+	Unsupported.Type = TEXT("motfsm");
+	Unsupported.Path = TEXT("test.motfsm");
 	TestEqual(TEXT("Unsupported stays explicit"),
 	    RE2UE::Prepare(Library, Unsupported, Binding, false).Result.Check,
 	    ERECheckState::Unsupported);
@@ -384,17 +384,14 @@ bool FRETaskLifecycleTest::RunTest(const FString&)
 	Library->Versions = {{TEXT("MESH_VERSION"), TEXT("240423143")},
 	    {TEXT("MDF2_VERSION"), TEXT("40")},
 	    {TEXT("TEX_VERSION"), TEXT("760230703")}};
-	const FString Paths[] = {TEXT("environment/props/sm8x/sm82/sm82_025/sm82_025_00.mesh"),
-	    TEXT("character/wp/wp05/009/wp05_009.mesh"),
-	    TEXT("test.motbank"),
-	    TEXT("absent.tex")};
+	const FString Paths[] = {TEXT("environment/props/sm8x/sm82/sm82_025/sm82_025_00.mesh"), TEXT("character/wp/wp05/009/wp05_009.mesh"), TEXT("test.motfsm"), TEXT("absent.tex")};
 	const FString Keys[] = {TEXT("static"), TEXT("skeletal"), TEXT("unsupported"), TEXT("reuse")};
 	for (int32 I = 0; I < 4; ++I)
 	{
 		auto Entry = MakeShared<FREAssetEntry>();
 		Entry->Key = Keys[I];
 		Entry->Path = Paths[I];
-		Entry->Type = I < 2 ? TEXT("mesh") : (I == 2 ? TEXT("motbank") : TEXT("tex"));
+		Entry->Type = I < 2 ? TEXT("mesh") : (I == 2 ? TEXT("motfsm") : TEXT("tex"));
 		Library->ByKey.Add(Entry->Key, Entry);
 	}
 	Service->RegisterLibrary(Library);

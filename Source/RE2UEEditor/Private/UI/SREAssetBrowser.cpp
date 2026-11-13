@@ -1120,7 +1120,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeListRow(TSharedPtr<FREAssetEntry> Ite
 	    Item->Type == TEXT("mesh") ? TEXT("ClassIcon.StaticMesh") :
 	    Item->Type == TEXT("scn") ? TEXT("ClassIcon.World") :
 	    (Item->Type == TEXT("chain") || Item->Type == TEXT("chain2")) ? TEXT("ClassIcon.PhysicsAsset") :
-	    Item->Type == TEXT("motlist") ? TEXT("ClassIcon.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
+	    (Item->Type == TEXT("motlist") || Item->Type == TEXT("motbank")) ? TEXT("ClassIcon.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
 	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner)
 		.Padding(FMargin(2.f))
 		.OnDragDetected(this, &SREAssetBrowser::BeginDrag);
@@ -1177,7 +1177,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
 	    Item->Type == TEXT("mesh") ? TEXT("ClassThumbnail.StaticMesh") :
 	    Item->Type == TEXT("scn") ? TEXT("ClassThumbnail.World") :
 	    (Item->Type == TEXT("chain") || Item->Type == TEXT("chain2")) ? TEXT("ClassThumbnail.PhysicsAsset") :
-	    Item->Type == TEXT("motlist") ? TEXT("ClassThumbnail.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
+	    (Item->Type == TEXT("motlist") || Item->Type == TEXT("motbank")) ? TEXT("ClassThumbnail.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
 	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner)
 		.Style(FSlateStyleRegistry::FindSlateStyle(TEXT("ContentBrowser")),TEXT("ContentBrowser.AssetListView.TileTableRow"))
 		.Padding(FMargin(1, 1, 0, 1))
@@ -1766,7 +1766,7 @@ void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 	const bool bHasAnimations = Request.AssetKeys.ContainsByPredicate([this](const FString& Key)
 	{
 		const auto* Entry = Library->ByKey.Find(Key);
-		return Entry && (*Entry)->Type == TEXT("motlist");
+		return Entry && ((*Entry)->Type == TEXT("motlist") || (*Entry)->Type == TEXT("motbank"));
 	});
 	if (!bValidate && bHasAnimations && Request.AnimationSkeleton.IsEmpty())
 	{

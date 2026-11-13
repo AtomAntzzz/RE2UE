@@ -34,6 +34,8 @@ struct FREMotionTrack
 
 struct FREMotionClip
 {
+	int32 BankEntryIndex = INDEX_NONE;
+	FString MotlistSource;
 	int32 SlotIndex = INDEX_NONE;
 	uint32 MotionId = 0;
 	FString Name;

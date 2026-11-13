@@ -728,7 +728,7 @@ bool URE2UESubsystem::Tick(float)
 						Seeds[I].Materials.Empty();
 						Seeds[I].Textures.Empty();
 					}
-					else if (Seeds[I].Type == TEXT("motlist"))
+					else if (Seeds[I].Type == TEXT("motlist") || Seeds[I].Type == TEXT("motbank"))
 					{
 						// Keep identities for batch collision checks, not every decoded curve.
 						// Import reloads the unchanged file one container at a time.
@@ -852,7 +852,8 @@ bool URE2UESubsystem::Tick(float)
 	}
 	auto& Prepared = Job->Prepared[Job->Next];
 	FREItemResult Result = Prepared.Result;
-	const bool bMultipleOutputs = Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
+	const bool bMultipleOutputs =
+	    Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
 	TSet<FString> KeptTargets;
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Validated)
 	{

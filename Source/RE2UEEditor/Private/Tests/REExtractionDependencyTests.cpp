@@ -1,4 +1,5 @@
 #include "Misc/AutomationTest.h"
+#include "REMotbankFixture.h"
 #include "Operations/REExtractionDependencies.h"
 #include "Operations/REExtractionCatalog.h"
 #include "Formats/REFormats.h"
@@ -167,6 +168,44 @@ namespace
 		return Bytes;
 	}
 } // namespace
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREExtractionMotbankTest, "RE2UE.Pak.DependencyMotbank", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREExtractionMotbankTest::RunTest(const FString&)
+{
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/DependencyMotbank") / FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	const FString Bank = TEXT("natives/stm/test.motbank.4");
+	const FString Motion = TEXT("natives/stm/animation/test.motlist.1057");
+	auto Bytes = REMotbankTest::Bank({TEXT("animation/test.motlist"), TEXT("animation/test.motlist"), TEXT("animation/missing.motlist")});
+	REMotbankTest::Put<uint64>(Bytes, 24, AppendDependencyWide(Bytes, TEXT("variables/test.uvar")));
+	REMotbankTest::Put<uint64>(Bytes, 32, AppendDependencyWide(Bytes, TEXT("skeleton/test.jmap")));
+	const FString Uvar = TEXT("natives/stm/variables/test.uvar.3"), Jmap = TEXT("natives/stm/skeleton/test.jmap.29");
+	const TMap<FString, TArray<uint8>> Resources{{Bank, Bytes}, {Motion, {1}}, {Uvar, {2}}, {Jmap, {3}}};
+	FREAssetLibrary Library;
+	Library.Id = Library.Game = TEXT("DD2");
+	Library.Versions = {{TEXT("MOTBANK_VERSION"), TEXT("4")}, {TEXT("MOTLIST_VERSION"), TEXT("1057")}, {TEXT("UVAR_VERSION"), TEXT("3")}, {TEXT("JMAP_VERSION"), TEXT("29")}};
+	FString Error;
+	FREPakSet Archives;
+	FREPakExtractPlan Plan;
+	FREPakWorkState State;
+	FREExtractionDependencyReport Report;
+	if (!TestTrue(TEXT("Save dependency bank PAK"), SaveDependencyPak(Root / TEXT("fixture.pak"), Resources)) ||
+	    !TestTrue(TEXT("Open dependency PAK"), Archives.Open({Root / TEXT("fixture.pak")}, Error)) || !TestTrue(TEXT("Plan only bank"), Archives.MakePlan({Bank}, Plan, Error)))
+	{
+		return false;
+	}
+	FRESourceBinding Binding;
+	Binding.Game = TEXT("DD2");
+	Binding.Platform = TEXT("stm");
+	Binding.Root = Root / TEXT("Extracted");
+	TestTrue(TEXT("Expand bank references"), RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
+	TestTrue(TEXT("MOTLIST dependency included"), HasDependency(Plan, Motion));
+	TestTrue(TEXT("UVAR dependency included"), HasDependency(Plan, Uvar));
+	TestTrue(TEXT("JMAP dependency included"), HasDependency(Plan, Jmap));
+	TestEqual(TEXT("Repeated reference extracted once"), Plan.Items.Num(), 4);
+	TestEqual(TEXT("Absent reference remains explicit"), Report.MissingFiles, 1);
+	TestTrue(TEXT("Absent reference uses exact declared version"), Plan.MissingPaths.Contains(TEXT("natives/stm/animation/missing.motlist.1057")));
+	return true;
+}
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREExtractionMeshOnlyTest, "RE2UE.Pak.DependencyMeshOnly", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREExtractionMeshOnlyTest::RunTest(const FString&)

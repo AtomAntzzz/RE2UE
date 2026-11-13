@@ -288,9 +288,7 @@ bool FREQueuedImportTest::RunTest(const FString&)
 	Library->Versions = {{TEXT("MESH_VERSION"), TEXT("240423143")},
 	    {TEXT("MDF2_VERSION"), TEXT("40")},
 	    {TEXT("TEX_VERSION"), TEXT("760230703")}};
-	const FString Paths[] = {TEXT("environment/props/sm8x/sm82/sm82_025/sm82_025_00.mesh"),
-	    TEXT("character/wp/wp05/009/wp05_009.mesh"),
-	    TEXT("test.motbank")};
+	const FString Paths[] = {TEXT("environment/props/sm8x/sm82/sm82_025/sm82_025_00.mesh"), TEXT("character/wp/wp05/009/wp05_009.mesh"), TEXT("test.motfsm")};
 	FREOperationRequest Request;
 	Request.LibraryId = Library->Id;
 	Request.BindingId = Library->Id;
@@ -302,7 +300,7 @@ bool FREQueuedImportTest::RunTest(const FString&)
 		auto Entry = MakeShared<FREAssetEntry>();
 		Entry->Key = Request.AssetKeys[I];
 		Entry->Path = Paths[I];
-		Entry->Type = I < 2 ? TEXT("mesh") : TEXT("motbank");
+		Entry->Type = I < 2 ? TEXT("mesh") : TEXT("motfsm");
 		Library->ByKey.Add(Entry->Key, Entry);
 	}
 	Service->RegisterLibrary(Library);

@@ -59,8 +59,8 @@ FREPreparedAsset RE2UE::Prepare(
 		    NSLOCTEXT("RE2UE", "FixTheSourceOrBindingThenValidateAgain", "Fix the source or binding, then validate again").ToString(),
 		    !bOptionalDependency);
 	};
-	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && Entry.Type != TEXT("motlist") &&
-		Entry.Type != TEXT("chain") && Entry.Type != TEXT("chain2") && Entry.Type != TEXT("scn"))
+	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && Entry.Type != TEXT("motlist") && Entry.Type != TEXT("motbank") && Entry.Type != TEXT("chain") &&
+	    Entry.Type != TEXT("chain2") && Entry.Type != TEXT("scn"))
 	{
 		Block(TEXT("UnsupportedType"), Entry.Path, NSLOCTEXT("RE2UE", "ThisResourceTypeIsNotSupportedInTheFirst", "This resource type is not supported in the first pass").ToString());
 		Out.Result.Check = ERECheckState::Unsupported;
@@ -170,9 +170,81 @@ FREPreparedAsset RE2UE::Prepare(
 		Out.Result.Outcome = EREItemOutcome::Validated;
 		return Out;
 	}
-	if (Entry.Type == TEXT("motlist"))
+	if (Entry.Type == TEXT("motbank"))
 	{
-		if (!ReadMotlist(Bytes, Out.Source, Out.Motions, Error))
+		if (!ReadMotbank(Bytes, Out.Source, Out.MotionBank, Error))
+		{
+			Block(TEXT("InvalidMotbank"), Out.Source, Error);
+			return Out;
+		}
+		bOptionalDependency = true;
+		for (int32 I = 0; I < Out.MotionBank.Entries.Num(); ++I)
+		{
+			FREAssetEntry Child;
+			Child.Path = Child.Key = Out.MotionBank.Entries[I].Path;
+			Child.Type = TEXT("motlist");
+			FString Source;
+			if (!Library.SourcePath(Child, Binding.Root, Binding.Platform, Source, Error))
+			{
+				Block(TEXT("SourcePath"), Child.Path, Error);
+				continue;
+			}
+			FREMotionList List;
+			if (!Read(Source, Bytes))
+			{
+				continue;
+			}
+			if (!ReadMotlist(Bytes, Source, List, Error))
+			{
+				Block(TEXT("InvalidMotlist"), Source, Error);
+				continue;
+			}
+			Out.MotionBankSources.Add(I, Source);
+			Out.Motions.SlotCount += List.SlotCount;
+			Out.Motions.EmptySlotCount += List.EmptySlotCount;
+			for (auto& Diagnostic : List.Diagnostics)
+			{
+				Diagnostic.Message = Source + TEXT(": ") + Diagnostic.Message;
+				Out.Motions.Diagnostics.Add(MoveTemp(Diagnostic));
+			}
+			for (auto& Clip : List.Clips)
+			{
+				Clip.BankEntryIndex = I;
+				Clip.MotlistSource = Source;
+				Out.Motions.Clips.Add(MoveTemp(Clip));
+			}
+		}
+		for (const FString& Path : {Out.MotionBank.UserVariables, Out.MotionBank.JointMap})
+		{
+			if (Path.IsEmpty())
+			{
+				continue;
+			}
+			FREAssetEntry Dependency;
+			Dependency.Path = Path;
+			Dependency.Type = FPaths::GetExtension(Path);
+			FString Source;
+			if (Library.SourcePath(Dependency, Binding.Root, Binding.Platform, Source, Error))
+			{
+				Read(Source, Bytes);
+			}
+			else
+			{
+				Block(TEXT("SourcePath"), Path, Error);
+			}
+		}
+		bOptionalDependency = false;
+		Issue(Out.Result,
+		    TEXT("MotbankRuntimeSemantics"),
+		    TEXT("Animation"),
+		    Out.Source,
+		    NSLOCTEXT("RE2UE", "MotbankRuntimeSemantics", "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied.").ToString(),
+		    NSLOCTEXT("RE2UE", "ReviewAnimationSkeletonBinding", "Review the source and target skeletons. Automatic retargeting is not applied.").ToString(),
+		    false);
+	}
+	if (Entry.Type == TEXT("motlist") || Entry.Type == TEXT("motbank"))
+	{
+		if (Entry.Type == TEXT("motlist") && !ReadMotlist(Bytes, Out.Source, Out.Motions, Error))
 		{
 			Block(TEXT("InvalidMotlist"), Out.Source, Error);
 			return Out;

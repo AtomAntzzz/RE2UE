@@ -1,3 +1,4 @@
+#include "REMotbankFixture.h"
 #include "RE2UESubsystem.h"
 #include "Import/REAssetBuilder.h"
 #include "Animation/AnimSequence.h"
@@ -153,10 +154,16 @@ public:
 };
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREMotlistTaskImportTest, "RE2UE.Animation.TaskImport",
-    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
-bool FREMotlistTaskImportTest::RunTest(const FString&)
+IMPLEMENT_COMPLEX_AUTOMATION_TEST(FREMotlistTaskImportTest, "RE2UE.Animation.TaskImport", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+void FREMotlistTaskImportTest::GetTests(TArray<FString>& Names, TArray<FString>& Commands) const
 {
+	Names = {TEXT("Motlist"), TEXT("Motbank")};
+	Commands = Names;
+}
+
+bool FREMotlistTaskImportTest::RunTest(const FString& Parameters)
+{
+	const bool bBank = Parameters == TEXT("Motbank");
 	const FString Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT"));
 	if (!TestFalse(TEXT("Real current source root configured"), Root.IsEmpty())) return false;
 	const FString ManifestPath = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Saved/Acceptance/motlist-2026-11-12/real-import-manifest.json");
@@ -181,6 +188,21 @@ bool FREMotlistTaskImportTest::RunTest(const FString&)
 	Binding.Game = Library->Game;
 	Binding.Platform = TEXT("stm");
 	Binding.Root = Root;
+	if (bBank)
+	{
+		Binding.Root = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("RE2UE/MotbankTaskSources") / Token);
+		IFileManager::Get().MakeDirectory(*(Binding.Root / TEXT("natives/stm")), true);
+		TArray<uint8> Bytes;
+		if (!TestTrue(TEXT("Read real task motion"), FFileHelper::LoadFileToArray(Bytes, *(Root / TEXT("natives/stm") / (Entry->Path + TEXT(".1057"))))))
+		{
+			return false;
+		}
+		FFileHelper::SaveArrayToFile(Bytes, *(Binding.Root / TEXT("natives/stm/test.motlist.1057")));
+		FFileHelper::SaveArrayToFile(REMotbankTest::Bank({TEXT("test.motlist")}), *(Binding.Root / TEXT("natives/stm/test.motbank.4")));
+		Library->Versions.Add(TEXT("MOTBANK_VERSION"), TEXT("4"));
+		Entry->Path = TEXT("test.motbank");
+		Entry->Type = TEXT("motbank");
+	}
 	Binding.ImportRoot = TEXT("/Game/RE2UEAcceptance/MotlistTask_") + Token;
 	FREOperationRequest Request;
 	Request.LibraryId = Library->Id;
@@ -194,8 +216,10 @@ bool FREMotlistTaskImportTest::RunTest(const FString&)
 	// Exercise the explicit metadata boundary without changing any source bytes.
 	FREPreparedAsset Prepared = RE2UE::Prepare(*Library, *Entry, Binding, true);
 	if (!TestEqual(TEXT("Prepare real animation metadata fixture"), Prepared.Result.Outcome, EREItemOutcome::Validated) ||
-		!TestEqual(TEXT("Real two-action fixture"), Prepared.Motions.Clips.Num(), 2) ||
-		!TestEqual(TEXT("One source stamp protects the container"), Prepared.Files.Num(), 1)) return false;
+	    !TestEqual(TEXT("Real two-action fixture"), Prepared.Motions.Clips.Num(), 2) || !TestEqual(TEXT("One source stamp protects the container"), Prepared.Files.Num(), bBank ? 2 : 1))
+	{
+		return false;
+	}
 	TArray<int32> BoneCounts, TrackCounts;
 	for (auto& Clip : Prepared.Motions.Clips)
 	{
@@ -213,8 +237,14 @@ bool FREMotlistTaskImportTest::RunTest(const FString&)
 	for (int32 ChangedField = 0; ChangedField < 2; ++ChangedField)
 	{
 		FREPreparedAsset Changed = Prepared;
-		if (ChangedField == 0) ++Changed.Files[0].Size;
-		else Changed.Files[0].Modified += FTimespan::FromSeconds(1);
+		if (ChangedField == 0)
+		{
+			++Changed.Files.Last().Size;
+		}
+		else
+		{
+			Changed.Files.Last().Modified += FTimespan::FromSeconds(1);
+		}
 		FREItemResult Result = Changed.Result;
 		TestFalse(TEXT("Reject source stamp change before re-decoding or publication"), RE2UE::ImportPrepared(Changed, MetadataRequest, Completed, Result));
 		TestTrue(TEXT("Source change gets an explicit diagnostic"), Result.Issues.ContainsByPredicate([](const FREIssue& Issue)

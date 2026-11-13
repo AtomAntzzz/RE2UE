@@ -28,16 +28,22 @@
 #include "UnrealClient.h"
 #include "UObject/Package.h"
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREMotlistRenderTest, "RE2UE.AnimationRender.Real",
-    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
-bool FREMotlistRenderTest::RunTest(const FString&)
+IMPLEMENT_COMPLEX_AUTOMATION_TEST(FREMotlistRenderTest, "RE2UE.AnimationRender.Real", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+void FREMotlistRenderTest::GetTests(TArray<FString>& Names, TArray<FString>& Commands) const
+{
+	Names = {TEXT("Motlist"), TEXT("Motbank")};
+	Commands = Names;
+}
+
+bool FREMotlistRenderTest::RunTest(const FString& Parameters)
 {
 	if (GUsingNullRHI)
 	{
 		AddWarning(TEXT("Skipped RE2UE.AnimationRender.Real: a real rendering device is required; NullRHI cannot provide visual acceptance."));
 		return true;
 	}
-	const FString Acceptance = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Saved/Acceptance/motlist-2026-11-12");
+	const FString Acceptance =
+	    IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / (Parameters == TEXT("Motbank") ? TEXT("Saved/Acceptance/motbank-2026-11-13") : TEXT("Saved/Acceptance/motlist-2026-11-12"));
 	FString Json;
 	TSharedPtr<FJsonObject> Manifest;
 	if (!TestTrue(TEXT("Read real import manifest"), FFileHelper::LoadFileToString(Json, *(Acceptance / TEXT("real-import-manifest.json")))) ||

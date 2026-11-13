@@ -2,6 +2,7 @@
 #include "RE2UETypes.h"
 #include "Formats/REFormats.h"
 #include "Formats/REMotlistReader.h"
+#include "Formats/REMotbankReader.h"
 #include "Formats/REChainReader.h"
 #include "Formats/RESceneReader.h"
 #include "Library/REAssetLibrary.h"
@@ -46,6 +47,9 @@ struct FREPreparedAsset
 	FString Source, LogicalPath, Type;
 	FREMesh Mesh;
 	FREMotionList Motions;
+	FREMotionBank MotionBank;
+	// Successfully decoded references, in bank order, for bounded batch reloading.
+	TMap<int32, FString> MotionBankSources;
 	FREChainFile Chain;
 	FREScene Scene;
 	TMap<FString, TSharedPtr<FREPreparedAsset>> SceneMeshes;
