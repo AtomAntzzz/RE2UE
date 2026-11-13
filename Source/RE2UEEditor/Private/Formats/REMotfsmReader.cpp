@@ -1,0 +1,834 @@
+#include "REMotfsmReader.h"
+#include "REBinaryReader.h"
+#include "REPakReader.h"
+#include "Dom/JsonObject.h"
+#include "Interfaces/IPluginManager.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Serialization/JsonSerializer.h"
+
+namespace
+{
+	using FValues = TArray<TSharedPtr<FJsonValue>>;
+	FValues Numbers(const TArray<uint32>& Values)
+	{
+		FValues Result;
+		for (uint32 Value : Values)
+		{
+			Result.Add(MakeShared<FJsonValueNumber>(double(Value)));
+		}
+		return Result;
+	}
+	FValues Identity(uint64 Value)
+	{
+		return {MakeShared<FJsonValueNumber>(double(uint32(Value))), MakeShared<FJsonValueNumber>(double(uint32(Value >> 32)))};
+	}
+	struct FFsmSchema
+	{
+		TMap<uint32, TSharedPtr<FJsonObject>> Types;
+		FString Error;
+		FFsmSchema()
+		{
+			FString Text;
+			TSharedPtr<FJsonObject> Json;
+			const FString Path = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Config/RSZ/DD2Motfsm.json");
+			if (!FFileHelper::LoadFileToString(Text, *Path) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json))
+			{
+				Error = TEXT("Could not load bundled DD2 MOTFSM schema: ") + Path;
+				return;
+			}
+			for (const auto& Pair : Json->Values)
+			{
+				const auto Type = Pair.Value->AsObject();
+				for (const auto& Value : Type->GetArrayField(TEXT("fields")))
+				{
+					const auto Field = Value->AsObject();
+					if (Field->GetStringField(TEXT("type")) == TEXT("Struct") && Field->GetStringField(TEXT("original_type")) != TEXT("System.ValueTuple`2<System.UInt32,System.String>"))
+					{
+						Error = TEXT("Unsupported inline struct in bundled MOTFSM schema: ") + Type->GetStringField(TEXT("name"));
+						return;
+					}
+				}
+				Types.Add(uint32(FCString::Strtoui64(*Pair.Key, nullptr, 16)), Type);
+			}
+		}
+	};
+
+	class FFsmReader
+	{
+	public:
+		FREBinaryReader R;
+		uint64 P = 0, End;
+		FREMotionFsm Parsed;
+		FFsmReader(TConstArrayView<uint8> Bytes, const FString& Source, FString& Error) : R(Bytes, Source, Error), End(Bytes.Num()) {}
+		bool Range(uint64 Offset, uint64 Count, uint64 Stride, const TCHAR* Field)
+		{
+			if (Offset > End || (Stride && Count > (End - Offset) / Stride))
+			{
+				return R.Fail(Field, Offset, TEXT("outside section"));
+			}
+			return R.Range(Offset, Count, Stride, Field);
+		}
+		template <typename T> T Get(const TCHAR* Field)
+		{
+			if (!Range(P, 1, sizeof(T), Field))
+			{
+				return T{};
+			}
+			const T Value = R.Read<T>(P, Field);
+			P += sizeof(T);
+			return Value;
+		}
+		TArray<uint32> Words(uint32 Count)
+		{
+			TArray<uint32> Values;
+			if (Range(P, Count, 4, TEXT("word array")))
+			{
+				Values.Reserve(Count);
+				for (uint32 I = 0; I < Count; ++I)
+				{
+					Values.Add(Get<uint32>(TEXT("word")));
+				}
+			}
+			return Values;
+		}
+		TArray<uint32> Counted()
+		{
+			return Words(Get<uint32>(TEXT("array count")));
+		}
+		TArray<TArray<uint32>> Columns(uint32 Width)
+		{
+			const uint32 Count = Get<uint32>(TEXT("column count"));
+			TArray<TArray<uint32>> Rows;
+			if (!Range(P, Count, Width * 4, TEXT("columns")))
+			{
+				return Rows;
+			}
+			Rows.SetNum(Count);
+			for (uint32 C = 0; C < Width; ++C)
+			{
+				for (uint32 I = 0; I < Count; ++I)
+				{
+					Rows[I].Add(Get<uint32>(TEXT("column value")));
+				}
+			}
+			return Rows;
+		}
+		FString Text(uint64 Offset, uint64 Limit)
+		{
+			FString Value;
+			for (uint64 At = Offset; R.Ok(); At += 2)
+			{
+				if (At > Limit || Limit - At < 2 || !R.Range(At, 1, 2, TEXT("UTF16 string")))
+				{
+					R.Fail(TEXT("UTF16 string"), Offset, TEXT("unterminated string"));
+					break;
+				}
+				const uint16 C = R.Read<uint16>(At, TEXT("UTF16 character"));
+				if (!C)
+				{
+					return Value;
+				}
+				Value.AppendChar(TCHAR(C));
+			}
+			return Value;
+		}
+		bool Resource(const FString& Raw, FString& Value)
+		{
+			FString Error;
+			FString Path = Raw;
+			Path.RemoveFromStart(TEXT("@"));
+			if (!FREPakArchive::ValidateResourcePath(Path, Value, Error))
+			{
+				return R.Fail(TEXT("resource path"), P, *Error);
+			}
+			Value.ToLowerInline();
+			Parsed.ResourcePaths.AddUnique(Value);
+			return true;
+		}
+		FValues States(bool bEntry)
+		{
+			const uint32 Count = Get<uint32>(TEXT("state count"));
+			FValues Result;
+			const uint32 Width = bEntry ? 3 : 5;
+			if (!Range(P, Count, (Width + 1) * 4, TEXT("state records")))
+			{
+				return Result;
+			}
+			TArray<TArray<uint32>> Events, Cols;
+			for (uint32 I = 0; I < Count && R.Ok(); ++I)
+			{
+				Events.Add(Counted());
+			}
+			for (uint32 C = 0; C < Width && R.Ok(); ++C)
+			{
+				Cols.Add(Words(Count));
+			}
+			if (!R.Ok())
+			{
+				return Result;
+			}
+			for (uint32 I = 0; I < Count; ++I)
+			{
+				auto State = MakeShared<FJsonObject>();
+				State->SetArrayField(bEntry ? TEXT("start") : TEXT("target"), Identity(uint64(Cols[0][I]) | (uint64(Cols[bEntry ? 2 : 3][I]) << 32)));
+				State->SetNumberField(TEXT("condition"), Cols[1][I]);
+				State->SetArrayField(TEXT("events"), Numbers(Events[I]));
+				if (!bEntry)
+				{
+					State->SetNumberField(TEXT("mapId"), Cols[2][I]);
+					State->SetNumberField(TEXT("attributes"), Cols[4][I]);
+				}
+				Result.Add(MakeShared<FJsonValueObject>(State));
+			}
+			return Result;
+		}
+
+		TSharedPtr<FJsonObject> Rsz(uint64 Base, uint64 Limit, const FFsmSchema& Schema)
+		{
+			End = Limit;
+			P = Base;
+			if (!Range(Base, 48, 1, TEXT("RSZ header")))
+			{
+				return nullptr;
+			}
+			const uint32 Magic = Get<uint32>(TEXT("RSZ magic")), Version = Get<uint32>(TEXT("RSZ version"));
+			const uint32 ObjectCount = Get<uint32>(TEXT("object count")), InstanceCount = Get<uint32>(TEXT("instance count"));
+			const uint64 UserCount = Get<uint64>(TEXT("userdata count"));
+			const uint64 InfoOffset = Get<uint64>(TEXT("instance offset")), DataOffset = Get<uint64>(TEXT("data offset")), UserOffset = Get<uint64>(TEXT("userdata offset"));
+			if (Magic != 0x5a5352 || Version != 16 || InfoOffset > Limit - Base || DataOffset > Limit - Base || UserOffset > Limit - Base || !InstanceCount)
+			{
+				R.Fail(TEXT("RSZ header"), Base, TEXT("invalid DD2 RSZ16 header"));
+				return nullptr;
+			}
+			const TArray<uint32> Objects = Words(ObjectCount);
+			P = Base + InfoOffset;
+			if (!Range(P, InstanceCount, 8, TEXT("instance info")))
+			{
+				return nullptr;
+			}
+			TArray<TPair<uint32, uint32>> Types;
+			for (uint32 I = 0; I < InstanceCount; ++I)
+			{
+				const uint32 Type = Get<uint32>(TEXT("instance type")), CRC = Get<uint32>(TEXT("instance CRC"));
+				Types.Emplace(Type, CRC);
+			}
+			P = Base + UserOffset;
+			if (!Range(P, UserCount, 16, TEXT("userdata table")))
+			{
+				return nullptr;
+			}
+			TMap<uint32, FString> Userdata;
+			for (uint64 I = 0; I < UserCount && R.Ok(); ++I)
+			{
+				const uint32 Index = Get<uint32>(TEXT("userdata instance"));
+				Get<uint32>(TEXT("userdata hash"));
+				const uint64 Offset = Get<uint64>(TEXT("userdata path"));
+				if (Index >= InstanceCount || Offset >= Limit - Base || Userdata.Contains(Index))
+				{
+					R.Fail(TEXT("userdata"), P, TEXT("invalid instance or path"));
+					return nullptr;
+				}
+				FString Path;
+				if (!Resource(Text(Base + Offset, Limit), Path))
+				{
+					return nullptr;
+				}
+				Userdata.Add(Index, Path);
+			}
+			P = Base + DataOffset;
+			FValues Instances;
+			for (uint32 I = 0; I < InstanceCount && R.Ok(); ++I)
+			{
+				const auto* Found = Schema.Types.Find(Types[I].Key);
+				if (!Found || uint32(FCString::Strtoui64(*(*Found)->GetStringField(TEXT("crc")), nullptr, 16)) != Types[I].Value)
+				{
+					R.Fail(TEXT("RSZ schema"), Base + InfoOffset + I * 8, TEXT("unknown DD2 MOTFSM type/CRC; layout cannot be skipped"));
+					return nullptr;
+				}
+				const auto& Type = *Found;
+				auto Instance = MakeShared<FJsonObject>();
+				auto Fields = MakeShared<FJsonObject>();
+				Instance->SetNumberField(TEXT("index"), I);
+				Instance->SetStringField(TEXT("typeId"), FString::Printf(TEXT("%08x"), Types[I].Key));
+				Instance->SetStringField(TEXT("crc"), FString::Printf(TEXT("%08x"), Types[I].Value));
+				Instance->SetStringField(TEXT("type"), Type->GetStringField(TEXT("name")));
+				Instance->SetNumberField(TEXT("offset"), double(P));
+				if (const FString* Path = Userdata.Find(I))
+				{
+					Instance->SetStringField(TEXT("userdata"), *Path);
+				}
+				else
+				{
+					for (const auto& FieldValue : Type->GetArrayField(TEXT("fields")))
+					{
+						const auto& Field = FieldValue->AsObject();
+						const FString Name = Field->GetStringField(TEXT("name")), Kind = Field->GetStringField(TEXT("type"));
+						const uint32 Size = Field->GetIntegerField(TEXT("size")), Alignment = Field->GetIntegerField(TEXT("align"));
+						const bool bArray = Field->GetBoolField(TEXT("array"));
+						P = Align(P, uint64(bArray ? 4 : Alignment));
+						const uint32 Count = bArray ? Get<uint32>(TEXT("field count")) : 1;
+						if (Count)
+						{
+							P = Align(P, uint64(Alignment));
+						}
+						if (!Range(P, Count, Size, TEXT("RSZ field")))
+						{
+							return nullptr;
+						}
+						FValues Values;
+						for (uint32 V = 0; V < Count && R.Ok(); ++V)
+						{
+							if (Kind == TEXT("Struct"))
+							{
+								// This is the only inline struct observed in the 280-file corpus.
+								// Its schema size=1 is a placeholder, not a serialized byte size.
+								// Decode the two proven fields directly; no recursive type traversal.
+								P = Align(P, uint64(4));
+								auto Tuple = MakeShared<FJsonObject>();
+								Tuple->SetNumberField(TEXT("Item1"), Get<uint32>(TEXT("tuple Item1")));
+								const uint32 Length = Get<uint32>(TEXT("tuple string length"));
+								if (!Range(P, Length, 2, TEXT("tuple string data")))
+								{
+									return nullptr;
+								}
+								Tuple->SetStringField(TEXT("Item2"), Length ? Text(P, P + uint64(Length) * 2) : FString());
+								P += uint64(Length) * 2;
+								Values.Add(MakeShared<FJsonValueObject>(Tuple));
+							}
+							else if (Kind == TEXT("String") || Kind == TEXT("Resource"))
+							{
+								P = Align(P, uint64(4));
+								const uint32 Length = Get<uint32>(TEXT("string length"));
+								if (!Range(P, Length, 2, TEXT("string data")))
+								{
+									return nullptr;
+								}
+								FString Value = Length ? Text(P, P + uint64(Length) * 2) : FString();
+								P += uint64(Length) * 2;
+								if (Kind == TEXT("Resource") && !Value.IsEmpty() && !Resource(Value, Value))
+								{
+									return nullptr;
+								}
+								Values.Add(MakeShared<FJsonValueString>(Value));
+							}
+							else if (Kind == TEXT("Bool"))
+							{
+								Values.Add(MakeShared<FJsonValueBoolean>(Get<uint8>(TEXT("boolean")) != 0));
+							}
+							else if (Kind == TEXT("F32"))
+							{
+								const float Value = Get<float>(TEXT("float"));
+								if (!FMath::IsFinite(Value))
+								{
+									R.Fail(TEXT("float"), P - 4, TEXT("nonfinite RSZ value"));
+									return nullptr;
+								}
+								Values.Add(MakeShared<FJsonValueNumber>(Value));
+							}
+							else if (Kind == TEXT("S32"))
+							{
+								Values.Add(MakeShared<FJsonValueNumber>(Get<int32>(TEXT("integer"))));
+							}
+							else if (Kind == TEXT("U32") || Kind == TEXT("Object") || Kind == TEXT("UserData"))
+							{
+								const uint32 Value = Get<uint32>(TEXT("integer/reference"));
+								if ((Kind == TEXT("Object") || Kind == TEXT("UserData")) && Value >= InstanceCount)
+								{
+									R.Fail(TEXT("object reference"), P - 4, TEXT("instance index out of range"));
+									return nullptr;
+								}
+								Values.Add(MakeShared<FJsonValueNumber>(double(Value)));
+							}
+							else if (Kind == TEXT("U8"))
+							{
+								Values.Add(MakeShared<FJsonValueNumber>(Get<uint8>(TEXT("byte"))));
+							}
+							else if (Kind == TEXT("S8"))
+							{
+								Values.Add(MakeShared<FJsonValueNumber>(Get<int8>(TEXT("signed byte"))));
+							}
+							else if (Kind == TEXT("S16"))
+							{
+								Values.Add(MakeShared<FJsonValueNumber>(Get<int16>(TEXT("signed short"))));
+							}
+							else if (Kind == TEXT("U64") || Kind == TEXT("S64"))
+							{
+								// Preserve 64-bit integer precision in JSON.
+								const uint64 Value = Get<uint64>(TEXT("64-bit integer"));
+								Values.Add(MakeShared<FJsonValueString>(Kind == TEXT("U64") ? FString::Printf(TEXT("%llu"), Value) : FString::Printf(TEXT("%lld"), int64(Value))));
+							}
+							else
+							{
+								// Fixed-size typed structs retain exact bytes; no speculative semantic conversion.
+								FString Hex;
+								for (uint32 B = 0; B < Size; ++B)
+								{
+									Hex += FString::Printf(TEXT("%02x"), Get<uint8>(TEXT("struct byte")));
+								}
+								Values.Add(MakeShared<FJsonValueString>(Hex));
+							}
+						}
+						if (!R.Ok())
+						{
+							return nullptr;
+						}
+						if (bArray)
+						{
+							Fields->SetArrayField(Name, Values);
+						}
+						else
+						{
+							Fields->SetField(Name, Values[0]);
+						}
+					}
+				}
+				Instance->SetNumberField(TEXT("end"), double(P));
+				Instance->SetObjectField(TEXT("fields"), Fields);
+				Instances.Add(MakeShared<FJsonValueObject>(Instance));
+			}
+			for (uint32 Index : Objects)
+			{
+				if (Index >= InstanceCount)
+				{
+					R.Fail(TEXT("object table"), Base + 48, TEXT("instance index out of range"));
+					return nullptr;
+				}
+			}
+			if (!R.Ok())
+			{
+				return nullptr;
+			}
+			if (Limit - P > 15)
+			{
+				R.Fail(TEXT("RSZ data"), P, TEXT("unconsumed data before next section"));
+				return nullptr;
+			}
+			for (uint64 Padding = P; Padding < Limit; ++Padding)
+			{
+				if (R.Read<uint8>(Padding, TEXT("RSZ padding")) != 0)
+				{
+					R.Fail(TEXT("RSZ padding"), Padding, TEXT("nonzero trailing data"));
+					return nullptr;
+				}
+			}
+			auto Section = MakeShared<FJsonObject>();
+			Section->SetNumberField(TEXT("offset"), double(Base));
+			Section->SetNumberField(TEXT("dataEnd"), double(P));
+			Section->SetArrayField(TEXT("objects"), Numbers(Objects));
+			Section->SetArrayField(TEXT("instances"), Instances);
+			return Section;
+		}
+	};
+} // namespace
+
+bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionFsm& Out, FString& Error)
+{
+	Out = {};
+	FFsmReader C(Bytes, Source, Error);
+	auto& R = C.R;
+	static const FFsmSchema Schema;
+	if (!Schema.Error.IsEmpty())
+	{
+		Error = Schema.Error;
+		return false;
+	}
+	if (!R.Range(0, 80, 1, TEXT("MOTFSM45 header")) || R.Read<uint32>(0, TEXT("version")) != 45 || R.Read<uint32>(4, TEXT("magic")) != 0x3273666d)
+	{
+		return R.Fail(TEXT("header"), 0, TEXT("expected DD2 MOTFSM2.45"));
+	}
+	const uint64 Tree = R.Read<uint64>(16, TEXT("BHVT offset"));
+	const uint64 Map = R.Read<uint64>(24, TEXT("transition map")), Data = R.Read<uint64>(32, TEXT("transition data"));
+	const uint64 Info = R.Read<uint64>(48, TEXT("tree info"));
+	const uint32 MapCount = R.Read<uint32>(56, TEXT("map count")), DataCount = R.Read<uint32>(60, TEXT("transition count"));
+	if (!R.Range(Tree, 156, 1, TEXT("BHVT header")) || !R.Range(Info, 1, 4, TEXT("tree size")) || !R.Range(Map, MapCount, 8, TEXT("transition map")) ||
+	    !R.Range(Data, DataCount, 40, TEXT("transition data")))
+	{
+		return false;
+	}
+	const uint64 TreeSize = R.Read<uint32>(Info, TEXT("tree size"));
+	if (Tree < 80 || R.Read<uint32>(Tree, TEXT("BHVT magic")) != 0x54564842 || !R.Range(Tree, TreeSize, 1, TEXT("BHVT data")) || TreeSize < 156)
+	{
+		return R.Fail(TEXT("BHVT"), Tree, TEXT("invalid tree header"));
+	}
+	const TCHAR* Names[] = {TEXT("node"),
+	    TEXT("action"),
+	    TEXT("selector"),
+	    TEXT("selectorCaller"),
+	    TEXT("conditions"),
+	    TEXT("transitionEvent"),
+	    TEXT("expressionTreeConditions"),
+	    TEXT("staticAction"),
+	    TEXT("staticSelectorCaller"),
+	    TEXT("staticConditions"),
+	    TEXT("staticTransitionEvent"),
+	    TEXT("staticExpressionTreeConditions"),
+	    TEXT("string"),
+	    TEXT("resourcePaths"),
+	    TEXT("userdataPaths"),
+	    TEXT("variable"),
+	    TEXT("baseVariable"),
+	    TEXT("referencePrefabGameObjects")};
+	uint64 Offsets[18];
+	auto Header = MakeShared<FJsonObject>();
+	for (int32 I = 0; I < 18; ++I)
+	{
+		const uint64 Relative = R.Read<uint64>(Tree + 12 + I * 8, TEXT("BHVT section offset"));
+		if (Relative < 156 || Relative >= TreeSize)
+		{
+			return R.Fail(TEXT("BHVT section"), Tree + 12 + I * 8, TEXT("section outside tree"));
+		}
+		Offsets[I] = Tree + Relative;
+		Header->SetNumberField(Names[I], double(Relative));
+	}
+	C.Parsed.Version = 45;
+	C.P = Offsets[0];
+	C.End = Offsets[1];
+	const uint32 NodeCount = C.Get<uint32>(TEXT("node count"));
+	if (!C.Range(C.P, NodeCount, 56, TEXT("node minimum size")))
+	{
+		return false;
+	}
+	const uint32 NameChars = R.Read<uint32>(Offsets[12], TEXT("name pool length"));
+	if (!R.Range(Offsets[12] + 4, NameChars, 2, TEXT("name pool")) || Offsets[12] + 4 + uint64(NameChars) * 2 > Offsets[13])
+	{
+		return R.Fail(TEXT("name pool"), Offsets[12], TEXT("invalid name pool length"));
+	}
+	TMap<uint64, int32> NodeIndexes;
+	for (uint32 I = 0; I < NodeCount && R.Ok(); ++I)
+	{
+		FREMotionFsmNode Node;
+		Node.Data = MakeShared<FJsonObject>();
+		auto& J = Node.Data;
+		J->SetNumberField(TEXT("index"), I);
+		J->SetNumberField(TEXT("offset"), double(C.P));
+		Node.ID = C.Get<uint64>(TEXT("node ID"));
+		const uint32 NameIndex = C.Get<uint32>(TEXT("node name index"));
+		Node.ParentID = C.Get<uint64>(TEXT("parent ID"));
+		if (NameIndex >= NameChars || NodeIndexes.Contains(Node.ID))
+		{
+			return R.Fail(TEXT("node"), C.P, TEXT("invalid name or duplicate identity"));
+		}
+		Node.Name = C.Text(Offsets[12] + 4 + uint64(NameIndex) * 2, Offsets[12] + 4 + uint64(NameChars) * 2);
+		J->SetArrayField(TEXT("id"), Identity(Node.ID));
+		J->SetArrayField(TEXT("parent"), Identity(Node.ParentID));
+		J->SetStringField(TEXT("name"), Node.Name);
+		FValues Children;
+		for (const auto& Row : C.Columns(3))
+		{
+			Children.Add(MakeShared<FJsonValueArray>(Numbers(Row)));
+			Node.Children.Add(uint64(Row[0]) | (uint64(Row[1]) << 32));
+		}
+		J->SetArrayField(TEXT("children"), Children);
+		J->SetNumberField(TEXT("selector"), C.Get<int32>(TEXT("selector index")));
+		J->SetArrayField(TEXT("selectorCallers"), Numbers(C.Counted()));
+		J->SetNumberField(TEXT("selectorCondition"), C.Get<uint32>(TEXT("selector condition")));
+		FValues Actions;
+		for (const auto& Row : C.Columns(2))
+		{
+			Actions.Add(MakeShared<FJsonValueArray>(Numbers(Row)));
+		}
+		J->SetArrayField(TEXT("actions"), Actions);
+		J->SetNumberField(TEXT("priority"), C.Get<int32>(TEXT("priority")));
+		const uint16 Attributes = C.Get<uint16>(TEXT("attributes"));
+		J->SetNumberField(TEXT("attributes"), Attributes);
+		J->SetNumberField(TEXT("workFlags"), C.Get<uint16>(TEXT("work flags")));
+		if (Attributes & 32)
+		{
+			J->SetNumberField(TEXT("nameHash"), C.Get<uint32>(TEXT("name hash")));
+			J->SetNumberField(TEXT("fullNameHash"), C.Get<uint32>(TEXT("full name hash")));
+			J->SetArrayField(TEXT("tags"), Numbers(C.Counted()));
+			J->SetBoolField(TEXT("branch"), C.Get<uint8>(TEXT("branch")) != 0);
+			J->SetBoolField(TEXT("end"), C.Get<uint8>(TEXT("end")) != 0);
+		}
+		J->SetArrayField(TEXT("states"), C.States(false));
+		J->SetArrayField(TEXT("transitions"), C.States(true));
+		FValues AllStates;
+		if (!(Attributes & 4))
+		{
+			for (const auto& Row : C.Columns(5))
+			{
+				AllStates.Add(MakeShared<FJsonValueArray>(Numbers(Row)));
+			}
+		}
+		J->SetArrayField(TEXT("allStates"), AllStates);
+		const int32 Reference = C.Get<int32>(TEXT("reference tree path"));
+		J->SetNumberField(TEXT("referenceTreeIndex"), Reference);
+		if ((Attributes & 4) && (Reference < 0 || !C.Resource(C.Text(Offsets[13] + 8 + uint64(Reference) * 2, Offsets[14]), Node.ReferenceTree)))
+		{
+			return R.Fail(TEXT("reference tree"), C.P - 4, TEXT("invalid reference tree path"));
+		}
+		J->SetStringField(TEXT("referenceTree"), Node.ReferenceTree);
+		NodeIndexes.Add(Node.ID, C.Parsed.Nodes.Num());
+		C.Parsed.Nodes.Add(MoveTemp(Node));
+	}
+	const auto ActionObjects = C.Counted(), StaticActionObjects = C.Counted();
+	if (!R.Ok())
+	{
+		return false;
+	}
+	auto Metadata = MakeShared<FJsonObject>();
+	Metadata->SetNumberField(TEXT("version"), 45);
+	Metadata->SetObjectField(TEXT("bhvtHeader"), Header);
+	Metadata->SetNumberField(TEXT("bhvtExtra08"), R.Read<uint32>(Tree + 8, TEXT("BHVT extra word")));
+	Metadata->SetNumberField(TEXT("headerExtra44"), R.Read<uint32>(68, TEXT("header extra word")));
+	Metadata->SetArrayField(TEXT("actionObjectTable"), Numbers(ActionObjects));
+	Metadata->SetArrayField(TEXT("staticActionObjectTable"), Numbers(StaticActionObjects));
+	auto Sections = MakeShared<FJsonObject>();
+	for (int32 I = 1; I < 12; ++I)
+	{
+		uint64 Limit = Tree + TreeSize;
+		for (uint64 Offset : Offsets)
+		{
+			if (Offset > Offsets[I])
+			{
+				Limit = FMath::Min(Limit, Offset);
+			}
+		}
+		const auto Section = C.Rsz(Offsets[I], Limit, Schema);
+		if (!Section)
+		{
+			return false;
+		}
+		Sections->SetObjectField(Names[I], Section);
+	}
+	Metadata->SetObjectField(TEXT("sections"), Sections);
+	// Preserve unimplemented variable/expression storage without pretending to evaluate it.
+	// All boundaries come from the already validated BHVT offset table.
+	auto RawSections = MakeShared<FJsonObject>();
+	for (int32 I : {14, 15, 16, 17})
+	{
+		uint64 Limit = Tree + TreeSize;
+		for (uint64 Offset : Offsets)
+		{
+			if (Offset > Offsets[I])
+			{
+				Limit = FMath::Min(Limit, Offset);
+			}
+		}
+		FString Hex;
+		Hex.Reserve(int32((Limit - Offsets[I]) * 2));
+		for (uint64 Offset = Offsets[I]; Offset < Limit; ++Offset)
+		{
+			Hex += FString::Printf(TEXT("%02x"), R.Read<uint8>(Offset, TEXT("uninterpreted BHVT section")));
+		}
+		auto Raw = MakeShared<FJsonObject>();
+		Raw->SetNumberField(TEXT("offset"), double(Offsets[I]));
+		Raw->SetNumberField(TEXT("size"), double(Limit - Offsets[I]));
+		Raw->SetStringField(TEXT("encoding"), TEXT("hex"));
+		Raw->SetStringField(TEXT("data"), Hex);
+		Raw->SetBoolField(TEXT("evaluated"), false);
+		RawSections->SetObjectField(Names[I], Raw);
+	}
+	Metadata->SetObjectField(TEXT("uninterpretedSections"), RawSections);
+	// Paths are length-delimited pools; an empty pool consists only of its zero count.
+	C.End = Offsets[14];
+	C.P = Offsets[13];
+	const uint32 ResourceCount = C.Get<uint32>(TEXT("resource count"));
+	if (ResourceCount)
+	{
+		const uint32 Characters = C.Get<uint32>(TEXT("resource pool length"));
+		if (!C.Range(C.P, Characters, 2, TEXT("resource pool")) || !C.Range(C.P, ResourceCount, 2, TEXT("resource strings")))
+		{
+			return false;
+		}
+		const uint64 Limit = C.P + uint64(Characters) * 2;
+		for (uint32 I = 0; I < ResourceCount && R.Ok(); ++I)
+		{
+			const FString Raw = C.Text(C.P, Limit);
+			FString Path;
+			if (!C.Resource(Raw, Path))
+			{
+				return false;
+			}
+			C.P += uint64(Raw.Len() + 1) * 2;
+		}
+	}
+	TMap<uint32, int32> MapIndexes;
+	FValues Maps, TransitionData;
+	for (uint32 I = 0; I < MapCount; ++I)
+	{
+		const uint32 ID = R.Read<uint32>(Map + I * 8, TEXT("transition ID")), Index = R.Read<uint32>(Map + I * 8 + 4, TEXT("transition index"));
+		if (Index >= DataCount || MapIndexes.Contains(ID))
+		{
+			return R.Fail(TEXT("transition map"), Map + I * 8, TEXT("invalid index or duplicate ID"));
+		}
+		MapIndexes.Add(ID, Index);
+		Maps.Add(MakeShared<FJsonValueArray>(Numbers({ID, Index})));
+	}
+	C.End = Bytes.Num();
+	C.P = Data;
+	for (uint32 I = 0; I < DataCount; ++I)
+	{
+		// Forty-byte records are verified. DD2 semantic field positions are not inferred from other games.
+		TransitionData.Add(MakeShared<FJsonValueArray>(Numbers(C.Words(10))));
+	}
+	Metadata->SetArrayField(TEXT("transitionMap"), Maps);
+	Metadata->SetArrayField(TEXT("transitionDataWords"), TransitionData);
+	Metadata->SetNumberField(TEXT("startTransitionDataIndex"), R.Read<uint32>(64, TEXT("start transition index")));
+	struct FActionReference
+	{
+		FString Section;
+		int32 ObjectIndex, InstanceIndex;
+	};
+	TMap<uint32, TArray<FActionReference>> ActionIndexes;
+	for (const TCHAR* SectionName : {TEXT("action"), TEXT("staticAction")})
+	{
+		const auto ActionSection = Sections->GetObjectField(SectionName);
+		const auto& Objects = ActionSection->GetArrayField(TEXT("objects"));
+		const auto& Instances = ActionSection->GetArrayField(TEXT("instances"));
+		for (int32 I = 0; I < Objects.Num(); ++I)
+		{
+			const int32 InstanceIndex = int32(Objects[I]->AsNumber());
+			const auto Fields = Instances[InstanceIndex]->AsObject()->GetObjectField(TEXT("fields"));
+			double ID;
+			if (!Fields->TryGetNumberField(TEXT("ID"), ID))
+			{
+				return R.Fail(TEXT("action ID"), Offsets[1], TEXT("action object has no serialized ID"));
+			}
+			ActionIndexes.FindOrAdd(uint32(ID)).Add({SectionName, I, InstanceIndex});
+		}
+	}
+	TMap<uint32, int32> ActionUses;
+	auto CheckReference = [&](uint32 Reference, const TCHAR* Dynamic, const TCHAR* Static) -> bool
+	{
+		const uint16 Index = uint16(Reference);
+		if (Index == MAX_uint16)
+		{
+			return true;
+		}
+		const uint8 Kind = uint8(Reference >> 24);
+		if ((Kind != 0 && Kind != 64) || Index >= Sections->GetObjectField(Kind == 64 ? Static : Dynamic)->GetArrayField(TEXT("objects")).Num())
+		{
+			return R.Fail(TEXT("BHVT object reference"), Offsets[0], TEXT("invalid object index or section kind"));
+		}
+		return true;
+	};
+	FValues NodeValues;
+	for (auto& Node : C.Parsed.Nodes)
+	{
+		TArray<FString> Parts;
+		TSet<uint64> Seen;
+		const FREMotionFsmNode* Ancestor = &Node;
+		while (Ancestor)
+		{
+			if (Seen.Contains(Ancestor->ID))
+			{
+				return R.Fail(TEXT("node hierarchy"), Offsets[0], TEXT("parent cycle"));
+			}
+			Seen.Add(Ancestor->ID);
+			Parts.Insert(Ancestor->Name, 0);
+			if (uint32(Ancestor->ParentID) == MAX_uint32)
+			{
+				break;
+			}
+			const int32* Parent = NodeIndexes.Find(Ancestor->ParentID);
+			if (!Parent)
+			{
+				return R.Fail(TEXT("node parent"), Offsets[0], TEXT("missing parent identity"));
+			}
+			Ancestor = &C.Parsed.Nodes[*Parent];
+		}
+		Node.Path = FString::Join(Parts, TEXT("/"));
+		Node.Data->SetStringField(TEXT("path"), Node.Path);
+		const int32 Selector = Node.Data->GetIntegerField(TEXT("selector"));
+		if (Selector < -1 || Selector >= Sections->GetObjectField(TEXT("selector"))->GetArrayField(TEXT("objects")).Num() ||
+		    !CheckReference(uint32(Node.Data->GetNumberField(TEXT("selectorCondition"))), TEXT("conditions"), TEXT("staticConditions")))
+		{
+			return R.Fail(TEXT("selector"), Offsets[0], TEXT("invalid selector or selector condition"));
+		}
+		for (const auto& Caller : Node.Data->GetArrayField(TEXT("selectorCallers")))
+		{
+			if (!CheckReference(uint32(Caller->AsNumber()), TEXT("selectorCaller"), TEXT("staticSelectorCaller")))
+			{
+				return false;
+			}
+		}
+		for (const auto& Child : Node.Data->GetArrayField(TEXT("children")))
+		{
+			if (!CheckReference(uint32(Child->AsArray()[2]->AsNumber()), TEXT("conditions"), TEXT("staticConditions")))
+			{
+				return false;
+			}
+		}
+		for (const bool bEntry : {false, true})
+		{
+			for (const auto& StateValue : Node.Data->GetArrayField(bEntry ? TEXT("transitions") : TEXT("states")))
+			{
+				const auto State = StateValue->AsObject();
+				const auto& Target = State->GetArrayField(bEntry ? TEXT("start") : TEXT("target"));
+				const uint64 TargetID = uint64(uint32(Target[0]->AsNumber())) | (uint64(uint32(Target[1]->AsNumber())) << 32);
+				if (!(bEntry && uint32(TargetID) == MAX_uint32) && (!NodeIndexes.Contains(TargetID) || (bEntry && !Node.Children.Contains(TargetID))))
+				{
+					return R.Fail(TEXT("state target"), Offsets[0], TEXT("target node missing or entry is not a child"));
+				}
+				if (!CheckReference(uint32(State->GetNumberField(TEXT("condition"))), TEXT("conditions"), TEXT("staticConditions")))
+				{
+					return false;
+				}
+				for (const auto& Event : State->GetArrayField(TEXT("events")))
+				{
+					if (!CheckReference(uint32(Event->AsNumber()), TEXT("transitionEvent"), TEXT("staticTransitionEvent")))
+					{
+						return false;
+					}
+				}
+				if (!bEntry)
+				{
+					const uint32 MapID = uint32(State->GetNumberField(TEXT("mapId")));
+					if (MapID != 0 && !MapIndexes.Contains(MapID))
+					{
+						return R.Fail(TEXT("state transition map"), Offsets[0], TEXT("unknown transition map ID"));
+					}
+				}
+			}
+		}
+		for (const auto& StateValue : Node.Data->GetArrayField(TEXT("allStates")))
+		{
+			const auto& State = StateValue->AsArray();
+			const uint64 Target = uint64(uint32(State[0]->AsNumber())) | (uint64(uint32(State[3]->AsNumber())) << 32);
+			const uint32 MapID = uint32(State[2]->AsNumber());
+			if (!NodeIndexes.Contains(Target) || (MapID != 0 && !MapIndexes.Contains(MapID)) || !CheckReference(uint32(State[1]->AsNumber()), TEXT("conditions"), TEXT("staticConditions")))
+			{
+				return R.Fail(TEXT("all-state transition"), Offsets[0], TEXT("invalid node, map or condition reference"));
+			}
+		}
+		for (uint64 ChildID : Node.Children)
+		{
+			const int32* Child = NodeIndexes.Find(ChildID);
+			if (!Child || C.Parsed.Nodes[*Child].ParentID != Node.ID)
+			{
+				return R.Fail(TEXT("child reference"), Offsets[0], TEXT("missing child or inconsistent parent"));
+			}
+		}
+		FValues BoundActions, BoundReferences;
+		for (const auto& Action : Node.Data->GetArrayField(TEXT("actions")))
+		{
+			const uint32 ID = uint32(Action->AsArray()[0]->AsNumber());
+			const auto* Candidates = ActionIndexes.Find(ID);
+			const int32 Occurrence = ActionUses.FindOrAdd(ID)++;
+			if (!Candidates || !Candidates->IsValidIndex(Occurrence))
+			{
+				return R.Fail(TEXT("action reference"), Offsets[0], TEXT("no matching serialized action object"));
+			}
+			const FActionReference& Bound = (*Candidates)[Occurrence];
+			BoundActions.Add(MakeShared<FJsonValueNumber>(Bound.Section == TEXT("action") ? Bound.ObjectIndex : INDEX_NONE));
+			auto Reference = MakeShared<FJsonObject>();
+			Reference->SetStringField(TEXT("section"), Bound.Section);
+			Reference->SetNumberField(TEXT("objectIndex"), Bound.ObjectIndex);
+			Reference->SetNumberField(TEXT("instanceIndex"), Bound.InstanceIndex);
+			BoundReferences.Add(MakeShared<FJsonValueObject>(Reference));
+		}
+		Node.Data->SetArrayField(TEXT("actionObjectIndexes"), BoundActions);
+		Node.Data->SetArrayField(TEXT("actionReferences"), BoundReferences);
+		NodeValues.Add(MakeShared<FJsonValueObject>(Node.Data));
+	}
+	Metadata->SetArrayField(TEXT("nodes"), NodeValues);
+	C.Parsed.Metadata = Metadata;
+	if (!R.Ok())
+	{
+		return false;
+	}
+	Out = MoveTemp(C.Parsed);
+	return true;
+}
