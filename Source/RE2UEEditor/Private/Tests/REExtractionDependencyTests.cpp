@@ -207,6 +207,58 @@ bool FREExtractionMotbankTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREExtractionMotfsmTest, "RE2UE.Pak.DependencyMotfsm", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREExtractionMotfsmTest::RunTest(const FString&)
+{
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/DependencyMotfsm") / FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	const FString SourceRoot = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT"));
+	const FString Main = TEXT("natives/stm/appsystem/ch/ch000/motionfsm/ch000000.motfsm2.45");
+	const FString Upper = TEXT("natives/stm/appsystem/ch/ch000/motionfsm/ch000000_upperbody.motfsm2.45");
+	const FString Bank = TEXT("natives/stm/appsystem/ch/common/human/motionbank/humancommon.motbank.4");
+	const FString Motion = TEXT("natives/stm/animation/test.motlist.1057");
+	TArray<uint8> MainBytes, UpperBytes;
+	if (!TestTrue(TEXT("Read actual main FSM"), FFileHelper::LoadFileToArray(MainBytes, *(SourceRoot / Main))) ||
+	    !TestTrue(TEXT("Read actual upper-body FSM"), FFileHelper::LoadFileToArray(UpperBytes, *(SourceRoot / Upper))))
+	{
+		return false;
+	}
+	const TMap<FString, TArray<uint8>> Resources{{Main, MainBytes},
+	    {Upper, UpperBytes},
+	    {Bank, REMotbankTest::Bank({TEXT("animation/test.motlist"), TEXT("animation/missing.motlist")})},
+	    {Motion, {1}},
+	    {TEXT("natives/stm/unrelated.motfsm2.45"), MainBytes},
+	    {TEXT("natives/stm/broken.motfsm2.45"), {0}}};
+	FREAssetLibrary Library;
+	Library.Id = Library.Game = TEXT("DD2");
+	Library.Versions = {{TEXT("MOTFSM2_VERSION"), TEXT("45")}, {TEXT("MOTBANK_VERSION"), TEXT("4")}, {TEXT("MOTLIST_VERSION"), TEXT("1057")}};
+	FString Error;
+	FREPakSet Archives;
+	FREPakExtractPlan Plan;
+	FREPakWorkState State;
+	FREExtractionDependencyReport Report;
+	if (!TestTrue(TEXT("Save FSM dependency PAK"), SaveDependencyPak(Root / TEXT("fixture.pak"), Resources)) ||
+	    !TestTrue(TEXT("Open FSM dependency PAK"), Archives.Open({Root / TEXT("fixture.pak")}, Error)) || !TestTrue(TEXT("Plan main FSM only"), Archives.MakePlan({Main}, Plan, Error)))
+	{
+		return false;
+	}
+	FRESourceBinding Binding;
+	Binding.Game = TEXT("DD2");
+	Binding.Platform = TEXT("stm");
+	Binding.Root = Root / TEXT("Extracted");
+	TestTrue(TEXT("Expand ch00 profile dependencies"), RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
+	TestTrue(TEXT("Main graph includes profile upper-body graph"), HasDependency(Plan, Upper));
+	TestTrue(TEXT("Main graph includes profile human motion bank"), HasDependency(Plan, Bank));
+	TestTrue(TEXT("Discovered bank expands into MOTLIST dependencies"), HasDependency(Plan, Motion));
+	TestTrue(TEXT("Missing nested bank reference remains explicit"), Plan.MissingPaths.Contains(TEXT("natives/stm/animation/missing.motlist.1057")));
+	TestTrue(TEXT("Plan unrelated graph"), Archives.MakePlan({TEXT("natives/stm/unrelated.motfsm2.45")}, Plan, Error));
+	TestTrue(TEXT("Expand unrelated graph"), RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
+	TestFalse(TEXT("Profile dependencies are not applied to arbitrary graph paths"), HasDependency(Plan, Bank));
+	TestTrue(TEXT("Plan malformed graph"), Archives.MakePlan({TEXT("natives/stm/broken.motfsm2.45")}, Plan, Error));
+	TestTrue(TEXT("Malformed graph remains an explicit per-file issue"), RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
+	TestTrue(TEXT("Malformed graph is diagnosed"), Plan.Issues.ContainsByPredicate([](const FREPakIssue& Issue) { return Issue.ResourcePath == TEXT("natives/stm/broken.motfsm2.45"); }));
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREExtractionMeshOnlyTest, "RE2UE.Pak.DependencyMeshOnly", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREExtractionMeshOnlyTest::RunTest(const FString&)
 {

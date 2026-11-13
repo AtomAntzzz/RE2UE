@@ -14,6 +14,7 @@ class RE2UEEDITOR_API URE2UESubsystem : public UEditorSubsystem
 
 public:
 	URE2UESubsystem();
+	URE2UESubsystem(FVTableHelper& Helper);
 	virtual ~URE2UESubsystem() override;
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void Deinitialize() override;

@@ -2,6 +2,7 @@
 #include "REMaterialSurface.h"
 #include "REMaterialResolver.h"
 #include "REScenePreparation.h"
+#include "RELocomotionPreparation.h"
 #include "Import/RETextureDecoder.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -60,7 +61,7 @@ FREPreparedAsset RE2UE::Prepare(
 		    !bOptionalDependency);
 	};
 	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && Entry.Type != TEXT("motlist") && Entry.Type != TEXT("motbank") && Entry.Type != TEXT("chain") &&
-	    Entry.Type != TEXT("chain2") && Entry.Type != TEXT("scn"))
+	    Entry.Type != TEXT("chain2") && Entry.Type != TEXT("scn") && Entry.Type != TEXT("motfsm2"))
 	{
 		Block(TEXT("UnsupportedType"), Entry.Path, NSLOCTEXT("RE2UE", "ThisResourceTypeIsNotSupportedInTheFirst", "This resource type is not supported in the first pass").ToString());
 		Out.Result.Check = ERECheckState::Unsupported;
@@ -136,6 +137,72 @@ FREPreparedAsset RE2UE::Prepare(
 	}
 	Out.Result.Source = ERESourceState::Available;
 	Out.Result.Check = ERECheckState::Passed;
+	if (Entry.Type == TEXT("motfsm2"))
+	{
+		if (!ReadMotfsm(Bytes, Out.Source, Out.MotionFsm, Error))
+		{
+			Block(TEXT("InvalidMotfsm"), Out.Source, Error);
+			return Out;
+		}
+		TSet<FString> References(Out.MotionFsm.ResourcePaths);
+		for (const auto& Node : Out.MotionFsm.Nodes)
+		{
+			if (!Node.ReferenceTree.IsEmpty())
+			{
+				References.Add(Node.ReferenceTree);
+			}
+		}
+		for (const FString& Reference : References)
+		{
+			FREAssetEntry DependencyEntry;
+			DependencyEntry.Path = Reference;
+			DependencyEntry.Type = FPaths::GetExtension(Reference);
+			FString DependencySource;
+			FREDependencyInfo Dependency;
+			Dependency.Path = Reference;
+			Dependency.bRequired = false; // The source graph remains inspectable.
+			Dependency.bChecked = true;
+			if (Library.SourcePath(DependencyEntry, Binding.Root, Binding.Platform, DependencySource, Error))
+			{
+				Dependency.Path = DependencySource;
+				const FREFileStamp Stamp{DependencySource, IFileManager::Get().FileSize(*DependencySource), IFileManager::Get().GetTimeStamp(*DependencySource)};
+				Out.Files.Add(Stamp);
+				Dependency.bAvailable = Stamp.Size >= 0;
+			}
+			Dependency.Reason = Dependency.bAvailable ? TEXT("Source reference found") : TEXT("Source reference missing or its version is undeclared");
+			Out.Result.Dependencies.Add(Dependency);
+			if (!Dependency.bAvailable)
+			{
+				Issue(Out.Result,
+				    TEXT("MotionFsmReferenceMissing"),
+				    TEXT("Validate"),
+				    Dependency.Path,
+				    Dependency.Reason,
+				    NSLOCTEXT("RE2UE", "ExtractFsmReferences", "Extract referenced resources before reproducing the corresponding source behavior.").ToString(),
+				    false);
+			}
+		}
+		if (IsCh00Locomotion(Out.LogicalPath))
+		{
+			PrepareLocomotion(Out, Library, Binding);
+		}
+		if (Out.Result.Outcome == EREItemOutcome::Failed)
+		{
+			return Out;
+		}
+		Issue(Out.Result,
+		    TEXT("MotionFsmGameLogic"),
+		    TEXT("Animation"),
+		    Out.Source,
+		    NSLOCTEXT("RE2UE",
+		        "MotionFsmGameLogic",
+		        "Source nodes and conditions are preserved. Game action code and MTRE behavior are not executed. The ch00 profile generates an editable UE approximation, including ground movement, weapon stance and jumping.")
+		        .ToString(),
+		    NSLOCTEXT("RE2UE", "ReviewMotionFsm", "Review the source data and tune the generated animation blueprint for your character.").ToString(),
+		    false);
+		Out.Result.Outcome = EREItemOutcome::Validated;
+		return Out;
+	}
 	if (Entry.Type == TEXT("scn"))
 	{
 		if (!ReadScene(Bytes, Out.Source, Out.Scene, Error))

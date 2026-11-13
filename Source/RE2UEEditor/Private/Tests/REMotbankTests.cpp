@@ -53,7 +53,7 @@ bool FREMotbankReaderTest::RunTest(const FString&)
 	TestEqual(TEXT("Preserve attributes"), Parsed.Entries[1].Attributes, uint64(1));
 	TestTrue(TEXT("Empty bank is structurally valid"), RE2UE::ReadMotbank(Bank({}), TEXT("empty"), Parsed, Error));
 	TestFalse(TEXT("Truncated header"), RE2UE::ReadMotbank(MakeArrayView(Bytes).Left(43), TEXT("short"), Parsed, Error));
-	Put<uint64>(Bytes, 16, MAX_uint64);
+	REMotbankTest::Put<uint64>(Bytes, 16, MAX_uint64);
 	TestFalse(TEXT("Out of bounds table"), RE2UE::ReadMotbank(Bytes, TEXT("table"), Parsed, Error));
 	Bytes = Bank({TEXT("../escape.motlist")});
 	TestFalse(TEXT("Reject escaping path before dependency reads"), RE2UE::ReadMotbank(Bytes, TEXT("unsafe"), Parsed, Error));
@@ -61,7 +61,7 @@ bool FREMotbankReaderTest::RunTest(const FString&)
 	Bytes.Pop();
 	TestFalse(TEXT("Unterminated UTF16"), RE2UE::ReadMotbank(Bytes, TEXT("string"), Parsed, Error));
 	Bytes = Bank({});
-	Put<uint32>(Bytes, 0, 3);
+	REMotbankTest::Put<uint32>(Bytes, 0, 3);
 	TestFalse(TEXT("Other versions are not silently accepted"), RE2UE::ReadMotbank(Bytes, TEXT("version"), Parsed, Error));
 	return true;
 }

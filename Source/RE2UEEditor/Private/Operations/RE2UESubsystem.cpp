@@ -15,6 +15,7 @@
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/SkeletalMesh.h"
+#include "Engine/Blueprint.h"
 #include "Engine/Texture2D.h"
 #include "Materials/MaterialInstanceConstant.h"
 #include "Engine/StaticMeshActor.h"
@@ -88,6 +89,7 @@ struct FRE2UEService
 };
 
 URE2UESubsystem::URE2UESubsystem() = default;
+URE2UESubsystem::URE2UESubsystem(FVTableHelper& Helper) : Super(Helper) {}
 URE2UESubsystem::~URE2UESubsystem() = default;
 
 void URE2UESubsystem::Initialize(FSubsystemCollectionBase& C)
@@ -853,7 +855,7 @@ bool URE2UESubsystem::Tick(float)
 	auto& Prepared = Job->Prepared[Job->Next];
 	FREItemResult Result = Prepared.Result;
 	const bool bMultipleOutputs =
-	    Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
+	    Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
 	TSet<FString> KeptTargets;
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Validated)
 	{
@@ -861,7 +863,10 @@ bool URE2UESubsystem::Tick(float)
 		{
 			for (const auto& Target : RE2UE::Targets(Prepared, Job->Request))
 			{
-				if (RE2UE::ExistingAsset(Target.Package)) KeptTargets.Add(Target.Package);
+				if (RE2UE::ExistingAsset(Target.Package))
+				{
+					KeptTargets.Add(Target.Package);
+				}
 			}
 		}
 		RE2UE::ImportPrepared(Prepared, Job->Request, Job->CompletedDependencies, Result);
@@ -893,10 +898,16 @@ bool URE2UESubsystem::Tick(float)
 			Paths.AddUnique(Target);
 			// Keeping an old output does not verify its contents or repair an earlier
 			// failed Override. Preserve its provenance and NeedsRecheck flag.
-			if (KeptTargets.Contains(Target)) continue;
+			if (KeptTargets.Contains(Target))
+			{
+				continue;
+			}
 			FREItemResult Recorded = Result;
 			Recorded.MainAsset = Target;
-			if (bMultipleOutputs) Recorded.Assets = {Target};
+			if (bMultipleOutputs)
+			{
+				Recorded.Assets = {Target};
+			}
 			FString ResultJson;
 			FJsonObjectConverter::UStructToJsonObjectString(Recorded, ResultJson, 0, 0, 0, nullptr, false);
 			GConfig->SetString(*Target, TEXT("Result"), *ResultJson, MappingConfig());
@@ -921,13 +932,17 @@ bool URE2UESubsystem::Tick(float)
 		if (Job->Request.bReplaceExisting)
 		{
 			for (const auto& Target : RE2UE::Targets(Prepared, Job->Request))
+			{
 				GConfig->SetBool(*Target.Package, TEXT("NeedsRecheck"), true, MappingConfig());
+			}
 		}
 		// Repairing a missing dependency may touch a kept graph even with Override off.
 		for (const auto& Issue : Result.Issues)
 		{
 			if (Issue.Code == TEXT("ModifiedNotRolledBack"))
+			{
 				GConfig->SetBool(*FPackageName::ObjectPathToPackageName(Issue.Path), TEXT("NeedsRecheck"), true, MappingConfig());
+			}
 		}
 	}
 	if (Job->bImport && Job->Request.bPlace && Prepared.Type != TEXT("scn") && (Result.Outcome == EREItemOutcome::Imported || Result.Outcome == EREItemOutcome::Skipped))
@@ -958,6 +973,14 @@ bool URE2UESubsystem::Tick(float)
 					Actor->GetSkeletalMeshComponent()->SetSkeletalMeshAsset(SkinnedMesh);
 					Actor->SetActorLabel(SkinnedMesh->GetName());
 					Result.PlacementResult = NSLOCTEXT("RE2UE", "SkeletalMeshPlaced", "Skeletal mesh placed").ToString();
+				}
+			}
+			else if (auto* Blueprint = Cast<UBlueprint>(Asset); Blueprint && Blueprint->GeneratedClass && Blueprint->GeneratedClass->IsChildOf(AActor::StaticClass()))
+			{
+				if (AActor* Actor = GEditor->AddActor(Job->Level.Get(), Blueprint->GeneratedClass, Job->Request.Placement))
+				{
+					Actor->SetActorLabel(Blueprint->GetName());
+					Result.PlacementResult = NSLOCTEXT("RE2UE", "LocomotionCharacterPlaced", "Locomotion character placed").ToString();
 				}
 			}
 			if (Result.PlacementResult.IsEmpty())

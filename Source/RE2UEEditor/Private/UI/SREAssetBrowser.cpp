@@ -1054,28 +1054,58 @@ bool SREAssetBrowser::IsAssetItemSelected(const TSharedPtr<FREAssetEntry>& Item)
 
 void SREAssetBrowser::ClearAssetSelection()
 {
-	if (Tiles.IsValid()) Tiles->ClearSelection();
-	if (AssetListView.IsValid()) AssetListView->ClearSelection();
-	if (AssetColumnView.IsValid()) AssetColumnView->ClearSelection();
+	if (Tiles.IsValid())
+	{
+		Tiles->ClearSelection();
+	}
+	if (AssetListView.IsValid())
+	{
+		AssetListView->ClearSelection();
+	}
+	if (AssetColumnView.IsValid())
+	{
+		AssetColumnView->ClearSelection();
+	}
 }
 
 void SREAssetBrowser::SetAssetItemSelection(TSharedPtr<FREAssetEntry> Item, bool bSelected)
 {
-	if (Tiles.IsValid()) Tiles->SetItemSelection(Item, bSelected);
-	if (AssetListView.IsValid()) AssetListView->SetItemSelection(Item, bSelected);
-	if (AssetColumnView.IsValid()) AssetColumnView->SetItemSelection(Item, bSelected);
+	if (Tiles.IsValid())
+	{
+		Tiles->SetItemSelection(Item, bSelected);
+	}
+	if (AssetListView.IsValid())
+	{
+		AssetListView->SetItemSelection(Item, bSelected);
+	}
+	if (AssetColumnView.IsValid())
+	{
+		AssetColumnView->SetItemSelection(Item, bSelected);
+	}
 }
 
 void SREAssetBrowser::RebuildAssetList()
 {
-	if (Tiles.IsValid()) Tiles->RebuildList();
-	if (AssetListView.IsValid()) AssetListView->RequestListRefresh();
-	if (AssetColumnView.IsValid()) AssetColumnView->RequestListRefresh();
+	if (Tiles.IsValid())
+	{
+		Tiles->RebuildList();
+	}
+	if (AssetListView.IsValid())
+	{
+		AssetListView->RequestListRefresh();
+	}
+	if (AssetColumnView.IsValid())
+	{
+		AssetColumnView->RequestListRefresh();
+	}
 }
 
 void SREAssetBrowser::SetViewType(EREAssetViewType NewType)
 {
-	if (ViewType == NewType) return;
+	if (ViewType == NewType)
+	{
+		return;
+	}
 	const TArray<TSharedPtr<FREAssetEntry>> Selected = GetSelectedAssets();
 	ViewType = NewType;
 	if (AssetViewSwitcher.IsValid())
@@ -1093,78 +1123,79 @@ void SREAssetBrowser::SetViewType(EREAssetViewType NewType)
 
 TSharedRef<SWidget> SREAssetBrowser::MakeColumnView()
 {
-	return SNew(SVerticalBox)
-		+ SVerticalBox::Slot().AutoHeight()
-		[
-			SNew(SHeaderRow)
-			+ SHeaderRow::Column(TEXT("Name")).DefaultLabel(NSLOCTEXT("RE2UE", "ColumnName", "Name")).FillWidth(3.f)
-			+ SHeaderRow::Column(TEXT("Type")).DefaultLabel(NSLOCTEXT("RE2UE", "ColumnType", "Type")).FillWidth(1.f)
-			+ SHeaderRow::Column(TEXT("Path")).DefaultLabel(NSLOCTEXT("RE2UE", "ColumnPath", "Path")).FillWidth(3.f)
-		]
-		+ SVerticalBox::Slot().FillHeight(1)
-		[
-			SAssignNew(AssetColumnView, SListView<TSharedPtr<FREAssetEntry>>)
-			.ListItemsSource(&Visible)
-			.SelectionMode(ESelectionMode::Multi)
-			.OnGenerateRow(this, &SREAssetBrowser::MakeColumnRow)
-			.OnMouseButtonDoubleClick_Lambda([this](auto Item) { if (Item->Type == TEXT("folder")) Navigate(Item->Path); })
-			.OnContextMenuOpening(this, &SREAssetBrowser::SelectionMenu)
-		];
+	return SNew(SVerticalBox) +
+	       SVerticalBox::Slot().AutoHeight()[SNew(SHeaderRow) + SHeaderRow::Column(TEXT("Name")).DefaultLabel(NSLOCTEXT("RE2UE", "ColumnName", "Name")).FillWidth(3.f) +
+	                                         SHeaderRow::Column(TEXT("Type")).DefaultLabel(NSLOCTEXT("RE2UE", "ColumnType", "Type")).FillWidth(1.f) +
+	                                         SHeaderRow::Column(TEXT("Path")).DefaultLabel(NSLOCTEXT("RE2UE", "ColumnPath", "Path")).FillWidth(3.f)] +
+	       SVerticalBox::Slot().FillHeight(1)[SAssignNew(AssetColumnView, SListView<TSharedPtr<FREAssetEntry>>)
+	               .ListItemsSource(&Visible)
+	               .SelectionMode(ESelectionMode::Multi)
+	               .OnGenerateRow(this, &SREAssetBrowser::MakeColumnRow)
+	               .OnMouseButtonDoubleClick_Lambda([this](auto Item)
+	{
+		if (Item->Type == TEXT("folder"))
+		{
+			Navigate(Item->Path);
+		}
+	}).OnContextMenuOpening(this, &SREAssetBrowser::SelectionMenu)];
 }
 
 TSharedRef<ITableRow> SREAssetBrowser::MakeListRow(TSharedPtr<FREAssetEntry> Item, const TSharedRef<STableViewBase>& Owner)
 {
 	const bool bFolder = Item->Type == TEXT("folder");
 	auto Thumbnail = bFolder ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
-	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder ? TEXT("ContentBrowser.ListViewFolderIcon") :
-	    Item->Type == TEXT("mesh") ? TEXT("ClassIcon.StaticMesh") :
-	    Item->Type == TEXT("scn") ? TEXT("ClassIcon.World") :
-	    (Item->Type == TEXT("chain") || Item->Type == TEXT("chain2")) ? TEXT("ClassIcon.PhysicsAsset") :
-	    (Item->Type == TEXT("motlist") || Item->Type == TEXT("motbank")) ? TEXT("ClassIcon.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
-	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner)
-		.Padding(FMargin(2.f))
-		.OnDragDetected(this, &SREAssetBrowser::BeginDrag);
-	Row->SetContent(SNew(SHorizontalBox)
-		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(4.f, 0.f)
-		[
-			SNew(SBox).WidthOverride(20.f).HeightOverride(20.f)
-			[
-				SNew(SImage).Image_Lambda([Thumbnail, Icon] { return Thumbnail->Brush ? Thumbnail->Brush.Get() : Icon; })
-			]
-		]
-		+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)
-		[
-			SNew(STextBlock).Text(FText::FromString(Item->DisplayName)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
-		]
-		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8.f, 0.f)
-		[
-			SNew(STextBlock).Text(FText::FromString(Item->Type.ToUpper())).ColorAndOpacity(FSlateColor::UseSubduedForeground())
-		]);
-	if (bFolder) Row->SetToolTipText(FText::FromString(Item->Path));
-	else Row->SetToolTip(SNew(SREAssetToolTip).Browser(SharedThis(this)).Key(Item->Key));
+	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder                                                            ? TEXT("ContentBrowser.ListViewFolderIcon")
+	                                              : Item->Type == TEXT("mesh")                                       ? TEXT("ClassIcon.StaticMesh")
+	                                              : Item->Type == TEXT("scn")                                        ? TEXT("ClassIcon.World")
+	                                              : (Item->Type == TEXT("chain") || Item->Type == TEXT("chain2"))    ? TEXT("ClassIcon.PhysicsAsset")
+	                                              : Item->Type == TEXT("motfsm2")                                    ? TEXT("ClassIcon.AnimBlueprint")
+	                                              : (Item->Type == TEXT("motlist") || Item->Type == TEXT("motbank")) ? TEXT("ClassIcon.AnimSequence")
+	                                                                                                                 : TEXT("ContentBrowser.ColumnViewAssetIcon"));
+	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner).Padding(FMargin(2.f)).OnDragDetected(this, &SREAssetBrowser::BeginDrag);
+	Row->SetContent(
+	    SNew(SHorizontalBox) +
+	    SHorizontalBox::Slot()
+	        .AutoWidth()
+	        .VAlign(VAlign_Center)
+	        .Padding(4.f, 0.f)[SNew(SBox).WidthOverride(20.f).HeightOverride(20.f)[SNew(SImage).Image_Lambda([Thumbnail, Icon] { return Thumbnail->Brush ? Thumbnail->Brush.Get() : Icon; })]] +
+	    SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)[SNew(STextBlock).Text(FText::FromString(Item->DisplayName)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)] +
+	    SHorizontalBox::Slot()
+	        .AutoWidth()
+	        .VAlign(VAlign_Center)
+	        .Padding(8.f, 0.f)[SNew(STextBlock).Text(FText::FromString(Item->Type.ToUpper())).ColorAndOpacity(FSlateColor::UseSubduedForeground())]);
+	if (bFolder)
+	{
+		Row->SetToolTipText(FText::FromString(Item->Path));
+	}
+	else
+	{
+		Row->SetToolTip(SNew(SREAssetToolTip).Browser(SharedThis(this)).Key(Item->Key));
+	}
 	return Row;
 }
 
 TSharedRef<ITableRow> SREAssetBrowser::MakeColumnRow(TSharedPtr<FREAssetEntry> Item, const TSharedRef<STableViewBase>& Owner)
 {
-	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner)
-		.Padding(FMargin(2.f))
-		.OnDragDetected(this, &SREAssetBrowser::BeginDrag);
-	Row->SetContent(SNew(SHorizontalBox)
-		+ SHorizontalBox::Slot().FillWidth(3.f).VAlign(VAlign_Center).Padding(4.f, 0.f)
-		[
-			SNew(STextBlock).Text(FText::FromString(Item->DisplayName)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
-		]
-		+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(4.f, 0.f)
-		[
-			SNew(STextBlock).Text(FText::FromString(Item->Type.ToUpper())).ColorAndOpacity(FSlateColor::UseSubduedForeground())
-		]
-		+ SHorizontalBox::Slot().FillWidth(3.f).VAlign(VAlign_Center).Padding(4.f, 0.f)
-		[
-			SNew(STextBlock).Text(FText::FromString(Item->Path)).ColorAndOpacity(FSlateColor::UseSubduedForeground()).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
-		]);
-	if (Item->Type == TEXT("folder")) Row->SetToolTipText(FText::FromString(Item->Path));
-	else Row->SetToolTip(SNew(SREAssetToolTip).Browser(SharedThis(this)).Key(Item->Key));
+	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner).Padding(FMargin(2.f)).OnDragDetected(this, &SREAssetBrowser::BeginDrag);
+	Row->SetContent(
+	    SNew(SHorizontalBox) +
+	    SHorizontalBox::Slot().FillWidth(3.f).VAlign(VAlign_Center).Padding(4.f, 0.f)[SNew(STextBlock).Text(FText::FromString(Item->DisplayName)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)] +
+	    SHorizontalBox::Slot()
+	        .FillWidth(1.f)
+	        .VAlign(VAlign_Center)
+	        .Padding(4.f, 0.f)[SNew(STextBlock).Text(FText::FromString(Item->Type.ToUpper())).ColorAndOpacity(FSlateColor::UseSubduedForeground())] +
+	    SHorizontalBox::Slot()
+	        .FillWidth(3.f)
+	        .VAlign(VAlign_Center)
+	        .Padding(4.f, 0.f)[SNew(STextBlock).Text(FText::FromString(Item->Path)).ColorAndOpacity(FSlateColor::UseSubduedForeground()).OverflowPolicy(ETextOverflowPolicy::Ellipsis)]);
+	if (Item->Type == TEXT("folder"))
+	{
+		Row->SetToolTipText(FText::FromString(Item->Path));
+	}
+	else
+	{
+		Row->SetToolTip(SNew(SREAssetToolTip).Browser(SharedThis(this)).Key(Item->Key));
+	}
 	return Row;
 }
 
@@ -1177,6 +1208,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
 	    Item->Type == TEXT("mesh") ? TEXT("ClassThumbnail.StaticMesh") :
 	    Item->Type == TEXT("scn") ? TEXT("ClassThumbnail.World") :
 	    (Item->Type == TEXT("chain") || Item->Type == TEXT("chain2")) ? TEXT("ClassThumbnail.PhysicsAsset") :
+	    Item->Type == TEXT("motfsm2") ? TEXT("ClassThumbnail.AnimBlueprint") :
 	    (Item->Type == TEXT("motlist") || Item->Type == TEXT("motbank")) ? TEXT("ClassThumbnail.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
 	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner)
 		.Style(FSlateStyleRegistry::FindSlateStyle(TEXT("ContentBrowser")),TEXT("ContentBrowser.AssetListView.TileTableRow"))
@@ -1768,36 +1800,73 @@ void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 		const auto* Entry = Library->ByKey.Find(Key);
 		return Entry && ((*Entry)->Type == TEXT("motlist") || (*Entry)->Type == TEXT("motbank"));
 	});
-	if (!bValidate && bHasAnimations && Request.AnimationSkeleton.IsEmpty())
+	const bool bHasMotionFsm = Request.AssetKeys.ContainsByPredicate([this](const FString& Key)
 	{
-		auto Selected = MakeShared<FString>();
+		const auto* Entry = Library->ByKey.Find(Key);
+		return Entry && (*Entry)->Type == TEXT("motfsm2") && (*Entry)->Path.Equals(TEXT("appsystem/ch/ch000/motionfsm/ch000000.motfsm2"), ESearchCase::IgnoreCase);
+	});
+	if (!bValidate && ((bHasAnimations && Request.AnimationSkeleton.IsEmpty()) || (bHasMotionFsm && Request.LocomotionTargetMesh.IsEmpty())))
+	{
+		auto Selected = MakeShared<FString>(Request.AnimationSkeleton);
+		auto SelectedMesh = MakeShared<FString>(Request.LocomotionTargetMesh);
 		auto Window = SNew(SWindow)
-			.Title(NSLOCTEXT("RE2UE", "AnimationImportOptions", "Animation Import Options"))
-			.ClientSize(FVector2D(520, 180)).SupportsMaximize(false).SupportsMinimize(false);
-		Window->SetContent(SNew(SVerticalBox)
-			+ SVerticalBox::Slot().AutoHeight().Padding(12)
-			[
-				SNew(STextBlock).AutoWrapText(true).Text(NSLOCTEXT("RE2UE", "AnimationSkeletonHelp",
-					"Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."))
-			]
-			+ SVerticalBox::Slot().AutoHeight().Padding(12, 0)
-			[
-				SNew(SObjectPropertyEntryBox).AllowedClass(USkeleton::StaticClass())
-				.ObjectPath_Lambda([Selected] { return *Selected; })
-				.OnObjectChanged_Lambda([Selected](const FAssetData& Asset) { *Selected = Asset.GetSoftObjectPath().ToString(); })
-			]
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(12)
-			[
-				SNew(SButton).Text(NSLOCTEXT("RE2UE", "Import", "Import"))
-				.IsEnabled_Lambda([Selected] { return !Selected->IsEmpty(); })
-				.OnClicked_Lambda([Weak = TWeakPtr<SREAssetBrowser>(SharedThis(this)), Request, Selected, WeakWindow = TWeakPtr<SWindow>(Window)]() mutable
-				{
-					Request.AnimationSkeleton = *Selected;
-					if (auto Browser = Weak.Pin()) Browser->Submit(Request, false);
-					if (auto Dialog = WeakWindow.Pin()) Dialog->RequestDestroyWindow();
-					return FReply::Handled();
-				})
-			]);
+		                  .Title(NSLOCTEXT("RE2UE", "AnimationImportOptions", "Animation Import Options"))
+		                  .ClientSize(FVector2D(520, bHasMotionFsm ? 290 : 180))
+		                  .SupportsMaximize(false)
+		                  .SupportsMinimize(false);
+		Window->SetContent(
+		    SNew(SVerticalBox) +
+		    SVerticalBox::Slot().AutoHeight().Padding(12)[SNew(STextBlock)
+		            .AutoWrapText(true)
+		            .Text(
+		                bHasMotionFsm
+		                    ? NSLOCTEXT("RE2UE", "LocomotionSkeletonHelp", "Select the character's Skeletal Mesh. Its Skeleton is used to create the ch00 Animation Blueprint and playable character.")
+		                    : NSLOCTEXT("RE2UE",
+		                          "AnimationSkeletonHelp",
+		                          "Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."))] +
+		    SVerticalBox::Slot().AutoHeight().Padding(12, 0)[SNew(SObjectPropertyEntryBox)
+		            .AllowedClass(USkeleton::StaticClass())
+		            .Visibility(bHasAnimations ? EVisibility::Visible : EVisibility::Collapsed)
+		            .ObjectPath_Lambda([Selected] { return *Selected; })
+		            .OnObjectChanged_Lambda([Selected](const FAssetData& Asset) { *Selected = Asset.GetSoftObjectPath().ToString(); })] +
+		    SVerticalBox::Slot().AutoHeight().Padding(12,
+		        12,
+		        12,
+		        0)[SNew(STextBlock).Visibility(bHasMotionFsm ? EVisibility::Visible : EVisibility::Collapsed).Text(NSLOCTEXT("RE2UE", "LocomotionTargetMesh", "Locomotion Skeletal Mesh"))] +
+		    SVerticalBox::Slot().AutoHeight().Padding(12, 0)[SNew(SObjectPropertyEntryBox)
+		            .AllowedClass(USkeletalMesh::StaticClass())
+		            .Visibility(bHasMotionFsm ? EVisibility::Visible : EVisibility::Collapsed)
+		            .ObjectPath_Lambda([SelectedMesh] { return *SelectedMesh; })
+		            .OnObjectChanged_Lambda(
+		                [SelectedMesh, Selected, bHasAnimations](const FAssetData& Asset)
+		{
+			*SelectedMesh = Asset.GetSoftObjectPath().ToString();
+			if (!bHasAnimations)
+			{
+				auto* Mesh = Cast<USkeletalMesh>(Asset.GetAsset());
+				*Selected = Mesh && Mesh->GetSkeleton() ? Mesh->GetSkeleton()->GetPathName() : FString();
+			}
+		})] +
+		    SVerticalBox::Slot()
+		        .AutoHeight()
+		        .HAlign(HAlign_Right)
+		        .Padding(12)[SNew(SButton)
+		                .Text(NSLOCTEXT("RE2UE", "Import", "Import"))
+		                .IsEnabled_Lambda([Selected, SelectedMesh, bHasAnimations, bHasMotionFsm] { return (!bHasAnimations || !Selected->IsEmpty()) && (!bHasMotionFsm || !SelectedMesh->IsEmpty()); })
+		                .OnClicked_Lambda([Weak = TWeakPtr<SREAssetBrowser>(SharedThis(this)), Request, Selected, SelectedMesh, WeakWindow = TWeakPtr<SWindow>(Window)]() mutable
+		{
+			Request.AnimationSkeleton = *Selected;
+			Request.LocomotionTargetMesh = *SelectedMesh;
+			if (auto Browser = Weak.Pin())
+			{
+				Browser->Submit(Request, false);
+			}
+			if (auto Dialog = WeakWindow.Pin())
+			{
+				Dialog->RequestDestroyWindow();
+			}
+			return FReply::Handled();
+		})]);
 		Windows.Add(Window);
 		FSlateApplication::Get().AddWindow(Window);
 		return;
@@ -1810,33 +1879,37 @@ void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 	if (!bValidate && bHasChains && Request.ChainTargetMesh.IsEmpty())
 	{
 		auto Selected = MakeShared<FString>();
-		auto Window = SNew(SWindow)
-			.Title(NSLOCTEXT("RE2UE", "ChainImportOptions", "Chain Import Options"))
-			.ClientSize(FVector2D(520, 210)).SupportsMaximize(false).SupportsMinimize(false);
-		Window->SetContent(SNew(SVerticalBox)
-			+ SVerticalBox::Slot().AutoHeight().Padding(12)
-			[
-				SNew(STextBlock).AutoWrapText(true).Text(NSLOCTEXT("RE2UE", "ChainMeshHelp",
-					"Select the character's Skeletal Mesh. Import creates a Physics Asset and a Post Process Animation Blueprint using Unreal Engine physics. The selected mesh's existing settings are preserved."))
-			]
-			+ SVerticalBox::Slot().AutoHeight().Padding(12, 0)
-			[
-				SNew(SObjectPropertyEntryBox).AllowedClass(USkeletalMesh::StaticClass())
-				.ObjectPath_Lambda([Selected] { return *Selected; })
-				.OnObjectChanged_Lambda([Selected](const FAssetData& Asset) { *Selected = Asset.GetSoftObjectPath().ToString(); })
-			]
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(12)
-			[
-				SNew(SButton).Text(NSLOCTEXT("RE2UE", "Import", "Import"))
-				.IsEnabled_Lambda([Selected] { return !Selected->IsEmpty(); })
-				.OnClicked_Lambda([Weak = TWeakPtr<SREAssetBrowser>(SharedThis(this)), Request, Selected, WeakWindow = TWeakPtr<SWindow>(Window)]() mutable
-				{
-					Request.ChainTargetMesh = *Selected;
-					if (auto Browser = Weak.Pin()) Browser->Submit(Request, false);
-					if (auto Dialog = WeakWindow.Pin()) Dialog->RequestDestroyWindow();
-					return FReply::Handled();
-				})
-			]);
+		auto Window = SNew(SWindow).Title(NSLOCTEXT("RE2UE", "ChainImportOptions", "Chain Import Options")).ClientSize(FVector2D(520, 210)).SupportsMaximize(false).SupportsMinimize(false);
+		Window->SetContent(
+		    SNew(SVerticalBox) +
+		    SVerticalBox::Slot().AutoHeight().Padding(12)[SNew(STextBlock)
+		            .AutoWrapText(true)
+		            .Text(NSLOCTEXT("RE2UE",
+		                "ChainMeshHelp",
+		                "Select the character's Skeletal Mesh. Import creates a Physics Asset and a Post Process Animation Blueprint using Unreal Engine physics. The selected mesh's existing settings are preserved."))] +
+		    SVerticalBox::Slot().AutoHeight().Padding(12, 0)[SNew(SObjectPropertyEntryBox)
+		            .AllowedClass(USkeletalMesh::StaticClass())
+		            .ObjectPath_Lambda([Selected] { return *Selected; })
+		            .OnObjectChanged_Lambda([Selected](const FAssetData& Asset) { *Selected = Asset.GetSoftObjectPath().ToString(); })] +
+		    SVerticalBox::Slot()
+		        .AutoHeight()
+		        .HAlign(HAlign_Right)
+		        .Padding(12)[SNew(SButton)
+		                .Text(NSLOCTEXT("RE2UE", "Import", "Import"))
+		                .IsEnabled_Lambda([Selected] { return !Selected->IsEmpty(); })
+		                .OnClicked_Lambda([Weak = TWeakPtr<SREAssetBrowser>(SharedThis(this)), Request, Selected, WeakWindow = TWeakPtr<SWindow>(Window)]() mutable
+		{
+			Request.ChainTargetMesh = *Selected;
+			if (auto Browser = Weak.Pin())
+			{
+				Browser->Submit(Request, false);
+			}
+			if (auto Dialog = WeakWindow.Pin())
+			{
+				Dialog->RequestDestroyWindow();
+			}
+			return FReply::Handled();
+		})]);
 		Windows.Add(Window);
 		FSlateApplication::Get().AddWindow(Window);
 		return;

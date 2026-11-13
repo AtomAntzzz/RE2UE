@@ -169,6 +169,9 @@ struct RE2UEEDITOR_API FREOperationRequest
 	// Chain collisions and constraints use this mesh's reference pose, not a guessed skeleton.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString ChainTargetMesh;
+	// ch00 locomotion uses the selected mesh and its Skeleton.
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString LocomotionTargetMesh;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bReplaceExisting = false;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)

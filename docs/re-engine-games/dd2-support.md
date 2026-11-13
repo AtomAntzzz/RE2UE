@@ -11,7 +11,7 @@
 | MDF `51`、TEX `251211553` | 九类 V3 母材质，`M → MR_ → MI_`；已知贴图输入与缺项降级 | [材质继承与验证](../acceptance/2026-11-11-material-v3-routes.md)、[通道约定](../acceptance/2026-11-11-material-v3-graph-contract.md)；特殊表面仍有近似，不等于游戏 shader 复刻 |
 | MOTLIST `1057` / MOT `993` | 选择已有角色 Skeleton，每个兼容动作生成 AnimSequence | [动画](../acceptance/2026-11-12-motlist-import.md)：2,740 容器结构可读，2,116 完整、164 部分、86 无可用动作、374 空；真实角色实导覆盖 2 个动作，MTRE 等未支持 |
 | MOTBANK `4` → MOTLIST `1057` / MOT `993` | 浏览、提取引用、Validate、选择 Skeleton 逐动作导入 | [动作库](../acceptance/2026-11-13-motbank-import.md)：301 个结构可读，212 个动作全可读、79 个部分、6 个无受支持动作、4 个空；真实 bank 的 371 段兼容动画实导/保存重载通过。保留重复引用，不执行 bank 选择、混合、UVAR/JMAP 规则 |
-| MOTFSM2 `45` / BHVT + RSZ | 节点、动作参数、条件、引用与原始 UVAR 区块可读 | [格式证据](../acceptance/2026-11-13-motfsm-format.md)：265/280 结构可读，15 个 CRC 不符明确拒绝；不执行游戏 action 代码或 UVAR，ch00 UE 移动配置另行验收 |
+| MOTFSM2 `45` / BHVT + RSZ | 浏览、提取依赖、Validate、源图数据资产；ch00 生成原生可编辑动画蓝图与可控制角色 | [格式证据](../acceptance/2026-11-13-motfsm-format.md)：265/280 结构可读，15 个 CRC 不符明确拒绝。[移动配置](../acceptance/2026-11-13-motfsm-locomotion.md)：24 段动作，普通移动、通用持武器姿态、跳跃落地；实导、保存重载、状态图运行、真实移动、四状态 D3D12 目测及演示关卡 PIE 通过。不执行原游戏 action/UVAR 或逐职业战斗规则，基体预览不含完整外观 |
 | CHAIN `55` / CHAIN2 `17` | 选择 Skeletal Mesh，生成 PA 与后处理 ABP 的原生物理近似 | [物理链](../acceptance/2026-11-12-chain-import.md)：368/368 Validate 可用且带近似提示；2 套实导/重载，不自动替换角色原有后处理设置 |
 | SCN `21` / RSZ `16` | 独立 `L_` 关卡、层级、模型放置、显式 MDF、嵌套场景 | [格式](../acceptance/2026-11-13-scn-format.md)、[导入](../acceptance/2026-11-13-scn-import.md)、[根场景与崩溃修复](../acceptance/2026-11-13-scn-crash.md)；53,345 文件结构可读，根 contents 实导 37,067 节点 / 9,840 模型组件，不是全库场景实导 |
 | SCN 四类灯光 | UE 原生点光、聚光、方向光；投影聚光按普通聚光近似 | [灯光](../acceptance/2026-11-13-scn-lights.md)：19,391 源灯光可读，根 contents 的 3,676 灯光实导/重载通过；亮度、锥角、衰减及方向光 v26 语义仍有近似或推断，IES/投影贴图未恢复 |
@@ -24,6 +24,7 @@
 ## 更新与排查
 
 - 新版导入逻辑不会由 Reload 自动应用到旧 UE 资产；需要按对应报告启用 Override 重导。SCN Override 前先离开目标关卡，或换导入目录。
+- ch00 移动配置的生成图不支持原位 Override；已有完整集合在 Override 关闭时跳过，部分集合明确报错。重新生成使用新目录，保留已编辑蓝图。
 - 材质、LOD 和灯光升级本身不要求重新 Extract；缺真实依赖时再补提。补提依赖使用本地补充目录，不直接改原 `.reassetlib`。
 - 类型不可见先核对目标 Editor 实际使用的白名单、源绑定和文件视图。本机 MOTLIST/SCN 曾出现 Windows AppData 重定向，详见[进程与库排查](../acceptance/2026-11-13-scn-import.md)，不要把终端中的同名路径当作已更新用户 Editor 的库。
 - `ReferenceSkeleton.h:220` 的已复现原因是 `_10` 等骨骼名经 FName 数字拆分后变空；已统一映射并保留源名。大场景另需逐模型释放临时几何和解码贴图，不能将二者混称为同一个内存故障；见[修复证据](../acceptance/2026-11-13-scn-crash.md)。

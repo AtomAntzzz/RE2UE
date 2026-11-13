@@ -4,6 +4,7 @@
 #include "REAnimationBuilder.h"
 #include "REChainBuilder.h"
 #include "RESceneBuilder.h"
+#include "REMotfsmImporter.h"
 #include "Operations/REScenePreparation.h"
 #include "Engine/World.h"
 #include "Animation/AnimBlueprint.h"
@@ -48,12 +49,19 @@ static FString MotionLogicalPath(const FREPreparedAsset& Prepared, const FREMoti
 TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FREOperationRequest& Request)
 {
 	TArray<FREAssetTarget> Out;
+	if (Prepared.Type == TEXT("motfsm2"))
+	{
+		return MotfsmTargets(Prepared, Request);
+	}
 	if (Prepared.Type == TEXT("scn"))
 	{
 		const auto ChildRequest = SceneDependencyRequest(Request);
 		for (const auto& Pair : Prepared.SceneMeshes)
 		{
-			if (Pair.Value->Result.Outcome == EREItemOutcome::Validated) Out.Append(Targets(*Pair.Value, ChildRequest));
+			if (Pair.Value->Result.Outcome == EREItemOutcome::Validated)
+			{
+				Out.Append(Targets(*Pair.Value, ChildRequest));
+			}
 		}
 		Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("L_")), Prepared.Source, UWorld::StaticClass()});
 		return Out;
@@ -106,7 +114,14 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 
 bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& Completed, FREItemResult& Result)
 {
-	if (Prepared.Type == TEXT("scn")) return ImportScene(Prepared, Request, Completed, Result);
+	if (Prepared.Type == TEXT("motfsm2"))
+	{
+		return ImportMotfsm(Prepared, Request, Completed, Result);
+	}
+	if (Prepared.Type == TEXT("scn"))
+	{
+		return ImportScene(Prepared, Request, Completed, Result);
+	}
 	const bool bChain = Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
 	USkeletalMesh* ChainMesh = nullptr;
 	if (bChain)
@@ -207,7 +222,10 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			FString Error;
 			TArray<FString> Warnings;
 			const bool bCompatible = CheckAnimationSkeleton(Clip, AnimationSkeleton, Error, Warnings);
-			if (!bCompatible) Warnings.Add(Error);
+			if (!bCompatible)
+			{
+				Warnings.Add(Error);
+			}
 			for (const FString& Warning : Warnings)
 			{
 				Issue(Result, bCompatible ? TEXT("AnimationBindingWarning") : TEXT("IncompatibleMotion"), TEXT("Animation"), Clip.Name, Warning,
@@ -337,7 +355,10 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	{
 		if (bMultipleOutputs)
 		{
-			for (const auto& Target : Plan) Result.Assets.AddUnique(Target.Package);
+			for (const auto& Target : Plan)
+			{
+				Result.Assets.AddUnique(Target.Package);
+			}
 		}
 		Result.MainAsset = MainPackage;
 		Result.Outcome = EREItemOutcome::Skipped;
@@ -570,16 +591,25 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		TArray<FString> Warnings;
 		bool bWritePhysics, bWriteBlueprint;
 		auto* Physics = CastChecked<UPhysicsAsset>(Acquire(Plan[0].Package, UPhysicsAsset::StaticClass(), bWritePhysics));
-		if (bWritePhysics && !BuildChainPhysics(Physics, ChainMesh, Prepared.Chain, Prepared.Source, Error, Warnings)) return Fail(Plan[0].Package, Error);
+		if (bWritePhysics && !BuildChainPhysics(Physics, ChainMesh, Prepared.Chain, Prepared.Source, Error, Warnings))
+		{
+			return Fail(Plan[0].Package, Error);
+		}
 		auto* Blueprint = CastChecked<UAnimBlueprint>(Acquire(Plan[1].Package, UAnimBlueprint::StaticClass(), bWriteBlueprint));
-		if (bWriteBlueprint && !BuildChainAnimation(Blueprint, ChainMesh, Physics, Error)) return Fail(Plan[1].Package, Error);
+		if (bWriteBlueprint && !BuildChainAnimation(Blueprint, ChainMesh, Physics, Error))
+		{
+			return Fail(Plan[1].Package, Error);
+		}
 		if (bWritePhysics && !bWriteBlueprint)
 		{
 			// Deleting a Physics Asset can clear the surviving graph's reference.
 			// Restore only that reference; do not replace a kept user's graph.
 			Blueprint->Modify();
 			Modified.AddUnique(Blueprint);
-			if (!RepairChainAnimationPhysics(Blueprint, Physics, Error)) return Fail(Plan[1].Package, Error);
+			if (!RepairChainAnimationPhysics(Blueprint, Physics, Error))
+			{
+				return Fail(Plan[1].Package, Error);
+			}
 			ToSave.AddUnique(Blueprint);
 			Issue(Result, TEXT("ChainReferenceRepaired"), TEXT("Physics"), Plan[1].Package,
 				NSLOCTEXT("RE2UE", "ChainReferenceRepaired", "Restored the Physics Asset reference. Existing Animation Blueprint settings, including gravity, were preserved.").ToString(),

@@ -1717,6 +1717,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Extract referenced resources before reproducing the corresponding source behavior."
+					},
+					"Translation": {
+						"Text": "请先提取引用资源，再实现对应的源行为。"
+					},
+					"Key": "ExtractFsmReferences"
+				},
+				{
+					"Source": {
+						"Text": "Extract the ch00 profile dependencies and validate again."
+					},
+					"Translation": {
+						"Text": "请提取 ch00 移动配置需要的依赖，然后重新验证。"
+					},
+					"Key": "ExtractLocomotionDependencies"
+				},
+				{
+					"Source": {
 						"Text": "Extracted Root Folder"
 					},
 					"Translation": {
@@ -2614,6 +2632,24 @@
 						"Text": "本地来源可用"
 					},
 					"Key": "LocalSourceAvailable"
+				},
+				{
+					"Source": {
+						"Text": "Locomotion Skeletal Mesh"
+					},
+					"Translation": {
+						"Text": "移动角色骨骼网格体"
+					},
+					"Key": "LocomotionTargetMesh"
+				},
+				{
+					"Source": {
+						"Text": "Locomotion character placed"
+					},
+					"Translation": {
+						"Text": "已放置移动演示角色"
+					},
+					"Key": "LocomotionCharacterPlaced"
 				},
 				{
 					"Source": {
@@ -3850,6 +3886,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Review the omitted unweighted attachment bones; the body motion is preserved and the target Skeleton is unchanged."
+					},
+					"Translation": {
+						"Text": "请查看省略的无蒙皮挂点骨骼；身体动作保留，目标骨架不修改。"
+					},
+					"Key": "ReviewLocomotionAttachments"
+				},
+				{
+					"Source": {
 						"Text": "Review the reported chain data. Other supported chains can still be imported."
 					},
 					"Translation": {
@@ -3865,6 +3910,24 @@
 						"Text": "请检查源骨架和目标骨架；本次导入不会自动重定向。"
 					},
 					"Key": "ReviewAnimationSkeletonBinding"
+				},
+				{
+					"Source": {
+						"Text": "Review the source data and tune the generated animation blueprint for your character."
+					},
+					"Translation": {
+						"Text": "请查看源数据，并按角色需要调整生成的动画蓝图。"
+					},
+					"Key": "ReviewMotionFsm"
+				},
+				{
+					"Source": {
+						"Text": "Review the target mesh and source diagnostics, or choose a new import folder."
+					},
+					"Translation": {
+						"Text": "请检查目标网格体和源数据诊断，或选择新的导入目录。"
+					},
+					"Key": "ReviewLocomotionImport"
 				},
 				{
 					"Source": {
@@ -4219,6 +4282,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select the character's Skeletal Mesh. Its Skeleton is used to create the ch00 Animation Blueprint and playable character."
+					},
+					"Translation": {
+						"Text": "请选择角色的骨骼网格体。插件使用其骨架生成 ch00 动画蓝图和可操控角色。"
+					},
+					"Key": "LocomotionSkeletonHelp"
+				},
+				{
+					"Source": {
 						"Text": "Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."
 					},
 					"Translation": {
@@ -4234,6 +4306,15 @@
 						"Text": "选择游戏 EXE"
 					},
 					"Key": "SelectGameExecutable"
+				},
+				{
+					"Source": {
+						"Text": "Select the imported ch00 Skeletal Mesh for the locomotion profile."
+					},
+					"Translation": {
+						"Text": "请为移动配置选择已导入的 ch00 骨骼网格体。"
+					},
+					"Key": "SelectLocomotionMesh"
 				},
 				{
 					"Source": {
@@ -4531,6 +4612,15 @@
 						"Text": "未找到源文件。"
 					},
 					"Key": "SourceFileNotFound"
+				},
+				{
+					"Source": {
+						"Text": "Source nodes and conditions are preserved. Game action code and MTRE behavior are not executed. The ch00 profile generates an editable UE approximation, including ground movement, weapon stance and jumping."
+					},
+					"Translation": {
+						"Text": "保留源节点和条件，不执行游戏动作代码或 MTRE 行为。ch00 配置生成可编辑的 UE 近似实现，包含地面移动、持武器姿态和跳跃。"
+					},
+					"Key": "MotionFsmGameLogic"
 				},
 				{
 					"Source": {
@@ -4900,6 +4990,24 @@
 						"Text": "此动作列表中没有可导入的受支持骨骼动画。"
 					},
 					"Key": "NoSupportedAnimationClips"
+				},
+				{
+					"Source": {
+						"Text": "This output folder contains a partial locomotion import. Use a new folder to preserve the existing editable assets."
+					},
+					"Translation": {
+						"Text": "此目录中已有部分移动配置资产。请选择新的目录，以保留现有的可编辑资产。"
+					},
+					"Key": "LocomotionPartialSet"
+				},
+				{
+					"Source": {
+						"Text": "This profile creates new editable graphs. Existing or partially imported graph sets must be imported to a new folder; graph Override is not supported."
+					},
+					"Translation": {
+						"Text": "此配置会新建可编辑的图表。已有或部分导入的图表须改用新的目录导入；当前不支持覆盖图表。"
+					},
+					"Key": "LocomotionGraphExists"
 				},
 				{
 					"Source": {

@@ -3,6 +3,7 @@
 #include "Formats/REFormats.h"
 #include "Formats/REMotlistReader.h"
 #include "Formats/REMotbankReader.h"
+#include "Formats/REMotfsmReader.h"
 #include "Formats/REChainReader.h"
 #include "Formats/RESceneReader.h"
 #include "Library/REAssetLibrary.h"
@@ -48,6 +49,8 @@ struct FREPreparedAsset
 	FREMesh Mesh;
 	FREMotionList Motions;
 	FREMotionBank MotionBank;
+	FREMotionFsm MotionFsm;
+	TMap<FName, int32> LocomotionRoles;
 	// Successfully decoded references, in bank order, for bounded batch reloading.
 	TMap<int32, FString> MotionBankSources;
 	FREChainFile Chain;

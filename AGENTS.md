@@ -15,6 +15,7 @@
 | MESH / MPLY、全部 LOD | [LOD 验收](docs/acceptance/2026-11-12-mesh-lods.md) | `Private/Formats/`、`Private/Import/` |
 | MDF / TEX、母材质、MR / MI | [V3 材质与继承](docs/acceptance/2026-11-11-material-v3-routes.md)，改通道映射再读[图输入约定](docs/acceptance/2026-11-11-material-v3-graph-contract.md) | `Private/Operations/REMaterialSurface.cpp`、`Private/Import/`、`scripts/` |
 | MOTLIST / MOTBANK、角色骨架、AnimSequence | [动画验收](docs/acceptance/2026-11-12-motlist-import.md)、[动作库与依赖](docs/acceptance/2026-11-13-motbank-import.md) | `Private/Formats/`、`Private/Import/` |
+| MOTFSM2、ch00 状态机、移动角色 | [格式与 RSZ](docs/acceptance/2026-11-13-motfsm-format.md)、[移动配置验收](docs/acceptance/2026-11-13-motfsm-locomotion.md) | `Private/Formats/REMotfsmReader.cpp`、`Private/Operations/RELocomotionPreparation.cpp`、`Private/Import/RELocomotionBuilder.cpp` |
 | CHAIN / CHAIN2、骨骼链物理 | [Chain 验收](docs/acceptance/2026-11-12-chain-import.md)，按其中链接查格式和生成器 | `Private/Formats/`、`Private/Import/` |
 | SCN、嵌套场景、独立关卡 | [场景导入](docs/acceptance/2026-11-13-scn-import.md)，改解析再读[格式证据](docs/acceptance/2026-11-13-scn-format.md) | `Private/Formats/RESceneReader.cpp`、`Private/Operations/REScenePreparation.cpp`、`Private/Import/RESceneBuilder.cpp` |
 | SCN 灯光 | [灯光范围与近似](docs/acceptance/2026-11-13-scn-lights.md) | `Private/Formats/RESceneReader.cpp`、`Private/Import/RESceneBuilder.cpp` |

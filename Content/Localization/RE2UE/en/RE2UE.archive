@@ -1717,6 +1717,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Extract referenced resources before reproducing the corresponding source behavior."
+					},
+					"Translation": {
+						"Text": "Extract referenced resources before reproducing the corresponding source behavior."
+					},
+					"Key": "ExtractFsmReferences"
+				},
+				{
+					"Source": {
+						"Text": "Extract the ch00 profile dependencies and validate again."
+					},
+					"Translation": {
+						"Text": "Extract the ch00 profile dependencies and validate again."
+					},
+					"Key": "ExtractLocomotionDependencies"
+				},
+				{
+					"Source": {
 						"Text": "Extracted Root Folder"
 					},
 					"Translation": {
@@ -2614,6 +2632,24 @@
 						"Text": "Local source available"
 					},
 					"Key": "LocalSourceAvailable"
+				},
+				{
+					"Source": {
+						"Text": "Locomotion Skeletal Mesh"
+					},
+					"Translation": {
+						"Text": "Locomotion Skeletal Mesh"
+					},
+					"Key": "LocomotionTargetMesh"
+				},
+				{
+					"Source": {
+						"Text": "Locomotion character placed"
+					},
+					"Translation": {
+						"Text": "Locomotion character placed"
+					},
+					"Key": "LocomotionCharacterPlaced"
 				},
 				{
 					"Source": {
@@ -3850,6 +3886,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Review the omitted unweighted attachment bones; the body motion is preserved and the target Skeleton is unchanged."
+					},
+					"Translation": {
+						"Text": "Review the omitted unweighted attachment bones; the body motion is preserved and the target Skeleton is unchanged."
+					},
+					"Key": "ReviewLocomotionAttachments"
+				},
+				{
+					"Source": {
 						"Text": "Review the reported chain data. Other supported chains can still be imported."
 					},
 					"Translation": {
@@ -3865,6 +3910,24 @@
 						"Text": "Review the source and target skeletons. Automatic retargeting is not applied."
 					},
 					"Key": "ReviewAnimationSkeletonBinding"
+				},
+				{
+					"Source": {
+						"Text": "Review the source data and tune the generated animation blueprint for your character."
+					},
+					"Translation": {
+						"Text": "Review the source data and tune the generated animation blueprint for your character."
+					},
+					"Key": "ReviewMotionFsm"
+				},
+				{
+					"Source": {
+						"Text": "Review the target mesh and source diagnostics, or choose a new import folder."
+					},
+					"Translation": {
+						"Text": "Review the target mesh and source diagnostics, or choose a new import folder."
+					},
+					"Key": "ReviewLocomotionImport"
 				},
 				{
 					"Source": {
@@ -4219,6 +4282,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select the character's Skeletal Mesh. Its Skeleton is used to create the ch00 Animation Blueprint and playable character."
+					},
+					"Translation": {
+						"Text": "Select the character's Skeletal Mesh. Its Skeleton is used to create the ch00 Animation Blueprint and playable character."
+					},
+					"Key": "LocomotionSkeletonHelp"
+				},
+				{
+					"Source": {
 						"Text": "Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."
 					},
 					"Translation": {
@@ -4234,6 +4306,15 @@
 						"Text": "Select the game executable"
 					},
 					"Key": "SelectGameExecutable"
+				},
+				{
+					"Source": {
+						"Text": "Select the imported ch00 Skeletal Mesh for the locomotion profile."
+					},
+					"Translation": {
+						"Text": "Select the imported ch00 Skeletal Mesh for the locomotion profile."
+					},
+					"Key": "SelectLocomotionMesh"
 				},
 				{
 					"Source": {
@@ -4531,6 +4612,15 @@
 						"Text": "Source file not found."
 					},
 					"Key": "SourceFileNotFound"
+				},
+				{
+					"Source": {
+						"Text": "Source nodes and conditions are preserved. Game action code and MTRE behavior are not executed. The ch00 profile generates an editable UE approximation, including ground movement, weapon stance and jumping."
+					},
+					"Translation": {
+						"Text": "Source nodes and conditions are preserved. Game action code and MTRE behavior are not executed. The ch00 profile generates an editable UE approximation, including ground movement, weapon stance and jumping."
+					},
+					"Key": "MotionFsmGameLogic"
 				},
 				{
 					"Source": {
@@ -4900,6 +4990,24 @@
 						"Text": "This motion list contains no supported skeletal animation clips to import."
 					},
 					"Key": "NoSupportedAnimationClips"
+				},
+				{
+					"Source": {
+						"Text": "This output folder contains a partial locomotion import. Use a new folder to preserve the existing editable assets."
+					},
+					"Translation": {
+						"Text": "This output folder contains a partial locomotion import. Use a new folder to preserve the existing editable assets."
+					},
+					"Key": "LocomotionPartialSet"
+				},
+				{
+					"Source": {
+						"Text": "This profile creates new editable graphs. Existing or partially imported graph sets must be imported to a new folder; graph Override is not supported."
+					},
+					"Translation": {
+						"Text": "This profile creates new editable graphs. Existing or partially imported graph sets must be imported to a new folder; graph Override is not supported."
+					},
+					"Key": "LocomotionGraphExists"
 				},
 				{
 					"Source": {

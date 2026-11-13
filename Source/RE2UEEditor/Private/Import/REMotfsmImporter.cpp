@@ -1,0 +1,302 @@
+#include "REMotfsmImporter.h"
+#include "RELocomotionBuilder.h"
+#include "REAnimationBuilder.h"
+#include "RELocomotionSkeleton.h"
+#include "Operations/RELocomotionPreparation.h"
+#include "REMotionFsmSource.h"
+#include "Animation/AnimBlueprint.h"
+#include "Animation/AnimSequence.h"
+#include "Animation/BlendSpace.h"
+#include "Animation/BlendSpace1D.h"
+#include "Animation/Skeleton.h"
+#include "Engine/Blueprint.h"
+#include "Engine/SkeletalMesh.h"
+#include "AssetRegistry/AssetRegistryModule.h"
+#include "AssetCompilingManager.h"
+#include "HAL/FileManager.h"
+#include "Misc/PackageName.h"
+#include "Serialization/JsonSerializer.h"
+#include "UObject/MetaData.h"
+#include "UObject/SavePackage.h"
+#include "ObjectTools.h"
+
+static FString LocomotionDirectory(const FREPreparedAsset& Prepared, const FREOperationRequest& Request)
+{
+	return RE2UE::TargetPackage(Request, Prepared.LogicalPath, TEXT("LOC_"));
+}
+
+static FString LocomotionClipPackage(const FString& Directory, int32 Index, const FREMotionClip& Clip)
+{
+	return Directory / FString::Printf(TEXT("A_%02d_%s"), Index, *Clip.Name);
+}
+
+TArray<FREAssetTarget> RE2UE::MotfsmTargets(const FREPreparedAsset& Prepared, const FREOperationRequest& Request)
+{
+	TArray<FREAssetTarget> Plan;
+	Plan.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("FSM_")), Prepared.Source, UREMotionFsmSource::StaticClass()});
+	if (IsCh00Locomotion(Prepared.LogicalPath))
+	{
+		const FString Directory = LocomotionDirectory(Prepared, Request);
+		for (int32 I = 0; I < Prepared.Motions.Clips.Num(); ++I)
+		{
+			const auto& Clip = Prepared.Motions.Clips[I];
+			Plan.Add({LocomotionClipPackage(Directory, I, Clip), Clip.MotlistSource + FString::Printf(TEXT("|motion:%u"), Clip.MotionId), UAnimSequence::StaticClass()});
+		}
+		Plan.Add({Directory / TEXT("BS_Move"), Prepared.Source + TEXT("|move"), UBlendSpace::StaticClass()});
+		Plan.Add({Directory / TEXT("BS_WeaponMove"), Prepared.Source + TEXT("|weapon"), UBlendSpace1D::StaticClass()});
+		Plan.Add({Directory / TEXT("ABP_Locomotion"), Prepared.Source + TEXT("|animation"), UAnimBlueprint::StaticClass()});
+		Plan.Add({Directory / TEXT("BP_LocomotionCharacter"), Prepared.Source + TEXT("|character"), UBlueprint::StaticClass()});
+	}
+	return Plan;
+}
+
+bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& Completed, FREItemResult& Result)
+{
+	TArray<FREAssetTarget> Plan;
+	TSet<FString> ExistingAtStart;
+	TArray<UObject*> Modified;
+	bool bWritingStarted = false;
+	auto Fail = [&](const FString& Code, const FString& Path, const FString& Message)
+	{
+		Issue(Result,
+		    Code,
+		    TEXT("MotionFsmImport"),
+		    Path,
+		    Message,
+		    NSLOCTEXT("RE2UE", "ReviewLocomotionImport", "Review the target mesh and source diagnostics, or choose a new import folder.").ToString());
+		if (bWritingStarted)
+		{
+			TArray<UObject*> Discard;
+			for (const auto& Target : Plan)
+			{
+				if (!ExistingAtStart.Contains(Target.Package))
+				{
+					if (UObject* Asset = ExistingAsset(Target.Package))
+					{
+						Discard.Add(Asset);
+					}
+				}
+			}
+			// Generated graphs reference only the selected mesh and clips. Existing
+			// objects modified here (source strings/clip tracks) never reference them.
+			if (!Discard.IsEmpty())
+			{
+				ObjectTools::ForceDeleteObjects(Discard, false);
+			}
+			for (UObject* Asset : Modified)
+			{
+				Issue(Result,
+				    TEXT("ModifiedNotRolledBack"),
+				    TEXT("Cleanup"),
+				    Asset->GetPathName(),
+				    NSLOCTEXT("RE2UE", "ExistingObjectsWereModifiedAndMayBeUnsavedOr", "Existing objects were modified and may be unsaved or partially saved; changes were not rolled back").ToString(),
+				    NSLOCTEXT("RE2UE", "ReviewTheChangesAndRetryTheImport", "Review the changes and retry the import").ToString(),
+				    false);
+			}
+		}
+		return false;
+	};
+	const bool bProfile = IsCh00Locomotion(Prepared.LogicalPath);
+	USkeletalMesh* Mesh = nullptr;
+	if (bProfile)
+	{
+		Mesh = LoadObject<USkeletalMesh>(nullptr, *Request.LocomotionTargetMesh);
+		if (!Mesh || !Mesh->GetSkeleton())
+		{
+			return Fail(TEXT("MissingLocomotionMesh"),
+			    Request.LocomotionTargetMesh,
+			    NSLOCTEXT("RE2UE", "SelectLocomotionMesh", "Select the imported ch00 Skeletal Mesh for the locomotion profile.").ToString());
+		}
+		if (Mesh->GetRefSkeleton().FindBoneIndex(TEXT("Spine_0")) == INDEX_NONE)
+		{
+			return Fail(TEXT("LocomotionLayerBoneMissing"), Request.LocomotionTargetMesh, TEXT("The ch00 weapon layer requires Spine_0 in the target mesh"));
+		}
+		if (!Request.AnimationSkeleton.IsEmpty() && LoadObject<USkeleton>(nullptr, *Request.AnimationSkeleton) != Mesh->GetSkeleton())
+		{
+			return Fail(TEXT("LocomotionSkeletonMismatch"), Request.AnimationSkeleton, TEXT("Selected Skeleton differs from the locomotion mesh's Skeleton"));
+		}
+		for (auto& Clip : Prepared.Motions.Clips)
+		{
+			FString Error;
+			TArray<FString> Warnings;
+			if (!PrepareCh00LocomotionClip(Clip, Mesh, Error, Warnings))
+			{
+				return Fail(TEXT("LocomotionSkeletonMismatch"), Clip.MotlistSource, Error);
+			}
+			for (const FString& Warning : Warnings)
+			{
+				Issue(Result,
+				    TEXT("LocomotionSkeletonApproximation"),
+				    TEXT("MotionFsmImport"),
+				    Clip.MotlistSource,
+				    Warning,
+				    NSLOCTEXT("RE2UE", "ReviewLocomotionAttachments", "Review the omitted unweighted attachment bones; the body motion is preserved and the target Skeleton is unchanged.").ToString(),
+				    false);
+			}
+		}
+	}
+	Plan = MotfsmTargets(Prepared, Request);
+	bool bAllExist = true;
+	for (const auto& Target : Plan)
+	{
+		if (!Target.Package.StartsWith(TEXT("/Game/")) || !FPackageName::IsValidLongPackageName(Target.Package))
+		{
+			return Fail(TEXT("InvalidTarget"), Target.Package, TEXT("Select a valid writable folder under /Game"));
+		}
+		UObject* Existing = ExistingAsset(Target.Package);
+		if (Existing)
+		{
+			ExistingAtStart.Add(Target.Package);
+		}
+		if (Existing && Existing->GetClass() != Target.Class)
+		{
+			return Fail(TEXT("TypeConflict"), Target.Package, TEXT("A different asset type already exists at the target"));
+		}
+		bAllExist &= Existing && FPackageName::DoesPackageExist(Target.Package);
+		if (Existing && bProfile && Existing->GetOutermost()->GetMetaData().GetValue(Existing, TEXT("RE2UE.Locomotion.Mesh")) != Mesh->GetPathName())
+		{
+			return Fail(TEXT("LocomotionMeshConflict"), Target.Package, TEXT("Existing profile asset belongs to a different or unrecorded mesh"));
+		}
+		if (IFileManager::Get().IsReadOnly(*FPackageName::LongPackageNameToFilename(Target.Package, FPackageName::GetAssetPackageExtension())) && (!Existing || Request.bReplaceExisting))
+		{
+			return Fail(TEXT("ReadOnlyTarget"), Target.Package, TEXT("The target file is read-only"));
+		}
+	}
+	if (bAllExist && !Request.bReplaceExisting)
+	{
+		for (const auto& Target : Plan)
+		{
+			Result.Assets.Add(Target.Package);
+		}
+		Result.MainAsset = Plan.Last().Package;
+		Result.Outcome = EREItemOutcome::Skipped;
+		return true;
+	}
+	if (bProfile && !Request.bReplaceExisting && Plan.ContainsByPredicate([](const FREAssetTarget& Target) { return ExistingAsset(Target.Package) != nullptr; }))
+	{
+		return Fail(TEXT("LocomotionPartialSet"),
+		    Plan.Last().Package,
+		    NSLOCTEXT("RE2UE", "LocomotionPartialSet", "This output folder contains a partial locomotion import. Use a new folder to preserve the existing editable assets.").ToString());
+	}
+	// Generated graphs are editable user assets. This first profile generator only
+	// creates a new graph set; do not destroy edits or silently create renamed copies.
+	if (bProfile)
+	{
+		for (const auto& Target : Plan)
+		{
+			if ((Target.Class == UBlueprint::StaticClass() || Target.Class == UAnimBlueprint::StaticClass() || Target.Class->IsChildOf(UBlendSpace::StaticClass())) && ExistingAsset(Target.Package))
+			{
+				return Fail(TEXT("LocomotionGraphExists"),
+				    Target.Package,
+				    NSLOCTEXT("RE2UE",
+				        "LocomotionGraphExists",
+				        "This profile creates new editable graphs. Existing or partially imported graph sets must be imported to a new folder; graph Override is not supported.")
+				        .ToString());
+			}
+		}
+	}
+	for (const auto& File : Prepared.Files)
+	{
+		if (IFileManager::Get().FileSize(*File.Path) != File.Size || IFileManager::Get().GetTimeStamp(*File.Path) != File.Modified)
+		{
+			return Fail(TEXT("MotionFsmSourceChanged"), File.Path, TEXT("Source changed after validation; start the import again"));
+		}
+	}
+	TArray<UObject*> ToSave;
+	bWritingStarted = true;
+	auto* SourceAsset = Cast<UREMotionFsmSource>(ExistingAsset(Plan[0].Package));
+	if (!SourceAsset)
+	{
+		SourceAsset = NewObject<UREMotionFsmSource>(CreatePackage(*Plan[0].Package), FName(FPackageName::GetShortName(Plan[0].Package)), RF_Public | RF_Standalone | RF_Transactional);
+	}
+	else
+	{
+		SourceAsset->Modify();
+		Modified.Add(SourceAsset);
+	}
+	SourceAsset->SourcePath = Prepared.Source;
+	SourceAsset->GraphJson.Reset();
+	FJsonSerializer::Serialize(Prepared.MotionFsm.Metadata.ToSharedRef(), TJsonWriterFactory<>::Create(&SourceAsset->GraphJson));
+	SourceAsset->ImportNotes =
+	    bProfile
+	        ? TEXT(
+	              "DD2 ch00 UE approximation. Source HumanNormalLocomotionAction executes game code that is not translated. Battle stance is not all vocation combat logic. Shared normal dash/start/stop are explicit approximations. CharacterMovement drives translation; imported clips lock root motion. Edit the generated graph and speed thresholds.")
+	        : TEXT("Source graph and RSZ fields preserved. No runnable UE profile exists for this source; game action code and MTRE are not translated.");
+	ToSave.Add(SourceAsset);
+	FString Error;
+	if (bProfile)
+	{
+		FLocomotionBuildInput Input;
+		Input.Mesh = Mesh;
+		Input.PackagePath = LocomotionDirectory(Prepared, Request);
+		Input.WeaponLayerBone = TEXT("Spine_0");
+		TArray<UAnimSequence*> Sequences;
+		for (int32 I = 0; I < Prepared.Motions.Clips.Num(); ++I)
+		{
+			const auto& Clip = Prepared.Motions.Clips[I];
+			const FString Package = LocomotionClipPackage(Input.PackagePath, I, Clip);
+			auto* Sequence = Cast<UAnimSequence>(ExistingAsset(Package));
+			if (!Sequence)
+			{
+				Sequence = NewObject<UAnimSequence>(CreatePackage(*Package), FName(FPackageName::GetShortName(Package)), RF_Public | RF_Standalone | RF_Transactional);
+			}
+			else
+			{
+				Sequence->Modify();
+				Modified.Add(Sequence);
+			}
+			if (!BuildAnimation(Sequence, Mesh->GetSkeleton(), Clip, Clip.MotlistSource, Error))
+			{
+				return Fail(TEXT("LocomotionClipBuild"), Package, Error);
+			}
+			Sequence->bForceRootLock = true;
+			Sequence->RootMotionRootLock = ERootMotionRootLock::AnimFirstFrame;
+			ToSave.Add(Sequence);
+			Sequences.Add(Sequence);
+		}
+		for (const auto& Role : Prepared.LocomotionRoles)
+		{
+			Input.Sequences.Add(Role.Key, Sequences[Role.Value]);
+		}
+		FLocomotionBuildResult Built;
+		if (!BuildLocomotion(Input, Built, Error))
+		{
+			return Fail(TEXT("LocomotionGraphBuild"), Input.PackagePath, Error);
+		}
+		ToSave.Append(Built.Assets);
+		for (const auto& Warning : Built.Warnings)
+		{
+			Issue(Result, TEXT("LocomotionApproximation"), TEXT("MotionFsmImport"), Prepared.Source, Warning, SourceAsset->ImportNotes, false);
+		}
+	}
+	FAssetCompilingManager::Get().FinishAllCompilation();
+	for (UObject* Asset : ToSave)
+	{
+		if (auto* Sequence = Cast<UAnimSequence>(Asset))
+		{
+			Sequence->WaitOnExistingCompression();
+		}
+	}
+	for (UObject* Asset : ToSave)
+	{
+		UPackage* Package = Asset->GetOutermost();
+		if (Mesh)
+		{
+			Package->GetMetaData().SetValue(Asset, TEXT("RE2UE.Locomotion.Mesh"), *Mesh->GetPathName());
+		}
+		Package->MarkPackageDirty();
+		FAssetRegistryModule::AssetCreated(Asset);
+		FSavePackageArgs Args;
+		Args.TopLevelFlags = RF_Public | RF_Standalone;
+		Args.SaveFlags = SAVE_NoError;
+		if (!UPackage::SavePackage(Package, Asset, *FPackageName::LongPackageNameToFilename(Package->GetName(), FPackageName::GetAssetPackageExtension()), Args))
+		{
+			return Fail(TEXT("SaveFailed"), Package->GetName(), TEXT("Could not save generated asset"));
+		}
+		Result.Assets.AddUnique(Package->GetName());
+		Completed.Add(Package->GetName());
+	}
+	Result.MainAsset = Plan.Last().Package;
+	Result.Outcome = EREItemOutcome::Imported;
+	return true;
+}

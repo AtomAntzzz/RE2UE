@@ -1,6 +1,7 @@
 #include "REExtractionDependencies.h"
 #include "Formats/REDependencyReader.h"
 #include "Formats/REMotbankReader.h"
+#include "Formats/REMotfsmReader.h"
 #include "Formats/REFormats.h"
 #include "Library/REAssetLibrary.h"
 #include "Operations/REMaterialResolver.h"
@@ -71,12 +72,12 @@ namespace
 				}
 				IndexPath(Normalized.ToLower());
 			}
-			TArray<FString> MotionBanks;
+			TArray<FString> MotionContainers;
 			for (const FREPakExtractItem& Item : Plan.Items)
 			{
-				if (Item.ResourcePath.EndsWith(TEXT(".motbank.4")))
+				if (Item.ResourcePath.EndsWith(TEXT(".motbank.4")) || Item.ResourcePath.EndsWith(TEXT(".motfsm2.45")))
 				{
-					MotionBanks.Add(Item.ResourcePath);
+					MotionContainers.AddUnique(Item.ResourcePath);
 				}
 				Seen.Add(Item.ResourcePath.ToLower());
 				IndexPath(Item.ResourcePath.ToLower());
@@ -93,32 +94,66 @@ namespace
 			{
 				Missing.Add(Path.ToLower());
 			}
-			for (const FString& Source : MotionBanks)
+			for (int32 ContainerIndex = 0; ContainerIndex < MotionContainers.Num(); ++ContainerIndex)
 			{
 				if (Cancelled())
 				{
 					return false;
 				}
 				TArray<uint8> Bytes;
-				FREMotionBank Bank;
-				FString BankError;
-				if (!Archives.Read(Source, Bytes, BankError) || !RE2UE::ReadMotbank(Bytes, Source, Bank, BankError))
+				const FString Source = MotionContainers[ContainerIndex];
+				FString ContainerError;
+				if (!Archives.Read(Source, Bytes, ContainerError))
 				{
-					Plan.Issues.Add({Source, FString(), BankError});
+					Plan.Issues.Add({Source, FString(), ContainerError});
 					continue;
 				}
 				TArray<FString> References;
-				for (const auto& Entry : Bank.Entries)
+				const bool bBank = Source.EndsWith(TEXT(".motbank.4"));
+				if (bBank)
 				{
-					References.AddUnique(Entry.Path);
+					FREMotionBank Bank;
+					if (!RE2UE::ReadMotbank(Bytes, Source, Bank, ContainerError))
+					{
+						Plan.Issues.Add({Source, FString(), ContainerError});
+						continue;
+					}
+					for (const auto& Entry : Bank.Entries)
+					{
+						References.AddUnique(Entry.Path);
+					}
+					if (!Bank.UserVariables.IsEmpty())
+					{
+						References.AddUnique(Bank.UserVariables);
+					}
+					if (!Bank.JointMap.IsEmpty())
+					{
+						References.AddUnique(Bank.JointMap);
+					}
 				}
-				if (!Bank.UserVariables.IsEmpty())
+				else
 				{
-					References.Add(Bank.UserVariables);
-				}
-				if (!Bank.JointMap.IsEmpty())
-				{
-					References.Add(Bank.JointMap);
+					FREMotionFsm Fsm;
+					if (!RE2UE::ReadMotfsm(Bytes, Source, Fsm, ContainerError))
+					{
+						Plan.Issues.Add({Source, FString(), ContainerError});
+						continue;
+					}
+					References = MoveTemp(Fsm.ResourcePaths);
+					for (const auto& Node : Fsm.Nodes)
+					{
+						if (!Node.ReferenceTree.IsEmpty())
+						{
+							References.AddUnique(Node.ReferenceTree);
+						}
+					}
+					// DD2 ch00 locomotion profile dependencies are supplied by the game setup,
+					// not by the generic MOTFSM2 resource table.
+					if (Library.Game == TEXT("DD2") && Source == Prefix + TEXT("appsystem/ch/ch000/motionfsm/ch000000.motfsm2.45"))
+					{
+						References.AddUnique(TEXT("appsystem/ch/common/human/motionbank/humancommon.motbank"));
+						References.AddUnique(TEXT("appsystem/ch/ch000/motionfsm/ch000000_upperbody.motfsm2"));
+					}
 				}
 				for (const FString& Path : References)
 				{
@@ -129,7 +164,12 @@ namespace
 						Plan.Issues.Add({Path, FString(), TEXT("No declared version for ") + Type});
 						continue;
 					}
-					Add(Prefix + Path + TEXT(".") + *Version, Source, TEXT("MOTBANK"), false);
+					const FString Resource = Prefix + Path + TEXT(".") + *Version;
+					Add(Resource, Source, bBank ? TEXT("MOTBANK") : TEXT("MOTFSM2"), false);
+					if ((Type == TEXT("motbank") || Type == TEXT("motfsm2")) && Archives.Find(Resource))
+					{
+						MotionContainers.AddUnique(Resource);
+					}
 				}
 			}
 			for (FMeshDependencies& Mesh : Meshes)
