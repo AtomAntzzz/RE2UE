@@ -20,13 +20,12 @@ class Graph:
         self.is_function = is_function
         self.parameters = {}
         self.nodes = []
+        self.layout_groups = {}
         self.group = 'Inputs'
         self.description = ''
-        self.section = -1
         self.row = 0
 
     def section_start(self, title, description):
-        self.section += 1
         self.row = 0
         self.group = title
         self.description = description
@@ -35,9 +34,7 @@ class Graph:
         lib = unreal.MaterialEditingLibrary
         create = (lib.create_material_expression_in_function if self.is_function
                   else lib.create_material_expression)
-        expression = create(self.asset, getattr(unreal, 'MaterialExpression' + cls),
-                            -7000 + self.section * 2100 + (self.row % 5) * 340,
-                            (self.row // 5) * 260)
+        expression = create(self.asset, getattr(unreal, 'MaterialExpression' + cls), 0, 0)
         assert expression is not None, cls
         expression.set_editor_property('desc', self.group + (' - ' + self.description if self.row == 0 else ''))
         self.row += 1
@@ -46,6 +43,7 @@ class Graph:
                 value = unreal.LinearColor(*value)
             expression.set_editor_property(key, value)
         self.nodes.append(expression)
+        self.layout_groups[expression.get_name()] = self.group
         for pin, source in (inputs or {}).items():
             self.link(source, expression, pin)
         return expression, ''
@@ -212,6 +210,9 @@ def create_functions(scratch):
         graph.section_start(name, 'Shared native nodes; explicit inputs, no hidden instance parameters.')
         builder(graph, result) if name == 'Detail' else builder(graph)
         unreal.MaterialEditingLibrary.update_material_function(function)
+        layout = json.loads(unreal.AgentGraphLayoutLibrary.layout_asset(
+            function.get_path_name(), groups_json=json.dumps(graph.layout_groups)))
+        assert layout['success'], layout
         assert unreal.EditorAssetLibrary.save_loaded_asset(function)
         exported = json.loads(unreal.AgentGraphMaterialLibrary.export_material_function_graph(function.get_path_name()))
         assert exported['success'], exported
@@ -455,6 +456,9 @@ def create_surface(family, functions, textures, scratch):
             assert unreal.MaterialEditingLibrary.get_material_property_input_node(mat, prop) == source[0], key
             root_report[key] = {'node': source[0].get_name(), 'output': source[1]}
     unreal.MaterialEditingLibrary.recompile_material(mat)
+    layout = json.loads(unreal.AgentGraphLayoutLibrary.layout_asset(
+        mat.get_path_name(), groups_json=json.dumps(g.layout_groups)))
+    assert layout['success'], layout
     assert unreal.EditorAssetLibrary.save_loaded_asset(mat), name
     exported = json.loads(unreal.AgentGraphMaterialLibrary.export_material_graph(mat.get_path_name()))
     errors = json.loads(unreal.AgentGraphMaterialLibrary.get_material_compile_errors(mat.get_path_name()))

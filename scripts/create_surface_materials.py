@@ -247,7 +247,8 @@ def create_surface(name, shading_model, textures, scratch):
         assert lib.connect_material_property(source, '', prop), (key, prop)
         assert lib.get_material_property_input_node(mat, prop) == source, key
         root_report[key] = source.get_name()
-    lib.layout_material_expressions(mat)
+    layout = json.loads(unreal.AgentGraphLayoutLibrary.layout_asset(mat.get_path_name()))
+    assert layout['success'], layout
     lib.recompile_material(mat)
     assert assets.save_loaded_asset(mat), path
 

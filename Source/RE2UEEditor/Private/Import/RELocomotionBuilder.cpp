@@ -1,4 +1,5 @@
 #include "Import/RELocomotionBuilder.h"
+#include "AgentGraphLayoutLibrary.h"
 #include "Animation/AnimBlueprint.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimSequence.h"
@@ -55,15 +56,11 @@ namespace
 	{
 		UEdGraph* Graph;
 		FString& Error;
-		int32 Index = 0;
 
 		template <typename T, typename Configure> T* Add(Configure Setup)
 		{
 			FGraphNodeCreator<T> Creator(*Graph);
 			T* Node = Creator.CreateNode(false);
-			Node->NodePosX = (Index % 6) * 260;
-			Node->NodePosY = (Index / 6) * 220;
-			++Index;
 			Setup(Node);
 			Creator.Finalize();
 			return Node;
@@ -151,7 +148,7 @@ namespace
 
 	UK2Node_Event* AddEvent(UBlueprint* Blueprint, FNativeGraph& Builder, UClass* Class, FName Name)
 	{
-		int32 Y = Builder.Index++ * 220;
+		int32 Y = 0;
 		return FKismetEditorUtilities::AddDefaultEventNode(Blueprint, Builder.Graph, Name, Class, Y);
 	}
 
@@ -704,6 +701,10 @@ bool RE2UE::BuildLocomotion(const FLocomotionBuildInput& Input, FLocomotionBuild
 		return false;
 	}
 	Result.Assets.Add(Result.CharacterBlueprint);
+	if (!UAgentGraphLayoutLibrary::LayoutObject(Blueprint, Error) || !UAgentGraphLayoutLibrary::LayoutObject(Result.CharacterBlueprint, Error))
+	{
+		return false;
+	}
 	for (UObject* Asset : Result.Assets)
 	{
 		Asset->MarkPackageDirty();

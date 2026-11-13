@@ -10,7 +10,7 @@ UE 5.8 / Win64 编辑器插件：浏览 `.reassetlib` 索引和缩略图，从�
 
 ## 使用
 
-1. 把插件放入项目 `Plugins/RE2UE`，编译 Development Editor；随附 `Content/Materials` 必须保留。
+1. 把插件放入项目 `Plugins/RE2UE`，同时安装 `AgentGraphTools`，编译 Development Editor；随附 `Content/Materials` 必须保留。编辑器的 PATH 须包含 Node.js，在 `AgentGraphTools/Tools/GraphLayout` 执行一次 `npm ci --ignore-scripts --no-audit --no-fund` 安装锁定的 ELK 依赖。
 2. 在 Window 菜单打开 **RE Asset Browser**，也可运行编辑器命令 `RE2UE.Open`。Add 支持在线下载 DD2 索引或安装本地 `.reassetlib`。
 3. 选择“绑定已有目录”，填写游戏 DD2、平台 stm、解压根目录（其下有 `natives/stm`）和项目内 ImportRoot。
 4. 搜索并选择资源。Validate 检查来源和必需依赖；Import 自动做相同必要检查，无需先 Validate。
@@ -27,6 +27,8 @@ MOTFSM2 导入保留节点、条件、动作参数和引用到 `FSM_` 数据资�
 “更多操作”可以重检、打开已导入的 UE 资产，或显式导入并放置网格（面板默认当前关卡原点；接口可指定变换）。关卡改变时保留导入资产但不放置。
 
 ## 自动化
+
+移动配置生成器与 `create_materials.py`、`create_surface_materials.py`、`create_surface_materials_v3.py` 已接入统一图表布局：按真实节点大小、连线方向及功能组排列，完成后沿原流程保存。布局依赖只用于有 Slate 界面的编辑器生成阶段，游戏运行不依赖 Node/ELK。缺依赖会明确报错，不退回固定列数网格。已有资产不会因打开或保存而自动重排；这项改动不要求以后每次导入增加截图或验收报告。范围、旧资产整理方式与本次测试见 [布局接入记录](docs/acceptance/2026-11-14-graph-layout.md)。
 
 UI、命令与 Python 反射共用 `URE2UESubsystem`。命令输入明确的请求 JSON 文件，不读取窗口选择：
 

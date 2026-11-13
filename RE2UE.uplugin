@@ -13,6 +13,9 @@
       "LoadingPolicy": "Editor"
     }
   ],
+  "Plugins": [
+    { "Name": "AgentGraphTools", "Enabled": true }
+  ],
   "Modules": [
     {
       "Name": "RE2UEEditor",
