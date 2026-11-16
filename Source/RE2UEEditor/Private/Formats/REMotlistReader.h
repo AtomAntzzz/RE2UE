@@ -1,6 +1,8 @@
 #pragma once
 #include "CoreMinimal.h"
 
+class FJsonObject;
+
 struct FREMotionVectorKey
 {
 	float Frame = 0;
@@ -27,6 +29,8 @@ struct FREMotionBone
 struct FREMotionTrack
 {
 	int32 BoneIndex = INDEX_NONE;
+	int32 SourceBoneIndex = INDEX_NONE;
+	uint32 BoneHash = 0;
 	TArray<FREMotionVectorKey> Translations;
 	TArray<FREMotionRotationKey> Rotations;
 	TArray<FREMotionVectorKey> Scales;
@@ -41,6 +45,7 @@ struct FREMotionClip
 	FString Name;
 	float FrameRate = 0;
 	float EndFrame = 0;
+	uint16 SourceBoneCount = 0;
 	TArray<FREMotionBone> Bones;
 	TArray<FREMotionTrack> Tracks;
 };
@@ -51,17 +56,35 @@ struct FREMotionDiagnostic
 	FString Message;
 };
 
+// Named source slots without skeletal tracks are metadata, not playable clips.
+struct FREMotionEmptyAction
+{
+	int32 BankEntryIndex = INDEX_NONE;
+	FString MotlistSource;
+	int32 SlotIndex = INDEX_NONE;
+	uint32 MotionId = 0;
+	FString Name;
+	uint16 BoneCount = 0;
+	float FrameRate = 0;
+	float EndFrame = 0;
+};
+
 struct FREMotionList
 {
 	FString Name;
 	int32 SlotCount = 0;
 	int32 EmptySlotCount = 0;
 	TArray<FREMotionClip> Clips;
+	// Curves with source bone identities but no known hierarchy/default pose.
+	// These records cannot be imported as playable skeletal animations.
+	TArray<FREMotionClip> UnboundActions;
+	TArray<FREMotionEmptyAction> EmptyActions;
+	TArray<TSharedPtr<FJsonObject>> Trees;
 	TArray<FREMotionDiagnostic> Diagnostics;
 };
 
 namespace RE2UE
 {
-// Invalid containers fail; independent invalid/unsupported actions are diagnosed.
-bool ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionList& Out, FString& Error);
-}
+	// Invalid containers fail; independent invalid/unsupported actions are diagnosed.
+	bool ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionList& Out, FString& Error);
+} // namespace RE2UE

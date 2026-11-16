@@ -6,7 +6,7 @@
 
 1. 使用方法与任务接口读 [README](README.md)。判断“现在支持什么”读 [DD2 覆盖记录的当前摘要](docs/re-engine-games/dd2-support.md)，不要从首轮报告或计划推断当前能力。
    **接入新游戏必读 [新游戏交付标准](docs/re-engine-games/delivery-standard.md)**：未明确缩小范围时，默认至少交付当前 DD2 的全部适用能力和验收深度，逐项对照 B01–B13；只做库/解包/mesh 不得称完整接入。交付前复核最新标准，不能沿用过时首轮范围。
-2. 只读取本次工作对应的下表资料，再定位源码与测试；无需开工就读完全部历史报告。
+2. 后续游戏行为采集与 UE 规则对照见 [TODO](docs/TODO.md)。只读取本次工作对应的下表资料，再定位源码与测试；无需开工就读完全部历史报告。
 3. 动手前确认工作区改动、游戏与文件版本、源目录、目标项目和正在运行的 Editor。机器路径来自项目 `.ue-py-config.json`、本机测试配置及实际绑定，不照抄报告中的路径。
 
 | 本次工作 | 首先读取 | 代码入口 |
@@ -15,7 +15,7 @@
 | 缺依赖、补提贴图、MDF 对应 | [提取与依赖](docs/acceptance/2026-11-10-extraction-dependencies.md) | `Private/Library/`、`Private/Operations/` |
 | MESH / MPLY、全部 LOD | [LOD 验收](docs/acceptance/2026-11-12-mesh-lods.md) | `Private/Formats/`、`Private/Import/` |
 | MDF / TEX、母材质、MR / MI | [V3 材质与继承](docs/acceptance/2026-11-11-material-v3-routes.md)，改通道映射再读[图输入约定](docs/acceptance/2026-11-11-material-v3-graph-contract.md) | `Private/Operations/REMaterialSurface.cpp`、`Private/Import/`、`scripts/` |
-| MOTLIST / MOTBANK、角色骨架、AnimSequence | [动画验收](docs/acceptance/2026-11-12-motlist-import.md)、[动作库与依赖](docs/acceptance/2026-11-13-motbank-import.md) | `Private/Formats/`、`Private/Import/` |
+| MOTLIST / MOTBANK、角色骨架、AnimSequence | [动画离线补齐](docs/acceptance/2026-11-17-motion-offline.md)、[动画实导](docs/acceptance/2026-11-12-motlist-import.md)、[动作库与依赖](docs/acceptance/2026-11-13-motbank-import.md) | `Private/Formats/`、`Private/Import/` |
 | MOTFSM2、ch00 状态机、移动角色 | [格式与 RSZ](docs/acceptance/2026-11-13-motfsm-format.md)、[移动配置验收](docs/acceptance/2026-11-13-motfsm-locomotion.md) | `Private/Formats/REMotfsmReader.cpp`、`Private/Operations/RELocomotionPreparation.cpp`、`Private/Import/RELocomotionBuilder.cpp` |
 | CHAIN / CHAIN2、骨骼链物理 | [Chain 验收](docs/acceptance/2026-11-12-chain-import.md)，按其中链接查格式和生成器 | `Private/Formats/`、`Private/Import/` |
 | SCN、嵌套场景、独立关卡 | [场景导入](docs/acceptance/2026-11-13-scn-import.md)，改解析再读[格式证据](docs/acceptance/2026-11-13-scn-format.md) | `Private/Formats/RESceneReader.cpp`、`Private/Operations/REScenePreparation.cpp`、`Private/Import/RESceneBuilder.cpp` |

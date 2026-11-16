@@ -739,6 +739,10 @@ bool URE2UESubsystem::Tick(float)
 							Clip.Bones.Empty();
 							Clip.Tracks.Empty();
 						}
+						for (auto& Clip : Seeds[I].Motions.UnboundActions)
+						{
+							Clip.Tracks.Empty();
+						}
 						Seeds[I].bAnimationMetadataOnly = true;
 					}
 				}
@@ -913,8 +917,8 @@ bool URE2UESubsystem::Tick(float)
 			GConfig->SetString(*Target, TEXT("Result"), *ResultJson, MappingConfig());
 			GConfig->SetString(*Target, TEXT("Request"), *RequestJson, MappingConfig());
 			GConfig->SetString(*Target, TEXT("Source"), *SourceJson, MappingConfig());
-			const auto Asset = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry"))
-				.Get().GetAssetByObjectPath(FSoftObjectPath(Target + TEXT(".") + FPackageName::GetShortName(Target)));
+			const auto Asset =
+			    FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get().GetAssetByObjectPath(FSoftObjectPath(Target + TEXT(".") + FPackageName::GetShortName(Target)));
 			GConfig->SetString(*Target, TEXT("ExpectedClass"), *Asset.AssetClassPath.ToString(), MappingConfig());
 			GConfig->SetBool(*Target, TEXT("NeedsRecheck"), false, MappingConfig());
 		}

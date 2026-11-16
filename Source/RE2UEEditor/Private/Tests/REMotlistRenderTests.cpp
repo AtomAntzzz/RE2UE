@@ -31,7 +31,7 @@
 IMPLEMENT_COMPLEX_AUTOMATION_TEST(FREMotlistRenderTest, "RE2UE.AnimationRender.Real", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 void FREMotlistRenderTest::GetTests(TArray<FString>& Names, TArray<FString>& Commands) const
 {
-	Names = {TEXT("Motlist"), TEXT("Motbank")};
+	Names = {TEXT("Motlist"), TEXT("Motbank"), TEXT("Offline")};
 	Commands = Names;
 }
 
@@ -43,7 +43,7 @@ bool FREMotlistRenderTest::RunTest(const FString& Parameters)
 		return true;
 	}
 	const FString Acceptance =
-	    IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / (Parameters == TEXT("Motbank") ? TEXT("Saved/Acceptance/motbank-2026-11-13") : TEXT("Saved/Acceptance/motlist-2026-11-12"));
+	    IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / (Parameters == TEXT("Offline") ? TEXT("Saved/Acceptance/motion-offline-2026-11-17") : Parameters == TEXT("Motbank") ? TEXT("Saved/Acceptance/motbank-2026-11-13") : TEXT("Saved/Acceptance/motlist-2026-11-12"));
 	FString Json;
 	TSharedPtr<FJsonObject> Manifest;
 	if (!TestTrue(TEXT("Read real import manifest"), FFileHelper::LoadFileToString(Json, *(Acceptance / TEXT("real-import-manifest.json")))) ||
@@ -186,7 +186,7 @@ bool FREMotlistRenderTest::RunTest(const FString& Parameters)
 			}
 		}
 		TestTrue(TEXT("Capture contains visible nonuniform geometry"), VisiblePixels > Pixels.Num() / 100);
-		const FString Filename = Directory / FString::Printf(TEXT("ch20_000_pose_%02d.png"), Frame);
+		const FString Filename = Directory / FString::Printf(TEXT("%s_pose_%02d.png"), Parameters == TEXT("Offline") ? TEXT("ch53_001") : TEXT("ch20_000"), Frame);
 		TUniquePtr<FArchive> Output(IFileManager::Get().CreateFileWriter(*Filename));
 		if (!TestNotNull(TEXT("Open PNG output"), Output.Get())) return false;
 		if (!TestTrue(TEXT("Export actual render target as PNG"), FImageUtils::ExportRenderTarget2DAsPNG(Target, *Output))) return false;

@@ -49,6 +49,7 @@ struct FREPreparedAsset
 	FREMesh Mesh;
 	FREMotionList Motions;
 	FREMotionBank MotionBank;
+	TSharedPtr<FJsonObject> MotionUserVariables, MotionJointMap;
 	FREMotionFsm MotionFsm;
 	TMap<FName, int32> LocomotionRoles;
 	// Successfully decoded references, in bank order, for bounded batch reloading.

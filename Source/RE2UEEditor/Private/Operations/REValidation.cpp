@@ -3,6 +3,8 @@
 #include "REMaterialResolver.h"
 #include "REScenePreparation.h"
 #include "RELocomotionPreparation.h"
+#include "Formats/REMotionMetadataReader.h"
+#include "Dom/JsonObject.h"
 #include "Import/RETextureDecoder.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -42,8 +44,13 @@ FString RE2UE::TargetPackage(const FREOperationRequest& Request, const FString& 
 	return Directory / (Prefix + ObjectTools::SanitizeObjectName(FPaths::GetBaseFilename(LogicalPath)));
 }
 
-FREPreparedAsset RE2UE::Prepare(
-    const FREAssetLibrary& Library, const FREAssetEntry& Entry, const FRESourceBinding& Binding, bool bDecode, const FREPrepareReuse* Reuse, FREMaterialResolver* MaterialResolver, const FString& ExplicitMdf)
+FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
+    const FREAssetEntry& Entry,
+    const FRESourceBinding& Binding,
+    bool bDecode,
+    const FREPrepareReuse* Reuse,
+    FREMaterialResolver* MaterialResolver,
+    const FString& ExplicitMdf)
 {
 	FREPreparedAsset Out;
 	Out.Result.Key = Entry.Key;
@@ -207,7 +214,8 @@ FREPreparedAsset RE2UE::Prepare(
 	{
 		if (!ReadScene(Bytes, Out.Source, Out.Scene, Error))
 		{
-			Block(TEXT("InvalidScene"), Out.Source, Error); return Out;
+			Block(TEXT("InvalidScene"), Out.Source, Error);
+			return Out;
 		}
 		PrepareSceneDependencies(Out, Library, Binding, MaterialResolver);
 		Out.Result.Outcome = EREItemOutcome::Validated;
@@ -222,18 +230,29 @@ FREPreparedAsset RE2UE::Prepare(
 		}
 		for (const auto& Diagnostic : Out.Chain.Diagnostics)
 		{
-			Issue(Out.Result, TEXT("ChainDiagnostic"), TEXT("Physics"), Out.Source, Diagnostic.Message,
-				NSLOCTEXT("RE2UE", "ReviewChainDiagnostic", "Review the reported chain data. Other supported chains can still be imported.").ToString(), false);
+			Issue(Out.Result,
+			    TEXT("ChainDiagnostic"),
+			    TEXT("Physics"),
+			    Out.Source,
+			    Diagnostic.Message,
+			    NSLOCTEXT("RE2UE", "ReviewChainDiagnostic", "Review the reported chain data. Other supported chains can still be imported.").ToString(),
+			    false);
 		}
 		if (Out.Chain.Groups.IsEmpty())
 		{
-			Block(TEXT("NoChainGroups"), Out.Source,
-				NSLOCTEXT("RE2UE", "NoSupportedChainGroups", "This file contains no supported bone chains to import.").ToString());
+			Block(TEXT("NoChainGroups"), Out.Source, NSLOCTEXT("RE2UE", "NoSupportedChainGroups", "This file contains no supported bone chains to import.").ToString());
 			return Out;
 		}
-		Issue(Out.Result, TEXT("ChainNativeApproximation"), TEXT("Physics"), Out.Source,
-			NSLOCTEXT("RE2UE", "ChainNativeApproximation", "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import.").ToString(),
-			NSLOCTEXT("RE2UE", "ReviewChainSimulation", "Preview the generated Physics Asset and Animation Blueprint, and adjust the simulation for your character.").ToString(), false);
+		Issue(Out.Result,
+		    TEXT("ChainNativeApproximation"),
+		    TEXT("Physics"),
+		    Out.Source,
+		    NSLOCTEXT("RE2UE",
+		        "ChainNativeApproximation",
+		        "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import.")
+		        .ToString(),
+		    NSLOCTEXT("RE2UE", "ReviewChainSimulation", "Preview the generated Physics Asset and Animation Blueprint, and adjust the simulation for your character.").ToString(),
+		    false);
 		Out.Result.Outcome = EREItemOutcome::Validated;
 		return Out;
 	}
@@ -280,6 +299,22 @@ FREPreparedAsset RE2UE::Prepare(
 				Clip.MotlistSource = Source;
 				Out.Motions.Clips.Add(MoveTemp(Clip));
 			}
+			for (auto& Clip : List.UnboundActions)
+			{
+				Clip.BankEntryIndex = I;
+				Clip.MotlistSource = Source;
+				Out.Motions.UnboundActions.Add(MoveTemp(Clip));
+			}
+			for (auto& Tree : List.Trees)
+			{
+				Tree->SetNumberField(TEXT("bankEntryIndex"), I);
+				Out.Motions.Trees.Add(MoveTemp(Tree));
+			}
+			for (auto& Empty : List.EmptyActions)
+			{
+				Empty.BankEntryIndex = I;
+				Out.Motions.EmptyActions.Add(MoveTemp(Empty));
+			}
 		}
 		for (const FString& Path : {Out.MotionBank.UserVariables, Out.MotionBank.JointMap})
 		{
@@ -293,7 +328,15 @@ FREPreparedAsset RE2UE::Prepare(
 			FString Source;
 			if (Library.SourcePath(Dependency, Binding.Root, Binding.Platform, Source, Error))
 			{
-				Read(Source, Bytes);
+				if (Read(Source, Bytes))
+				{
+					const bool bParsed =
+					    Dependency.Type == TEXT("uvar") ? ReadMotionUserVariables(Bytes, Source, Out.MotionUserVariables, Error) : ReadMotionJointMap(Bytes, Source, Out.MotionJointMap, Error);
+					if (!bParsed)
+					{
+						Block(TEXT("InvalidMotionMetadata"), Source, Error);
+					}
+				}
 			}
 			else
 			{
@@ -318,16 +361,28 @@ FREPreparedAsset RE2UE::Prepare(
 		}
 		for (const auto& Diagnostic : Out.Motions.Diagnostics)
 		{
-			Issue(Out.Result, TEXT("SkippedMotion"), TEXT("Animation"), Out.Source,
-				FText::Format(NSLOCTEXT("RE2UE", "MotionDiagnostic", "Motion slot {0}: {1}"),
-					FText::AsNumber(Diagnostic.SlotIndex), FText::FromString(Diagnostic.Message)).ToString(),
-				NSLOCTEXT("RE2UE", "ReviewUnsupportedMotion", "Review the unsupported motion. Other supported motions can still be imported.").ToString(), false);
+			Issue(Out.Result,
+			    TEXT("SkippedMotion"),
+			    TEXT("Animation"),
+			    Out.Source,
+			    FText::Format(NSLOCTEXT("RE2UE", "MotionDiagnostic", "Motion slot {0}: {1}"), FText::AsNumber(Diagnostic.SlotIndex), FText::FromString(Diagnostic.Message)).ToString(),
+			    NSLOCTEXT("RE2UE", "ReviewUnsupportedMotion", "Review the unsupported motion. Other supported motions can still be imported.").ToString(),
+			    false);
+		}
+		if (Out.Motions.Clips.IsEmpty() && Out.Motions.Trees.IsEmpty() && Out.Motions.UnboundActions.IsEmpty() && Out.Motions.EmptyActions.IsEmpty())
+		{
+			Block(TEXT("NoAnimationClips"), Out.Source, NSLOCTEXT("RE2UE", "NoSupportedAnimationClips", "This motion list contains no supported skeletal animation clips to import.").ToString());
+			return Out;
 		}
 		if (Out.Motions.Clips.IsEmpty())
 		{
-			Block(TEXT("NoAnimationClips"), Out.Source,
-				NSLOCTEXT("RE2UE", "NoSupportedAnimationClips", "This motion list contains no supported skeletal animation clips to import.").ToString());
-			return Out;
+			Issue(Out.Result,
+			    TEXT("MotionSourceDataOnly"),
+			    TEXT("Animation"),
+			    Out.Source,
+			    NSLOCTEXT("RE2UE", "MotionSourceDataOnly", "This source imports reference data only; it contains no playable skeletal animation clips.").ToString(),
+			    NSLOCTEXT("RE2UE", "InspectMotionSource", "Inspect the generated motion source data. Runtime tree evaluation and unresolved skeleton binding are not applied.").ToString(),
+			    false);
 		}
 		Out.Result.Outcome = EREItemOutcome::Validated;
 		return Out;

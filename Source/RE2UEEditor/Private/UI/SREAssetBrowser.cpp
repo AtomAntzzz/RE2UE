@@ -1823,7 +1823,7 @@ void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 		                    ? NSLOCTEXT("RE2UE", "LocomotionSkeletonHelp", "Select the character's Skeletal Mesh. Its Skeleton is used to create the ch00 Animation Blueprint and playable character.")
 		                    : NSLOCTEXT("RE2UE",
 		                          "AnimationSkeletonHelp",
-		                          "Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."))] +
+		                          "Select the character's Skeleton to import playable motions. Sources containing only motion trees, empty actions or unbound curves can leave this blank and import reference data. The selected Skeleton is not modified."))] +
 		    SVerticalBox::Slot().AutoHeight().Padding(12, 0)[SNew(SObjectPropertyEntryBox)
 		            .AllowedClass(USkeleton::StaticClass())
 		            .Visibility(bHasAnimations ? EVisibility::Visible : EVisibility::Collapsed)
@@ -1852,7 +1852,7 @@ void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 		        .HAlign(HAlign_Right)
 		        .Padding(12)[SNew(SButton)
 		                .Text(NSLOCTEXT("RE2UE", "Import", "Import"))
-		                .IsEnabled_Lambda([Selected, SelectedMesh, bHasAnimations, bHasMotionFsm] { return (!bHasAnimations || !Selected->IsEmpty()) && (!bHasMotionFsm || !SelectedMesh->IsEmpty()); })
+		                .IsEnabled_Lambda([SelectedMesh, bHasMotionFsm] { return !bHasMotionFsm || !SelectedMesh->IsEmpty(); })
 		                .OnClicked_Lambda([Weak = TWeakPtr<SREAssetBrowser>(SharedThis(this)), Request, Selected, SelectedMesh, WeakWindow = TWeakPtr<SWindow>(Window)]() mutable
 		{
 			Request.AnimationSkeleton = *Selected;

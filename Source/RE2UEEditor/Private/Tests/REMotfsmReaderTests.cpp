@@ -128,6 +128,10 @@ bool FREMotfsmSurveyTest::RunTest(const FString&)
 	TestTrue(TEXT("Save source survey"), FFileHelper::SaveStringToFile(Json, *(Directory / TEXT("native-survey.json"))));
 	TestEqual(TEXT("Every source has one result"), Files.Num(), Sources.Num());
 	TestEqual(TEXT("Both ch00 profiles found and passed"), Ch00Passed, 2);
+	TestEqual(TEXT("Every DD2 MOTFSM schema variant reads"), Readable, 280);
+	TestEqual(TEXT("No observed unsupported schema remains"), UnsupportedSchema, 0);
+	TestEqual(TEXT("No structural failures"), OtherFailures, 0);
+	TestEqual(TEXT("Full corpus node population"), Nodes, 81967);
 	AddInfo(
 	    FString::Printf(TEXT("MOTFSM45 structure: %d/%d readable, %d unsupported schema, %d other failures; no runtime behavior claim"), Readable, Sources.Num(), UnsupportedSchema, OtherFailures));
 	return true;
@@ -167,9 +171,7 @@ bool FREMotfsmInlineStructTest::RunTest(const FString&)
 	{
 		return false;
 	}
-	TestFalse(TEXT("Different observed CRC is not accepted by type name"), RE2UE::ReadMotfsm(Bytes, DifferentCRC, Fsm, Error));
-	TestTrue(TEXT("Different CRC has an explicit unsupported diagnostic"), Error.Contains(TEXT("unknown DD2 MOTFSM type/CRC")));
-	TestTrue(TEXT("Unsupported profile publishes no partial graph"), Fsm.Nodes.IsEmpty());
+	TestTrue(TEXT("Different observed CRC has its exact historical schema"), RE2UE::ReadMotfsm(Bytes, DifferentCRC, Fsm, Error));
 	const FString StaticSource = Root / TEXT("natives/stm/appsystem/gimmick/gminteract/gmaiinteract/gmaiinteract_01_fsm.motfsm2.45");
 	if (!TestTrue(TEXT("Static action source"), FFileHelper::LoadFileToArray(Bytes, *StaticSource)))
 	{
@@ -185,5 +187,143 @@ bool FREMotfsmInlineStructTest::RunTest(const FString&)
 	TestEqual(TEXT("Action reference selects the static section"), Bound->GetStringField(TEXT("section")), FString(TEXT("staticAction")));
 	TestEqual(TEXT("Static action object index"), Bound->GetIntegerField(TEXT("objectIndex")), 0);
 	TestEqual(TEXT("Static action instance index"), Bound->GetIntegerField(TEXT("instanceIndex")), 1);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREMotfsmVariableSectionsTest, "RE2UE.MotionFsm.VariableSections", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREMotfsmVariableSectionsTest::RunTest(const FString&)
+{
+	const FString Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT"));
+	const FString Source = Root / TEXT("natives/stm/appsystem/ch/ch000/motionfsm/ch000000.motfsm2.45");
+	TArray<uint8> Bytes;
+	if (!TestTrue(TEXT("Real FSM with base variables"), FFileHelper::LoadFileToArray(Bytes, *Source)))
+	{
+		return false;
+	}
+	FREMotionFsm Fsm;
+	FString Error;
+	if (!TestTrue(TEXT("Read all variable sections"), RE2UE::ReadMotfsm(Bytes, Source, Fsm, Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	if (!TestTrue(TEXT("Variable sections are structurally decoded"), Fsm.Metadata->HasTypedField<EJson::Object>(TEXT("decodedSections"))))
+	{
+		return false;
+	}
+	const auto Decoded = Fsm.Metadata->GetObjectField(TEXT("decodedSections"));
+	TestEqual(TEXT("Main variable block is empty"), Decoded->GetObjectField(TEXT("variable"))->GetArrayField(TEXT("variables")).Num(), 0);
+	const auto& BaseVariables = Decoded->GetArrayField(TEXT("baseVariable"));
+	if (!TestEqual(TEXT("All base-variable blocks preserved"), BaseVariables.Num(), 26))
+	{
+		return false;
+	}
+	const auto& Variables = BaseVariables[17]->AsObject()->GetArrayField(TEXT("variables"));
+	if (!TestEqual(TEXT("Sit and four stand variables"), Variables.Num(), 5))
+	{
+		return false;
+	}
+	TestEqual(TEXT("First base variable name"), Variables[0]->AsObject()->GetStringField(TEXT("name")), FString(TEXT("SitMotion")));
+	TestEqual(TEXT("Stand expression variable name"), Variables[1]->AsObject()->GetStringField(TEXT("name")), FString(TEXT("StandFront")));
+	TestTrue(TEXT("Stand expression tree preserved"), Variables[1]->AsObject()->HasTypedField<EJson::Object>(TEXT("expression")));
+	TestFalse(TEXT("Base variables remain unevaluated"), BaseVariables[17]->AsObject()->GetBoolField(TEXT("runtime_evaluated")));
+	TestEqual(TEXT("No prefab references in main graph"), Decoded->GetArrayField(TEXT("referencePrefabGameObjects")).Num(), 0);
+	const auto Raw = Fsm.Metadata->GetObjectField(TEXT("uninterpretedSections"));
+	TestTrue(TEXT("Retained raw section explicitly marked decoded"), Raw->GetObjectField(TEXT("variable"))->GetBoolField(TEXT("decoded")));
+	uint64 Tree = 0, Variable = 0, Base = 0;
+	FMemory::Memcpy(&Tree, Bytes.GetData() + 16, 8);
+	FMemory::Memcpy(&Variable, Bytes.GetData() + Tree + 12 + 15 * 8, 8);
+	FMemory::Memcpy(&Base, Bytes.GetData() + Tree + 12 + 16 * 8, 8);
+	TArray<uint8> Invalid = Bytes;
+	const uint64 Huge = MAX_uint64;
+	FMemory::Memcpy(Invalid.GetData() + Tree + Base + 4, &Huge, 8);
+	TestFalse(TEXT("Reject base-variable offset outside section"), RE2UE::ReadMotfsm(Invalid, Source, Fsm, Error));
+	TestTrue(TEXT("Invalid base-variable table publishes no graph"), Fsm.Nodes.IsEmpty());
+	Invalid = Bytes;
+	const uint32 UnknownVersion = 99;
+	FMemory::Memcpy(Invalid.GetData() + Tree + Variable, &UnknownVersion, 4);
+	TestFalse(TEXT("Reject unknown embedded UVAR version"), RE2UE::ReadMotfsm(Invalid, Source, Fsm, Error));
+	Invalid = Bytes;
+	const uint64 BeforeVariableBlock = 16;
+	FMemory::Memcpy(Invalid.GetData() + Tree + Variable + 8, &BeforeVariableBlock, 8);
+	TestFalse(TEXT("Reject UVAR name pointer into another BHVT section"), RE2UE::ReadMotfsm(Invalid, Source, Fsm, Error));
+	const FString UserSource = Root / TEXT("natives/stm/appsystem/ch/ch250/motionfsm/ch250.motfsm2.45");
+	if (!TestTrue(TEXT("Real userdata pool source"), FFileHelper::LoadFileToArray(Bytes, *UserSource)))
+	{
+		return false;
+	}
+	if (!RE2UE::ReadMotfsm(Bytes, UserSource, Fsm, Error))
+	{
+		AddError(Error);
+		return false;
+	}
+	const auto& Userdata = Fsm.Metadata->GetObjectField(TEXT("decodedSections"))->GetArrayField(TEXT("userdataPaths"));
+	if (!TestEqual(TEXT("One typed userdata path"), Userdata.Num(), 1))
+	{
+		return false;
+	}
+	TestEqual(TEXT("Userdata class name"), Userdata[0]->AsObject()->GetStringField(TEXT("type")), FString(TEXT("app.ThrowWeaponParameter")));
+	TestEqual(TEXT("Userdata dependency path"), Userdata[0]->AsObject()->GetStringField(TEXT("path")), FString(TEXT("appsystem/ch/ch250/userdata/ch250throwweaponparam.user")));
+	const FString PackedSource = Root / TEXT("natives/stm/appsystem/gimmick/gminteract/gmaiinteract/gmaiinteract_05_fsm.motfsm2.45");
+	if (!TestTrue(TEXT("Real UVAR with a string immediately after a boolean"), FFileHelper::LoadFileToArray(Bytes, *PackedSource)))
+	{
+		return false;
+	}
+	if (!RE2UE::ReadMotfsm(Bytes, PackedSource, Fsm, Error))
+	{
+		AddError(Error);
+		return false;
+	}
+	TestEqual(TEXT("Packed-variable FSM node population"), Fsm.Nodes.Num(), 10);
+	const auto& PackedVariables = Fsm.Metadata->GetObjectField(TEXT("decodedSections"))->GetObjectField(TEXT("variable"))->GetArrayField(TEXT("variables"));
+	if (!TestEqual(TEXT("One packed boolean variable"), PackedVariables.Num(), 1))
+	{
+		return false;
+	}
+	TestEqual(TEXT("Unaligned UTF16 variable name"), PackedVariables[0]->AsObject()->GetStringField(TEXT("name")), FString(TEXT("Female")));
+	TestFalse(TEXT("Packed boolean value preserved"), PackedVariables[0]->AsObject()->GetBoolField(TEXT("value")));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREMotfsmSchemaVariantTest, "RE2UE.MotionFsm.SchemaVariant", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREMotfsmSchemaVariantTest::RunTest(const FString&)
+{
+	const FString Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT"));
+	const FString Source = Root / TEXT("natives/stm/appsystem/ch/ch300/motionfsm/humannpc.motfsm2.45");
+	TArray<uint8> Bytes;
+	if (!TestTrue(TEXT("Exact historical schema-CRC source"), FFileHelper::LoadFileToArray(Bytes, *Source)))
+	{
+		return false;
+	}
+	FREMotionFsm Fsm;
+	FString Error;
+	if (!TestTrue(TEXT("Observed cc49e96b type uses its exact historical schema"), RE2UE::ReadMotfsm(Bytes, Source, Fsm, Error)))
+	{
+		AddInfo(Error);
+		return false;
+	}
+	const auto& Instances = Fsm.Metadata->GetObjectField(TEXT("sections"))->GetObjectField(TEXT("action"))->GetArrayField(TEXT("instances"));
+	const auto Instance = Instances[2829]->AsObject();
+	TestEqual(TEXT("Historical source CRC preserved"), Instance->GetStringField(TEXT("crc")), FString(TEXT("cc49e96b")));
+	const auto Fields = Instance->GetObjectField(TEXT("fields"));
+	TestEqual(TEXT("Historical action ID"), uint32(Fields->GetNumberField(TEXT("ID"))), 1421861355u);
+	const auto& Talks = Fields->GetArrayField(TEXT("TargetTalks"));
+	if (!TestEqual(TEXT("Historical talk array count"), Talks.Num(), 2))
+	{
+		return false;
+	}
+	TestEqual(TEXT("Historical first talk"), int32(Talks[0]->AsNumber()), 609);
+	TestEqual(TEXT("Historical second talk"), int32(Talks[1]->AsNumber()), 622);
+	TestEqual(TEXT("Historical emotion"), Fields->GetIntegerField(TEXT("Emotion")), 0);
+	TestEqual(TEXT("Historical mouth type"), Fields->GetIntegerField(TEXT("Mouth")), 1);
+	uint64 Tree = 0, Action = 0, Info = 0;
+	FMemory::Memcpy(&Tree, Bytes.GetData() + 16, 8);
+	FMemory::Memcpy(&Action, Bytes.GetData() + Tree + 20, 8);
+	FMemory::Memcpy(&Info, Bytes.GetData() + Tree + Action + 24, 8);
+	const uint32 UnknownCRC = 0x12345678;
+	FMemory::Memcpy(Bytes.GetData() + Tree + Action + Info + 2829 * 8 + 4, &UnknownCRC, 4);
+	TestFalse(TEXT("Unknown variant is not accepted by type name or matching fields"), RE2UE::ReadMotfsm(Bytes, Source, Fsm, Error));
+	TestTrue(TEXT("Unknown CRC remains explicit"), Error.Contains(TEXT("unknown DD2 MOTFSM type/CRC")));
+	TestTrue(TEXT("Unknown schema publishes no graph"), Fsm.Nodes.IsEmpty());
 	return true;
 }

@@ -2338,6 +2338,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Inspect the generated motion source data. Runtime tree evaluation and unresolved skeleton binding are not applied."
+					},
+					"Translation": {
+						"Text": "请检查生成的动作源数据。当前不执行动作树，也不猜测未确定的骨架绑定。"
+					},
+					"Key": "InspectMotionSource"
+				},
+				{
+					"Source": {
 						"Text": "Install Local Library Package"
 					},
 					"Translation": {
@@ -4291,10 +4300,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."
+						"Text": "Select the character's Skeleton to import playable motions. Sources containing only motion trees, empty actions or unbound curves can leave this blank and import reference data. The selected Skeleton is not modified."
 					},
 					"Translation": {
-						"Text": "请选择角色的骨架。每个受支持动作会生成一个动画序列，所选骨架不会被修改。"
+						"Text": "请选择角色骨架以导入可播放动作。仅包含动作树、空动作或未绑定曲线的源文件可留空，导入参考数据。不会修改所选骨架。"
 					},
 					"Key": "AnimationSkeletonHelp"
 				},
@@ -5017,6 +5026,15 @@
 						"Text": "首轮未支持此资源类型"
 					},
 					"Key": "ThisResourceTypeIsNotSupportedInTheFirst"
+				},
+				{
+					"Source": {
+						"Text": "This source imports reference data only; it contains no playable skeletal animation clips."
+					},
+					"Translation": {
+						"Text": "此源文件仅导入参考数据，不含可播放的骨骼动画片段。"
+					},
+					"Key": "MotionSourceDataOnly"
 				},
 				{
 					"Source": {

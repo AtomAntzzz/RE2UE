@@ -52,6 +52,7 @@ bool FREMotfsmSourceAssetTest::RunTest(const FString&)
 	}
 	TestEqual(TEXT("Every upper-body source node preserved"), Json->GetArrayField(TEXT("nodes")).Num(), 555);
 	TestTrue(TEXT("Unevaluated variable bytes preserved"), Json->HasTypedField<EJson::Object>(TEXT("uninterpretedSections")));
+	TestTrue(TEXT("Decoded variable and reference sections survive asset serialization"), Json->HasTypedField<EJson::Object>(TEXT("decodedSections")));
 	Request.FlatTarget += TEXT("_ChangedSource");
 	Prepared.Files[0].Size += 1; // Simulate a source changing after asynchronous preparation.
 	Result = Prepared.Result;

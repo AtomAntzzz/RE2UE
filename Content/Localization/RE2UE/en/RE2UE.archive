@@ -2338,6 +2338,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Inspect the generated motion source data. Runtime tree evaluation and unresolved skeleton binding are not applied."
+					},
+					"Translation": {
+						"Text": "Inspect the generated motion source data. Runtime tree evaluation and unresolved skeleton binding are not applied."
+					},
+					"Key": "InspectMotionSource"
+				},
+				{
+					"Source": {
 						"Text": "Install Local Library Package"
 					},
 					"Translation": {
@@ -4291,10 +4300,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."
+						"Text": "Select the character's Skeleton to import playable motions. Sources containing only motion trees, empty actions or unbound curves can leave this blank and import reference data. The selected Skeleton is not modified."
 					},
 					"Translation": {
-						"Text": "Select the character's Skeleton. Each supported motion is imported as an Animation Sequence. The selected Skeleton is not modified."
+						"Text": "Select the character's Skeleton to import playable motions. Sources containing only motion trees, empty actions or unbound curves can leave this blank and import reference data. The selected Skeleton is not modified."
 					},
 					"Key": "AnimationSkeletonHelp"
 				},
@@ -5017,6 +5026,15 @@
 						"Text": "This resource type is not supported in the first pass"
 					},
 					"Key": "ThisResourceTypeIsNotSupportedInTheFirst"
+				},
+				{
+					"Source": {
+						"Text": "This source imports reference data only; it contains no playable skeletal animation clips."
+					},
+					"Translation": {
+						"Text": "This source imports reference data only; it contains no playable skeletal animation clips."
+					},
+					"Key": "MotionSourceDataOnly"
 				},
 				{
 					"Source": {

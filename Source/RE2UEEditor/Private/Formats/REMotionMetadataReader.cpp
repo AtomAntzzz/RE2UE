@@ -1,0 +1,503 @@
+#include "REMotionMetadataReader.h"
+#include "REBinaryReader.h"
+#include "Dom/JsonObject.h"
+
+// Layout reference: REE-Lib UVarFile.cs / JmapFile.cs (MIT, shadowcookie 2025).
+// Independently decoded against DD2 UVAR3/JMAP29 samples. No runtime evaluation.
+namespace
+{
+	using FValues = TArray<TSharedPtr<FJsonValue>>;
+	class FMetadataReader
+	{
+		FREBinaryReader Reader;
+		uint64 Minimum;
+		uint64 Size;
+
+	public:
+		FMetadataReader(TConstArrayView<uint8> Bytes, const FString& Source, FString& Error, uint64 Min = 0) : Reader(Bytes, Source, Error), Minimum(Min), Size(Bytes.Num()) {}
+		bool Ok() const
+		{
+			return Reader.Ok();
+		}
+		bool Fail(const TCHAR* Field, uint64 Offset, const TCHAR* Reason)
+		{
+			return Reader.Fail(Field, Offset, Reason);
+		}
+		bool Range(uint64 Offset, uint64 Count, uint64 Stride, const TCHAR* Field)
+		{
+			if (Offset < Minimum)
+			{
+				return Fail(Field, Offset, TEXT("pointer precedes metadata section"));
+			}
+			return Reader.Range(Offset, Count, Stride, Field);
+		}
+		template <typename T> T Read(uint64 Offset, const TCHAR* Field)
+		{
+			return Range(Offset, 1, sizeof(T), Field) ? Reader.Read<T>(Offset, Field) : T{};
+		}
+		uint64 Address(uint64 Base, uint64 Offset, const TCHAR* Field)
+		{
+			if (Base > Size || Offset > Size - Base)
+			{
+				Fail(Field, Offset, TEXT("relative offset out of bounds"));
+				return 0;
+			}
+			return Base + Offset;
+		}
+		FString String(uint64 Offset, bool bWide, const TCHAR* Field)
+		{
+			// UVAR can pack UTF16 immediately after a one-byte boolean (DD2 Female variable).
+			// Read each code unit by bytes rather than imposing address alignment.
+			FString Value;
+			for (uint64 P = Offset; Ok(); P += bWide ? 2 : 1)
+			{
+				const uint16 Character = bWide ? Read<uint16>(P, Field) : Read<uint8>(P, Field);
+				if (!Ok() || !Character)
+				{
+					break;
+				}
+				Value.AppendChar(TCHAR(Character));
+			}
+			return Value;
+		}
+		FString Hex(uint64 Offset, uint64 Count, const TCHAR* Field)
+		{
+			if (!Range(Offset, Count, 1, Field))
+			{
+				return FString();
+			}
+			const auto Data = Reader.View(Offset, Count, Field);
+			return BytesToHex(Data.GetData(), Data.Num()).ToLower();
+		}
+	};
+
+	TSharedPtr<FJsonValue> Scalar(FMetadataReader& R, uint64 P, uint32 Type)
+	{
+		switch (Type)
+		{
+		case 2:
+			return MakeShared<FJsonValueBoolean>(R.Read<uint8>(P, TEXT("boolean value")) != 0);
+		case 7:
+			return MakeShared<FJsonValueNumber>(R.Read<int32>(P, TEXT("int32 value")));
+		case 8:
+			return MakeShared<FJsonValueNumber>(R.Read<uint32>(P, TEXT("uint32 value")));
+		case 11:
+		{
+			const float Value = R.Read<float>(P, TEXT("float value"));
+			if (!FMath::IsFinite(Value))
+			{
+				R.Fail(TEXT("float value"), P, TEXT("non-finite value"));
+			}
+			return MakeShared<FJsonValueNumber>(Value);
+		}
+		default:
+			R.Fail(TEXT("variable type"), P, TEXT("unvalidated UVAR value type"));
+			return MakeShared<FJsonValueNull>();
+		}
+	}
+
+	TSharedPtr<FJsonObject> ReadExpression(FMetadataReader& R, uint64 Base, uint64 P)
+	{
+		auto Result = MakeShared<FJsonObject>();
+		if (!R.Range(P, 1, 32, TEXT("expression header")))
+		{
+			return Result;
+		}
+		const uint64 Nodes = R.Address(Base, R.Read<uint64>(P, TEXT("nodes offset")), TEXT("nodes offset"));
+		const uint64 Links = R.Address(Base, R.Read<uint64>(P + 8, TEXT("connections offset")), TEXT("connections offset"));
+		const int16 NodeCount = R.Read<int16>(P + 16, TEXT("node count"));
+		const int16 LinkCount = R.Read<int16>(P + 18, TEXT("connection count"));
+		const int16 Output = R.Read<int16>(P + 20, TEXT("output node"));
+		Result->SetNumberField(TEXT("output_node_id"), Output);
+		Result->SetStringField(TEXT("reserved_bytes"), R.Hex(P + 22, 10, TEXT("expression reserved")));
+		if (NodeCount < 0 || LinkCount < 0)
+		{
+			R.Fail(TEXT("expression count"), P + 16, TEXT("negative count"));
+			return Result;
+		}
+		if ((NodeCount && !R.Range(Nodes, NodeCount, 32, TEXT("nodes"))) || (LinkCount && !R.Range(Links, LinkCount, 8, TEXT("connections"))))
+		{
+			return Result;
+		}
+		FValues JsonNodes, JsonLinks;
+		TSet<int16> Ids;
+		for (int32 I = 0; I < NodeCount && R.Ok(); ++I)
+		{
+			const uint64 N = Nodes + I * 32;
+			auto Node = MakeShared<FJsonObject>();
+			Node->SetStringField(TEXT("name"), R.String(R.Address(Base, R.Read<uint64>(N, TEXT("node name")), TEXT("node name")), false, TEXT("node name")));
+			uint64 Param = R.Address(Base, R.Read<uint64>(N + 8, TEXT("parameters offset")), TEXT("parameters offset"));
+			const int16 Id = R.Read<int16>(N + 24, TEXT("node ID"));
+			const int16 Count = R.Read<int16>(N + 26, TEXT("parameter count"));
+			if (Count < 0 || Ids.Contains(Id))
+			{
+				R.Fail(TEXT("expression node"), N, TEXT("negative parameter count or duplicate node ID"));
+				break;
+			}
+			Ids.Add(Id);
+			Node->SetNumberField(TEXT("node_id"), Id);
+			Node->SetStringField(TEXT("reserved_bytes"), R.Hex(N + 16, 8, TEXT("node reserved")) + R.Hex(N + 28, 4, TEXT("node reserved")));
+			FValues Params;
+			for (int32 J = 0; J < Count && R.Ok(); ++J)
+			{
+				if (!R.Range(Param, 1, 16, TEXT("parameter")))
+				{
+					break;
+				}
+				auto Value = MakeShared<FJsonObject>();
+				Value->SetNumberField(TEXT("name_hash"), R.Read<uint32>(Param, TEXT("parameter hash")));
+				const int32 Type = R.Read<int32>(Param + 4, TEXT("parameter type"));
+				Value->SetNumberField(TEXT("type"), Type);
+				uint64 End = Param + 12;
+				if (Type == 20)
+				{
+					const uint64 Guid = R.Address(Base, R.Read<uint64>(Param + 8, TEXT("parameter GUID offset")), TEXT("parameter GUID offset"));
+					Value->SetStringField(TEXT("value"), R.Hex(Guid, 16, TEXT("parameter GUID")));
+					End = Guid + 16;
+				}
+				else if (Type == 7 || Type == 10)
+				{
+					Value->SetField(TEXT("value"), Scalar(R, Param + 8, Type == 10 ? 11 : 7));
+				}
+				else
+				{
+					R.Fail(TEXT("parameter type"), Param + 4, TEXT("unvalidated UVAR parameter type"));
+					break;
+				}
+				const uint64 Aligned = Base + Align(End - Base, uint64(16));
+				Value->SetStringField(TEXT("padding_bytes"), R.Hex(End, Aligned - End, TEXT("parameter padding")));
+				Param = Aligned;
+				Params.Add(MakeShared<FJsonValueObject>(Value));
+			}
+			Node->SetArrayField(TEXT("parameters"), Params);
+			JsonNodes.Add(MakeShared<FJsonValueObject>(Node));
+		}
+		if (NodeCount && !Ids.Contains(Output))
+		{
+			R.Fail(TEXT("output node"), P + 20, TEXT("unknown node ID"));
+		}
+		for (int32 I = 0; I < LinkCount && R.Ok(); ++I)
+		{
+			const uint64 L = Links + I * 8;
+			const int16 Target = R.Read<int16>(L, TEXT("target ID"));
+			const int16 Source = R.Read<int16>(L + 4, TEXT("source ID"));
+			if (!Ids.Contains(Target) || !Ids.Contains(Source))
+			{
+				R.Fail(TEXT("connection"), L, TEXT("unknown node ID"));
+				break;
+			}
+			auto Link = MakeShared<FJsonObject>();
+			Link->SetNumberField(TEXT("target_id"), Target);
+			Link->SetNumberField(TEXT("input_slot"), R.Read<int16>(L + 2, TEXT("input slot")));
+			Link->SetNumberField(TEXT("source_id"), Source);
+			Link->SetNumberField(TEXT("output_slot"), R.Read<int16>(L + 6, TEXT("output slot")));
+			JsonLinks.Add(MakeShared<FJsonValueObject>(Link));
+		}
+		Result->SetArrayField(TEXT("nodes"), JsonNodes);
+		Result->SetArrayField(TEXT("connections"), JsonLinks);
+		return Result;
+	}
+
+	TSharedPtr<FJsonObject> ReadUvar(FMetadataReader& R, uint64 Base, uint64 Header)
+	{
+		auto Result = MakeShared<FJsonObject>();
+		if (!R.Range(Header, 1, 48, TEXT("UVAR header")))
+		{
+			return Result;
+		}
+		if (R.Read<uint32>(Header, TEXT("version")) != 3 || R.Read<uint32>(Header + 4, TEXT("magic")) != 0x72617675)
+		{
+			R.Fail(TEXT("UVAR header"), Header, TEXT("expected UVAR version 3"));
+			return Result;
+		}
+		Result->SetStringField(TEXT("format"), TEXT("uvar"));
+		Result->SetNumberField(TEXT("version"), 3);
+		Result->SetBoolField(TEXT("runtime_evaluated"), false);
+		const uint64 Name = R.Read<uint64>(Header + 8, TEXT("name offset"));
+		Result->SetStringField(TEXT("name"), Name ? R.String(R.Address(Base, Name, TEXT("name offset")), true, TEXT("UVAR name")) : FString());
+		Result->SetNumberField(TEXT("name_hash"), R.Read<uint32>(Header + 40, TEXT("name hash")));
+		const int16 Count = R.Read<int16>(Header + 44, TEXT("variable count"));
+		const int16 EmbedCount = R.Read<int16>(Header + 46, TEXT("embedded count"));
+		if (Count < 0 || EmbedCount < 0)
+		{
+			R.Fail(TEXT("UVAR counts"), Header + 44, TEXT("negative count"));
+			return Result;
+		}
+		FValues Variables, Embedded, Hashes;
+		if (Count)
+		{
+			const uint64 Data = R.Address(Base, R.Read<uint64>(Header + 16, TEXT("variables offset")), TEXT("variables offset"));
+			if (!R.Range(Data, Count, 48, TEXT("variables")))
+			{
+				return Result;
+			}
+			for (int32 I = 0; I < Count && R.Ok(); ++I)
+			{
+				const uint64 P = Data + I * 48;
+				auto Variable = MakeShared<FJsonObject>();
+				Variable->SetStringField(TEXT("guid_bytes"), R.Hex(P, 16, TEXT("variable GUID")));
+				const uint64 VariableName = R.Read<uint64>(P + 16, TEXT("variable name"));
+				Variable->SetStringField(TEXT("name"), VariableName ? R.String(R.Address(Base, VariableName, TEXT("variable name")), true, TEXT("variable name")) : FString());
+				const uint64 Value = R.Read<uint64>(P + 24, TEXT("value offset"));
+				const uint64 Expression = R.Read<uint64>(P + 32, TEXT("expression offset"));
+				const uint32 Bits = R.Read<uint32>(P + 40, TEXT("type flags"));
+				const uint32 Type = Bits & 0xffffff;
+				const uint8 Flags = Bits >> 24;
+				Variable->SetNumberField(TEXT("type"), Type);
+				Variable->SetNumberField(TEXT("flags"), Flags);
+				Variable->SetNumberField(TEXT("name_hash"), R.Read<uint32>(P + 44, TEXT("name hash")));
+				Variable->SetField(TEXT("value"), MakeShared<FJsonValueNull>());
+				Variable->SetField(TEXT("expression"), MakeShared<FJsonValueNull>());
+				if (Value && Type != 16)
+				{
+					const uint64 V = R.Address(Base, Value, TEXT("value offset"));
+					if (Flags & 0x40)
+					{
+						if (Type != 7 && Type != 8 && Type != 11)
+						{
+							R.Fail(TEXT("range type"), P + 40, TEXT("unvalidated UVAR range type"));
+							break;
+						}
+						FValues Range;
+						for (int32 J = 0; J < 3; ++J)
+						{
+							Range.Add(Scalar(R, V + J * 4, Type));
+						}
+						Variable->SetArrayField(TEXT("value"), Range);
+					}
+					else
+					{
+						Variable->SetField(TEXT("value"), Scalar(R, V, Type));
+					}
+				}
+				if (Expression)
+				{
+					Variable->SetObjectField(TEXT("expression"), ReadExpression(R, Base, R.Address(Base, Expression, TEXT("expression offset"))));
+				}
+				Variables.Add(MakeShared<FJsonValueObject>(Variable));
+			}
+			const uint64 HashInfo = R.Address(Base, R.Read<uint64>(Header + 32, TEXT("hash info offset")), TEXT("hash info offset"));
+			if (!R.Range(HashInfo, 1, 32, TEXT("hash info")))
+			{
+				return Result;
+			}
+			uint64 Tables[4];
+			for (int32 I = 0; I < 4; ++I)
+			{
+				Tables[I] = R.Address(Base, R.Read<uint64>(HashInfo + I * 8, TEXT("hash table offset")), TEXT("hash table offset"));
+				if (!R.Range(Tables[I], Count, I == 0 ? 16 : 4, TEXT("hash table")))
+				{
+					return Result;
+				}
+			}
+			for (int32 I = 0; I < Count && R.Ok(); ++I)
+			{
+				auto Row = MakeShared<FJsonObject>();
+				const uint32 GuidIndex = R.Read<uint32>(Tables[1] + I * 4, TEXT("GUID index"));
+				const uint32 NameIndex = R.Read<uint32>(Tables[3] + I * 4, TEXT("name index"));
+				if (GuidIndex >= uint32(Count) || NameIndex >= uint32(Count))
+				{
+					R.Fail(TEXT("hash index"), HashInfo, TEXT("variable index out of bounds"));
+					break;
+				}
+				Row->SetStringField(TEXT("guid_bytes"), R.Hex(Tables[0] + I * 16, 16, TEXT("hash GUID")));
+				Row->SetNumberField(TEXT("guid_index"), GuidIndex);
+				Row->SetNumberField(TEXT("name_hash"), R.Read<uint32>(Tables[2] + I * 4, TEXT("name hash")));
+				Row->SetNumberField(TEXT("name_index"), NameIndex);
+				Hashes.Add(MakeShared<FJsonValueObject>(Row));
+			}
+		}
+		if (EmbedCount)
+		{
+			const uint64 Table = R.Address(Base, R.Read<uint64>(Header + 24, TEXT("embedded offset")), TEXT("embedded offset"));
+			if (!R.Range(Table, EmbedCount, 8, TEXT("embedded UVAR table")))
+			{
+				return Result;
+			}
+			for (int32 I = 0; I < EmbedCount && R.Ok(); ++I)
+			{
+				const uint64 Child = R.Address(Base, R.Read<uint64>(Table + I * 8, TEXT("embedded UVAR")), TEXT("embedded UVAR"));
+				if (Child < Header + 48)
+				{
+					R.Fail(TEXT("embedded UVAR"), Child, TEXT("embedded header does not follow parent"));
+					break;
+				}
+				Embedded.Add(MakeShared<FJsonValueObject>(ReadUvar(R, Child, Child)));
+			}
+		}
+		Result->SetArrayField(TEXT("variables"), Variables);
+		Result->SetArrayField(TEXT("embedded"), Embedded);
+		Result->SetArrayField(TEXT("hash_table"), Hashes);
+		return Result;
+	}
+} // namespace
+
+bool RE2UE::ReadMotionUserVariables(TConstArrayView<uint8> Bytes, const FString& Source, TSharedPtr<FJsonObject>& Out, FString& Error, uint64 HeaderOffset)
+{
+	Out.Reset();
+	FMetadataReader Reader(Bytes, Source, Error, HeaderOffset);
+	const auto Parsed = ReadUvar(Reader, 0, HeaderOffset);
+	if (!Reader.Ok())
+	{
+		return false;
+	}
+	Out = Parsed;
+	return true;
+}
+
+bool RE2UE::ReadMotionJointMap(TConstArrayView<uint8> Bytes, const FString& Source, TSharedPtr<FJsonObject>& Out, FString& Error)
+{
+	Out.Reset();
+	FMetadataReader R(Bytes, Source, Error);
+	if (!R.Range(0, 1, 120, TEXT("JMAP header")))
+	{
+		return false;
+	}
+	if (R.Read<uint32>(0, TEXT("version")) != 29 || R.Read<uint32>(4, TEXT("magic")) != 0x70616d6a)
+	{
+		return R.Fail(TEXT("JMAP header"), 0, TEXT("expected JMAP version 29"));
+	}
+	auto Result = MakeShared<FJsonObject>();
+	Result->SetStringField(TEXT("format"), TEXT("jmap"));
+	Result->SetNumberField(TEXT("version"), 29);
+	Result->SetBoolField(TEXT("runtime_evaluated"), false);
+	Result->SetNumberField(TEXT("attributes"), R.Read<uint32>(112, TEXT("attributes")));
+	Result->SetStringField(
+	    TEXT("reserved_bytes"), R.Hex(8, 8, TEXT("header reserved")) + R.Hex(40, 8, TEXT("header reserved")) + R.Hex(72, 32, TEXT("header reserved")) + R.Hex(119, 1, TEXT("header reserved")));
+	FValues Groups, Extra, Ik, Symmetry, Skeleton;
+	const uint64 GroupsOffset = R.Read<uint64>(16, TEXT("mask groups offset"));
+	const uint16 GroupCount = R.Read<uint16>(116, TEXT("mask group count"));
+	if (GroupCount && !R.Range(GroupsOffset, GroupCount, 32, TEXT("mask groups")))
+	{
+		return false;
+	}
+	for (uint32 I = 0; I < GroupCount && R.Ok(); ++I)
+	{
+		const uint64 P = GroupsOffset + I * 32;
+		const uint64 Hashes = R.Read<uint64>(P, TEXT("mask hashes"));
+		const uint64 Masks = R.Read<uint64>(P + 8, TEXT("masks"));
+		const uint64 Weights = R.Read<uint64>(P + 16, TEXT("weights"));
+		const uint16 Count = R.Read<uint16>(P + 28, TEXT("joint count"));
+		if (Count && (!Hashes || !Masks))
+		{
+			return R.Fail(TEXT("mask group"), P, TEXT("missing joint hashes or masks"));
+		}
+		if (!R.Range(Hashes, Count, 4, TEXT("joint hashes")) || !R.Range(Masks, Count, 1, TEXT("joint masks")) || (Weights && !R.Range(Weights, Count, 4, TEXT("joint weights"))))
+		{
+			return false;
+		}
+		auto Group = MakeShared<FJsonObject>();
+		Group->SetNumberField(TEXT("group_id"), R.Read<uint32>(P + 24, TEXT("group ID")));
+		Group->SetStringField(TEXT("reserved_bytes"), R.Hex(P + 30, 2, TEXT("group reserved")));
+		FValues Joints;
+		for (uint32 J = 0; J < Count; ++J)
+		{
+			auto Joint = MakeShared<FJsonObject>();
+			Joint->SetNumberField(TEXT("joint_hash"), R.Read<uint32>(Hashes + J * 4, TEXT("joint hash")));
+			Joint->SetNumberField(TEXT("mask"), R.Read<uint8>(Masks + J, TEXT("joint mask")));
+			Joint->SetField(TEXT("weight"), Weights ? Scalar(R, Weights + J * 4, 11) : TSharedPtr<FJsonValue>(MakeShared<FJsonValueNull>()));
+			Joints.Add(MakeShared<FJsonValueObject>(Joint));
+		}
+		Group->SetArrayField(TEXT("joints"), Joints);
+		Groups.Add(MakeShared<FJsonValueObject>(Group));
+	}
+	const uint64 Expressions = R.Read<uint64>(24, TEXT("joint expressions offset"));
+	if (!R.Range(Expressions, 1, 32, TEXT("joint expressions")))
+	{
+		return false;
+	}
+	if (R.Read<int32>(Expressions + 24, TEXT("joint expression count")) != 0)
+	{
+		return R.Fail(TEXT("joint expressions"), Expressions, TEXT("populated JMAP expressions have no validated DD2 layout"));
+	}
+	Result->SetArrayField(TEXT("joint_expressions"), {});
+	Result->SetStringField(TEXT("expression_reserved_bytes"), R.Hex(Expressions + 28, 4, TEXT("expression reserved")));
+	const uint64 ExtraOffset = R.Read<uint64>(32, TEXT("extra joints offset"));
+	if (ExtraOffset)
+	{
+		const uint64 Items = R.Read<uint64>(ExtraOffset, TEXT("extra joints table"));
+		const int32 Count = R.Read<int32>(ExtraOffset + 8, TEXT("extra joint count"));
+		if (Count < 0 || !R.Range(Items, uint32(Count), 40, TEXT("extra joints")))
+		{
+			return R.Fail(TEXT("extra joint count"), ExtraOffset + 8, TEXT("invalid count"));
+		}
+		for (int32 I = 0; I < Count && R.Ok(); ++I)
+		{
+			const uint64 P = Items + I * 40;
+			auto Joint = MakeShared<FJsonObject>();
+			Joint->SetStringField(TEXT("parent_name"), R.String(R.Read<uint64>(P, TEXT("parent name offset")), true, TEXT("parent name")));
+			Joint->SetStringField(TEXT("joint_name"), R.String(R.Read<uint64>(P + 8, TEXT("joint name offset")), true, TEXT("joint name")));
+			Joint->SetNumberField(TEXT("parent_hash"), R.Read<uint32>(P + 16, TEXT("parent hash")));
+			Joint->SetNumberField(TEXT("joint_hash"), R.Read<uint32>(P + 20, TEXT("joint hash")));
+			Joint->SetNumberField(TEXT("symmetry_hash"), R.Read<uint32>(P + 24, TEXT("symmetry hash")));
+			Joint->SetNumberField(TEXT("flags"), R.Read<uint32>(P + 28, TEXT("extra flags")));
+			Joint->SetStringField(TEXT("unknown_bytes"), R.Hex(P + 32, 8, TEXT("extra unknown")));
+			Extra.Add(MakeShared<FJsonValueObject>(Joint));
+		}
+	}
+	const uint8 IkCount = R.Read<uint8>(118, TEXT("IK count"));
+	if (IkCount)
+	{
+		return R.Fail(TEXT("IK count"), 118, TEXT("populated IK records have no validated DD2 samples"));
+	}
+	// Empty IK table offsets are preserved by the original file; no entries are invented.
+	for (uint64 Header : {uint64(56), uint64(64)})
+	{
+		const uint64 P = R.Read<uint64>(Header, TEXT("symmetry offset"));
+		if (!P)
+		{
+			Symmetry.Add(MakeShared<FJsonValueNull>());
+			continue;
+		}
+		const uint64 Hashes = R.Read<uint64>(P, TEXT("symmetry hashes"));
+		const uint64 Maps = R.Read<uint64>(P + 8, TEXT("symmetry maps"));
+		const int32 Count = R.Read<int32>(P + 16, TEXT("symmetry count"));
+		if (Count < 0 || !R.Range(Hashes, uint32(Count), 4, TEXT("symmetry hashes")) || !R.Range(Maps, uint32(Count), 3, TEXT("symmetry maps")))
+		{
+			return R.Fail(TEXT("symmetry count"), P + 16, TEXT("invalid count"));
+		}
+		auto Group = MakeShared<FJsonObject>();
+		FValues Defaults, Joints;
+		for (uint32 I = 0; I < 4; ++I)
+		{
+			Defaults.Add(MakeShared<FJsonValueNumber>(R.Read<uint8>(P + 20 + I, TEXT("default mirror flags"))));
+		}
+		for (int32 I = 0; I < Count && R.Ok(); ++I)
+		{
+			auto Joint = MakeShared<FJsonObject>();
+			Joint->SetNumberField(TEXT("joint_hash"), R.Read<uint32>(Hashes + I * 4, TEXT("symmetry joint hash")));
+			Joint->SetNumberField(TEXT("position_flags"), R.Read<uint8>(Maps + I * 3, TEXT("position flags")));
+			Joint->SetNumberField(TEXT("rotation_flags"), R.Read<uint8>(Maps + I * 3 + 1, TEXT("rotation flags")));
+			Joint->SetNumberField(TEXT("unknown_attribute"), R.Read<uint8>(Maps + I * 3 + 2, TEXT("symmetry unknown")));
+			Joints.Add(MakeShared<FJsonValueObject>(Joint));
+		}
+		Group->SetArrayField(TEXT("default_flags"), Defaults);
+		Group->SetArrayField(TEXT("joints"), Joints);
+		Symmetry.Add(MakeShared<FJsonValueObject>(Group));
+	}
+	const uint64 SkeletonOffset = R.Read<uint64>(104, TEXT("skeleton mask offset"));
+	if (SkeletonOffset)
+	{
+		const uint64 Hashes = R.Read<uint64>(SkeletonOffset, TEXT("skeleton hashes"));
+		const int32 Count = R.Read<int32>(SkeletonOffset + 8, TEXT("skeleton mask count"));
+		if (Count < 0 || !R.Range(Hashes, uint32(Count), 4, TEXT("skeleton mask")))
+		{
+			return R.Fail(TEXT("skeleton mask count"), SkeletonOffset + 8, TEXT("invalid count"));
+		}
+		for (int32 I = 0; I < Count; ++I)
+		{
+			Skeleton.Add(MakeShared<FJsonValueNumber>(R.Read<uint32>(Hashes + I * 4, TEXT("skeleton hash"))));
+		}
+	}
+	Result->SetArrayField(TEXT("mask_groups"), Groups);
+	Result->SetArrayField(TEXT("extra_joints"), Extra);
+	Result->SetArrayField(TEXT("ik"), Ik);
+	Result->SetArrayField(TEXT("symmetry"), Symmetry);
+	Result->SetArrayField(TEXT("skeleton_mask"), Skeleton);
+	if (!R.Ok())
+	{
+		return false;
+	}
+	Out = Result;
+	return true;
+}

@@ -1,19 +1,19 @@
 # DD2 覆盖记录
 
-## 当前摘要（核对于 2026-11-13）
+## 当前摘要（核对于 2026-11-17）
 
 本节是当前 DD2 支持入口，下方按日期保留各轮历史范围。验证环境为 UE 5.8 / Win64，最近实导为 UE 5.8.4；Steam build 未记录，不能仅凭游戏名称认定所有版本可用。数量是所链接报告中的验证集合，不随本机文件增减自动更新。
 
-当前能力已作为 [新游戏交付标准 R1](delivery-standard.md) 的初始基线；新游戏默认至少覆盖所有适用项，后续新增内容或支持深化必须同步维护该标准。本页记录实际支持事实，不把交付要求当成已通过的验收；跨对话来源与旧范围取代关系见 [本次盘点](../acceptance/2026-11-13-dd2-delivery-baseline.md)。
+当前能力已作为 [新游戏交付标准 R2](delivery-standard.md) 的当前基线；新游戏默认至少覆盖所有适用项，后续新增内容或支持深化必须同步维护该标准。本页记录实际支持事实，不把交付要求当成已通过的验收；跨对话来源与旧范围取代关系见 [本次盘点](../acceptance/2026-11-13-dd2-delivery-baseline.md)。
 
 | 内容 / 源版本 | 当前结果 | 证据与主要边界 |
 | --- | --- | --- |
 | 库浏览、PAK 提取、建库 | 可安装/创建 `.reassetlib`、预览与提取资源，主动检查已知材质依赖 | [工作流](../acceptance/2026-11-03-workflow-alignment.md)、[依赖补提](../acceptance/2026-11-10-extraction-dependencies.md)；未确认的 MDF 关系仍报告歧义，不保证发现所有未知依赖 |
 | MESH `260421070` / 内部 `251205828`，普通 MESH 与 MPLY | StaticMesh / SkeletalMesh、Skeleton、全部源 LOD | [LOD](../acceptance/2026-11-12-mesh-lods.md)：实导 5 件 / 18 级；此前 12,354 mesh 的 LOD0 Validate 不能当作全库全部 LOD 实导证明 |
 | MDF `51`、TEX `251211553` | 九类 V3 母材质，`M → MR_ → MI_`；已知贴图输入与缺项降级 | [材质继承与验证](../acceptance/2026-11-11-material-v3-routes.md)、[通道约定](../acceptance/2026-11-11-material-v3-graph-contract.md)；特殊表面仍有近似，不等于游戏 shader 复刻 |
-| MOTLIST `1057` / MOT `993` | 选择已有角色 Skeleton，每个兼容动作生成 AnimSequence | [动画](../acceptance/2026-11-12-motlist-import.md)：2,740 容器结构可读，2,116 完整、164 部分、86 无可用动作、374 空；真实角色实导覆盖 2 个动作，MTRE 等未支持 |
-| MOTBANK `4` → MOTLIST `1057` / MOT `993` | 浏览、提取引用、Validate、选择 Skeleton 逐动作导入 | [动作库](../acceptance/2026-11-13-motbank-import.md)：301 个结构可读，212 个动作全可读、79 个部分、6 个无受支持动作、4 个空；真实 bank 的 371 段兼容动画实导/保存重载通过。保留重复引用，不执行 bank 选择、混合、UVAR/JMAP 规则 |
-| MOTFSM2 `45` / BHVT + RSZ | 浏览、提取依赖、Validate、源图数据资产；ch00 生成原生可编辑动画蓝图与可控制角色 | [格式证据](../acceptance/2026-11-13-motfsm-format.md)：265/280 结构可读，15 个 CRC 不符明确拒绝。[移动配置](../acceptance/2026-11-13-motfsm-locomotion.md)：24 段动作，普通移动、通用持武器姿态、跳跃落地；实导、保存重载、状态图运行、真实移动、四状态 D3D12 目测及演示关卡 PIE 通过。不执行原游戏 action/UVAR 或逐职业战斗规则，基体预览不含完整外观 |
+| MOTLIST `1057` / MOT `993` / MTRE `22` | 兼容曲线生成 AnimSequence；动作树、空动作和未绑定曲线保留到 `ML_` 源资产 | [离线补齐](../acceptance/2026-11-17-motion-offline.md)：2,740/2,740 容器可读，39,490 槽全部分类；17,310 可绑定曲线槽、681 未绑定曲线槽、85 空动作、289 动作树、21,125 空槽。未绑定曲线不能播放；动作树不执行。新增 XY24 真实动画实导与压缩姿势已验证 |
+| MOTBANK `4` → MOTLIST / UVAR `3` / JMAP `29` | 引用展开、兼容动画批量导入，以及完整源身份/元数据资产 | [离线补齐](../acceptance/2026-11-17-motion-offline.md)：301/301 结构可读，1,695 引用全部解析；291 bank 有可导入数据，4 无引用、6 仅空列表。11 UVAR、84 JMAP 独立逐字段核对；真实 bank 保存 371 动画及含 640 个有源骨架动作及 1 个未绑定动作身份的 ML。规则尚未执行，无样本的 JMAP expression/IK 明确未验证 |
+| MOTFSM2 `45` / BHVT + RSZ | 源图、精确 CRC 变体和结构化变量区；ch00 原生移动配置 | [离线补齐](../acceptance/2026-11-17-motion-offline.md)：280/280 可读、81,967 节点，旧 15 个 CRC 拒绝项已按历史准确 schema 接入，未知 CRC 仍拒绝。[移动配置](../acceptance/2026-11-13-motfsm-locomotion.md)：24 段动作，普通移动、通用持武器姿态、跳跃落地；UE 近似可运行，不执行原游戏 action/UVAR 或逐职业战斗规则。游戏行为采集与 UE 规则对照见 [TODO](../TODO.md) |
 | CHAIN `55` / CHAIN2 `17` | 选择 Skeletal Mesh，生成 PA 与后处理 ABP 的原生物理近似 | [物理链](../acceptance/2026-11-12-chain-import.md)：368/368 Validate 可用且带近似提示；2 套实导/重载，不自动替换角色原有后处理设置 |
 | SCN `21` / RSZ `16` | 独立 `L_` 关卡、层级、模型放置、显式 MDF、嵌套场景 | [格式](../acceptance/2026-11-13-scn-format.md)、[导入](../acceptance/2026-11-13-scn-import.md)、[根场景与崩溃修复](../acceptance/2026-11-13-scn-crash.md)；53,345 文件结构可读，根 contents 实导 37,067 节点 / 9,840 模型组件，不是全库场景实导 |
 | SCN 四类灯光 | UE 原生点光、聚光、方向光；投影聚光按普通聚光近似 | [灯光](../acceptance/2026-11-13-scn-lights.md)：19,391 源灯光可读，根 contents 的 3,676 灯光实导/重载通过；亮度、锥角、衰减及方向光 v26 语义仍有近似或推断，IES/投影贴图未恢复 |
@@ -21,12 +21,13 @@
 
 旧 MESH `240423143` / MDF `40` / TEX `760230703` 的首轮样本证据继续有效，但不自动覆盖后续全部 LOD 或新功能。Morph、完整特殊材质、玩法/天气/时间控制器、RE 写回及全游戏运行效果不在当前已验证支持声明内。
 
-其他游戏：MHWILDS 已有[库安装/浏览证据](../acceptance/2026-10-31-mhwilds-duplicates.md)，不等于其模型、材质、动画或场景导入已验收。新增游戏必须单独记录版本与样本验证。
+其他游戏：MHWILDS 已有[库安装/浏览证据](../acceptance/2026-10-31-mhwilds-duplicates.md)，不等于其模型、材质、动画或场景导入已验收。新增游戏必须单独记录版本与样本验证。MHWILDS 尚未建立完整导入交付，对照 R2 的 B07–B09 仍缺动画/源数据实导及重载证据，不能自动继承 DD2 的新结果。
 
 共用流程也属于接入范围：UE 原生风格浏览/搜索/多选筛选、分类与收藏/集合、状态与折叠日志、中英文；12 类用途选择性解包、单项失败继续、大文件流式写入；库目录编辑保存、独立打包/差异与缩略图维护；原路径/Flat、拖放、来源与多输出映射、覆盖/失败清理。具体行为及未完成的历史 UI 场景见 [工作流](../acceptance/2026-11-03-workflow-alignment.md)、[流程修复](../acceptance/2026-10-30-fixes.md)、[界面精修](../acceptance/2026-10-30-ui-refinement.md)。不因资产格式表没有逐项展开而省略这些能力。
 
 ## 更新与排查
 
+- 动画离线补齐后，MOTBANK 及含树/空动作/未绑定曲线的 MOTLIST 新增 `ML_` 源资产；旧集合用 Override 重导或换目录，未覆盖的既有动画不会因此自动升级。纯源数据可不选 Skeleton。
 - 新版导入逻辑不会由 Reload 自动应用到旧 UE 资产；需要按对应报告启用 Override 重导。SCN Override 前先离开目标关卡，或换导入目录。
 - ch00 移动配置的生成图不支持原位 Override；已有完整集合在 Override 关闭时跳过，部分集合明确报错。重新生成使用新目录，保留已编辑蓝图。
 - 材质、LOD 和灯光升级本身不要求重新 Extract；缺真实依赖时再补提。补提依赖使用本地补充目录，不直接改原 `.reassetlib`。

@@ -1,4 +1,5 @@
 #include "REMotfsmReader.h"
+#include "REMotionMetadataReader.h"
 #include "REBinaryReader.h"
 #include "REPakReader.h"
 #include "Dom/JsonObject.h"
@@ -25,7 +26,7 @@ namespace
 	}
 	struct FFsmSchema
 	{
-		TMap<uint32, TSharedPtr<FJsonObject>> Types;
+		TMap<uint64, TSharedPtr<FJsonObject>> Types;
 		FString Error;
 		FFsmSchema()
 		{
@@ -49,7 +50,15 @@ namespace
 						return;
 					}
 				}
-				Types.Add(uint32(FCString::Strtoui64(*Pair.Key, nullptr, 16)), Type);
+				const FString Key(*Pair.Key);
+				FString TypeId, Variant;
+				if (!Key.Split(TEXT(":"), &TypeId, &Variant))
+				{
+					TypeId = Key;
+				}
+				const uint32 ID = uint32(FCString::Strtoui64(*TypeId, nullptr, 16));
+				const uint32 CRC = uint32(FCString::Strtoui64(*Type->GetStringField(TEXT("crc")), nullptr, 16));
+				Types.Add((uint64(ID) << 32) | CRC, Type);
 			}
 		}
 	};
@@ -240,10 +249,10 @@ namespace
 			FValues Instances;
 			for (uint32 I = 0; I < InstanceCount && R.Ok(); ++I)
 			{
-				const auto* Found = Schema.Types.Find(Types[I].Key);
-				if (!Found || uint32(FCString::Strtoui64(*(*Found)->GetStringField(TEXT("crc")), nullptr, 16)) != Types[I].Value)
+				const auto* Found = Schema.Types.Find((uint64(Types[I].Key) << 32) | Types[I].Value);
+				if (!Found)
 				{
-					R.Fail(TEXT("RSZ schema"), Base + InfoOffset + I * 8, TEXT("unknown DD2 MOTFSM type/CRC; layout cannot be skipped"));
+					R.Fail(TEXT("RSZ schema"), Base + InfoOffset + I * 8, *FString::Printf(TEXT("unknown DD2 MOTFSM type/CRC %08x/%08x; layout cannot be skipped"), Types[I].Key, Types[I].Value));
 					return nullptr;
 				}
 				const auto& Type = *Found;
@@ -593,9 +602,10 @@ bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 		Sections->SetObjectField(Names[I], Section);
 	}
 	Metadata->SetObjectField(TEXT("sections"), Sections);
-	// Preserve unimplemented variable/expression storage without pretending to evaluate it.
+	// Keep exact source bytes alongside the structural decode; neither evaluates game logic.
 	// All boundaries come from the already validated BHVT offset table.
 	auto RawSections = MakeShared<FJsonObject>();
+	auto DecodedSections = MakeShared<FJsonObject>();
 	for (int32 I : {14, 15, 16, 17})
 	{
 		uint64 Limit = Tree + TreeSize;
@@ -618,9 +628,145 @@ bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 		Raw->SetStringField(TEXT("encoding"), TEXT("hex"));
 		Raw->SetStringField(TEXT("data"), Hex);
 		Raw->SetBoolField(TEXT("evaluated"), false);
+		Raw->SetBoolField(TEXT("decoded"), true);
 		RawSections->SetObjectField(Names[I], Raw);
+		C.P = Offsets[I];
+		C.End = Limit;
+		if (I == 15)
+		{
+			TSharedPtr<FJsonObject> Variables;
+			if (!ReadMotionUserVariables(Bytes.Slice(int32(Tree), int32(Limit - Tree)), Source, Variables, Error, Offsets[I] - Tree))
+			{
+				return false;
+			}
+			DecodedSections->SetObjectField(Names[I], Variables);
+			continue;
+		}
+		const uint32 Count = C.Get<uint32>(TEXT("BHVT auxiliary count"));
+		if (!R.Ok())
+		{
+			return false;
+		}
+		FValues Values;
+		if (I == 14 && Count)
+		{
+			const uint32 Characters = C.Get<uint32>(TEXT("userdata pool length"));
+			if (!C.Range(C.P, Characters, 2, TEXT("userdata pool")) || !C.Range(C.P, Count, 4, TEXT("userdata pairs")))
+			{
+				return false;
+			}
+			const uint64 PoolEnd = C.P + uint64(Characters) * 2;
+			for (uint32 Entry = 0; Entry < Count && R.Ok(); ++Entry)
+			{
+				auto Userdata = MakeShared<FJsonObject>();
+				const FString Type = C.Text(C.P, PoolEnd);
+				C.P += uint64(Type.Len() + 1) * 2;
+				const FString RawPath = C.Text(C.P, PoolEnd);
+				C.P += uint64(RawPath.Len() + 1) * 2;
+				FString Path;
+				if (!C.Resource(RawPath, Path))
+				{
+					return false;
+				}
+				Userdata->SetStringField(TEXT("type"), Type);
+				Userdata->SetStringField(TEXT("path"), Path);
+				Values.Add(MakeShared<FJsonValueObject>(Userdata));
+			}
+			if (C.P != PoolEnd)
+			{
+				return R.Fail(TEXT("userdata pool"), C.P, TEXT("string count does not consume the declared pool"));
+			}
+		}
+		else if (I == 16)
+		{
+			if (!C.Range(C.P, Count, 8, TEXT("base-variable offsets")))
+			{
+				return false;
+			}
+			TArray<uint64> VariableOffsets;
+			const uint64 TableEnd = C.P + uint64(Count) * 8;
+			for (uint32 Entry = 0; Entry < Count; ++Entry)
+			{
+				const uint64 Relative = C.Get<uint64>(TEXT("base-variable offset"));
+				if (Relative < TableEnd - Tree || Relative >= Limit - Tree || (!VariableOffsets.IsEmpty() && Relative <= VariableOffsets.Last()))
+				{
+					return R.Fail(TEXT("base-variable offset"), C.P - 8, TEXT("offset outside section or not increasing"));
+				}
+				VariableOffsets.Add(Relative);
+			}
+			const uint64 FirstVariable = VariableOffsets.IsEmpty() ? Limit : Tree + VariableOffsets[0];
+			if (FirstVariable - C.P > 15)
+			{
+				return R.Fail(TEXT("base-variable table"), C.P, TEXT("unconsumed data before variables"));
+			}
+			while (C.P < FirstVariable)
+			{
+				if (C.Get<uint8>(TEXT("base-variable table padding")) != 0)
+				{
+					return R.Fail(TEXT("base-variable table padding"), C.P - 1, TEXT("nonzero trailing data"));
+				}
+			}
+			for (int32 Entry = 0; Entry < VariableOffsets.Num(); ++Entry)
+			{
+				const uint64 VariableEnd = Entry + 1 < VariableOffsets.Num() ? VariableOffsets[Entry + 1] : Limit - Tree;
+				TSharedPtr<FJsonObject> Variables;
+				if (!ReadMotionUserVariables(Bytes.Slice(int32(Tree), int32(VariableEnd)), Source, Variables, Error, VariableOffsets[Entry]))
+				{
+					return false;
+				}
+				Values.Add(MakeShared<FJsonValueObject>(Variables));
+			}
+			DecodedSections->SetArrayField(Names[I], Values);
+			continue;
+		}
+		else if (I == 17)
+		{
+			if (!C.Range(C.P, Count, 20, TEXT("prefab references")))
+			{
+				return false;
+			}
+			for (uint32 Entry = 0; Entry < Count && R.Ok(); ++Entry)
+			{
+				auto Reference = MakeShared<FJsonObject>();
+				FString GuidBytes;
+				for (int32 Byte = 0; Byte < 16; ++Byte)
+				{
+					GuidBytes += FString::Printf(TEXT("%02x"), C.Get<uint8>(TEXT("prefab reference GUID")));
+				}
+				Reference->SetStringField(TEXT("guid_bytes"), GuidBytes);
+				const uint32 ValueCount = C.Get<uint32>(TEXT("prefab reference value count"));
+				if (!C.Range(C.P, ValueCount, 4, TEXT("prefab reference values")))
+				{
+					return false;
+				}
+				FValues ReferenceValues;
+				for (uint32 Value = 0; Value < ValueCount; ++Value)
+				{
+					ReferenceValues.Add(MakeShared<FJsonValueNumber>(C.Get<int32>(TEXT("prefab reference value"))));
+				}
+				Reference->SetArrayField(TEXT("values"), ReferenceValues);
+				Values.Add(MakeShared<FJsonValueObject>(Reference));
+			}
+		}
+		if (!R.Ok())
+		{
+			return false;
+		}
+		if (Limit - C.P > 15)
+		{
+			return R.Fail(TEXT("BHVT auxiliary section"), C.P, TEXT("unconsumed data before next section"));
+		}
+		while (C.P < Limit)
+		{
+			if (C.Get<uint8>(TEXT("BHVT auxiliary padding")) != 0)
+			{
+				return R.Fail(TEXT("BHVT auxiliary padding"), C.P - 1, TEXT("nonzero trailing data"));
+			}
+		}
+		DecodedSections->SetArrayField(Names[I], Values);
 	}
 	Metadata->SetObjectField(TEXT("uninterpretedSections"), RawSections);
+	Metadata->SetObjectField(TEXT("decodedSections"), DecodedSections);
 	// Paths are length-delimited pools; an empty pool consists only of its zero count.
 	C.End = Offsets[14];
 	C.P = Offsets[13];

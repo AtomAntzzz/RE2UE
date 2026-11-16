@@ -18,7 +18,7 @@ UE 5.8 / Win64 编辑器插件：浏览 `.reassetlib` 索引和缩略图，从�
 
 Override 默认关闭：已有主资产跳过，兼容依赖复用，不比较内容哈希。开启则更新同类型对象，保留引用；类型不匹配和同批不同来源撞目标会阻塞。引擎来源信息直接使用 `UAssetImportData::Update()`，其原生 MD5 不做特殊绕行。
 
-MOTLIST / MOTBANK 导入时选择已有角色 Skeleton。MOTBANK 展开所引用的动作列表，每个兼容动作生成 AnimSequence；重复引用保留独立输出。提取会补充 MOTLIST、UVAR 和 JMAP 依赖，但不执行动作库的选择、混合、变量或骨骼映射规则，详见 [MOTBANK 验收](docs/acceptance/2026-11-13-motbank-import.md)。
+MOTLIST / MOTBANK 导入可播放动画时选择已有角色 Skeleton。MOTBANK 展开所引用的动作列表，每个兼容动作生成 AnimSequence；重复引用保留独立输出。提取会补充 MOTLIST、UVAR 和 JMAP 依赖，已解析元数据、动作树、空动作和未绑定曲线保存为 `ML_` 源数据资产；仅有这些数据的源可不选 Skeleton。`ML_` 可在 Details 中查看 JSON，不是运行时动画库；未绑定曲线不生成动画。当前不执行动作库的选择、混合、变量或骨骼映射规则。旧资产需 Override 重导（或换目录），详见[离线支持与验收](docs/acceptance/2026-11-17-motion-offline.md)；游戏行为采集与 UE 规则对照见 [TODO](docs/TODO.md)。
 
 MOTFSM2 导入保留节点、条件、动作参数和引用到 `FSM_` 数据资产。DD2 的 `appsystem/ch/ch000/motionfsm/ch000000.motfsm2` 另提供 ch00 移动配置：选择兼容 Skeletal Mesh，生成 24 段动画、两个 Blend Space、可编辑 `ABP_Locomotion` 和 `BP_LocomotionCharacter`。普通地面移动、通用持武器姿态、跳跃与落地可运行，但不自动翻译游戏 action 代码。WASD 移动，鼠标横向转身，Ctrl 慢走，Shift 前向冲刺，Space 跳跃，Q 切换持武器姿态。已有生成图需要保留编辑，重新生成请换目录；不支持原位 Override 图。详见 [MOTFSM2 与移动配置验收](docs/acceptance/2026-11-13-motfsm-locomotion.md)。
 
