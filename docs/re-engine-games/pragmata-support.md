@@ -1,6 +1,6 @@
 # PRAGMATA：RE2UE 接入状态
 
-**状态：接入进行中，未达到完整交付。** 当前对照 R9（2026-11-17），起始标准为 R2。
+**状态：接入进行中，未达到完整交付。** 当前对照 R10（2026-11-18），起始标准为 R2。
 
 - 游戏/build：当前安装24543093；现有提取集与安装build的逐项来源待核对。
 - UE：5.8 / Win64；代码起点 b9dc784。
@@ -58,3 +58,5 @@ R9 模型更新方式：读取器更新不会补写已有模型 UV；已确认�
 ## B09 增量：wakeup FSM 精确 schema（2026-11-18）
 
 默认及 `.ja` 两份 `wakeuplogoflow_fsm.fsmv2.42` 已补齐确证 type/CRC。独立解码 22 个 RSZ 段、42 实例、67 字段；Build14 新进程原生逐值及 6 个拒绝负例通过，真实服务重检 2/2 Validated、0 Imported。各项仍保留 `MotionFsmReferenceMissing`（ui1220_70 贴图）与 `MotionFsmGameLogic` 诊断。这两份源的实导、保存重载和源游戏流程执行未验；不能继承表中角色实导结果。见[独立报告与原始证据](../acceptance/2026-11-18-pragmata-wakeup-schema.md)。本项属于既有 R2/R8 精确 schema 要求的补齐，没有新增能力类别，无需提升标准修订。更新 JSON 后需新进程加载；已有 UE 资产不会自动刷新。
+
+R10 B06：Extra03 一个真实 EyeShell 已采用源 UV0 四边遮蔽的透明近似；3024数值对照、精确MDF服务实导、仅index5重绑并保留两个原眼球、3MI/2MR真实RHI、三张有效可见虹膜/瞳孔截图与PID82224→131716独立重载通过。仍不还原HDR背景模糊、源深度门控/灯光列表/FakeSpecular；不称完整角色或游戏shader还原。须包含新EyeShell母图并对旧MDF/mesh显式Override重导或明确重绑，Reload不会自动迁移旧材质。见[EyeShell验收](../acceptance/2026-11-17-pragmata-eyeshell.md)。

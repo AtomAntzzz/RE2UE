@@ -1,0 +1,124 @@
+{
+  "numericOracle": {
+    "scope": "Independent source shadow DXIL static coverage vs authored native nodes; no RHI or visual claim. Scene dissolve and temporal dithering excluded.",
+    "cases": 4000,
+    "seed": 20261117,
+    "maxAbsError": 0,
+    "source": "F:\\Reverse\\REEngine\\MHW\\natives\\stm\\materialshader\\variation\\base_atos_vfx_hair_nopdo.mmtr.240906211",
+    "sourceSha256": "4888c290ef3ea14652ba746fed75cff2ba8ce2ab3f8698466e111de92f3166d4",
+    "shaderOffset": 649204,
+    "shaderBytes": 11268,
+    "shaderSha256": "3fca968a6247745ac96423337ea144f876e90a91ad6c646839ced1f19236235a",
+    "ranges": [
+      [
+        "%123",
+        "%134"
+      ],
+      [
+        "%165",
+        "%178"
+      ],
+      [
+        "%180",
+        "%197"
+      ]
+    ]
+  },
+  "service": {
+    "pid": 124456,
+    "task": "AFE7AD0448FA22D1BC1C07B2A7E1B756",
+    "status": "complete",
+    "sourceMdf": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/523/0/000/ch01_523_0000.mdf2.45",
+    "sourceMesh": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/523/0/000/ch01_523_0000.mesh.241111606",
+    "actualSlot": {
+      "slot": "hair",
+      "batch": "Initial",
+      "sample": 3,
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial03/Materials/MI_hair.MI_hair",
+      "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial03/Materials/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d7b20893f5b619762e7c2096c0a0211f.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d7b20893f5b619762e7c2096c0a0211f",
+      "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Hair.M_DD2SurfaceV3_Hair",
+      "textures": [
+        {
+          "name": "BaseMap",
+          "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial03/Materials/T_ch01_523_0000_alba.T_ch01_523_0000_alba",
+          "sourceFiles": [
+            "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/character/ch01/523/0/000/textures/ch01_523_0000_alba.tex.241106027",
+            "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/523/0/000/textures/ch01_523_0000_alba.tex.241106027"
+          ]
+        },
+        {
+          "name": "PackedMap",
+          "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial03/Materials/T_Linear_ch01_523_0000_nrro.T_Linear_ch01_523_0000_nrro",
+          "sourceFiles": [
+            "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/character/ch01/523/0/000/textures/ch01_523_0000_nrro.tex.241106027",
+            "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/523/0/000/textures/ch01_523_0000_nrro.tex.241106027"
+          ]
+        },
+        {
+          "name": "MaskMap",
+          "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial03/Materials/T_Linear_nullwhite.T_Linear_nullwhite",
+          "sourceFiles": [
+            "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullwhite.tex.241106027"
+          ]
+        }
+      ],
+      "expectedScalars": {
+        "UseBaseOpacity": true,
+        "UseMaskOpacity": false
+      },
+      "scalars": {
+        "RoughnessScale": 1.0,
+        "Roughness": 1.0,
+        "Metallic": 0.0,
+        "Opacity": 1.0,
+        "SubsurfaceStrength": 0.0,
+        "EmissiveStrength": 0.0,
+        "HairTipOpacity": 0.0,
+        "WildsHairAlphaAdjust": 0.5,
+        "WildsHairOcclusion": 1.0,
+        "WildsHairAOFadeAlpha": 1.0,
+        "WildsHairEdgeFade": 0.699999988079071,
+        "WildsHairEdgeWidth": 1.0,
+        "WildsHairColorAlpha": 1.0
+      }
+    },
+    "archive": "work/hair-repair-native.json",
+    "sha256": "65c3fd98b9493f0bc0453509b75748181209064987b75cd8f6eeaf11c582a14a"
+  },
+  "compiledCaptures": [
+    {
+      "game": "MHW",
+      "kind": "Initial03",
+      "pid": 124456,
+      "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\final-material-captures-hair-repair-compiled\\03-MHW-Initial03\\lit.png",
+      "sha256": "e26ad5046639363b3411463cd14ab5f300619c563a9dcd65ee50c874a9c60700"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Initial10",
+      "pid": 124456,
+      "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\final-material-captures-hair-repair-compiled\\09-OnimushaWOTS-Initial10\\lit.png",
+      "sha256": "2cbfc3d9195122f7ddf23969d26abe263eebc4c19af69c0cf2949febf5e7309c"
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Initial19",
+      "pid": 124456,
+      "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\final-material-captures-hair-repair-compiled\\16-PRAGMATA-Initial19\\lit.png",
+      "sha256": "317aae73cd1e9f6fef4fe0841c273953191da0e44ec5562a1c1e9787d32a2f99"
+    }
+  ],
+  "shaderGate": {
+    "instances": 41,
+    "routes": 40,
+    "allComplete": true,
+    "archive": "work/surface-hair-repair-native.json.shaders.json",
+    "sha256": "3b3f3962c1e41d47e6a68f5a055f61b43b4314eab1142b667b8186bda8e33151"
+  },
+  "visualReview": "Three compiled images independently viewed: MHW hair cutout strands visible but very pale; Onimusha spiky hair geometry visible with gray strip-like appearance; PRAGMATA is a fur collar, not scalp hair, with dark cutout tufts. Does not establish game-equivalent color/highlight or all-nine-family visual acceptance.",
+  "unchangedHistoricalReview": {
+    "archive": "work/material-visual-review-scene-agent.json",
+    "sha256": "86105c5257ec7a2064060a05dad76d17c85ab0a5a3415e182c4f4c45b963fd47",
+    "scope": "Prior independent 42-image review retained unchanged; only explicitly retested issues gain new evidence."
+  }
+}

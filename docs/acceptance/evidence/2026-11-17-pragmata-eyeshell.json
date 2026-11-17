@@ -1,0 +1,936 @@
+{
+  "source": "F:\\Reverse\\REEngine\\PRAGMATA\\natives\\stm\\systems\\materialshader\\rendering\\eyeshader\\eyeshellshader_master.mmtr.251112995",
+  "sourceSha256": "5cae61906fd1f053e24e732f72e3d8e9477f8a06721ab2ff71aa7182d5d64175",
+  "pixelShaderOffset": 330851,
+  "pixelShaderBytes": 68768,
+  "pixelShaderSha256": "6e21c45d05042b106da185bbf824d570043ce127510ed1a12d851281e5a75356",
+  "vertexShaderOffset": 403971,
+  "vertexShaderBytes": 8856,
+  "uvEvidence": "VS TEXCOORD0.xy -> INTERPOLATOR0.w/1.x -> PS %61/%54",
+  "sourceExpression": "T=saturate(1-OcclusionStrength+M)^2; output=(HDR blur/specular + FakeSpecular.R*Intensity)*T when depth gate passes",
+  "proposedUEApproximation": "black DefaultLit Translucent, opacity=1-T; native UE specular; no background blur or source depth gate",
+  "actualFakeSpecularIntensity": 0.0,
+  "numericSourceSamples": [
+    {
+      "uv": [
+        0,
+        0
+      ],
+      "transmission": 1.0,
+      "opacity": 0.0
+    },
+    {
+      "uv": [
+        0.5,
+        0.5
+      ],
+      "transmission": 0.9247256098824123,
+      "opacity": 0.07527439011758774
+    },
+    {
+      "uv": [
+        1,
+        1
+      ],
+      "transmission": 1.0,
+      "opacity": 0.0
+    },
+    {
+      "uv": [
+        0,
+        0.5
+      ],
+      "transmission": 1.0,
+      "opacity": 0.0
+    },
+    {
+      "uv": [
+        0.5,
+        0
+      ],
+      "transmission": 1.0,
+      "opacity": 0.0
+    },
+    {
+      "uv": [
+        0.5,
+        1
+      ],
+      "transmission": 1.0,
+      "opacity": 0.0
+    },
+    {
+      "uv": [
+        1,
+        0.5
+      ],
+      "transmission": 0.7097485306166648,
+      "opacity": 0.29025146938333524
+    },
+    {
+      "uv": [
+        0.25,
+        0.75
+      ],
+      "transmission": 0.9899245374353454,
+      "opacity": 0.010075462564654636
+    }
+  ],
+  "verification": "Source arithmetic, C++ routing, exact MDF service import, actual 3MI/2MR RHI compilation, two screenshots and different-PID native reload verified.",
+  "numericGraphComparison": {
+    "cases": 3024,
+    "maxAbsoluteError": 1.1102230246251565e-16,
+    "method": "execute original DXIL arithmetic against actual product graph nodes",
+    "randomSeed": 20261117,
+    "strengths": [
+      0,
+      0.5,
+      1
+    ]
+  },
+  "sourceMaterial": {
+    "name": "EyeShell_Mat",
+    "master": "systems/materialShader/rendering/EyeShader/EyeshellShader_Master.mmtr",
+    "flags": 2149140496,
+    "textures": {
+      "FakeSpecular": "MasterMaterial/Textures/EyeTextures/fake_specular.tex",
+      "NormalMap": "MasterMaterial/Textures/EyeTextures/Tearline_NRM.tex"
+    },
+    "parameters": {
+      "OcclusionDebugView": [
+        0.0
+      ],
+      "BlurDebugView": [
+        0.0
+      ],
+      "CavityDebugView": [
+        0.0
+      ],
+      "NormalDebugView": [
+        0.0
+      ],
+      "CheckDepthDifference": [
+        0.10000000149011612
+      ],
+      "OcclusionStrength": [
+        0.5
+      ],
+      "TopOutlineArea": [
+        0.699999988079071
+      ],
+      "TopOutlineSmooth": [
+        1.3799999952316284
+      ],
+      "TopFillArea": [
+        0.9700000286102295
+      ],
+      "TopFillSmooth": [
+        0.8999999761581421
+      ],
+      "BottomOutlineArea": [
+        0.3499999940395355
+      ],
+      "BottomOutlineSmooth": [
+        1.9199999570846558
+      ],
+      "BottomFillArea": [
+        1.7000000476837158
+      ],
+      "BottomFillSmooth": [
+        1.7799999713897705
+      ],
+      "InnerOutlineArea": [
+        0.6100000143051147
+      ],
+      "InnerOutlineSmooth": [
+        1.5399999618530273
+      ],
+      "InnerFillArea": [
+        0.75
+      ],
+      "InnerFillSmooth": [
+        1.3200000524520874
+      ],
+      "OuterOutlineArea": [
+        0.7099999785423279
+      ],
+      "OuterOutlineSmooth": [
+        2.9200000762939453
+      ],
+      "OuterFillArea": [
+        1.059999942779541
+      ],
+      "OuterFillSmooth": [
+        1.4199999570846558
+      ],
+      "BlurStrength": [
+        0.8600000143051147
+      ],
+      "SpecBlurReduction": [
+        8.0
+      ],
+      "TopOutlineArea_Blur": [
+        0.8100000023841858
+      ],
+      "TopOutlineSmooth_Blur": [
+        0.38999998569488525
+      ],
+      "TopFillArea_Blur": [
+        0.3799999952316284
+      ],
+      "TopFillSmooth_Blur": [
+        0.3100000023841858
+      ],
+      "BottomOutlineArea_Blur": [
+        0.8999999761581421
+      ],
+      "BottomOutlineSmooth_Blur": [
+        0.3799999952316284
+      ],
+      "BottomFillArea_Blur": [
+        0.10000000149011612
+      ],
+      "BottomFillSmooth_Blur": [
+        1.6299999952316284
+      ],
+      "InnerOutlineArea_Blur": [
+        0.9700000286102295
+      ],
+      "InnerOutlineSmooth_Blur": [
+        2.0
+      ],
+      "InnerFillArea_Blur": [
+        0.23000000417232513
+      ],
+      "InnerFillSmooth_Blur": [
+        1.100000023841858
+      ],
+      "OuterOutlineArea_Blur": [
+        0.7300000190734863
+      ],
+      "OuterOutlineSmooth_Blur": [
+        2.0
+      ],
+      "OuterFillArea_Blur": [
+        0.15000000596046448
+      ],
+      "OuterFillSmooth_Blur": [
+        0.800000011920929
+      ],
+      "FakeSpecularIntensity": [
+        0.0
+      ],
+      "FakeSpecularX": [
+        -0.36000001430511475
+      ],
+      "FakeSpecularY": [
+        -0.029999999329447746
+      ],
+      "FakeSpecularSize": [
+        1.0199999809265137
+      ],
+      "SpecularClamp": [
+        1.0
+      ],
+      "CavityFillArea": [
+        1.0
+      ],
+      "CavityFillSmooth": [
+        0.4699999988079071
+      ],
+      "Roughness": [
+        0.009999999776482582
+      ],
+      "Specular": [
+        0.5
+      ],
+      "SpecularSample": [
+        2.0
+      ],
+      "NormalStrength": [
+        0.20000000298023224
+      ]
+    }
+  },
+  "offlineTests": {
+    "scripts/test_eyeshell_material.py": {
+      "passed": 3
+    },
+    "scripts/test_surface_materials_v3.py": {
+      "passed": 8
+    }
+  },
+  "pending": [
+    "Original-game visual equivalence, HDR blur/depth gating, source light-list/specular/fake-specular/debug effects are outside this native approximation"
+  ],
+  "standardRevision": "R10",
+  "verificationDate": "2026-11-18",
+  "status": "Verified visible native approximation for one PRAGMATA EyeShell source material; not game-equivalent rendering",
+  "routingTest": {
+    "fullTestPath": "RE2UE.Materials.PragmataEyeShell.Route",
+    "state": "Success",
+    "dateTime": "2026.11.17-16.32.04",
+    "warnings": 0,
+    "errors": 0
+  },
+  "authoring": {
+    "archive": "work/eyeshell-repair-authoring/material.json",
+    "sha256": "11e851339b6191a1e94f336a66d459d95e619498259c79c86954274ac36479e6",
+    "pid": 82224,
+    "asset": "/RE2UE/Materials/M_DD2SurfaceV3_EyeShell.M_DD2SurfaceV3_EyeShell",
+    "nodes": 150,
+    "scope": "Only EyeShell mother generated via existing unified layout; six functions and six default textures loaded, not regenerated."
+  },
+  "serviceImport": {
+    "pid": 82224,
+    "task": "EC0A72924C9E8575EF8C5383036E4CC5",
+    "archive": "work/eyeshell-repair-native.json",
+    "sha256": "124ce505b3c350bf35dc877107c187fdd48845724ebb11f2cb4f9200a5c3ed17",
+    "source": {
+      "mdf": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/10/ch0000_10_mat.mdf2.51",
+      "mdfSha256": "c2445918b05bb3d680191700601d08b6e15cfff49a358bf4f2046e86b937981f",
+      "mesh": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/10/ch0000_10.mesh.251121828",
+      "meshSha256": "7557a695456717c95e0c5b26eae8175b9d9911e2b6a2a8657377daf14c768377",
+      "shellFields": {
+        "name": "EyeShell_Mat",
+        "master": "systems/materialShader/rendering/EyeShader/EyeshellShader_Master.mmtr",
+        "flags": 2149140496,
+        "textures": {
+          "FakeSpecular": "MasterMaterial/Textures/EyeTextures/fake_specular.tex",
+          "NormalMap": "MasterMaterial/Textures/EyeTextures/Tearline_NRM.tex"
+        },
+        "parameters": {
+          "OcclusionDebugView": [
+            0.0
+          ],
+          "BlurDebugView": [
+            0.0
+          ],
+          "CavityDebugView": [
+            0.0
+          ],
+          "NormalDebugView": [
+            0.0
+          ],
+          "CheckDepthDifference": [
+            0.10000000149011612
+          ],
+          "OcclusionStrength": [
+            0.5
+          ],
+          "TopOutlineArea": [
+            0.699999988079071
+          ],
+          "TopOutlineSmooth": [
+            1.3799999952316284
+          ],
+          "TopFillArea": [
+            0.9700000286102295
+          ],
+          "TopFillSmooth": [
+            0.8999999761581421
+          ],
+          "BottomOutlineArea": [
+            0.3499999940395355
+          ],
+          "BottomOutlineSmooth": [
+            1.9199999570846558
+          ],
+          "BottomFillArea": [
+            1.7000000476837158
+          ],
+          "BottomFillSmooth": [
+            1.7799999713897705
+          ],
+          "InnerOutlineArea": [
+            0.6100000143051147
+          ],
+          "InnerOutlineSmooth": [
+            1.5399999618530273
+          ],
+          "InnerFillArea": [
+            0.75
+          ],
+          "InnerFillSmooth": [
+            1.3200000524520874
+          ],
+          "OuterOutlineArea": [
+            0.7099999785423279
+          ],
+          "OuterOutlineSmooth": [
+            2.9200000762939453
+          ],
+          "OuterFillArea": [
+            1.059999942779541
+          ],
+          "OuterFillSmooth": [
+            1.4199999570846558
+          ],
+          "BlurStrength": [
+            0.8600000143051147
+          ],
+          "SpecBlurReduction": [
+            8.0
+          ],
+          "TopOutlineArea_Blur": [
+            0.8100000023841858
+          ],
+          "TopOutlineSmooth_Blur": [
+            0.38999998569488525
+          ],
+          "TopFillArea_Blur": [
+            0.3799999952316284
+          ],
+          "TopFillSmooth_Blur": [
+            0.3100000023841858
+          ],
+          "BottomOutlineArea_Blur": [
+            0.8999999761581421
+          ],
+          "BottomOutlineSmooth_Blur": [
+            0.3799999952316284
+          ],
+          "BottomFillArea_Blur": [
+            0.10000000149011612
+          ],
+          "BottomFillSmooth_Blur": [
+            1.6299999952316284
+          ],
+          "InnerOutlineArea_Blur": [
+            0.9700000286102295
+          ],
+          "InnerOutlineSmooth_Blur": [
+            2.0
+          ],
+          "InnerFillArea_Blur": [
+            0.23000000417232513
+          ],
+          "InnerFillSmooth_Blur": [
+            1.100000023841858
+          ],
+          "OuterOutlineArea_Blur": [
+            0.7300000190734863
+          ],
+          "OuterOutlineSmooth_Blur": [
+            2.0
+          ],
+          "OuterFillArea_Blur": [
+            0.15000000596046448
+          ],
+          "OuterFillSmooth_Blur": [
+            0.800000011920929
+          ],
+          "FakeSpecularIntensity": [
+            0.0
+          ],
+          "FakeSpecularX": [
+            -0.36000001430511475
+          ],
+          "FakeSpecularY": [
+            -0.029999999329447746
+          ],
+          "FakeSpecularSize": [
+            1.0199999809265137
+          ],
+          "SpecularClamp": [
+            1.0
+          ],
+          "CavityFillArea": [
+            1.0
+          ],
+          "CavityFillSmooth": [
+            0.4699999988079071
+          ],
+          "Roughness": [
+            0.009999999776482582
+          ],
+          "Specular": [
+            0.5
+          ],
+          "SpecularSample": [
+            2.0
+          ],
+          "NormalStrength": [
+            0.20000000298023224
+          ]
+        }
+      }
+    },
+    "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/SK_ch0000_10.SK_ch0000_10",
+    "shell": {
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/MI_EyeShell_Mat.MI_EyeShell_Mat",
+      "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+      "parent": "/RE2UE/Materials/M_DD2SurfaceV3_EyeShell.M_DD2SurfaceV3_EyeShell",
+      "metadata": {},
+      "scalars": {
+        "Opacity": 1.0,
+        "EmissiveStrength": 0.0,
+        "Roughness": 0.009999999776482582,
+        "RoughnessScale": 0.009999999776482582,
+        "Metallic": 0.0,
+        "AOIntensity": 1.0,
+        "EyeShellTopOutlineArea": 0.699999988079071,
+        "EyeShellTopOutlineSmooth": 1.3799999952316284,
+        "EyeShellTopFillArea": 0.9700000286102295,
+        "EyeShellTopFillSmooth": 0.8999999761581421,
+        "EyeShellBottomOutlineArea": 0.3499999940395355,
+        "EyeShellBottomOutlineSmooth": 1.9199999570846558,
+        "EyeShellBottomFillArea": 1.7000000476837158,
+        "EyeShellBottomFillSmooth": 1.7799999713897705,
+        "EyeShellInnerOutlineArea": 0.6100000143051147,
+        "EyeShellInnerOutlineSmooth": 1.5399999618530273,
+        "EyeShellInnerFillArea": 0.75,
+        "EyeShellInnerFillSmooth": 1.3200000524520874,
+        "EyeShellOuterOutlineArea": 0.7099999785423279,
+        "EyeShellOuterOutlineSmooth": 2.9200000762939453,
+        "EyeShellOuterFillArea": 1.059999942779541,
+        "EyeShellOuterFillSmooth": 1.4199999570846558,
+        "EyeShellOcclusionStrength": 0.5,
+        "EyeShellSpecular": 0.5,
+        "EyeShellNormalStrength": 0.20000000298023224
+      },
+      "switches": {
+        "UseUV1": false,
+        "UseBaseUV1": false,
+        "UseAOUV1": false,
+        "UseBaseMap": false,
+        "MaskOpacityAlpha": false,
+        "UseMaskMSDF": false,
+        "UseBaseOpacity": false,
+        "UsePackedOpacity": false,
+        "UseMaskOpacity": false,
+        "UseEmissiveMap": false,
+        "NormalPacking": false,
+        "NormalRG": false,
+        "UseSourceOctNormal": false,
+        "UseNormalMap": true,
+        "UsePackedRoughness": false,
+        "InvertMetallic": false,
+        "UseMetallicMap": false,
+        "MaskAORed": false,
+        "UseMaskAO": false,
+        "UsePackedAO": false
+      },
+      "vectors": {
+        "UVTilingOffset": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "BaseUVTilingOffset": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "BaseColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "EmissiveColor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "textures": {
+        "BaseMap": {
+          "path": "/RE2UE/Materials/T_SurfaceV3_white.T_SurfaceV3_white",
+          "sources": [
+            "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white.tga"
+          ]
+        },
+        "PackedMap": {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/T_Linear_tearline_nrm.T_Linear_tearline_nrm",
+          "sources": [
+            "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/mastermaterial/textures/eyetextures/tearline_nrm.tex.251111100",
+            "F:/Reverse/REEngine/PRAGMATA/natives/stm/mastermaterial/textures/eyetextures/tearline_nrm.tex.251111100"
+          ]
+        },
+        "MaskMap": {
+          "path": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+          "sources": [
+            "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white_data.tga"
+          ]
+        },
+        "EmissiveMap": {
+          "path": "/RE2UE/Materials/T_SurfaceV3_black.T_SurfaceV3_black",
+          "sources": [
+            "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black.tga"
+          ]
+        }
+      },
+      "route": {
+        "override_blend_mode": "True",
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "override_two_sided": "True",
+        "two_sided": "False"
+      },
+      "mother": {
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING: 5>"
+      }
+    },
+    "beforeSlots": [
+      {
+        "index": 0,
+        "name": "Face_mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_Face_mat.MI_Face_mat"
+      },
+      {
+        "index": 1,
+        "name": "Mouth_mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_Mouth_mat.MI_Mouth_mat"
+      },
+      {
+        "index": 2,
+        "name": "BrowsEyeLashes_mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_BrowsEyeLashes_mat.MI_BrowsEyeLashes_mat"
+      },
+      {
+        "index": 3,
+        "name": "EyeBall_L_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_L_Mat.MI_EyeBall_L_Mat"
+      },
+      {
+        "index": 4,
+        "name": "EyeBall_R_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_R_Mat.MI_EyeBall_R_Mat"
+      },
+      {
+        "index": 5,
+        "name": "EyeShell_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_EyeShell_Mat.MI_EyeShell_Mat"
+      }
+    ],
+    "afterSlots": [
+      {
+        "index": 0,
+        "name": "Face_mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_Face_mat.MI_Face_mat"
+      },
+      {
+        "index": 1,
+        "name": "Mouth_mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_Mouth_mat.MI_Mouth_mat"
+      },
+      {
+        "index": 2,
+        "name": "BrowsEyeLashes_mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_BrowsEyeLashes_mat.MI_BrowsEyeLashes_mat"
+      },
+      {
+        "index": 3,
+        "name": "EyeBall_L_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_L_Mat.MI_EyeBall_L_Mat"
+      },
+      {
+        "index": 4,
+        "name": "EyeBall_R_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_R_Mat.MI_EyeBall_R_Mat"
+      },
+      {
+        "index": 5,
+        "name": "EyeShell_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/MI_EyeShell_Mat.MI_EyeShell_Mat"
+      }
+    ],
+    "originalEyeballsUnchanged": true,
+    "scope": "Exact source MDF imported with Override into isolated repair folder. Only mesh index5 EyeShell rebound; existing left/right eyeball MI paths and values preserved.",
+    "opacitySamplesFromActualMI": [
+      {
+        "uv0": [
+          0,
+          0
+        ],
+        "opacity": 0,
+        "backgroundTransmission": 1
+      },
+      {
+        "uv0": [
+          0.5,
+          0.5
+        ],
+        "opacity": 0.07527439011758774,
+        "backgroundTransmission": 0.9247256098824123
+      },
+      {
+        "uv0": [
+          1,
+          0.5
+        ],
+        "opacity": 0.29025146938333524,
+        "backgroundTransmission": 0.7097485306166648
+      },
+      {
+        "uv0": [
+          0.25,
+          0.75
+        ],
+        "opacity": 0.010075462564654636,
+        "backgroundTransmission": 0.9899245374353454
+      }
+    ],
+    "opacityScope": "Actual MI source scalar values evaluated on CPU. The graph opacity varies by UV0; the unused generic Opacity=1 parameter is not its connected output. No visual pass inferred.",
+    "issueCodes": [
+      "ApproximateMaterial",
+      "SurfaceApproximation"
+    ]
+  },
+  "realRHIShaders": {
+    "instances": 3,
+    "routes": 2,
+    "results": [
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 100,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      }
+    ],
+    "pid": 82224,
+    "test": "RE2UE.Materials.RealCompiledInstances",
+    "result": "Success",
+    "completedUTC": "2026-11-17 16:43:49.070",
+    "archive": "work/surface-eyeshell-repair-native.json.shaders.json",
+    "sha256": "9f741a61bcc3808f7ad5a673e5bbca7670f43774470b9957bb785f6ff014b1fb"
+  },
+  "independentReload": {
+    "sourcePID": 82224,
+    "reloadPID": 131716,
+    "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/SK_ch0000_10.SK_ch0000_10",
+    "shellMI": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/MI_EyeShell_Mat.MI_EyeShell_Mat",
+    "allSlotsPreserved": true,
+    "bothOriginalEyeballsPreserved": true,
+    "scope": "Independent saved material/mesh reload only, not visual acceptance.",
+    "completedUTC": "2026-11-17 17:09:08.112",
+    "nullRHI": false,
+    "archive": "work/eyeshell-repair-reload.json",
+    "sha256": "15d310da12a0dbfa254737c352b871e9e367499fa4ad5eba8a500fe10ab9c3ca"
+  },
+  "visualReview": {
+    "pid": 82224,
+    "reviewedBy": "Parent and motion_formats independently viewed actual PNGs",
+    "images": [
+      {
+        "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\eyeshell-repair-captures\\context-lit.png",
+        "sha256": "e4f2bc3ede0519134387627167e2d2d41e4d688cb27b18b8733a8216ed098cc2",
+        "cameraLocation": [
+          450.3249938600287,
+          3427.6428746856323,
+          276.6750061399713
+        ],
+        "cameraRotation": {
+          "pitch": -18.28099415692492,
+          "yaw": -70.7099537808112,
+          "roll": -1.718153744240594e-07
+        },
+        "captureSource": "SCS_FINAL_COLOR_LDR",
+        "fixedExposureEV100": 0,
+        "sunIntensity": 3,
+        "scope": "Real Lit capture; file existence alone is not visual acceptance."
+      },
+      {
+        "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\eyeshell-repair-captures\\near-eye-lit.png",
+        "sha256": "8eb47ad1087a2168c5cce1f2c2d603ffc0f0c935f7b118d75bec20d4ea2eab94",
+        "cameraLocation": [
+          547.6137478510101,
+          3149.675006139971,
+          229.38625214898994
+        ],
+        "cameraRotation": {
+          "pitch": -18.280994156924976,
+          "yaw": -70.7099537808112,
+          "roll": -1.7181537274925396e-07
+        },
+        "captureSource": "SCS_FINAL_COLOR_LDR",
+        "fixedExposureEV100": 0,
+        "sunIntensity": 3,
+        "scope": "Real Lit capture; file existence alone is not visual acceptance."
+      }
+    ],
+    "temporaryFill": [
+      {
+        "intensity": 5.0,
+        "rotation": {
+          "pitch": -18.28099415692495,
+          "yaw": -70.70995378081128,
+          "roll": -1.7181535454494483e-07
+        },
+        "castShadows": false
+      },
+      {
+        "intensity": 2.0,
+        "rotation": {
+          "pitch": -41.065027846662076,
+          "yaw": 148.73828440937152,
+          "roll": 7.568853599760208e-07
+        },
+        "castShadows": false
+      }
+    ],
+    "result": "Iris and pupil visible through shell; former opaque white overlay absent in these two captures. Near image is downward angled, with the far eye partly obscured by eyelid.",
+    "scope": "One source model/material under fixed EV0 and stated lights. Visible native approximation only; no game screenshot equivalence, dynamic effects or whole-character acceptance.",
+    "frontCapture": "Reviewed after all six actual slots finished shader compilation, separate folder; not the first uncompiled attempt."
+  },
+  "frontCaptureAfterCompilation": {
+    "capture": {
+      "pid": 131716,
+      "image": {
+        "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\eyeshell-repair-captures-front-compiled\\front-eyes-lit.png",
+        "sha256": "4b3252f3b9d149aa87bdf8839128ef2f433af9e9c4a8502903c37887522d1693",
+        "cameraLocation": [
+          600.0,
+          3156.25,
+          164.5
+        ],
+        "cameraRotation": {
+          "pitch": 0.0,
+          "yaw": -90.00000000000001,
+          "roll": 0.0
+        },
+        "captureSource": "SCS_FINAL_COLOR_LDR",
+        "fixedExposureEV100": 0,
+        "sunIntensity": 3,
+        "scope": "Real Lit capture; file existence alone is not visual acceptance."
+      },
+      "bindings": [
+        {
+          "index": 0,
+          "name": "Face_mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_Face_mat.MI_Face_mat"
+        },
+        {
+          "index": 1,
+          "name": "Mouth_mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_Mouth_mat.MI_Mouth_mat"
+        },
+        {
+          "index": 2,
+          "name": "BrowsEyeLashes_mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_BrowsEyeLashes_mat.MI_BrowsEyeLashes_mat"
+        },
+        {
+          "index": 3,
+          "name": "EyeBall_L_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_L_Mat.MI_EyeBall_L_Mat"
+        },
+        {
+          "index": 4,
+          "name": "EyeBall_R_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_R_Mat.MI_EyeBall_R_Mat"
+        },
+        {
+          "index": 5,
+          "name": "EyeShell_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/MI_EyeShell_Mat.MI_EyeShell_Mat"
+        }
+      ],
+      "temporaryFill": [
+        {
+          "intensity": 5.0,
+          "rotation": {
+            "pitch": 0.0,
+            "yaw": -90.0,
+            "roll": 0.0
+          },
+          "castShadows": false
+        },
+        {
+          "intensity": 2.0,
+          "rotation": {
+            "pitch": -31.01473457490949,
+            "yaw": 154.39781244855823,
+            "roll": 6.16260531567511e-07
+          },
+          "castShadows": false
+        }
+      ],
+      "temporaryLightsRemoved": true,
+      "visualStatus": "pending human review",
+      "scope": "Horizontal front-view framing based on gallery bounds; no source anatomical claim. No asset changes or map save."
+    },
+    "review": "Parent and motion_formats independently viewed the image: both iris rings and dark pupils are clear, no opaque white eye shell. Native approximation only.",
+    "shaderGate": {
+      "instances": 6,
+      "routes": 4,
+      "results": [
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 100,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        }
+      ],
+      "pid": 131716,
+      "test": "RE2UE.Materials.RealCompiledInstances",
+      "completedUTC": "2026-11-17 17:18:03.258",
+      "archive": "work/surface-eyeshell-all-slots-native.json.shaders.json",
+      "sha256": "eb95ac66c1fe37321224d231bcca92949f53a90118ef9e9101521c6209cb24fa"
+    }
+  },
+  "excludedCapture": {
+    "image": "work/eyeshell-repair-captures-front/front-eyes-lit.png",
+    "sha256": "34517638de5f8f2eab644e53d1177a7ecd0c6d4c4a232ffc253d7b87d2bd2e31",
+    "reason": "First capture after fresh load before all six material shader maps finished; WorldGrid placeholder visible. Preserved and excluded from visual acceptance."
+  }
+}

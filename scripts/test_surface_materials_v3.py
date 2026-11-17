@@ -154,6 +154,32 @@ class GraphMathTests(unittest.TestCase):
             self.module.build_normal_decode(g)
             for actual,want in zip(g.outputs['SourceOct'],expected):self.assertAlmostEqual(actual,want)
 
+    def test_wilds_hair_coverage_retains_alpha_one_threshold(self):
+        # Source DXIL coverage can exceed one after AO shaping; lowering clip=1 is incorrect.
+        g = RecordedGraph()
+        def evaluate(ref, params):
+            node, _ = ref
+            args = node.properties
+            inputs = {name: evaluate(value, params) for name, value in node.inputs.items()}
+            kind = node.cls
+            if kind == 'Constant': return args['r']
+            if kind == 'ScalarParameter': return params.get(args['parameter_name'], args['default_value'])
+            if kind == 'StaticSwitchParameter': return inputs['True' if params.get(args['parameter_name'], False) else 'False']
+            if kind == 'Saturate': return max(0, min(1, inputs['Input']))
+            if kind == 'LinearInterpolate': return inputs['A'] * (1-inputs['Alpha']) + inputs['B'] * inputs['Alpha']
+            if kind == 'If': return inputs['A > B' if inputs['A'] > inputs['B'] else 'A < B' if inputs['A'] < inputs['B'] else 'A == B']
+            a = inputs['A']; b = inputs.get('B', args.get('const_b'))
+            return {'Add': lambda: a+b, 'Subtract': lambda: a-b, 'Multiply': lambda: a*b, 'Divide': lambda: a/b}[kind]()
+        inputs = {key: g.param(key, value) for key, value in [('Alpha', .4), ('AO', 0), ('Facing', 1)]}
+        result = self.module.wilds_hair_opacity(g, inputs['Alpha'], inputs['AO'], inputs['Facing'])
+        settings = {'WildsHairAlphaAdjust': .5, 'WildsHairAOFadeAlpha': 1, 'WildsHairEdgeFade': .7}
+        self.assertAlmostEqual(evaluate(result, settings), 2.4)
+        self.assertAlmostEqual(evaluate(result, {**settings, 'AO': 1}), .4)
+        self.assertAlmostEqual(evaluate(result, {**settings, 'UseWildsHairDefaultAlpha': True}), .4)
+        self.assertAlmostEqual(evaluate(result, {**settings, 'Facing': 0}), .8448)
+        self.assertAlmostEqual(evaluate(result, {**settings, 'WildsHairEdgeWidth': 0}), 2.4)
+        self.assertEqual(evaluate(result, {**settings, 'Alpha': 0}), 0)
+
     def test_uv_offset_uses_z_w_without_losing_fourth_component(self):
         g=NumericGraph({'UV':(0.25,0.75),'TilingOffset':(2,3,0.1,0.2)})
         self.module.build_uv(g)

@@ -137,7 +137,8 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	const bool bPragmataWater = Family(TEXT("Env_Beach_WaterSurface")) && D.Textures.Contains(TEXT("WaterWaveMap"));
 	const bool bWater = Family(TEXT("Env_DungeonWater")) || Family(TEXT("Env_River")) || Family(TEXT("Env_NRD_River")) || Family(TEXT("Env_Waterfall")) || Family(TEXT("Env_NRD_Waterfall"))
 	    || bWildsWater || bOnimushaWater || bPragmataWater;
-	M.bTranslucent = bWater;
+	const bool bEyeShell = Master == TEXT("EyeshellShader_Master") && D.Parameters.Contains(TEXT("OcclusionStrength")) && D.Parameters.Contains(TEXT("TopOutlineArea"));
+	M.bTranslucent = bWater || bEyeShell;
 	if (M.bTranslucent)
 	{
 		M.bMasked = false;
@@ -184,6 +185,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		M.Parent = TEXT("M_DD2SurfaceV3_Skin");
 	}
 	else if (bHair) M.Parent = TEXT("M_DD2SurfaceV3_Hair");
+	else if (bEyeShell) M.Parent = TEXT("M_DD2SurfaceV3_EyeShell");
 	else if (bEye) M.Parent = TEXT("M_DD2SurfaceV3_Eye");
 	else if (bWater) M.Parent = TEXT("M_DD2SurfaceV3_Water");
 	else if (Family(TEXT("Env_Decal")) || Family(TEXT("Env_VolumeDecal")) || Family(TEXT("Character_Decal")) ||
@@ -468,6 +470,25 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		M.Vectors.Add(TEXT("HairTipColor"), Vector(TEXT("Color_Tip"), Color));
 		M.Scalars.Add(TEXT("HairTipOpacity"), Scalar(TEXT("Color_Tip_Opacity"), 0));
 		M.Scalars.Add(TEXT("UseHairTipUV1"), UV(TEXT("TipGradation_Use_SecondaryUV")));
+		const bool bWildsHairAlpha = Family(TEXT("Base_ATOS_VFX_Hair_NoPDO"));
+		M.Scalars.Add(TEXT("UseWildsHairAlpha"), bWildsHairAlpha ? 1.f : 0.f);
+		if (bWildsHairAlpha)
+		{
+			// Observed source shadow shader: AlphaAdjust, AO coverage and smooth view-edge fade precede AlphaTest_Ref.
+			M.Scalars.Add(TEXT("UseWildsHairDefaultAlpha"), Scalar(TEXT("Use_DefaultAlpha"), 0) > 0 ? 1.f : 0.f);
+			M.Scalars.Add(TEXT("UseAOUV1"), UV(TEXT("UseAOSecondaryUV")));
+			for (const auto& Pair : {TPair<const TCHAR*, const TCHAR*>(TEXT("AlphaAdjust"), TEXT("WildsHairAlphaAdjust")),
+			         {TEXT("OcclusionParam"), TEXT("WildsHairOcclusion")}, {TEXT("AO_Fade_Alpha"), TEXT("WildsHairAOFadeAlpha")},
+			         {TEXT("EdgeFade"), TEXT("WildsHairEdgeFade")}, {TEXT("EdgeWidth"), TEXT("WildsHairEdgeWidth")}})
+			{
+				M.Scalars.Add(Pair.Value, Scalar(Pair.Key, 1));
+			}
+			const FLinearColor HairColor = Vector(TEXT("ColorParam"), FLinearColor::White);
+			M.Scalars.Add(TEXT("WildsHairColorAlpha"), HairColor.A);
+			M.Vectors.Add(TEXT("HairRootColor"), HairColor);
+			M.Vectors.Add(TEXT("HairTipColor"), HairColor);
+		}
+
 		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "ApproximateHairSurface", "Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced.").ToString());
 	}
 	if (bEye)
@@ -482,6 +503,21 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 			M.Vectors.Add(FName(*Name), Vector(*Name, FLinearColor::White));
 		}
 		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "ApproximateEyeSurface", "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced.").ToString());
+	}
+	if (bEyeShell)
+	{
+		M.bConstantColor = true;
+		M.Vectors.Add(TEXT("BaseColor"), FLinearColor::Black);
+		M.Scalars.Add(TEXT("EyeShellOcclusionStrength"), Scalar(TEXT("OcclusionStrength"), .5f));
+		M.Scalars.Add(TEXT("EyeShellNormalStrength"), Scalar(TEXT("NormalStrength"), 1));
+		M.Scalars.Add(TEXT("EyeShellSpecular"), Scalar(TEXT("Specular"), .5f));
+		for (const TCHAR* Side : {TEXT("Top"), TEXT("Bottom"), TEXT("Inner"), TEXT("Outer")})
+			for (const TCHAR* Part : {TEXT("OutlineArea"), TEXT("OutlineSmooth"), TEXT("FillArea"), TEXT("FillSmooth")})
+			{
+				const FString Name = FString(Side) + Part;
+				M.Scalars.Add(FName(*(TEXT("EyeShell") + Name)), Scalar(*Name, FString(Part) == TEXT("OutlineArea") ? .5f : 1.f));
+			}
+		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "PragmataEyeShellApproximation", "The observed eye shell uses its source UV0 outline/fill occlusion as translucent background attenuation with native UE surface highlights. Source HDR background blur, depth gating, fake specular, light-list response, SpecularClamp and debug views are not reproduced; normal strength uses a normalized native approximation.").ToString());
 	}
 	if (bPragmataEye)
 	{
@@ -569,6 +605,10 @@ void RE2UE::FinalizeMaterialInputs(FREPreparedMaterial& Material, FREItemResult&
 		}
 		Warn(TEXT("MissingSurfaceEffect"), Material.Data.Name,
 		    FText::Format(NSLOCTEXT("RE2UE", "MissingExtraSurfaceInput", "The {0} input could not be read or decoded. Its surface effect is disabled; the material can still be imported."), FText::FromString(Extra.Value)));
+	}
+	if (Material.BaseTexture.IsEmpty() || Material.NormalTexture.IsEmpty() || Material.MaskTexture.IsEmpty())
+	{
+		Material.Scalars.Add(TEXT("UseWildsHairAlpha"), 0);
 	}
 	if (Material.BaseTexture.IsEmpty())
 	{

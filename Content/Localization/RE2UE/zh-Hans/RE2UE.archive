@@ -4930,6 +4930,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The observed eye shell uses its source UV0 outline/fill occlusion as translucent background attenuation with native UE surface highlights. Source HDR background blur, depth gating, fake specular, light-list response, SpecularClamp and debug views are not reproduced; normal strength uses a normalized native approximation."
+					},
+					"Translation": {
+						"Text": "此眼壳使用源 UV0 的轮廓与填充遮蔽，以半透明方式衰减背后的眼球，并使用 UE 表面高光近似。尚未还原源 HDR 背景模糊、深度控制、伪高光、灯光列表响应、SpecularClamp 和调试视图；法线强度采用归一化后的原生近似。"
+					},
+					"Key": "PragmataEyeShellApproximation"
+				},
+				{
+					"Source": {
 						"Text": "The original category was removed; returned to the library root"
 					},
 					"Translation": {

@@ -387,3 +387,31 @@ bool FREObservedShaderProfilesTest::RunTest(const FString&)
 	TestEqual(TEXT("Actual one-UV mesh still constrains its material selection"), WildsSurface.Scalars.FindChecked(TEXT("UseAOUV1")), 0.f);
 	return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREObservedHairCoverageTest, "RE2UE.Operations.ObservedHairCoverage", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREObservedHairCoverageTest::RunTest(const FString&)
+{
+	FREPreparedMaterial Hair;
+	Hair.Data.Master = TEXT("Base_ATOS_VFX_Hair_NoPDO.mmtr");
+	Hair.Data.Textures = {{TEXT("BaseAlphaMap"), TEXT("hair_alba.tex")}, {TEXT("NormalRoughnessOcclusionMap"), TEXT("hair_nrro.tex")},
+	    {TEXT("AlphaTranslucentOcclusionSSSMap"), TEXT("nullwhite.tex")}, {TEXT("HairFlowMap"), TEXT("hair_flow.tex")}};
+	Hair.Data.Parameters = {{TEXT("AlphaAdjust"), {.5f}}, {TEXT("ColorParam"), {.86f, .84f, .79f, .9f}}, {TEXT("OcclusionParam"), {.8f}},
+	    {TEXT("AO_Fade_Alpha"), {1}}, {TEXT("EdgeFade"), {.7f}}, {TEXT("EdgeWidth"), {1}}, {TEXT("Use_DefaultAlpha"), {0}}, {TEXT("UseAOSecondaryUV"), {1}}};
+	RE2UE::DescribeSurface(Hair, 2);
+	TestEqual(TEXT("Observed source enables alpha shaping before native clipping"), Hair.Scalars.FindChecked(TEXT("UseWildsHairAlpha")), 1.f);
+	TestEqual(TEXT("AO samples retain their own UV1"), Hair.Scalars.FindChecked(TEXT("UseAOUV1")), 1.f);
+	TestEqual(TEXT("Source color alpha is independent from RGB"), Hair.Scalars.FindChecked(TEXT("WildsHairColorAlpha")), .9f);
+	TestEqual(TEXT("Source ColorParam is not silently white"), Hair.Vectors.FindChecked(TEXT("HairRootColor")), FLinearColor(.86f, .84f, .79f, .9f));
+	TestEqual(TEXT("Source edge fade retained"), Hair.Scalars.FindChecked(TEXT("WildsHairEdgeFade")), .7f);
+	TestEqual(TEXT("Source default alpha switch stays off"), Hair.Scalars.FindChecked(TEXT("UseWildsHairDefaultAlpha")), 0.f);
+	Hair.Data.Master = TEXT("Base_ATOS_VFX_Hair_Other.mmtr");
+	RE2UE::DescribeSurface(Hair, 2);
+	TestEqual(TEXT("Unobserved hair variant does not borrow this equation"), Hair.Scalars.FindChecked(TEXT("UseWildsHairAlpha")), 0.f);
+	Hair.Data.Master = TEXT("Base_ATOS_VFX_Hair_NoPDO.mmtr");
+	RE2UE::DescribeSurface(Hair, 1);
+	TestEqual(TEXT("One-UV mesh constrains coverage AO sampling"), Hair.Scalars.FindChecked(TEXT("UseAOUV1")), 0.f);
+	FREItemResult Missing;
+	RE2UE::FinalizeMaterialInputs(Hair, Missing);
+	TestEqual(TEXT("Missing alpha inputs disable complete coverage equation"), Hair.Scalars.FindChecked(TEXT("UseWildsHairAlpha")), 0.f);
+	return true;
+}

@@ -1,0 +1,217 @@
+{
+  "baselineCommit": "857bf2c2f824a280ecd1d04e21b05f120c9334ce",
+  "mothers": [
+    {
+      "family": "Surface",
+      "asset": "Content/Materials/M_DD2SurfaceV3.uasset",
+      "sha256": "868da662e0679f5a2d147a25bcd22999a6e0edb6eee8a44fedf427eaf61050e6",
+      "graphExport": "F:\\Reverse\\REEngine\\AtomAntzzz\\RE2UE\\Saved\\Acceptance\\materials-v3-2026-11-11\\authoring\\M_DD2SurfaceV3.graph.json",
+      "functionCalls": 8,
+      "directFunctions": [
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_Detail.MF_DD2V3_Detail",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_NormalDecode.MF_DD2V3_NormalDecode",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_Recolor.MF_DD2V3_Recolor",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_UV.MF_DD2V3_UV"
+      ]
+    },
+    {
+      "family": "Layered",
+      "asset": "Content/Materials/M_DD2SurfaceV3_Layered.uasset",
+      "sha256": "0f846643091380907553f5c44e38deb59dae5eb8e9fa2fbeeae1f3dc84f07f40",
+      "graphExport": "F:\\Reverse\\REEngine\\AtomAntzzz\\RE2UE\\Saved\\Acceptance\\materials-v3-2026-11-11\\authoring\\M_DD2SurfaceV3_Layered.graph.json",
+      "functionCalls": 27,
+      "directFunctions": [
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_Layer.MF_DD2V3_Layer",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_NormalBlend.MF_DD2V3_NormalBlend",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_NormalDecode.MF_DD2V3_NormalDecode",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_UV.MF_DD2V3_UV"
+      ]
+    },
+    {
+      "family": "Foliage",
+      "asset": "Content/Materials/M_DD2SurfaceV3_Foliage.uasset",
+      "sha256": "1144700b9476cf463f8eea30761505cc254dba8bca533171c1db44ece382c507",
+      "graphExport": "F:\\Reverse\\REEngine\\AtomAntzzz\\RE2UE\\Saved\\Acceptance\\materials-v3-2026-11-11\\authoring\\M_DD2SurfaceV3_Foliage.graph.json",
+      "functionCalls": 4,
+      "directFunctions": [
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_NormalDecode.MF_DD2V3_NormalDecode",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_UV.MF_DD2V3_UV"
+      ]
+    },
+    {
+      "family": "Skin",
+      "asset": "Content/Materials/M_DD2SurfaceV3_Skin.uasset",
+      "sha256": "b60fe835ebc3fd757c5b5ae4eed1f9796626517292e243568c7a73b340f0be5e",
+      "graphExport": "F:\\Reverse\\REEngine\\AtomAntzzz\\RE2UE\\Saved\\Acceptance\\materials-v3-2026-11-11\\authoring\\M_DD2SurfaceV3_Skin.graph.json",
+      "functionCalls": 8,
+      "directFunctions": [
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_Detail.MF_DD2V3_Detail",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_NormalDecode.MF_DD2V3_NormalDecode",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_Recolor.MF_DD2V3_Recolor",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_UV.MF_DD2V3_UV"
+      ]
+    },
+    {
+      "family": "Hair",
+      "asset": "Content/Materials/M_DD2SurfaceV3_Hair.uasset",
+      "sha256": "2389acba13a6b60308fe4021690cae244413294a89a3807d186bf274f439c5ee",
+      "graphExport": "work\\hair-repair-authoring\\M_DD2SurfaceV3_Hair.graph.json",
+      "functionCalls": 3,
+      "directFunctions": [
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_UV.MF_DD2V3_UV"
+      ]
+    },
+    {
+      "family": "Eye",
+      "asset": "Content/Materials/M_DD2SurfaceV3_Eye.uasset",
+      "sha256": "4b1ebc01c2d31caa878684b2d1d2eb39d7ecd97aedda8849f0338e272bd72b86",
+      "graphExport": "F:\\Reverse\\REEngine\\AtomAntzzz\\RE2UE\\Saved\\Acceptance\\materials-v3-2026-11-11\\authoring\\M_DD2SurfaceV3_Eye.graph.json",
+      "functionCalls": 5,
+      "directFunctions": [
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_NormalDecode.MF_DD2V3_NormalDecode",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_Recolor.MF_DD2V3_Recolor",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_UV.MF_DD2V3_UV"
+      ]
+    },
+    {
+      "family": "EyeShell",
+      "asset": "Content/Materials/M_DD2SurfaceV3_EyeShell.uasset",
+      "sha256": "dbbd9a346643aebd9f43f7e35b1b63039965106fe52e8bd3b6885cc0fc3fe693",
+      "graphExport": "work\\eyeshell-repair-authoring\\M_DD2SurfaceV3_EyeShell.graph.json",
+      "functionCalls": 4,
+      "directFunctions": [
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_NormalDecode.MF_DD2V3_NormalDecode",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_UV.MF_DD2V3_UV"
+      ]
+    },
+    {
+      "family": "Water",
+      "asset": "Content/Materials/M_DD2SurfaceV3_Water.uasset",
+      "sha256": "59463d13d91408cb0eb39fbc33e9b71b317e21619b8329c028b6e2a6fd8751ed",
+      "graphExport": "F:\\Reverse\\REEngine\\AtomAntzzz\\RE2UE\\Saved\\Acceptance\\materials-v3-2026-11-11\\authoring\\M_DD2SurfaceV3_Water.graph.json",
+      "functionCalls": 4,
+      "directFunctions": [
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_NormalDecode.MF_DD2V3_NormalDecode",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_UV.MF_DD2V3_UV"
+      ]
+    },
+    {
+      "family": "Decal",
+      "asset": "Content/Materials/M_DD2SurfaceV3_Decal.uasset",
+      "sha256": "68ab6577ddc325cb3b34325d1f0f43f2c62fe945209de32fcc8d3d6665a44992",
+      "graphExport": "F:\\Reverse\\REEngine\\AtomAntzzz\\RE2UE\\Saved\\Acceptance\\materials-v3-2026-11-11\\authoring\\M_DD2SurfaceV3_Decal.graph.json",
+      "functionCalls": 4,
+      "directFunctions": [
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_NormalDecode.MF_DD2V3_NormalDecode",
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_UV.MF_DD2V3_UV"
+      ]
+    },
+    {
+      "family": "Unlit",
+      "asset": "Content/Materials/M_DD2SurfaceV3_Unlit.uasset",
+      "sha256": "63cec918adfd1708e4a07b7c86404d36a7dc5fe3a99362dd006c80de66db21d8",
+      "graphExport": "F:\\Reverse\\REEngine\\AtomAntzzz\\RE2UE\\Saved\\Acceptance\\materials-v3-2026-11-11\\authoring\\M_DD2SurfaceV3_Unlit.graph.json",
+      "functionCalls": 2,
+      "directFunctions": [
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_UV.MF_DD2V3_UV"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "asset": "Content/Materials/FunctionsV3/MF_DD2V3_UV.uasset",
+      "currentSha256": "3a5209e8a69c0fe51b212391dd85a83db2bb2603c351daf88a6f1a06643b4208",
+      "baselineSha256": "8b159193f59ec4d2be3b5c1af60cef3ed7b646b1b1a42ae647af0d95fdb8fa28",
+      "baselineBytes": 11983,
+      "currentBytes": 11105,
+      "baselineContainsSourceOct": false,
+      "currentContainsSourceOct": false,
+      "outputs": [
+        "UV"
+      ],
+      "directFunctions": []
+    },
+    {
+      "asset": "Content/Materials/FunctionsV3/MF_DD2V3_NormalDecode.uasset",
+      "currentSha256": "6f0fa8a32364dc3039da25086c6c0271b5091e4cbdd5064014646e86bcede72e",
+      "baselineSha256": "4a12c44bc357d830a5722c6810d3c6c9cd433b5bf1508be31e6df73c58ceb0ef",
+      "baselineBytes": 13906,
+      "currentBytes": 22168,
+      "baselineContainsSourceOct": false,
+      "currentContainsSourceOct": true,
+      "outputs": [
+        "RGB",
+        "AG",
+        "RG",
+        "SourceOct"
+      ],
+      "directFunctions": []
+    },
+    {
+      "asset": "Content/Materials/FunctionsV3/MF_DD2V3_NormalBlend.uasset",
+      "currentSha256": "5d21f6715b053572413981419b9b80829c7f195b4f77d7fb57e84c4ba67826ab",
+      "baselineSha256": "68ce5ebacd07984c261214a5eab9a3b1c58d56e482989ee791679baa31f83f24",
+      "baselineBytes": 14064,
+      "currentBytes": 14100,
+      "baselineContainsSourceOct": false,
+      "currentContainsSourceOct": false,
+      "outputs": [
+        "Normal"
+      ],
+      "directFunctions": []
+    },
+    {
+      "asset": "Content/Materials/FunctionsV3/MF_DD2V3_Detail.uasset",
+      "currentSha256": "b49e2e34d5733d4dea98608123823bb1ed38d44a12085e3c370d2c4c2fc5573f",
+      "baselineSha256": "e9061536db8afe2b1ec2b3647bf507155e8e3fbdaecfc09e5d848ae26138b8a3",
+      "baselineBytes": 21187,
+      "currentBytes": 20888,
+      "baselineContainsSourceOct": false,
+      "currentContainsSourceOct": false,
+      "outputs": [
+        "Normal",
+        "Roughness"
+      ],
+      "directFunctions": [
+        "/RE2UE/Materials/FunctionsV3/MF_DD2V3_NormalBlend.MF_DD2V3_NormalBlend"
+      ]
+    },
+    {
+      "asset": "Content/Materials/FunctionsV3/MF_DD2V3_Recolor.uasset",
+      "currentSha256": "185b7fc34a6b2bc7922e7e1f3665693c27d1464654e329a7d49a0f80ab40e188",
+      "baselineSha256": "b78379ff2b515220004a5fb8aab55f019a5c9e53d9ae520b98d86efc954e88a1",
+      "baselineBytes": 25356,
+      "currentBytes": 24612,
+      "baselineContainsSourceOct": false,
+      "currentContainsSourceOct": false,
+      "outputs": [
+        "Color"
+      ],
+      "directFunctions": []
+    },
+    {
+      "asset": "Content/Materials/FunctionsV3/MF_DD2V3_Layer.uasset",
+      "currentSha256": "83cd77b33d8b37ace707e25b522825a9bf083251f69504ae111e391121959628",
+      "baselineSha256": "6a98259c8cf99712727df02ed92e9e86f5e0692f5831f26aae71af69a60d5a9c",
+      "baselineBytes": 10637,
+      "currentBytes": 10837,
+      "baselineContainsSourceOct": false,
+      "currentContainsSourceOct": false,
+      "outputs": [
+        "Attributes"
+      ],
+      "directFunctions": []
+    }
+  ],
+  "scope": "Read-only actual exported graph edges and current/baseline asset SHA audit; no UE load of old assets.",
+  "conclusion": "Commit six current shared MF plus all ten matching generated mothers together. EyeShell directly uses UV/NormalDecode; Hair directly uses UV. Do not mix regenerated callers with old serialized function interfaces.",
+  "engineEvidence": {
+    "file": "Engine/Source/Runtime/Engine/Private/Materials/MaterialExpressions.cpp",
+    "inputIdMatch": 16123,
+    "outputIdMatch": 16217,
+    "disconnectOnMissingId": 16221,
+    "functionInputIdGeneration": 16647,
+    "functionOutputIdGeneration": 17034
+  },
+  "limits": "The latest merged 42-slot real shader gate is a separate parent-run acceptance; matched asset packaging does not establish all-nine-use visual acceptance."
+}

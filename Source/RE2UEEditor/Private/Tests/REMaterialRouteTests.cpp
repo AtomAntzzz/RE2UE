@@ -59,6 +59,12 @@ bool FREMaterialRouteIdentityTest::RunTest(const FString&)
 	TestEqual(TEXT("Static MSDF preview uses distance zero as the cutout"), RE2UE::DescribeMaterialRoute(B).ClipValue, .5f);
 	TestTrue(TEXT("MSDF channel decoder belongs to the MR"), RE2UE::DescribeMaterialRoute(B).Switches.FindRef(TEXT("UseMaskMSDF")));
 	B = A;
+	B.Scalars.Add(TEXT("UseWildsHairAlpha"), 0);
+	TestEqual(TEXT("Inactive source hair alpha preserves existing routes"), RE2UE::DescribeMaterialRoute(B).Name(), Original.Name());
+	B.Scalars.Add(TEXT("UseWildsHairAlpha"), 1);
+	TestTrue(TEXT("Source hair alpha belongs to MR"), RE2UE::DescribeMaterialRoute(B).Switches.FindRef(TEXT("UseWildsHairAlpha")));
+	TestNotEqual(TEXT("Active coverage equation selects its own route"), RE2UE::DescribeMaterialRoute(B).Name(), Original.Name());
+	B = A;
 	B.Scalars.Add(TEXT("UseBaseMap"), 0);
 	TestNotEqual(TEXT("Static switch changes select a different route"), RE2UE::DescribeMaterialRoute(B).Name(), Original.Name());
 	B = A;

@@ -10,7 +10,7 @@ from pathlib import Path
 
 FOLDER = '/RE2UE/Materials'
 FUNCTION_FOLDER = FOLDER + '/FunctionsV3'
-FAMILIES = ('Surface', 'Layered', 'Foliage', 'Skin', 'Hair', 'Eye', 'Water', 'Decal', 'Unlit')
+FAMILIES = ('Surface', 'Layered', 'Foliage', 'Skin', 'Hair', 'Eye', 'EyeShell', 'Water', 'Decal', 'Unlit')
 
 
 class Graph:
@@ -379,6 +379,60 @@ def pragmata_eye_color(g, textures, uv0, uv1):
     return lerp(g, limbus_color, color, power(ring, param('LimbusPower', 1)))
 
 
+def wilds_hair_opacity(g, alpha, occlusion, view_cosine):
+    """Base_ATOS_VFX_Hair_NoPDO shadow DXIL 9e7f4:123-197, static coverage only."""
+    one = g.op('Constant', r=1)
+    def add(a, b): return g.op('Add', inputs={'A': a, 'B': b})
+    def sub(a, b): return g.op('Subtract', inputs={'A': a, 'B': b})
+    def scale(a, b): return g.op('Multiply', const_b=b, inputs={'A': a})
+    def sat(a): return g.op('Saturate', inputs={'Input': a})
+    twice = scale(alpha, 2)
+    adjusted = lerp(g, sat(sub(twice, one)), sat(twice), g.param('WildsHairAlphaAdjust', .5))
+    adjusted = mul(g, adjusted, g.param('WildsHairColorAlpha', 1))
+    ao = sat(sub(one, mul(g, sub(one, occlusion), g.param('WildsHairOcclusion', 1))))
+    ao_weight = mul(g, sub(one, ao), g.param('WildsHairAOFadeAlpha', 0))
+    twice = scale(adjusted, 2)
+    density = sub(sub(scale(sat(twice), 3), adjusted), scale(sat(sub(twice, one)), 2))
+    coverage = add(adjusted, mul(g, ao_weight, density))
+    edge_width = g.param('WildsHairEdgeWidth', 1)
+    edge = sat(add(sub(edge_width, mul(g, add(edge_width, one), sub(one, g.param('WildsHairEdgeFade', 1)))), view_cosine))
+    denominator = g.op('If', inputs={'A': edge_width, 'B': g.op('Constant', r=0),
+                                    'A > B': edge_width, 'A == B': g.op('Constant', r=.0001), 'A < B': edge_width}, equals_threshold=0)
+    edge = sat(g.op('Divide', inputs={'A': edge, 'B': denominator}))
+    smooth = mul(g, mul(g, edge, edge), sub(g.op('Constant', r=3), scale(edge, 2)))
+    return g.switch('UseWildsHairDefaultAlpha', mul(g, coverage, smooth), adjusted)
+
+
+def eyeshell_opacity(g, uv):
+    """PS_EyeballPostProcess 50c63:290-339,435-438,498; UV0 proven by paired VS."""
+    g.section_start('Eye Shell', 'Source outline/fill background attenuation; UE specular approximation, no HDR blur/depth gate.')
+    one = g.op('Constant', r=1)
+    zero = g.op('Constant', r=0)
+    u, v = mask(g, uv, 'r'), mask(g, uv, 'g')
+    reverse_u = g.op('OneMinus', inputs={'Input': u})
+    reverse_v = g.op('OneMinus', inputs={'Input': v})
+    outlines, fills = [], []
+    for side, outline_coord, fill_coord in [('Top', reverse_v, v), ('Bottom', v, reverse_v),
+                                            ('Inner', reverse_u, u), ('Outer', u, reverse_u)]:
+        area = g.param('EyeShell' + side + 'OutlineArea', .5)
+        smooth = g.param('EyeShell' + side + 'OutlineSmooth', 1)
+        numerator = g.op('Max', inputs={'A': zero, 'B': g.op('Subtract', inputs={'A': outline_coord, 'B': area})})
+        denominator = mul(g, g.op('OneMinus', inputs={'Input': area}), smooth)
+        outlines.append(g.op('Divide', inputs={'A': numerator, 'B': denominator}))
+        area = g.param('EyeShell' + side + 'FillArea', 1)
+        smooth = g.param('EyeShell' + side + 'FillSmooth', 1)
+        value = g.op('Min', inputs={'A': one, 'B': g.op('Divide', inputs={'A': fill_coord, 'B': area})})
+        value = g.op('Add', inputs={'A': g.op('Subtract', inputs={'A': smooth, 'B': one}), 'B': value})
+        fills.append(g.op('Divide', inputs={'A': value, 'B': smooth}))
+    outline, fill = outlines[0], fills[0]
+    for value in outlines[1:]: outline = g.op('Max', inputs={'A': outline, 'B': value})
+    for value in fills[1:]: fill = g.op('Min', inputs={'A': fill, 'B': value})
+    mask_value = g.op('Saturate', inputs={'Input': g.op('Max', inputs={'A': outline, 'B': fill})})
+    strength = g.op('OneMinus', inputs={'Input': g.param('EyeShellOcclusionStrength', .5)})
+    transmission = g.op('Saturate', inputs={'Input': g.op('Add', inputs={'A': strength, 'B': mask_value})})
+    return g.op('OneMinus', inputs={'Input': mul(g, transmission, transmission)})
+
+
 def create_surface(family, functions, textures, scratch):
     name = 'M_DD2SurfaceV3' + ('' if family == 'Surface' else '_' + family)
     mat = asset(name, FOLDER)
@@ -387,12 +441,14 @@ def create_surface(family, functions, textures, scratch):
     mat.set_editor_property('used_with_skeletal_mesh', True)
     mat.set_editor_property('material_domain', unreal.MaterialDomain.MD_DEFERRED_DECAL
                             if family == 'Decal' else unreal.MaterialDomain.MD_SURFACE)
-    blend = ('BLEND_TRANSLUCENT' if family in ('Water', 'Decal') else
+    blend = ('BLEND_TRANSLUCENT' if family in ('Water', 'Decal', 'EyeShell') else
              'BLEND_MASKED' if family in ('Foliage', 'Hair') else 'BLEND_OPAQUE')
     mat.set_editor_property('blend_mode', getattr(unreal.BlendMode, blend))
     model = {'Foliage': 'MSM_TWO_SIDED_FOLIAGE', 'Skin': 'MSM_SUBSURFACE',
              'Hair': 'MSM_HAIR', 'Eye': 'MSM_CLEAR_COAT', 'Unlit': 'MSM_UNLIT'}.get(family, 'MSM_DEFAULT_LIT')
     mat.set_editor_property('shading_model', getattr(unreal.MaterialShadingModel, model))
+    if family == 'EyeShell':
+        mat.set_editor_property('translucency_lighting_mode', unreal.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
     g = Graph(mat)
     g.section_start('UV', 'UV channels and scale/offset; imported structural choices are static.')
     one = g.op('Constant', r=1)
@@ -534,7 +590,13 @@ def create_surface(family, functions, textures, scratch):
             tip_weight = mul(g, tip_weight, g.param('HairTipOpacity', 1))
             roots['BaseColor'] = mul(g, base, lerp(g, g.param('HairRootColor', (1, 1, 1, 1), 'Vector'),
                                                  g.param('HairTipColor', (1, 1, 1, 1), 'Vector'), tip_weight))
-            roots['Metallic'] = zero
+            # In MSM_Hair, MP_METALLIC is Scatter, not the metallic material property.
+            roots['Metallic'] = g.param('HairScatter', 1)
+            hair_ao = g.op('Min', inputs={'A': channel(ao_packed_sample, 'B'), 'B': channel(ao_mask_sample, 'B')})
+            view_cosine = g.op('Abs', inputs={'Input': g.op('DotProduct', inputs={'A': g.op('VertexNormalWS'), 'B': g.op('CameraVectorWS')})})
+            source_alpha = wilds_hair_opacity(g, channel(base_sample, 'A'), hair_ao, view_cosine)
+            roots['OpacityMask'] = g.switch('UseWildsHairAlpha', opacity, source_alpha)
+            limitations.append('HairScatter=1 is the native UE multiple-scattering approximation, not a source metallic value. Source hair alpha shaping is enabled only for the independently observed Wilds profile; dynamic dissolve/dither is not reconstructed.')
             limitations.append('HairMap packed channels and dual RE lobes are not inferred; UE Hair uses mesh tangent and UV root/tip colors.')
 
         if family == 'Eye':
@@ -565,13 +627,22 @@ def create_surface(family, functions, textures, scratch):
             roots.pop('OpacityMask')
             roots['Metallic'] = zero
             limitations.append('Native depth-color/shore fade/UV flow only; source RT modifiers, normal sequences, foam simulation and refraction are unsupported.')
+        if family == 'EyeShell':
+            roots['BaseColor'] = zero
+            roots['EmissiveColor'] = zero
+            roots['Metallic'] = zero
+            roots['Opacity'] = eyeshell_opacity(g, uv0)
+            roots['Specular'] = g.param('EyeShellSpecular', .5)
+            roots['Normal'] = g.op('Normalize', inputs={'Input': lerp(g, flat, normal, g.param('EyeShellNormalStrength', 1))})
+            roots.pop('OpacityMask')
+            limitations.append('Source UV0 outline/fill attenuation with native surface highlights; no RE HDR blur, depth gate, fake specular, source light list or debug views.')
         if family == 'Decal':
             roots.pop('OpacityMask')
             limitations.append('Native deferred decal domain; project decal rendering settings still determine visible outputs.')
 
     root_properties = {
         'BaseColor': 'MP_BASE_COLOR', 'Normal': 'MP_NORMAL', 'Roughness': 'MP_ROUGHNESS',
-        'Metallic': 'MP_METALLIC', 'AmbientOcclusion': 'MP_AMBIENT_OCCLUSION',
+        'Specular': 'MP_SPECULAR', 'Metallic': 'MP_METALLIC', 'AmbientOcclusion': 'MP_AMBIENT_OCCLUSION',
         'EmissiveColor': 'MP_EMISSIVE_COLOR', 'Opacity': 'MP_OPACITY',
         'OpacityMask': 'MP_OPACITY_MASK', 'SubsurfaceColor': 'MP_SUBSURFACE_COLOR',
     }
