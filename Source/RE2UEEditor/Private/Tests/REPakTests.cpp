@@ -152,7 +152,7 @@ bool FREPakBoundaryTest::RunTest(const FString&)
 	}
 	for (int32 Case = 0; Case < 4; ++Case)
 	{
-		TArray<uint8> Bytes(Case == 0 ? TConstArrayView<uint8>(REPakFixtures::DeflateV4) : TConstArrayView<uint8>(REPakFixtures::RawV4));
+		TArray<uint8> Bytes(Case == 0 || Case == 3 ? TConstArrayView<uint8>(REPakFixtures::DeflateV4) : TConstArrayView<uint8>(REPakFixtures::RawV4));
 		if (Case == 0)
 		{
 			FMemory::Memzero(Bytes.GetData() + 64, Bytes.Num() - 64);
@@ -259,6 +259,29 @@ bool FREPakExtractionTest::RunTest(const FString&)
 	TestEqual(TEXT("Unsafe extraction path is counted as failure"), State.FailedFiles.load(), 1);
 	TestFalse(TEXT("Unsafe path never writes outside output root"), IFileManager::Get().FileExists(*(Root / TEXT("escape.bin"))));
 	IFileManager::Get().DeleteDirectory(*Root, false, true);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREPakRawStorageTest, "RE2UE.Pak.RawStorageSize", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREPakRawStorageTest::RunTest(const FString&)
+{
+	const FString Path = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/PakRawStorage.pak");
+	// Actual Wilds raw sub-package records have compressedSize both above and below
+	// decompressedSize. The stored compressedSize describes the delivered resource.
+	for (uint64 StoredMetadata : {uint64(1), uint64(UE_ARRAY_COUNT(REPakFixtures::Expected) + 8)})
+	{
+		TArray<uint8> Bytes(MakeArrayView(REPakFixtures::RawV4));
+		FMemory::Memcpy(Bytes.GetData() + 40, &StoredMetadata, sizeof(StoredMetadata));
+		TestTrue(TEXT("Save raw size metadata fixture"), SaveFixture(Path, Bytes));
+		FREPakArchive Archive;
+		FString Error;
+		TArray<uint8> Actual;
+		TestTrue(TEXT("Open raw record using stored length"), Archive.Open(Path, Error));
+		TestTrue(TEXT("Read raw bytes despite unrelated decompressed metadata"), Archive.Read(FixtureResource, Actual, Error));
+		TestEqual(TEXT("Normalized preview size matches stored resource"), Archive.Find(FixtureResource)->UncompressedSize, uint64(UE_ARRAY_COUNT(REPakFixtures::Expected)));
+		TestTrue(TEXT("Raw storage matches declared resource bytes"), Actual == TArray<uint8>(MakeArrayView(REPakFixtures::Expected)));
+	}
+	IFileManager::Get().Delete(*Path);
 	return true;
 }
 

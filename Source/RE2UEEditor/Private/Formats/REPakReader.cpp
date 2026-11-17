@@ -606,6 +606,13 @@ bool FREPakArchive::Open(const FString& Path, FString& Error)
 		Entry.Compression = uint8(Attributes & 0xf);
 		Entry.Encryption = uint8((Attributes >> 16) & 0xff);
 		const uint8 ChunkMode = uint8((Attributes >> 24) & 0xff);
+		if (!ChunkMode && !Entry.Compression && !Entry.Encryption)
+		{
+			// Wilds sub-package TEX records can retain an unrelated decompressed-size
+			// value. Ekey/NSACloud copy compressedSize bytes for raw storage. Normalize
+			// the delivered size here so preview, memory limits and progress agree.
+			Entry.UncompressedSize = Entry.CompressedSize;
+		}
 		if (ChunkMode)
 		{
 			if (ChunkMode != 1 || !ChunkTable || Entry.Compression != 0 || Entry.Encryption != 0)

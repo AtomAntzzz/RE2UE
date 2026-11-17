@@ -1,6 +1,6 @@
 # RE2UE 新游戏接入交付标准
 
-标准修订：**R3 · 2026-11-17**。初始能力基线：DD2，截至 `1b520f0`；R2 增加[三种动画格式的离线数据支持](../acceptance/2026-11-17-motion-offline.md)。证据入口为 [DD2 当前覆盖](dd2-support.md) 与 [跨对话盘点](../acceptance/2026-11-13-dd2-delivery-baseline.md)。
+标准修订：**R4 · 2026-11-17**。初始能力基线：DD2，截至 `1b520f0`；R2 增加[三种动画格式的离线数据支持](../acceptance/2026-11-17-motion-offline.md)。证据入口为 [DD2 当前覆盖](dd2-support.md) 与 [跨对话盘点](../acceptance/2026-11-13-dd2-delivery-baseline.md)。
 
 ## 适用规则
 
@@ -18,7 +18,7 @@
 | --- | --- | --- | --- |
 | B01 | 库安装与维护 | 下载/本地安装可用库，正确游戏/build、平台、语言与版本映射；清单或目录建库、名称/分类/标签编辑保存、独立打包与差异包、缩略图导入/生成/重载。保留隐藏条目、变体及原元数据；仅缩略图失败不能废弃有效库。新旧库升级保留用户编辑并处理失效缓存 | [工作流](../acceptance/2026-11-03-workflow-alignment.md) |
 | B02 | 原生浏览与交互 | 在实际用户 Editor 中可见新增类型及正确图标，按 Category 浏览、搜索/多选筛选、Favorites/Collections、Tooltip/依赖/来源/映射定位、Reload 均可用；中英文文案与 UE 原生控件沿用现有实现。安装/绑定/Validate/Import 不能只在测试临时库可用 | [浏览器](../acceptance/2026-10-30-ui-refinement.md)、[三栏交互](../acceptance/2026-11-02-sources.md)、[筛选](../acceptance/2026-11-03-filters-dd2.md)、[状态反馈](../acceptance/2026-11-03-dd2-validation.md) |
-| B03 | PAK 与选择性提取 | 支持目标实际使用的目录布局、压缩、加密与分块，明确本体/补丁/DLC 来源优先级；预览数量/大小、12 类用途筛选及 Other、路径/已选资源筛选、streaming、进度/取消/重跑/跳过已有/显式覆盖、详细报告。逐包/逐文件失败继续保留成功项，支持实际大文件；浏览白名单不限制解包 | [当前解包行为](../acceptance/2026-11-03-workflow-alignment.md) |
+| B03 | PAK 与选择性提取 | 支持目标实际使用的目录布局、压缩、加密与分块，明确本体/补丁/DLC 来源优先级；对实际编码保留独立解码字节对照，未压缩/未加密/非分块条目以有效存储长度统一预览、分配、提取与进度；预览数量/大小、12 类用途筛选及 Other、路径/已选资源筛选、streaming、进度/取消/重跑/跳过已有/显式覆盖、详细报告。逐包/逐文件失败继续保留成功项，支持实际大文件；浏览白名单不限制解包 | [当前解包行为](../acceptance/2026-11-03-workflow-alignment.md) |
 | B04 | 主动发现并补提依赖 | 选择 mesh 时主动找 MDF，读取全部贴图引用并检查高清 streaming；能发现目录之外但包内存在的依赖并保存补充目录。场景、动作库、状态图的已知引用递归收集。区分目录遗漏、未提取、包中不存在、版本不符、结构不支持与绑定歧义，不靠用户逐条查日志；歧义不乱选、不阻断无关项 | [依赖补提](../acceptance/2026-11-10-extraction-dependencies.md)、[MOTBANK](../acceptance/2026-11-13-motbank-import.md)、[MOTFSM2](../acceptance/2026-11-13-motfsm-locomotion.md) |
 | B05 | MESH / MPLY 模型 | 目标游戏存在的普通/压缩几何结构均调查并接入，生成 StaticMesh 或 SkeletalMesh/Skeleton；导入全部源 LOD，保留各级材质槽、多套 UV、蒙皮和外部 streaming。统一坐标/单位、法线/切线/绕序及骨架转换，沿用 RE2UE 模型面向 UE +Y 的约定；检查覆盖后旧 LOD 清理、特殊骨名和重载 | [全部 LOD](../acceptance/2026-11-12-mesh-lods.md)、[朝向](../acceptance/2026-11-04-orientation-materials.md)、[特殊骨名](../acceptance/2026-11-13-scn-crash.md) |
 | B06 | MDF / TEX 与材质组织 | 盘点源 Master、输入结构、实际配置与 UE 父链；同后缀不同记录布局须以结构证据区分，未知/歧义布局拒绝，不能仅按后缀或游戏目录名猜测；正确导入已确认通道、颜色空间、基础/高清纹理、UV 和参数。覆盖目标中存在的基础表面、分层、植被、皮肤、毛发、眼睛、水、贴花、Unlit 九类相当用途及 Detail/染色/遮罩/发光。采用 `M_ → MR_ → MI_`：MR 管静态开关/混合模式/双面/遮罩阈值并按配置复用，MI 管贴图/连续数值；可选输入缺失仅关闭受影响功能并报告。完成真实材质绑定、父链重载和实际 shader 编译 | [V3 九类与 MR](../acceptance/2026-11-11-material-v3-routes.md)、[图输入约定](../acceptance/2026-11-11-material-v3-graph-contract.md) |
@@ -72,3 +72,5 @@ PFB 目前用于资源关联，RTEX 用于路径依赖；不等于独立 PFB 场
 | R1 | 2026-11-13 | 按用户要求，以 DD2 当前已验证覆盖建立 B01–B13，包括全部 LOD、V3/MR、动画/动作库/状态图与可控移动角色、初步 chain、场景/灯光及完整工作流；明确持续更新与部分交付判定。见[跨对话盘点](../acceptance/2026-11-13-dd2-delivery-baseline.md) |
 | R2 | 2026-11-17 | 提升 B07–B09：压缩编码独立核对、动作树/空动作/未绑定曲线源数据、MOTBANK 元数据和完整身份保存、FSM 精确 CRC 变体与变量区解码；新增逐槽分类及源数据实导/重载要求。运行规则采集与 UE 对照仍列 TODO。见[离线补齐验收](../acceptance/2026-11-17-motion-offline.md) |
 | R3 | 2026-11-17 | 提升B06：以鬼武者104字节与DD2/PRAGMATA108字节MDF51真实输入证明同后缀异布局，明确结构判别、歧义拒绝和代表全部字段独立核对；不提升TEX、材质效果或整游戏支持。见[三游戏MDF证据](../acceptance/2026-11-17-multigame-mdf.md) |
+
+| R4 | 2026-11-17 | 深化B03：三游戏真实PAK的raw目录长度反例要求按编码判断有效长度，预览/提取字节一致；增加真实编码的独立字节核对。99份独立参考及24文件实提已过，UI和运行中取消另列未验证。见[PAK验收](../acceptance/2026-11-17-three-game-pak.md) |
