@@ -58,3 +58,6 @@ R8 更新方式：旧动画源资产不会由 Reload 自动补入 `nullSlots`、
 R9 模型更新方式：读取器更新不会补写已有模型 UV；已确认布局需显式重导入或新目录创建，并单独核对全部 LOD、保存重载及材质实际使用。当前新增范围见[第三 UV 证据](../acceptance/2026-11-17-three-game-mesh.md)。
 
 R10 B06 差距：PRAGMATA 的背景合成 EyeShell 已有透明近似和真实实导/RHI/独立重载证据；本游戏不自动继承该源公式或验收。若存在相同用途，须独立核对源语义/UV、底层眼球保留和可见效果；既有眼睛母图不自动改成透明。见[EyeShell验收](../acceptance/2026-11-17-pragmata-eyeshell.md)。
+
+
+2026-11-18 建库入口：[三游戏选择与真实小库创建](../acceptance/2026-11-18-library-game-picker.md)已验证；修正 ONIMUSHA 缺项和 PRAGMATA 标识，保留 ONI2。仅清单预览/建包及记录中的重载可见性通过，B01/B02/B13其余流程不自动升级。

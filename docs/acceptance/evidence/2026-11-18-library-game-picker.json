@@ -1,0 +1,312 @@
+{
+  "pid": 95840,
+  "records": [
+    {
+      "inspected": {
+        "pid": 95840,
+        "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_MHW_UI_20261118.reassetlib",
+        "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_MHW_UI_20261118.reassetlib",
+        "redirected": false,
+        "file_id": 2814749767650109,
+        "size": 1105,
+        "types": [
+          "mesh",
+          "mdf2",
+          "tex"
+        ],
+        "game_info": "MHWILDS/GameInfo_MHWILDS.json",
+        "game_info_sha256": "889e0e92618ad9d9e895390ef1cb23ec18e0d5e22a23f0eefe0b6f3b10627171"
+      },
+      "packageInfo": {
+        "timestamp": "2026-11-17T18:38:57.746Z",
+        "libraryName": "Acceptance_MHW_UI_20261118"
+      },
+      "gameInfo": {
+        "GameName": "MHWILDS",
+        "GameInfoVersion": 1,
+        "fileVersionDict": {
+          "TEX_VERSION": "241106027",
+          "MDF2_VERSION": "45",
+          "MESH_VERSION": "241111606"
+        },
+        "fileTypeWhiteList": [
+          "mesh",
+          "mdf2",
+          "tex"
+        ]
+      },
+      "catalog": [
+        [
+          "File Path",
+          "Display Name",
+          "Category (Forward Slash Separated)",
+          "Tags (Comma Separated)",
+          "Platform Extension",
+          "Language Extension",
+          "Version"
+        ],
+        [
+          "art/stage/st001/st001_a14/textures/st001_a14_10_nrro.tex",
+          "st001_a14_10_nrro.tex",
+          "TEX Files",
+          "st001_a14_10_nrro.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/stage/st101/st101_a08/st101_a08_01.mdf2",
+          "st101_a08_01.mdf2",
+          "MDF2 Files",
+          "st101_a08_01.mdf2",
+          "",
+          "",
+          "45"
+        ],
+        [
+          "art/stage/st101/st101_a08/st101_a08_01.mesh",
+          "st101_a08_01.mesh",
+          "",
+          "st101_a08_01.mesh",
+          "",
+          "",
+          "241111606"
+        ]
+      ],
+      "sha256": "8b70a45463c95870b71884b30a868960aabf7410846ec1228875d7c7fd8d0d74"
+    },
+    {
+      "inspected": {
+        "pid": 95840,
+        "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_ONIMUSHA_UI_20261118.reassetlib",
+        "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_ONIMUSHA_UI_20261118.reassetlib",
+        "redirected": false,
+        "file_id": 19984723347633467,
+        "size": 1174,
+        "types": [
+          "mesh",
+          "mdf2",
+          "tex"
+        ],
+        "game_info": "ONIMUSHA/GameInfo_ONIMUSHA.json",
+        "game_info_sha256": "b1c926a539ef264437f2d9e882aee3bcf98d07a26b0103a88395edc247418afa"
+      },
+      "packageInfo": {
+        "timestamp": "2026-11-17T18:52:56.467Z",
+        "libraryName": "Acceptance_ONIMUSHA_UI_20261118"
+      },
+      "gameInfo": {
+        "GameName": "ONIMUSHA",
+        "GameInfoVersion": 1,
+        "fileVersionDict": {
+          "MESH_VERSION": "260209350",
+          "MDF2_VERSION": "51",
+          "TEX_VERSION": "251111100"
+        },
+        "fileTypeWhiteList": [
+          "mesh",
+          "mdf2",
+          "tex"
+        ]
+      },
+      "catalog": [
+        [
+          "File Path",
+          "Display Name",
+          "Category (Forward Slash Separated)",
+          "Tags (Comma Separated)",
+          "Platform Extension",
+          "Language Extension",
+          "Version"
+        ],
+        [
+          "art/model/item/it1/it143_0010/it143_0010_00.mesh",
+          "it143_0010_00.mesh",
+          "",
+          "it143_0010_00.mesh",
+          "",
+          "",
+          "260209350"
+        ],
+        [
+          "art/model/item/it1/it143_0010/it143_0010_00_a.mdf2",
+          "it143_0010_00_a.mdf2",
+          "MDF2 Files",
+          "it143_0010_00_a.mdf2",
+          "",
+          "",
+          "51"
+        ],
+        [
+          "art/model/item/it1/it143_0010/textures/it143_0010_00_a_00_albd.tex",
+          "it143_0010_00_a_00_albd.tex",
+          "TEX Files",
+          "it143_0010_00_a_00_albd.tex",
+          "",
+          "",
+          "251111100"
+        ],
+        [
+          "art/model/item/it1/it143_0010/textures/it143_0010_00_a_00_nrmr.tex",
+          "it143_0010_00_a_00_nrmr.tex",
+          "TEX Files",
+          "it143_0010_00_a_00_nrmr.tex",
+          "",
+          "",
+          "251111100"
+        ],
+        [
+          "systems/rendering/nullwhite.tex",
+          "nullwhite.tex",
+          "TEX Files",
+          "nullwhite.tex",
+          "",
+          "",
+          "251111100"
+        ]
+      ],
+      "sha256": "b1f26f955afb58239f71c3ff02e20432850ec5678a471e3e10cc7df85b14c3b4"
+    },
+    {
+      "inspected": {
+        "pid": 95840,
+        "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_PRAGMATA_UI_20261118.reassetlib",
+        "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_PRAGMATA_UI_20261118.reassetlib",
+        "redirected": false,
+        "file_id": 44754521298170868,
+        "size": 1220,
+        "types": [
+          "mesh",
+          "mdf2",
+          "tex"
+        ],
+        "game_info": "PRAGMATA/GameInfo_PRAGMATA.json",
+        "game_info_sha256": "86bfcc0c7bcc3a3a717fb2dafd6a0c40cc417f7b045d12727e92661b634438f4"
+      },
+      "packageInfo": {
+        "timestamp": "2026-11-17T18:54:37.348Z",
+        "libraryName": "Acceptance_PRAGMATA_UI_20261118"
+      },
+      "gameInfo": {
+        "GameName": "PRAGMATA",
+        "GameInfoVersion": 1,
+        "fileVersionDict": {
+          "MESH_VERSION": "251121828",
+          "MDF2_VERSION": "51",
+          "TEX_VERSION": "251111100"
+        },
+        "fileTypeWhiteList": [
+          "mesh",
+          "mdf2",
+          "tex"
+        ]
+      },
+      "catalog": [
+        [
+          "File Path",
+          "Display Name",
+          "Category (Forward Slash Separated)",
+          "Tags (Comma Separated)",
+          "Platform Extension",
+          "Language Extension",
+          "Version"
+        ],
+        [
+          "environment/sm/sm2x/sm26/sm26_008/sm26_008_09.mesh",
+          "sm26_008_09.mesh",
+          "",
+          "sm26_008_09.mesh",
+          "",
+          "",
+          "251121828"
+        ],
+        [
+          "environment/sm/sm2x/sm26/sm26_008/sm26_008_09_mat.mdf2",
+          "sm26_008_09_mat.mdf2",
+          "MDF2 Files",
+          "sm26_008_09_mat.mdf2",
+          "",
+          "",
+          "51"
+        ],
+        [
+          "environment/textures/metal_painted_a_albd.tex",
+          "metal_painted_a_albd.tex",
+          "TEX Files",
+          "metal_painted_a_albd.tex",
+          "",
+          "",
+          "251111100"
+        ],
+        [
+          "environment/textures/metal_painted_a_nrrc.tex",
+          "metal_painted_a_nrrc.tex",
+          "TEX Files",
+          "metal_painted_a_nrrc.tex",
+          "",
+          "",
+          "251111100"
+        ],
+        [
+          "environment/textures/sm26_008_q_alba.tex",
+          "sm26_008_q_alba.tex",
+          "TEX Files",
+          "sm26_008_q_alba.tex",
+          "",
+          "",
+          "251111100"
+        ],
+        [
+          "environment/textures/sm26_008_q_lymo.tex",
+          "sm26_008_q_lymo.tex",
+          "TEX Files",
+          "sm26_008_q_lymo.tex",
+          "",
+          "",
+          "251111100"
+        ],
+        [
+          "systems/rendering/nullnormalroughnessocclusion.tex",
+          "nullnormalroughnessocclusion.tex",
+          "TEX Files",
+          "nullnormalroughnessocclusion.tex",
+          "",
+          "",
+          "251111100"
+        ]
+      ],
+      "sha256": "a4722960f2188f096e76a08de9358fc62321b6ab9a30a8d58737af9ec49e98ae"
+    }
+  ],
+  "files": [
+    {
+      "path": "creator-red-build.log",
+      "sha256": "d2a659a9da49f36d174e9a94c648507de4edf9af6efff02d7562651d23cc6e05"
+    },
+    {
+      "path": "creator-red-test.log",
+      "sha256": "7d56faf265c5a0e31cfba830f8e86cb323351cf5179691fb75307353725ef686"
+    },
+    {
+      "path": "creator-red-index.json",
+      "sha256": "c6043450bc294171d2570c06f82ece5b043f1f39858edfacd072b8c1bfc7e5d5"
+    },
+    {
+      "path": "full-build-15.log",
+      "sha256": "39e4e38548c11d95d55eb7051f542914492e2cc29da8d47a379b9e16e9128ea6"
+    },
+    {
+      "path": "creator-green-test.log",
+      "sha256": "e221c93a48cfd73f516d3f9b12f217569c9ef6e119e730e4bbf5248cae17d151"
+    },
+    {
+      "path": "creator-green-index.json",
+      "sha256": "15dc412261f0b9fdd81f3f5dc21e47464f5ca5fe97dddc32ff2e9166f6e61ffe"
+    },
+    {
+      "path": "creator-localize.log",
+      "sha256": "b193eda4a4fdefa20659ab4f1a6e2b32da36505cf9af9ec9b3de312a4d02486c"
+    }
+  ],
+  "scope": "Visible list creation and correct game identity; not complete B01/B02/B13 acceptance."
+}

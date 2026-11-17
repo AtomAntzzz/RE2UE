@@ -88,7 +88,8 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("KG"), NSLOCTEXT("RE2UE", "CreatorGameKG", "Kunitsu-Gami") }));
 	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("DR"), NSLOCTEXT("RE2UE", "CreatorGameDR", "Dead Rising") }));
 	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("ONI2"), NSLOCTEXT("RE2UE", "CreatorGameONI2", "Onimusha 2") }));
-	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("PRAG"), NSLOCTEXT("RE2UE", "CreatorGamePRAG", "Pragmata") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("ONIMUSHA"), NSLOCTEXT("RE2UE", "CreatorGameONIMUSHA", "Onimusha: Way of the Sword") }));
+	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("PRAGMATA"), NSLOCTEXT("RE2UE", "CreatorGamePRAG", "Pragmata") }));
 	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("MHWILDS"), NSLOCTEXT("RE2UE", "CreatorGameMHWILDS", "Monster Hunter Wilds") }));
 	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("MHS3"), NSLOCTEXT("RE2UE", "CreatorGameMHS3", "Monster Hunter Stories 3") }));
 	GameOptions.Add(MakeShared<FGameOption>(FGameOption{TEXT("RE9"), NSLOCTEXT("RE2UE", "CreatorGameRE9", "Resident Evil 9") }));

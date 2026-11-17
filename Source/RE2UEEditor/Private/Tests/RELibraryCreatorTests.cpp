@@ -30,6 +30,13 @@ bool FRELibraryCreatorStateTest::RunTest(const FString&)
 		CreatedPath = Path;
 	});
 	TestTrue(TEXT("Creation starts from a RETool list"), Creator->Request.Source == ERELibraryCreationSource::ListFile);
+	for (const FString Game : {TEXT("ONIMUSHA"), TEXT("MHWILDS"), TEXT("PRAGMATA"), TEXT("ONI2")})
+	{
+		const auto* Option = Creator->GameOptions.FindByPredicate([&](const auto& Item) { return Item->Id == Game; });
+		TestNotNull(*FString::Printf(TEXT("Creator offers the supported game identity %s"), *Game), Option);
+	}
+	TestFalse(TEXT("New Pragmata libraries do not use the unsupported legacy PRAG identity"),
+	    Creator->GameOptions.ContainsByPredicate([](const auto& Item) { return Item->Id == TEXT("PRAG"); }));
 	auto MaintenanceSource = MakeShared<FREAssetLibrary>();
 	MaintenanceSource->Game = TEXT("TEST");
 	MaintenanceSource->Id = TEXT("TEST");
