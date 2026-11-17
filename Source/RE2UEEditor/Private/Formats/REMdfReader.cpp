@@ -7,7 +7,8 @@ bool RE2UE::ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<
 	// DD2 MDF40: 16-byte header, followed by 100-byte material records.
 	// Record offsets: name=0, value bytes=12, property count=16, texture count=20,
 	// flags=40, property table=52, texture table=60, value data=76, master path=84.
-	// Property records are 24 bytes (name=0, value offset=16, float count=20);
+	// Property records are 24 bytes (name=0, value offset=16, uint16 float count=20,
+	// uint16 flags=22). The flags do not extend the value count.
 	// texture records are 32 bytes (slot name=0, texture path=16).
 	FREBinaryReader R(Bytes, Source, Error);
 	if (!R.Range(0, 16, 1, TEXT("header")))
@@ -60,7 +61,8 @@ bool RE2UE::ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<
 		{
 			const uint64 P = PropTable + J * 24;
 			FString Name = R.String(R.Read<uint64>(P, TEXT("property name pointer")), true, TEXT("property name"));
-			const uint32 Offset = R.Read<uint32>(P + 16, TEXT("property offset")), Floats = R.Read<uint32>(P + 20, TEXT("property length"));
+			const uint32 Offset = R.Read<uint32>(P + 16, TEXT("property offset"));
+			const uint16 Floats = R.Read<uint16>(P + 20, TEXT("property length"));
 			if (Offset > PropSize || Floats > (PropSize - Offset) / 4)
 			{
 				return R.Fail(TEXT("property values"), P, TEXT("outside material value block"));

@@ -36,7 +36,8 @@ for row in manifest['samples']:
         values = scalar('Q',h+76+pointer_shift)
         for j in range(scalar('I',h+16)):
             p = table+j*24
-            material['parameters'][string(scalar('Q',p))] = list(struct.unpack_from('<'+str(scalar('I',p+20))+'f',data,values+scalar('I',p+16)))
+            # MDF >= 13 stores a uint16 count followed by separate uint16 flags.
+            material['parameters'][string(scalar('Q',p))] = list(struct.unpack_from('<'+str(scalar('H',p+20))+'f',data,values+scalar('I',p+16)))
         materials.append(material)
     row['materials'] = materials
 args.output.write_text(json.dumps({'samples': [r for r in manifest['samples'] if r['type'] == 'mdf2']}, indent=2), encoding='utf-8')
