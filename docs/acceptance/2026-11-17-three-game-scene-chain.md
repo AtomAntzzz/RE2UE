@@ -40,7 +40,7 @@ CHAIN2 独立表布局核对：
 
 `RE2UE.MultiGame.SceneChainOracle` 使用本机 `work/scene-chain-oracle.json` 的42个固定真实样本（30链、12小型/大型SCN），独立比较链设置ID/重力、终止骨hash、逐节点hash以及场景对象/Mesh/灯光数量，并分别检查未知链版本、未知场景CRC被拒绝。测试不是根据被测 C++ 的输出反写期望值。主任务在实际 G004 / UE 5.8 Editor 编译后执行，02:34:35 日志记录 `RE2UE.MultiGame.SceneChainOracle` Success：42 / 42 样本通过。初次测试暴露 oracle 将一个零节点链组误计为有效组；依据原文件 nodeCount=0 修正期望后重跑通过，产品读者继续保留空链诊断。此测试包括原生读取和边界拒绝，不包含关卡导入或链模拟。
 
-当前已完成全部 SCN/CHAIN2 原生读取、三游戏六份小/复杂场景实导和独立重载，以及三份链 PA/ABP 保存、实际摆动与独立重载。三游戏各四灯型的真实RHI开关贡献已全部验收，9份新增灯光地图的独立重载待执行；全库 Validate、旧DD2回归和场景实际画面等仍须核对，B10–B12 不整体关闭。后文保留各次运行范围与结果。
+当前已完成全部 SCN/CHAIN2 原生读取、三游戏六份小/复杂场景实导和独立重载，以及三份链 PA/ABP 保存、实际摆动与独立重载。三游戏各四灯型的真实RHI开关贡献已全部验收，9份新增灯光地图与SpeedTree的独立重载也已通过；全库 Validate、旧DD2回归和场景实际画面等仍须核对，B10–B12 不整体关闭。后文保留各次运行范围与结果。
 
 代表小场景和复杂场景已列在本机 `work/*-scene-survey.json`。荒野复杂候选 `gamedesign/stage/st103/light/light.scn.21` 有741个源灯光，PRAGMATA `environment/scene/stage/st12/st12_900/st12_900_static_edit.scn.21` 有4,800对象/4,474 Mesh，鬼武者 `gamedesign/environment/stage/stage217/area/area217_000/sm/sm.scn.21` 有3,837对象/1,899 Mesh/76灯光；是否作为最终实导入口，应结合递归依赖和真实库绑定核对。
 
@@ -118,7 +118,7 @@ PRAGMATA于06:06:55 UTC已单独Runtime通过：7模拟骨最大平移1.443623cm
 
 新增读取只针对该已观察type+CRC，使用Enabled和DrawDefault保留可见性，沿用普通STMESH/MDF场景准备与生成入口。风、公告板朝向、LOD过渡及组件材质覆盖保留明确近似诊断；其他未知CRC继续拒绝，未支持组件继续计数。固定Oracle扩为43样本，其中新场景独立预期25节点（23对象+2folder）、7Mesh（6普通+1STMESH）、0灯，并检查精确资源路径及未知SpeedTree CRC拒绝。新分支已在fullbuild5后PID102172于07:29:54.589 UTC通过43样本原生Oracle，包含该源路径/MDF与未知SpeedTree CRC拒绝；实际SCN导入也已于PID102172完成，见下一段；不能以独立STMESH Pipeline替代。完整独立调查 `work/scene-stmesh-candidates.json`，实导清单 `work/scene-stmesh-import-selection.json`。
 
-实际任务 `3C1C731444652D9C3441F686926A810B` 为Completed/Imported1，保存地图 `/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/L_sub_01`，再打开快照为25节点/7Mesh/0灯，含唯一 `SM_sm12_0021_00` 组件及源MDF生成的三个材质槽引用。任务保留SpeedTree静态近似和未支持组件诊断，无MissingSource或DefaultMaterialSlot。来源、快照SHA、实际材质与诊断计数见[SpeedTree场景证据](evidence/2026-11-17-scene-speedtree.json)。这是新增第7份World；它的独立进程重载尚未核对，树木基础色RHI捕获见后文，不并入此前六份重载分母。
+实际任务 `3C1C731444652D9C3441F686926A810B` 为Completed/Imported1，保存地图 `/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/L_sub_01`，再打开快照为25节点/7Mesh/0灯，含唯一 `SM_sm12_0021_00` 组件及源MDF生成的三个材质槽引用。任务保留SpeedTree静态近似和未支持组件诊断，无MissingSource或DefaultMaterialSlot。来源、快照SHA、实际材质与诊断计数见[SpeedTree场景证据](evidence/2026-11-17-scene-speedtree.json)。这是新增第7份World；它的独立进程重载与树木基础色RHI捕获均已完成，见后文，不并入此前六份重载分母。
 
 ## 六份场景独立进程重载
 
@@ -149,9 +149,9 @@ Point选自已验证small/complex地图；其余9组从精确schema解码的源�
 
 每图512×512。完整PNG路径/SHA、原生组件参数、源类型/对象匹配及目测记录见[灯光捕获证据](evidence/2026-11-17-scene-light-toggles.json)。捕获辅助代码使用公开 `show_only_actor_components`，曾尝试直接写show_only_actors触发EditInstanceOnly错误，失败夹具清理后才执行有效捕获；不将失败尝试计入12组。
 
-9份非Point新灯地图均已导入保存并生成原生属性基线，合计558节点/33Mesh/399灯，包含递归展开结果；[九份灯光地图证据](evidence/2026-11-17-nine-light-scenes.json)记录逐地图计数和SHA。它们的独立进程重载尚待下一次启动，不并入此前六份已重载地图分母。
+9份非Point新灯地图均已导入保存并生成原生属性基线，合计558节点/33Mesh/399灯，包含递归展开结果；[九份灯光地图证据](evidence/2026-11-17-nine-light-scenes.json)记录逐地图计数和SHA。它们随后已在PID105096独立重载并逐个精确比较一致，记录见后文；与此前六份代表地图分开保留分母。
 
-加上独立SpeedTree场景1份及新灯光场景9份，本轮已采样地图合计16个World、11,294节点、7,672Mesh组件、552灯光组件；这是各地图组件实例之和，不是唯一资产或源文件数量。独立重载仍仅将已有证据的6份代表地图计为通过，其余10份待新进程核对。
+加上独立SpeedTree场景1份及新灯光场景9份，本轮已采样地图合计16个World、11,294节点、7,672Mesh组件、552灯光组件；这是各地图组件实例之和，不是唯一资产或源文件数量。六份代表地图与新增十份地图分别在独立进程核对通过，合计16份，保留两批原始基线和PID。
 
 额外将9组已选择光源的独立源数值与原生地图属性逐项核对：9/9类型、可见性、强度、sRGB量化颜色、色温和阴影一致；6/6聚光/投影近似的单位、米到厘米范围/半径、已声明的内外锥角映射一致。颜色允许1个8位量化级；不据此推断原游戏亮度等价。[原生属性对照](evidence/2026-11-17-nine-light-properties.json)保留源SHA、源值、原生值与每项判断。
 
@@ -159,4 +159,8 @@ Point选自已验证small/complex地图；其余9组从精确schema解码的源�
 
 实际SceneCapture在PID102172以 `SCS_BASE_COLOR` 输出已导入 `RE_Node_20` 的STMESH及三个原材质槽，1024×1024图片可见绿色叶片、枝干和裁剪后的树冠轮廓；仅隔离显示该真实树对象，没有替换成测试网格或默认材质。相机来自独立REasy LOD0包围盒及已保存Actor变换；原生组件包围盒中心与独立计算相差小于0.00001cm，实际相机位置/朝向也已记录。图片、元数据SHA和目测意见追加到[SpeedTree证据](evidence/2026-11-17-scene-speedtree.json)。清理返回dirty_maps=[]，未保存瞬态捕获对象。
 
-第一次黑图由脚本将 `[pitch,yaw,roll]` 作为位置参数传给Python `Rotator(roll,pitch,yaw)` 引起了错误朝向；改用明确命名参数并记录实际旋转。原失败图保留且不计通过，不能从那次黑图断言是关闭Lighting造成。修正后的捕获明确使用GBuffer基础色输出，证明几何与材质有可见渲染结果，不冒称Unlit视口、完整Lit场景、浏览器界面或原游戏效果验收。树木独立进程重载仍待执行。
+第一次黑图由脚本将 `[pitch,yaw,roll]` 作为位置参数传给Python `Rotator(roll,pitch,yaw)` 引起了错误朝向；改用明确命名参数并记录实际旋转。原失败图保留且不计通过，不能从那次黑图断言是关闭Lighting造成。修正后的捕获明确使用GBuffer基础色输出，证明几何与材质有可见渲染结果，不冒称Unlit视口、完整Lit场景、浏览器界面或原游戏效果验收。树木随后已在PID105096完成独立进程重载，精确快照比较一致。
+
+## 新增十份地图独立重载
+
+PID105096加载原PID102172保存的9份新灯光地图及SpeedTree地图，10/10的before与after JSON逐文件完全相等，合计583节点/40Mesh/399灯。比较仍包括原生层级、变换、隐藏状态、模型和材质引用、灯光类型和采集参数；没有重写before。逐图文件SHA和两个PID追加到[九灯光场景证据](evidence/2026-11-17-nine-light-scenes.json)及[SpeedTree证据](evidence/2026-11-17-scene-speedtree.json)。这补足本轮16份已采样场景的独立重载，不扩展为完整原游戏画面还原。

@@ -39,7 +39,7 @@
       "sha256": "4ff537c74e52c722a0d007720dd7e7d52341ec0961f968adb4846daed530558e"
     }
   },
-  "scope": "Actual SCN import, saved-map snapshot and real-RHI GBuffer base-color rendering; independent-process reload, full scene lighting, browser UI and game-equivalence not verified",
+  "scope": "Actual SCN import, saved-map snapshot, real-RHI GBuffer base-color rendering and exact independent-process reload; full scene lighting, browser UI and game-equivalence not verified",
   "basecolor_capture": {
     "metadata": {
       "pid": 102172,
@@ -110,5 +110,22 @@
     "sha256": "d7f9bc441bc1734310783d3966710aea5f468c55ec9e6b8124358ed108028d7d",
     "reason": "Python Rotator positional order was roll,pitch,yaw but supplied data was pitch,yaw,roll. Fixed with explicit named parameters; black first capture is not accepted.",
     "subsequent_mode": "Use explicit SCS_BASE_COLOR semantics; first failure does not establish that Lighting=False alone caused black output"
+  },
+  "independent_reload": {
+    "identical": true,
+    "map": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/L_sub_01",
+    "nodes": 25,
+    "meshes": 7,
+    "lights": 0,
+    "original_pid": 102172,
+    "reload_pid": 105096,
+    "before": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\OnimushaWOTS-scene-speedtree-before.json",
+    "after": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\OnimushaWOTS-scene-speedtree-before-reload.json",
+    "after_sha256": "68bf2dbbc67ab0aa9ca1ac7788327c17f37b275d655972f4e5f2a21e29ff3dbc",
+    "before_sha256": "68bf2dbbc67ab0aa9ca1ac7788327c17f37b275d655972f4e5f2a21e29ff3dbc"
+  },
+  "reload_summary": {
+    "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\new-lights-speedtree-reload-evidence.json",
+    "sha256": "30a895eb7f6df811d2c39d4fc79fab5429293ae95a65478a8402ebb4121e5e6c"
   }
 }

@@ -11,7 +11,20 @@
       },
       "original_pid": 102172,
       "baseline": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\MHW-scene-light-Directional-before.json",
-      "sha256": "a802fd6de05c337e8bb868b03d1765d980672252ccfeb89093d461cf35441400"
+      "sha256": "a802fd6de05c337e8bb868b03d1765d980672252ccfeb89093d461cf35441400",
+      "independent_reload": {
+        "identical": true,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/Lights/Directional/L_evc0130_light",
+        "nodes": 463,
+        "meshes": 30,
+        "lights": 363,
+        "original_pid": 102172,
+        "reload_pid": 105096,
+        "before": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\MHW-scene-light-Directional-before.json",
+        "after": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\MHW-scene-light-Directional-before-reload.json",
+        "after_sha256": "a802fd6de05c337e8bb868b03d1765d980672252ccfeb89093d461cf35441400",
+        "before_sha256": "a802fd6de05c337e8bb868b03d1765d980672252ccfeb89093d461cf35441400"
+      }
     },
     {
       "game": "MHW",
@@ -24,7 +37,20 @@
       },
       "original_pid": 102172,
       "baseline": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\MHW-scene-light-ProjectionSpot-before.json",
-      "sha256": "9fbecc0c5ceff88255afffbf7bff0e8a4830bb0463ec30baf537750e3f233a02"
+      "sha256": "9fbecc0c5ceff88255afffbf7bff0e8a4830bb0463ec30baf537750e3f233a02",
+      "independent_reload": {
+        "identical": true,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/Lights/ProjectionSpot/L_light",
+        "nodes": 37,
+        "meshes": 3,
+        "lights": 22,
+        "original_pid": 102172,
+        "reload_pid": 105096,
+        "before": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\MHW-scene-light-ProjectionSpot-before.json",
+        "after": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\MHW-scene-light-ProjectionSpot-before-reload.json",
+        "after_sha256": "9fbecc0c5ceff88255afffbf7bff0e8a4830bb0463ec30baf537750e3f233a02",
+        "before_sha256": "9fbecc0c5ceff88255afffbf7bff0e8a4830bb0463ec30baf537750e3f233a02"
+      }
     },
     {
       "game": "MHW",
@@ -37,7 +63,20 @@
       },
       "original_pid": 102172,
       "baseline": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\MHW-scene-light-Spot-before.json",
-      "sha256": "85127a5c0df35c1863400cddc90b3826bb374bbd6604c9c06beea65041b4de49"
+      "sha256": "85127a5c0df35c1863400cddc90b3826bb374bbd6604c9c06beea65041b4de49",
+      "independent_reload": {
+        "identical": true,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/Lights/Spot/L_st103_a22_slot_00_light",
+        "nodes": 3,
+        "meshes": 0,
+        "lights": 3,
+        "original_pid": 102172,
+        "reload_pid": 105096,
+        "before": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\MHW-scene-light-Spot-before.json",
+        "after": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\MHW-scene-light-Spot-before-reload.json",
+        "after_sha256": "85127a5c0df35c1863400cddc90b3826bb374bbd6604c9c06beea65041b4de49",
+        "before_sha256": "85127a5c0df35c1863400cddc90b3826bb374bbd6604c9c06beea65041b4de49"
+      }
     },
     {
       "game": "OnimushaWOTS",
@@ -50,7 +89,20 @@
       },
       "original_pid": 102172,
       "baseline": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\OnimushaWOTS-scene-light-Directional-before.json",
-      "sha256": "ece4bc30e05810f2bc2fb04d74bb2a65dce1a012a8e96eeb3e93f1cb3fe5bc71"
+      "sha256": "ece4bc30e05810f2bc2fb04d74bb2a65dce1a012a8e96eeb3e93f1cb3fe5bc71",
+      "independent_reload": {
+        "identical": true,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/Lights/Directional/L_commonsky",
+        "nodes": 14,
+        "meshes": 0,
+        "lights": 1,
+        "original_pid": 102172,
+        "reload_pid": 105096,
+        "before": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\OnimushaWOTS-scene-light-Directional-before.json",
+        "after": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\OnimushaWOTS-scene-light-Directional-before-reload.json",
+        "after_sha256": "ece4bc30e05810f2bc2fb04d74bb2a65dce1a012a8e96eeb3e93f1cb3fe5bc71",
+        "before_sha256": "ece4bc30e05810f2bc2fb04d74bb2a65dce1a012a8e96eeb3e93f1cb3fe5bc71"
+      }
     },
     {
       "game": "OnimushaWOTS",
@@ -63,7 +115,20 @@
       },
       "original_pid": 102172,
       "baseline": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\OnimushaWOTS-scene-light-ProjectionSpot-before.json",
-      "sha256": "12e416a89631401aa36b76122d6774c1d3e840cc61e36e5304c830447ff7be74"
+      "sha256": "12e416a89631401aa36b76122d6774c1d3e840cc61e36e5304c830447ff7be74",
+      "independent_reload": {
+        "identical": true,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/Lights/ProjectionSpot/L_commongamelight",
+        "nodes": 5,
+        "meshes": 0,
+        "lights": 1,
+        "original_pid": 102172,
+        "reload_pid": 105096,
+        "before": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\OnimushaWOTS-scene-light-ProjectionSpot-before.json",
+        "after": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\OnimushaWOTS-scene-light-ProjectionSpot-before-reload.json",
+        "after_sha256": "12e416a89631401aa36b76122d6774c1d3e840cc61e36e5304c830447ff7be74",
+        "before_sha256": "12e416a89631401aa36b76122d6774c1d3e840cc61e36e5304c830447ff7be74"
+      }
     },
     {
       "game": "OnimushaWOTS",
@@ -76,7 +141,20 @@
       },
       "original_pid": 102172,
       "baseline": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\OnimushaWOTS-scene-light-Spot-before.json",
-      "sha256": "d3e560413305e77148412b01db35be3724011f00b4e9a3bac9391110114e8f99"
+      "sha256": "d3e560413305e77148412b01db35be3724011f00b4e9a3bac9391110114e8f99",
+      "independent_reload": {
+        "identical": true,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/Lights/Spot/L_stage204_group004_term007_light",
+        "nodes": 6,
+        "meshes": 0,
+        "lights": 5,
+        "original_pid": 102172,
+        "reload_pid": 105096,
+        "before": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\OnimushaWOTS-scene-light-Spot-before.json",
+        "after": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\OnimushaWOTS-scene-light-Spot-before-reload.json",
+        "after_sha256": "d3e560413305e77148412b01db35be3724011f00b4e9a3bac9391110114e8f99",
+        "before_sha256": "d3e560413305e77148412b01db35be3724011f00b4e9a3bac9391110114e8f99"
+      }
     },
     {
       "game": "PRAGMATA",
@@ -89,7 +167,20 @@
       },
       "original_pid": 102172,
       "baseline": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\PRAGMATA-scene-light-Directional-before.json",
-      "sha256": "af3ede86bb4ba960e184dc9bcdcbb1660cba37433ae0f1765a1af77221a7be61"
+      "sha256": "af3ede86bb4ba960e184dc9bcdcbb1660cba37433ae0f1765a1af77221a7be61",
+      "independent_reload": {
+        "identical": true,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Scenes/Lights/Directional/L_st70_broad_light_edit",
+        "nodes": 1,
+        "meshes": 0,
+        "lights": 1,
+        "original_pid": 102172,
+        "reload_pid": 105096,
+        "before": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\PRAGMATA-scene-light-Directional-before.json",
+        "after": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\PRAGMATA-scene-light-Directional-before-reload.json",
+        "after_sha256": "af3ede86bb4ba960e184dc9bcdcbb1660cba37433ae0f1765a1af77221a7be61",
+        "before_sha256": "af3ede86bb4ba960e184dc9bcdcbb1660cba37433ae0f1765a1af77221a7be61"
+      }
     },
     {
       "game": "PRAGMATA",
@@ -102,7 +193,20 @@
       },
       "original_pid": 102172,
       "baseline": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\PRAGMATA-scene-light-ProjectionSpot-before.json",
-      "sha256": "92b81d956b6e0986bc7e91d9e9e24dedf93dae1a9f2f596e7b457c24ac250ac5"
+      "sha256": "92b81d956b6e0986bc7e91d9e9e24dedf93dae1a9f2f596e7b457c24ac250ac5",
+      "independent_reload": {
+        "identical": true,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Scenes/Lights/ProjectionSpot/L_maincamera",
+        "nodes": 28,
+        "meshes": 0,
+        "lights": 2,
+        "original_pid": 102172,
+        "reload_pid": 105096,
+        "before": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\PRAGMATA-scene-light-ProjectionSpot-before.json",
+        "after": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\PRAGMATA-scene-light-ProjectionSpot-before-reload.json",
+        "after_sha256": "92b81d956b6e0986bc7e91d9e9e24dedf93dae1a9f2f596e7b457c24ac250ac5",
+        "before_sha256": "92b81d956b6e0986bc7e91d9e9e24dedf93dae1a9f2f596e7b457c24ac250ac5"
+      }
     },
     {
       "game": "PRAGMATA",
@@ -115,7 +219,20 @@
       },
       "original_pid": 102172,
       "baseline": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\PRAGMATA-scene-light-Spot-before.json",
-      "sha256": "21569040ffa626100cf9596818ad0895ef8f236890ed303908ed59eacaaca50e"
+      "sha256": "21569040ffa626100cf9596818ad0895ef8f236890ed303908ed59eacaaca50e",
+      "independent_reload": {
+        "identical": true,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Scenes/Lights/Spot/L_st14_108_light_probes",
+        "nodes": 1,
+        "meshes": 0,
+        "lights": 1,
+        "original_pid": 102172,
+        "reload_pid": 105096,
+        "before": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\PRAGMATA-scene-light-Spot-before.json",
+        "after": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\PRAGMATA-scene-light-Spot-before-reload.json",
+        "after_sha256": "21569040ffa626100cf9596818ad0895ef8f236890ed303908ed59eacaaca50e",
+        "before_sha256": "21569040ffa626100cf9596818ad0895ef8f236890ed303908ed59eacaaca50e"
+      }
     }
   ],
   "total_maps": 9,
@@ -124,5 +241,9 @@
     "meshes": 33,
     "lights": 399
   },
-  "scope": "Actual imported saved-map snapshots; independent-process reload pending"
+  "scope": "Actual imported saved-map snapshots and exact independent-process reload comparisons for all nine light maps",
+  "reload_summary": {
+    "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\new-lights-speedtree-reload-evidence.json",
+    "sha256": "30a895eb7f6df811d2c39d4fc79fab5429293ae95a65478a8402ebb4121e5e6c"
+  }
 }
