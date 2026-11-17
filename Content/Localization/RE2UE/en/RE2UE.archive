@@ -151,6 +151,24 @@
 				},
 				{
 					"Source": {
+						"Text": "A MicroSkin texture could not be decoded. Only the micro-skin layer is disabled; available face inputs are retained."
+					},
+					"Translation": {
+						"Text": "A MicroSkin texture could not be decoded. Only the micro-skin layer is disabled; available face inputs are retained."
+					},
+					"Key": "OnimushaFaceMicroMissingWarning"
+				},
+				{
+					"Source": {
+						"Text": "A PL_Face core input could not be decoded. Available inputs retain their source mapping. Missing base uses the source color without alpha-derived metal; missing normal is flat; missing RCTO uses uniform roughness/translucency and unoccluded AO."
+					},
+					"Translation": {
+						"Text": "A PL_Face core input could not be decoded. Available inputs retain their source mapping. Missing base uses the source color without alpha-derived metal; missing normal is flat; missing RCTO uses uniform roughness/translucency and unoccluded AO."
+					},
+					"Key": "OnimushaFaceCoreMissingWarning"
+				},
+				{
+					"Source": {
 						"Text": "A collection with this name already exists."
 					},
 					"Translation": {
@@ -3319,6 +3337,24 @@
 				},
 				{
 					"Source": {
+						"Text": "PL_Face has non-zero wrinkle weights. They are retained in source metadata; the imported face uses the neutral atlas and does not reproduce that expression."
+					},
+					"Translation": {
+						"Text": "PL_Face has non-zero wrinkle weights. They are retained in source metadata; the imported face uses the neutral atlas and does not reproduce that expression."
+					},
+					"Key": "OnimushaFaceNonNeutralWarning"
+				},
+				{
+					"Source": {
+						"Text": "PL_Face uses the source neutral atlas, RGB normal, RCTO, MicroSkin and static sweat inputs. Non-zero wrinkle weights are reported and retained but the imported face remains neutral. Runtime expression/state drivers are not executed. Source cavity remains metadata rather than native AO; native UE skin scattering approximates source SSSChannel and distance/FOV-dependent lighting."
+					},
+					"Translation": {
+						"Text": "PL_Face uses the source neutral atlas, RGB normal, RCTO, MicroSkin and static sweat inputs. Non-zero wrinkle weights are reported and retained but the imported face remains neutral. Runtime expression/state drivers are not executed. Source cavity remains metadata rather than native AO; native UE skin scattering approximates source SSSChannel and distance/FOV-dependent lighting."
+					},
+					"Key": "OnimushaNeutralFaceScope"
+				},
+				{
+					"Source": {
 						"Text": "Package Library"
 					},
 					"Translation": {
@@ -3496,6 +3532,33 @@
 						"Text": "Provide a binding ID, library, game, platform, absolute extracted folder and import root under /Game"
 					},
 					"Key": "ProvideABindingIDLibraryGamePlatformAbsoluteExtracted"
+				},
+				{
+					"Source": {
+						"Text": "Provide the exact micro-skin texture and mask to restore this layer."
+					},
+					"Translation": {
+						"Text": "Provide the exact micro-skin texture and mask to restore this layer."
+					},
+					"Key": "OnimushaFaceRestoreMicroAction"
+				},
+				{
+					"Source": {
+						"Text": "Provide the exact missing source textures to restore the complete neutral face inputs."
+					},
+					"Translation": {
+						"Text": "Provide the exact missing source textures to restore the complete neutral face inputs."
+					},
+					"Key": "OnimushaFaceRestoreCoreAction"
+				},
+				{
+					"Source": {
+						"Text": "Provide the exact sweat mask to restore this modulation."
+					},
+					"Translation": {
+						"Text": "Provide the exact sweat mask to restore this modulation."
+					},
+					"Key": "OnimushaFaceRestoreSweatAction"
 				},
 				{
 					"Source": {
@@ -3928,6 +3991,15 @@
 						"Text": "Review the imported level and the reported source dependencies."
 					},
 					"Key": "ReviewSceneImport"
+				},
+				{
+					"Source": {
+						"Text": "Review the neutral approximation and retained source expression values."
+					},
+					"Translation": {
+						"Text": "Review the neutral approximation and retained source expression values."
+					},
+					"Key": "OnimushaFaceReviewNeutralAction"
 				},
 				{
 					"Source": {
@@ -5008,6 +5080,15 @@
 						"Text": "The specified file version is missing; other versions will not be used automatically"
 					},
 					"Key": "TheSpecifiedFileVersionIsMissingOtherVersionsWill"
+				},
+				{
+					"Source": {
+						"Text": "The static sweat mask could not be decoded. Only sweat roughness modulation is disabled."
+					},
+					"Translation": {
+						"Text": "The static sweat mask could not be decoded. Only sweat roughness modulation is disabled."
+					},
+					"Key": "OnimushaFaceSweatMissingWarning"
 				},
 				{
 					"Source": {

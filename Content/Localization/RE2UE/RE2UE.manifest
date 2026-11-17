@@ -183,6 +183,28 @@
 				},
 				{
 					"Source": {
+						"Text": "A MicroSkin texture could not be decoded. Only the micro-skin layer is disabled; available face inputs are retained."
+					},
+					"Keys": [
+						{
+							"Key": "OnimushaFaceMicroMissingWarning",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(644)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "A PL_Face core input could not be decoded. Available inputs retain their source mapping. Missing base uses the source color without alpha-derived metal; missing normal is flat; missing RCTO uses uniform roughness/translucency and unoccluded AO."
+					},
+					"Keys": [
+						{
+							"Key": "OnimushaFaceCoreMissingWarning",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(637)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "A collection with this name already exists."
 					},
 					"Keys": [
@@ -287,7 +309,7 @@
 					"Keys": [
 						{
 							"Key": "UnavailableSurfaceInput",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(644)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(722)"
 						}
 					]
 				},
@@ -1388,7 +1410,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateLocalColorVariation",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(465)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(475)"
 						}
 					]
 				},
@@ -1751,7 +1773,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateDetailRoughness",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(441)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(451)"
 						}
 					]
 				},
@@ -1762,7 +1784,7 @@
 					"Keys": [
 						{
 							"Key": "UnverifiedDetailRotation",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(437)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(447)"
 						}
 					]
 				},
@@ -2180,7 +2202,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateEyeSurface",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(505)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(515)"
 						}
 					]
 				},
@@ -2430,7 +2452,7 @@
 					"Keys": [
 						{
 							"Key": "UnverifiedFoliageDynamics",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(563)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(573)"
 						}
 					]
 				},
@@ -2584,7 +2606,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateHairSurface",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(492)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(502)"
 						}
 					]
 				},
@@ -3057,7 +3079,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateLymoSurface",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(407)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(417)"
 						}
 					]
 				},
@@ -3079,7 +3101,7 @@
 					"Keys": [
 						{
 							"Key": "SourceHeightBlendNotReproduced",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(357)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(367)"
 						}
 					]
 				},
@@ -3244,7 +3266,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateMSDFCutout",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(562)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(572)"
 						}
 					]
 				},
@@ -3464,7 +3486,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateNRRTFoliage",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(560)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(570)"
 						}
 					]
 				},
@@ -3644,7 +3666,7 @@
 					"Keys": [
 						{
 							"Key": "MissingAlphaUseOpaque",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(650)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(728)"
 						}
 					]
 				},
@@ -3999,6 +4021,28 @@
 				},
 				{
 					"Source": {
+						"Text": "PL_Face has non-zero wrinkle weights. They are retained in source metadata; the imported face uses the neutral atlas and does not reproduce that expression."
+					},
+					"Keys": [
+						{
+							"Key": "OnimushaFaceNonNeutralWarning",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(631)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "PL_Face uses the source neutral atlas, RGB normal, RCTO, MicroSkin and static sweat inputs. Non-zero wrinkle weights are reported and retained but the imported face remains neutral. Runtime expression/state drivers are not executed. Source cavity remains metadata rather than native AO; native UE skin scattering approximates source SSSChannel and distance/FOV-dependent lighting."
+					},
+					"Keys": [
+						{
+							"Key": "OnimushaNeutralFaceScope",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(614)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Package Library"
 					},
 					"Keys": [
@@ -4219,6 +4263,39 @@
 				},
 				{
 					"Source": {
+						"Text": "Provide the exact micro-skin texture and mask to restore this layer."
+					},
+					"Keys": [
+						{
+							"Key": "OnimushaFaceRestoreMicroAction",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(645)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Provide the exact missing source textures to restore the complete neutral face inputs."
+					},
+					"Keys": [
+						{
+							"Key": "OnimushaFaceRestoreCoreAction",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(638)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Provide the exact sweat mask to restore this modulation."
+					},
+					"Keys": [
+						{
+							"Key": "OnimushaFaceRestoreSweatAction",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(652)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Publishing validation results"
 					},
 					"Keys": [
@@ -4389,7 +4466,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateRecolorRegions",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(455)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(465)"
 						}
 					]
 				},
@@ -4730,7 +4807,7 @@
 					"Keys": [
 						{
 							"Key": "ReviewImportedAppearance",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(581)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(657)"
 						}
 					]
 				},
@@ -4742,6 +4819,17 @@
 						{
 							"Key": "ReviewSceneImport",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/RESceneBuilder.cpp(116)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Review the neutral approximation and retained source expression values."
+					},
+					"Keys": [
+						{
+							"Key": "OnimushaFaceReviewNeutralAction",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(632)"
 						}
 					]
 				},
@@ -5423,7 +5511,7 @@
 					"Keys": [
 						{
 							"Key": "UnverifiedSkinCustomization",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(567)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(577)"
 						}
 					]
 				},
@@ -5610,7 +5698,7 @@
 					"Keys": [
 						{
 							"Key": "SourceDetailStaticApproximation",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(320)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(330)"
 						}
 					]
 				},
@@ -5973,7 +6061,7 @@
 					"Keys": [
 						{
 							"Key": "PragmataEyeStaticApproximation",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(541)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(551)"
 						}
 					]
 				},
@@ -5984,7 +6072,7 @@
 					"Keys": [
 						{
 							"Key": "PragmataEyeShellApproximation",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(520)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(530)"
 						}
 					]
 				},
@@ -6028,7 +6116,7 @@
 					"Keys": [
 						{
 							"Key": "MissingLayerBlendInput",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(342)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(352)"
 						}
 					]
 				},
@@ -6039,7 +6127,7 @@
 					"Keys": [
 						{
 							"Key": "UnverifiedOnimushaSkinMask",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(569)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(579)"
 						}
 					]
 				},
@@ -6062,6 +6150,17 @@
 						{
 							"Key": "TheSpecifiedFileVersionIsMissingOtherVersionsWill",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(159)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The static sweat mask could not be decoded. Only sweat roughness modulation is disabled."
+					},
+					"Keys": [
+						{
+							"Key": "OnimushaFaceSweatMissingWarning",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(651)"
 						}
 					]
 				},
@@ -6105,7 +6204,7 @@
 					"Keys": [
 						{
 							"Key": "MissingExtraSurfaceInput",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(607)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(684)"
 						}
 					]
 				},
@@ -6226,7 +6325,7 @@
 					"Keys": [
 						{
 							"Key": "StaticWaterColorApproximation",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(551)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(561)"
 						}
 					]
 				},
@@ -6512,7 +6611,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateVFXSurface",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(573)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(618)"
 						}
 					]
 				},
@@ -6743,7 +6842,7 @@
 					"Keys": [
 						{
 							"Key": "UnverifiedWaterDynamics",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(555)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(565)"
 						}
 					]
 				},

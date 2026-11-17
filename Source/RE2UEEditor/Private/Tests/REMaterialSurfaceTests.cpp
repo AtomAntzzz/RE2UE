@@ -388,6 +388,52 @@ bool FREObservedShaderProfilesTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREPragmataEnvironmentNormalsTest, "RE2UE.Operations.PragmataEnvironmentNormals", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREPragmataEnvironmentNormalsTest::RunTest(const FString&)
+{
+	const FString Prefix = TEXT("MaterialShader/MasterMaterial/Master/Environment/");
+	for (const TCHAR* Name : {TEXT("Env_Default"), TEXT("Env_1Layer_Dirt"), TEXT("Env_2Layer_Common_Dirt")})
+	{
+		FREPreparedMaterial Material;
+		Material.Data.Master = Prefix + Name + TEXT(".mmtr");
+		Material.Data.Textures = {{TEXT("BaseDielectricMap"), TEXT("surface_ALBD.tex")}, {TEXT("NormalRoughnessCavityMap"), TEXT("surface_NRRC.tex")}};
+		if (FCString::Strcmp(Name, TEXT("Env_Default")) != 0)
+		{
+			Material.Data.Textures.Remove(TEXT("BaseDielectricMap"));
+			Material.Data.Textures.Add(TEXT("BaseDielectricMapBase"), TEXT("metal_ALBD.tex"));
+			Material.Data.Textures.Add(TEXT("NormalRoughnessCavityMapBase"), TEXT("metal_NRRC.tex"));
+			Material.Data.Textures.Add(TEXT("LayerMaskOcclusionMap"), TEXT("surface_LYMO.tex"));
+			Material.Data.Parameters = {{TEXT("BaseLayer_Use_SecondaryUV"), {0}}, {TEXT("LayerMask_Use_SecondaryUV"), {1}}};
+			if (FCString::Strcmp(Name, TEXT("Env_2Layer_Common_Dirt")) == 0)
+			{
+				Material.Data.Textures.Add(TEXT("BaseAlphaMap"), TEXT("surface_ALBA.tex"));
+				Material.Data.Textures.Add(TEXT("BaseDielectricMap1"), TEXT("paint_ALBD.tex"));
+				Material.Data.Textures.Add(TEXT("NormalRoughnessCavityMap1"), TEXT("paint_NRRC.tex"));
+			}
+		}
+		RE2UE::DescribeSurface(Material, 2);
+		TestEqual(FString(Name) + TEXT(" uses observed NRRC signed-square octahedral normals"), Material.Scalars.FindRef(TEXT("UseSourceOctNormal")), 1.f);
+		if (FCString::Strcmp(Name, TEXT("Env_Default")) != 0)
+		{
+			TestEqual(TEXT("Normal correction retains the independent LYMO UV1 selection"), Material.Scalars.FindRef(TEXT("UseLayerMaskUV1")), 1.f);
+		}
+	}
+	for (const FString& Master : {FString(TEXT("Env_Default.mmtr")), Prefix + TEXT("Env_1Layer_Common_Dirt.mmtr"), Prefix + TEXT("Env_Default_Variant.mmtr")})
+	{
+		FREPreparedMaterial Unknown;
+		Unknown.Data.Master = Master;
+		Unknown.Data.Textures.Add(TEXT("NormalRoughnessCavityMap"), TEXT("surface_NRRC.tex"));
+		RE2UE::DescribeSurface(Unknown, 2);
+		TestEqual(TEXT("Similar names and unobserved families retain their existing decoder"), Unknown.Scalars.FindRef(TEXT("UseSourceOctNormal")), 0.f);
+	}
+	FREPreparedMaterial OtherPacking;
+	OtherPacking.Data.Master = Prefix + TEXT("Env_Default.mmtr");
+	OtherPacking.Data.Textures.Add(TEXT("NormalRoughnessOcclusionMap"), TEXT("different.tex"));
+	RE2UE::DescribeSurface(OtherPacking, 2);
+	TestEqual(TEXT("Master alone does not reinterpret a different normal slot"), OtherPacking.Scalars.FindRef(TEXT("UseSourceOctNormal")), 0.f);
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREObservedHairCoverageTest, "RE2UE.Operations.ObservedHairCoverage", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREObservedHairCoverageTest::RunTest(const FString&)
 {

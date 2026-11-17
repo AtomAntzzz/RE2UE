@@ -59,6 +59,12 @@ bool FREMaterialRouteIdentityTest::RunTest(const FString&)
 	TestEqual(TEXT("Static MSDF preview uses distance zero as the cutout"), RE2UE::DescribeMaterialRoute(B).ClipValue, .5f);
 	TestTrue(TEXT("MSDF channel decoder belongs to the MR"), RE2UE::DescribeMaterialRoute(B).Switches.FindRef(TEXT("UseMaskMSDF")));
 	B = A;
+	B.Scalars.Add(TEXT("UseSourceOctNormal"), 0);
+	TestEqual(TEXT("Inactive source octahedral decode preserves old DD2 route identity"), RE2UE::DescribeMaterialRoute(B).Name(), Original.Name());
+	B.Scalars.Add(TEXT("UseSourceOctNormal"), 1);
+	TestTrue(TEXT("Observed source normal decode belongs to the MR"), RE2UE::DescribeMaterialRoute(B).Switches.FindRef(TEXT("UseSourceOctNormal")));
+	TestNotEqual(TEXT("Source octahedral normals select a different route"), RE2UE::DescribeMaterialRoute(B).Name(), Original.Name());
+	B = A;
 	B.Scalars.Add(TEXT("UseWildsHairAlpha"), 0);
 	TestEqual(TEXT("Inactive source hair alpha preserves existing routes"), RE2UE::DescribeMaterialRoute(B).Name(), Original.Name());
 	B.Scalars.Add(TEXT("UseWildsHairAlpha"), 1);

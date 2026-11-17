@@ -151,6 +151,24 @@
 				},
 				{
 					"Source": {
+						"Text": "A MicroSkin texture could not be decoded. Only the micro-skin layer is disabled; available face inputs are retained."
+					},
+					"Translation": {
+						"Text": "无法解码某张 MicroSkin 纹理。仅关闭皮肤微细节层，保留其他可用的脸部输入。"
+					},
+					"Key": "OnimushaFaceMicroMissingWarning"
+				},
+				{
+					"Source": {
+						"Text": "A PL_Face core input could not be decoded. Available inputs retain their source mapping. Missing base uses the source color without alpha-derived metal; missing normal is flat; missing RCTO uses uniform roughness/translucency and unoccluded AO."
+					},
+					"Translation": {
+						"Text": "无法解码某项 PL_Face 核心输入。可用输入继续按源映射处理。缺底色时使用源颜色，不从透明通道推导金属度；缺法线时使用平法线；缺 RCTO 时使用统一的粗糙度、透光度和无遮挡 AO。"
+					},
+					"Key": "OnimushaFaceCoreMissingWarning"
+				},
+				{
+					"Source": {
 						"Text": "A collection with this name already exists."
 					},
 					"Translation": {
@@ -3319,6 +3337,24 @@
 				},
 				{
 					"Source": {
+						"Text": "PL_Face has non-zero wrinkle weights. They are retained in source metadata; the imported face uses the neutral atlas and does not reproduce that expression."
+					},
+					"Translation": {
+						"Text": "PL_Face 存在非零褶皱权重。权重已保存在源元数据中；导入的脸部使用中性表情图集，不还原该表情。"
+					},
+					"Key": "OnimushaFaceNonNeutralWarning"
+				},
+				{
+					"Source": {
+						"Text": "PL_Face uses the source neutral atlas, RGB normal, RCTO, MicroSkin and static sweat inputs. Non-zero wrinkle weights are reported and retained but the imported face remains neutral. Runtime expression/state drivers are not executed. Source cavity remains metadata rather than native AO; native UE skin scattering approximates source SSSChannel and distance/FOV-dependent lighting."
+					},
+					"Translation": {
+						"Text": "PL_Face 使用源中性表情图集、RGB 法线、RCTO、MicroSkin 和静态汗液输入。非零褶皱权重会保留并报告，但导入脸部仍为中性表情。不执行运行时表情或状态驱动。源凹陷遮蔽保留在元数据中，不替代原生 AO；UE 原生皮肤散射仅近似源 SSSChannel 以及随距离和视场角变化的光照。"
+					},
+					"Key": "OnimushaNeutralFaceScope"
+				},
+				{
+					"Source": {
 						"Text": "Package Library"
 					},
 					"Translation": {
@@ -3496,6 +3532,33 @@
 						"Text": "请提供绑定 ID、库、游戏、平台、绝对解压目录以及 /Game 下的导入根目录"
 					},
 					"Key": "ProvideABindingIDLibraryGamePlatformAbsoluteExtracted"
+				},
+				{
+					"Source": {
+						"Text": "Provide the exact micro-skin texture and mask to restore this layer."
+					},
+					"Translation": {
+						"Text": "提供对应的皮肤微细节纹理和遮罩以恢复该层。"
+					},
+					"Key": "OnimushaFaceRestoreMicroAction"
+				},
+				{
+					"Source": {
+						"Text": "Provide the exact missing source textures to restore the complete neutral face inputs."
+					},
+					"Translation": {
+						"Text": "提供准确的缺失源纹理以恢复完整的中性脸部输入。"
+					},
+					"Key": "OnimushaFaceRestoreCoreAction"
+				},
+				{
+					"Source": {
+						"Text": "Provide the exact sweat mask to restore this modulation."
+					},
+					"Translation": {
+						"Text": "提供对应的汗液遮罩以恢复此调节。"
+					},
+					"Key": "OnimushaFaceRestoreSweatAction"
 				},
 				{
 					"Source": {
@@ -3928,6 +3991,15 @@
 						"Text": "请检查导入的关卡及报告中的源依赖项。"
 					},
 					"Key": "ReviewSceneImport"
+				},
+				{
+					"Source": {
+						"Text": "Review the neutral approximation and retained source expression values."
+					},
+					"Translation": {
+						"Text": "检查中性表情近似效果和保留的源表情数值。"
+					},
+					"Key": "OnimushaFaceReviewNeutralAction"
 				},
 				{
 					"Source": {
@@ -5008,6 +5080,15 @@
 						"Text": "缺少指定版本文件，不会自动使用其他版本"
 					},
 					"Key": "TheSpecifiedFileVersionIsMissingOtherVersionsWill"
+				},
+				{
+					"Source": {
+						"Text": "The static sweat mask could not be decoded. Only sweat roughness modulation is disabled."
+					},
+					"Translation": {
+						"Text": "无法解码静态汗液遮罩。仅关闭汗液对粗糙度的调节。"
+					},
+					"Key": "OnimushaFaceSweatMissingWarning"
 				},
 				{
 					"Source": {

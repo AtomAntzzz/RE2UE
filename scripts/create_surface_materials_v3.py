@@ -5,6 +5,7 @@ AGL graph/compile snapshots are written under Saved/Acceptance. This is a
 source-informed native approximation, not a reconstruction of RE shader code.
 """
 import json
+import runpy
 import struct
 from pathlib import Path
 
@@ -548,6 +549,20 @@ def create_surface(family, functions, textures, scratch):
             roots['SubsurfaceColor'] = subsurface
             limitations.append('Native foliage/subsurface shading; no source wind, skin microstructure, or runtime scattering profile.')
 
+        if family == 'Skin':
+            view_ts = g.op('Transform', inputs={'Input': g.op('CameraVectorWS')},
+                          transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_WORLD,
+                          transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_TANGENT)
+            delta = g.op('Subtract', inputs={'A': g.op('WorldPosition'), 'B': g.op('CameraPositionWS')})
+            distance_squared_m = g.op('Multiply', const_b=.0001, inputs={
+                'A': g.op('DotProduct', inputs={'A': delta, 'B': delta})})
+            face = runpy.run_path(str(Path(__file__).with_name('onimusha_face_graph.py')))[
+                'build_face_inputs'](g, functions, textures, uv0, view_ts, distance_squared_m)
+            for name, value in face.items():
+                if name != 'SourceCavity':
+                    roots[name] = g.switch('UseOnimushaFace', roots[name], value)
+            limitations.append('PL_Face neutral atlas/MicroSkin/static sweat inputs; non-zero source wrinkle controls are diagnosed and retained as a neutral approximation. Source cavity is not substituted for AO. Native scattering does not reproduce SSSChannel/distance/FOV lighting; runtime state and expression drivers are not executed.')
+
         if family == 'Layered':
             roots = source_detail_layers(g, functions, textures, uv0, uv1, roots)
             g.section_start('Layer', 'LDOA/vertex R or LYMO: foundation B, layer1 R, layer2 G, AO A. No height/world projection.')
@@ -564,6 +579,7 @@ def create_surface(family, functions, textures, scratch):
                 layer_packed = g.sample(g.texture(prefix + 'PackedMap', textures['normal_ag']), layer_uv)
                 layer_decoded = g.call('NormalDecode', functions, Packed=rgba(g, layer_packed))
                 layer_normal = g.op('Normalize', inputs={'Input': channel(layer_decoded, 'AG')})
+                layer_normal = g.switch('UseSourceOctNormal', layer_normal, channel(layer_decoded, 'SourceOct'))
                 layer_roughness = g.op('Saturate', inputs={'Input': mul(g, channel(layer_packed, 'R'), g.param(prefix + 'Roughness', 1))})
                 layer_metallic = mul(g, g.op('OneMinus', inputs={'Input': channel(layer_base, 'A')}), g.param('LayerMetallic', 1))
                 weight = channel(layer_mask_sample, mask_channel)
