@@ -227,7 +227,7 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 		{
 			return R.Fail(TEXT("vertex declaration"), Buffer.ElementTable, TEXT("missing required attribute"));
 		}
-		Buffer.UVChannels = (Types & (1 << 3)) ? 2 : 1;
+		Buffer.UVChannels = (Types & (1 << 6)) ? 3 : (Types & (1 << 3)) ? 2 : 1;
 		if (!R.Ok() || !Geometry.Ok()) return false;
 		Buffers.Add(BufferSlot, MoveTemp(Buffer));
 		return true;
@@ -296,10 +296,11 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 				for (uint64 V = First; V < End; ++V)
 				{
 					FREVertex Vertex{};
+					// Type 6 may supply UV2 without a UV1 declaration. Preserve that gap as zero.
+					for (FVector2f& UV : Vertex.UV) UV = FVector2f::ZeroVector;
 					if (bOcclusionOnly)
 					{
 						Vertex.Normal = Vertex.Tangent = FVector3f::ZeroVector;
-						for (FVector2f& UV : Vertex.UV) UV = FVector2f::ZeroVector;
 					}
 					for (const auto& E : Elements)
 					{
@@ -323,12 +324,17 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 							break;
 						case 2:
 						case 3:
-							Vertex.UV[E.Type - 2] = FVector2f(Geometry.Half(A, TEXT("UV")), Geometry.Half(A + 2, TEXT("UV")));
-							if (Vertex.UV[E.Type - 2].ContainsNaN())
+						case 6:
+						{
+							// Wilds type 6 is UV2, two half floats (REE-Lib MeshFile UV2).
+							const int32 Channel = E.Type == 6 ? 2 : E.Type - 2;
+							Vertex.UV[Channel] = FVector2f(Geometry.Half(A, TEXT("UV")), Geometry.Half(A + 2, TEXT("UV")));
+							if (Vertex.UV[Channel].ContainsNaN())
 							{
 								return Geometry.Fail(TEXT("UV"), A, TEXT("non-finite UV"));
 							}
 							break;
+						}
 						case 4:
 						{
 							const bool bExtra = Buffer.ExtraWeightOffset >= 0;
@@ -395,12 +401,6 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 							}
 							break;
 						}
-						case 6:
-							// The observed Wilds auxiliary stream is entirely zero; its
-							// nonzero semantics have not been established.
-							if (Geometry.Read<uint32>(A, TEXT("auxiliary vertex data")))
-								return Geometry.Fail(TEXT("auxiliary vertex data"), A, TEXT("unsupported nonzero type-6 data"));
-							break;
 						case 5:
 							Vertex.Color = FColor(
 							    Geometry.Read<uint8>(A, TEXT("color")), Geometry.Read<uint8>(A + 1, TEXT("color")), Geometry.Read<uint8>(A + 2, TEXT("color")), Geometry.Read<uint8>(A + 3, TEXT("color")));

@@ -1,6 +1,6 @@
 # 三游戏 MESH/MPLY/STMESH 格式与数值核对
 
-日期：2026-11-17。本报告仅记录 B05 的源读取与独立数值门，不代替真实导入、保存重载、RHI/视觉验收，也不代表三款游戏 B01–B13 完整接入。主交付范围仍按[新游戏交付标准](../re-engine-games/delivery-standard.md)。
+日期：2026-11-17。本报告记录 B05 的源读取、独立数值与分项原生构建证据；各轮的服务实导、保存重载、RHI/视觉状态分别列出，不代表三款游戏 B01–B13 完整接入。主交付范围仍按[新游戏交付标准](../re-engine-games/delivery-standard.md)。
 
 ## 来源与盘点
 
@@ -21,7 +21,7 @@
 - 三个主版共用 176 字节顶层头和 32 字节 submesh；MHW/Onimusha 主、外部描述记录分别为 64/80 字节。PRAGMATA 主记录为 96 字节，外部记录为 80 字节，外部声明表由主记录 `+80` 指向，按 16 字节对齐的声明表长度前进。
 - 普通蒙皮的两组 32 位字各保存三个 10 位索引。type 7 补充另外六个索引；权重 0–7 在主记录，8–11 在附加记录前四个权重字节。`FREVertex` 和生成器保留最多 12 个影响，不截为 8 个。
 - type 7 最后四字节是未使用空间，不能要求全零。四个真实 MHW 文件的 232,170 条记录中，有 17 条该空间非零，但有效的 12 个权重之和全部为 255。读取器仅解释有效权重。
-- MHW `it8074_0000_1` 的 type 6、stride 4 主缓冲对应 2,196 个全零值，外部 slot 2/3 也分别为 17,835/10,169 个零。但外部 slot 1 的 33,278 条记录为非零。其用途尚未确认，完整文件仍明确拒绝；不能仅凭位型似 half2 就当作 UV。
+- **首轮历史状态：** MHW `it8074_0000_1` 的 type 6、stride 4 当时按未知辅助流拒绝，不能仅凭位型似 half2 就当作 UV。R9 已通过 REE-Lib 明确读写实现确认其为第三 UV，并用当前 PAK 字节完成全 LOD 独立对照，见下节；旧快照和失败原文保留，不再作为当前 type-6 支持结论。
 - MPLY 的位置 8/10/16 位布局共用 16 位量化网格步长，只有整数中点不同。MHW 四字节法线标志是 `0x40`；Onimusha/PRAGMATA 是 `0x20`。MHW/Onimusha 存切线位图，PRAGMATA 对应位置直接存 UV。PRAGMATA 的 `0x40` 是蒙皮标志，已有三个可变形 MPLY 和两个无调色板刚性 MPLY 核对。
 - PRAGMATA 149 个 `*_occ` 文件没有主 LOD、材质名和骨架，顶层 `+64` 直接指向单级遮挡几何。声明表中主声明只是占位，后续唯一的 position 声明有效；源仅有位置与 16 位三角索引。导入表示使用明确的 `Occlusion` 槽名并要求 UE 生成法线/切线，不能称为还原了源材质。轻量依赖读取器返回相同的槽名。
 - 轻量 `ReadMeshMaterialNames` 同步所有这些版本。真实样本测试逐文件比较其结果与完整模型的材料槽数组。
@@ -46,7 +46,7 @@ MPLY 另以源 cluster 中心、半宽与量化网格核对 112 文件、13,046,
 
 首轮全库实际读取：27,099 成功 / 169 失败。固定随机集合已经达到每游戏 20/20。完整 build-2 后复测这 169 项，153 成功 / 16 失败：149 个遮挡几何和 4 个额外权重记录通过。按路径合并两轮结果为 27,252/27,268 可读；这是首轮全量与失败复测的合并统计，不是新版全量再次运行。
 
-剩余 16 项中，1 项为上述非零 type 6 未知辅助流；另外 15 个文件包含真实被三角引用的异常数据：7 个骨骼模型有全零权重和调色板末尾哨兵，8 个模型的 UV 存有 half NaN/Inf（例如 `0x7e00`/`0x7c00`）。当前明确拒绝，未用零 UV 或根骨绑定掩盖。[16 个逐文件独立原始字节与三角引用证据](evidence/2026-11-17-mesh-remaining16.json)给出精确偏移、half 位型和零权重记录；7 个零权重记录的六个索引均等于调色板长度，即末尾哨兵。完整集合保留这些失败，不能将读取率称为画面还原率。
+**该两轮源快照的历史剩余为 16 项**，其中 1 项是当时未知的非零 type 6（R9 单独解除，不能据此直接重算变更来源后的全库率）；另外 15 个文件包含真实被三角引用的异常数据：7 个骨骼模型有全零权重和调色板末尾哨兵，8 个模型的 UV 存有 half NaN/Inf（例如 `0x7e00`/`0x7c00`）。当前明确拒绝，未用零 UV 或根骨绑定掩盖。[16 个逐文件独立原始字节与三角引用证据](evidence/2026-11-17-mesh-remaining16.json)给出精确偏移、half 位型和零权重记录；7 个零权重记录的六个索引均等于调色板长度，即末尾哨兵。完整集合保留这些失败，不能将读取率称为画面还原率。
 
 普通/压缩几何及宽骨架的真实 StaticMesh/SkeletalMesh 导入、材质绑定、覆盖、独立进程重载和 RHI 视觉检查由主验收继续执行。旧模型需显式 Override 重导入才能获得新的 LOD、12 个影响和法线生成设置；修改读取器不自动迁移已有 UE 资产。
 
@@ -65,3 +65,23 @@ PRAGMATA 的全部 28 个源为同一普通流布局：slot 0 是两组 half4（
 业务入口已接 Prepare、Validate、提取/补提、库创建、缩略图、场景与静态导入。04:07:39 UTC，`RE2UE.Stmesh.Pipeline` 三游戏均通过 Prepare→目标规划→ImportPrepared，比较源 LOD 与 UE 网格的数量/材质槽并检查保存文件。真实最小代表：MHW `sm33_039_01` 6 LOD，Onimusha `sm11_0050_00` 6 LOD，PRAGMATA `sm16_010_00` 2 LOD；精确路径及期望存于本轮 STMESH manifest。此轮不是独立进程重载或游戏画面对照。精确输出与入口范围见[STMESH 管线验收](2026-11-17-stmesh-pipeline.md)；SCN 中实际 STMESH 关联分支已接线，但尚未用真实场景验证。
 
 静态输出保留源静止几何；LOD 形变、风、草木交互和随摄像机转向的 billboard 动画未复现。最后一层有 billboard 顶点并不等于已经实现运行时朝向。原生渲染和游戏画面对照仍需单列验收。
+
+## R9：Wilds 第三 UV 通道与全 LOD 原生保留
+
+旧 type-6 限制由独立实现证据解除：REE-Lib `9fe1901968d6b2aff91c6ef34ac2a3b7af714cff` 的 `OtherFiles/MeshFile.cs` 将 6 明确命名为 UV2，以 4 字节 HFloat2 读取、写回并合并 streaming，含义是第三套 UV。RE-Mesh-Editor 的旧命名仍为未知数据并临时按颜色读，不作为颜色语义依据。实现仍只允许已确认的 Wilds 版本；不扩开 Oni/PRAG 同类型编号。
+
+当前 `it8074_0000_1.mesh.241111606` 的本体和 streaming 已核对为当前 32 PAK 中 `patch_014` 胜出字节；它们与早期基础 PAK 副本不同。slot1 共 33,278 顶点，其中 33,275 条 type-6 非零；所有 HFloat2 均有限。首值 `2039453b` 为 `(0.640625, 0.90869140625)`，真实三角形引用 6 次。该数值证据辅助明确格式实现，不用于推断原游戏 shader 对通道的具体用途。
+
+读取器将 type-6 保存为 `UV[2]`，每个含此声明的 LOD 记录 3 通道；缺席的 UV1 明确为零。原有 `UV[3]` 数据结构和 Static/Skeletal 共用生成器按各 LOD 通道数复制，无需截断或新增伪造骨架。原 stride、属性范围与 half 有限值检查保留；无权重样本仍拒绝。
+
+Build13c 编译成功后，2026-11-17 13:00:53–13:00:57 UTC，PID 105528 的 **NullRHI** 进程通过四项无警告测试：`RE2UE.Formats.MeshThirdUV.BoundariesAndNativeLODs`、`RE2UE.Formats.MeshThirdUV.RealWilds`、`RE2UE.Formats.CurrentDD2Mesh`、`RE2UE.LOD.RealImport`。独立 raw-half oracle 逐顶点比较真实样本 5 LOD / 69,369 顶点 / 208,107 对 UV，包括全部 UV0、缺席 UV1 零值和 UV2。真实 StaticMesh 与合成 Static/Skeletal 的 authored 描述、编译后渲染顶点缓冲保留各级通道数和值；这是原生缓冲检查，**不是实际 RHI 画面验收**。合成两 LOD 同时覆盖 3UV/2UV，错误 stride、越过索引区和 infinite half 拒绝且不污染输出。
+
+真实服务 PID 124456 已将该源 Validate 并导入 `/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/SM_it8074_0000_1`（Import task `58EC96DA4B7B1C6ADB9B809D45DCC9A1`）。同次三源 Validate 中 it8074 成功，另两个真实无权重模型仍失败；没有增加根骨兜底。保存时保留缺纹理、同目录 MDF 匹配和原库 Null 多版本歧义诊断，不能把模型实导视为材质完整。
+
+Build14 后，2026-11-17 16:32:04.163 UTC，独立 **NullRHI PID 79148** 的 `RE2UE.Formats.MeshThirdUV.ReloadWilds` 通过：只加载 PID 124456 的上述已保存服务资产，先核对源/oracle SHA，再逐项比对五级 authored 描述与 compiled render buffers 的通道数和全部 208,107 对 UV；无重建/保存冒充重载。该轮三项 ThirdUV 测试全部通过且零警告。七项合批为六项干净通过、一项带警告通过；唯一警告在 `RE2UE.MotionFsm.PragmataWakeupSchema`，是 `google.com/generate_204` 的 3 秒 HTTP 探测超时，与 UV 无关。另有既有五项模型集合的 `RE2UE.LODReload.Real` 在正常 Editor PID 124456 于 13:12:38.773 UTC 通过，它不包含第三 UV 资产。
+
+后续正常 RHI Editor **PID 82224** 又在 16:43:45.496 UTC 通过 `MeshThirdUV.ReloadWilds`：同一服务保存资产、不同进程、208,107 对 authored/render-buffer UV 全部匹配，零警告。由此补齐真实 RHI 环境的原生资产重载；仍不等于材质使用第三 UV 的可见画面通过。
+
+材质阶段：缺失的六个唯一基础 TEX 与六个 streaming 文件，已在 14:35:02.649 UTC 经 `RE2UE.UI.GameExtractorActualGames` 原生提取通过并发布，12 文件共 9,295,312 字节，本轮复核本地 SHA256 全部等于当前 PAK 胜出字节。**尚未在发布后重导该模型材质**，现有 MI 仍是前述缺输入阶段的资产；原库 Null 歧义也仍需明确处理。UV2 实际材质用途与画面尚未验收，独立 NullRHI 重载不证明 GPU 画面。
+
+[精简机器证据](evidence/2026-11-17-mesh-third-uv.json)保存源与 oracle SHA、逐 LOD 数量、实际服务任务、独立 PID/测试结果和补图来源，不复制大型 oracle 二进制。该新增能力不自动修改已有资产，须显式 Override 重导或在新目录创建。历史全库统计不因新来源单例通过而改写。

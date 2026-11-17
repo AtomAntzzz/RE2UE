@@ -1,0 +1,342 @@
+{
+  "date": "2026-11-17",
+  "standardRevision": "R9",
+  "capability": "B05",
+  "build": "13c / 14",
+  "scope": "Wilds MESH internal240704828/file241111606 type6 as third UV; existing type/version/stride/bounds checks retained. No zero-weight skin repair.",
+  "localReference": {
+    "repository": "REE-Lib",
+    "commit": "9fe1901968d6b2aff91c6ef34ac2a3b7af714cff",
+    "file": "REE-Lib/OtherFiles/MeshFile.cs",
+    "lines": [
+      265,
+      468,
+      469,
+      470,
+      916,
+      917,
+      957,
+      958,
+      2193
+    ],
+    "meaning": "VertexBufferType.UV2=6; stride4; HFloat2 read/write and streaming merge"
+  },
+  "source": {
+    "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/74/0000/it8074_0000_1.mesh.241111606",
+    "sha1": "5da06874a8b924fe169c53a62e8dd99678273b4b",
+    "sha256": "e624c5d159421aaa9b9f9bb455f40cb2e3a7ef85f52b240a67139e229ad4cf32",
+    "streaming": "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/74/0000/it8074_0000_1.mesh.241111606",
+    "streamingSha1": "84a29432b839c4d191eeeee3202179d66662af2f",
+    "streamingSha256": "7a27f35015f653c1d6cf139d0526871669b876283309e53a36038dd842b4c702",
+    "winningPak": "re_chunk_000.pak.patch_014.pak",
+    "provenanceEvidence": "work/mhw-six-mesh-pak-audit.json"
+  },
+  "oracle": {
+    "encoding": "All source vertices in LOD/group/submesh order; six little-endian float32 values per vertex: UV0, UV1, UV2. Missing UV1 zero-filled. Independently decoded raw half values, no V flip.",
+    "sha1": "590df05a70d066771164bc22361d7e844eb17017",
+    "sha256": "88764ef232e385d04f0044429db03beb29eee8f55d6aebbdb6c3c828c94b45d2",
+    "bytes": 1664856,
+    "lods": [
+      {
+        "lod": 0,
+        "vertexCount": 33278,
+        "sourceUVCount": 3,
+        "oracleByteOffset": 0
+      },
+      {
+        "lod": 1,
+        "vertexCount": 17835,
+        "sourceUVCount": 3,
+        "oracleByteOffset": 798672
+      },
+      {
+        "lod": 2,
+        "vertexCount": 10169,
+        "sourceUVCount": 3,
+        "oracleByteOffset": 1226712
+      },
+      {
+        "lod": 3,
+        "vertexCount": 5891,
+        "sourceUVCount": 3,
+        "oracleByteOffset": 1470768
+      },
+      {
+        "lod": 4,
+        "vertexCount": 2196,
+        "sourceUVCount": 3,
+        "oracleByteOffset": 1612152
+      }
+    ],
+    "vertices": 69369,
+    "uvPairs": 208107,
+    "binaryExternal": "work/type6-uv2/it8074-all-lods-uv-f32.bin",
+    "note": "Compact evidence only; large raw oracle is not copied into repository."
+  },
+  "testRun": {
+    "pid": 105528,
+    "nullRHI": true,
+    "reportCreatedOn": "2026.11.17-13.00.57",
+    "archive": "work/build13-tests-index.json",
+    "sha256": "23923faf66423f160748be27ace7fb3a8b134316360884f8f3ab87f01426a3ce",
+    "log": "work/build13-tests.log",
+    "tests": [
+      {
+        "fullTestPath": "RE2UE.Formats.MeshThirdUV.BoundariesAndNativeLODs",
+        "state": "Success",
+        "dateTime": "2026.11.17-13.00.53",
+        "duration": 0.14017359912395477,
+        "warnings": 0,
+        "errors": 0
+      },
+      {
+        "fullTestPath": "RE2UE.Formats.MeshThirdUV.RealWilds",
+        "state": "Success",
+        "dateTime": "2026.11.17-13.00.53",
+        "duration": 0.7271339893341064,
+        "warnings": 0,
+        "errors": 0
+      },
+      {
+        "fullTestPath": "RE2UE.Formats.CurrentDD2Mesh",
+        "state": "Success",
+        "dateTime": "2026.11.17-13.00.54",
+        "duration": 0.19278720021247864,
+        "warnings": 0,
+        "errors": 0
+      },
+      {
+        "fullTestPath": "RE2UE.LOD.RealImport",
+        "state": "Success",
+        "dateTime": "2026.11.17-13.00.54",
+        "duration": 3.4053854942321777,
+        "warnings": 0,
+        "errors": 0
+      }
+    ]
+  },
+  "verified": [
+    "Every parsed source vertex UV0/UV1/UV2 across five real LODs equals independent oracle.",
+    "Missing UV1 is zero-filled when type6 supplies UV2.",
+    "Real static and synthetic static/skeletal authored mesh descriptions and compiled vertex buffers preserve UV counts and values across all tested LODs.",
+    "Synthetic invalid stride, index-region crossing and infinite half values reject without replacing prior output.",
+    "Existing real DD2 two-UV reader and all-LOD static/skeletal import regressions pass.",
+    "Real it8074 service Validate and Import, with material warnings retained; two real unweighted meshes still fail.",
+    "Independent process reload of service-saved it8074 retains all 208107 UV pairs and all five LOD authored/render buffers.",
+    "Existing DD2/five-item LODReload regression passes in PID124456.",
+    "Native RHI independent Editor PID82224 also reloaded the saved third-UV service asset and matched all authored/render buffer UVs."
+  ],
+  "pending": [
+    "Material reimport after twelve missing TEX/streaming files were published",
+    "Real RHI/material visualization of UV2 use"
+  ],
+  "limits": [
+    "NullRHI native build/buffer inspection is not rendered-image acceptance.",
+    "Synthetic one-bone fixture is authored test input; real unweighted meshes remain rejected.",
+    "Oni/PRAG type6 layout is not newly allowed; no game-specific third-UV acceptance inherited.",
+    "Old global corpus counts retain their historical source snapshot; no new full-corpus total inferred."
+  ],
+  "serviceAcceptance": {
+    "pid": 124456,
+    "validate": {
+      "task": "9F7AA18143C511256DC5488DEF873A89",
+      "outcomes": [
+        {
+          "key": "MHWILDS_Local|MHWILDS|art/model/character/ch03/061/000/4/ch03_061_0004.mesh||",
+          "outcome": "<REItemOutcome.FAILED: 4>"
+        },
+        {
+          "key": "MHWILDS_Local|MHWILDS|art/model/item/it80/74/0000/it8074_0000_1.mesh||",
+          "outcome": "<REItemOutcome.VALIDATED: 1>"
+        },
+        {
+          "key": "MHWILDS_Local|MHWILDS|art/model/item/it85/76/0000/it8576_0000_0.mesh||",
+          "outcome": "<REItemOutcome.FAILED: 4>"
+        }
+      ],
+      "archive": "work/type6-uv2/service-validation.json",
+      "sha256": "92bbb3c1e55bc48e7940ae46dd4f5cca259d472be19884b3d9e8f906c1ee6399"
+    },
+    "import": {
+      "task": "58EC96DA4B7B1C6ADB9B809D45DCC9A1",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "mainAsset": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/SM_it8074_0000_1",
+      "archive": "work/type6-uv2/service-import.json",
+      "sha256": "45e2a66253307ebf031b70eda7b37dc4c86dab37225d022bf1e726a19f8c6a0b",
+      "issueCounts": {
+        "MissingSource": 9,
+        "SharedMaterialFile": 1,
+        "SourcePath": 2,
+        "DefaultMaterialSlot": 4,
+        "ApproximateMaterial": 1
+      }
+    },
+    "note": "Native service saved real StaticMesh. Missing inputs/defaulted material diagnostics were retained; no image acceptance inferred."
+  },
+  "independentReload": {
+    "savedPID": 124456,
+    "reloadPID": 79148,
+    "nullRHI": true,
+    "savedAsset": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/SM_it8074_0000_1.SM_it8074_0000_1",
+    "test": "RE2UE.Formats.MeshThirdUV.ReloadWilds",
+    "state": "Success",
+    "completedUTC": "2026-11-17 16:32:04.163",
+    "warnings": 0,
+    "errors": 0,
+    "comparedUVPairs": 208107,
+    "scope": "Load existing service asset in distinct process; source/oracle hashes plus complete authored and compiled-render-buffer UV values/counts for all five LODs. No create/save in reload test."
+  },
+  "build14Run": {
+    "archive": "work/build14-tests-index.json",
+    "sha256": "e69f1d894371958844a30b7ef2a20fd5d93415cc65412406d29098239b9b5c59",
+    "log": "work/build14-tests.log",
+    "logSha256": "698b07f71c0473c5a67b4ba74c69096a761b358e40443953a71c74a59edc6553",
+    "pid": 79148,
+    "nullRHI": true,
+    "tests": [
+      {
+        "fullTestPath": "RE2UE.Formats.MeshThirdUV.BoundariesAndNativeLODs",
+        "state": "Success",
+        "dateTime": "2026.11.17-16.32.03",
+        "warnings": 0,
+        "errors": 0
+      },
+      {
+        "fullTestPath": "RE2UE.Formats.MeshThirdUV.RealWilds",
+        "state": "Success",
+        "dateTime": "2026.11.17-16.32.03",
+        "warnings": 0,
+        "errors": 0
+      },
+      {
+        "fullTestPath": "RE2UE.Formats.MeshThirdUV.ReloadWilds",
+        "state": "Success",
+        "dateTime": "2026.11.17-16.32.04",
+        "warnings": 0,
+        "errors": 0
+      }
+    ],
+    "totalBatch": {
+      "successWithoutWarning": 6,
+      "successWithWarning": 1,
+      "failed": 0
+    },
+    "otherTestWarning": {
+      "test": "RE2UE.MotionFsm.PragmataWakeupSchema",
+      "message": "LogHttp: HTTP request timed out after 3.00 seconds URL=https://www.google.com/generate_204",
+      "scope": "Unrelated connectivity probe warning; no UV test warnings."
+    }
+  },
+  "dd2Reload": {
+    "test": "RE2UE.LODReload.Real",
+    "pid": 124456,
+    "state": "Success",
+    "completedUTC": "2026-11-17 13:12:38.773",
+    "nullRHI": false,
+    "archive": "work/build13-editor-124456.log",
+    "sha256": "fab5e4c721f176c9c5b5c5a81159e85acef8b4606783c7cf7b5dca5e4bd51950",
+    "note": "Existing five-item LOD reload regression; not the third-UV asset."
+  },
+  "materialDependenciesPublished": {
+    "test": "RE2UE.UI.GameExtractorActualGames",
+    "state": "Success",
+    "utc": "2026-11-17 14:35:02.649",
+    "pid": 124456,
+    "files": 12,
+    "bytes": 9295312,
+    "archive": "work/pak-actual/it8074-third-uv-textures/published.json",
+    "sha256": "f8757c93de139a251d9d8c85c60dcf596869cfa1dcfe9a266738121322a5b938",
+    "resources": [
+      {
+        "resource": "natives/stm/art/model/item/it80/72/0000/textures/it8072_0000_a_00_albd.tex.241106027",
+        "bytes": 1872,
+        "sha256": "1f5772372c37040c55358109211e80b56d0134a4dec42b15b4a3b1caaa438c6b",
+        "winningPak": "re_chunk_000.pak.sub_000.pak"
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/item/it80/72/0000/textures/it8072_0000_a_00_albd.tex.241106027",
+        "bytes": 546332,
+        "sha256": "2a3231899e98e91ef96e78c6a9b422196ffc16a8e36beff039b5027efe08a630",
+        "winningPak": "re_chunk_000.pak.sub_000.pak"
+      },
+      {
+        "resource": "natives/stm/art/model/item/it80/72/0000/textures/it8072_0000_a_00_nrro.tex.241106027",
+        "bytes": 3600,
+        "sha256": "2794e95dc10f359eb7933a387c0f99cf714e45640e4eec8bb2a23b526108b7e9",
+        "winningPak": "re_chunk_000.pak.sub_000.pak"
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/item/it80/72/0000/textures/it8072_0000_a_00_nrro.tex.241106027",
+        "bytes": 2460804,
+        "sha256": "630e75e85b890fd774e24da2c04b4ebbbe2c9ec9a1b87c64c38865eeeac5d7b5",
+        "winningPak": "re_chunk_000.pak.sub_000.pak"
+      },
+      {
+        "resource": "natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_00_albd.tex.241106027",
+        "bytes": 1964,
+        "sha256": "8866ca9d027c5ff0ddb72915316240646be9f1a66cd07fa418db1f0296d34d69",
+        "winningPak": "re_chunk_000.pak.sub_000.pak"
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_00_albd.tex.241106027",
+        "bytes": 576916,
+        "sha256": "eb2ca0eb8dd22b415d8736aab01d76011a1c311182f6c17dec0c7be21b1f342e",
+        "winningPak": "re_chunk_000.pak.sub_000.pak"
+      },
+      {
+        "resource": "natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_00_nrro.tex.241106027",
+        "bytes": 3608,
+        "sha256": "4d105f42bec83aede6d81c86231190b1c89f145037fbee0048a4fe9e61e63bc6",
+        "winningPak": "re_chunk_000.pak.sub_000.pak"
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_00_nrro.tex.241106027",
+        "bytes": 2442116,
+        "sha256": "79498a4bfe3a1fb5089d21507dff494b466e95b5733e564dc2ee5d09f85cdeb1",
+        "winningPak": "re_chunk_000.pak.sub_000.pak"
+      },
+      {
+        "resource": "natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_01_albd.tex.241106027",
+        "bytes": 1960,
+        "sha256": "0a221adaf909a01ef43241b00569174f84645444ba704adfed59e5f68bcb5930",
+        "winningPak": "re_chunk_000.pak.sub_000.pak"
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_01_albd.tex.241106027",
+        "bytes": 705240,
+        "sha256": "a16dcbd226a4ac627de3538f9413a9a1b8bdb57ce926b65b0f2c308be3a9b53b",
+        "winningPak": "re_chunk_000.pak.sub_000.pak"
+      },
+      {
+        "resource": "natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_01_nrro.tex.241106027",
+        "bytes": 3596,
+        "sha256": "e67868d2c617851c195a4f32d5b51105019e425cee5276441e822fd27d71ea5e",
+        "winningPak": "re_chunk_000.pak.sub_000.pak"
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_01_nrro.tex.241106027",
+        "bytes": 2547304,
+        "sha256": "da501e60e659c3c9179ebea19a43bce23619405d2faf3b0aad70c99d2c7b2b26",
+        "winningPak": "re_chunk_000.pak.sub_000.pak"
+      }
+    ],
+    "localShaRechecked": true,
+    "materialReimported": false,
+    "note": "Six unique base TEX plus six streaming files published from current PAK native extraction; earlier saved MI still reflects missing-input stage until explicit material reimport. Original-library Null ambiguities not silently removed."
+  },
+  "nativeRHIReload": {
+    "savedPID": 124456,
+    "reloadPID": 82224,
+    "nullRHI": false,
+    "savedAsset": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/SM_it8074_0000_1.SM_it8074_0000_1",
+    "test": "RE2UE.Formats.MeshThirdUV.ReloadWilds",
+    "state": "Success",
+    "completedUTC": "2026-11-17 16:43:45.496",
+    "warnings": 0,
+    "errors": 0,
+    "comparedUVPairs": 208107,
+    "logExcerpt": "work/type6-uv2/rhi-reload-log-excerpt.txt",
+    "logExcerptSha256": "76c8e5a807170d2df63b2902dd94d545946a624d82a77c924d907d71fb14ca06",
+    "scope": "Native RHI independent Editor reload of service asset; all authored/render buffer UVs matched. This is not a material rendered-image acceptance."
+  }
+}
