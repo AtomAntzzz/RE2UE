@@ -1512,7 +1512,7 @@
     "result": {
       "id": "94727A684C36D2511C95E7A30C7CF8C2",
       "state": "<RETaskState.COMPLETED: 2>",
-      "message": "Imported 0 · Validated 2 · Skipped 0 · Failed 0 · Cancelled 0",
+      "message": "Imported 0 路 Validated 2 路 Skipped 0 路 Failed 0 路 Cancelled 0",
       "items": [
         {
           "key": "PRAGMATA|PRAGMATA|leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2||",
@@ -1597,5 +1597,656 @@
       "path": "work\\validate-PRAGMATA-5bcec09c89e64fc9ac61914fda98d3ed\\batch-00002.json",
       "sha256": "4a39cc736737ae6d5d4dd5573d7f4955f69a315ae762e86474d6cfb0201ee0bc"
     }
-  ]
+  ],
+  "actualImport": {
+    "pid": 140544,
+    "status": "complete",
+    "rows": [
+      {
+        "key": "PRAGMATA|PRAGMATA|leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2||",
+        "folder": "/Game/RE2UE/ThreeGameAcceptance/WakeupFSM/Neutral",
+        "task": "8F1F23744F88DA7C091BF78C4EE62B4C",
+        "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42",
+        "sha256": "93f34af96b4c5a902fbbba93dfd904c62271d9c87ffbcd7910393f8a773709c3",
+        "result": {
+          "id": "8F1F23744F88DA7C091BF78C4EE62B4C",
+          "state": "<RETaskState.COMPLETED: 2>",
+          "message": "Imported 1 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 0",
+          "items": [
+            {
+              "key": "PRAGMATA|PRAGMATA|leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2||",
+              "outcome": "<REItemOutcome.IMPORTED: 2>",
+              "main_asset": "/Game/RE2UE/ThreeGameAcceptance/WakeupFSM/Neutral/FSM_wakeuplogoflow_fsm",
+              "assets": [
+                "/Game/RE2UE/ThreeGameAcceptance/WakeupFSM/Neutral/FSM_wakeuplogoflow_fsm"
+              ],
+              "issues": [
+                {
+                  "code": "MotionFsmReferenceMissing",
+                  "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100",
+                  "message": "Source reference missing or its version is undeclared"
+                },
+                {
+                  "code": "MotionFsmGameLogic",
+                  "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42",
+                  "message": "Source nodes and conditions are preserved. Game action code and MTRE behavior are not executed. The ch00 profile generates an editable UE approximation, including ground movement, weapon stance and jumping."
+                }
+              ]
+            }
+          ]
+        },
+        "snapshot": {
+          "asset": "/Game/RE2UE/ThreeGameAcceptance/WakeupFSM/Neutral/FSM_wakeuplogoflow_fsm.FSM_wakeuplogoflow_fsm",
+          "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42",
+          "graph": "{\r\n\t\"version\": 42,\r\n\t\"format\": \"fsmv2\",\r\n\t\"bhvtHeader\":\r\n\t{\r\n\t\t\"node\": 156,\r\n\t\t\"action\": 1072,\r\n\t\t\"selector\": 1488,\r\n\t\t\"selectorCaller\": 1584,\r\n\t\t\"conditions\": 1648,\r\n\t\t\"transitionEvent\": 1712,\r\n\t\t\"expressionTreeConditions\": 1776,\r\n\t\t\"staticAction\": 1840,\r\n\t\t\"staticSelectorCaller\": 1904,\r\n\t\t\"staticConditions\": 1968,\r\n\t\t\"staticTransitionEvent\": 2192,\r\n\t\t\"staticExpressionTreeConditions\": 2256,\r\n\t\t\"string\": 2336,\r\n\t\t\"resourcePaths\": 2506,\r\n\t\t\"userdataPaths\": 2758,\r\n\t\t\"variable\": 2762,\r\n\t\t\"baseVariable\": 2848,\r\n\t\t\"referencePrefabGameObjects\": 2320\r\n\t},\r\n\t\"bhvtExtra08\": 0,\r\n\t\"actionObjectTable\": [\r\n\t\t0,\r\n\t\t0,\r\n\t\t0,\r\n\t\t0\r\n\t],\r\n\t\"staticActionObjectTable\": [],\r\n\t\"sections\":\r\n\t{\r\n\t\t\"action\":\r\n\t\t{\r\n\t\t\t\"offset\": 1072,\r\n\t\t\t\"dataEnd\": 1479,\r\n\t\t\t\"objects\": [\r\n\t\t\t\t1,\r\n\t\t\t\t2,\r\n\t\t\t\t3,\r\n\t\t\t\t4\r\n\t\t\t],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 1184,\r\n\t\t\t\t\t\"end\": 1184,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 1,\r\n\t\t\t\t\t\"typeId\": \"f72a1039\",\r\n\t\t\t\t\t\"crc\": \"245b3e36\",\r\n\t\t\t\t\t\"type\": \"app.WakeupFlowSlideGuiAction\",\r\n\t\t\t\t\t\"offset\": 1184,\r\n\t\t\t\t\t\"end\": 1281,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"Enabled\": true,\r\n\t\t\t\t\t\t\"ID\": 3618871167,\r\n\t\t\t\t\t\t\"Texture\": \"ui/asset/ui1200/texture/ui1220_01_iam.tex\",\r\n\t\t\t\t\t\t\"_WaitSkip\": false\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 2,\r\n\t\t\t\t\t\"typeId\": \"19f20f4e\",\r\n\t\t\t\t\t\"crc\": \"f345be4e\",\r\n\t\t\t\t\t\"type\": \"app.WakeupFlowMovieAction\",\r\n\t\t\t\t\t\"offset\": 1281,\r\n\t\t\t\t\t\"end\": 1296,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"Enabled\": true,\r\n\t\t\t\t\t\t\"ID\": 740287478,\r\n\t\t\t\t\t\t\"_PlayLogoWwiseID\": 2780413456,\r\n\t\t\t\t\t\t\"_SkipLogoWwiseID\": 2095580624\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 3,\r\n\t\t\t\t\t\"typeId\": \"f72a1039\",\r\n\t\t\t\t\t\"crc\": \"245b3e36\",\r\n\t\t\t\t\t\"type\": \"app.WakeupFlowSlideGuiAction\",\r\n\t\t\t\t\t\"offset\": 1296,\r\n\t\t\t\t\t\"end\": 1387,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"Enabled\": true,\r\n\t\t\t\t\t\t\"ID\": 3681708362,\r\n\t\t\t\t\t\t\"Texture\": \"ui/asset/ui1200/texture/ui1220_70.tex\",\r\n\t\t\t\t\t\t\"_WaitSkip\": false\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 4,\r\n\t\t\t\t\t\"typeId\": \"f72a1039\",\r\n\t\t\t\t\t\"crc\": \"245b3e36\",\r\n\t\t\t\t\t\"type\": \"app.WakeupFlowSlideGuiAction\",\r\n\t\t\t\t\t\"offset\": 1387,\r\n\t\t\t\t\t\"end\": 1479,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"Enabled\": true,\r\n\t\t\t\t\t\t\"ID\": 2812751099,\r\n\t\t\t\t\t\t\"Texture\": \"ui/asset/ui1200/texture/ui1210_00_im.tex\",\r\n\t\t\t\t\t\t\"_WaitSkip\": false\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"selector\":\r\n\t\t{\r\n\t\t\t\"offset\": 1488,\r\n\t\t\t\"dataEnd\": 1570,\r\n\t\t\t\"objects\": [\r\n\t\t\t\t1\r\n\t\t\t],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 1568,\r\n\t\t\t\t\t\"end\": 1568,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 1,\r\n\t\t\t\t\t\"typeId\": \"94283ded\",\r\n\t\t\t\t\t\"crc\": \"869da9ae\",\r\n\t\t\t\t\t\"type\": \"via.behaviortree.SelectorFSM\",\r\n\t\t\t\t\t\"offset\": 1568,\r\n\t\t\t\t\t\"end\": 1570,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"LateSelect\": true,\r\n\t\t\t\t\t\t\"Illegal\": false\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"selectorCaller\":\r\n\t\t{\r\n\t\t\t\"offset\": 1584,\r\n\t\t\t\"dataEnd\": 1648,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 1648,\r\n\t\t\t\t\t\"end\": 1648,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"conditions\":\r\n\t\t{\r\n\t\t\t\"offset\": 1648,\r\n\t\t\t\"dataEnd\": 1712,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 1712,\r\n\t\t\t\t\t\"end\": 1712,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"transitionEvent\":\r\n\t\t{\r\n\t\t\t\"offset\": 1712,\r\n\t\t\t\"dataEnd\": 1776,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 1776,\r\n\t\t\t\t\t\"end\": 1776,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"expressionTreeConditions\":\r\n\t\t{\r\n\t\t\t\"offset\": 1776,\r\n\t\t\t\"dataEnd\": 1840,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 1840,\r\n\t\t\t\t\t\"end\": 1840,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"staticAction\":\r\n\t\t{\r\n\t\t\t\"offset\": 1840,\r\n\t\t\t\"dataEnd\": 1904,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 1904,\r\n\t\t\t\t\t\"end\": 1904,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"staticSelectorCaller\":\r\n\t\t{\r\n\t\t\t\"offset\": 1904,\r\n\t\t\t\"dataEnd\": 1968,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 1968,\r\n\t\t\t\t\t\"end\": 1968,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"staticConditions\":\r\n\t\t{\r\n\t\t\t\"offset\": 1968,\r\n\t\t\t\"dataEnd\": 2177,\r\n\t\t\t\"objects\": [\r\n\t\t\t\t1,\r\n\t\t\t\t2,\r\n\t\t\t\t3,\r\n\t\t\t\t4\r\n\t\t\t],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 2080,\r\n\t\t\t\t\t\"end\": 2080,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 1,\r\n\t\t\t\t\t\"typeId\": \"d6c47177\",\r\n\t\t\t\t\t\"crc\": \"e9877760\",\r\n\t\t\t\t\t\"type\": \"via.behaviortree.nodework.ConditionNodeWorkEnd\",\r\n\t\t\t\t\t\"offset\": 2080,\r\n\t\t\t\t\t\"end\": 2105,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"ID\": 3046475734,\r\n\t\t\t\t\t\t\"GUID\": \"00000000000000000000000000000000\",\r\n\t\t\t\t\t\t\"Condition\": true\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 2,\r\n\t\t\t\t\t\"typeId\": \"d4591c11\",\r\n\t\t\t\t\t\"crc\": \"ff6a6f05\",\r\n\t\t\t\t\t\"type\": \"via.behaviortree.nodework.ConditionAllActionNodeWorkEnd\",\r\n\t\t\t\t\t\"offset\": 2105,\r\n\t\t\t\t\t\"end\": 2129,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"ID\": 229193730,\r\n\t\t\t\t\t\t\"GUID\": \"00000000000000000000000000000000\",\r\n\t\t\t\t\t\t\"Condition\": true\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 3,\r\n\t\t\t\t\t\"typeId\": \"d6c47177\",\r\n\t\t\t\t\t\"crc\": \"e9877760\",\r\n\t\t\t\t\t\"type\": \"via.behaviortree.nodework.ConditionNodeWorkEnd\",\r\n\t\t\t\t\t\"offset\": 2129,\r\n\t\t\t\t\t\"end\": 2153,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"ID\": 3658830259,\r\n\t\t\t\t\t\t\"GUID\": \"00000000000000000000000000000000\",\r\n\t\t\t\t\t\t\"Condition\": true\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 4,\r\n\t\t\t\t\t\"typeId\": \"d6c47177\",\r\n\t\t\t\t\t\"crc\": \"e9877760\",\r\n\t\t\t\t\t\"type\": \"via.behaviortree.nodework.ConditionNodeWorkEnd\",\r\n\t\t\t\t\t\"offset\": 2153,\r\n\t\t\t\t\t\"end\": 2177,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"ID\": 3434999667,\r\n\t\t\t\t\t\t\"GUID\": \"00000000000000000000000000000000\",\r\n\t\t\t\t\t\t\"Condition\": true\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"staticTransitionEvent\":\r\n\t\t{\r\n\t\t\t\"offset\": 2192,\r\n\t\t\t\"dataEnd\": 2256,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 2256,\r\n\t\t\t\t\t\"end\": 2256,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"staticExpressionTreeConditions\":\r\n\t\t{\r\n\t\t\t\"offset\": 2256,\r\n\t\t\t\"dataEnd\": 2320,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 2320,\r\n\t\t\t\t\t\"end\": 2320,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t}\r\n\t},\r\n\t\"uninterpretedSections\":\r\n\t{\r\n\t\t\"userdataPaths\":\r\n\t\t{\r\n\t\t\t\"offset\": 2758,\r\n\t\t\t\"size\": 4,\r\n\t\t\t\"encoding\": \"hex\",\r\n\t\t\t\"data\": \"00000000\",\r\n\t\t\t\"evaluated\": false,\r\n\t\t\t\"decoded\": true\r\n\t\t},\r\n\t\t\"variable\":\r\n\t\t{\r\n\t\t\t\"offset\": 2762,\r\n\t\t\t\"size\": 86,\r\n\t\t\t\"encoding\": \"hex\",\r\n\t\t\t\"data\": \"03000000757661720000000000000000000b0000000000000000000000000000000b0000000000000000000000000000000000000000200b000000000000200b000000000000200b000000000000200b000000000000\",\r\n\t\t\t\"evaluated\": false,\r\n\t\t\t\"decoded\": true\r\n\t\t},\r\n\t\t\"baseVariable\":\r\n\t\t{\r\n\t\t\t\"offset\": 2848,\r\n\t\t\t\"size\": 96,\r\n\t\t\t\"encoding\": \"hex\",\r\n\t\t\t\"data\": \"01000000300b0000000000000000000003000000757661720000000000000000600b0000000000000000000000000000600b0000000000000000000000000000800b000000000000800b000000000000800b000000000000800b000000000000\",\r\n\t\t\t\"evaluated\": false,\r\n\t\t\t\"decoded\": true\r\n\t\t},\r\n\t\t\"referencePrefabGameObjects\":\r\n\t\t{\r\n\t\t\t\"offset\": 2320,\r\n\t\t\t\"size\": 16,\r\n\t\t\t\"encoding\": \"hex\",\r\n\t\t\t\"data\": \"00000000000000000000000000000000\",\r\n\t\t\t\"evaluated\": false,\r\n\t\t\t\"decoded\": true\r\n\t\t}\r\n\t},\r\n\t\"decodedSections\":\r\n\t{\r\n\t\t\"userdataPaths\": [],\r\n\t\t\"variable\":\r\n\t\t{\r\n\t\t\t\"format\": \"uvar\",\r\n\t\t\t\"version\": 3,\r\n\t\t\t\"runtime_evaluated\": false,\r\n\t\t\t\"name\": \"\",\r\n\t\t\t\"name_hash\": 0,\r\n\t\t\t\"variables\": [],\r\n\t\t\t\"embedded\": [],\r\n\t\t\t\"hash_table\": []\r\n\t\t},\r\n\t\t\"baseVariable\": [\r\n\t\t\t{\r\n\t\t\t\t\"format\": \"uvar\",\r\n\t\t\t\t\"version\": 3,\r\n\t\t\t\t\"runtime_evaluated\": false,\r\n\t\t\t\t\"name\": \"\",\r\n\t\t\t\t\"name_hash\": 0,\r\n\t\t\t\t\"variables\": [],\r\n\t\t\t\t\"embedded\": [],\r\n\t\t\t\t\"hash_table\": []\r\n\t\t\t}\r\n\t\t],\r\n\t\t\"referencePrefabGameObjects\": []\r\n\t},\r\n\t\"transitionMap\": [],\r\n\t\"transitionDataWords\": [],\r\n\t\"nodes\": [\r\n\t\t{\r\n\t\t\t\"index\": 0,\r\n\t\t\t\"offset\": 160,\r\n\t\t\t\"id\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t4294967295,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"root\",\r\n\t\t\t\"children\": [\r\n\t\t\t\t[\r\n\t\t\t\t\t105607162,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t],\r\n\t\t\t\t[\r\n\t\t\t\t\t1490345211,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t],\r\n\t\t\t\t[\r\n\t\t\t\t\t3482269996,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t],\r\n\t\t\t\t[\r\n\t\t\t\t\t2198852662,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t],\r\n\t\t\t\t[\r\n\t\t\t\t\t348525154,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t],\r\n\t\t\t\t[\r\n\t\t\t\t\t2849536591,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t],\r\n\t\t\t\t[\r\n\t\t\t\t\t1592274562,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t]\r\n\t\t\t],\r\n\t\t\t\"selector\": 0,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 2879905340,\r\n\t\t\t\"fullNameHash\": 2879905340,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [],\r\n\t\t\t\"transitions\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"start\": [\r\n\t\t\t\t\t\t105607162,\r\n\t\t\t\t\t\t0\r\n\t\t\t\t\t],\r\n\t\t\t\t\t\"condition\": 4294967295,\r\n\t\t\t\t\t\"events\": []\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root\",\r\n\t\t\t\"actionObjectIndexes\": [],\r\n\t\t\t\"actionReferences\": []\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 1,\r\n\t\t\t\"offset\": 338,\r\n\t\t\t\"id\": [\r\n\t\t\t\t105607162,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"None\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 139421919,\r\n\t\t\t\"fullNameHash\": 139421919,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/None\",\r\n\t\t\t\"actionObjectIndexes\": [],\r\n\t\t\t\"actionReferences\": []\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 2,\r\n\t\t\t\"offset\": 416,\r\n\t\t\t\"id\": [\r\n\t\t\t\t1490345211,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"CapcomLogo\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [\r\n\t\t\t\t[\r\n\t\t\t\t\t3618871167,\r\n\t\t\t\t\t0\r\n\t\t\t\t]\r\n\t\t\t],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 2600198470,\r\n\t\t\t\"fullNameHash\": 2600198470,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"target\": [\r\n\t\t\t\t\t\t1592274562,\r\n\t\t\t\t\t\t0\r\n\t\t\t\t\t],\r\n\t\t\t\t\t\"condition\": 1073741824,\r\n\t\t\t\t\t\"events\": [],\r\n\t\t\t\t\t\"mapId\": 3451848878,\r\n\t\t\t\t\t\"attributes\": 0\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/CapcomLogo\",\r\n\t\t\t\"actionObjectIndexes\": [\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"actionReferences\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"section\": \"action\",\r\n\t\t\t\t\t\"objectIndex\": 0,\r\n\t\t\t\t\t\"instanceIndex\": 1\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 3,\r\n\t\t\t\"offset\": 526,\r\n\t\t\t\"id\": [\r\n\t\t\t\t3482269996,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"RE_ENGINE_Logo_Movie\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [\r\n\t\t\t\t[\r\n\t\t\t\t\t740287478,\r\n\t\t\t\t\t0\r\n\t\t\t\t]\r\n\t\t\t],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 2955123586,\r\n\t\t\t\"fullNameHash\": 2955123586,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"target\": [\r\n\t\t\t\t\t\t2849536591,\r\n\t\t\t\t\t\t0\r\n\t\t\t\t\t],\r\n\t\t\t\t\t\"condition\": 1073741825,\r\n\t\t\t\t\t\"events\": [],\r\n\t\t\t\t\t\"mapId\": 697792177,\r\n\t\t\t\t\t\"attributes\": 0\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/RE_ENGINE_Logo_Movie\",\r\n\t\t\t\"actionObjectIndexes\": [\r\n\t\t\t\t1\r\n\t\t\t],\r\n\t\t\t\"actionReferences\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"section\": \"action\",\r\n\t\t\t\t\t\"objectIndex\": 1,\r\n\t\t\t\t\t\"instanceIndex\": 2\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 4,\r\n\t\t\t\"offset\": 636,\r\n\t\t\t\"id\": [\r\n\t\t\t\t2198852662,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"HelthLogo\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [\r\n\t\t\t\t[\r\n\t\t\t\t\t3681708362,\r\n\t\t\t\t\t0\r\n\t\t\t\t]\r\n\t\t\t],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 3818496973,\r\n\t\t\t\"fullNameHash\": 3818496973,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"target\": [\r\n\t\t\t\t\t\t1490345211,\r\n\t\t\t\t\t\t0\r\n\t\t\t\t\t],\r\n\t\t\t\t\t\"condition\": 1073741826,\r\n\t\t\t\t\t\"events\": [],\r\n\t\t\t\t\t\"mapId\": 930281794,\r\n\t\t\t\t\t\"attributes\": 0\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/HelthLogo\",\r\n\t\t\t\"actionObjectIndexes\": [\r\n\t\t\t\t2\r\n\t\t\t],\r\n\t\t\t\"actionReferences\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"section\": \"action\",\r\n\t\t\t\t\t\"objectIndex\": 2,\r\n\t\t\t\t\t\"instanceIndex\": 3\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 5,\r\n\t\t\t\"offset\": 746,\r\n\t\t\t\"id\": [\r\n\t\t\t\t348525154,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"LogoStart\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 1305511056,\r\n\t\t\t\"fullNameHash\": 1305511056,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"target\": [\r\n\t\t\t\t\t\t2198852662,\r\n\t\t\t\t\t\t0\r\n\t\t\t\t\t],\r\n\t\t\t\t\t\"condition\": 4294967295,\r\n\t\t\t\t\t\"events\": [],\r\n\t\t\t\t\t\"mapId\": 389035840,\r\n\t\t\t\t\t\"attributes\": 0\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/LogoStart\",\r\n\t\t\t\"actionObjectIndexes\": [],\r\n\t\t\t\"actionReferences\": []\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 6,\r\n\t\t\t\"offset\": 848,\r\n\t\t\t\"id\": [\r\n\t\t\t\t2849536591,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"LogoEnd\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 1139107314,\r\n\t\t\t\"fullNameHash\": 1139107314,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/LogoEnd\",\r\n\t\t\t\"actionObjectIndexes\": [],\r\n\t\t\t\"actionReferences\": []\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 7,\r\n\t\t\t\"offset\": 926,\r\n\t\t\t\"id\": [\r\n\t\t\t\t1592274562,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"MiddleWare_0\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [\r\n\t\t\t\t[\r\n\t\t\t\t\t2812751099,\r\n\t\t\t\t\t0\r\n\t\t\t\t]\r\n\t\t\t],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 1957657095,\r\n\t\t\t\"fullNameHash\": 1957657095,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"target\": [\r\n\t\t\t\t\t\t3482269996,\r\n\t\t\t\t\t\t0\r\n\t\t\t\t\t],\r\n\t\t\t\t\t\"condition\": 1073741827,\r\n\t\t\t\t\t\"events\": [],\r\n\t\t\t\t\t\"mapId\": 3434999667,\r\n\t\t\t\t\t\"attributes\": 0\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/MiddleWare_0\",\r\n\t\t\t\"actionObjectIndexes\": [\r\n\t\t\t\t3\r\n\t\t\t],\r\n\t\t\t\"actionReferences\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"section\": \"action\",\r\n\t\t\t\t\t\"objectIndex\": 3,\r\n\t\t\t\t\t\"instanceIndex\": 4\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t}\r\n\t]\r\n}",
+          "notes": "Source graph and RSZ fields preserved. No runnable UE profile exists for this source; game action code and MTRE are not translated.",
+          "metadata": {}
+        }
+      },
+      {
+        "key": "PRAGMATA|PRAGMATA|leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2||ja",
+        "folder": "/Game/RE2UE/ThreeGameAcceptance/WakeupFSM/ja",
+        "task": "3CCF03E24F88580DFD99BA918D5B6543",
+        "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42.ja",
+        "sha256": "b5fd58410d873cbd1bc5dceb9136558a97e8cc29e326176207cc836d65c231f2",
+        "result": {
+          "id": "3CCF03E24F88580DFD99BA918D5B6543",
+          "state": "<RETaskState.COMPLETED: 2>",
+          "message": "Imported 1 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 0",
+          "items": [
+            {
+              "key": "PRAGMATA|PRAGMATA|leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2||ja",
+              "outcome": "<REItemOutcome.IMPORTED: 2>",
+              "main_asset": "/Game/RE2UE/ThreeGameAcceptance/WakeupFSM/ja/FSM_wakeuplogoflow_fsm",
+              "assets": [
+                "/Game/RE2UE/ThreeGameAcceptance/WakeupFSM/ja/FSM_wakeuplogoflow_fsm"
+              ],
+              "issues": [
+                {
+                  "code": "MotionFsmReferenceMissing",
+                  "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100",
+                  "message": "Source reference missing or its version is undeclared"
+                },
+                {
+                  "code": "MotionFsmGameLogic",
+                  "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42.ja",
+                  "message": "Source nodes and conditions are preserved. Game action code and MTRE behavior are not executed. The ch00 profile generates an editable UE approximation, including ground movement, weapon stance and jumping."
+                }
+              ]
+            }
+          ]
+        },
+        "snapshot": {
+          "asset": "/Game/RE2UE/ThreeGameAcceptance/WakeupFSM/ja/FSM_wakeuplogoflow_fsm.FSM_wakeuplogoflow_fsm",
+          "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42.ja",
+          "graph": "{\r\n\t\"version\": 42,\r\n\t\"format\": \"fsmv2\",\r\n\t\"bhvtHeader\":\r\n\t{\r\n\t\t\"node\": 156,\r\n\t\t\"action\": 1200,\r\n\t\t\"selector\": 1728,\r\n\t\t\"selectorCaller\": 1824,\r\n\t\t\"conditions\": 1888,\r\n\t\t\"transitionEvent\": 1952,\r\n\t\t\"expressionTreeConditions\": 2016,\r\n\t\t\"staticAction\": 2080,\r\n\t\t\"staticSelectorCaller\": 2144,\r\n\t\t\"staticConditions\": 2208,\r\n\t\t\"staticTransitionEvent\": 2464,\r\n\t\t\"staticExpressionTreeConditions\": 2528,\r\n\t\t\"string\": 2608,\r\n\t\t\"resourcePaths\": 2806,\r\n\t\t\"userdataPaths\": 3140,\r\n\t\t\"variable\": 3144,\r\n\t\t\"baseVariable\": 3232,\r\n\t\t\"referencePrefabGameObjects\": 2592\r\n\t},\r\n\t\"bhvtExtra08\": 0,\r\n\t\"actionObjectTable\": [\r\n\t\t0,\r\n\t\t0,\r\n\t\t0,\r\n\t\t0,\r\n\t\t0\r\n\t],\r\n\t\"staticActionObjectTable\": [],\r\n\t\"sections\":\r\n\t{\r\n\t\t\"action\":\r\n\t\t{\r\n\t\t\t\"offset\": 1200,\r\n\t\t\t\"dataEnd\": 1713,\r\n\t\t\t\"objects\": [\r\n\t\t\t\t1,\r\n\t\t\t\t2,\r\n\t\t\t\t3,\r\n\t\t\t\t4,\r\n\t\t\t\t5\r\n\t\t\t],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 1328,\r\n\t\t\t\t\t\"end\": 1328,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 1,\r\n\t\t\t\t\t\"typeId\": \"f72a1039\",\r\n\t\t\t\t\t\"crc\": \"245b3e36\",\r\n\t\t\t\t\t\"type\": \"app.WakeupFlowSlideGuiAction\",\r\n\t\t\t\t\t\"offset\": 1328,\r\n\t\t\t\t\t\"end\": 1423,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"Enabled\": true,\r\n\t\t\t\t\t\t\"ID\": 771444367,\r\n\t\t\t\t\t\t\"Texture\": \"ui/asset/ui1200/texture/ui1210_00_im.tex\",\r\n\t\t\t\t\t\t\"_WaitSkip\": false\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 2,\r\n\t\t\t\t\t\"typeId\": \"f72a1039\",\r\n\t\t\t\t\t\"crc\": \"245b3e36\",\r\n\t\t\t\t\t\"type\": \"app.WakeupFlowSlideGuiAction\",\r\n\t\t\t\t\t\"offset\": 1423,\r\n\t\t\t\t\t\"end\": 1515,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"Enabled\": true,\r\n\t\t\t\t\t\t\"ID\": 2720200923,\r\n\t\t\t\t\t\t\"Texture\": \"ui/asset/ui1200/texture/ui1220_20_im.tex\",\r\n\t\t\t\t\t\t\"_WaitSkip\": false\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 3,\r\n\t\t\t\t\t\"typeId\": \"f72a1039\",\r\n\t\t\t\t\t\"crc\": \"245b3e36\",\r\n\t\t\t\t\t\"type\": \"app.WakeupFlowSlideGuiAction\",\r\n\t\t\t\t\t\"offset\": 1515,\r\n\t\t\t\t\t\"end\": 1603,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"Enabled\": true,\r\n\t\t\t\t\t\t\"ID\": 244702474,\r\n\t\t\t\t\t\t\"Texture\": \"ui/asset/ui1200/texture/ui1220_70.tex\",\r\n\t\t\t\t\t\t\"_WaitSkip\": false\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 4,\r\n\t\t\t\t\t\"typeId\": \"19f20f4e\",\r\n\t\t\t\t\t\"crc\": \"f345be4e\",\r\n\t\t\t\t\t\"type\": \"app.WakeupFlowMovieAction\",\r\n\t\t\t\t\t\"offset\": 1603,\r\n\t\t\t\t\t\"end\": 1616,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"Enabled\": true,\r\n\t\t\t\t\t\t\"ID\": 3444110855,\r\n\t\t\t\t\t\t\"_PlayLogoWwiseID\": 2780413456,\r\n\t\t\t\t\t\t\"_SkipLogoWwiseID\": 2095580624\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 5,\r\n\t\t\t\t\t\"typeId\": \"f72a1039\",\r\n\t\t\t\t\t\"crc\": \"245b3e36\",\r\n\t\t\t\t\t\"type\": \"app.WakeupFlowSlideGuiAction\",\r\n\t\t\t\t\t\"offset\": 1616,\r\n\t\t\t\t\t\"end\": 1713,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"Enabled\": true,\r\n\t\t\t\t\t\t\"ID\": 1190562184,\r\n\t\t\t\t\t\t\"Texture\": \"ui/asset/ui1200/texture/ui1220_01_iam.tex\",\r\n\t\t\t\t\t\t\"_WaitSkip\": false\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"selector\":\r\n\t\t{\r\n\t\t\t\"offset\": 1728,\r\n\t\t\t\"dataEnd\": 1810,\r\n\t\t\t\"objects\": [\r\n\t\t\t\t1\r\n\t\t\t],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 1808,\r\n\t\t\t\t\t\"end\": 1808,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 1,\r\n\t\t\t\t\t\"typeId\": \"94283ded\",\r\n\t\t\t\t\t\"crc\": \"869da9ae\",\r\n\t\t\t\t\t\"type\": \"via.behaviortree.SelectorFSM\",\r\n\t\t\t\t\t\"offset\": 1808,\r\n\t\t\t\t\t\"end\": 1810,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"LateSelect\": true,\r\n\t\t\t\t\t\t\"Illegal\": false\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"selectorCaller\":\r\n\t\t{\r\n\t\t\t\"offset\": 1824,\r\n\t\t\t\"dataEnd\": 1888,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 1888,\r\n\t\t\t\t\t\"end\": 1888,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"conditions\":\r\n\t\t{\r\n\t\t\t\"offset\": 1888,\r\n\t\t\t\"dataEnd\": 1952,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 1952,\r\n\t\t\t\t\t\"end\": 1952,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"transitionEvent\":\r\n\t\t{\r\n\t\t\t\"offset\": 1952,\r\n\t\t\t\"dataEnd\": 2016,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 2016,\r\n\t\t\t\t\t\"end\": 2016,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"expressionTreeConditions\":\r\n\t\t{\r\n\t\t\t\"offset\": 2016,\r\n\t\t\t\"dataEnd\": 2080,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 2080,\r\n\t\t\t\t\t\"end\": 2080,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"staticAction\":\r\n\t\t{\r\n\t\t\t\"offset\": 2080,\r\n\t\t\t\"dataEnd\": 2144,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 2144,\r\n\t\t\t\t\t\"end\": 2144,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"staticSelectorCaller\":\r\n\t\t{\r\n\t\t\t\"offset\": 2144,\r\n\t\t\t\"dataEnd\": 2208,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 2208,\r\n\t\t\t\t\t\"end\": 2208,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"staticConditions\":\r\n\t\t{\r\n\t\t\t\"offset\": 2208,\r\n\t\t\t\"dataEnd\": 2457,\r\n\t\t\t\"objects\": [\r\n\t\t\t\t1,\r\n\t\t\t\t2,\r\n\t\t\t\t3,\r\n\t\t\t\t4,\r\n\t\t\t\t5\r\n\t\t\t],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 2336,\r\n\t\t\t\t\t\"end\": 2336,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 1,\r\n\t\t\t\t\t\"typeId\": \"d6c47177\",\r\n\t\t\t\t\t\"crc\": \"e9877760\",\r\n\t\t\t\t\t\"type\": \"via.behaviortree.nodework.ConditionNodeWorkEnd\",\r\n\t\t\t\t\t\"offset\": 2336,\r\n\t\t\t\t\t\"end\": 2361,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"ID\": 3434999667,\r\n\t\t\t\t\t\t\"GUID\": \"00000000000000000000000000000000\",\r\n\t\t\t\t\t\t\"Condition\": true\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 2,\r\n\t\t\t\t\t\"typeId\": \"d6c47177\",\r\n\t\t\t\t\t\"crc\": \"e9877760\",\r\n\t\t\t\t\t\"type\": \"via.behaviortree.nodework.ConditionNodeWorkEnd\",\r\n\t\t\t\t\t\"offset\": 2361,\r\n\t\t\t\t\t\"end\": 2385,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"ID\": 335676376,\r\n\t\t\t\t\t\t\"GUID\": \"00000000000000000000000000000000\",\r\n\t\t\t\t\t\t\"Condition\": true\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 3,\r\n\t\t\t\t\t\"typeId\": \"d6c47177\",\r\n\t\t\t\t\t\"crc\": \"e9877760\",\r\n\t\t\t\t\t\"type\": \"via.behaviortree.nodework.ConditionNodeWorkEnd\",\r\n\t\t\t\t\t\"offset\": 2385,\r\n\t\t\t\t\t\"end\": 2409,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"ID\": 3658830259,\r\n\t\t\t\t\t\t\"GUID\": \"00000000000000000000000000000000\",\r\n\t\t\t\t\t\t\"Condition\": true\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 4,\r\n\t\t\t\t\t\"typeId\": \"d4591c11\",\r\n\t\t\t\t\t\"crc\": \"ff6a6f05\",\r\n\t\t\t\t\t\"type\": \"via.behaviortree.nodework.ConditionAllActionNodeWorkEnd\",\r\n\t\t\t\t\t\"offset\": 2409,\r\n\t\t\t\t\t\"end\": 2433,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"ID\": 229193730,\r\n\t\t\t\t\t\t\"GUID\": \"00000000000000000000000000000000\",\r\n\t\t\t\t\t\t\"Condition\": true\r\n\t\t\t\t\t}\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 5,\r\n\t\t\t\t\t\"typeId\": \"d6c47177\",\r\n\t\t\t\t\t\"crc\": \"e9877760\",\r\n\t\t\t\t\t\"type\": \"via.behaviortree.nodework.ConditionNodeWorkEnd\",\r\n\t\t\t\t\t\"offset\": 2433,\r\n\t\t\t\t\t\"end\": 2457,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\t\"ID\": 3046475734,\r\n\t\t\t\t\t\t\"GUID\": \"00000000000000000000000000000000\",\r\n\t\t\t\t\t\t\"Condition\": true\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"staticTransitionEvent\":\r\n\t\t{\r\n\t\t\t\"offset\": 2464,\r\n\t\t\t\"dataEnd\": 2528,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 2528,\r\n\t\t\t\t\t\"end\": 2528,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t\"staticExpressionTreeConditions\":\r\n\t\t{\r\n\t\t\t\"offset\": 2528,\r\n\t\t\t\"dataEnd\": 2592,\r\n\t\t\t\"objects\": [],\r\n\t\t\t\"instances\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"index\": 0,\r\n\t\t\t\t\t\"typeId\": \"00000000\",\r\n\t\t\t\t\t\"crc\": \"00000000\",\r\n\t\t\t\t\t\"type\": \"\",\r\n\t\t\t\t\t\"offset\": 2592,\r\n\t\t\t\t\t\"end\": 2592,\r\n\t\t\t\t\t\"fields\":\r\n\t\t\t\t\t{\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t}\r\n\t},\r\n\t\"uninterpretedSections\":\r\n\t{\r\n\t\t\"userdataPaths\":\r\n\t\t{\r\n\t\t\t\"offset\": 3140,\r\n\t\t\t\"size\": 4,\r\n\t\t\t\"encoding\": \"hex\",\r\n\t\t\t\"data\": \"00000000\",\r\n\t\t\t\"evaluated\": false,\r\n\t\t\t\"decoded\": true\r\n\t\t},\r\n\t\t\"variable\":\r\n\t\t{\r\n\t\t\t\"offset\": 3144,\r\n\t\t\t\"size\": 88,\r\n\t\t\t\"encoding\": \"hex\",\r\n\t\t\t\"data\": \"03000000757661720000000000000000800c0000000000000000000000000000800c00000000000000000000000000000000000000000000a00c000000000000a00c000000000000a00c000000000000a00c000000000000\",\r\n\t\t\t\"evaluated\": false,\r\n\t\t\t\"decoded\": true\r\n\t\t},\r\n\t\t\"baseVariable\":\r\n\t\t{\r\n\t\t\t\"offset\": 3232,\r\n\t\t\t\"size\": 96,\r\n\t\t\t\"encoding\": \"hex\",\r\n\t\t\t\"data\": \"01000000b00c0000000000000000000003000000757661720000000000000000e00c0000000000000000000000000000e00c0000000000000000000000000000000d000000000000000d000000000000000d000000000000000d000000000000\",\r\n\t\t\t\"evaluated\": false,\r\n\t\t\t\"decoded\": true\r\n\t\t},\r\n\t\t\"referencePrefabGameObjects\":\r\n\t\t{\r\n\t\t\t\"offset\": 2592,\r\n\t\t\t\"size\": 16,\r\n\t\t\t\"encoding\": \"hex\",\r\n\t\t\t\"data\": \"00000000000000000000000000000000\",\r\n\t\t\t\"evaluated\": false,\r\n\t\t\t\"decoded\": true\r\n\t\t}\r\n\t},\r\n\t\"decodedSections\":\r\n\t{\r\n\t\t\"userdataPaths\": [],\r\n\t\t\"variable\":\r\n\t\t{\r\n\t\t\t\"format\": \"uvar\",\r\n\t\t\t\"version\": 3,\r\n\t\t\t\"runtime_evaluated\": false,\r\n\t\t\t\"name\": \"\",\r\n\t\t\t\"name_hash\": 0,\r\n\t\t\t\"variables\": [],\r\n\t\t\t\"embedded\": [],\r\n\t\t\t\"hash_table\": []\r\n\t\t},\r\n\t\t\"baseVariable\": [\r\n\t\t\t{\r\n\t\t\t\t\"format\": \"uvar\",\r\n\t\t\t\t\"version\": 3,\r\n\t\t\t\t\"runtime_evaluated\": false,\r\n\t\t\t\t\"name\": \"\",\r\n\t\t\t\t\"name_hash\": 0,\r\n\t\t\t\t\"variables\": [],\r\n\t\t\t\t\"embedded\": [],\r\n\t\t\t\t\"hash_table\": []\r\n\t\t\t}\r\n\t\t],\r\n\t\t\"referencePrefabGameObjects\": []\r\n\t},\r\n\t\"transitionMap\": [],\r\n\t\"transitionDataWords\": [],\r\n\t\"nodes\": [\r\n\t\t{\r\n\t\t\t\"index\": 0,\r\n\t\t\t\"offset\": 160,\r\n\t\t\t\"id\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t4294967295,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"root\",\r\n\t\t\t\"children\": [\r\n\t\t\t\t[\r\n\t\t\t\t\t587222274,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t],\r\n\t\t\t\t[\r\n\t\t\t\t\t581367092,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t],\r\n\t\t\t\t[\r\n\t\t\t\t\t3307692016,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t],\r\n\t\t\t\t[\r\n\t\t\t\t\t2195732217,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t],\r\n\t\t\t\t[\r\n\t\t\t\t\t3772326166,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t],\r\n\t\t\t\t[\r\n\t\t\t\t\t3930366363,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t],\r\n\t\t\t\t[\r\n\t\t\t\t\t2728507783,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t],\r\n\t\t\t\t[\r\n\t\t\t\t\t426218467,\r\n\t\t\t\t\t0,\r\n\t\t\t\t\t4294967295\r\n\t\t\t\t]\r\n\t\t\t],\r\n\t\t\t\"selector\": 0,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 2879905340,\r\n\t\t\t\"fullNameHash\": 2879905340,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [],\r\n\t\t\t\"transitions\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"start\": [\r\n\t\t\t\t\t\t2728507783,\r\n\t\t\t\t\t\t0\r\n\t\t\t\t\t],\r\n\t\t\t\t\t\"condition\": 4294967295,\r\n\t\t\t\t\t\"events\": []\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root\",\r\n\t\t\t\"actionObjectIndexes\": [],\r\n\t\t\t\"actionReferences\": []\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 1,\r\n\t\t\t\"offset\": 350,\r\n\t\t\t\"id\": [\r\n\t\t\t\t587222274,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"MiddleWare_0\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [\r\n\t\t\t\t[\r\n\t\t\t\t\t771444367,\r\n\t\t\t\t\t0\r\n\t\t\t\t]\r\n\t\t\t],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 1957657095,\r\n\t\t\t\"fullNameHash\": 1957657095,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"target\": [\r\n\t\t\t\t\t\t3772326166,\r\n\t\t\t\t\t\t0\r\n\t\t\t\t\t],\r\n\t\t\t\t\t\"condition\": 1073741824,\r\n\t\t\t\t\t\"events\": [],\r\n\t\t\t\t\t\"mapId\": 1166079285,\r\n\t\t\t\t\t\"attributes\": 0\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/MiddleWare_0\",\r\n\t\t\t\"actionObjectIndexes\": [\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"actionReferences\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"section\": \"action\",\r\n\t\t\t\t\t\"objectIndex\": 0,\r\n\t\t\t\t\t\"instanceIndex\": 1\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 2,\r\n\t\t\t\"offset\": 460,\r\n\t\t\t\"id\": [\r\n\t\t\t\t581367092,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"LogoEnd\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 1139107314,\r\n\t\t\t\"fullNameHash\": 1139107314,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/LogoEnd\",\r\n\t\t\t\"actionObjectIndexes\": [],\r\n\t\t\t\"actionReferences\": []\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 3,\r\n\t\t\t\"offset\": 538,\r\n\t\t\t\"id\": [\r\n\t\t\t\t3307692016,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"CopyLegalLogo\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [\r\n\t\t\t\t[\r\n\t\t\t\t\t2720200923,\r\n\t\t\t\t\t0\r\n\t\t\t\t]\r\n\t\t\t],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 1478955570,\r\n\t\t\t\"fullNameHash\": 1478955570,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"target\": [\r\n\t\t\t\t\t\t3930366363,\r\n\t\t\t\t\t\t0\r\n\t\t\t\t\t],\r\n\t\t\t\t\t\"condition\": 1073741825,\r\n\t\t\t\t\t\"events\": [],\r\n\t\t\t\t\t\"mapId\": 1367919817,\r\n\t\t\t\t\t\"attributes\": 0\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/CopyLegalLogo\",\r\n\t\t\t\"actionObjectIndexes\": [\r\n\t\t\t\t1\r\n\t\t\t],\r\n\t\t\t\"actionReferences\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"section\": \"action\",\r\n\t\t\t\t\t\"objectIndex\": 1,\r\n\t\t\t\t\t\"instanceIndex\": 2\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 4,\r\n\t\t\t\"offset\": 648,\r\n\t\t\t\"id\": [\r\n\t\t\t\t2195732217,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"HelthLogo\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [\r\n\t\t\t\t[\r\n\t\t\t\t\t244702474,\r\n\t\t\t\t\t0\r\n\t\t\t\t]\r\n\t\t\t],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 3818496973,\r\n\t\t\t\"fullNameHash\": 3818496973,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"target\": [\r\n\t\t\t\t\t\t3307692016,\r\n\t\t\t\t\t\t0\r\n\t\t\t\t\t],\r\n\t\t\t\t\t\"condition\": 1073741826,\r\n\t\t\t\t\t\"events\": [],\r\n\t\t\t\t\t\"mapId\": 2102072632,\r\n\t\t\t\t\t\"attributes\": 0\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/HelthLogo\",\r\n\t\t\t\"actionObjectIndexes\": [\r\n\t\t\t\t2\r\n\t\t\t],\r\n\t\t\t\"actionReferences\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"section\": \"action\",\r\n\t\t\t\t\t\"objectIndex\": 2,\r\n\t\t\t\t\t\"instanceIndex\": 3\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 5,\r\n\t\t\t\"offset\": 758,\r\n\t\t\t\"id\": [\r\n\t\t\t\t3772326166,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"RE_ENGINE_Logo_Movie\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [\r\n\t\t\t\t[\r\n\t\t\t\t\t3444110855,\r\n\t\t\t\t\t0\r\n\t\t\t\t]\r\n\t\t\t],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 2955123586,\r\n\t\t\t\"fullNameHash\": 2955123586,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"target\": [\r\n\t\t\t\t\t\t581367092,\r\n\t\t\t\t\t\t0\r\n\t\t\t\t\t],\r\n\t\t\t\t\t\"condition\": 1073741827,\r\n\t\t\t\t\t\"events\": [],\r\n\t\t\t\t\t\"mapId\": 3685632640,\r\n\t\t\t\t\t\"attributes\": 0\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/RE_ENGINE_Logo_Movie\",\r\n\t\t\t\"actionObjectIndexes\": [\r\n\t\t\t\t3\r\n\t\t\t],\r\n\t\t\t\"actionReferences\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"section\": \"action\",\r\n\t\t\t\t\t\"objectIndex\": 3,\r\n\t\t\t\t\t\"instanceIndex\": 4\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 6,\r\n\t\t\t\"offset\": 868,\r\n\t\t\t\"id\": [\r\n\t\t\t\t3930366363,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"CapcomLogo\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [\r\n\t\t\t\t[\r\n\t\t\t\t\t1190562184,\r\n\t\t\t\t\t0\r\n\t\t\t\t]\r\n\t\t\t],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 2600198470,\r\n\t\t\t\"fullNameHash\": 2600198470,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"target\": [\r\n\t\t\t\t\t\t587222274,\r\n\t\t\t\t\t\t0\r\n\t\t\t\t\t],\r\n\t\t\t\t\t\"condition\": 1073741828,\r\n\t\t\t\t\t\"events\": [],\r\n\t\t\t\t\t\"mapId\": 2149618867,\r\n\t\t\t\t\t\"attributes\": 0\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/CapcomLogo\",\r\n\t\t\t\"actionObjectIndexes\": [\r\n\t\t\t\t4\r\n\t\t\t],\r\n\t\t\t\"actionReferences\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"section\": \"action\",\r\n\t\t\t\t\t\"objectIndex\": 4,\r\n\t\t\t\t\t\"instanceIndex\": 5\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 7,\r\n\t\t\t\"offset\": 978,\r\n\t\t\t\"id\": [\r\n\t\t\t\t2728507783,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"None\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 139421919,\r\n\t\t\t\"fullNameHash\": 139421919,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/None\",\r\n\t\t\t\"actionObjectIndexes\": [],\r\n\t\t\t\"actionReferences\": []\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"index\": 8,\r\n\t\t\t\"offset\": 1056,\r\n\t\t\t\"id\": [\r\n\t\t\t\t426218467,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"parent\": [\r\n\t\t\t\t0,\r\n\t\t\t\t0\r\n\t\t\t],\r\n\t\t\t\"name\": \"LogoStart\",\r\n\t\t\t\"children\": [],\r\n\t\t\t\"selector\": -1,\r\n\t\t\t\"selectorCallers\": [],\r\n\t\t\t\"selectorCondition\": 4294967295,\r\n\t\t\t\"actions\": [],\r\n\t\t\t\"priority\": 0,\r\n\t\t\t\"attributes\": 35,\r\n\t\t\t\"workFlags\": 0,\r\n\t\t\t\"nameHash\": 1305511056,\r\n\t\t\t\"fullNameHash\": 1305511056,\r\n\t\t\t\"tags\": [],\r\n\t\t\t\"branch\": false,\r\n\t\t\t\"end\": false,\r\n\t\t\t\"states\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"target\": [\r\n\t\t\t\t\t\t2195732217,\r\n\t\t\t\t\t\t0\r\n\t\t\t\t\t],\r\n\t\t\t\t\t\"condition\": 4294967295,\r\n\t\t\t\t\t\"events\": [],\r\n\t\t\t\t\t\"mapId\": 2711757966,\r\n\t\t\t\t\t\"attributes\": 0\r\n\t\t\t\t}\r\n\t\t\t],\r\n\t\t\t\"transitions\": [],\r\n\t\t\t\"allStates\": [],\r\n\t\t\t\"referenceTreeIndex\": 0,\r\n\t\t\t\"referenceTree\": \"\",\r\n\t\t\t\"path\": \"root/LogoStart\",\r\n\t\t\t\"actionObjectIndexes\": [],\r\n\t\t\t\"actionReferences\": []\r\n\t\t}\r\n\t]\r\n}",
+          "notes": "Source graph and RSZ fields preserved. No runnable UE profile exists for this source; game action code and MTRE are not translated.",
+          "metadata": {}
+        }
+      }
+    ]
+  },
+  "savedReload": {
+    "savedPid": 140544,
+    "reloadPid": 141872,
+    "assets": 2,
+    "fullGraphsNotesMetadataEqual": true
+  },
+  "importOracleCheck": {
+    "counts": {
+      "files": 2,
+      "sections": 22,
+      "instances": 42,
+      "fields": 67
+    },
+    "importPid": 140544,
+    "allSourceHashesAndRszFieldsEqual": true,
+    "normalization": "Existing Resource(): remove one leading @ and lowercase",
+    "nativeSha256": "95ade09949f80642f6533e32736e9e483dda0e26a7517d515917928524cadbb9",
+    "oracleSha256": "d9ab97f75eb9aed1786f4a8cfb72743646bc08eea2c54c74d1694cd7e8637130"
+  },
+  "neutralTexturePakAudit": {
+    "scope": "Exact missing FSM texture and optional streaming lookup in the current installed PAK set; no guessed substitute.",
+    "archives": [
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+        "size": 19863027807,
+        "version": "4.2",
+        "features": 40,
+        "entry_count": 81661,
+        "unique_entries": 81661,
+        "toc_encrypted": true,
+        "block_size": 524288,
+        "chunk_count": 65322,
+        "encodings": [
+          {
+            "compression": 0,
+            "encryption": 0,
+            "chunk_mode": 0,
+            "count": 1048
+          },
+          {
+            "compression": 0,
+            "encryption": 0,
+            "chunk_mode": 1,
+            "count": 3336
+          },
+          {
+            "compression": 2,
+            "encryption": 0,
+            "chunk_mode": 0,
+            "count": 77277
+          }
+        ],
+        "directory_end": 4442456,
+        "raw_size_mismatch_count": 0,
+        "independent_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "size": 16085379792,
+        "version": "4.2",
+        "features": 8,
+        "entry_count": 22430,
+        "unique_entries": 22430,
+        "toc_encrypted": true,
+        "block_size": 0,
+        "chunk_count": 0,
+        "encodings": [
+          {
+            "compression": 0,
+            "encryption": 0,
+            "chunk_mode": 0,
+            "count": 22430
+          }
+        ],
+        "directory_end": 1076784,
+        "raw_size_mismatch_count": 22232,
+        "independent_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.patch_001.pak",
+        "size": 27812445,
+        "version": "4.2",
+        "features": 40,
+        "entry_count": 1274,
+        "unique_entries": 1274,
+        "toc_encrypted": true,
+        "block_size": 524288,
+        "chunk_count": 0,
+        "encodings": [
+          {
+            "compression": 2,
+            "encryption": 0,
+            "chunk_mode": 0,
+            "count": 1274
+          }
+        ],
+        "directory_end": 61304,
+        "raw_size_mismatch_count": 0,
+        "independent_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak.patch_001.pak",
+        "size": 5453696,
+        "version": "4.2",
+        "features": 8,
+        "entry_count": 7,
+        "unique_entries": 7,
+        "toc_encrypted": true,
+        "block_size": 0,
+        "chunk_count": 0,
+        "encodings": [
+          {
+            "compression": 0,
+            "encryption": 0,
+            "chunk_mode": 0,
+            "count": 7
+          }
+        ],
+        "directory_end": 480,
+        "raw_size_mismatch_count": 7,
+        "independent_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.patch_002.pak",
+        "size": 14824504,
+        "version": "4.2",
+        "features": 40,
+        "entry_count": 1194,
+        "unique_entries": 1194,
+        "toc_encrypted": true,
+        "block_size": 524288,
+        "chunk_count": 0,
+        "encodings": [
+          {
+            "compression": 2,
+            "encryption": 0,
+            "chunk_mode": 0,
+            "count": 1194
+          }
+        ],
+        "directory_end": 57464,
+        "raw_size_mismatch_count": 0,
+        "independent_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak.patch_002.pak",
+        "size": 287776,
+        "version": "4.2",
+        "features": 8,
+        "entry_count": 1,
+        "unique_entries": 1,
+        "toc_encrypted": true,
+        "block_size": 0,
+        "chunk_count": 0,
+        "encodings": [
+          {
+            "compression": 0,
+            "encryption": 0,
+            "chunk_mode": 0,
+            "count": 1
+          }
+        ],
+        "directory_end": 192,
+        "raw_size_mismatch_count": 1,
+        "independent_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/dlc/re_dlc_stm_3859920.pak",
+        "size": 20877792,
+        "version": "4.2",
+        "features": 40,
+        "entry_count": 38,
+        "unique_entries": 38,
+        "toc_encrypted": true,
+        "block_size": 524288,
+        "chunk_count": 0,
+        "encodings": [
+          {
+            "compression": 2,
+            "encryption": 0,
+            "chunk_mode": 0,
+            "count": 38
+          }
+        ],
+        "directory_end": 1976,
+        "raw_size_mismatch_count": 0,
+        "independent_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/dlc/re_dlc_stm_3859920.pak.sub_000.pak",
+        "size": 69180476,
+        "version": "4.2",
+        "features": 8,
+        "entry_count": 52,
+        "unique_entries": 52,
+        "toc_encrypted": true,
+        "block_size": 0,
+        "chunk_count": 0,
+        "encodings": [
+          {
+            "compression": 0,
+            "encryption": 0,
+            "chunk_mode": 0,
+            "count": 52
+          }
+        ],
+        "directory_end": 2640,
+        "raw_size_mismatch_count": 52,
+        "independent_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/dlc/re_dlc_stm_3859930.pak",
+        "size": 75846001,
+        "version": "4.2",
+        "features": 40,
+        "entry_count": 283,
+        "unique_entries": 283,
+        "toc_encrypted": true,
+        "block_size": 524288,
+        "chunk_count": 33,
+        "encodings": [
+          {
+            "compression": 0,
+            "encryption": 0,
+            "chunk_mode": 1,
+            "count": 2
+          },
+          {
+            "compression": 2,
+            "encryption": 0,
+            "chunk_mode": 0,
+            "count": 281
+          }
+        ],
+        "directory_end": 14000,
+        "raw_size_mismatch_count": 0,
+        "independent_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/dlc/re_dlc_stm_3859930.pak.sub_000.pak",
+        "size": 223011948,
+        "version": "4.2",
+        "features": 8,
+        "entry_count": 252,
+        "unique_entries": 252,
+        "toc_encrypted": true,
+        "block_size": 0,
+        "chunk_count": 0,
+        "encodings": [
+          {
+            "compression": 0,
+            "encryption": 0,
+            "chunk_mode": 0,
+            "count": 252
+          }
+        ],
+        "directory_end": 12240,
+        "raw_size_mismatch_count": 252,
+        "independent_boundary_errors": []
+      }
+    ],
+    "hits": {
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100": [],
+      "natives/stm/streaming/ui/asset/ui1200/texture/ui1220_70.tex.251111100": []
+    },
+    "winners": []
+  },
+  "localizedSourcePakAudit": {
+    "scope": "Current exact PAK identity of both FSM language variants and all fourteen localized texture candidates. Neutral texture absent in separately recorded exact lookup. Does not prove source-game locale selection or authorize renaming a variant.",
+    "pakCount": 10,
+    "hits": {
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ar": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ar",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 22308,
+          "sha256": "87aaea2a74a11e2bdcfae37d8c2a29677ca250794c8c555efa0ee34610d0716c",
+          "localSHA256": "87aaea2a74a11e2bdcfae37d8c2a29677ca250794c8c555efa0ee34610d0716c",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.de": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.de",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 43968,
+          "sha256": "9bd55cc2d9ba4735fa09125d7943321778301bac082fabce32da2fe128cd4f53",
+          "localSHA256": "9bd55cc2d9ba4735fa09125d7943321778301bac082fabce32da2fe128cd4f53",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.en": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.en",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 38572,
+          "sha256": "5d62af504d5d0ca0de3f0bbb189d9b079be0bac3c9b8fa66c6e93c013eb6966f",
+          "localSHA256": "5d62af504d5d0ca0de3f0bbb189d9b079be0bac3c9b8fa66c6e93c013eb6966f",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.es": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.es",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 37424,
+          "sha256": "f580d65c2bbd0a9c8529e6f43e6e3de4f65f9d986ef35f69421b42ca0b184e59",
+          "localSHA256": "f580d65c2bbd0a9c8529e6f43e6e3de4f65f9d986ef35f69421b42ca0b184e59",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.es419": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.es419",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 39212,
+          "sha256": "0e5a8b877f1a3201cbbfb0cdb35fedf68225d004ec72433555f5ebbcc1ec4f47",
+          "localSHA256": "0e5a8b877f1a3201cbbfb0cdb35fedf68225d004ec72433555f5ebbcc1ec4f47",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.fr": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.fr",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 41384,
+          "sha256": "904c62338178f284e52f2f74ee8d7196e2f9b3d627a6c9db4995afdcc5b2a164",
+          "localSHA256": "904c62338178f284e52f2f74ee8d7196e2f9b3d627a6c9db4995afdcc5b2a164",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.it": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.it",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 38888,
+          "sha256": "6720aa935fe3039fe53296b726d39348ed8df6232f7df120a7048dc909732cfd",
+          "localSHA256": "6720aa935fe3039fe53296b726d39348ed8df6232f7df120a7048dc909732cfd",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ja": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ja",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 62144,
+          "sha256": "d372a838926fab93789d10294ce06cd24dcd20150e92fc17948e32bccefa654f",
+          "localSHA256": "d372a838926fab93789d10294ce06cd24dcd20150e92fc17948e32bccefa654f",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ko": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ko",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 37272,
+          "sha256": "1f1006d7c89b8d4185225c8c2ceaf595f5c5686b897f576fa88c739eaf699a6c",
+          "localSHA256": "1f1006d7c89b8d4185225c8c2ceaf595f5c5686b897f576fa88c739eaf699a6c",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.pl": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.pl",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 42204,
+          "sha256": "2e84f69831fc611bc81eeb2995c484112f7ed2f763ff7e2809aa667b93a01a59",
+          "localSHA256": "2e84f69831fc611bc81eeb2995c484112f7ed2f763ff7e2809aa667b93a01a59",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ptbr": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ptbr",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 35596,
+          "sha256": "53986791d51aecf500d835a13cb093bf12b7fdb6f6e56db8ec29c847f63dfcef",
+          "localSHA256": "53986791d51aecf500d835a13cb093bf12b7fdb6f6e56db8ec29c847f63dfcef",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ru": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ru",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 38360,
+          "sha256": "8424f79a5d59ac967a3ff1d9a2e5c138df70d3d257c5b95b03e9d5d323e84fea",
+          "localSHA256": "8424f79a5d59ac967a3ff1d9a2e5c138df70d3d257c5b95b03e9d5d323e84fea",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.zhcn": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.zhcn",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 41056,
+          "sha256": "a9b2155583e35bd3c8fab86e58749cf96612161c64121aba246e2bfb9962886b",
+          "localSHA256": "a9b2155583e35bd3c8fab86e58749cf96612161c64121aba246e2bfb9962886b",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.zhtw": [
+        {
+          "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.zhtw",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+          "bytes": 43852,
+          "sha256": "29773f7155c317509703a5aa75c5a411505b8ca12825fd08d16a88566cd772b8",
+          "localSHA256": "29773f7155c317509703a5aa75c5a411505b8ca12825fd08d16a88566cd772b8",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42": [
+        {
+          "resource": "natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+          "bytes": 2944,
+          "sha256": "93f34af96b4c5a902fbbba93dfd904c62271d9c87ffbcd7910393f8a773709c3",
+          "localSHA256": "93f34af96b4c5a902fbbba93dfd904c62271d9c87ffbcd7910393f8a773709c3",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42.ja": [
+        {
+          "resource": "natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42.ja",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+          "bytes": 3328,
+          "sha256": "b5fd58410d873cbd1bc5dceb9136558a97e8cc29e326176207cc836d65c231f2",
+          "localSHA256": "b5fd58410d873cbd1bc5dceb9136558a97e8cc29e326176207cc836d65c231f2",
+          "matchesLocal": true
+        }
+      ]
+    },
+    "winners": [
+      {
+        "resource": "natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+        "bytes": 2944,
+        "sha256": "93f34af96b4c5a902fbbba93dfd904c62271d9c87ffbcd7910393f8a773709c3",
+        "localSHA256": "93f34af96b4c5a902fbbba93dfd904c62271d9c87ffbcd7910393f8a773709c3",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42.ja",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+        "bytes": 3328,
+        "sha256": "b5fd58410d873cbd1bc5dceb9136558a97e8cc29e326176207cc836d65c231f2",
+        "localSHA256": "b5fd58410d873cbd1bc5dceb9136558a97e8cc29e326176207cc836d65c231f2",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ar",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 22308,
+        "sha256": "87aaea2a74a11e2bdcfae37d8c2a29677ca250794c8c555efa0ee34610d0716c",
+        "localSHA256": "87aaea2a74a11e2bdcfae37d8c2a29677ca250794c8c555efa0ee34610d0716c",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.de",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 43968,
+        "sha256": "9bd55cc2d9ba4735fa09125d7943321778301bac082fabce32da2fe128cd4f53",
+        "localSHA256": "9bd55cc2d9ba4735fa09125d7943321778301bac082fabce32da2fe128cd4f53",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.en",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 38572,
+        "sha256": "5d62af504d5d0ca0de3f0bbb189d9b079be0bac3c9b8fa66c6e93c013eb6966f",
+        "localSHA256": "5d62af504d5d0ca0de3f0bbb189d9b079be0bac3c9b8fa66c6e93c013eb6966f",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.es",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 37424,
+        "sha256": "f580d65c2bbd0a9c8529e6f43e6e3de4f65f9d986ef35f69421b42ca0b184e59",
+        "localSHA256": "f580d65c2bbd0a9c8529e6f43e6e3de4f65f9d986ef35f69421b42ca0b184e59",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.es419",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 39212,
+        "sha256": "0e5a8b877f1a3201cbbfb0cdb35fedf68225d004ec72433555f5ebbcc1ec4f47",
+        "localSHA256": "0e5a8b877f1a3201cbbfb0cdb35fedf68225d004ec72433555f5ebbcc1ec4f47",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.fr",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 41384,
+        "sha256": "904c62338178f284e52f2f74ee8d7196e2f9b3d627a6c9db4995afdcc5b2a164",
+        "localSHA256": "904c62338178f284e52f2f74ee8d7196e2f9b3d627a6c9db4995afdcc5b2a164",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.it",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 38888,
+        "sha256": "6720aa935fe3039fe53296b726d39348ed8df6232f7df120a7048dc909732cfd",
+        "localSHA256": "6720aa935fe3039fe53296b726d39348ed8df6232f7df120a7048dc909732cfd",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ja",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 62144,
+        "sha256": "d372a838926fab93789d10294ce06cd24dcd20150e92fc17948e32bccefa654f",
+        "localSHA256": "d372a838926fab93789d10294ce06cd24dcd20150e92fc17948e32bccefa654f",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ko",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 37272,
+        "sha256": "1f1006d7c89b8d4185225c8c2ceaf595f5c5686b897f576fa88c739eaf699a6c",
+        "localSHA256": "1f1006d7c89b8d4185225c8c2ceaf595f5c5686b897f576fa88c739eaf699a6c",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.pl",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 42204,
+        "sha256": "2e84f69831fc611bc81eeb2995c484112f7ed2f763ff7e2809aa667b93a01a59",
+        "localSHA256": "2e84f69831fc611bc81eeb2995c484112f7ed2f763ff7e2809aa667b93a01a59",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ptbr",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 35596,
+        "sha256": "53986791d51aecf500d835a13cb093bf12b7fdb6f6e56db8ec29c847f63dfcef",
+        "localSHA256": "53986791d51aecf500d835a13cb093bf12b7fdb6f6e56db8ec29c847f63dfcef",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ru",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 38360,
+        "sha256": "8424f79a5d59ac967a3ff1d9a2e5c138df70d3d257c5b95b03e9d5d323e84fea",
+        "localSHA256": "8424f79a5d59ac967a3ff1d9a2e5c138df70d3d257c5b95b03e9d5d323e84fea",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.zhcn",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 41056,
+        "sha256": "a9b2155583e35bd3c8fab86e58749cf96612161c64121aba246e2bfb9962886b",
+        "localSHA256": "a9b2155583e35bd3c8fab86e58749cf96612161c64121aba246e2bfb9962886b",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.zhtw",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+        "bytes": 43852,
+        "sha256": "29773f7155c317509703a5aa75c5a411505b8ca12825fd08d16a88566cd772b8",
+        "localSHA256": "29773f7155c317509703a5aa75c5a411505b8ca12825fd08d16a88566cd772b8",
+        "matchesLocal": true
+      }
+    ]
+  }
 }

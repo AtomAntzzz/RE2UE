@@ -31,7 +31,7 @@
 | B01 | 库安装与维护 | 已建库并逐条验证源路径，真实用户Editor安装/绑定已使用；[版本证据](../acceptance/2026-11-17-library-source-versions.md) | 可见窗口、目标游戏缩略图和编辑完整流程仍待逐项验收 |
 | B02 | 原生浏览与交互 | 新增格式已接原生类型与导入入口，用户正常Editor已使用绑定服务 | 新库可见浏览、筛选/收藏/缩略图和拖放等完整UI仍待验 |
 | B03 | PAK选择性提取 | 真实Slate流程已执行三游戏177文件、预览/提取/已有跳过/运行取消，独立字节一致；[PAK证据](../acceptance/2026-11-17-three-game-pak.md) | 可见窗口目测及全部用途筛选逐项验收待闭合 |
-| B04 | 主动补提依赖 | MDF、贴图/streaming、SCN/PFB和动作引用递归与版本歧义已接；荒野场景补提517文件，材质再补58文件，均与实际PAK独立字节一致 | 全库Validate正在执行；原混合库保留五个Null版本歧义，独立验收库仅按当前32PAK证据筛去这五个历史版本；补图后场景重导待验 |
+| B04 | 主动补提依赖 | MDF、贴图/streaming、SCN/PFB和动作引用递归与版本歧义已接；wakeup两源及14个语言纹理与当前10PAK胜出字节一致 | 全库Validate正在执行；wakeup无语言后缀纹理未命中，语言选择仍未解析；见下方B09 |
 | B05 | MESH/MPLY/STMESH模型 | MESH两轮合并可读13,055/13,064，STMESH全28份独立全部LOD数值通过并已代表实导；[证据](../acceptance/2026-11-17-three-game-mesh.md) | 最新全库Validate、独立重载/覆盖及全部主要结构画面仍待；异常源数据逐文件保留  R9 第三 UV 的本游戏真实代表尚未专测；Wilds type-6 准入不扩至本游戏，不继承其数值/实导范围。|
 | B06 | MDF/TEX与材质 | MDF代表全部字段、48 TEX代表、41材质配置样本已过；九张更新母图已保存，源shader数学5,030组独立核对；非空MDF独立导入、多输出补建/保留/Override回归及无模型UV引用回归已过；[独立MDF](../acceptance/2026-11-17-standalone-mdf.md)，39组/41槽指定MDF实导绑定与41MI/40MR当前SM6检查已过；[材质证据](../acceptance/2026-11-17-three-game-materials.md) | 独立进程父链重载、九用途可见画面及三贴花实际投射仍待完成；不含非二维TEX、原游戏shader完全还原 |
 | B07 | MOTLIST/MOT动画 | 9,987个MOTLIST结构与149,046槽分类已对账，136文件修正复扫完成；独立数值与显式源骨补齐通过，真实角色已实导运行；[动画证据](../acceptance/2026-11-17-three-game-motion.md) | 三游戏仍保留12个骨表冲突/重复曲线问题；R8空槽身份保留的本游戏真实空/混合源实导尚未专测，不继承MHW数量；未绑定曲线不算可播放，完整用户导入工作流仍待 |
@@ -57,7 +57,7 @@ R9 模型更新方式：读取器更新不会补写已有模型 UV；已确认�
 
 ## B09 增量：wakeup FSM 精确 schema（2026-11-18）
 
-默认及 `.ja` 两份 `wakeuplogoflow_fsm.fsmv2.42` 已补齐确证 type/CRC。独立解码 22 个 RSZ 段、42 实例、67 字段；Build14 新进程原生逐值及 6 个拒绝负例通过，真实服务重检 2/2 Validated、0 Imported。各项仍保留 `MotionFsmReferenceMissing`（ui1220_70 贴图）与 `MotionFsmGameLogic` 诊断。这两份源的实导、保存重载和源游戏流程执行未验；不能继承表中角色实导结果。见[独立报告与原始证据](../acceptance/2026-11-18-pragmata-wakeup-schema.md)。本项属于既有 R2/R8 精确 schema 要求的补齐，没有新增能力类别，无需提升标准修订。更新 JSON 后需新进程加载；已有 UE 资产不会自动刷新。
+默认及 `.ja` 两份 `wakeuplogoflow_fsm.fsmv2.42` 已补齐确证 type/CRC。独立解码 22 个 RSZ 段、42 实例、67 字段；Build14 新进程原生逐值及 6 个拒绝负例通过，真实服务重检 2/2 Validated、0 Imported。各项仍保留 `MotionFsmReferenceMissing`（ui1220_70 贴图）与 `MotionFsmGameLogic` 诊断。Build19 已补验 2/2 带诊断实导、67 字段独立对照及 PID140544→141872 完整保存重载；原游戏流程仍未执行。当前 10 个 PAK 有 14 个语言纹理且与本地一致，精确无语言后缀纹理未命中，语言选择仍未解析；不能继承表中角色运行结果。见[独立报告与原始证据](../acceptance/2026-11-18-pragmata-wakeup-schema.md)。本项属于既有 R2/R8 精确 schema 要求的补齐，没有新增能力类别，无需提升标准修订。更新 JSON 后需新进程加载；已有 UE 资产不会自动刷新。
 
 R10 B06：Extra03 一个真实 EyeShell 已采用源 UV0 四边遮蔽的透明近似；3024数值对照、精确MDF服务实导、仅index5重绑并保留两个原眼球、3MI/2MR真实RHI、三张有效可见虹膜/瞳孔截图与PID82224→131716独立重载通过。仍不还原HDR背景模糊、源深度门控/灯光列表/FakeSpecular；不称完整角色或游戏shader还原。须包含新EyeShell母图并对旧MDF/mesh显式Override重导或明确重绑，Reload不会自动迁移旧材质。见[EyeShell验收](../acceptance/2026-11-17-pragmata-eyeshell.md)。
 
