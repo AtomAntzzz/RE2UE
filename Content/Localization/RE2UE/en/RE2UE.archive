@@ -5926,6 +5926,60 @@
 						"Text": "{0}: {1} source components are not recreated. Their scene nodes are retained."
 					},
 					"Key": "UnsupportedSceneComponentCount"
+				},
+				{
+					"Source": {
+						"Text": "A source visibility dependency is unavailable. No default part visibility is applied."
+					},
+					"Translation": {
+						"Text": "A source visibility dependency is unavailable. No default part visibility is applied."
+					},
+					"Key": "ModelPartsDependencyMissing"
+				},
+				{
+					"Source": {
+						"Text": "Owning prefabs declare different default part visibility. No default part visibility is applied; original geometry is retained."
+					},
+					"Translation": {
+						"Text": "Owning prefabs declare different default part visibility. No default part visibility is applied; original geometry is retained."
+					},
+					"Key": "ModelPartsAmbiguous"
+				},
+				{
+					"Source": {
+						"Text": "Review the source prefab and default model-parts rules. Original geometry is retained."
+					},
+					"Translation": {
+						"Text": "Review the source prefab and default model-parts rules. Original geometry is retained."
+					},
+					"Key": "ReviewModelPartsSource"
+				},
+				{
+					"Source": {
+						"Text": "Source default visibility was checked for this multi-part model. Owner associations are checked again on validation."
+					},
+					"Translation": {
+						"Text": "Source default visibility was checked for this multi-part model. Owner associations are checked again on validation."
+					},
+					"Key": "ModelPartsContextChecked"
+				},
+				{
+					"Source": {
+						"Text": "The optional model-parts path is outside the source root. It was not read; original geometry is retained."
+					},
+					"Translation": {
+						"Text": "The optional model-parts path is outside the source root. It was not read; original geometry is retained."
+					},
+					"Key": "ModelPartsInvalidPath"
+				},
+				{
+					"Source": {
+						"Text": "This multi-part model is imported in a scene. Prefab default-part rules are not applied because the scene-instance context has not been interpreted. All source geometry is retained."
+					},
+					"Translation": {
+						"Text": "This multi-part model is imported in a scene. Prefab default-part rules are not applied because the scene-instance context has not been interpreted. All source geometry is retained."
+					},
+					"Key": "ModelPartsSceneContext"
 				}
 			]
 		}

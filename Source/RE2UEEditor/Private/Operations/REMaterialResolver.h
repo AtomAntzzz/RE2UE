@@ -22,6 +22,8 @@ public:
 	// slots with different candidate contents are reported separately and omitted.
 	bool Resolve(const FString& MeshSource, const TArray<FString>& MaterialNames, TMap<FString, FREMaterial>& Resolved, TArray<FString>& ChosenSources, TArray<FString>& AmbiguousNames);
 
+	// Existing metadata index supplies exact owning containers; no filename association.
+	TArray<FString> MeshOwners(const FString& MeshSource);
 	const TArray<FString>& GetDiagnostics() const
 	{
 		return Diagnostics;
@@ -42,6 +44,7 @@ private:
 	TArray<FResourceGroup> ResourceGroups;
 	TMap<FString, TArray<int32>> MeshGroups;
 	TMap<FString, FMaterialIndex> MaterialIndices;
+	TMap<FString, TArray<FString>> Owners;
 	TArray<FString> Diagnostics;
 
 	void BuildIndex();

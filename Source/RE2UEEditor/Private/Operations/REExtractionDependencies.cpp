@@ -1,5 +1,6 @@
 #include "REExtractionDependencies.h"
 #include "Formats/REDependencyReader.h"
+#include "Formats/REModelPartsReader.h"
 #include "Formats/REMotbankReader.h"
 #include "Formats/REMotlistReader.h"
 #include "Formats/REMotfsmReader.h"
@@ -75,7 +76,7 @@ namespace
 			TArray<FString> Containers;
 			for (const FREPakExtractItem& Item : Plan.Items)
 			{
-				if (Item.ResourcePath.Contains(TEXT(".motbank.")) || Item.ResourcePath.Contains(TEXT(".motfsm2.")) || Item.ResourcePath.Contains(TEXT(".fsmv2.")) || Item.ResourcePath.Contains(TEXT(".motlist.")) || Item.ResourcePath.EndsWith(TEXT(".scn.21")))
+				if (Item.ResourcePath.Contains(TEXT(".motbank.")) || Item.ResourcePath.Contains(TEXT(".motfsm2.")) || Item.ResourcePath.Contains(TEXT(".fsmv2.")) || Item.ResourcePath.Contains(TEXT(".motlist.")) || Item.ResourcePath.EndsWith(TEXT(".scn.21")) || Item.ResourcePath.EndsWith(TEXT(".pfb.18")) || (Library.Game == TEXT("ONIMUSHA") && Item.ResourcePath.EndsWith(TEXT(".user.3"))))
 				{
 					Containers.AddUnique(Item.ResourcePath);
 				}
@@ -115,6 +116,14 @@ namespace
 				if (bScene)
 				{
 					if (!RE2UE::ReadResourceReferences(Bytes, Source, References, ContainerError))
+					{
+						Plan.Issues.Add({Source, FString(), ContainerError});
+						continue;
+					}
+				}
+				else if (Library.Game == TEXT("ONIMUSHA") && Source.EndsWith(TEXT(".user.3")))
+				{
+					if (!RE2UE::ReadModelPartsDependencies(Bytes, Source, References, ContainerError))
 					{
 						Plan.Issues.Add({Source, FString(), ContainerError});
 						continue;
@@ -194,6 +203,14 @@ namespace
 						References.AddUnique(TEXT("appsystem/ch/ch000/motionfsm/ch000000_upperbody.motfsm2"));
 					}
 				}
+				if (Library.Game == TEXT("ONIMUSHA") && Source.EndsWith(TEXT(".pfb.18")))
+				{
+					TArray<FString> PartsReferences;
+					if (RE2UE::ReadModelPartsDependencies(Bytes, Source, PartsReferences, ContainerError))
+						for (const auto& Reference : PartsReferences) References.AddUnique(Reference);
+					else Plan.Issues.Add({Source, FString(), ContainerError});
+				}
+
 				for (FString Path : References)
 				{
 					Path.ReplaceInline(TEXT("\\"), TEXT("/"));
@@ -216,7 +233,7 @@ namespace
 					IndexPath(Resource);
 					if (IsMdf(Resource)) MaterialsToExpand.Add(Resource);
 					if ((Type == TEXT("mesh") || Type == TEXT("stmesh")) && !bAlreadySeen) Meshes.Add({Resource, {}, {}});
-					if (Type == TEXT("motbank") || Type == TEXT("motfsm2") || Type == TEXT("fsmv2") || Type == TEXT("motlist") || Type == TEXT("scn") || Type == TEXT("pfb"))
+					if (Type == TEXT("motbank") || Type == TEXT("motfsm2") || Type == TEXT("fsmv2") || Type == TEXT("motlist") || Type == TEXT("scn") || Type == TEXT("pfb") || (Library.Game == TEXT("ONIMUSHA") && Type == TEXT("user")))
 					{
 						Containers.AddUnique(Resource);
 					}

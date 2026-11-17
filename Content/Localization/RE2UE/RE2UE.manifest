@@ -7186,6 +7186,72 @@
 							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REScenePreparation.cpp(161)"
 						}
 					]
+				},
+				{
+					"Source": {
+						"Text": "A source visibility dependency is unavailable. No default part visibility is applied."
+					},
+					"Keys": [
+						{
+							"Key": "ModelPartsDependencyMissing",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REModelPartsPreparation.cpp(76)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Owning prefabs declare different default part visibility. No default part visibility is applied; original geometry is retained."
+					},
+					"Keys": [
+						{
+							"Key": "ModelPartsAmbiguous",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REModelPartsPreparation.cpp(162)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Review the source prefab and default model-parts rules. Original geometry is retained."
+					},
+					"Keys": [
+						{
+							"Key": "ReviewModelPartsSource",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REModelPartsPreparation.cpp(36)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Source default visibility was checked for this multi-part model. Owner associations are checked again on validation."
+					},
+					"Keys": [
+						{
+							"Key": "ModelPartsContextChecked",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REModelPartsPreparation.cpp(42)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "The optional model-parts path is outside the source root. It was not read; original geometry is retained."
+					},
+					"Keys": [
+						{
+							"Key": "ModelPartsInvalidPath",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REModelPartsPreparation.cpp(90)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "This multi-part model is imported in a scene. Prefab default-part rules are not applied because the scene-instance context has not been interpreted. All source geometry is retained."
+					},
+					"Keys": [
+						{
+							"Key": "ModelPartsSceneContext",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REModelPartsPreparation.cpp(47)"
+						}
+					]
 				}
 			]
 		}

@@ -121,7 +121,7 @@ void RE2UE::PrepareSceneDependencies(FREPreparedAsset& Out, const FREAssetLibrar
 			// so a standalone mesh's material cache cannot validate a different scene variant.
 			// Validate each dependency, but retain only the metadata needed for target planning.
 			// The scene builder reloads one mesh at a time; shared textures decode only once.
-			auto Mesh = MakeShared<FREPreparedAsset>(Prepare(Library, Entry, Binding, false, nullptr, Resolver, Ref.Material));
+			auto Mesh = MakeShared<FREPreparedAsset>(Prepare(Library, Entry, Binding, false, nullptr, Resolver, Ref.Material, true));
 			Mesh->Mesh.LODs.Empty();
 			Mesh->LogicalPath = FPaths::GetPath(Ref.Mesh) / TEXT("Bindings") / FMD5::HashAnsiString(*Identity) / FPaths::GetCleanFilename(Ref.Mesh);
 			Out.Files.Append(Mesh->Files);

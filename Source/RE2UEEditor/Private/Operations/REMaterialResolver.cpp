@@ -115,6 +115,13 @@ void FREMaterialResolver::IndexResources(const FString& Path, bool bScene)
 		Diagnostics.Add(Error);
 		return;
 	}
+	// Owner discovery must not depend on the unrelated MDF version being declared.
+	for (FString Resource : References)
+	{
+		if ((Resource.EndsWith(TEXT(".mesh")) || Resource.EndsWith(TEXT(".stmesh"))) && RelativeResource(Resource))
+			Owners.FindOrAdd(Resource).AddUnique(Path);
+	}
+
 	TArray<FString> Meshes, Materials;
 	for (FString& Resource : References)
 	{
@@ -276,4 +283,16 @@ bool FREMaterialResolver::Resolve(
 	ChosenSources.Sort();
 	AmbiguousNames.Sort();
 	return !Resolved.IsEmpty();
+}
+
+TArray<FString> FREMaterialResolver::MeshOwners(const FString& MeshSource)
+{
+	BuildIndex();
+	FString Mesh = FPaths::ConvertRelativePathToFull(FPaths::GetPath(MeshSource) / FPaths::GetBaseFilename(MeshSource));
+	FPaths::MakePathRelativeTo(Mesh, *(Root + TEXT("/")));
+	if (!RelativeResource(Mesh))
+	{
+		return {};
+	}
+	return Owners.FindRef(Mesh);
 }

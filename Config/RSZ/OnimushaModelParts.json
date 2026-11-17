@@ -1,0 +1,2570 @@
+{
+  "c902a417:f24c1ee2": {
+    "crc": "f24c1ee2",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "v0",
+        "native": true,
+        "original_type": "via.string",
+        "size": 4,
+        "type": "String"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "v1",
+        "native": true,
+        "original_type": "via.string",
+        "size": 4,
+        "type": "String"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "UpdateSelf",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawSelf",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "TimeScale",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      }
+    ],
+    "name": "via.GameObject",
+    "parent": "System.Object"
+  },
+  "dfac3046:4fededa7": {
+    "crc": "4fededa7",
+    "fields": [
+      {
+        "align": 16,
+        "array": false,
+        "name": "Position",
+        "native": true,
+        "original_type": "via.Vec3",
+        "size": 16,
+        "type": "Vec3"
+      },
+      {
+        "align": 16,
+        "array": false,
+        "name": "Rotation",
+        "native": true,
+        "original_type": "via.Quaternion",
+        "size": 16,
+        "type": "Quaternion"
+      },
+      {
+        "align": 16,
+        "array": false,
+        "name": "Scale",
+        "native": true,
+        "original_type": "via.Vec3",
+        "size": 16,
+        "type": "Vec3"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ParentJoint",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "String"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "SameJointsConstraint",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "AbsoluteScaling",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "JointSegmentScale",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "JointFastLockScene",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "FrameSkip",
+        "native": true,
+        "original_type": "via.TransformFrameSkip",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "via.Transform",
+    "parent": "via.Component"
+  },
+  "be980941:6d0670b1": {
+    "crc": "6d0670b1",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "RenderOutputID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "v2",
+        "native": true,
+        "original_type": "via.ResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "v3",
+        "native": true,
+        "original_type": "via.render.MeshMaterialResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "StaticMesh",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "SmallObjectCullingFactor",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "SharedSkeleton",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "SharedSkeletonGameObject",
+        "native": true,
+        "original_type": "via.GameObjectRef",
+        "size": 16,
+        "type": "GameObjectRef"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BVHRebuildFactor",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BVHCacheStrategy",
+        "native": true,
+        "original_type": "via.render.BVHCacheStrategy",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BVHCacheProtectFrame",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "PreferOpaque",
+        "native": true,
+        "original_type": "via.render.BVHOptimizeSetting",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "PreferAlphaMask",
+        "native": true,
+        "original_type": "via.render.BVHOptimizeSetting",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "PreferShadowCast",
+        "native": true,
+        "original_type": "via.render.BVHOptimizeSetting",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "EnableRebraiding",
+        "native": true,
+        "original_type": "via.render.BVHOptimizeSetting",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v15",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 16,
+        "array": false,
+        "name": "v16",
+        "native": true,
+        "original_type": "via.vec3",
+        "size": 16,
+        "type": "Vec3"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawDefault",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "ManualBoundingBoxUpdated",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "FrustumCulling",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "OcclusionCulling",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Occluder",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "OccluderByLod",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawLateOccluder",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawVoxelize",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawEnvmap",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawDepthBlocker",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawDepthOcclusion",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawRaytracing",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawSignedDistanceField",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "UseRayTraceUserShader",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawGlobalSparseShadow",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "IgnoreDepth",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "IgnoreDepthTransparentCorrection",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "ViewSpaceScaling",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "MaskIgnoreDepthMesh",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "BeautyMaskFlag",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "UseMultiChannelBeautyMask",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "v38",
+        "native": true,
+        "original_type": "via.render.Mesh.BeautyMaskChannel",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "ReceiveSSSSSFlag",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v40",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v41",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "StreamingPriority",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "DrawPriorityBias",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "TransparentBias",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "ExplicitTransparentPriority",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "StencilValue",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "v47",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "Data"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "UseStencilValuePriority",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "IgnoreDepthStencilValueWrite",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "DecalReciveMode",
+        "native": true,
+        "original_type": "via.render.DecalReciveMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "EffectDecalReciveMode",
+        "native": true,
+        "original_type": "via.render.EffectDecalReciveMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawPostDecal",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MeshDecalPriority",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "HighMeshletDecalPriority",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawShadowCast",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ShadowCastMode",
+        "native": true,
+        "original_type": "via.render.ShadowCastMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v57",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawFarCascadeShadowCast",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "LodSelectionAlogrithm",
+        "native": true,
+        "original_type": "via.render.LodSelection",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "LodMode",
+        "native": true,
+        "original_type": "via.render.LodMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "LodLevel",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "v62",
+        "native": true,
+        "original_type": "via.GameObjectRef",
+        "size": 16,
+        "type": "GameObjectRef"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "EnableLodEffectiveRange",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "LodEffectiveRange",
+        "native": true,
+        "original_type": "via.RangeI",
+        "size": 8,
+        "type": "RangeI"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ShadowLodMode",
+        "native": true,
+        "original_type": "via.render.LodMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ShadowLodLevel",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "EnableShadowLodEffectiveRange",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ShadowLodEffectiveRange",
+        "native": true,
+        "original_type": "via.RangeI",
+        "size": 8,
+        "type": "RangeI"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ShaderLod",
+        "native": true,
+        "original_type": "via.render.ShaderLod",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v70",
+        "native": true,
+        "original_type": "via.render.RayTracingLod",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "RayTracingHighLod",
+        "native": true,
+        "original_type": "via.render.RayTracingLod",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "RayTracingHighLodThreshold",
+        "native": true,
+        "original_type": "via.render.RayTracingLod",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "RayTracingLod",
+        "native": true,
+        "original_type": "via.render.RayTracingLod",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 1,
+        "array": true,
+        "name": "PartsEnable",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Data"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "PartsCaching",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "NormalRecalculationEnable",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "NREdgeExcluded",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "NormalRecalculationResizeLodEnable",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "NormalRecalculationResizeLod",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "BlendShapeEnable",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "UseBlendShapeRealTimeLod",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "UseBlendShapeNormal",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "v83",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "Data"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawAABB",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DrawOccluder",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v86",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "via.render.Mesh",
+    "parent": "via.Component"
+  },
+  "1c14aa67:cbd1ef86": {
+    "crc": "cbd1ef86",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "RelationChildId",
+        "native": false,
+        "original_type": "System.Int32",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "via.relib.effect.behavior.ReLibEPVStandardChild",
+    "parent": "via.Component"
+  },
+  "bc86cc1f:1208eaf6": {
+    "crc": "1208eaf6",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_LodSelectionAlogrithm",
+        "native": false,
+        "original_type": "System.Int32",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_AssetNo",
+        "native": false,
+        "original_type": "System.Int32",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_IsMargeBoundaryInController",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_IsMargeBoundaryDrawOff",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "IsStaticCCSPassThroughBoundary",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_IsPassThrough",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_WetBlend",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_ShellFurState",
+        "native": false,
+        "original_type": "System.Byte",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_UniqueBABID",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      }
+    ],
+    "name": "app.MeshSetting",
+    "parent": "ace.MeshSettingBase"
+  },
+  "f28b3995:171e275b": {
+    "crc": "171e275b",
+    "fields": [
+      {
+        "align": 4,
+        "array": true,
+        "name": "_Conditions",
+        "native": false,
+        "original_type": "ace.model_material_manager.cConditionInfo",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "ace.user_data.ModelMaterialInfo",
+    "parent": "via.UserData"
+  },
+  "625647e1:f068a63c": {
+    "crc": "f068a63c",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Id",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Data",
+        "native": false,
+        "original_type": "ace.user_data.ModelMaterialInfo",
+        "size": 4,
+        "type": "UserData"
+      }
+    ],
+    "name": "ace.model_material_manager.ModelMaterialManager.AssetHolder",
+    "parent": "System.Object"
+  },
+  "42376110:ed8eb2e2": {
+    "crc": "ed8eb2e2",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "_Holders",
+        "native": false,
+        "original_type": "ace.model_material_manager.ModelMaterialManager.AssetHolder",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "ace.model_material_manager.ModelMaterialManager",
+    "parent": "ace.model_material_manager.ModelMaterialManagerBase"
+  },
+  "cf5053bc:3729cc5d": {
+    "crc": "3729cc5d",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_InitialState",
+        "native": false,
+        "original_type": "via.render.MeshIntersectionFilter.InitialState",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_WhileGuardOnly",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_UseChildMeshes",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_IsStringLikeObject",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_NotArrowConst",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "_EnableFilters",
+        "native": false,
+        "original_type": "app.PointConstTarget.cEnableFilter",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "app.PointConstTarget",
+    "parent": "via.UserComponent"
+  },
+  "54bffcf6:c969f0be": {
+    "crc": "c969f0be",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "JointExprGraph",
+        "native": true,
+        "original_type": "via.motion.JointExprGraphResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "EnabledOverrideUpdateTiming",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Pause",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BlendRate",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "OverrideUpdateTiming",
+        "native": true,
+        "original_type": "via.motion.ConstraintsUpdate",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "via.motion.JointExprGraphLayer",
+    "parent": "via.motion.JointExprGraphLayerBase"
+  },
+  "93560e7a:deb2bb18": {
+    "crc": "deb2bb18",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "UpdateMode",
+        "native": true,
+        "original_type": "via.motion.ConstraintsUpdateMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "UpdateTiming",
+        "native": true,
+        "original_type": "via.motion.ConstraintsUpdate",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v3",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "v4",
+        "native": true,
+        "original_type": "via.motion.JointExprGraphLayer",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "via.motion.JointExprGraph",
+    "parent": "via.motion.Constraint"
+  },
+  "05882a4b:6b3bd412": {
+    "crc": "6b3bd412",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "EnabledOverrideUpdateTiming",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Pause",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enable",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BlendRate",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "JointConstraintsAsset",
+        "native": true,
+        "original_type": "via.motion.JointConstraintsResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "OverrideUpdateTiming",
+        "native": true,
+        "original_type": "via.motion.ConstraintsUpdate",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "via.motion.JointConstraintsLayer",
+    "parent": "via.motion.JointConstraintsLayerBase"
+  },
+  "eff0c408:beaa1288": {
+    "crc": "beaa1288",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "UpdateMode",
+        "native": true,
+        "original_type": "via.motion.ConstraintsUpdateMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "UpdateTiming",
+        "native": true,
+        "original_type": "via.motion.ConstraintsUpdate",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "Layer",
+        "native": true,
+        "original_type": "via.motion.JointConstraintsLayer",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "EnableShare",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "via.motion.JointConstraints",
+    "parent": "via.motion.Constraint"
+  },
+  "1a9593e5:c4ac77dd": {
+    "crc": "c4ac77dd",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Value",
+        "native": false,
+        "original_type": "System.Int32",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "app.SubtitleSpeakerID.TYPE_Serializable",
+    "parent": "System.Object"
+  },
+  "7d73e023:147383f2": {
+    "crc": "147383f2",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "<SpeakerId>k__BackingField",
+        "native": false,
+        "original_type": "app.SubtitleSpeakerID.TYPE_Serializable",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "app.FacialController",
+    "parent": "ace.FacialControllerBase"
+  },
+  "e56de1d9:3159d023": {
+    "crc": "3159d023",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "EnableInertiaFade",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "AdditionalInterpolationNum",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BlendMode",
+        "native": true,
+        "original_type": "via.motion.BlendMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BlendRate",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "WorldRotationBlend",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "v6",
+        "native": true,
+        "original_type": "via.motion.MotionBaseResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionBankID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "JointMaskID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "JointMaskIDMode",
+        "native": true,
+        "original_type": "via.motion.JointMaskIDMode",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BaseLayerNo",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "WrapMode",
+        "native": true,
+        "original_type": "via.motion.WrapMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "MirrorSymmetry",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "ShowIntFrame",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v15",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Frame",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Speed",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v18",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v19",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v20",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "ContinueSnapshotFromTransform",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "ContinueCrossFadeRootBlendType",
+        "native": true,
+        "original_type": "via.motion.CrossFadeRootBlendType",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "InterpolationMode",
+        "native": true,
+        "original_type": "via.motion.InterpolationMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "InterpolationCurve",
+        "native": true,
+        "original_type": "via.motion.InterpolationCurve",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "InterpolationFrame",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "v26",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "Data"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v27",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "via.motion.TreeLayer",
+    "parent": "System.Object"
+  },
+  "db4d45d9:0b1c5280": {
+    "crc": "b1c5280",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "v0",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "OverwriteBankID",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BankID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "OverwriteBankType",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BankType",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "OverwriteBankTypeMaskBit",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BankTypeMaskBit",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionBank",
+        "native": true,
+        "original_type": "via.motion.MotionBankResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionList",
+        "native": true,
+        "original_type": "via.motion.MotionListResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      }
+    ],
+    "name": "via.motion.DynamicMotionBank",
+    "parent": "via.motion.DynamicMotionBankBase"
+  },
+  "f829f958:61a9ded9": {
+    "crc": "61a9ded9",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "PlayState",
+        "native": true,
+        "original_type": "via.motion.PlayState",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "PlaySpeed",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "AfterParentAnimation",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "AfterParentAnimationOrder",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "ExecutePriority",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "ParallelAfterParent",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ExecuteThread",
+        "native": true,
+        "original_type": "via.motion.Animation.ExecuteThread",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "PlayReset",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "RootMotion",
+        "native": true,
+        "original_type": "via.motion.RootPlayMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "RootScaleDisabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ExpressionLOD",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v12",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "v13",
+        "native": true,
+        "original_type": "via.motion.Motion.IntervalUpdateOption",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionBankAsset",
+        "native": true,
+        "original_type": "via.motion.MotionBankResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "v15",
+        "native": true,
+        "original_type": "via.userdata.UserVariablesResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "JointMap",
+        "native": true,
+        "original_type": "via.motion.JointMapResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "v17",
+        "native": true,
+        "original_type": "via.motion.JointLODGroupResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "JointMapExpressionEnabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "EnabledSkeletonMask",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "JointLODGroupLevel",
+        "native": true,
+        "original_type": "via.motion.EJointLODGroupLevel",
+        "size": 1,
+        "type": "S8"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "JointLODGroupForceSkips",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "TargetBankType",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "EnableLayerUpdateOrder",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "Layer",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "Data"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "DynamicMotionBank",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "Data"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "v26",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "Data"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v27",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "v28",
+        "native": true,
+        "original_type": "via.motion.Motion.DrawTarget",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "v29",
+        "native": true,
+        "original_type": "via.motion.Motion.DrawTarget",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "v30",
+        "native": true,
+        "original_type": "via.motion.Motion.DrawTarget",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v31",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "v32",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "via.motion.Motion",
+    "parent": "via.motion.Animation"
+  },
+  "6e765829:e3a6fb73": {
+    "crc": "e3a6fb73",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "DebugDraw",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "UpdateTiming",
+        "native": true,
+        "original_type": "via.motion.ExpressionUpdate",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Priority",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionStartFrameMode",
+        "native": true,
+        "original_type": "via.motion.ActorMotion.StartFrameMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "AutoPlayMotionState",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "Layer",
+        "native": true,
+        "original_type": "via.motion.ActorLayer",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionBank",
+        "native": true,
+        "original_type": "via.motion.MotionBankResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      }
+    ],
+    "name": "via.motion.ActorMotion",
+    "parent": "via.motion.SecondaryAnimation"
+  },
+  "912e5231:5ae8b84d": {
+    "crc": "5ae8b84d",
+    "fields": [
+      {
+        "align": 4,
+        "array": true,
+        "name": "_Conditions",
+        "native": false,
+        "original_type": "ace.model_parts_manager.cConditionInfo",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_PartsGroupDefinitions",
+        "native": false,
+        "original_type": "ace.user_data.ModelPartsGroupDefinitions",
+        "size": 4,
+        "type": "UserData"
+      }
+    ],
+    "name": "ace.user_data.ModelPartsInfo2",
+    "parent": "via.UserData"
+  },
+  "0c7f9086:3bbc9165": {
+    "crc": "3bbc9165",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Id",
+        "native": false,
+        "original_type": "System.Int32",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Data",
+        "native": false,
+        "original_type": "ace.user_data.ModelPartsInfo2",
+        "size": 4,
+        "type": "UserData"
+      }
+    ],
+    "name": "ace.model_parts_manager.ModelPartsManager2.AssetHolder",
+    "parent": "System.Object"
+  },
+  "35175fe0:80b0dcf8": {
+    "crc": "80b0dcf8",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "_Holders",
+        "native": false,
+        "original_type": "ace.model_parts_manager.ModelPartsManager2.AssetHolder",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "ace.model_parts_manager.ModelPartsManager2",
+    "parent": "ace.model_parts_manager.ModelPartsManager2Base"
+  },
+  "e735c367:e07394fe": {
+    "crc": "e07394fe",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Hash",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      }
+    ],
+    "name": "ace.cStrHash",
+    "parent": "System.Object"
+  },
+  "95741b90:d2975d22": {
+    "crc": "d2975d22",
+    "fields": [
+      {
+        "align": 4,
+        "array": true,
+        "name": "_MaterialParams",
+        "native": false,
+        "original_type": "app.AfterImageMaterialParamRecorder.cRecordTarget",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "_AllMaterialParams",
+        "native": false,
+        "original_type": "ace.cStrHash",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "_TextureMaterialParams",
+        "native": false,
+        "original_type": "ace.cStrHash",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "app.AfterImageMaterialParamRecorder",
+    "parent": "via.Component"
+  },
+  "f9b54376:8c5781d7": {
+    "crc": "8c5781d7",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.AppStreamingController",
+    "parent": "app.StreamingControllerBase"
+  },
+  "cf318533:1e5f2062": {
+    "crc": "1e5f2062",
+    "fields": [],
+    "name": "via.render.StreamingMeshController",
+    "parent": "via.Component"
+  },
+  "b67210e9:173c429c": {
+    "crc": "173c429c",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "MeshLowerPriority",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MeshHigherPriority",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "v2",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "RequestMipLevel",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "U8"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Strategy",
+        "native": true,
+        "original_type": "via.render.StreamingTextureRequestStrategy",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "via.render.StreamingTextureController",
+    "parent": "via.Component"
+  },
+  "6fb77f6c:842123b5": {
+    "crc": "842123b5",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "isSetChildren",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.AppLodTargetSetting",
+    "parent": "via.UserComponent"
+  },
+  "be576363:772648e6": {
+    "crc": "772648e6",
+    "fields": [
+      {
+        "align": 8,
+        "array": false,
+        "name": "_GroupId",
+        "native": false,
+        "original_type": "System.Guid",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_OptionFlagAllInvisible",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 8,
+        "array": true,
+        "name": "_SetIds",
+        "native": false,
+        "original_type": "System.Guid",
+        "size": 16,
+        "type": "Guid"
+      }
+    ],
+    "name": "ace.model_parts_manager.cGroupCondition",
+    "parent": "System.Object"
+  },
+  "a30707cd:96b5c703": {
+    "crc": "96b5c703",
+    "fields": [
+      {
+        "align": 4,
+        "array": true,
+        "name": "_GroupConditions",
+        "native": false,
+        "original_type": "ace.model_parts_manager.cGroupCondition",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_ChangeType",
+        "native": false,
+        "original_type": "ace.model_parts_manager.ConditionChangeType",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "_ConditionId",
+        "native": false,
+        "original_type": "System.Guid",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_IsDefault",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "ace.model_parts_manager.cConditionInfo",
+    "parent": "System.Object"
+  },
+  "f1919387:044b7ba8": {
+    "crc": "44b7ba8",
+    "fields": [
+      {
+        "align": 4,
+        "array": true,
+        "name": "_PartsInfos",
+        "native": false,
+        "original_type": "ace.model_parts_manager.cPartsInfo",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "_GroupInfos",
+        "native": false,
+        "original_type": "ace.model_parts_manager.cPartsGroupInfo",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "ace.user_data.ModelPartsGroupDefinitions",
+    "parent": "via.UserData"
+  },
+  "334b6c96:a8c1d5f2": {
+    "crc": "a8c1d5f2",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "_PartsNo",
+        "native": false,
+        "original_type": "System.Int32",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "_GroupId",
+        "native": false,
+        "original_type": "System.Guid",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "_PartsSetId",
+        "native": false,
+        "original_type": "System.Guid",
+        "size": 16,
+        "type": "Guid"
+      }
+    ],
+    "name": "ace.model_parts_manager.cPartsInfo",
+    "parent": "System.Object"
+  },
+  "8cc146d3:fce47576": {
+    "crc": "fce47576",
+    "fields": [
+      {
+        "align": 8,
+        "array": false,
+        "name": "_Id",
+        "native": false,
+        "original_type": "System.Guid",
+        "size": 16,
+        "type": "Guid"
+      }
+    ],
+    "name": "ace.model_parts_manager.cPartsSetInfo",
+    "parent": "System.Object"
+  },
+  "6750964f:3acbf323": {
+    "crc": "3acbf323",
+    "fields": [
+      {
+        "align": 4,
+        "array": true,
+        "name": "_PartsSetInfos",
+        "native": false,
+        "original_type": "ace.model_parts_manager.cPartsSetInfo",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "_Id",
+        "native": false,
+        "original_type": "System.Guid",
+        "size": 16,
+        "type": "Guid"
+      }
+    ],
+    "name": "ace.model_parts_manager.cPartsGroupInfo",
+    "parent": "System.Object"
+  }
+}

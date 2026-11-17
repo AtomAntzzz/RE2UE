@@ -267,6 +267,7 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			{
 				const uint64 P = Group + 16 + S * SubmeshStride;
 				FRESubMesh Sub;
+				Sub.PartId = R.Read<uint8>(Group, TEXT("part ID"));
 				Sub.Material = bCurrent ? R.Read<uint8>(P, TEXT("submesh material")) : R.Read<uint16>(P, TEXT("submesh material"));
 				const uint8 BufferSlot = bCurrent ? R.Read<uint8>(P + 2, TEXT("geometry buffer slot")) : 0;
 				if (!LoadBuffer(BufferSlot)) return false;

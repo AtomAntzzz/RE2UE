@@ -5926,6 +5926,60 @@
 						"Text": "{0}：未重建 {1} 个源组件，已保留其场景节点。"
 					},
 					"Key": "UnsupportedSceneComponentCount"
+				},
+				{
+					"Source": {
+						"Text": "A source visibility dependency is unavailable. No default part visibility is applied."
+					},
+					"Translation": {
+						"Text": "无法读取源部件显隐依赖。不应用默认显隐规则。"
+					},
+					"Key": "ModelPartsDependencyMissing"
+				},
+				{
+					"Source": {
+						"Text": "Owning prefabs declare different default part visibility. No default part visibility is applied; original geometry is retained."
+					},
+					"Translation": {
+						"Text": "多个所属预制体声明了不同的默认部件显隐规则。不应用默认显隐，保留原始几何。"
+					},
+					"Key": "ModelPartsAmbiguous"
+				},
+				{
+					"Source": {
+						"Text": "Review the source prefab and default model-parts rules. Original geometry is retained."
+					},
+					"Translation": {
+						"Text": "检查源预制体和默认部件显隐规则。原始几何已保留。"
+					},
+					"Key": "ReviewModelPartsSource"
+				},
+				{
+					"Source": {
+						"Text": "Source default visibility was checked for this multi-part model. Owner associations are checked again on validation."
+					},
+					"Translation": {
+						"Text": "已检查此多部件模型的源默认显隐。再次验证时会重新检查所属预制体关联。"
+					},
+					"Key": "ModelPartsContextChecked"
+				},
+				{
+					"Source": {
+						"Text": "The optional model-parts path is outside the source root. It was not read; original geometry is retained."
+					},
+					"Translation": {
+						"Text": "可选部件显隐路径超出源目录，未读取该路径，原始几何已保留。"
+					},
+					"Key": "ModelPartsInvalidPath"
+				},
+				{
+					"Source": {
+						"Text": "This multi-part model is imported in a scene. Prefab default-part rules are not applied because the scene-instance context has not been interpreted. All source geometry is retained."
+					},
+					"Translation": {
+						"Text": "此多部件模型在场景中导入。由于尚未解释场景实例的上下文，不应用预制体的默认部件显隐规则，保留全部源几何。"
+					},
+					"Key": "ModelPartsSceneContext"
 				}
 			]
 		}

@@ -643,7 +643,7 @@ bool URE2UESubsystem::Tick(float)
 				if (Cached.Check != ERECheckState::Unchecked && !Cached.Issues.ContainsByPredicate([](const auto& Issue)
 				{
 					return Issue.Code == TEXT("KeptDependency") || Issue.Code == TEXT("MissingMaterial") || Issue.Code == TEXT("SharedMaterialFile") || Issue.Code == TEXT("RelatedMaterialFile") ||
-					       Issue.Code == TEXT("InvalidMdf");
+					       Issue.Code == TEXT("InvalidMdf") || Issue.Code == TEXT("ModelPartsContextChecked");
 				}))
 				{
 					Seed.Result = Cached;

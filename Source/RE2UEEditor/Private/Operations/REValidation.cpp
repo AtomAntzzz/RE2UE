@@ -1,6 +1,7 @@
 #include "REValidation.h"
 #include "REMaterialSurface.h"
 #include "REMaterialResolver.h"
+#include "REModelPartsPreparation.h"
 #include "REScenePreparation.h"
 #include "RELocomotionPreparation.h"
 #include "Formats/REMotionMetadataReader.h"
@@ -88,7 +89,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
     bool bDecode,
     const FREPrepareReuse* Reuse,
     FREMaterialResolver* MaterialResolver,
-    const FString& ExplicitMdf)
+    const FString& ExplicitMdf,
+    bool bSceneContext)
 {
 	FREPreparedAsset Out;
 	Out.Result.Key = Entry.Key;
@@ -596,6 +598,11 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	}
 	else
 	{
+		if (Entry.Type == TEXT("mesh"))
+		{
+			PrepareModelParts(Out, Library, Binding, MaterialResolver, bSceneContext);
+		}
+
 		FString MdfSource = Out.Source;
 		TArray<FREMaterial> Materials;
 		if (Entry.Type == TEXT("mesh") || Entry.Type == TEXT("stmesh"))

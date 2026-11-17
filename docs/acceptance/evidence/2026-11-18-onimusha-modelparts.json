@@ -1,0 +1,921 @@
+{
+  "scope": "One exact real head default context, all six LODs; not general prefab import or runtime part transitions.",
+  "source": {
+    "mesh": {
+      "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch0\\ch001_00\\10\\ch001_00_10.mesh.260209350",
+      "rawPfbReference": "@Art/Model/Character/ch0/ch001_00/10/ch001_00_10.mesh",
+      "sha256": "344a22efc0bdca2f104f2fde5f49cca62ac87e1ad1dd282f6063a9e4aeec32c5"
+    },
+    "schema": {
+      "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\oniws-rsz-0.json",
+      "sha256": "2296030cf33326873d3f3c9426078c7faaa553238020e12e9029ac1b4d9d5778"
+    },
+    "files": [
+      {
+        "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\gamedesign\\action\\player\\_prefab\\partslist\\head\\ch001_00_10.pfb.18",
+        "sha256": "fc53590a16cb41b0b265d0fdabe26cc1f79640072d329c87e53c68e317f37396",
+        "bytes": 5858,
+        "parsedEnd": 5858,
+        "types": [
+          [
+            "05882a4b",
+            "6b3bd412",
+            "via.motion.JointConstraintsLayer"
+          ],
+          [
+            "0c7f9086",
+            "3bbc9165",
+            "ace.model_parts_manager.ModelPartsManager2.AssetHolder"
+          ],
+          [
+            "1a9593e5",
+            "c4ac77dd",
+            "app.SubtitleSpeakerID.TYPE_Serializable"
+          ],
+          [
+            "1c14aa67",
+            "cbd1ef86",
+            "via.relib.effect.behavior.ReLibEPVStandardChild"
+          ],
+          [
+            "35175fe0",
+            "80b0dcf8",
+            "ace.model_parts_manager.ModelPartsManager2"
+          ],
+          [
+            "42376110",
+            "ed8eb2e2",
+            "ace.model_material_manager.ModelMaterialManager"
+          ],
+          [
+            "54bffcf6",
+            "c969f0be",
+            "via.motion.JointExprGraphLayer"
+          ],
+          [
+            "625647e1",
+            "f068a63c",
+            "ace.model_material_manager.ModelMaterialManager.AssetHolder"
+          ],
+          [
+            "6e765829",
+            "e3a6fb73",
+            "via.motion.ActorMotion"
+          ],
+          [
+            "6fb77f6c",
+            "842123b5",
+            "app.AppLodTargetSetting"
+          ],
+          [
+            "7d73e023",
+            "147383f2",
+            "app.FacialController"
+          ],
+          [
+            "912e5231",
+            "5ae8b84d",
+            "ace.user_data.ModelPartsInfo2"
+          ],
+          [
+            "93560e7a",
+            "deb2bb18",
+            "via.motion.JointExprGraph"
+          ],
+          [
+            "95741b90",
+            "d2975d22",
+            "app.AfterImageMaterialParamRecorder"
+          ],
+          [
+            "b67210e9",
+            "173c429c",
+            "via.render.StreamingTextureController"
+          ],
+          [
+            "bc86cc1f",
+            "1208eaf6",
+            "app.MeshSetting"
+          ],
+          [
+            "be980941",
+            "6d0670b1",
+            "via.render.Mesh"
+          ],
+          [
+            "c902a417",
+            "f24c1ee2",
+            "via.GameObject"
+          ],
+          [
+            "cf318533",
+            "1e5f2062",
+            "via.render.StreamingMeshController"
+          ],
+          [
+            "cf5053bc",
+            "3729cc5d",
+            "app.PointConstTarget"
+          ],
+          [
+            "db4d45d9",
+            "0b1c5280",
+            "via.motion.DynamicMotionBank"
+          ],
+          [
+            "dfac3046",
+            "4fededa7",
+            "via.Transform"
+          ],
+          [
+            "e56de1d9",
+            "3159d023",
+            "via.motion.TreeLayer"
+          ],
+          [
+            "e735c367",
+            "e07394fe",
+            "ace.cStrHash"
+          ],
+          [
+            "eff0c408",
+            "beaa1288",
+            "via.motion.JointConstraints"
+          ],
+          [
+            "f28b3995",
+            "171e275b",
+            "ace.user_data.ModelMaterialInfo"
+          ],
+          [
+            "f829f958",
+            "61a9ded9",
+            "via.motion.Motion"
+          ],
+          [
+            "f9b54376",
+            "8c5781d7",
+            "app.AppStreamingController"
+          ]
+        ],
+        "proofFields": [
+          {
+            "index": 10,
+            "type": "ace.model_material_manager.ModelMaterialManager",
+            "typeId": "42376110",
+            "crc": "ed8eb2e2",
+            "fields": {
+              "Enabled": 1,
+              "_Holders": [
+                7,
+                9
+              ]
+            },
+            "spans": {
+              "Enabled": [
+                4276,
+                4277
+              ],
+              "_Holders": [
+                4284,
+                4292
+              ]
+            }
+          },
+          {
+            "index": 31,
+            "type": "ace.model_parts_manager.ModelPartsManager2",
+            "typeId": "35175fe0",
+            "crc": "80b0dcf8",
+            "fields": {
+              "Enabled": 1,
+              "_Holders": [
+                30
+              ]
+            },
+            "spans": {
+              "Enabled": [
+                5704,
+                5705
+              ],
+              "_Holders": [
+                5712,
+                5716
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch0\\ch001_00\\10\\ch001_00_10_mpi.user.3",
+        "sha256": "3b7baaec51ac608e6806f31e853b20ad7919108573a73de689b6d1d9d82e0ba9",
+        "bytes": 544,
+        "parsedEnd": 544,
+        "types": [
+          [
+            "912e5231",
+            "5ae8b84d",
+            "ace.user_data.ModelPartsInfo2"
+          ],
+          [
+            "a30707cd",
+            "96b5c703",
+            "ace.model_parts_manager.cConditionInfo"
+          ],
+          [
+            "be576363",
+            "772648e6",
+            "ace.model_parts_manager.cGroupCondition"
+          ],
+          [
+            "f1919387",
+            "044b7ba8",
+            "ace.user_data.ModelPartsGroupDefinitions"
+          ]
+        ],
+        "proofFields": [
+          {
+            "index": 1,
+            "type": "ace.model_parts_manager.cGroupCondition",
+            "typeId": "be576363",
+            "crc": "772648e6",
+            "fields": {
+              "_GroupId": "89b206776d3aa54f80c96372a28a07b4",
+              "_OptionFlagAllInvisible": 0,
+              "_SetIds": [
+                "cedb0ce6511e834a854e9c7496e22ae0"
+              ]
+            },
+            "spans": {
+              "_GroupId": [
+                432,
+                448
+              ],
+              "_OptionFlagAllInvisible": [
+                448,
+                449
+              ],
+              "_SetIds": [
+                456,
+                472
+              ]
+            }
+          },
+          {
+            "index": 2,
+            "type": "ace.model_parts_manager.cGroupCondition",
+            "typeId": "be576363",
+            "crc": "772648e6",
+            "fields": {
+              "_GroupId": "4233a6204151b44a86ac5258bd55969d",
+              "_OptionFlagAllInvisible": 1,
+              "_SetIds": []
+            },
+            "spans": {
+              "_GroupId": [
+                472,
+                488
+              ],
+              "_OptionFlagAllInvisible": [
+                488,
+                489
+              ],
+              "_SetIds": [
+                496,
+                496
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "type": "ace.model_parts_manager.cConditionInfo",
+            "typeId": "a30707cd",
+            "crc": "96b5c703",
+            "fields": {
+              "_GroupConditions": [
+                1,
+                2
+              ],
+              "_ChangeType": 1,
+              "_ConditionId": "ffb9b3f97bf08c40bc0cc1c3e34d0c10",
+              "_IsDefault": 1
+            },
+            "spans": {
+              "_GroupConditions": [
+                500,
+                508
+              ],
+              "_ChangeType": [
+                508,
+                512
+              ],
+              "_ConditionId": [
+                512,
+                528
+              ],
+              "_IsDefault": [
+                528,
+                529
+              ]
+            }
+          },
+          {
+            "index": 5,
+            "type": "ace.user_data.ModelPartsInfo2",
+            "typeId": "912e5231",
+            "crc": "5ae8b84d",
+            "fields": {
+              "_Conditions": [
+                3
+              ],
+              "_PartsGroupDefinitions": 4
+            },
+            "spans": {
+              "_Conditions": [
+                536,
+                540
+              ],
+              "_PartsGroupDefinitions": [
+                540,
+                544
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch0\\ch001_00\\10\\ch001_00_10_mpgd.user.3",
+        "sha256": "532ff87130fb11f3ac559238034382071c16e99f0cf3e00827b3b04fc7c76e13",
+        "bytes": 360,
+        "parsedEnd": 360,
+        "types": [
+          [
+            "334b6c96",
+            "a8c1d5f2",
+            "ace.model_parts_manager.cPartsInfo"
+          ],
+          [
+            "6750964f",
+            "3acbf323",
+            "ace.model_parts_manager.cPartsGroupInfo"
+          ],
+          [
+            "8cc146d3",
+            "fce47576",
+            "ace.model_parts_manager.cPartsSetInfo"
+          ],
+          [
+            "f1919387",
+            "044b7ba8",
+            "ace.user_data.ModelPartsGroupDefinitions"
+          ]
+        ],
+        "proofFields": [
+          {
+            "index": 1,
+            "type": "ace.model_parts_manager.cPartsInfo",
+            "typeId": "334b6c96",
+            "crc": "a8c1d5f2",
+            "fields": {
+              "_PartsNo": 250,
+              "_GroupId": "4233a6204151b44a86ac5258bd55969d",
+              "_PartsSetId": "427759dd8892cc4daa0714126d93e8a7"
+            },
+            "spans": {
+              "_PartsNo": [
+                176,
+                180
+              ],
+              "_GroupId": [
+                180,
+                200
+              ],
+              "_PartsSetId": [
+                200,
+                216
+              ]
+            }
+          },
+          {
+            "index": 2,
+            "type": "ace.model_parts_manager.cPartsInfo",
+            "typeId": "334b6c96",
+            "crc": "a8c1d5f2",
+            "fields": {
+              "_PartsNo": 0,
+              "_GroupId": "89b206776d3aa54f80c96372a28a07b4",
+              "_PartsSetId": "cedb0ce6511e834a854e9c7496e22ae0"
+            },
+            "spans": {
+              "_PartsNo": [
+                216,
+                220
+              ],
+              "_GroupId": [
+                220,
+                240
+              ],
+              "_PartsSetId": [
+                240,
+                256
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "partId": 250,
+        "groupIdRaw": "4233a6204151b44a86ac5258bd55969d",
+        "setIdRaw": "427759dd8892cc4daa0714126d93e8a7",
+        "defaultVisible": false,
+        "allInvisible": true
+      },
+      {
+        "partId": 0,
+        "groupIdRaw": "89b206776d3aa54f80c96372a28a07b4",
+        "setIdRaw": "cedb0ce6511e834a854e9c7496e22ae0",
+        "defaultVisible": true,
+        "allInvisible": false
+      }
+    ],
+    "reverseIndex": {
+      "scanned": 3878,
+      "bytes": 33632692,
+      "seconds": 12.496779700013576,
+      "matches": [
+        {
+          "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\gamedesign\\action\\player\\_prefab\\partslist\\head\\ch001_00_10.pfb.18",
+          "sha256": "fc53590a16cb41b0b265d0fdabe26cc1f79640072d329c87e53c68e317f37396",
+          "resourceIndex": 0,
+          "rawResource": "@Art/Model/Character/ch0/ch001_00/10/ch001_00_10.mesh"
+        },
+        {
+          "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\gamedesign\\action\\player\\_prefab\\partslist\\head\\ch001_00_10_hq.pfb.18",
+          "sha256": "96c92965d00f906d7078d2c7598343f4614bb41fce3403bce3ea472ef152989e",
+          "resourceIndex": 0,
+          "rawResource": "@Art/Model/Character/ch0/ch001_00/10/ch001_00_10.mesh"
+        }
+      ],
+      "errors": []
+    },
+    "allLodGeometry": [
+      {
+        "lod": 0,
+        "vertices": 29780,
+        "triangles": 40348,
+        "hiddenTriangles": 301
+      },
+      {
+        "lod": 1,
+        "vertices": 14320,
+        "triangles": 20173,
+        "hiddenTriangles": 301
+      },
+      {
+        "lod": 2,
+        "vertices": 8781,
+        "triangles": 10085,
+        "hiddenTriangles": 296
+      },
+      {
+        "lod": 3,
+        "vertices": 5182,
+        "triangles": 5042,
+        "hiddenTriangles": 284
+      },
+      {
+        "lod": 4,
+        "vertices": 2911,
+        "triangles": 2521,
+        "hiddenTriangles": 284
+      },
+      {
+        "lod": 5,
+        "vertices": 785,
+        "triangles": 885,
+        "hiddenTriangles": 278
+      }
+    ],
+    "limitations": [
+      "Source default configuration proven; original-game runtime event transitions not executed.",
+      "Independent CPU projection is geometric attribution, not UE rendering validation.",
+      "No product code change; native section separation, persistence and re-enable still require implementation and UE tests."
+    ]
+  },
+  "native": {
+    "sourcePID": 138516,
+    "savedAsset": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SK_ch001_00_10.SK_ch001_00_10",
+    "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/ch001_00_10.mesh.260209350",
+    "beforeSlots": [
+      {
+        "index": 0,
+        "name": "human_eyelash_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+      },
+      {
+        "index": 1,
+        "name": "ch001_00_10_teeth_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+      },
+      {
+        "index": 2,
+        "name": "human_eyeball_01_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat"
+      },
+      {
+        "index": 3,
+        "name": "human_cornea_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_cornea_Mat.MI_human_cornea_Mat"
+      },
+      {
+        "index": 4,
+        "name": "human_eye_shadow_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat"
+      },
+      {
+        "index": 5,
+        "name": "human_tear_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+      },
+      {
+        "index": 6,
+        "name": "human_eyebrow_00_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+      },
+      {
+        "index": 7,
+        "name": "ch001_00_10_beard_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+      },
+      {
+        "index": 8,
+        "name": "ch001_00_10_skin_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+      }
+    ],
+    "task": "FA46F5794E24753EE45A23AF7198FD0A",
+    "status": "complete",
+    "afterSlots": [
+      {
+        "index": 0,
+        "name": "human_eyelash_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+      },
+      {
+        "index": 1,
+        "name": "ch001_00_10_teeth_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+      },
+      {
+        "index": 2,
+        "name": "human_eyeball_01_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat"
+      },
+      {
+        "index": 3,
+        "name": "human_cornea_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_cornea_Mat.MI_human_cornea_Mat"
+      },
+      {
+        "index": 4,
+        "name": "human_eye_shadow_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat"
+      },
+      {
+        "index": 5,
+        "name": "human_tear_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+      },
+      {
+        "index": 6,
+        "name": "human_eyebrow_00_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+      },
+      {
+        "index": 7,
+        "name": "ch001_00_10_beard_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+      },
+      {
+        "index": 8,
+        "name": "ch001_00_10_skin_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+      },
+      {
+        "index": 9,
+        "name": "human_eyelash_Mat__REPart_250",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+      }
+    ],
+    "metadata": "RE2UE.Part.LOD0.Section0=Part=0;Material=0;DefaultVisible=1\nRE2UE.Part.LOD0.Section1=Part=0;Material=1;DefaultVisible=1\nRE2UE.Part.LOD0.Section2=Part=0;Material=2;DefaultVisible=1\nRE2UE.Part.LOD0.Section3=Part=0;Material=3;DefaultVisible=1\nRE2UE.Part.LOD0.Section4=Part=0;Material=4;DefaultVisible=1\nRE2UE.Part.LOD0.Section5=Part=0;Material=5;DefaultVisible=1\nRE2UE.Part.LOD0.Section6=Part=0;Material=6;DefaultVisible=1\nRE2UE.Part.LOD0.Section7=Part=0;Material=7;DefaultVisible=1\nRE2UE.Part.LOD0.Section8=Part=0;Material=8;DefaultVisible=1\nRE2UE.Part.LOD0.Section9=Part=250;Material=0;DefaultVisible=0\nRE2UE.Part.LOD1.Section0=Part=0;Material=0;DefaultVisible=1\nRE2UE.Part.LOD1.Section1=Part=0;Material=1;DefaultVisible=1\nRE2UE.Part.LOD1.Section2=Part=0;Material=2;DefaultVisible=1\nRE2UE.Part.LOD1.Section3=Part=0;Material=3;DefaultVisible=1\nRE2UE.Part.LOD1.Section4=Part=0;Material=4;DefaultVisible=1\nRE2UE.Part.LOD1.Section5=Part=0;Material=5;DefaultVisible=1\nRE2UE.Part.LOD1.Section6=Part=0;Material=6;DefaultVisible=1\nRE2UE.Part.LOD1.Section7=Part=0;Material=7;DefaultVisible=1\nRE2UE.Part.LOD1.Section8=Part=0;Material=8;DefaultVisible=1\nRE2UE.Part.LOD1.Section9=Part=250;Material=0;DefaultVisible=0\nRE2UE.Part.LOD2.Section0=Part=0;Material=0;DefaultVisible=1\nRE2UE.Part.LOD2.Section1=Part=0;Material=1;DefaultVisible=1\nRE2UE.Part.LOD2.Section2=Part=0;Material=2;DefaultVisible=1\nRE2UE.Part.LOD2.Section3=Part=0;Material=3;DefaultVisible=1\nRE2UE.Part.LOD2.Section4=Part=0;Material=4;DefaultVisible=1\nRE2UE.Part.LOD2.Section5=Part=0;Material=5;DefaultVisible=1\nRE2UE.Part.LOD2.Section6=Part=0;Material=6;DefaultVisible=1\nRE2UE.Part.LOD2.Section7=Part=0;Material=7;DefaultVisible=1\nRE2UE.Part.LOD2.Section8=Part=0;Material=8;DefaultVisible=1\nRE2UE.Part.LOD2.Section9=Part=250;Material=0;DefaultVisible=0\nRE2UE.Part.LOD3.Section0=Part=0;Material=1;DefaultVisible=1\nRE2UE.Part.LOD3.Section1=Part=0;Material=2;DefaultVisible=1\nRE2UE.Part.LOD3.Section2=Part=0;Material=3;DefaultVisible=1\nRE2UE.Part.LOD3.Section3=Part=0;Material=4;DefaultVisible=1\nRE2UE.Part.LOD3.Section4=Part=0;Material=5;DefaultVisible=1\nRE2UE.Part.LOD3.Section5=Part=0;Material=6;DefaultVisible=1\nRE2UE.Part.LOD3.Section6=Part=0;Material=7;DefaultVisible=1\nRE2UE.Part.LOD3.Section7=Part=0;Material=8;DefaultVisible=1\nRE2UE.Part.LOD3.Section8=Part=250;Material=0;DefaultVisible=0\nRE2UE.Part.LOD4.Section0=Part=0;Material=1;DefaultVisible=1\nRE2UE.Part.LOD4.Section1=Part=0;Material=2;DefaultVisible=1\nRE2UE.Part.LOD4.Section2=Part=0;Material=3;DefaultVisible=1\nRE2UE.Part.LOD4.Section3=Part=0;Material=4;DefaultVisible=1\nRE2UE.Part.LOD4.Section4=Part=0;Material=5;DefaultVisible=1\nRE2UE.Part.LOD4.Section5=Part=0;Material=7;DefaultVisible=1\nRE2UE.Part.LOD4.Section6=Part=0;Material=8;DefaultVisible=1\nRE2UE.Part.LOD4.Section7=Part=250;Material=0;DefaultVisible=0\nRE2UE.Part.LOD5.Section0=Part=0;Material=1;DefaultVisible=1\nRE2UE.Part.LOD5.Section1=Part=0;Material=2;DefaultVisible=1\nRE2UE.Part.LOD5.Section2=Part=0;Material=3;DefaultVisible=1\nRE2UE.Part.LOD5.Section3=Part=0;Material=4;DefaultVisible=1\nRE2UE.Part.LOD5.Section4=Part=0;Material=8;DefaultVisible=1\nRE2UE.Part.LOD5.Section5=Part=250;Material=0;DefaultVisible=0\n",
+    "taskResult": {
+      "id": "FA46F5794E24753EE45A23AF7198FD0A",
+      "state": "<RETaskState.COMPLETED: 2>",
+      "message": "Imported 1 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 0",
+      "items": [
+        {
+          "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch001_00/10/ch001_00_10.mesh||",
+          "outcome": "<REItemOutcome.IMPORTED: 2>",
+          "main_asset": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SK_ch001_00_10",
+          "assets": [
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_human_eyelash_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_human_eyelash_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_ch001_00_10_teeth_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_ch001_00_10_teeth_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_human_eyeball_01_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_human_eyeball_01_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_nullblack",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_human_cornea_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_nullwhite",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_human_eye_shadow_alp",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_human_tear_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_human_tear_alp",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_human_eyebrow_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_human_eyebrow_00_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_human_eyebrow_00_alp",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_ch001_00_10_beard_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_ch001_00_10_beard_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_ch001_00_10_beard_alp",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_ch001_00_10_skin_fw_01_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_ch001_00_10_skin_fw_01_nrm",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_ch001_00_10_skin_rcto",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_skin_human_00_00_nrrc",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_ch001_00_10_skin_sweat_msk1",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyeball_01_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_3ff70fb516f38706a286eb051d4a8f79",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_cornea_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0357bbc4381472817d6e329a32549d14",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eye_shadow_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_6442bb62d47275e0b901a55fc1612096",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_27bfc80d930da3a70e97ecf6673f0c0e",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_skin_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_ce02589ddf532f3143f859c8077bc6d2",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SKEL_ch001_00_10",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SK_ch001_00_10"
+          ],
+          "issues": [
+            {
+              "code": "ModelPartsContextChecked",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/ch001_00_10.mesh.260209350",
+              "message": "Source default visibility was checked for this multi-part model. Owner associations are checked again on validation."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "human_eyeball_01_Mat",
+              "message": "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "ch001_00_10_skin_Mat",
+              "message": "PL_Face uses the source neutral atlas, RGB normal, RCTO, MicroSkin and static sweat inputs. Non-zero wrinkle weights are reported and retained but the imported face remains neutral. Runtime expression/state drivers are not executed. Source cavity remains metadata rather than native AO; native UE skin scattering approximates source SSSChannel and distance/FOV-dependent lighting."
+            },
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/ch001_00_10.mdf2.51",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reload": {
+    "savedPID": 138516,
+    "reloadPID": 130064,
+    "slotsAndMetadataEqual": true,
+    "slots": 10
+  },
+  "normalRhiReloadLog": "[2026.11.17-20.29.00:266][450]LogAutomationController: Display: Test Completed. Result={Success} Name={ReloadOnimushaHead} Path={RE2UE.ModelParts.ReloadOnimushaHead}",
+  "shader": {
+    "instances": 9,
+    "routes": 8,
+    "results": [
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6.MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6.MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 76,
+        "pipelines": 4,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_3ff70fb516f38706a286eb051d4a8f79.MR_DD2SurfaceV3_Eye_Opaque_OneSided_3ff70fb516f38706a286eb051d4a8f79",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_3ff70fb516f38706a286eb051d4a8f79.MR_DD2SurfaceV3_Eye_Opaque_OneSided_3ff70fb516f38706a286eb051d4a8f79",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0357bbc4381472817d6e329a32549d14.MR_DD2SurfaceV3_Opaque_OneSided_0357bbc4381472817d6e329a32549d14",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0357bbc4381472817d6e329a32549d14.MR_DD2SurfaceV3_Opaque_OneSided_0357bbc4381472817d6e329a32549d14",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_6442bb62d47275e0b901a55fc1612096.MR_DD2SurfaceV3_Opaque_OneSided_6442bb62d47275e0b901a55fc1612096",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_6442bb62d47275e0b901a55fc1612096.MR_DD2SurfaceV3_Opaque_OneSided_6442bb62d47275e0b901a55fc1612096",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_27bfc80d930da3a70e97ecf6673f0c0e.MR_DD2SurfaceV3_Masked_OneSided_27bfc80d930da3a70e97ecf6673f0c0e",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_27bfc80d930da3a70e97ecf6673f0c0e.MR_DD2SurfaceV3_Masked_OneSided_27bfc80d930da3a70e97ecf6673f0c0e",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 124,
+        "pipelines": 12,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08.MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08.MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 124,
+        "pipelines": 12,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_ce02589ddf532f3143f859c8077bc6d2.MR_DD2SurfaceV3_Skin_Opaque_OneSided_ce02589ddf532f3143f859c8077bc6d2",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_ce02589ddf532f3143f859c8077bc6d2.MR_DD2SurfaceV3_Skin_Opaque_OneSided_ce02589ddf532f3143f859c8077bc6d2",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      }
+    ]
+  },
+  "tests": [
+    {
+      "fullTestPath": "RE2UE.ModelParts.DefaultRules",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "entries": []
+    },
+    {
+      "fullTestPath": "RE2UE.ModelParts.OnimushaHead",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "entries": []
+    },
+    {
+      "fullTestPath": "RE2UE.ModelParts.Preparation",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "entries": []
+    },
+    {
+      "fullTestPath": "RE2UE.ModelParts.SameMaterialSections",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "entries": []
+    },
+    {
+      "fullTestPath": "RE2UE.ModelParts.ReloadOnimushaHead",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "entries": [
+        {
+          "event": {
+            "type": "Info",
+            "message": "ModelParts independent reload: saved PID 138516, reload PID 120196, asset /Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SK_ch001_00_10.SK_ch001_00_10; source default0/250, six LODs, original/user/render visibility and same-MI aliases checked",
+            "context": "",
+            "artifact": "00000000000000000000000000000000"
+          },
+          "filename": "",
+          "lineNumber": -1,
+          "timestamp": "2026.11.17-20.21.04"
+        }
+      ]
+    },
+    {
+      "fullTestPath": "RE2UE.MultiGame.SurfaceProfiles",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "entries": []
+    },
+    {
+      "fullTestPath": "RE2UE.Formats.CurrentDD2Mesh",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "entries": []
+    }
+  ],
+  "offlineOracleTests": 7,
+  "triangles": [
+    40348,
+    20173,
+    10085,
+    5042,
+    2521,
+    885
+  ],
+  "hiddenShellTriangles": [
+    301,
+    301,
+    296,
+    284,
+    284,
+    278
+  ],
+  "eyelashTriangles": [
+    1117,
+    13,
+    9,
+    0,
+    0,
+    0
+  ],
+  "capture": {
+    "file": "lit.png",
+    "sha256": "d1d776b905e64b3165c518817694b90dc6440e8e6a1575cc4d3f9989eb004fb8",
+    "pid": 130064
+  },
+  "finalBuild19": {
+    "build": "Succeeded",
+    "tests": [
+      {
+        "name": "RE2UE.ModelParts.DefaultRules",
+        "state": "Success",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "RE2UE.ModelParts.OnimushaHead",
+        "state": "Success",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "RE2UE.ModelParts.Preparation",
+        "state": "Success",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "RE2UE.ModelParts.ReloadOnimushaHead",
+        "state": "Success",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "name": "RE2UE.ModelParts.SameMaterialSections",
+        "state": "Success",
+        "errors": 0,
+        "warnings": 0
+      }
+    ]
+  }
+}

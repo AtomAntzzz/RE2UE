@@ -15,6 +15,7 @@ struct FREVertex
 struct FRESubMesh
 {
 	int32 Material = 0, FirstVertex = 0, VertexCount = 0;
+	int32 PartId = INDEX_NONE; // Actual ordinary-MESH group byte; never inferred from material.
 	TArray<uint32> Indices;
 };
 
@@ -40,6 +41,8 @@ struct FREMesh
 	TArray<FString> Materials;
 	TArray<FREBone> Bones;
 	int32 SourceLODCount = 0;
+	// Prepared source default visibility. Raw readers leave this empty and retain every triangle.
+	TMap<int32, bool> DefaultPartVisibility;
 };
 
 struct FREMaterial

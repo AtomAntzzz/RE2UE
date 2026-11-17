@@ -14,8 +14,15 @@
 #include "Rendering/SkeletalMeshLODModel.h"
 #include "Rendering/SkeletalMeshRenderData.h"
 #include "StaticMeshResources.h"
+#include "UObject/MetaData.h"
+#include "UObject/Package.h"
 
-static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, const FREMeshLOD& LOD)
+static uint64 PartMaterialKey(const FRESubMesh& Sub)
+{
+	return (uint64(uint32(Sub.PartId)) << 32) | uint32(Sub.Material);
+}
+
+static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, const FREMeshLOD& LOD, const TArray<FString>* BuildSlots = nullptr, const TMap<uint64, int32>* PartSlots = nullptr)
 {
 	FStaticMeshAttributes Attributes(Description);
 	Attributes.Register();
@@ -36,7 +43,7 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, 
 		Vertices.Add(Id);
 	}
 	TArray<FPolygonGroupID> Groups;
-	for (const auto& Name : Mesh.Materials)
+	for (const auto& Name : BuildSlots ? *BuildSlots : Mesh.Materials)
 	{
 		const auto Id = Description.CreatePolygonGroup();
 		Slots[Id] = FName(Name);
@@ -63,7 +70,7 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, 
 					UVs.Set(Id, UV, V.UV[UV]);
 				}
 			}
-			Description.CreatePolygon(Groups[Sub.Material], Corners);
+			Description.CreatePolygon(Groups[PartSlots ? PartSlots->FindChecked(PartMaterialKey(Sub)) : Sub.Material], Corners);
 		}
 	}
 	if (!Mesh.Bones.IsEmpty())
@@ -180,6 +187,45 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 			return false;
 		}
 	}
+	// A source part and material identify a section independently. UE otherwise
+	// merges the visible eyelashes and the hidden shell because both use material0.
+	TArray<FString> BuildSlots = Mesh.Materials;
+	TArray<int32> SlotMaterials, SlotParts;
+	for (int32 I = 0; I < Mesh.Materials.Num(); ++I)
+	{
+		SlotMaterials.Add(I);
+		SlotParts.Add(INDEX_NONE);
+	}
+	TMap<uint64, int32> PartSlots;
+	if (!Mesh.DefaultPartVisibility.IsEmpty())
+	{
+		TSet<int32> Claimed;
+		for (const auto& LOD : Mesh.LODs)
+		{
+			for (const auto& Sub : LOD.SubMeshes)
+			{
+				const uint64 Key = PartMaterialKey(Sub);
+				if (PartSlots.Contains(Key))
+				{
+					continue;
+				}
+				int32 Slot = Sub.Material;
+				if (Claimed.Contains(Sub.Material))
+				{
+					Slot = BuildSlots.Add(Mesh.Materials[Sub.Material] + FString::Printf(TEXT("__REPart_%d"), Sub.PartId));
+					SlotMaterials.Add(Sub.Material);
+					SlotParts.Add(Sub.PartId);
+				}
+				else
+				{
+					Claimed.Add(Sub.Material);
+					SlotParts[Slot] = Sub.PartId;
+				}
+				PartSlots.Add(Key, Slot);
+			}
+		}
+	}
+
 	Asset->PreEditChange(nullptr);
 	Asset->SetNumSourceModels(0);
 	Asset->SetNumSourceModels(Mesh.LODs.Num());
@@ -194,16 +240,16 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 	}
 	Asset->SetSkeleton(Skeleton);
 	Asset->GetMaterials().Reset();
-	for (int32 I = 0; I < Materials.Num(); ++I)
+	for (int32 I = 0; I < BuildSlots.Num(); ++I)
 	{
-		Asset->GetMaterials().Emplace(Materials[I], false, false, FName(Mesh.Materials[I]), FName(Mesh.Materials[I]));
+		Asset->GetMaterials().Emplace(Materials[SlotMaterials[I]], false, false, FName(BuildSlots[I]), FName(BuildSlots[I]));
 	}
 	for (int32 LODIndex = 0; LODIndex < Mesh.LODs.Num(); ++LODIndex)
 	{
 		const auto& LOD = Mesh.LODs[LODIndex];
 		Asset->GetImportedModel()->LODModels.Add(new FSkeletalMeshLODModel());
 		FMeshDescription Description;
-		FillDescription(Description, Mesh, LOD);
+		FillDescription(Description, Mesh, LOD, &BuildSlots, PartSlots.IsEmpty() ? nullptr : &PartSlots);
 		Asset->CreateMeshDescription(LODIndex, MoveTemp(Description));
 		Asset->CommitMeshDescription(LODIndex);
 		auto* LODInfo = Asset->GetLODInfo(LODIndex);
@@ -234,6 +280,50 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 		Error = TEXT("SkeletalMesh build did not produce all source LODs");
 		return false;
 	}
+	FString PartsMetadata;
+	if (!Mesh.DefaultPartVisibility.IsEmpty())
+	{
+		for (int32 L = 0; L < Asset->GetImportedModel()->LODModels.Num(); ++L)
+		{
+			auto& Model = Asset->GetImportedModel()->LODModels[L];
+			for (auto& Section : Model.Sections)
+			{
+				if (!SlotParts.IsValidIndex(Section.MaterialIndex))
+				{
+					Error = TEXT("Model-parts build produced an unmapped section");
+					return false;
+				}
+				const int32 Part = SlotParts[Section.MaterialIndex];
+				const bool* Visible = Mesh.DefaultPartVisibility.Find(Part);
+				Section.bDisabled = Visible && !*Visible;
+				Model.UserSectionsData.FindChecked(Section.OriginalDataSectionIndex).bDisabled = Section.bDisabled;
+			}
+		}
+		Asset->InvalidateDeriveDataCacheGUID();
+		Asset->Build();
+		FAssetCompilingManager::Get().FinishCompilationForObjects({Asset});
+		for (int32 L = 0; L < Asset->GetImportedModel()->LODModels.Num(); ++L)
+		{
+			const auto& Model = Asset->GetImportedModel()->LODModels[L];
+			const auto& Render = Asset->GetResourceForRendering()->LODRenderData[L];
+			for (int32 S = 0; S < Model.Sections.Num(); ++S)
+			{
+				const auto& Section = Model.Sections[S];
+				const int32 Part = SlotParts[Section.MaterialIndex];
+				const bool* Visible = Mesh.DefaultPartVisibility.Find(Part);
+				if (Section.bDisabled != (Visible && !*Visible) || !Render.RenderSections.IsValidIndex(S) || Render.RenderSections[S].bDisabled != Section.bDisabled)
+				{
+					Error = TEXT("Model-parts default visibility did not survive native mesh build");
+					return false;
+				}
+				const FString Key = FString::Printf(TEXT("RE2UE.Part.LOD%d.Section%d"), L, S);
+				const FString Value = FString::Printf(TEXT("Part=%d;Material=%d;DefaultVisible=%d"), Part, SlotMaterials[Section.MaterialIndex], !Section.bDisabled);
+				PartsMetadata += Key + TEXT("=") + Value + TEXT("\n");
+			}
+		}
+	}
+
+	Asset->GetOutermost()->GetMetaData().SetValue(Asset, TEXT("RE2UE.ModelParts"), *PartsMetadata);
 	if (bUpdateSkeleton && !Skeleton->RecreateBoneTree(Asset))
 	{
 		Error = TEXT("Skeleton rejected bone hierarchy");
