@@ -82,3 +82,7 @@ LYMO/NRRT 的通道依据来自 RE-Mesh-Editor 提交 `622daa75b41ec622c3444ecb4
 一个真实 `EyeshellShader_Master` 已从普通不透明表面改为源UV0遮蔽驱动的专属透明母图。源shader与实际图3024例、指定MDF服务实导/仅index5绑定、原两眼球保留、3MI/2MR真实RHI、三张有效可见近似截图及PID82224→131716独立重载通过。新增的是眼睛用途内专属父图，九用途不变；原41槽报告保留原快照，不冒称41槽再次全面验收。未还原HDR模糊/深度门控/源高光等，旧MDF/mesh需显式Override或重绑。详见[EyeShell验收](2026-11-17-pragmata-eyeshell.md)。
 
 共享Hair的源alpha4000例、三张compiled图与六MF/十母图的匹配资产提交范围，另见[Hair修复与资产依赖](2026-11-18-material-repair-assets.md)。毛领不作为头发验收，其他既有视觉问题继续保留。
+
+## MHW Initial07 暗色发光复核（无能力变更）
+
+[独立源、保存纹理与 GPU 数值核对](2026-11-18-mhw-unlit-screen.md)确认该样本全部 2,097,152 个源/保存纹理像素，以及实际材质输出的 4,096 个 GPU 像素，RGB 均精确为 `0.003955841064453125`；有效发光强度为 1。旧近黑截图不证明缺图或映射错误。GPU 验证使用非归一化 float16 render target，不是场景曝光或游戏视觉对照；未修改产品或提亮参数，R10 及其他视觉边界保持不变。

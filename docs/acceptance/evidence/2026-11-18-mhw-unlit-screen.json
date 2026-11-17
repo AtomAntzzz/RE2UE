@@ -1,0 +1,250 @@
+{
+  "date": "2026-11-18",
+  "game": "MHW",
+  "installedBuild": 25921695,
+  "ue": "5.8 / Win64",
+  "sample": "Initial07 lambert2_Mat__P_Env_BaseSimple",
+  "scope": "One material: independent source decode, saved texture pixel equality and actual GPU emissive output; not scene exposure or game visual equivalence. No product change. R10 unchanged.",
+  "source": {
+    "mdf": [
+      {
+        "name": "lambert2_Mat__P_Env_BaseSimple",
+        "master": "Art/Library/Light/LightPostLibrary/LP_Assets/Material/Master/M_LP_Unlit.mmtr",
+        "flags": 10388,
+        "textures": {
+          "EmissiveMap": "Art/Light/Light_Assets/IBL/IBL_st001_a27_Default.tex"
+        },
+        "parameters": {
+          "Tiling_U": [
+            1.0
+          ],
+          "Tiling_V": [
+            1.0
+          ],
+          "Emissive_Intensity": [
+            1.0
+          ]
+        }
+      }
+    ],
+    "texHeader": [
+      241106027,
+      2048,
+      1024,
+      1,
+      4097,
+      95,
+      4294967295,
+      0,
+      1792
+    ],
+    "texBytes": 5960,
+    "texSha256": "0877ebc624feb59a1d8c4612c576d663321497ea6dc214d172b4d1b5f94fd687"
+  },
+  "currentPaks": {
+    "count": 32,
+    "resources": [
+      {
+        "resource": "natives/stm/art/light/light_assets/mesh/st001_a27/st001_a27_screen_00.mesh.241111606",
+        "winner": {
+          "pak": "F:\\Program Files (x86)\\Steam\\steamapps\\common\\MonsterHunterWilds\\re_chunk_000.pak",
+          "priority": 0,
+          "bytes": 624,
+          "sha256": "0d76a79ea84f6d379407db88890af1c95f24fea0b8a07b697977a4cf1ec0da22",
+          "localExists": true,
+          "localMatches": true
+        }
+      },
+      {
+        "resource": "natives/stm/art/light/light_assets/mesh/st001_a27/st001_a27_screen_00_a.mdf2.45",
+        "winner": {
+          "pak": "F:\\Program Files (x86)\\Steam\\steamapps\\common\\MonsterHunterWilds\\re_chunk_000.pak",
+          "priority": 0,
+          "bytes": 656,
+          "sha256": "9ea1e01e40347f142cc511c010afaaf2a1ec2db6f0665fdf65f24c4114f9e98e",
+          "localExists": true,
+          "localMatches": true
+        }
+      },
+      {
+        "resource": "natives/stm/art/light/light_assets/ibl/ibl_st001_a27_default.tex.241106027",
+        "winner": {
+          "pak": "F:\\Program Files (x86)\\Steam\\steamapps\\common\\MonsterHunterWilds\\re_chunk_000.pak.sub_000.pak",
+          "priority": 1,
+          "bytes": 5960,
+          "sha256": "0877ebc624feb59a1d8c4612c576d663321497ea6dc214d172b4d1b5f94fd687",
+          "localExists": true,
+          "localMatches": true
+        }
+      },
+      {
+        "resource": "natives/stm/streaming/art/light/light_assets/ibl/ibl_st001_a27_default.tex.241106027",
+        "winner": null
+      },
+      {
+        "resource": "natives/stm/art/library/light/lightpostlibrary/lp_assets/material/master/m_lp_unlit.mmtr.240906211",
+        "winner": {
+          "pak": "F:\\Program Files (x86)\\Steam\\steamapps\\common\\MonsterHunterWilds\\re_chunk_000.pak.patch_015.pak",
+          "priority": 30,
+          "bytes": 6575865,
+          "sha256": "3077c1ea24c0733999f33f618b89cf1d48f5f64c01a9dd1abdf52d257229ed58",
+          "localExists": true,
+          "localMatches": false
+        }
+      }
+    ]
+  },
+  "independentPixels": {
+    "dimensions": [
+      2048,
+      1024
+    ],
+    "blocksSha256": "9ee3f740c223b47f0b7495eebb90104c79c3e66d5d296b62014284b65a0beb8b",
+    "halfRgbaSha256": "534c3b84704a274257a95b37fe034177f3273431e2dd22f5598aa7bd39026955",
+    "rgbMin": [
+      0.003955841064453125,
+      0.003955841064453125,
+      0.003955841064453125
+    ],
+    "rgbMax": [
+      0.003955841064453125,
+      0.003955841064453125,
+      0.003955841064453125
+    ],
+    "nonzeroRGBPixels": 2097152,
+    "pixels": 2097152,
+    "uniqueRgb": 1,
+    "finite": true
+  },
+  "currentPixelShader": {
+    "path": "work\\mmtr-mhw-screen-current\\123541.dxbc",
+    "sha256": "6b2acd1fdef567d7abf465ef8e345ee6c9ca7fb62086447d6c5daaeab88507f5",
+    "offset": 1193281,
+    "entry": "PS_GBuffer",
+    "rgbSampleLines": [
+      498,
+      501
+    ],
+    "intensityMultiplyLines": [
+      502,
+      505
+    ],
+    "materialParameterOffsets": {
+      "Tiling_U": 0,
+      "Tiling_V": 4,
+      "Emissive_Intensity": 8
+    },
+    "globalExposureAndGbufferEncodingLines": [
+      527,
+      560
+    ]
+  },
+  "native": {
+    "pid": 118924,
+    "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial07/Materials/MI_lambert2_Mat__P_Env_BaseSimple.MI_lambert2_Mat__P_Env_BaseSimple",
+    "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial07/Materials/T_ibl_st001_a27_default.T_ibl_st001_a27_default",
+    "srgb": false,
+    "compression": "<TextureCompressionSettings.TC_HDR: 6>",
+    "sourceExport": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\mhw-screen-native-probe-complete\\saved-source.exr",
+    "effective": {
+      "switches": {
+        "UseEmissiveMap": true,
+        "UseEmissionOnly": true,
+        "UseUV1": false
+      },
+      "scalars": {
+        "EmissiveStrength": 1.0
+      },
+      "vectors": {
+        "EmissiveColor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "UVTilingOffset": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "gpu": {
+      "method": "DrawMaterialToRenderTarget (emissive) with float16 render target; raw readback bNormalize=false; no scene exposure/tonemap",
+      "size": [
+        64,
+        64
+      ],
+      "min": [
+        0.003955841064453125,
+        0.003955841064453125,
+        0.003955841064453125,
+        0.0
+      ],
+      "max": [
+        0.003955841064453125,
+        0.003955841064453125,
+        0.003955841064453125,
+        0.0
+      ],
+      "unique": 1
+    },
+    "scope": "Saved texture source export and actual material GPU emission; no asset changes; not scene/game exposure equivalence"
+  },
+  "savedSourceReadback": {
+    "reader": "OpenEXR 3.5.2",
+    "sourceExport": "work\\mhw-screen-native-probe-complete\\saved-source.exr",
+    "sha256": "46255ab5b3b30e95510d5c8839417afb7f52a858e5aba61f10db7cbe5c9c41f8",
+    "shape": [
+      1024,
+      2048,
+      3
+    ],
+    "dtype": "float16",
+    "rgbMin": [
+      0.003955841064453125,
+      0.003955841064453125,
+      0.003955841064453125
+    ],
+    "rgbMax": [
+      0.003955841064453125,
+      0.003955841064453125,
+      0.003955841064453125
+    ],
+    "independentSourceRgb": 0.003955841064453125,
+    "all2097152PixelsEqualIndependentSource": true
+  },
+  "checks": {
+    "savedTexturePixelsCompared": 2097152,
+    "savedTextureAllEqualIndependentSource": true,
+    "gpuPixelsCompared": 4096,
+    "gpuAllEqualIndependentSource": true,
+    "effectiveParametersMatchSource": true,
+    "failedNumericChecks": 0,
+    "sceneExposureTested": false,
+    "gameVisualEquivalenceTested": false
+  },
+  "artifacts": [
+    {
+      "path": "work/mhw-screen-native-probe-complete/native.json",
+      "sha256": "c610746a35e1124300bbf52bd8068420c53a7564fc71c8f3e66f2e32f33e98a5"
+    },
+    {
+      "path": "work/mhw-screen-native-probe-complete/source-readback.json",
+      "sha256": "eb5f5462bfa6a3954a1cf8503ebddc81f9678e6d515acec995c4758f663ca686"
+    },
+    {
+      "path": "work/mhw-screen-ibl-pixels.json",
+      "sha256": "089a17cb378e3cf502b8a9c1306e4ca8dae29146fea0fbcb2a277680437c25d6"
+    },
+    {
+      "path": "work/mhw-screen-pak-audit.json",
+      "sha256": "ff31f8c8468ab8f98a3707d73568fd9ceba882a676afa2d6b6b118e5fc7bd3f6"
+    },
+    {
+      "path": "work/mhw-screen-geometry.json",
+      "sha256": "57181d7ab1e18b6e647842e3a25a22da07164d4aae870a2a627a087288a4f011"
+    }
+  ]
+}
