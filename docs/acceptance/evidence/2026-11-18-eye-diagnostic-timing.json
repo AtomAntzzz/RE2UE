@@ -1,0 +1,426 @@
+{
+  "scope": "Correction of transient same-call material isolation inference; no change to saved/reloaded production baseline, source-formula, import, reload or RHI evidence.",
+  "invalidMethod": "SetMaterial and CaptureScene in one remote Python invocation may capture the previous render proxy.",
+  "validMethod": "Apply overrides in begin(), return to Editor, then capture in a later remote call using finish(); restore transient overrides afterward.",
+  "productionVisualAccepted": false,
+  "captures": [
+    {
+      "image": "2026-11-18-eye-diagnostic-white.png",
+      "sha256": "ef16f0ed7f4132719e0aa82e1c4e7d377365efa6bf8c2da7460e4115a5de97df",
+      "cameraLocation": [
+        454.68285466008206,
+        2815.191843828337,
+        272.31714533991783
+      ],
+      "cameraRotation": {
+        "pitch": -18.280994156924976,
+        "yaw": -70.7099537808112,
+        "roll": -1.7181537274925396e-07
+      },
+      "captureSource": "SCS_FINAL_COLOR_LDR",
+      "fixedExposureEV100": 0,
+      "sunIntensity": 3,
+      "scope": "Diagnostic only; component overrides applied in an earlier remote call before capture.",
+      "pid": 141528,
+      "model": {
+        "index": 25,
+        "game": "OnimushaWOTS",
+        "kind": "Initial29",
+        "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SK_ch001_00_10.SK_ch001_00_10",
+        "actor": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11",
+        "scale": 6.212715742469585,
+        "boundsOrigin": [
+          600.0,
+          2400.0,
+          126.99999999999989
+        ],
+        "boundsExtent": [
+          84.99581002395746,
+          78.32844947163085,
+          125.0
+        ],
+        "cameraLocation": [
+          454.68285466008206,
+          2815.191843828337,
+          272.31714533991783
+        ],
+        "cameraTarget": [
+          600.0,
+          2400.0,
+          126.99999999999989
+        ],
+        "sourceSlots": [
+          {
+            "slot": "human_eyelash_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          },
+          {
+            "slot": "ch001_00_10_teeth_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+          },
+          {
+            "slot": "human_eyeball_01_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11.SkeletalMeshComponent0.MID_M_EyeSourceUnlit_2"
+          },
+          {
+            "slot": "human_cornea_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/Diagnostics/M_HiddenSlots.M_HiddenSlots"
+          },
+          {
+            "slot": "human_eye_shadow_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/Diagnostics/M_HiddenSlots.M_HiddenSlots"
+          },
+          {
+            "slot": "human_tear_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+          },
+          {
+            "slot": "human_eyebrow_00_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+          },
+          {
+            "slot": "ch001_00_10_beard_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+          },
+          {
+            "slot": "ch001_00_10_skin_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+          },
+          {
+            "slot": "human_eyelash_Mat__REPart_250",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          }
+        ],
+        "actualBindings": [
+          {
+            "index": 0,
+            "name": "human_eyelash_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          },
+          {
+            "index": 1,
+            "name": "ch001_00_10_teeth_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+          },
+          {
+            "index": 2,
+            "name": "human_eyeball_01_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat"
+          },
+          {
+            "index": 3,
+            "name": "human_cornea_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_cornea_Mat.MI_human_cornea_Mat"
+          },
+          {
+            "index": 4,
+            "name": "human_eye_shadow_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat"
+          },
+          {
+            "index": 5,
+            "name": "human_tear_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+          },
+          {
+            "index": 6,
+            "name": "human_eyebrow_00_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+          },
+          {
+            "index": 7,
+            "name": "ch001_00_10_beard_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+          },
+          {
+            "index": 8,
+            "name": "ch001_00_10_skin_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+          }
+        ]
+      },
+      "actualBindings": [
+        {
+          "index": 0,
+          "name": "human_eyelash_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+        },
+        {
+          "index": 1,
+          "name": "ch001_00_10_teeth_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+        },
+        {
+          "index": 2,
+          "name": "human_eyeball_01_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11.SkeletalMeshComponent0.MID_M_EyeSourceUnlit_2"
+        },
+        {
+          "index": 3,
+          "name": "human_cornea_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/Diagnostics/M_HiddenSlots.M_HiddenSlots"
+        },
+        {
+          "index": 4,
+          "name": "human_eye_shadow_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/Diagnostics/M_HiddenSlots.M_HiddenSlots"
+        },
+        {
+          "index": 5,
+          "name": "human_tear_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+        },
+        {
+          "index": 6,
+          "name": "human_eyebrow_00_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+        },
+        {
+          "index": 7,
+          "name": "ch001_00_10_beard_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+        },
+        {
+          "index": 8,
+          "name": "ch001_00_10_skin_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+        },
+        {
+          "index": 9,
+          "name": "human_eyelash_Mat__REPart_250",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+        }
+      ],
+      "temporaryFill": [
+        {
+          "intensity": 5.0,
+          "rotation": {
+            "pitch": -18.280994156924947,
+            "yaw": -70.70995378081126,
+            "roll": -1.7181535693036085e-07
+          },
+          "castShadows": false
+        },
+        {
+          "intensity": 2.0,
+          "rotation": {
+            "pitch": -60.81627721354134,
+            "yaw": -143.32505846935868,
+            "roll": -9.693142604705086e-07
+          },
+          "castShadows": false
+        }
+      ],
+      "temporaryLightsRemoved": true
+    },
+    {
+      "image": "2026-11-18-eye-diagnostic-source.png",
+      "sha256": "bb3efb9402c3b591acc4604d348395c5f2a0d0110075761c772a33226e301f07",
+      "cameraLocation": [
+        454.68285466008206,
+        2815.191843828337,
+        272.31714533991783
+      ],
+      "cameraRotation": {
+        "pitch": -18.280994156924976,
+        "yaw": -70.7099537808112,
+        "roll": -1.7181537274925396e-07
+      },
+      "captureSource": "SCS_FINAL_COLOR_LDR",
+      "fixedExposureEV100": 0,
+      "sunIntensity": 3,
+      "scope": "Diagnostic only; component overrides applied in an earlier remote call before capture.",
+      "pid": 141528,
+      "model": {
+        "index": 25,
+        "game": "OnimushaWOTS",
+        "kind": "Initial29",
+        "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SK_ch001_00_10.SK_ch001_00_10",
+        "actor": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11",
+        "scale": 6.212715742469585,
+        "boundsOrigin": [
+          600.0,
+          2400.0,
+          126.99999999999989
+        ],
+        "boundsExtent": [
+          84.99581002395746,
+          78.32844947163085,
+          125.0
+        ],
+        "cameraLocation": [
+          454.68285466008206,
+          2815.191843828337,
+          272.31714533991783
+        ],
+        "cameraTarget": [
+          600.0,
+          2400.0,
+          126.99999999999989
+        ],
+        "sourceSlots": [
+          {
+            "slot": "human_eyelash_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          },
+          {
+            "slot": "ch001_00_10_teeth_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+          },
+          {
+            "slot": "human_eyeball_01_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11.SkeletalMeshComponent0.MID_M_EyeSourceUnlit_3"
+          },
+          {
+            "slot": "human_cornea_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/Diagnostics/M_HiddenSlots.M_HiddenSlots"
+          },
+          {
+            "slot": "human_eye_shadow_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/Diagnostics/M_HiddenSlots.M_HiddenSlots"
+          },
+          {
+            "slot": "human_tear_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+          },
+          {
+            "slot": "human_eyebrow_00_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+          },
+          {
+            "slot": "ch001_00_10_beard_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+          },
+          {
+            "slot": "ch001_00_10_skin_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+          },
+          {
+            "slot": "human_eyelash_Mat__REPart_250",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          }
+        ],
+        "actualBindings": [
+          {
+            "index": 0,
+            "name": "human_eyelash_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          },
+          {
+            "index": 1,
+            "name": "ch001_00_10_teeth_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+          },
+          {
+            "index": 2,
+            "name": "human_eyeball_01_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat"
+          },
+          {
+            "index": 3,
+            "name": "human_cornea_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_cornea_Mat.MI_human_cornea_Mat"
+          },
+          {
+            "index": 4,
+            "name": "human_eye_shadow_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat"
+          },
+          {
+            "index": 5,
+            "name": "human_tear_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+          },
+          {
+            "index": 6,
+            "name": "human_eyebrow_00_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+          },
+          {
+            "index": 7,
+            "name": "ch001_00_10_beard_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+          },
+          {
+            "index": 8,
+            "name": "ch001_00_10_skin_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+          }
+        ]
+      },
+      "actualBindings": [
+        {
+          "index": 0,
+          "name": "human_eyelash_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+        },
+        {
+          "index": 1,
+          "name": "ch001_00_10_teeth_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+        },
+        {
+          "index": 2,
+          "name": "human_eyeball_01_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11.SkeletalMeshComponent0.MID_M_EyeSourceUnlit_3"
+        },
+        {
+          "index": 3,
+          "name": "human_cornea_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/Diagnostics/M_HiddenSlots.M_HiddenSlots"
+        },
+        {
+          "index": 4,
+          "name": "human_eye_shadow_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/Diagnostics/M_HiddenSlots.M_HiddenSlots"
+        },
+        {
+          "index": 5,
+          "name": "human_tear_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+        },
+        {
+          "index": 6,
+          "name": "human_eyebrow_00_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+        },
+        {
+          "index": 7,
+          "name": "ch001_00_10_beard_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+        },
+        {
+          "index": 8,
+          "name": "ch001_00_10_skin_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+        },
+        {
+          "index": 9,
+          "name": "human_eyelash_Mat__REPart_250",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+        }
+      ],
+      "temporaryFill": [
+        {
+          "intensity": 5.0,
+          "rotation": {
+            "pitch": -18.280994156924947,
+            "yaw": -70.70995378081126,
+            "roll": -1.7181535693036085e-07
+          },
+          "castShadows": false
+        },
+        {
+          "intensity": 2.0,
+          "rotation": {
+            "pitch": -60.81627721354134,
+            "yaw": -143.32505846935868,
+            "roll": -9.693142604705086e-07
+          },
+          "castShadows": false
+        }
+      ],
+      "temporaryLightsRemoved": true
+    }
+  ]
+}

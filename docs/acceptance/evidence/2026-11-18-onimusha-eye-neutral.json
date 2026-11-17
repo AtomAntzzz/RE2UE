@@ -4095,5 +4095,6 @@
     }
   ],
   "history": "First native run 5 passed / 1 failed: exact Master without UseEyeRefraction did not select Eye family. Fixed classification to use exact Master; final 6 passed. First authoring incorrectly treated secondary coordinates as UV1; VS-to-PS investigation corrected them to COLOR.rg before acceptance. Earlier snapshots are not final evidence.",
-  "limits": "Neutral/static source input mapping only. Awakening textures, view-dependent refraction, caustics, source scattering/light response and runtime VFX are not reconstructed. Real source awakening blend is zero. Black whole-eye appearance persists even at forced LOD0 and with diagnostic hiding of cornea/shadow. Diagnostic hiding is not a delivered fix."
+  "limits": "Neutral/static source input mapping only. Awakening textures, view-dependent refraction, caustics, source scattering/light response and runtime VFX are not reconstructed. Real source awakening blend is zero. Black whole-eye appearance persists in saved/reloaded baseline and forced LOD0 captures. The same-call cornea/shadow hiding inference is withdrawn: component overrides had not necessarily reached the render proxy before capture. A separate-call white Unlit diagnostic renders white eyeballs. This does not validate the production eye/cornea shading.",
+  "diagnosticTimingCorrection": "2026-11-18-eye-diagnostic-timing.json"
 }
