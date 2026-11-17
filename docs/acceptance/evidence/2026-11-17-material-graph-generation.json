@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-17",
+  "scope": "Complete generator run after Power input short-name fix; immediate graph compile state only, not actual MR shader completion",
+  "logSha256": "D61EF9EFA1ACC8B3ECB0EA7B39AC9840F8B5A3CBD4B572738D941358FA57B711",
+  "materials": [
+    {
+      "family": "Surface",
+      "asset": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+      "nodes": 107,
+      "hasErrors": false,
+      "success": true
+    },
+    {
+      "family": "Layered",
+      "asset": "/RE2UE/Materials/M_DD2SurfaceV3_Layered.M_DD2SurfaceV3_Layered",
+      "nodes": 458,
+      "hasErrors": false,
+      "success": true
+    },
+    {
+      "family": "Foliage",
+      "asset": "/RE2UE/Materials/M_DD2SurfaceV3_Foliage.M_DD2SurfaceV3_Foliage",
+      "nodes": 79,
+      "hasErrors": false,
+      "success": true
+    },
+    {
+      "family": "Skin",
+      "asset": "/RE2UE/Materials/M_DD2SurfaceV3_Skin.M_DD2SurfaceV3_Skin",
+      "nodes": 109,
+      "hasErrors": false,
+      "success": true
+    },
+    {
+      "family": "Hair",
+      "asset": "/RE2UE/Materials/M_DD2SurfaceV3_Hair.M_DD2SurfaceV3_Hair",
+      "nodes": 72,
+      "hasErrors": false,
+      "success": true
+    },
+    {
+      "family": "Eye",
+      "asset": "/RE2UE/Materials/M_DD2SurfaceV3_Eye.M_DD2SurfaceV3_Eye",
+      "nodes": 289,
+      "hasErrors": false,
+      "success": true
+    },
+    {
+      "family": "Water",
+      "asset": "/RE2UE/Materials/M_DD2SurfaceV3_Water.M_DD2SurfaceV3_Water",
+      "nodes": 85,
+      "hasErrors": false,
+      "success": true
+    },
+    {
+      "family": "Decal",
+      "asset": "/RE2UE/Materials/M_DD2SurfaceV3_Decal.M_DD2SurfaceV3_Decal",
+      "nodes": 70,
+      "hasErrors": false,
+      "success": true
+    },
+    {
+      "family": "Unlit",
+      "asset": "/RE2UE/Materials/M_DD2SurfaceV3_Unlit.M_DD2SurfaceV3_Unlit",
+      "nodes": 44,
+      "hasErrors": false,
+      "success": true
+    }
+  ]
+}

@@ -56,6 +56,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	    TEXT("NormalRoughnessOcclusionMap"),
 	    TEXT("NormalRoughnessTranslucencyMap"),
 	    TEXT("NormalRoughnessTranslucentMap"),
+	    TEXT("NormalRoughnessTranlucentMap"),
 	    TEXT("NormalRoughnessAlphaMap_LM"),
 	    TEXT("NRRA_PreBaked"),
 	    TEXT("NRRA"),
@@ -63,9 +64,12 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	    TEXT("NormalMap"),
 	    TEXT("Stitch_NAM")});
 	M.MaskSlot = FirstSlot({TEXT("AlphaTranslucentOcclusionCavityMap"),
+	    TEXT("AlphaTranslucentOcclusionSSSMap"),
+	    TEXT("ATOCorASOC"),
 	    TEXT("Alpha_Translucent_Occlusion_Curvature_Map"),
 	    TEXT("AlphaCavityOcclusionTranslucentMap"),
 	    TEXT("AlphaMap"),
+	    TEXT("MSDFMap"),
 	    TEXT("EyelashMask"),
 	    TEXT("Eyebrow_AlphaMask"),
 	    TEXT("Stitch_NAM"),
@@ -73,6 +77,13 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	    TEXT("OcclusionCavitySSSDetailMap"),
 	    TEXT("OcclusionCavityNormalMaskMap")});
 	M.EmissiveSlot = FirstSlot({TEXT("EmissiveMap"), TEXT("EmissionMap")});
+	const bool bLymo = D.Textures.Contains(TEXT("LayerMaskOcclusionMap")) && D.Textures.Contains(TEXT("BaseDielectricMapBase")) && D.Textures.Contains(TEXT("NormalRoughnessCavityMapBase"));
+	const bool bLymoUniqueBase = bLymo && D.Textures.Contains(TEXT("BaseAlphaMap"));
+	if (bLymo)
+	{
+		M.BaseSlot = bLymoUniqueBase ? TEXT("BaseAlphaMap") : TEXT("BaseDielectricMapBase");
+		if (!bLymoUniqueBase) M.NormalSlot = TEXT("NormalRoughnessCavityMapBase");
+	}
 	FLinearColor Color = FLinearColor::White;
 	for (const TCHAR* Name : {TEXT("BaseColor"), TEXT("BaseColorMultiply"), TEXT("Color_Base"), TEXT("Eyebrow_Color"), TEXT("Stitch_Color")})
 	{
@@ -84,7 +95,8 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		}
 	}
 	M.Vectors.Add(TEXT("BaseColor"), Color);
-	const bool bAG = M.NormalSlot.Contains(TEXT("Alpha")) || M.NormalSlot.Contains(TEXT("Cavity")) || M.NormalSlot.Contains(TEXT("Occlusion")) || M.NormalSlot.Contains(TEXT("Translucen")) ||
+	const bool bPackedTranslucency = M.NormalSlot.Contains(TEXT("Translucen")) || M.NormalSlot == TEXT("NormalRoughnessTranlucentMap");
+	const bool bAG = M.NormalSlot.Contains(TEXT("Alpha")) || M.NormalSlot.Contains(TEXT("Cavity")) || M.NormalSlot.Contains(TEXT("Occlusion")) || bPackedTranslucency ||
 	                 M.NormalSlot.Contains(TEXT("Mask")) || M.NormalSlot.Contains(TEXT("NRRA"));
 	M.Scalars.Add(TEXT("NormalPacking"), bAG ? 1.f : 0.f);
 	M.Scalars.Add(TEXT("NormalRG"), M.NormalSlot == TEXT("Stitch_NAM") ? 1.f : 0.f);
@@ -92,8 +104,10 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	M.Scalars.Add(TEXT("UseBaseMap"), M.BaseSlot.IsEmpty() ? 0.f : 1.f);
 	const bool bPackedRoughness = !M.NormalSlot.IsEmpty() && M.NormalSlot != TEXT("NormalMap") && M.NormalSlot != TEXT("Stitch_NAM");
 	M.Scalars.Add(TEXT("UsePackedRoughness"), bPackedRoughness ? 1.f : 0.f);
-	M.Scalars.Add(TEXT("RoughnessScale"), Scalar(TEXT("Roughness"), 1));
-	M.Scalars.Add(TEXT("Roughness"), Scalar(TEXT("Roughness"), .5f));
+	const TCHAR* RoughnessParameter = D.Parameters.Contains(TEXT("Roughness")) ? TEXT("Roughness") :
+	    D.Parameters.Contains(TEXT("RoughnessParam")) ? TEXT("RoughnessParam") : TEXT("RoughnessScale");
+	M.Scalars.Add(TEXT("RoughnessScale"), Scalar(RoughnessParameter, 1));
+	M.Scalars.Add(TEXT("Roughness"), Scalar(RoughnessParameter, .5f));
 	const int32 MetalPacking = M.BaseSlot.Contains(TEXT("Dielectric")) || M.BaseSlot.Contains(TEXT("ALBD")) ? 1 : (M.BaseSlot == TEXT("BaseMetalMap") ? 2 : 0);
 	M.Scalars.Add(TEXT("MetallicFromBase"), float(MetalPacking));
 	M.Scalars.Add(TEXT("Metallic"), Scalar(TEXT("Metallic"), MetalPacking ? 1 : 0));
@@ -103,15 +117,26 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	M.bTwoSided = (D.Flags & ForcedTwoSideEnable) ? (D.Flags & TwoSideEnable) != 0 : (D.Flags & 1) != 0;
 	const bool bATOC =
 	    M.MaskSlot == TEXT("AlphaTranslucentOcclusionCavityMap") || M.MaskSlot == TEXT("AlphaCavityOcclusionTranslucentMap") || M.MaskSlot == TEXT("Alpha_Translucent_Occlusion_Curvature_Map");
-	const bool bMaskAlpha = bATOC || M.MaskSlot == TEXT("AlphaMap") || M.MaskSlot == TEXT("EyelashMask") || M.MaskSlot == TEXT("Eyebrow_AlphaMask") || M.MaskSlot == TEXT("Stitch_NAM");
 	const bool bBaseAlpha = M.BaseSlot == TEXT("BaseAlphaMap");
+	// Wilds/Pragmata ATOS uses R opacity, G transmission and B occlusion.
+	// Pragmata's observed Use_STOC variant reuses R for scattering, not opacity.
+	const bool bATOS = M.MaskSlot == TEXT("AlphaTranslucentOcclusionSSSMap") || M.MaskSlot == TEXT("ATOCorASOC");
+	const bool bMSDFOpacity = Master.Contains(TEXT("SpeedTree")) && Scalar(TEXT("UseMSDF"), 0) > .5f && (M.MaskSlot == TEXT("MSDFMap") || M.MaskSlot == TEXT("AlphaMap"));
+	const bool bMaskAlpha = bATOC || (bATOS && !bBaseAlpha && Scalar(TEXT("Use_STOC"), 0) == 0)
+	    || M.MaskSlot == TEXT("AlphaMap") || M.MaskSlot == TEXT("MSDFMap") || M.MaskSlot == TEXT("EyelashMask") || M.MaskSlot == TEXT("Eyebrow_AlphaMask") || M.MaskSlot == TEXT("Stitch_NAM");
 	const bool bPackedAlpha = M.NormalSlot.Contains(TEXT("Alpha")) || M.NormalSlot.Contains(TEXT("NRRA"));
 	const bool bIgnoreAlpha = Scalar(TEXT("Ignore_AlphaMap"), 0) > .5f;
 	M.Scalars.Add(TEXT("UseMaskOpacity"), bMaskAlpha && !bIgnoreAlpha ? 1.f : 0.f);
+	M.Scalars.Add(TEXT("UseMaskMSDF"), bMSDFOpacity && !bIgnoreAlpha ? 1.f : 0.f);
 	M.Scalars.Add(TEXT("UseBaseOpacity"), bBaseAlpha && !bMaskAlpha && !bIgnoreAlpha ? 1.f : 0.f);
 	M.Scalars.Add(TEXT("UsePackedOpacity"), bPackedAlpha && !bMaskAlpha && !bBaseAlpha && !bIgnoreAlpha ? 1.f : 0.f);
 	M.Scalars.Add(TEXT("Opacity"), Scalar(TEXT("Opacity"), 1));
-	const bool bWater = Family(TEXT("Env_DungeonWater")) || Family(TEXT("Env_River")) || Family(TEXT("Env_NRD_River")) || Family(TEXT("Env_Waterfall")) || Family(TEXT("Env_NRD_Waterfall"));
+	const bool bWildsWater = Family(TEXT("VFX_River")) && D.Textures.Contains(TEXT("FlowMap")) &&
+	    (D.Parameters.Contains(TEXT("ShallowWaterColor")) || (Family(TEXT("VFX_River_Standard")) && D.Parameters.Contains(TEXT("ColorParam"))));
+	const bool bOnimushaWater = Family(TEXT("V_Env_WaterSurface")) && D.Textures.Contains(TEXT("WhiteWaterMaskMap_RG"));
+	const bool bPragmataWater = Family(TEXT("Env_Beach_WaterSurface")) && D.Textures.Contains(TEXT("WaterWaveMap"));
+	const bool bWater = Family(TEXT("Env_DungeonWater")) || Family(TEXT("Env_River")) || Family(TEXT("Env_NRD_River")) || Family(TEXT("Env_Waterfall")) || Family(TEXT("Env_NRD_Waterfall"))
+	    || bWildsWater || bOnimushaWater || bPragmataWater;
 	M.bTranslucent = bWater;
 	if (M.bTranslucent)
 	{
@@ -119,18 +144,36 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	}
 	M.Vectors.Add(TEXT("MaskOpacityChannel"), M.MaskSlot == TEXT("Stitch_NAM") ? FLinearColor(0, 0, 0, 1) : FLinearColor(1, 0, 0, 0));
 	const bool bOcclusion = M.MaskSlot.StartsWith(TEXT("Occlusion"));
-	M.Scalars.Add(TEXT("UseMaskAO"), bATOC || bOcclusion ? 1.f : 0.f);
+	M.Scalars.Add(TEXT("UseMaskAO"), bATOC || bATOS || bOcclusion ? 1.f : 0.f);
 	M.Vectors.Add(TEXT("MaskAOChannel"), bOcclusion ? FLinearColor(1, 0, 0, 0) : FLinearColor(0, 0, 1, 0));
 	M.Scalars.Add(TEXT("UsePackedAO"), M.NormalSlot.Contains(TEXT("Occlusion")) ? 1.f : 0.f);
 	M.Scalars.Add(TEXT("UseAOUV1"), UV(D.Parameters.Contains(TEXT("OcclusionMap_UseSecondaryUV")) ? TEXT("OcclusionMap_UseSecondaryUV") : TEXT("Occlusion_UseSecondaryUV")));
+	if (Master == TEXT("Base_simple") && M.NormalSlot == TEXT("NormalRoughnessOcclusionMap"))
+	{
+		// MHW PS_GBuffer: NRRO G/A signed-square octahedral normal; B AO
+		// may use UV1 independently of the base/normal texture coordinates.
+		M.Scalars.Add(TEXT("UseSourceOctNormal"), 1);
+		M.Scalars.Add(TEXT("UseAOUV1"), UV(TEXT("UseAOSecondaryUV")));
+	}
 
 	// Subsurface and foliage are native approximations, not a claim of RE shader equivalence.
 	// TreeAlphaTest also occurs on peeling bark. SpeedTree alone is not a leaf classification.
-	const bool bFoliage = Family(TEXT("Env_SwingGrass")) || Family(TEXT("Env_Grass")) || Family(TEXT("Env_GrassAlphaTest")) || Family(TEXT("Env_GrassWheet")) ||
-	    Family(TEXT("Env_Foliage")) || Family(TEXT("Env_SpeedTree_Leaf"));
-	const bool bSkin = Family(TEXT("Character_Skin")) || Family(TEXT("Event_Character_Skin"));
-	const bool bHair = Family(TEXT("Character_Hair")) || Family(TEXT("Character_HairCap")) || Family(TEXT("Event_Character_Hair")) || Family(TEXT("Event_Character_HairCap"));
-	const bool bEye = Family(TEXT("Character_Eye")) || Family(TEXT("Character_Enemy_Eye")) || Family(TEXT("Event_Character_Eye"));
+	const bool bWildsFoliage = Master.StartsWith(TEXT("Base_")) && Master.Contains(TEXT("SpeedTree")) && M.NormalSlot == TEXT("NormalRoughnessTranlucentMap");
+	const bool bOnimushaFoliage = Master.StartsWith(TEXT("V_Env_")) && Master.Contains(TEXT("SpeedTree")) && M.NormalSlot == TEXT("NormalRoughnessTranslucentMap");
+	const bool bPragmataFoliage = Family(TEXT("Env_SpeedTree_AlphaTest")) && M.NormalSlot == TEXT("NormalRoughnessTranslucencyMap");
+	const bool bFoliage = bWildsFoliage || bOnimushaFoliage || bPragmataFoliage || Family(TEXT("Env_SwingGrass")) || Family(TEXT("Env_Grass")) || Family(TEXT("Env_GrassAlphaTest")) || Family(TEXT("Env_GrassWheet")) ||
+	    Family(TEXT("Env_Foliage")) || Family(TEXT("Env_SpeedTree_Leaf")) ||
+	    (Family(TEXT("V_Env_SpeedTree_Leaf")) && D.Textures.Contains(TEXT("NormalRoughnessTranslucentMap")));
+	const bool bWildsSkin = bATOS && Scalar(TEXT("SSSProfile"), -1) == 1 && D.Parameters.Contains(TEXT("SSSParam"));
+	const bool bOnimushaSkin = Master.StartsWith(TEXT("V_Chara_")) && Master.Contains(TEXT("_Skin")) &&
+	    D.Textures.Contains(TEXT("SSSTranslucentCavityDetailMaskMap")) && D.Parameters.Contains(TEXT("SSSScale"));
+	const bool bSkin = Family(TEXT("Character_Skin")) || Family(TEXT("Event_Character_Skin")) || bWildsSkin || bOnimushaSkin;
+	const bool bObservedHair = (Master.StartsWith(TEXT("Base_")) || Master.StartsWith(TEXT("V_Chara_"))) && Master.Contains(TEXT("Hair")) && D.Textures.Contains(TEXT("HairFlowMap"));
+	const bool bHair = Family(TEXT("Character_Hair")) || Family(TEXT("Character_HairCap")) || Family(TEXT("Event_Character_Hair")) || Family(TEXT("Event_Character_HairCap")) || bObservedHair;
+	const bool bObservedEye = (Family(TEXT("Base_eye")) && D.Textures.Contains(TEXT("NormalRoughnessOcclusionMap"))) ||
+	    (Master.StartsWith(TEXT("V_Chara_")) && Master.Contains(TEXT("Eye")) && D.Parameters.Contains(TEXT("UseEyeRefraction")) && D.Textures.Contains(TEXT("BaseDielectricMap")));
+	const bool bPragmataEye = Master == TEXT("EyeballShader_Master") && D.Textures.Contains(TEXT("IrisBaseMap")) && D.Textures.Contains(TEXT("ScleraMap")) && D.Parameters.Contains(TEXT("IrisRadius"));
+	const bool bEye = bPragmataEye || Family(TEXT("Character_Eye")) || Family(TEXT("Character_Enemy_Eye")) || Family(TEXT("Event_Character_Eye")) || bObservedEye;
 	if (bFoliage)
 	{
 		M.Parent = TEXT("M_DD2SurfaceV3_Foliage");
@@ -143,18 +186,32 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	else if (bHair) M.Parent = TEXT("M_DD2SurfaceV3_Hair");
 	else if (bEye) M.Parent = TEXT("M_DD2SurfaceV3_Eye");
 	else if (bWater) M.Parent = TEXT("M_DD2SurfaceV3_Water");
-	else if (Family(TEXT("Env_Decal")) || Family(TEXT("Env_VolumeDecal")) || Family(TEXT("Character_Decal")))
+	else if (Family(TEXT("Env_Decal")) || Family(TEXT("Env_VolumeDecal")) || Family(TEXT("Character_Decal")) ||
+	    Family(TEXT("V_Env_Decal")) || Family(TEXT("V_Env_VolumeDecal")) || Family(TEXT("VolumeDecal_Base")) || Family(TEXT("Decal_BaseAlpha")))
 	{
 		M.Parent = TEXT("M_DD2SurfaceV3_Decal");
 		M.bTranslucent = true;
 		M.bMasked = false;
 	}
-	else if (Master.StartsWith(TEXT("VFX_")) || D.Master.StartsWith(TEXT("VFX/"))) M.Parent = TEXT("M_DD2SurfaceV3_Unlit");
+	else if (Master.StartsWith(TEXT("VFX_")) || D.Master.StartsWith(TEXT("VFX/")) ||
+	    ((Master == TEXT("M_LP_Unlit") || Master == TEXT("M_LP_Emissive")) && D.Textures.Contains(TEXT("EmissiveMap")))) M.Parent = TEXT("M_DD2SurfaceV3_Unlit");
 	const float SSS = Scalar(TEXT("SSS_BlendRate"), Scalar(TEXT("SSSBlendRate"), Scalar(TEXT("Translucency"), 0)));
 	M.Scalars.Add(TEXT("SubsurfaceStrength"), bSkin ? SSS * Scalar(TEXT("Translucency"), 0) : (bFoliage ? SSS : 0));
-	M.Scalars.Add(TEXT("UseMaskTranslucency"), bATOC && (bFoliage || bSkin) ? 1.f : 0.f);
+	if (bWildsSkin) M.Scalars.Add(TEXT("SubsurfaceStrength"), Scalar(TEXT("SSSParam"), 0));
+	if (bOnimushaSkin) M.Scalars.Add(TEXT("SubsurfaceStrength"), Scalar(TEXT("SSSScale"), 0));
+	if (bFoliage && D.Parameters.Contains(TEXT("TranslucentScale")))
+		M.Scalars.Add(TEXT("SubsurfaceStrength"), Scalar(TEXT("TranslucentScale"), 0));
+	M.Scalars.Add(TEXT("UseMaskTranslucency"), (bATOC || bATOS) && (bFoliage || bSkin) ? 1.f : 0.f);
 	M.Vectors.Add(TEXT("MaskTranslucencyChannel"), M.MaskSlot == TEXT("AlphaCavityOcclusionTranslucentMap") ? FLinearColor(0, 0, 0, 1) : FLinearColor(0, 1, 0, 0));
-	M.Scalars.Add(TEXT("UsePackedTranslucency"), M.NormalSlot.Contains(TEXT("Translucen")) && bFoliage ? 1.f : 0.f);
+	if (bWildsSkin) M.Vectors.Add(TEXT("MaskTranslucencyChannel"), FLinearColor(0, 0, 0, 1));
+	M.Scalars.Add(TEXT("UsePackedTranslucency"), bPackedTranslucency && bFoliage ? 1.f : 0.f);
+	if (bWildsFoliage) M.Scalars.Add(TEXT("SubsurfaceStrength"), Scalar(TEXT("TranslucentParam"), 0));
+	if (bPragmataFoliage)
+	{
+		M.Scalars.Add(TEXT("SubsurfaceStrength"), Scalar(TEXT("TLS_Intensity"), 0));
+		M.Scalars.Add(TEXT("RoughnessScale"), Scalar(TEXT("Roughness_Multiply"), 1));
+		M.Vectors.Add(TEXT("BaseColor"), Vector(TEXT("Basecolor_Multiply"), FLinearColor::White));
+	}
 	for (const TCHAR* Name : {TEXT("SSS_Color"), TEXT("SSSColor"), TEXT("SubsurfaceColor")})
 	{
 		if (const auto* V = D.Parameters.Find(Name); V && V->Num() == 4)
@@ -196,10 +253,71 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 			break;
 		}
 	}
-	const float Emissive = Scalar(TEXT("Emissive_Enable"), 1) * Scalar(TEXT("Emissive_Overall_Rate"), 1) * Scalar(TEXT("Emissive_Intensity"), Scalar(TEXT("Emission_Rate"), 0));
+	const float Emissive = Scalar(TEXT("Emissive_Enable"), 1) * Scalar(TEXT("Emissive_Overall_Rate"), 1) * Scalar(TEXT("Emissive_Intensity"), Scalar(TEXT("EmissiveIntensity"), Scalar(TEXT("Emission_Rate"), 0)));
 	M.Scalars.Add(TEXT("EmissiveStrength"), M.Vectors.Contains(TEXT("EmissiveColor")) || !M.EmissiveSlot.IsEmpty() ? Emissive : 0);
 	M.Scalars.Add(TEXT("UseEmissiveMap"), !M.EmissiveSlot.IsEmpty() && Emissive > 0 ? 1.f : 0.f);
+	if ((Master == TEXT("VFX_Default_Simple") || Master == TEXT("M_LP_Emissive") || Master == TEXT("M_LP_Unlit")) && M.EmissiveSlot == TEXT("EmissiveMap"))
+	{
+		// Both games' PS_GBuffer multiply EmissiveMap.rgb by EmissiveIntensity;
+		// the diffuse GBuffer output is zero, so no constant white base is added.
+		M.Scalars.Add(TEXT("UseEmissionOnly"), 1);
+		M.bConstantColor = true;
+		if (Master == TEXT("M_LP_Emissive")) M.Vectors.Add(TEXT("UVTilingOffset"), Vector(TEXT("TilingUV"), FLinearColor(1, 1, 0, 0)));
+		if (Master == TEXT("M_LP_Unlit")) M.Vectors.Add(TEXT("UVTilingOffset"), FLinearColor(Scalar(TEXT("Tiling_U"), 1), Scalar(TEXT("Tiling_V"), 1), 0, 0));
+	}
 
+
+	// Source PS_GBuffer profiles: RGBA detail masks, ALBD color/dielectric,
+	// NRRH red roughness / blue height / signed-square octahedral G+A normal.
+	const bool bWildsDetail = Master == TEXT("Base_Detail") && D.Parameters.Contains(TEXT("UseDetail"));
+	const bool bOnimushaDetail = Master == TEXT("V_Env_Base_Detail2Layer") || Master == TEXT("V_Env_GB_Detail3Layer");
+	if ((bWildsDetail || bOnimushaDetail) && D.Textures.Contains(TEXT("DetailMaskMap")) && M.Parent == TEXT("M_DD2SurfaceV3"))
+	{
+		bool bAnyDetail = false;
+		for (const TCHAR* Channel : {TEXT("R"), TEXT("G"), TEXT("B"), TEXT("A")})
+		{
+			const FString C(Channel), Prefix = TEXT("SourceDetail") + C;
+			const FString Base = TEXT("Detail_ALBD_") + C, Packed = TEXT("Detail_NRRH_") + C;
+			const FString Use = bWildsDetail ? TEXT("Use_") + C : TEXT("Use_Detail_") + C;
+			if (Scalar(*Use, 0) <= 0 || (bWildsDetail && Scalar(TEXT("UseDetail"), 0) <= 0) || !D.Textures.Contains(Base) || !D.Textures.Contains(Packed)) continue;
+			bAnyDetail = true;
+			M.Scalars.Add(FName(*(TEXT("Use") + Prefix)), 1);
+			M.ExtraTextureSlots.Add(FName(*(Prefix + TEXT("BaseMap"))), Base);
+			M.ExtraTextureSlots.Add(FName(*(Prefix + TEXT("PackedMap"))), Packed);
+			M.ExtraSRGBTextures.Add(FName(*(Prefix + TEXT("BaseMap"))));
+			const FString Source = TEXT("Detail_") + C + TEXT("_");
+			M.Vectors.Add(FName(*(Prefix + TEXT("Color"))), Vector(*(bWildsDetail ? TEXT("Detail_Color_") + C : Source + TEXT("Color")), FLinearColor(.5f, .5f, .5f, 1)));
+			auto Add = [&](const TCHAR* Target, const FString& Name, float Default)
+			{ M.Scalars.Add(FName(*(Prefix + Target)), Scalar(*Name, Default)); };
+			Add(TEXT("Roughness"), bWildsDetail ? TEXT("Detail_Roughness_") + C : Source + TEXT("Roughness_BlendRate"), .5f);
+			Add(TEXT("RoughnessBlend"), bWildsDetail ? TEXT("Detail_Roughness_Blend_") + C : Source + TEXT("Roughness_Overwrite"), 1);
+			Add(TEXT("Metallic"), bWildsDetail ? TEXT("Detail_Metal_") + C : Source + TEXT("Metal_BlendRate"), .5f);
+			Add(TEXT("NormalStrength"), bWildsDetail ? TEXT("DetailNormal_") + C : Source + TEXT("Normal_BlendRate"), .5f);
+			Add(TEXT("HeightThreshold"), bWildsDetail ? TEXT("DetailAlphaRef_") + C : Source + TEXT("BlendThreshold"), 1);
+			Add(TEXT("HeightWidth"), bWildsDetail ? TEXT("DetailAlphaWidth_") + C : Source + TEXT("BlendControl"), 0);
+			M.Scalars.Add(FName(*(Prefix + TEXT("UseHeight"))), bWildsDetail ? (Scalar(*(TEXT("UseOpacity_") + C), 0) > 0 ? 1.f : 0.f) : 1.f);
+			M.Scalars.Add(FName(*(Prefix + TEXT("Flip"))), Scalar(*(bWildsDetail ? TEXT("UseFlip_") + C : Source + TEXT("UseFlip")), 0) > 0 ? 1.f : 0.f);
+			M.Scalars.Add(FName(*(Prefix + TEXT("NormalYSign"))), bWildsDetail && Scalar(*(TEXT("DetailNormal_Format_") + C), 0) > 0 ? -1.f : 1.f);
+			const float Tile = Scalar(*(bWildsDetail ? TEXT("DetailTile_") + C : Source + TEXT("Tiling")), 1);
+			FLinearColor Transform(1, 1, 0, 0);
+			if (bWildsDetail && Scalar(*(TEXT("UseUV_ScaleOffset_") + C), 0) > 0) Transform = Vector(*(TEXT("UV_ScaleOffset_") + C), Transform);
+			Transform.R *= Tile; Transform.G *= Tile;
+			if (bOnimushaDetail) { Transform.B = .5f - .5f * Tile; Transform.A = .5f - .5f * Tile; }
+			M.Vectors.Add(FName(*(Prefix + TEXT("UVTilingOffset"))), Transform);
+		}
+		if (bAnyDetail)
+		{
+			M.Parent = TEXT("M_DD2SurfaceV3_Layered");
+			M.ExtraTextureSlots.Add(TEXT("SourceDetailMaskMap"), TEXT("DetailMaskMap"));
+			M.Scalars.Add(TEXT("UseSourceDetail"), 1);
+			M.Scalars.Add(TEXT("UseSourceDetailUV1"), bOnimushaDetail ? UV(TEXT("Use_DetailUVChange")) : 0);
+			M.Scalars.Add(TEXT("UseSourceDetailMaskUV1"), bOnimushaDetail ? UV(TEXT("Use_DetailUVChange")) : UV(TEXT("Use_SecodaryUV_DetailMask")));
+			M.Vectors.Add(TEXT("SourceDetailMaskUVTilingOffset"), bOnimushaDetail ? FLinearColor(Scalar(TEXT("DetailMask_Tiling_x"), 1), Scalar(TEXT("DetailMask_Tiling_y"), 1), 0, 0) : FLinearColor(1, 1, 0, 0));
+			M.Scalars.Add(TEXT("SourceDetailModulate"), bWildsDetail ? Scalar(TEXT("ModulateColor"), 0) : Scalar(TEXT("Detail_All_ColorOverlay"), 0));
+			if (bWildsDetail) M.Scalars.Add(TEXT("UseSourceOctNormal"), 1);
+			M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "SourceDetailStaticApproximation", "Source detail uses RGBA masks, ALBD color and dielectric, NRRH height/roughness and signed-square octahedral normals. UE reoriented normal blending and static modulation approximate the source composition; previous-layer height, per-layer overlay, ground blending and runtime wetness are not reproduced.").ToString());
+		}
+	}
 	const bool bLayered = M.Parent == TEXT("M_DD2SurfaceV3") && D.Textures.Contains(TEXT("BaseDielectricMap")) &&
 	    D.Textures.Contains(TEXT("BaseDielectricMap1")) && D.Textures.Contains(TEXT("NormalRoughnessAlphaMap1")) &&
 	    (Family(TEXT("Env_Layer")) || Family(TEXT("Env_LayerMask")));
@@ -230,11 +348,61 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		M.Vectors.Add(TEXT("LayerMaskUVTilingOffset"), FLinearColor(1, 1, 0, 0));
 		M.Vectors.Add(TEXT("LayerBaseColor"), Vector(TEXT("BaseColor1"), FLinearColor::White));
 		M.Scalars.Add(TEXT("LayerRoughness"), Scalar(TEXT("Roughness1"), 1));
+		M.Scalars.Add(TEXT("LayerMetallic"), Scalar(TEXT("Metallic"), 1));
 		M.Scalars.Add(TEXT("LayerBlend"), 1);
 		if (Scalar(TEXT("LayerMask_HeightBlend1"), 0) != 0)
 		{
 			M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "SourceHeightBlendNotReproduced", "LayerMask_HeightBlend1 is active. V3 blends the two surfaces with LDOA/vertex red; source height blending is not reproduced.").ToString());
 		}
+	}
+	if (M.Parent == TEXT("M_DD2SurfaceV3") && bLymo)
+	{
+		M.Parent = TEXT("M_DD2SurfaceV3_Layered");
+		M.ExtraTextureSlots.Add(TEXT("LayerMaskMap"), TEXT("LayerMaskOcclusionMap"));
+		M.Scalars.Add(TEXT("UseLayerMaskUV1"), UV(TEXT("LayerMask_Use_SecondaryUV")));
+		M.Scalars.Add(TEXT("UseLayerMaskOcclusion"), 1);
+		M.Scalars.Add(TEXT("UseLayerVertexColor"), 0);
+		M.Scalars.Add(TEXT("LayerBlend"), 1);
+		M.Vectors.Add(TEXT("LayerMaskUVTilingOffset"), FLinearColor(1, 1, 0, 0));
+		// Without a unique surface, the foundation is the opaque base, not a blue-mask blend over white.
+		const float BaseUV = UV(bLymoUniqueBase ? TEXT("LayerMask_Use_SecondaryUV") : TEXT("BaseLayer_Use_SecondaryUV"));
+		M.Scalars.Add(TEXT("UseUV1"), BaseUV);
+		M.Scalars.Add(TEXT("UseBaseUV1"), BaseUV);
+		const FLinearColor BaseTransform = bLymoUniqueBase ? FLinearColor(1, 1, 0, 0) : Tiling;
+		M.Vectors.Add(TEXT("UVTilingOffset"), BaseTransform);
+		M.Vectors.Add(TEXT("BaseUVTilingOffset"), BaseTransform);
+		M.Scalars.Add(TEXT("UseLayerFoundation"), bLymoUniqueBase ? 1.f : 0.f);
+		if (bLymoUniqueBase)
+		{
+			M.ExtraTextureSlots.Add(TEXT("LayerFoundationBaseMap"), TEXT("BaseDielectricMapBase"));
+			M.ExtraSRGBTextures.Add(TEXT("LayerFoundationBaseMap"));
+			M.ExtraTextureSlots.Add(TEXT("LayerFoundationPackedMap"), TEXT("NormalRoughnessCavityMapBase"));
+			M.Scalars.Add(TEXT("UseLayerFoundationUV1"), UV(TEXT("BaseLayer_Use_SecondaryUV")));
+			M.Vectors.Add(TEXT("LayerFoundationUVTilingOffset"), Tiling);
+			M.Vectors.Add(TEXT("LayerFoundationBaseColor"), Color);
+			M.Scalars.Add(TEXT("LayerFoundationRoughness"), Scalar(TEXT("Roughness"), 1));
+		}
+		M.Scalars.Add(TEXT("LayerMetallic"), 1);
+		for (int32 Layer = 1; Layer <= 2; ++Layer)
+		{
+			const FString Suffix = FString::FromInt(Layer);
+			const FString Prefix = Layer == 1 ? TEXT("Layer") : TEXT("Layer2");
+			const FString Base = TEXT("BaseDielectricMap") + Suffix, Packed = TEXT("NormalRoughnessCavityMap") + Suffix;
+			const bool bPresent = D.Textures.Contains(Base) && D.Textures.Contains(Packed);
+			M.Scalars.Add(FName(*(TEXT("Use") + Prefix)), bPresent ? 1.f : 0.f);
+			if (!bPresent) continue;
+			M.ExtraTextureSlots.Add(FName(*(Prefix + TEXT("BaseMap"))), Base);
+			M.ExtraSRGBTextures.Add(FName(*(Prefix + TEXT("BaseMap"))));
+			M.ExtraTextureSlots.Add(FName(*(Prefix + TEXT("PackedMap"))), Packed);
+			M.Scalars.Add(FName(*(TEXT("Use") + Prefix + TEXT("UV1"))), UV(TEXT("ExtraLayer_Use_SecondaryUV")));
+			FLinearColor Transform = Vector(*(TEXT("UV_Tiling_Offset") + Suffix), FLinearColor(1, 1, 0, 0));
+			Transform.R *= Scalar(*(TEXT("UV_Tiling") + Suffix), 1);
+			Transform.G *= Scalar(*(TEXT("UV_Tiling") + Suffix), 1);
+			M.Vectors.Add(FName(*(Prefix + TEXT("UVTilingOffset"))), Transform);
+			M.Vectors.Add(FName(*(Prefix + TEXT("BaseColor"))), Vector(*(TEXT("BaseColor") + Suffix), FLinearColor::White));
+			M.Scalars.Add(FName(*(Prefix + TEXT("Roughness"))), Scalar(*(TEXT("Roughness") + Suffix), 1));
+		}
+		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "ApproximateLymoSurface", "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced.").ToString());
 	}
 
 	const bool bSupportsExtras = M.Parent == TEXT("M_DD2SurfaceV3") || bSkin;
@@ -315,19 +483,54 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		}
 		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "ApproximateEyeSurface", "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced.").ToString());
 	}
+	if (bPragmataEye)
+	{
+		M.bConstantColor = true;
+		M.Scalars.Add(TEXT("UsePragmataEye"), 1);
+		M.ExtraTextureSlots.Add(TEXT("PragEyeIrisMap"), TEXT("IrisBaseMap"));
+		M.ExtraSRGBTextures.Add(TEXT("PragEyeIrisMap"));
+		M.ExtraTextureSlots.Add(TEXT("PragEyeScleraMap"), TEXT("ScleraMap"));
+		for (const TCHAR* Name : {TEXT("ScleraColor"), TEXT("RednessColor"), TEXT("IrisColor"), TEXT("LimbusColor"), TEXT("Layer1Color"), TEXT("Layer2Color"), TEXT("Layer3Color")})
+			M.Vectors.Add(FName(*(FString(TEXT("PragEye")) + Name)), Vector(Name, FLinearColor::White));
+		for (const TCHAR* Name : {TEXT("RednessMask"), TEXT("RednessPower"), TEXT("ScleraStartUV"), TEXT("IrisRadius"), TEXT("IrisStartUV"), TEXT("IrisEndUV"), TEXT("BlendRadius"), TEXT("LimbusRadius"), TEXT("LimbusPower"), TEXT("OutsideLimbusRadius"), TEXT("Layer1Mask"), TEXT("Layer1Power"), TEXT("Layer2Mask"), TEXT("Layer2Power"), TEXT("Layer3Mask"), TEXT("Layer3Power")})
+			M.Scalars.Add(FName(*(FString(TEXT("PragEye")) + Name)), Scalar(Name, 0));
+		for (int32 Layer = 1; Layer <= 3; ++Layer)
+		{
+			const FString Name = FString::Printf(TEXT("Layer%dRotation"), Layer);
+			M.Scalars.Add(FName(*(TEXT("PragEye") + Name)), Scalar(*Name, 0) / 360.f);
+		}
+		const float Angle = FMath::DegreesToRadians(Scalar(TEXT("IrisRotation"), 0));
+		M.Vectors.Add(TEXT("PragEyeRotation"), FLinearColor(FMath::Cos(Angle), FMath::Sin(Angle), 0, 0));
+		M.Scalars.Add(TEXT("EyeCoatRoughness"), Scalar(TEXT("Roughness"), .01f));
+		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "PragmataEyeStaticApproximation", "The observed PRAGMATA eye shader supplies UV0 iris radius/rotation, UV1 RGB sclera veins, redness and sinusoidal limbus blending. This is a static front-view native approximation: view-dependent lens distortion, displacement, caustics, pupil deformation and layered cornea normals are not reproduced.").ToString());
+	}
 	if (bWater)
 	{
+		const TCHAR* ShallowColor = bWildsWater ? (D.Parameters.Contains(TEXT("ShallowWaterColor")) ? TEXT("ShallowWaterColor") : TEXT("ColorParam")) : bOnimushaWater ? TEXT("ShallowColor") : TEXT("WaterColor_Shallow");
+		if ((bWildsWater || bOnimushaWater || bPragmataWater) && D.Parameters.Contains(ShallowColor))
+		{
+			M.Vectors.Add(TEXT("BaseColor"), Vector(ShallowColor, FLinearColor::White));
+			M.bConstantColor = true;
+			if (bOnimushaWater) M.Scalars.Add(TEXT("Opacity"), Scalar(TEXT("Uniform_Alpha"), 1));
+			M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "StaticWaterColorApproximation", "This water profile uses its source water color as a constant surface approximation. Source depth blending, foam and wave inputs are not reproduced.").ToString());
+		}
 		M.Scalars.Add(TEXT("UseWaterDepth"), 0);
 		M.Scalars.Add(TEXT("UseWaterFlow"), 0);
 		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "UnverifiedWaterDynamics", "Water retains source base color and opacity. Depth-color textures, normal sequences, foam, flow and runtime ripple textures are not reproduced; source depth units are unverified.").ToString());
 	}
 	if (bFoliage || Family(TEXT("Env_SpeedTree")))
 	{
+		if (bWildsFoliage || bOnimushaFoliage || bPragmataFoliage)
+			M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "ApproximateNRRTFoliage", "NRRT blue transmission and the source intensity use native foliage shading. Source scattering profiles, backface-normal adjustments and animated surface effects are not reproduced.").ToString());
+		if (bMSDFOpacity)
+			M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "ApproximateMSDFCutout", "MSDF opacity uses median RGB with a static 0.5 cutout. Source derivative filtering and AlphaAdjust evaluation are not reproduced.").ToString());
 		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "UnverifiedFoliageDynamics", "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced.").ToString());
 	}
 	if (bSkin && !Master.Contains(TEXT("PreBaked")))
 	{
 		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "UnverifiedSkinCustomization", "Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced.").ToString());
+		if (bOnimushaSkin)
+			M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "UnverifiedOnimushaSkinMask", "The source SSSScale is retained as a uniform subsurface approximation. SSSTranslucentCavityDetailMaskMap, SSSChannel profiles and distance-dependent scattering are not reproduced.").ToString());
 	}
 	if (M.Parent == TEXT("M_DD2SurfaceV3_Unlit"))
 	{
@@ -345,6 +548,8 @@ void RE2UE::FinalizeMaterialInputs(FREPreparedMaterial& Material, FREItemResult&
 	    {TEXT("DetailMap"), TEXT("UseDetail")}, {TEXT("DetailMaskMap"), TEXT("UseDetail")},
 	    {TEXT("RecolorMaskMap"), TEXT("UseRecolor")}, {TEXT("RecolorMaskMap2"), TEXT("UseRecolor")},
 	    {TEXT("LayerBaseMap"), TEXT("UseLayer")}, {TEXT("LayerPackedMap"), TEXT("UseLayer")}, {TEXT("LayerMaskMap"), TEXT("UseLayer")},
+	    {TEXT("LayerFoundationBaseMap"), TEXT("UseLayerFoundation")}, {TEXT("LayerFoundationPackedMap"), TEXT("UseLayerFoundation")},
+	    {TEXT("Layer2BaseMap"), TEXT("UseLayer2")}, {TEXT("Layer2PackedMap"), TEXT("UseLayer2")},
 	    {TEXT("VariationBaseMap"), TEXT("UseColorVariation")}, {TEXT("VariationMaskMap"), TEXT("UseColorVariation")},
 	    {TEXT("IrisMaskMap"), TEXT("UseIrisColor")}};
 	for (const auto& Extra : Material.ExtraTextureSlots)
@@ -352,7 +557,16 @@ void RE2UE::FinalizeMaterialInputs(FREPreparedMaterial& Material, FREItemResult&
 		if (Material.ExtraTextures.Contains(Extra.Key)) continue;
 		// A missing source disables its complete effect, rather than sampling
 		// a default texture that would silently change the source mask.
-		Material.Scalars.Add(ExtraEffects.FindChecked(Extra.Key), 0);
+		const FString ExtraName = Extra.Key.ToString();
+		if (ExtraName.StartsWith(TEXT("SourceDetail"))) Material.Scalars.Add(TEXT("UseSourceDetail"), 0);
+		else if (ExtraName.StartsWith(TEXT("PragEye"))) Material.Scalars.Add(TEXT("UsePragmataEye"), 0);
+		else Material.Scalars.Add(ExtraEffects.FindChecked(Extra.Key), 0);
+		if (Extra.Key == TEXT("LayerMaskMap"))
+		{
+			Material.Scalars.Add(TEXT("UseLayerFoundation"), 0);
+			Material.Scalars.Add(TEXT("UseLayer2"), 0);
+			Material.Scalars.Add(TEXT("UseLayerMaskOcclusion"), 0);
+		}
 		Warn(TEXT("MissingSurfaceEffect"), Material.Data.Name,
 		    FText::Format(NSLOCTEXT("RE2UE", "MissingExtraSurfaceInput", "The {0} input could not be read or decoded. Its surface effect is disabled; the material can still be imported."), FText::FromString(Extra.Value)));
 	}
@@ -374,6 +588,7 @@ void RE2UE::FinalizeMaterialInputs(FREPreparedMaterial& Material, FREItemResult&
 	if (Material.MaskTexture.IsEmpty())
 	{
 		Material.Scalars.Add(TEXT("UseMaskOpacity"), 0);
+		Material.Scalars.Add(TEXT("UseMaskMSDF"), 0);
 		Material.Scalars.Add(TEXT("UseMaskAO"), 0);
 		Material.Scalars.Add(TEXT("UseMaskTranslucency"), 0);
 	}

@@ -1,0 +1,196 @@
+{
+  "date": "2026-11-17",
+  "scope": "Independent local source-MMTR DXIL math; not native UE compilation, rendering, or game appearance validation. Source shader bytes stay outside repository.",
+  "checks": [
+    {
+      "profile": "MHW Base_simple",
+      "operation": "NRRO/NRRH signed-square octahedral normal XY",
+      "cases": 1006,
+      "maxAbsoluteError": 2.220446049250313e-16,
+      "sourceSSA": [
+        "%331",
+        "%354"
+      ],
+      "method": "execute original DXIL instructions versus evaluate actual product graph build_normal_decode"
+    },
+    {
+      "profile": "MHW",
+      "operation": "NRRO/NRRH signed-square octahedral normal XY",
+      "cases": 1006,
+      "maxAbsoluteError": 2.220446049250313e-16,
+      "sourceSSA": [
+        "%567",
+        "%590"
+      ],
+      "method": "execute original DXIL instructions versus evaluate actual product graph build_normal_decode"
+    },
+    {
+      "profile": "Onimusha Detail2",
+      "operation": "NRRO/NRRH signed-square octahedral normal XY",
+      "cases": 1006,
+      "maxAbsoluteError": 2.220446049250313e-16,
+      "sourceSSA": [
+        "%730",
+        "%753"
+      ],
+      "method": "execute original DXIL instructions versus evaluate actual product graph build_normal_decode"
+    },
+    {
+      "profile": "Onimusha Detail3",
+      "operation": "NRRO/NRRH signed-square octahedral normal XY",
+      "cases": 1006,
+      "maxAbsoluteError": 2.220446049250313e-16,
+      "sourceSSA": [
+        "%897",
+        "%920"
+      ],
+      "method": "execute original DXIL instructions versus evaluate actual product graph build_normal_decode"
+    },
+    {
+      "profile": "Onimusha Detail2",
+      "operation": "Height threshold, width-zero substitution and smoothstep",
+      "cases": 1006,
+      "maxAbsoluteError": 1.1102230246251565e-16,
+      "sourceSSA": [
+        "%826",
+        "%840"
+      ],
+      "method": "execute original DXIL instructions versus implemented static equation; positive widths and observed zero width",
+      "boundaryCases": [
+        {
+          "height": 0.0,
+          "threshold": 0.5,
+          "width": 0,
+          "weight": 0
+        },
+        {
+          "height": 0.2,
+          "threshold": 0.5,
+          "width": 0,
+          "weight": 0
+        },
+        {
+          "height": 0.4,
+          "threshold": 0.5,
+          "width": 0,
+          "weight": 0
+        },
+        {
+          "height": 0.6,
+          "threshold": 0.5,
+          "width": 0,
+          "weight": 1
+        },
+        {
+          "height": 0.8,
+          "threshold": 0.5,
+          "width": 0,
+          "weight": 1
+        },
+        {
+          "height": 1.0,
+          "threshold": 0.5,
+          "width": 0,
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/materialshader/variation/base_detail.mmtr.240906211",
+      "sha256": "e7740cf8de1e0adb201edee5c63ecf481969d77c1508c06e94b6261fd38ba916",
+      "pixelShader": {
+        "offset": 985490,
+        "bytes": 30592,
+        "entry": "PS_GBuffer",
+        "sha256": "75857a3a5ce82aa9fb9f204b9c6bc01ee1be1b13d741cc275c46e4ed750afcd2"
+      }
+    },
+    {
+      "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/materialshader/master/environment/variation/v_env_base_detail2layer.mmtr.260605155",
+      "sha256": "285bd32b552b1de8ab5b40fb881e3cb45f97c9caa51b0fb34f55fbb4cb7af196",
+      "pixelShader": {
+        "offset": 1429695,
+        "bytes": 29848,
+        "entry": "PS_GBuffer",
+        "sha256": "e43efcbb53a0c3474900b81454abfd6f0cd7659fddd2b6c9627bf92db8b7b794"
+      }
+    },
+    {
+      "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/materialshader/master/environment/variation/groundblend/v_env_gb_detail3layer.mmtr.260605155",
+      "sha256": "407c468f6e1390bcbc94dc18c2510cb29a2054db0b26275711a24828dc28d14b",
+      "pixelShader": {
+        "offset": 1563955,
+        "bytes": 44868,
+        "entry": "PS_GBuffer",
+        "sha256": "1477ae0376add60e7fd14554bc075e6fd4c48e2b518ece467ddb5cf34a55bb86"
+      }
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/systems/materialshader/rendering/eyeshader/eyeballshader_master.mmtr.251112995",
+      "sha256": "27a9083f04dda00fdee87d49e671c62498818db5f5db8334ca0bfc73e5f93d32",
+      "pixelShader": {
+        "offset": 297769,
+        "bytes": 26888,
+        "entry": "PS_GBuffer",
+        "sha256": "313db2f62f43c283e0ebee997346eb1935ced3b0686dce5c1dd37b6b4e4894ff"
+      }
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/systems/materialShader/effect/vfx_default_simple.mmtr.251112995",
+      "sha256": "042ed3c194129ff2ce0db049a1fb94e265abb2eaede609dfb8ee705071b86664",
+      "pixelShader": {
+        "offset": 1109991,
+        "bytes": 13140,
+        "entry": "PS_GBuffer",
+        "sha256": "f3074dfb4aaad7c39f861a11e7e120429fd6eae2e34757df2e6c803cc9a37493"
+      }
+    },
+    {
+      "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/effect/vfx_default_simple.mmtr.260605155",
+      "sha256": "4b70d4427f6c6632182dda07067098cb299b4d123b2a0130da63a75784b2ecb2",
+      "pixelShader": {
+        "offset": 1128093,
+        "bytes": 11364,
+        "entry": "PS_GBuffer",
+        "sha256": "059d38a152d950a7a32c919b8bc416067fceccfd9d6562dad9f3c86f5c46ff1c"
+      }
+    },
+    {
+      "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/light/lightpostlibrary/lp_assets/material/master/m_lp_emissive.mmtr.260605155",
+      "sha256": "b2445fa2a4ed626aeb47f34667df745165a768c3d74195914c4cdb7d8ec013ee",
+      "pixelShader": {
+        "offset": 1119858,
+        "bytes": 14852,
+        "entry": "PS_GBuffer",
+        "sha256": "62fe9abbe010331258f3698db4da926787af629210a8a233ad06404d88fffa2a"
+      }
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/library/light/lightpostlibrary/lp_assets/material/master/m_lp_unlit.mmtr.240906211",
+      "sha256": "bc91d9492b6845991ab8bedfa6f82a986fd09b2ad18b2b5ea1e9fb0606172112",
+      "pixelShader": {
+        "offset": 887740,
+        "bytes": 12892,
+        "entry": "PS_GBuffer",
+        "sha256": "486e4f288554e29bd68dc068b0f63b160894e33573102a6c9cc6b3eb9420f74b"
+      }
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/materialshader/variation/base_simple.mmtr.240906211",
+      "sha256": "c86d55b038e743c09501d1c92cc940a6b6990d58e8d9be8587eb95ade27f5564",
+      "pixelShader": {
+        "offset": 955465,
+        "bytes": 17480,
+        "entry": "PS_GBuffer",
+        "sha256": "730e10d5fdc346ba8873f7a0c7a301d5c5694fb803a39d433b9e80e3cd2bc0cb"
+      }
+    }
+  ],
+  "limitations": [
+    "Normal layer composition still uses UE RNM; source through-normal/previous-height/per-layer overlays and ground blend are approximations.",
+    "Eye static UV/color construction is source-informed; lens displacement, caustics, pupil deformation and layered cornea normals remain unimplemented.",
+    "Unlit intensity with use_Detonemap=0 verified from actual PRAG enemy shader; source engine exposure/tonemap compensation is not reproduced."
+  ]
+}

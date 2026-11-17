@@ -13,11 +13,12 @@ namespace
 	    TEXT("UseDetailMask"), TEXT("UseDetailMaskUV1"), TEXT("UseRecolor"), TEXT("UseLayer"), TEXT("UseLayerUV1"),
 	    TEXT("UseLayerMaskUV1"), TEXT("UseLayerVertexColor"), TEXT("UseColorVariation"),
 	    TEXT("UseHairTipUV1"), TEXT("UseIrisColor"), TEXT("UseWaterDepth"), TEXT("UseWaterFlow")};
+	const TArray<FName> AdditionalSwitchNames = {TEXT("UseLayerFoundation"), TEXT("UseLayerFoundationUV1"), TEXT("UseLayer2"), TEXT("UseLayer2UV1"), TEXT("UseLayerMaskOcclusion"), TEXT("UseMaskMSDF"), TEXT("UseSourceDetail"), TEXT("UseSourceDetailR"), TEXT("UseSourceDetailG"), TEXT("UseSourceDetailB"), TEXT("UseSourceDetailA"), TEXT("UseSourceDetailUV1"), TEXT("UseSourceDetailMaskUV1"), TEXT("UseSourceOctNormal"), TEXT("UsePragmataEye"), TEXT("UseEmissionOnly")};
 }
 
 bool RE2UE::IsMaterialRouteScalar(FName Name)
 {
-	return Name == TEXT("MetallicFromBase") || SwitchNames.Contains(Name);
+	return Name == TEXT("MetallicFromBase") || SwitchNames.Contains(Name) || AdditionalSwitchNames.Contains(Name);
 }
 
 bool RE2UE::IsMaterialRouteVector(FName Name)
@@ -33,7 +34,7 @@ RE2UE::FREMaterialRoute RE2UE::DescribeMaterialRoute(const FREPreparedMaterial& 
 	Route.bTwoSided = Material.bTwoSided;
 	if (Material.bMasked)
 	{
-		for (const TCHAR* Name : {TEXT("AlphaTestRef"), TEXT("AlphaMask_Threshold"), TEXT("AlphaMaskThreshold")})
+		for (const TCHAR* Name : {TEXT("AlphaTestRef"), TEXT("AlphaMask_Threshold"), TEXT("AlphaMaskThreshold"), TEXT("AlphaTest_Ref"), TEXT("AlphaTestThreshold")})
 		{
 			if (const auto* Value = Material.Data.Parameters.Find(Name); Value && Value->Num() == 1)
 			{
@@ -46,6 +47,11 @@ RE2UE::FREMaterialRoute RE2UE::DescribeMaterialRoute(const FREPreparedMaterial& 
 	{
 		Route.Switches.Add(Name, Material.Scalars.FindRef(Name) > .5f);
 	}
+	if (Material.Scalars.FindRef(TEXT("UseMaskMSDF")) > .5f) Route.ClipValue = .5f;
+	// New graph inputs default false. Omit inactive added switches so existing
+	// DD2 route names (and user-edited MR assets) keep their identity.
+	for (FName Name : AdditionalSwitchNames)
+		if (Material.Scalars.FindRef(Name) > .5f) Route.Switches.Add(Name, true);
 	const float MetallicMode = Material.Scalars.FindRef(TEXT("MetallicFromBase"));
 	Route.Switches.Add(TEXT("UseMetallicMap"), MetallicMode != 0);
 	Route.Switches.Add(TEXT("InvertMetallic"), MetallicMode == 1);

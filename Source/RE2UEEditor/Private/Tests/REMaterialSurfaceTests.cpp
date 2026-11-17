@@ -66,6 +66,26 @@ bool FREMaterialSurfaceTest::RunTest(const FString&)
 	RE2UE::DescribeSurface(Wing, 1);
 	TestEqual(TEXT("Observed wing NRRA alias uses packed opacity"), Wing.Scalars.FindChecked(TEXT("UsePackedOpacity")), 1.f);
 	TestEqual(TEXT("Observed wing NRRA alias uses AG normal"), Wing.Scalars.FindChecked(TEXT("NormalPacking")), 1.f);
+	FREPreparedMaterial Wilds;
+	Wilds.Data.Master = TEXT("MaterialShader/Variation/Base_ATOS.mmtr");
+	Wilds.Data.Flags = 3;
+	Wilds.Data.Textures.Add(TEXT("AlphaTranslucentOcclusionSSSMap"), TEXT("surface_ATOS.tex"));
+	RE2UE::DescribeSurface(Wilds, 1);
+	TestEqual(TEXT("Observed ATOS slot is retained"), Wilds.MaskSlot, FString(TEXT("AlphaTranslucentOcclusionSSSMap")));
+	TestEqual(TEXT("ATOS opacity is active"), Wilds.Scalars.FindChecked(TEXT("UseMaskOpacity")), 1.f);
+	TestEqual(TEXT("ATOS opacity reads red"), Wilds.Vectors.FindChecked(TEXT("MaskOpacityChannel")), FLinearColor(1, 0, 0, 0));
+	TestEqual(TEXT("ATOS occlusion is active"), Wilds.Scalars.FindChecked(TEXT("UseMaskAO")), 1.f);
+	TestEqual(TEXT("ATOS occlusion reads blue"), Wilds.Vectors.FindChecked(TEXT("MaskAOChannel")), FLinearColor(0, 0, 1, 0));
+	FREPreparedMaterial Pragmata;
+	Pragmata.Data.Master = TEXT("MaterialShader/MasterMaterial/Master/Character/Character_Detail_DirtDamage_12weight.mmtr");
+	Pragmata.Data.Textures.Add(TEXT("ATOCorASOC"), TEXT("ch0000_00_Fabric_STOC.tex"));
+	Pragmata.Data.Parameters.Add(TEXT("Use_STOC"), {1});
+	RE2UE::DescribeSurface(Pragmata, 1);
+	TestEqual(TEXT("STOC scattering red is not interpreted as opacity"), Pragmata.Scalars.FindChecked(TEXT("UseMaskOpacity")), 0.f);
+	TestEqual(TEXT("STOC retains blue occlusion"), Pragmata.Scalars.FindChecked(TEXT("UseMaskAO")), 1.f);
+	Wilds.Data.Textures.Add(TEXT("BaseAlphaMap"), TEXT("surface_ALBA.tex"));
+	RE2UE::DescribeSurface(Wilds, 1);
+	TestEqual(TEXT("Explicit base alpha keeps opacity ownership when ATOS is also present"), Wilds.Scalars.FindChecked(TEXT("UseBaseOpacity")), 1.f);
 	return true;
 }
 
@@ -92,6 +112,31 @@ bool FREMaterialV3RoutingTest::RunTest(const FString&)
 	TestEqual(TEXT("Decal selects the deferred-decal family"), Decal.Parent, FString(TEXT("M_DD2SurfaceV3_Decal")));
 	TestTrue(TEXT("Decal preserves the translucent blend required by its domain"), Decal.bTranslucent);
 	TestFalse(TEXT("Source mask flags cannot override the decal domain with masked blend"), Decal.bMasked);
+	FREPreparedMaterial WildsSkin;
+	WildsSkin.Data.Master = TEXT("MaterialShader/Variation/Base_ATOS_SkinEdit_VFX.mmtr");
+	WildsSkin.Data.Textures.Add(TEXT("AlphaTranslucentOcclusionSSSMap"), TEXT("skin_ATOS.tex"));
+	WildsSkin.Data.Parameters = {{TEXT("SSSProfile"), {1}}, {TEXT("SSSParam"), {.5f}}, {TEXT("RoughnessParam"), {.7f}}};
+	RE2UE::DescribeSurface(WildsSkin, 1);
+	TestEqual(TEXT("Wilds profile one selects skin"), WildsSkin.Parent, FString(TEXT("M_DD2SurfaceV3_Skin")));
+	TestEqual(TEXT("Wilds source SSS factor retained"), WildsSkin.Scalars.FindChecked(TEXT("SubsurfaceStrength")), .5f);
+	TestEqual(TEXT("Wilds SSS factor multiplies ATOS alpha"), WildsSkin.Vectors.FindChecked(TEXT("MaskTranslucencyChannel")), FLinearColor(0, 0, 0, 1));
+	TestEqual(TEXT("Wilds packed roughness scale retained"), WildsSkin.Scalars.FindChecked(TEXT("RoughnessScale")), .7f);
+	FREPreparedMaterial OnimushaLeaf;
+	OnimushaLeaf.Data.Master = TEXT("MaterialShader/Master/Environment/Variation/V_Env_SpeedTree_Leaf.mmtr");
+	OnimushaLeaf.Data.Textures = {{TEXT("NormalRoughnessTranslucentMap"), TEXT("leaf_NRRT.tex")}, {TEXT("AlphaMap"), TEXT("leaf_alpha.tex")}};
+	OnimushaLeaf.Data.Parameters = {{TEXT("TranslucentScale"), {.6f}}, {TEXT("RoughnessScale"), {.8f}}};
+	RE2UE::DescribeSurface(OnimushaLeaf, 1);
+	TestEqual(TEXT("Observed Onimusha leaf inputs select foliage"), OnimushaLeaf.Parent, FString(TEXT("M_DD2SurfaceV3_Foliage")));
+	TestEqual(TEXT("Onimusha leaf source transmission scale retained"), OnimushaLeaf.Scalars.FindChecked(TEXT("SubsurfaceStrength")), .6f);
+	TestEqual(TEXT("Onimusha source roughness scale retained"), OnimushaLeaf.Scalars.FindChecked(TEXT("RoughnessScale")), .8f);
+	FREPreparedMaterial WildsRiver;
+	WildsRiver.Data.Master = TEXT("MaterialShader/Variation/VFX_River_RoughTransparent.mmtr");
+	WildsRiver.Data.Textures.Add(TEXT("FlowMap"), TEXT("river_flow.tex"));
+	WildsRiver.Data.Parameters.Add(TEXT("ShallowWaterColor"), {.3f, .2f, .1f, 1});
+	RE2UE::DescribeSurface(WildsRiver, 1);
+	TestEqual(TEXT("Observed VFX River is water rather than an unlit effect"), WildsRiver.Parent, FString(TEXT("M_DD2SurfaceV3_Water")));
+	TestTrue(TEXT("Water retains translucent family"), WildsRiver.bTranslucent);
+	TestEqual(TEXT("Static water approximation retains source shallow color"), WildsRiver.Vectors.FindChecked(TEXT("BaseColor")), FLinearColor(.3f, .2f, .1f, 1));
 	return true;
 }
 
@@ -122,6 +167,43 @@ bool FREMaterialV3LayerTest::RunTest(const FString&)
 	TestEqual(TEXT("Local color mask is not confused with world mask"), Variation.ExtraTextureSlots.FindRef(TEXT("VariationMaskMap")), FString(TEXT("ColorVariationMaskMap")));
 	TestTrue(TEXT("Secondary base is sampled in color space"), Variation.ExtraSRGBTextures.Contains(TEXT("VariationBaseMap")));
 	TestFalse(TEXT("Mask is linear"), Variation.ExtraSRGBTextures.Contains(TEXT("VariationMaskMap")));
+	FREPreparedMaterial Lymo;
+	Lymo.Data.Master = TEXT("MaterialShader/MasterMaterial/Master/Environment/Env_2Layer_Common_Dirt.mmtr");
+	Lymo.Data.Textures = {{TEXT("BaseAlphaMap"), TEXT("unique_ALBA.tex")}, {TEXT("NormalRoughnessCavityMap"), TEXT("unique_NRRC.tex")},
+	    {TEXT("BaseDielectricMapBase"), TEXT("foundation_ALBD.tex")}, {TEXT("NormalRoughnessCavityMapBase"), TEXT("foundation_NRRC.tex")},
+	    {TEXT("BaseDielectricMap1"), TEXT("layer_ALBD.tex")}, {TEXT("NormalRoughnessCavityMap1"), TEXT("layer_NRRC.tex")},
+	    {TEXT("LayerMaskOcclusionMap"), TEXT("surface_LYMO.tex")}};
+	Lymo.Data.Parameters = {{TEXT("UV_Tiling"), {5}}, {TEXT("UV_Tiling1"), {4}}, {TEXT("LayerMask_Use_SecondaryUV"), {1}}};
+	RE2UE::DescribeSurface(Lymo, 2);
+	TestEqual(TEXT("LYMO has a layered family"), Lymo.Parent, FString(TEXT("M_DD2SurfaceV3_Layered")));
+	TestEqual(TEXT("LYMO retains the unique base rather than replacing it with layer one"), Lymo.BaseSlot, FString(TEXT("BaseAlphaMap")));
+	TestEqual(TEXT("LYMO blue foundation is present"), Lymo.ExtraTextureSlots.FindRef(TEXT("LayerFoundationBaseMap")), FString(TEXT("BaseDielectricMapBase")));
+	TestEqual(TEXT("LYMO red layer is present"), Lymo.ExtraTextureSlots.FindRef(TEXT("LayerBaseMap")), FString(TEXT("BaseDielectricMap1")));
+	TestEqual(TEXT("Unobserved green layer is disabled"), Lymo.Scalars.FindRef(TEXT("UseLayer2")), 0.f);
+	TestEqual(TEXT("Foundation has its own tiling"), Lymo.Vectors.FindRef(TEXT("LayerFoundationUVTilingOffset")), FLinearColor(5, 5, 0, 0));
+	TestEqual(TEXT("Red layer has its own tiling"), Lymo.Vectors.FindRef(TEXT("LayerUVTilingOffset")), FLinearColor(4, 4, 0, 0));
+	TestEqual(TEXT("Unique surface UV is unscaled"), Lymo.Vectors.FindRef(TEXT("UVTilingOffset")), FLinearColor(1, 1, 0, 0));
+	TestEqual(TEXT("LYMO alpha provides occlusion"), Lymo.Scalars.FindRef(TEXT("UseLayerMaskOcclusion")), 1.f);
+	FREPreparedMaterial TiledOnly;
+	TiledOnly.Data = Lymo.Data;
+	TiledOnly.Data.Master = TEXT("Env_2Layer_Dirt.mmtr");
+	TiledOnly.Data.Textures.Remove(TEXT("BaseAlphaMap"));
+	TiledOnly.Data.Textures.Remove(TEXT("NormalRoughnessCavityMap"));
+	RE2UE::DescribeSurface(TiledOnly, 2);
+	TestEqual(TEXT("No unique surface: foundation is the base"), TiledOnly.BaseSlot, FString(TEXT("BaseDielectricMapBase")));
+	TestEqual(TEXT("No unique surface: foundation normal is the base"), TiledOnly.NormalSlot, FString(TEXT("NormalRoughnessCavityMapBase")));
+	TestEqual(TEXT("No unique surface: no foundation blend over white"), TiledOnly.Scalars.FindChecked(TEXT("UseLayerFoundation")), 0.f);
+	TestFalse(TEXT("No duplicated foundation texture"), TiledOnly.ExtraTextureSlots.Contains(TEXT("LayerFoundationBaseMap")));
+	TestEqual(TEXT("Foundation retains tiling as the primary surface"), TiledOnly.Vectors.FindChecked(TEXT("BaseUVTilingOffset")), FLinearColor(5, 5, 0, 0));
+	TestEqual(TEXT("Foundation UV selection is independent of mask UV"), TiledOnly.Scalars.FindChecked(TEXT("UseBaseUV1")), 0.f);
+	TestEqual(TEXT("Extra layer remains enabled"), TiledOnly.Scalars.FindChecked(TEXT("UseLayer")), 1.f);
+	for (const auto& Extra : Lymo.ExtraTextureSlots)
+		if (Extra.Key != TEXT("LayerMaskMap")) Lymo.ExtraTextures.Add(Extra.Key, TEXT("PreparedTexture"));
+	FREItemResult Result;
+	RE2UE::FinalizeMaterialInputs(Lymo, Result);
+	TestEqual(TEXT("Missing shared mask disables foundation"), Lymo.Scalars.FindRef(TEXT("UseLayerFoundation")), 0.f);
+	TestEqual(TEXT("Missing shared mask disables red layer"), Lymo.Scalars.FindRef(TEXT("UseLayer")), 0.f);
+	TestEqual(TEXT("Missing shared mask disables mask occlusion"), Lymo.Scalars.FindRef(TEXT("UseLayerMaskOcclusion")), 0.f);
 	return true;
 }
 
@@ -200,5 +282,108 @@ bool FREMaterialV3SourceTest::RunTest(const FString&)
 		if (!TestNotNull(TEXT("Layered/variation material survives"), Value)) return false;
 		TestEqual(TEXT("Missing texture disables complete effect"), Value->Scalars.FindRef(Index == 0 ? TEXT("UseLayer") : TEXT("UseColorVariation")), 0.f);
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREObservedFoliageProfilesTest, "RE2UE.Operations.ObservedFoliageProfiles", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREObservedFoliageProfilesTest::RunTest(const FString&)
+{
+	struct FProfile { const TCHAR* Master; const TCHAR* Normal; const TCHAR* Strength; };
+	const FProfile Profiles[] = {
+		{TEXT("Base_UniqueAlpha_NRRT_SpeedTree"), TEXT("NormalRoughnessTranlucentMap"), TEXT("TranslucentParam")},
+		{TEXT("V_Env_Snow_SpeedTree_Leaf"), TEXT("NormalRoughnessTranslucentMap"), TEXT("TranslucentScale")},
+		{TEXT("Env_SpeedTree_AlphaTest_Swing"), TEXT("NormalRoughnessTranslucencyMap"), TEXT("TLS_Intensity")}};
+	for (const auto& Profile : Profiles)
+	{
+		FREPreparedMaterial Material;
+		Material.Data.Master = FString(Profile.Master) + TEXT(".mmtr");
+		Material.Data.Textures.Add(Profile.Normal, TEXT("actual_NRRT.tex"));
+		Material.Data.Parameters.Add(Profile.Strength, {.7f});
+		RE2UE::DescribeSurface(Material, 1);
+		TestEqual(TEXT("Observed transmissive SpeedTree routes to foliage"), Material.Parent, FString(TEXT("M_DD2SurfaceV3_Foliage")));
+		TestEqual(TEXT("NRRT alias retains packed normal channel convention"), Material.Scalars.FindChecked(TEXT("NormalPacking")), 1.f);
+		TestEqual(TEXT("NRRT blue transmission is consumed"), Material.Scalars.FindChecked(TEXT("UsePackedTranslucency")), 1.f);
+		TestEqual(TEXT("Source transmission intensity retained"), Material.Scalars.FindChecked(TEXT("SubsurfaceStrength")), .7f);
+		FREPreparedMaterial Bark;
+		Bark.Data.Master = Material.Data.Master;
+		Bark.Data.Textures.Add(TEXT("NormalRoughnessOcclusionMap"), TEXT("bark_NRRO.tex"));
+		RE2UE::DescribeSurface(Bark, 1);
+		TestEqual(TEXT("SpeedTree without transmission evidence stays ordinary"), Bark.Parent, FString(TEXT("M_DD2SurfaceV3")));
+	}
+	FREPreparedMaterial MSDF;
+	MSDF.Data.Master = TEXT("V_Env_SpeedTree_MSDF.mmtr");
+	MSDF.Data.Textures = {{TEXT("MSDFMap"), TEXT("leaf_MSDF.tex")}, {TEXT("NormalRoughnessTranslucentMap"), TEXT("leaf_NRRT.tex")}};
+	MSDF.Data.Parameters.Add(TEXT("UseMSDF"), {1});
+	RE2UE::DescribeSurface(MSDF, 1);
+	TestEqual(TEXT("Actual MSDF slot supplies opacity"), MSDF.MaskSlot, FString(TEXT("MSDFMap")));
+	TestEqual(TEXT("Median MSDF decoder is active"), MSDF.Scalars.FindChecked(TEXT("UseMaskMSDF")), 1.f);
+	TestEqual(TEXT("MSDF opacity sampling is active"), MSDF.Scalars.FindChecked(TEXT("UseMaskOpacity")), 1.f);
+	FREPreparedMaterial Disabled;
+	Disabled.Data = MSDF.Data;
+	Disabled.Data.Parameters[TEXT("UseMSDF")][0] = 0;
+	RE2UE::DescribeSurface(Disabled, 1);
+	TestEqual(TEXT("Source switch wins over filename spelling"), Disabled.Scalars.FindChecked(TEXT("UseMaskMSDF")), 0.f);
+	FREItemResult MissingMask;
+	RE2UE::FinalizeMaterialInputs(MSDF, MissingMask);
+	TestEqual(TEXT("Missing MSDF mask disables the whole opacity decoder"), MSDF.Scalars.FindChecked(TEXT("UseMaskMSDF")), 0.f);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREObservedShaderProfilesTest, "RE2UE.Operations.ObservedShaderProfiles", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREObservedShaderProfilesTest::RunTest(const FString&)
+{
+	FREPreparedMaterial Detail;
+	Detail.Data.Master = TEXT("V_Env_Base_Detail2Layer.mmtr");
+	Detail.Data.Textures = {{TEXT("DetailMaskMap"), TEXT("mask.tex")}, {TEXT("Detail_ALBD_R"), TEXT("color.tex")}, {TEXT("Detail_NRRH_R"), TEXT("normal.tex")}};
+	Detail.Data.Parameters = {{TEXT("Use_Detail_R"), {1}}, {TEXT("Detail_R_Tiling"), {7}}, {TEXT("Detail_R_Color"), {.2f, .3f, .4f, .8f}}, {TEXT("Use_DetailUVChange"), {1}}};
+	RE2UE::DescribeSurface(Detail, 2);
+	TestEqual(TEXT("Observed Detail2Layer selects native layered family"), Detail.Parent, FString(TEXT("M_DD2SurfaceV3_Layered")));
+	TestEqual(TEXT("Centered source UV tiling retained"), Detail.Vectors.FindChecked(TEXT("SourceDetailRUVTilingOffset")), FLinearColor(7, 7, -3, -3));
+	TestEqual(TEXT("Detail mask selects observed secondary UV"), Detail.Scalars.FindChecked(TEXT("UseSourceDetailMaskUV1")), 1.f);
+	TestEqual(TEXT("Detail tint alpha is retained as blend strength"), Detail.Vectors.FindChecked(TEXT("SourceDetailRColor")).A, .8f);
+	FREPreparedMaterial Disabled;
+	Disabled.Data = Detail.Data;
+	Disabled.Data.Parameters[TEXT("Use_Detail_R")][0] = 0;
+	RE2UE::DescribeSurface(Disabled, 2);
+	TestEqual(TEXT("Disabled source layer leaves ordinary surface"), Disabled.Parent, FString(TEXT("M_DD2SurfaceV3")));
+	FREItemResult MissingDetail;
+	RE2UE::FinalizeMaterialInputs(Detail, MissingDetail);
+	TestEqual(TEXT("Missing detail texture disables the complete source effect"), Detail.Scalars.FindChecked(TEXT("UseSourceDetail")), 0.f);
+
+	FREPreparedMaterial Eye;
+	Eye.Data.Master = TEXT("EyeballShader_Master.mmtr");
+	Eye.Data.Textures = {{TEXT("IrisBaseMap"), TEXT("iris.tex")}, {TEXT("ScleraMap"), TEXT("veins.tex")}};
+	Eye.Data.Parameters = {{TEXT("IrisRadius"), {.62f}}, {TEXT("IrisRotation"), {90}}, {TEXT("Layer1Rotation"), {180}}, {TEXT("Roughness"), {.01f}}};
+	RE2UE::DescribeSurface(Eye, 2);
+	TestEqual(TEXT("Observed split iris/sclera source routes to eye"), Eye.Parent, FString(TEXT("M_DD2SurfaceV3_Eye")));
+	TestTrue(TEXT("Iris degrees become a rotation matrix"), Eye.Vectors.FindChecked(TEXT("PragEyeRotation")).Equals(FLinearColor(0, 1, 0, 0), .00001f));
+	TestEqual(TEXT("Vein rotation uses UV cycles"), Eye.Scalars.FindChecked(TEXT("PragEyeLayer1Rotation")), .5f);
+	FREItemResult MissingEye;
+	RE2UE::FinalizeMaterialInputs(Eye, MissingEye);
+	TestEqual(TEXT("Missing eye source disables composition"), Eye.Scalars.FindChecked(TEXT("UsePragmataEye")), 0.f);
+
+	FREPreparedMaterial Unlit;
+	Unlit.Data.Master = TEXT("VFX_Default_Simple.mmtr");
+	Unlit.Data.Textures.Add(TEXT("EmissiveMap"), TEXT("weakness.tex"));
+	Unlit.Data.Parameters.Add(TEXT("EmissiveIntensity"), {300});
+	RE2UE::DescribeSurface(Unlit, 1);
+	TestEqual(TEXT("Source emission intensity is not silently zeroed"), Unlit.Scalars.FindChecked(TEXT("EmissiveStrength")), 300.f);
+	TestEqual(TEXT("Emission-only shader adds no constant white diffuse term"), Unlit.Scalars.FindChecked(TEXT("UseEmissionOnly")), 1.f);
+	FREPreparedMaterial WildsUnlit;
+	WildsUnlit.Data.Master = TEXT("M_LP_Unlit.mmtr");
+	WildsUnlit.Data.Textures.Add(TEXT("EmissiveMap"), TEXT("screen.tex"));
+	WildsUnlit.Data.Parameters = {{TEXT("Emissive_Intensity"), {1}}, {TEXT("Tiling_U"), {2}}, {TEXT("Tiling_V"), {3}}};
+	RE2UE::DescribeSurface(WildsUnlit, 1);
+	TestEqual(TEXT("MHW light shader is also emission-only"), WildsUnlit.Scalars.FindChecked(TEXT("UseEmissionOnly")), 1.f);
+	TestEqual(TEXT("MHW light UV scales retain their exact source names"), WildsUnlit.Vectors.FindChecked(TEXT("UVTilingOffset")), FLinearColor(2, 3, 0, 0));
+	FREPreparedMaterial WildsSurface;
+	WildsSurface.Data.Master = TEXT("Base_simple.mmtr");
+	WildsSurface.Data.Textures.Add(TEXT("NormalRoughnessOcclusionMap"), TEXT("surface_NRRO.tex"));
+	WildsSurface.Data.Parameters.Add(TEXT("UseAOSecondaryUV"), {1});
+	RE2UE::DescribeSurface(WildsSurface, 2);
+	TestEqual(TEXT("Observed MHW Base_simple NRRO uses source octahedral normal"), WildsSurface.Scalars.FindChecked(TEXT("UseSourceOctNormal")), 1.f);
+	TestEqual(TEXT("Observed MHW NRRO AO uses its independent UV1 selector"), WildsSurface.Scalars.FindChecked(TEXT("UseAOUV1")), 1.f);
+	RE2UE::DescribeSurface(WildsSurface, 1);
+	TestEqual(TEXT("Actual one-UV mesh still constrains its material selection"), WildsSurface.Scalars.FindChecked(TEXT("UseAOUV1")), 0.f);
 	return true;
 }

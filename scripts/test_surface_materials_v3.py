@@ -40,6 +40,10 @@ class NumericGraph:
             return tuple(v/n for v in a)
         if cls == 'DotProduct':
             return (sum(x*y for x,y in zip(a,b)),)
+        if cls == 'Abs':
+            return tuple(abs(v) for v in a)
+        if cls == 'OneMinus':
+            return tuple(1-v for v in a)
         a = a if isinstance(a, tuple) else (a,)
         b = b if isinstance(b, tuple) else (b,)
         n=max(len(a),len(b)); a=a*n if len(a)==1 else a; b=b*n if len(b)==1 else b
@@ -141,6 +145,14 @@ class GraphMathTests(unittest.TestCase):
             self.assertAlmostEqual(sum(v*v for v in result),1)
             if detail==(0,0,1): self.assertEqual(result,base)
             if base==(0,0,1): self.assertEqual(result,detail)
+
+    def test_source_octahedral_normal_has_observed_axis_and_signed_square_values(self):
+        # Independently verified MMTR NRRH samples: G/A carry rotated signed-square coordinates.
+        for green,alpha,expected in [(.5,.5,(0,0,1)),(1,1,(1,0,0)),(1,0,(0,1,0)),
+                                     (0,0,(-1,0,0)),(.75,.25,(0,1/math.sqrt(10),3/math.sqrt(10)))]:
+            g=NumericGraph({'Packed':(.4,green,.8,alpha)})
+            self.module.build_normal_decode(g)
+            for actual,want in zip(g.outputs['SourceOct'],expected):self.assertAlmostEqual(actual,want)
 
     def test_uv_offset_uses_z_w_without_losing_fourth_component(self):
         g=NumericGraph({'UV':(0.25,0.75),'TilingOffset':(2,3,0.1,0.2)})

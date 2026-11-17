@@ -1,0 +1,561 @@
+{
+  "date": "2026-11-17",
+  "scope": "All configured current Steam MHW PAKs; exact two observed disk suffixes queried by independent TOC/hash/RSA decoder. No version selection change in product resolver.",
+  "archives": [
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak",
+      "bytes": 41455508576,
+      "mtimeNs": 1763395523902978900,
+      "entries": 185751
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak",
+      "bytes": 22915291364,
+      "mtimeNs": 1763395523942970200,
+      "entries": 60365
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_001.pak",
+      "bytes": 1874071,
+      "mtimeNs": 1763395523903985900,
+      "entries": 1346
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_001.pak",
+      "bytes": 144,
+      "mtimeNs": 1763398128172588400,
+      "entries": 0
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_002.pak",
+      "bytes": 6642212228,
+      "mtimeNs": 1763395523909501300,
+      "entries": 51487
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_002.pak",
+      "bytes": 972965196,
+      "mtimeNs": 1763395523944980200,
+      "entries": 3885
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_003.pak",
+      "bytes": 46550726,
+      "mtimeNs": 1763395523910500100,
+      "entries": 698
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_003.pak",
+      "bytes": 144,
+      "mtimeNs": 1763397875297276700,
+      "entries": 0
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_004.pak",
+      "bytes": 4475272643,
+      "mtimeNs": 1763395523914786900,
+      "entries": 61391
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_004.pak",
+      "bytes": 107910656,
+      "mtimeNs": 1763395523945988600,
+      "entries": 445
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_005.pak",
+      "bytes": 65319771,
+      "mtimeNs": 1763395523916294800,
+      "entries": 98
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_005.pak",
+      "bytes": 144,
+      "mtimeNs": 1763397877875834200,
+      "entries": 0
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_006.pak",
+      "bytes": 5467766927,
+      "mtimeNs": 1763395523920301600,
+      "entries": 65571
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_006.pak",
+      "bytes": 1046202752,
+      "mtimeNs": 1763395523947989500,
+      "entries": 4588
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_007.pak",
+      "bytes": 74916275,
+      "mtimeNs": 1763395523921302600,
+      "entries": 101
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_007.pak",
+      "bytes": 144,
+      "mtimeNs": 1763397902089424300,
+      "entries": 0
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_008.pak",
+      "bytes": 1079151264,
+      "mtimeNs": 1763395523923816300,
+      "entries": 15726
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_008.pak",
+      "bytes": 42684784,
+      "mtimeNs": 1763395523948989400,
+      "entries": 2999
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_009.pak",
+      "bytes": 18455695,
+      "mtimeNs": 1763395523924816200,
+      "entries": 74
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_009.pak",
+      "bytes": 144,
+      "mtimeNs": 1763397903056368400,
+      "entries": 0
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_010.pak",
+      "bytes": 3371925004,
+      "mtimeNs": 1763395523927823700,
+      "entries": 58561
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_010.pak",
+      "bytes": 578804136,
+      "mtimeNs": 1763395523950987200,
+      "entries": 2906
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_011.pak",
+      "bytes": 552402,
+      "mtimeNs": 1763642644508319800,
+      "entries": 81
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_011.pak",
+      "bytes": 144,
+      "mtimeNs": 1763397914564114700,
+      "entries": 0
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_012.pak",
+      "bytes": 12251558433,
+      "mtimeNs": 1765893538334409500,
+      "entries": 149081
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_012.pak",
+      "bytes": 2523649180,
+      "mtimeNs": 1765893538335409200,
+      "entries": 6501
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_013.pak",
+      "bytes": 1283445660,
+      "mtimeNs": 1769788080286965600,
+      "entries": 16171
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_013.pak",
+      "bytes": 3688220,
+      "mtimeNs": 1769788080286965600,
+      "entries": 57
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_014.pak",
+      "bytes": 20727108579,
+      "mtimeNs": 1771953317105793000,
+      "entries": 56801
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_014.pak",
+      "bytes": 1275333672,
+      "mtimeNs": 1771953317106796700,
+      "entries": 3253
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_015.pak",
+      "bytes": 3204650086,
+      "mtimeNs": 1793152056951850900,
+      "entries": 38224
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_015.pak",
+      "bytes": 695220264,
+      "mtimeNs": 1793152056954851400,
+      "entries": 1519
+    }
+  ],
+  "nullTextures": [
+    {
+      "logical": "natives/stm/systems/rendering/nullnormalroughnessocclusion.tex",
+      "currentPakVersion": "241106027",
+      "versions": [
+        {
+          "resource": "natives/stm/systems/rendering/nullnormalroughnessocclusion.tex.143221013",
+          "source": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullnormalroughnessocclusion.tex.143221013",
+          "bytes": 568,
+          "sha256": "748afb2ced612bfb696d2a6e2be3d5b0fb686ad76f204ed1e7cbc32e57cd0da8",
+          "pixels": {
+            "version": 143221013,
+            "format": 98,
+            "width": 8,
+            "height": 8,
+            "tightBlocksSha256": "2feb1b2ece93f704ca328c0d3103f444c3b5634955e60d75643910463969ae8b",
+            "rgbaSha256": "3963fa016a2877c85d815d29037713736073e76031b235fc6dba5e1df6697757",
+            "uniqueRGBA8": [
+              [
+                127,
+                127,
+                255,
+                127
+              ]
+            ],
+            "pixelCount": 64
+          },
+          "currentPakOccurrences": []
+        },
+        {
+          "resource": "natives/stm/systems/rendering/nullnormalroughnessocclusion.tex.241106027",
+          "source": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullnormalroughnessocclusion.tex.241106027",
+          "bytes": 576,
+          "sha256": "b6d12ba9c0393820aeb4ecbbacc79832f408009d7c552841061703fd23ce973f",
+          "pixels": {
+            "version": 241106027,
+            "format": 98,
+            "width": 8,
+            "height": 8,
+            "tightBlocksSha256": "ae3890b47e37219c8cfbd4ea69869f92b13e9f345bfef234a21ae4b53208778e",
+            "rgbaSha256": "3e6c35511f8947ecd67ff44d314d0f398fa0f373a7f83e023aa91dc4b88381b0",
+            "uniqueRGBA8": [
+              [
+                128,
+                127,
+                255,
+                127
+              ]
+            ],
+            "pixelCount": 64
+          },
+          "currentPakOccurrences": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak",
+              "priority": 1,
+              "resource": "natives/stm/systems/rendering/nullnormalroughnessocclusion.tex.241106027",
+              "entry": {
+                "offset": 22373547528,
+                "compressed": 576,
+                "size": 576,
+                "compression": 0,
+                "encryption": 0,
+                "chunk_mode": 0
+              },
+              "bytes": 576,
+              "sha256": "b6d12ba9c0393820aeb4ecbbacc79832f408009d7c552841061703fd23ce973f"
+            }
+          ],
+          "matchesCurrentPakBytes": true
+        }
+      ],
+      "decodedPixelsEqualAcrossDiskVersions": false
+    },
+    {
+      "logical": "natives/stm/systems/rendering/nullatos.tex",
+      "currentPakVersion": "241106027",
+      "versions": [
+        {
+          "resource": "natives/stm/systems/rendering/nullatos.tex.143221013",
+          "source": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullatos.tex.143221013",
+          "bytes": 568,
+          "sha256": "a94f02a8cefc546300fa7d589f7cfe92c7576438bdd9d2c13f066658f0e6e8c3",
+          "pixels": {
+            "version": 143221013,
+            "format": 71,
+            "width": 8,
+            "height": 8,
+            "tightBlocksSha256": "3e899798852b1ddde1ee83b38a73103cfeee8646a6e712da6807b6b44a85aefc",
+            "rgbaSha256": "9fe1c615fd67b5a72dad5c4ecc274ecde2c73ee4873d34cf96996261cc44539b",
+            "uniqueRGBA8": [
+              [
+                255,
+                0,
+                255,
+                255
+              ]
+            ],
+            "pixelCount": 64
+          },
+          "currentPakOccurrences": []
+        },
+        {
+          "resource": "natives/stm/systems/rendering/nullatos.tex.241106027",
+          "source": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullatos.tex.241106027",
+          "bytes": 576,
+          "sha256": "b139465e08e042dccca1c44eaf56894b6e05a09ebae66a02789f46a3acc98db8",
+          "pixels": {
+            "version": 241106027,
+            "format": 71,
+            "width": 8,
+            "height": 8,
+            "tightBlocksSha256": "2e2a104621c341d5568f0b1e1146fbdbaca8794932171a2093f382c1cfe71fd6",
+            "rgbaSha256": "9fe1c615fd67b5a72dad5c4ecc274ecde2c73ee4873d34cf96996261cc44539b",
+            "uniqueRGBA8": [
+              [
+                255,
+                0,
+                255,
+                255
+              ]
+            ],
+            "pixelCount": 64
+          },
+          "currentPakOccurrences": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak",
+              "priority": 1,
+              "resource": "natives/stm/systems/rendering/nullatos.tex.241106027",
+              "entry": {
+                "offset": 22366285560,
+                "compressed": 576,
+                "size": 576,
+                "compression": 0,
+                "encryption": 0,
+                "chunk_mode": 0
+              },
+              "bytes": 576,
+              "sha256": "b139465e08e042dccca1c44eaf56894b6e05a09ebae66a02789f46a3acc98db8"
+            }
+          ],
+          "matchesCurrentPakBytes": true
+        }
+      ],
+      "decodedPixelsEqualAcrossDiskVersions": true
+    },
+    {
+      "logical": "natives/stm/systems/rendering/nullwhite.tex",
+      "currentPakVersion": "241106027",
+      "versions": [
+        {
+          "resource": "natives/stm/systems/rendering/nullwhite.tex.143221013",
+          "source": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullwhite.tex.143221013",
+          "bytes": 568,
+          "sha256": "7091550061ac6b3b6476a2264bed77149ac8b9a3a1a42d72d4a6008ae15d44c6",
+          "pixels": {
+            "version": 143221013,
+            "format": 72,
+            "width": 8,
+            "height": 8,
+            "tightBlocksSha256": "8fa23a9e111f93237d1c75f1948057a9b19fa6a968fb013d78f88b6859380e61",
+            "rgbaSha256": "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546",
+            "uniqueRGBA8": [
+              [
+                255,
+                255,
+                255,
+                255
+              ]
+            ],
+            "pixelCount": 64
+          },
+          "currentPakOccurrences": []
+        },
+        {
+          "resource": "natives/stm/systems/rendering/nullwhite.tex.241106027",
+          "source": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullwhite.tex.241106027",
+          "bytes": 576,
+          "sha256": "5b02a09eb6b21c7716f2d5cf15243cd3cec115f27dfb69675dccb86018d08260",
+          "pixels": {
+            "version": 241106027,
+            "format": 72,
+            "width": 8,
+            "height": 8,
+            "tightBlocksSha256": "140b4dd25fba9a34726bc92b4c31e9d58d2b128837285f66a24c6c5982cf41b7",
+            "rgbaSha256": "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546",
+            "uniqueRGBA8": [
+              [
+                255,
+                255,
+                255,
+                255
+              ]
+            ],
+            "pixelCount": 64
+          },
+          "currentPakOccurrences": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak",
+              "priority": 1,
+              "resource": "natives/stm/systems/rendering/nullwhite.tex.241106027",
+              "entry": {
+                "offset": 22331334596,
+                "compressed": 576,
+                "size": 576,
+                "compression": 0,
+                "encryption": 0,
+                "chunk_mode": 0
+              },
+              "bytes": 576,
+              "sha256": "5b02a09eb6b21c7716f2d5cf15243cd3cec115f27dfb69675dccb86018d08260"
+            }
+          ],
+          "matchesCurrentPakBytes": true
+        }
+      ],
+      "decodedPixelsEqualAcrossDiskVersions": true
+    },
+    {
+      "logical": "natives/stm/systems/rendering/nullgray.tex",
+      "currentPakVersion": "241106027",
+      "versions": [
+        {
+          "resource": "natives/stm/systems/rendering/nullgray.tex.143221013",
+          "source": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullgray.tex.143221013",
+          "bytes": 312,
+          "sha256": "96d2a35a7a0115c5e351fd2ddbb5a68e98ecc4168cba6c2c3b997bfa1f2c563e",
+          "pixels": {
+            "version": 143221013,
+            "format": 71,
+            "width": 4,
+            "height": 4,
+            "tightBlocksSha256": "6071346920eef55ed28e55f714e278770a77e0094dbfa5d2675ff54f09af3f8f",
+            "rgbaSha256": "ca79fedefca098c210d294ae18a3ce8ab2434a59555805e3f6c075fdb3c990e0",
+            "uniqueRGBA8": [
+              [
+                129,
+                129,
+                129,
+                255
+              ]
+            ],
+            "pixelCount": 16
+          },
+          "currentPakOccurrences": []
+        },
+        {
+          "resource": "natives/stm/systems/rendering/nullgray.tex.241106027",
+          "source": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullgray.tex.241106027",
+          "bytes": 320,
+          "sha256": "17d28d4660496ede7aef94f2fe8b36dad4d8457f8723cbc006e4409b39d426e0",
+          "pixels": {
+            "version": 241106027,
+            "format": 71,
+            "width": 4,
+            "height": 4,
+            "tightBlocksSha256": "50533cfbab9c31c88cb72c30df4e11ca934c934641ca2520234105ee5c226eed",
+            "rgbaSha256": "43428aed2502c99203226e68dea77e982186ebef9476f8f784cc95558759fb43",
+            "uniqueRGBA8": [
+              [
+                129,
+                128,
+                129,
+                255
+              ]
+            ],
+            "pixelCount": 16
+          },
+          "currentPakOccurrences": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak",
+              "priority": 1,
+              "resource": "natives/stm/systems/rendering/nullgray.tex.241106027",
+              "entry": {
+                "offset": 22346450584,
+                "compressed": 320,
+                "size": 320,
+                "compression": 0,
+                "encryption": 0,
+                "chunk_mode": 0
+              },
+              "bytes": 320,
+              "sha256": "17d28d4660496ede7aef94f2fe8b36dad4d8457f8723cbc006e4409b39d426e0"
+            }
+          ],
+          "matchesCurrentPakBytes": true
+        }
+      ],
+      "decodedPixelsEqualAcrossDiskVersions": false
+    },
+    {
+      "logical": "natives/stm/systems/rendering/nullblack.tex",
+      "currentPakVersion": "241106027",
+      "versions": [
+        {
+          "resource": "natives/stm/systems/rendering/nullblack.tex.143221013",
+          "source": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullblack.tex.143221013",
+          "bytes": 568,
+          "sha256": "717ffe39423634f29b0e7b1438150018ea311d3ab36ba69b51e18fda3eb9babe",
+          "pixels": {
+            "version": 143221013,
+            "format": 72,
+            "width": 8,
+            "height": 8,
+            "tightBlocksSha256": "7cb4e010a5e06835c6ce634a13a198c9d51b0eb494562f258ee6a0ef174d1767",
+            "rgbaSha256": "2c893cd47b6757133987906e00c55e6dcce3c567b9df9e7f91ffecd3604cc6a6",
+            "uniqueRGBA8": [
+              [
+                0,
+                0,
+                0,
+                255
+              ]
+            ],
+            "pixelCount": 64
+          },
+          "currentPakOccurrences": []
+        },
+        {
+          "resource": "natives/stm/systems/rendering/nullblack.tex.241106027",
+          "source": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullblack.tex.241106027",
+          "bytes": 576,
+          "sha256": "de7f8200f21bb54cbfbfefa68ce559be04539e6a9d48f550913474f230e4d04f",
+          "pixels": {
+            "version": 241106027,
+            "format": 72,
+            "width": 8,
+            "height": 8,
+            "tightBlocksSha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+            "rgbaSha256": "2c893cd47b6757133987906e00c55e6dcce3c567b9df9e7f91ffecd3604cc6a6",
+            "uniqueRGBA8": [
+              [
+                0,
+                0,
+                0,
+                255
+              ]
+            ],
+            "pixelCount": 64
+          },
+          "currentPakOccurrences": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak",
+              "priority": 1,
+              "resource": "natives/stm/systems/rendering/nullblack.tex.241106027",
+              "entry": {
+                "offset": 22335281988,
+                "compressed": 576,
+                "size": 576,
+                "compression": 0,
+                "encryption": 0,
+                "chunk_mode": 0
+              },
+              "bytes": 576,
+              "sha256": "de7f8200f21bb54cbfbfefa68ce559be04539e6a9d48f550913474f230e4d04f"
+            }
+          ],
+          "matchesCurrentPakBytes": true
+        }
+      ],
+      "decodedPixelsEqualAcrossDiskVersions": true
+    }
+  ],
+  "recommendation": "Keep mixed historical library/source untouched. Create an explicitly current-PAK-scoped acceptance library/source from verified current resources; its five null inputs have exactly one real current version. Do not silently choose a version in mixed-source resolver."
+}

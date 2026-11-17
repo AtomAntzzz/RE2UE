@@ -71,3 +71,9 @@ Surface 有 Detail、Recolor、Color Variation。Skin 有 Detail、Recolor、原
 commandlet 进入 Python 时，已挂载插件的资产注册可能仍未完成；因此入口在创建任何资产前同步扫描一次 `/RE2UE/Materials`。此处不是逐层增加兼容处理，而是针对实际出现的“文件已存在、注册表却尚未发现”故障。
 
 离线回归同时检查重建 Material/MF 时旧节点全部删除，以及染色启用后全局 BaseColor 恰好乘一次、未重复乘旧基础颜色。
+
+## 2026-11-17：UE 5.8 连线使用缩短后的 pin 名
+
+PRAG 眼球图首次实际生成在 Power 连线失败：`MaterialExpressionPower` 的 C++ 属性为 `Exponent`，但 `MaterialEditingLibrary::GetExpressionInputByName` 会先调用 `UMaterialGraphNode::GetShortenPinName`，真实连线名为 `Exp`。同一接口还将 Coordinates→UVs、TextureObject→Tex、Input→空名称转换；应查询 `get_material_expression_input_names` 或核对本机源码，不能照搬 C++ 字段名。生成器已使用 `Exp`；完整重跑九图成功，不能把 `py_compile` 或失败前保存的部分图当作 API 验收。
+
+新增 SourceOct 数学测试保留与普通 RGB/AG/RG 解码的区别，检查源 NRRH 的坐标轴和 signed-square 非线性样本；离线执行器补齐 Abs/OneMinus，七个既有及新增数学/连线/重建用例通过。三游戏独立源 shader 数值与实际41槽映射范围见[本轮材质报告](2026-11-17-three-game-materials.md)。

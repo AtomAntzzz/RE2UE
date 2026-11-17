@@ -84,10 +84,11 @@ class Graph:
                        sampler_type=(unreal.MaterialSamplerType.SAMPLERTYPE_COLOR if color
                                      else unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR), group=self.group)
 
-    def sample(self, texture, uv, color=False):
+    def sample(self, texture, uv, color=False, shared=False):
+        sampler = {"sampler_source": unreal.SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS} if shared else {}
         return self.op('TextureSample', sampler_type=(unreal.MaterialSamplerType.SAMPLERTYPE_COLOR if color
                       else unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR),
-                      inputs={'Tex': texture, 'UVs': uv})
+                      inputs={'Tex': texture, 'UVs': uv}, **sampler)
 
 
 def channel(source, name):
@@ -120,6 +121,17 @@ def build_normal_decode(g):
     ag = g.op('AppendVector', inputs={'A': mask(g, signed, 'a'), 'B': mask(g, signed, 'g')})
     g.out('AG', g.op('DeriveNormalZ', inputs={'Input': ag}))
     g.out('RG', g.op('DeriveNormalZ', inputs={'Input': mask(g, signed, 'rg')}))
+    # Observed MHW NRRO and MHW/Onimusha NRRH shader encoding, distinct from AG XY.
+    a, b = mask(g, signed, 'g'), mask(g, signed, 'a')
+    a = mul(g, a, g.op('Abs', inputs={'Input': a}))
+    b = mul(g, b, g.op('Abs', inputs={'Input': b}))
+    x = g.op('Multiply', const_b=.5, inputs={'A': g.op('Add', inputs={'A': a, 'B': b})})
+    y = g.op('Multiply', const_b=.5, inputs={'A': g.op('Subtract', inputs={'A': a, 'B': b})})
+    z = g.op('OneMinus', inputs={'Input': g.op('Add', inputs={
+        'A': g.op('Abs', inputs={'Input': x}), 'B': g.op('Abs', inputs={'Input': y})})})
+    xyz = g.op('AppendVector', inputs={'A': g.op('AppendVector', inputs={'A': x, 'B': y}), 'B': z})
+    g.out('SourceOct', g.op('Normalize', inputs={'Input': xyz}))
+
 
 
 def build_normal_blend(g):
@@ -257,6 +269,116 @@ def add_detail_recolor(g, functions, textures, uv0, uv1, base, normal, roughness
     return base, normal, roughness
 
 
+def source_detail_layers(g, functions, textures, uv0, uv1, roots):
+    g.section_start('Source Detail', 'Observed MHW/Onimusha ALBD/NRRH layers; native normal composition and modulation approximation.')
+    one = g.op('Constant', r=1)
+    flat = g.op('Constant3Vector', constant=(0, 0, 1, 0))
+    half = g.op('Constant3Vector', constant=(.5, .5, .5, 0))
+    modulate = g.param('SourceDetailModulate', 0)
+    color = lerp(g, roots['BaseColor'], half, modulate)
+    roughness, metallic, normal = roots['Roughness'], roots['Metallic'], roots['Normal']
+    detail_uv = g.switch('UseSourceDetailUV1', uv0, uv1)
+    mask_uv = transformed_uv(g, functions, g.switch('UseSourceDetailMaskUV1', uv0, uv1), 'SourceDetailMaskUVTilingOffset')
+    mask_sample = g.sample(g.texture('SourceDetailMaskMap', textures['black_data']), mask_uv, shared=True)
+    for letter in 'RGBA':
+        prefix = 'SourceDetail' + letter
+        flip = g.param(prefix + 'Flip', 0)
+        flipped_uv = g.op('AppendVector', inputs={'A': mask(g, detail_uv, 'g'), 'B': mask(g, detail_uv, 'r')})
+        uv = transformed_uv(g, functions, lerp(g, detail_uv, flipped_uv, flip), prefix + 'UVTilingOffset')
+        albd = g.sample(g.texture(prefix + 'BaseMap', textures['white'], True), uv, True, shared=True)
+        nrrh = g.sample(g.texture(prefix + 'PackedMap', textures['normal_ag']), uv, shared=True)
+        tint = g.param(prefix + 'Color', (.5, .5, .5, 1), 'Vector')
+        layer_color = g.op('Multiply', const_b=4, inputs={'A': mul(g, albd, mul(g, tint, tint))})
+        height = lerp(g, one, channel(nrrh, 'B'), g.param(prefix + 'UseHeight', 1))
+        width = g.param(prefix + 'HeightWidth', 0)
+        threshold = g.param(prefix + 'HeightThreshold', 1)
+        # Source zero width substitutes 1e-4 before a saturated cubic smoothstep.
+        bias = g.op('Subtract', inputs={'A': width, 'B': mul(g,
+            g.op('Add', const_b=1, inputs={'A': width}), g.op('OneMinus', inputs={'Input': threshold}))})
+        alpha = g.op('Saturate', inputs={'Input': g.op('Divide', inputs={
+            'A': g.op('Saturate', inputs={'Input': g.op('Add', inputs={'A': height, 'B': bias})}),
+            'B': g.op('Max', const_b=.0001, inputs={'A': width})})})
+        smooth = mul(g, mul(g, alpha, alpha), g.op('Subtract', const_a=3, inputs={'B': g.op('Multiply', const_b=2, inputs={'A': alpha})}))
+        weight = mul(g, channel(mask_sample, letter), smooth)
+        next_color = lerp(g, color, layer_color, mul(g, weight, channel(tint, 'A')))
+        layer_roughness = g.op('Multiply', const_b=2, inputs={'A': mul(g, channel(nrrh, 'R'), g.param(prefix + 'Roughness', .5))})
+        next_roughness = lerp(g, roughness, layer_roughness, mul(g, weight, g.param(prefix + 'RoughnessBlend', 1)))
+        layer_metallic = g.op('Multiply', const_b=2, inputs={'A': mul(g, g.op('OneMinus', inputs={'Input': channel(albd, 'A')}), g.param(prefix + 'Metallic', .5))})
+        next_metallic = lerp(g, metallic, layer_metallic, weight)
+        oct_normal = channel(g.call('NormalDecode', functions, Packed=rgba(g, nrrh)), 'SourceOct')
+        xy = g.op('AppendVector', inputs={'A': mask(g, oct_normal, 'r'),
+            'B': mul(g, mask(g, oct_normal, 'g'), g.param(prefix + 'NormalYSign', 1))})
+        flipped_xy = g.op('Multiply', const_b=-1, inputs={'A': g.op('AppendVector', inputs={'A': mask(g, xy, 'g'), 'B': mask(g, xy, 'r')})})
+        xy = mul(g, lerp(g, xy, flipped_xy, flip), g.op('Multiply', const_b=2, inputs={'A': g.param(prefix + 'NormalStrength', .5)}))
+        detail_normal = g.op('Normalize', inputs={'Input': g.op('AppendVector', inputs={'A': xy, 'B': one})})
+        detail_normal = g.op('Normalize', inputs={'Input': lerp(g, flat, detail_normal, weight)})
+        next_normal = channel(g.call('NormalBlend', functions, BaseNormal=normal, DetailNormal=detail_normal), 'Normal')
+        color = g.switch('Use' + prefix, color, next_color)
+        roughness = g.switch('Use' + prefix, roughness, next_roughness)
+        metallic = g.switch('Use' + prefix, metallic, next_metallic)
+        normal = g.switch('Use' + prefix, normal, next_normal)
+    color = lerp(g, color, g.op('Multiply', const_b=2, inputs={'A': mul(g, roots['BaseColor'], color)}), modulate)
+    for name, value in [('BaseColor', color), ('Roughness', roughness), ('Metallic', metallic), ('Normal', normal)]:
+        roots[name] = g.switch('UseSourceDetail', roots[name], value)
+    return roots
+
+
+def pragmata_eye_color(g, textures, uv0, uv1):
+    g.section_start('PRAGMATA Eye', 'Source UV0 iris / UV1 vein equations; static front-view, no lens displacement or caustics.')
+    one = g.op('Constant', r=1)
+    def add(a, b): return g.op('Add', inputs={'A': a, 'B': b})
+    def sub(a, b): return g.op('Subtract', inputs={'A': a, 'B': b})
+    def scale(a, b): return g.op('Multiply', const_b=b, inputs={'A': a})
+    def inv(a): return g.op('OneMinus', inputs={'Input': a})
+    def sat(a): return g.op('Saturate', inputs={'Input': a})
+    def div(a, b): return g.op('Divide', inputs={'A': a, 'B': g.op('Max', const_b=.0001, inputs={'A': b})})
+    def length(a): return g.op('SquareRoot', inputs={'Input': g.op('DotProduct', inputs={'A': a, 'B': a})})
+    def param(name, default=0): return g.param('PragEye' + name, default)
+    def vector(name, default=(1, 1, 1, 1)): return g.param('PragEye' + name, default, 'Vector')
+    # MaterialEditingLibrary resolves shortened graph pins: Exponent is exposed as Exp.
+    def power(a, b): return g.op('Power', inputs={'Base': g.op('Max', const_b=.000001, inputs={'A': a}), 'Exp': b})
+    signed = sub(scale(uv0, 2), one)
+    radial = div(signed, param('IrisRadius', 1))
+    radius = length(radial)
+    rotation = vector('Rotation', (1, 0, 0, 0))
+    x, y = mask(g, radial, 'r'), mask(g, radial, 'g')
+    c, sine = mask(g, rotation, 'r'), mask(g, rotation, 'g')
+    rotated = g.op('AppendVector', inputs={'A': sub(mul(g, x, c), mul(g, y, sine)), 'B': add(mul(g, y, c), mul(g, x, sine))})
+    rotated = mul(g, rotated, sub(param('IrisEndUV', 1), param('IrisStartUV')))
+    radial_offset = mul(g, div(rotated, length(rotated)), param('IrisStartUV'))
+    iris_uv = sat(add(scale(add(rotated, radial_offset), .5), g.op('Constant2Vector', r=.5, g=.5)))
+    iris = mul(g, g.sample(g.texture('PragEyeIrisMap', textures['white'], True), iris_uv, True), vector('IrisColor'))
+    sclera = vector('ScleraColor')
+    veins = g.texture('PragEyeScleraMap', textures['white_data'])
+    for i, letter in enumerate('RGB', 1):
+        u = g.op('Frac', inputs={'Input': add(mask(g, uv1, 'r'), param(f'Layer{i}Rotation'))})
+        v = add(mask(g, uv1, 'g'), param('ScleraStartUV'))
+        sample = g.sample(veins, g.op('AppendVector', inputs={'A': u, 'B': v}))
+        layer_mask = param(f'Layer{i}Mask', 1)
+        q = sat(div(add(sub(layer_mask, one), scale(channel(sample, letter), .5)), layer_mask))
+        tint = vector(f'Layer{i}Color')
+        # Source piecewise inverse-overlay, expressed continuously with max.
+        lower = g.op('Max', const_b=0, inputs={'A': inv(scale(q, 2))})
+        vein = add(mul(g, scale(inv(q), 2), tint), mul(g, lower, inv(scale(tint, 2))))
+        sclera = mul(g, sclera, sat(power(vein, scale(param(f'Layer{i}Power'), 2.2))))
+    redness = sat(div(add(sub(param('RednessMask', 1), one), length(signed)), param('RednessMask', 1)))
+    redness = sat(lerp(g, one, vector('RednessColor'), mul(g, redness, param('RednessPower'))))
+    sclera = mul(g, sclera, redness)
+    inner = power(sat(div(inv(radius), param('LimbusRadius', 1))), param('LimbusPower', 1))
+    limbus_color = vector('LimbusColor')
+    iris = mul(g, iris, lerp(g, limbus_color, one, inner))
+    blend_radius = param('BlendRadius', 1)
+    blend = sat(div(inv(radius), blend_radius))
+    blend = add(scale(g.op('Sine', period=1, inputs={'Input': sub(scale(inv(blend), .5), g.op('Constant', r=.25))}), .5), g.op('Constant', r=.5))
+    color = lerp(g, iris, sclera, blend)
+    outer_radius = param('OutsideLimbusRadius', 1)
+    outside = add(add(sub(scale(blend_radius, .7), one), outer_radius), radius)
+    outside = g.op('Min', const_b=1, inputs={'A': g.op('Abs', inputs={'Input': sub(div(outside, outer_radius), one)})})
+    ring = add(scale(g.op('Sine', period=1, inputs={'Input': sub(scale(outside, .5), g.op('Constant', r=.25))}), .5), g.op('Constant', r=.5))
+    ring = sat(add(add(mul(g, ring, inv(blend_radius)), inv(channel(limbus_color, 'A'))), blend_radius))
+    return lerp(g, limbus_color, color, power(ring, param('LimbusPower', 1)))
+
+
 def create_surface(family, functions, textures, scratch):
     name = 'M_DD2SurfaceV3' + ('' if family == 'Surface' else '_' + family)
     mat = asset(name, FOLDER)
@@ -307,6 +429,11 @@ def create_surface(family, functions, textures, scratch):
 
     g.section_start('Mask', 'Opacity channels: base A, packed B, mask R/A. AO: mask B/R or packed B.')
     mask_opacity = g.switch('MaskOpacityAlpha', channel(mask_sample, 'R'), channel(mask_sample, 'A'))
+    # Source-informed static MSDF cutout: median RGB. Runtime derivative filtering is not reproduced.
+    rg_min = g.op('Min', inputs={'A': channel(mask_sample, 'R'), 'B': channel(mask_sample, 'G')})
+    rg_max = g.op('Max', inputs={'A': channel(mask_sample, 'R'), 'B': channel(mask_sample, 'G')})
+    msdf = g.op('Max', inputs={'A': rg_min, 'B': g.op('Min', inputs={'A': rg_max, 'B': channel(mask_sample, 'B')})})
+    mask_opacity = g.switch('UseMaskMSDF', mask_opacity, msdf)
     opacity = mul(g, g.param('Opacity', 1), g.switch('UseBaseOpacity', one, channel(base_sample, 'A')))
     opacity = mul(g, opacity, g.switch('UsePackedOpacity', one, channel(packed, 'B')))
     opacity = mul(g, opacity, g.switch('UseMaskOpacity', one, mask_opacity))
@@ -318,7 +445,7 @@ def create_surface(family, functions, textures, scratch):
     roots = {'Opacity': opacity, 'OpacityMask': opacity, 'EmissiveColor': emissive}
     limitations = []
     if family == 'Unlit':
-        roots['EmissiveColor'] = g.op('Add', inputs={'A': base, 'B': emissive})
+        roots['EmissiveColor'] = g.switch('UseEmissionOnly', g.op('Add', inputs={'A': base, 'B': emissive}), emissive)
         limitations.append('Unlit color/opacity/emission only; no VFX simulation, distortion, or procedural animation.')
     else:
         g.section_start('Normal and PBR', 'RGB / AG / RG decode without green flip; continuous roughness and AO intensity.')
@@ -328,6 +455,7 @@ def create_surface(family, functions, textures, scratch):
             decoded = g.call('NormalDecode', functions, Packed=rgba(g, packed))
             normal = g.switch('NormalPacking', channel(decoded, 'RGB'), channel(decoded, 'AG'))
             normal = g.switch('NormalRG', normal, channel(decoded, 'RG'))
+            normal = g.switch('UseSourceOctNormal', normal, channel(decoded, 'SourceOct'))
             normal = g.op('Normalize', inputs={'Input': g.switch('UseNormalMap', flat, normal)})
         packed_roughness = g.switch('NormalPacking', channel(packed, 'A'), channel(packed, 'R'))
         roughness = g.op('Saturate', inputs={'Input': g.switch('UsePackedRoughness', g.param('Roughness', 0.5),
@@ -365,29 +493,35 @@ def create_surface(family, functions, textures, scratch):
             limitations.append('Native foliage/subsurface shading; no source wind, skin microstructure, or runtime scattering profile.')
 
         if family == 'Layered':
-            g.section_start('Layer', 'Base + second material attributes. LDOA.R OR vertex R. Height/world projections not inferred.')
-            layer_uv = transformed_uv(g, functions, g.switch('UseLayerUV1', uv0, uv1), 'LayerUVTilingOffset')
+            roots = source_detail_layers(g, functions, textures, uv0, uv1, roots)
+            g.section_start('Layer', 'LDOA/vertex R or LYMO: foundation B, layer1 R, layer2 G, AO A. No height/world projection.')
             layer_mask_uv = transformed_uv(g, functions, g.switch('UseLayerMaskUV1', uv0, uv1), 'LayerMaskUVTilingOffset')
-            layer_base = g.sample(g.texture('LayerBaseMap', textures['white'], True), layer_uv, True)
-            layer_base_color = mul(g, layer_base, g.param('LayerBaseColor', (1, 1, 1, 1), 'Vector'))
-            layer_packed = g.sample(g.texture('LayerPackedMap', textures['normal_ag']), layer_uv)
-            layer_decoded = g.call('NormalDecode', functions, Packed=rgba(g, layer_packed))
-            layer_normal = g.op('Normalize', inputs={'Input': channel(layer_decoded, 'AG')})
-            layer_roughness = g.op('Saturate', inputs={'Input': mul(g, channel(layer_packed, 'R'), g.param('LayerRoughness', 1))})
-            layer_metallic = mul(g, g.op('OneMinus', inputs={'Input': channel(layer_base, 'A')}), metallic_parameter)
-            layer_mask = channel(g.sample(g.texture('LayerMaskMap', textures['black_data']), layer_mask_uv), 'R')
-            weight = mul(g, g.switch('UseLayerVertexColor', layer_mask, channel(g.op('VertexColor'), 'R')),
-                         g.param('LayerBlend', 1))
-            base_attributes = g.op('MakeMaterialAttributes', inputs=roots)
-            layer_attributes = g.op('MakeMaterialAttributes', inputs={**roots, 'BaseColor': layer_base_color,
-                                     'Normal': layer_normal, 'Roughness': layer_roughness, 'Metallic': layer_metallic})
-            blended = channel(g.call('Layer', functions, Base=base_attributes, Layer=layer_attributes, Weight=weight), 'Attributes')
-            attributes = g.switch('UseLayer', base_attributes, blended)
-            # Break outputs by name; normal is normalized after continuous layer blending.
+            layer_mask_sample = g.sample(g.texture('LayerMaskMap', textures['black_data']), layer_mask_uv)
+            roots['AmbientOcclusion'] = g.switch('UseLayerMaskOcclusion', roots['AmbientOcclusion'],
+                                                 mul(g, roots['AmbientOcclusion'], channel(layer_mask_sample, 'A')))
+            attributes = g.op('MakeMaterialAttributes', inputs=roots)
+            for prefix, mask_channel, enable in (('LayerFoundation', 'B', 'UseLayerFoundation'),
+                                                 ('Layer', 'R', 'UseLayer'), ('Layer2', 'G', 'UseLayer2')):
+                layer_uv = transformed_uv(g, functions, g.switch('Use' + prefix + 'UV1', uv0, uv1), prefix + 'UVTilingOffset')
+                layer_base = g.sample(g.texture(prefix + 'BaseMap', textures['white'], True), layer_uv, True)
+                layer_base_color = mul(g, layer_base, g.param(prefix + 'BaseColor', (1, 1, 1, 1), 'Vector'))
+                layer_packed = g.sample(g.texture(prefix + 'PackedMap', textures['normal_ag']), layer_uv)
+                layer_decoded = g.call('NormalDecode', functions, Packed=rgba(g, layer_packed))
+                layer_normal = g.op('Normalize', inputs={'Input': channel(layer_decoded, 'AG')})
+                layer_roughness = g.op('Saturate', inputs={'Input': mul(g, channel(layer_packed, 'R'), g.param(prefix + 'Roughness', 1))})
+                layer_metallic = mul(g, g.op('OneMinus', inputs={'Input': channel(layer_base, 'A')}), g.param('LayerMetallic', 1))
+                weight = channel(layer_mask_sample, mask_channel)
+                if prefix == 'Layer':
+                    weight = g.switch('UseLayerVertexColor', weight, channel(g.op('VertexColor'), 'R'))
+                weight = mul(g, weight, g.param('LayerBlend', 1))
+                layer_attributes = g.op('MakeMaterialAttributes', inputs={**roots, 'BaseColor': layer_base_color,
+                                         'Normal': layer_normal, 'Roughness': layer_roughness, 'Metallic': layer_metallic})
+                blended = channel(g.call('Layer', functions, Base=attributes, Layer=layer_attributes, Weight=weight), 'Attributes')
+                attributes = g.switch(enable, attributes, blended)
             broken = g.op('BreakMaterialAttributes', inputs={'Input': attributes})
             roots = {key: channel(broken, key) for key in roots}
             roots['Normal'] = g.op('Normalize', inputs={'Input': channel(broken, 'Normal')})
-            limitations.append('Two texture layers with explicit LDOA/vertex weight; height blend, top snow and world projection remain unsupported.')
+            limitations.append('LDOA/vertex or LYMO B/R/G texture layers; height masks, dirt/wear response and world projection remain unsupported.')
 
         if family == 'Hair':
             g.section_start('Hair', 'Native Hair shading; UV.V root-to-tip approximation. Mesh tangent is the strand direction.')
@@ -414,6 +548,7 @@ def create_surface(family, functions, textures, scratch):
                                  sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
             iris = channel(g.call('Recolor', functions, UV=iris_uv, Mask1=iris_mask, Mask2=black_texture, **iris_inputs), 'Color')
             roots['BaseColor'] = g.switch('UseIrisColor', base, mul(g, base, iris))
+            roots['BaseColor'] = g.switch('UsePragmataEye', roots['BaseColor'], pragmata_eye_color(g, textures, uv0, uv1))
             roots['ClearCoat'] = one
             roots['ClearCoatRoughness'] = g.param('EyeCoatRoughness', 0.05)
             limitations.append('Clear-coat eye approximation; no separate cornea normal, parallax, pupil animation, or eyelid joint occlusion.')
