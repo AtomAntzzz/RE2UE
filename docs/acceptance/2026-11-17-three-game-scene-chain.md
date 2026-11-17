@@ -118,7 +118,7 @@ PRAGMATA于06:06:55 UTC已单独Runtime通过：7模拟骨最大平移1.443623cm
 
 新增读取只针对该已观察type+CRC，使用Enabled和DrawDefault保留可见性，沿用普通STMESH/MDF场景准备与生成入口。风、公告板朝向、LOD过渡及组件材质覆盖保留明确近似诊断；其他未知CRC继续拒绝，未支持组件继续计数。固定Oracle扩为43样本，其中新场景独立预期25节点（23对象+2folder）、7Mesh（6普通+1STMESH）、0灯，并检查精确资源路径及未知SpeedTree CRC拒绝。新分支已在fullbuild5后PID102172于07:29:54.589 UTC通过43样本原生Oracle，包含该源路径/MDF与未知SpeedTree CRC拒绝；实际SCN导入也已于PID102172完成，见下一段；不能以独立STMESH Pipeline替代。完整独立调查 `work/scene-stmesh-candidates.json`，实导清单 `work/scene-stmesh-import-selection.json`。
 
-实际任务 `3C1C731444652D9C3441F686926A810B` 为Completed/Imported1，保存地图 `/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/L_sub_01`，再打开快照为25节点/7Mesh/0灯，含唯一 `SM_sm12_0021_00` 组件及源MDF生成的三个材质槽引用。任务保留SpeedTree静态近似和未支持组件诊断，无MissingSource或DefaultMaterialSlot。来源、快照SHA、实际材质与诊断计数见[SpeedTree场景证据](evidence/2026-11-17-scene-speedtree.json)。这是新增第7份World；它的独立进程重载及树木实际画面尚未核对，不并入此前六份重载分母。
+实际任务 `3C1C731444652D9C3441F686926A810B` 为Completed/Imported1，保存地图 `/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/L_sub_01`，再打开快照为25节点/7Mesh/0灯，含唯一 `SM_sm12_0021_00` 组件及源MDF生成的三个材质槽引用。任务保留SpeedTree静态近似和未支持组件诊断，无MissingSource或DefaultMaterialSlot。来源、快照SHA、实际材质与诊断计数见[SpeedTree场景证据](evidence/2026-11-17-scene-speedtree.json)。这是新增第7份World；它的独立进程重载尚未核对，树木基础色RHI捕获见后文，不并入此前六份重载分母。
 
 ## 六份场景独立进程重载
 
@@ -154,3 +154,9 @@ Point选自已验证small/complex地图；其余9组从精确schema解码的源�
 加上独立SpeedTree场景1份及新灯光场景9份，本轮已采样地图合计16个World、11,294节点、7,672Mesh组件、552灯光组件；这是各地图组件实例之和，不是唯一资产或源文件数量。独立重载仍仅将已有证据的6份代表地图计为通过，其余10份待新进程核对。
 
 额外将9组已选择光源的独立源数值与原生地图属性逐项核对：9/9类型、可见性、强度、sRGB量化颜色、色温和阴影一致；6/6聚光/投影近似的单位、米到厘米范围/半径、已声明的内外锥角映射一致。颜色允许1个8位量化级；不据此推断原游戏亮度等价。[原生属性对照](evidence/2026-11-17-nine-light-properties.json)保留源SHA、源值、原生值与每项判断。
+
+## SpeedTree基础色渲染核对
+
+实际SceneCapture在PID102172以 `SCS_BASE_COLOR` 输出已导入 `RE_Node_20` 的STMESH及三个原材质槽，1024×1024图片可见绿色叶片、枝干和裁剪后的树冠轮廓；仅隔离显示该真实树对象，没有替换成测试网格或默认材质。相机来自独立REasy LOD0包围盒及已保存Actor变换；原生组件包围盒中心与独立计算相差小于0.00001cm，实际相机位置/朝向也已记录。图片、元数据SHA和目测意见追加到[SpeedTree证据](evidence/2026-11-17-scene-speedtree.json)。清理返回dirty_maps=[]，未保存瞬态捕获对象。
+
+第一次黑图由脚本将 `[pitch,yaw,roll]` 作为位置参数传给Python `Rotator(roll,pitch,yaw)` 引起了错误朝向；改用明确命名参数并记录实际旋转。原失败图保留且不计通过，不能从那次黑图断言是关闭Lighting造成。修正后的捕获明确使用GBuffer基础色输出，证明几何与材质有可见渲染结果，不冒称Unlit视口、完整Lit场景、浏览器界面或原游戏效果验收。树木独立进程重载仍待执行。

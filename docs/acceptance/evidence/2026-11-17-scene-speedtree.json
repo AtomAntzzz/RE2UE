@@ -39,5 +39,76 @@
       "sha256": "4ff537c74e52c722a0d007720dd7e7d52341ec0961f968adb4846daed530558e"
     }
   },
-  "scope": "Actual SCN import and saved-map snapshot; independent-process reload and visible tree rendering not yet verified"
+  "scope": "Actual SCN import, saved-map snapshot and real-RHI GBuffer base-color rendering; independent-process reload, full scene lighting, browser UI and game-equivalence not verified",
+  "basecolor_capture": {
+    "metadata": {
+      "pid": 102172,
+      "map": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/L_sub_01",
+      "actor": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/L_sub_01.L_sub_01:PersistentLevel.RE_Node_20",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/SceneAssets/art/model/stagemodel/sm12/sm12_0021/Bindings/ffcc797fbbb41080b9bf41eaabb6530e/SM_sm12_0021_00.SM_sm12_0021_00",
+      "materials": [
+        "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/SceneAssets/art/model/stagemodel/sm12/sm12_0021/Bindings/ffcc797fbbb41080b9bf41eaabb6530e/MI_sm12_0021_00_Trunk_0000_Mat.MI_sm12_0021_00_Trunk_0000_Mat",
+        "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/SceneAssets/art/model/stagemodel/sm12/sm12_0021/Bindings/ffcc797fbbb41080b9bf41eaabb6530e/MI_sm12_0021_00_Atlas_0000_Mat.MI_sm12_0021_00_Atlas_0000_Mat",
+        "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/SceneAssets/art/model/stagemodel/sm12/sm12_0021/Bindings/ffcc797fbbb41080b9bf41eaabb6530e/MI_sm12_0021_00_Billboard_Mat.MI_sm12_0021_00_Billboard_Mat"
+      ],
+      "camera_location": [
+        -822.9192450602598,
+        19272.811029184766,
+        1278.154149001583
+      ],
+      "camera_rotation": [
+        -14.036243467926472,
+        36.86989764584407,
+        0
+      ],
+      "actual_camera_location": [
+        -822.9192450602598,
+        19272.811029184766,
+        1278.154149001583
+      ],
+      "actual_camera_rotation_pitch_yaw_roll": [
+        -14.0362434387207,
+        36.86989593505859,
+        -0.0
+      ],
+      "bounds_origin": [
+        -230.46165854334907,
+        19717.154225711787,
+        1093.011154504145
+      ],
+      "bounds_extent": [
+        144.65825489686722,
+        154.8923928536359,
+        171.49192205169356
+      ],
+      "bounds_radius": 188.01898193359375,
+      "component_visible": true,
+      "actor_hidden": false,
+      "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\speedtree-basecolor-capture\\tree.png",
+      "capture_source": "SCS_BASE_COLOR",
+      "scope": "Actual imported STMESH and original materials, isolated GBuffer base-color SceneCapture using real RHI. No browser UI, lighting, or game-equivalence claim."
+    },
+    "files": {
+      "capture.json": {
+        "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\speedtree-basecolor-capture\\capture.json",
+        "sha256": "d8ffd05efb6558e8722e017d109d25814d6976b58580a31a2909623e646c713d"
+      },
+      "tree.png": {
+        "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\speedtree-basecolor-capture\\tree.png",
+        "sha256": "e465fda1f34cb894cb1cfea3a5559fae21381d1b8dfcb666d1846952ef9f300e"
+      }
+    },
+    "width": 1024,
+    "height": 1024,
+    "pixels_rgb_over_2": 59038,
+    "bounds_center_max_error_cm": 4.495632310863584e-06,
+    "visual_review": "Green foliage, branching trunks and masked leaf silhouette are clearly visible against black. Base-color output is dark/linear and is not a lit scene or browser UI test.",
+    "cleanup": "Parent execution returned dirty_maps=[]; transient capture actor destroyed without saving map"
+  },
+  "failed_first_capture": {
+    "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\speedtree-unlit-capture\\tree.png",
+    "sha256": "d7f9bc441bc1734310783d3966710aea5f468c55ec9e6b8124358ed108028d7d",
+    "reason": "Python Rotator positional order was roll,pitch,yaw but supplied data was pitch,yaw,roll. Fixed with explicit named parameters; black first capture is not accepted.",
+    "subsequent_mode": "Use explicit SCS_BASE_COLOR semantics; first failure does not establish that Lighting=False alone caused black output"
+  }
 }
