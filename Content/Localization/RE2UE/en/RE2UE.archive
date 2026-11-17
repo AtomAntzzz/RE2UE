@@ -3400,6 +3400,15 @@
 				},
 				{
 					"Source": {
+						"Text": "PL_Eye retains neutral alpha-weighted iris color, UV blending, source octahedral normals and non-metallic response. UE clear coat approximates lighting; awakening textures, view-dependent refraction, caustics and runtime morphs are not reproduced. Non-zero awakening values remain in source metadata but render as neutral."
+					},
+					"Translation": {
+						"Text": "PL_Eye retains neutral alpha-weighted iris color, UV blending, source octahedral normals and non-metallic response. UE clear coat approximates lighting; awakening textures, view-dependent refraction, caustics and runtime morphs are not reproduced. Non-zero awakening values remain in source metadata but render as neutral."
+					},
+					"Key": "OnimushaEyeNeutralApproximation"
+				},
+				{
+					"Source": {
 						"Text": "PL_Face has non-zero wrinkle weights. They are retained in source metadata; the imported face uses the neutral atlas and does not reproduce that expression."
 					},
 					"Translation": {

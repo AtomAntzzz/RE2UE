@@ -3400,6 +3400,15 @@
 				},
 				{
 					"Source": {
+						"Text": "PL_Eye retains neutral alpha-weighted iris color, UV blending, source octahedral normals and non-metallic response. UE clear coat approximates lighting; awakening textures, view-dependent refraction, caustics and runtime morphs are not reproduced. Non-zero awakening values remain in source metadata but render as neutral."
+					},
+					"Translation": {
+						"Text": "PL_Eye 保留中性状态的透明度加权虹膜染色、UV 混合、源八面体法线和非金属响应。UE 清漆着色近似光照；尚未还原觉醒贴图、随视角变化的折射、焦散和运行时形变。非零觉醒参数保留在源元数据中，但仍按中性状态显示。"
+					},
+					"Key": "OnimushaEyeNeutralApproximation"
+				},
+				{
+					"Source": {
 						"Text": "PL_Face has non-zero wrinkle weights. They are retained in source metadata; the imported face uses the neutral atlas and does not reproduce that expression."
 					},
 					"Translation": {

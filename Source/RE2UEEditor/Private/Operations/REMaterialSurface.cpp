@@ -139,6 +139,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	    || bWildsWater || bOnimushaWater || bPragmataWater;
 	const bool bEyeShell = Master == TEXT("EyeshellShader_Master") && D.Parameters.Contains(TEXT("OcclusionStrength")) && D.Parameters.Contains(TEXT("TopOutlineArea"));
 	const bool bOnimushaEyeAO = D.Master.Equals(TEXT("MaterialShader/Master/Character/Variation/V_Chara_Eye_AO.mmtr"), ESearchCase::IgnoreCase);
+	const bool bOnimushaEye = D.Master.Equals(TEXT("MaterialShader/Master/Character/Variation/PL/V_Chara_PL_Eye.mmtr"), ESearchCase::IgnoreCase);
 	M.bTranslucent = bWater || bEyeShell || bOnimushaEyeAO;
 	if (M.bTranslucent)
 	{
@@ -186,7 +187,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	const bool bObservedEye = (Family(TEXT("Base_eye")) && D.Textures.Contains(TEXT("NormalRoughnessOcclusionMap"))) ||
 	    (Master.StartsWith(TEXT("V_Chara_")) && Master.Contains(TEXT("Eye")) && D.Parameters.Contains(TEXT("UseEyeRefraction")) && D.Textures.Contains(TEXT("BaseDielectricMap")));
 	const bool bPragmataEye = Master == TEXT("EyeballShader_Master") && D.Textures.Contains(TEXT("IrisBaseMap")) && D.Textures.Contains(TEXT("ScleraMap")) && D.Parameters.Contains(TEXT("IrisRadius"));
-	const bool bEye = bPragmataEye || Family(TEXT("Character_Eye")) || Family(TEXT("Character_Enemy_Eye")) || Family(TEXT("Event_Character_Eye")) || bObservedEye;
+	const bool bEye = bOnimushaEye || bPragmataEye || Family(TEXT("Character_Eye")) || Family(TEXT("Character_Enemy_Eye")) || Family(TEXT("Event_Character_Eye")) || bObservedEye;
 	if (bFoliage)
 	{
 		M.Parent = TEXT("M_DD2SurfaceV3_Foliage");
@@ -571,6 +572,18 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 			M.Vectors.Add(FName(*Name), Vector(*Name, FLinearColor::White));
 		}
 		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "ApproximateEyeSurface", "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced.").ToString());
+	}
+	if (bOnimushaEye)
+	{
+		// PS_GBuffer 0x1674e3: base alpha weights iris tint, not metallic.
+		M.Scalars.Add(TEXT("UseOnimushaEye"), 1);
+		M.Scalars.Add(TEXT("UseSourceOctNormal"), 1);
+		M.Scalars.Add(TEXT("MetallicFromBase"), 0);
+		M.Scalars.Add(TEXT("Metallic"), 0);
+		M.Scalars.Add(TEXT("OnimushaEyeBaseBlendMode"), Scalar(TEXT("BaseColor_BlendMode"), 0));
+		M.Scalars.Add(TEXT("OnimushaEyeSecondaryUVBlend"), Scalar(TEXT("Eye_SecondaryUVBlend"), 0));
+		M.Vectors.Add(TEXT("OnimushaEyeColor"), Vector(TEXT("Eye_ColorChange"), FLinearColor(.5f, .5f, .5f, 1)));
+		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "OnimushaEyeNeutralApproximation", "PL_Eye retains neutral alpha-weighted iris color, UV blending, source octahedral normals and non-metallic response. UE clear coat approximates lighting; awakening textures, view-dependent refraction, caustics and runtime morphs are not reproduced. Non-zero awakening values remain in source metadata but render as neutral.").ToString());
 	}
 	if (bEyeShell)
 	{

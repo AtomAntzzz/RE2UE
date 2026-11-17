@@ -404,6 +404,23 @@ def wilds_hair_opacity(g, alpha, occlusion, view_cosine):
     return g.switch('UseWildsHairDefaultAlpha', mul(g, coverage, smooth), adjusted)
 
 
+def onimusha_eye_uv(g, uv0, vertex_color):
+    # VS 1f9edf COLOR.rg -> INTERPOLATOR2.w/3.x -> PS 1674e3 %29/%24.
+    # Despite Eye_SecondaryUVBlend's name, this is not TEXCOORD1.
+    return lerp(g, uv0, mask(g, vertex_color, 'rg'), g.param('OnimushaEyeSecondaryUVBlend', 0))
+
+
+def onimusha_eye_color(g, base_sample, base_tint):
+    """PL_Eye PS_GBuffer 1674e3: neutral base and alpha-weighted iris tint."""
+    tint = g.op('Max', const_b=0.0010000000474974513, inputs={'A': base_tint})
+    base = mul(g, channel(base_sample, 'RGB'), tint)
+    base = g.op('Add', inputs={'A': base, 'B': mul(g, base, g.param('OnimushaEyeBaseBlendMode', 0))})
+    iris = mul(g, base, g.op('Multiply', const_b=2, inputs={'A': g.param('OnimushaEyeColor', (.5, .5, .5, 1), 'Vector')}))
+    alpha = g.op('Multiply', const_b=1.0233999490737915, inputs={'A': channel(base_sample, 'A')})
+    weight = g.op('OneMinus', inputs={'Input': g.op('Saturate', inputs={'Input': alpha})})
+    return lerp(g, base, iris, weight)
+
+
 def onimusha_eye_ao_opacity(g, primary, secondary):
     """V_Chara_Eye_AO PS_GBufferDecal 1a0695 / PS_Forward 7c589 static alpha."""
     twice = g.op('Multiply', const_b=2, inputs={'A': mul(g, primary, secondary)})
@@ -475,6 +492,12 @@ def create_surface(family, functions, textures, scratch):
     if family != 'Unlit':
         ao_uv_source = g.switch('UseAOUV1', uv0, uv1)
         ao_uv = channel(g.call('UV', functions, UV=ao_uv_source, TilingOffset=uv_transform_rgba), 'UV')
+
+    if family == 'Eye':
+        eye_uv = onimusha_eye_uv(g, uv0, g.op('VertexColor'))
+        base_uv = g.switch('UseOnimushaEye', base_uv, eye_uv)
+        uv = g.switch('UseOnimushaEye', uv, eye_uv)
+        ao_uv = g.switch('UseOnimushaEye', ao_uv, eye_uv)
 
     if family == 'Water':
         g.section_start('Water Flow', 'Native UV/time approximation; RE sequence/RT/SDF simulation is not reconstructed.')
@@ -642,6 +665,8 @@ def create_surface(family, functions, textures, scratch):
             iris = channel(g.call('Recolor', functions, UV=iris_uv, Mask1=iris_mask, Mask2=black_texture, **iris_inputs), 'Color')
             roots['BaseColor'] = g.switch('UseIrisColor', base, mul(g, base, iris))
             roots['BaseColor'] = g.switch('UsePragmataEye', roots['BaseColor'], pragmata_eye_color(g, textures, uv0, uv1))
+            eye_color = g.switch('UseBaseMap', base_tint, onimusha_eye_color(g, base_sample, base_tint))
+            roots['BaseColor'] = g.switch('UseOnimushaEye', roots['BaseColor'], eye_color)
             roots['ClearCoat'] = one
             roots['ClearCoatRoughness'] = g.param('EyeCoatRoughness', 0.05)
             limitations.append('Clear-coat eye approximation; no separate cornea normal, parallax, pupil animation, or eyelid joint occlusion.')
