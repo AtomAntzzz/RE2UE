@@ -140,7 +140,8 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	const bool bEyeShell = Master == TEXT("EyeshellShader_Master") && D.Parameters.Contains(TEXT("OcclusionStrength")) && D.Parameters.Contains(TEXT("TopOutlineArea"));
 	const bool bOnimushaEyeAO = D.Master.Equals(TEXT("MaterialShader/Master/Character/Variation/V_Chara_Eye_AO.mmtr"), ESearchCase::IgnoreCase);
 	const bool bOnimushaEye = D.Master.Equals(TEXT("MaterialShader/Master/Character/Variation/PL/V_Chara_PL_Eye.mmtr"), ESearchCase::IgnoreCase);
-	M.bTranslucent = bWater || bEyeShell || bOnimushaEyeAO;
+	const bool bOnimushaCornea = D.Master.Equals(TEXT("MaterialShader/Master/Character/Variation/V_Chara_Cornea.mmtr"), ESearchCase::IgnoreCase);
+	M.bTranslucent = bWater || bEyeShell || bOnimushaEyeAO || bOnimushaCornea;
 	if (M.bTranslucent)
 	{
 		M.bMasked = false;
@@ -198,7 +199,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		M.Parent = TEXT("M_DD2SurfaceV3_Skin");
 	}
 	else if (bHair) M.Parent = TEXT("M_DD2SurfaceV3_Hair");
-	else if (bEyeShell || bOnimushaEyeAO) M.Parent = TEXT("M_DD2SurfaceV3_EyeShell");
+	else if (bEyeShell || bOnimushaEyeAO || bOnimushaCornea) M.Parent = TEXT("M_DD2SurfaceV3_EyeShell");
 	else if (bEye) M.Parent = TEXT("M_DD2SurfaceV3_Eye");
 	else if (bWater) M.Parent = TEXT("M_DD2SurfaceV3_Water");
 	else if (Family(TEXT("Env_Decal")) || Family(TEXT("Env_VolumeDecal")) || Family(TEXT("Character_Decal")) ||
@@ -584,6 +585,19 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		M.Scalars.Add(TEXT("OnimushaEyeSecondaryUVBlend"), Scalar(TEXT("Eye_SecondaryUVBlend"), 0));
 		M.Vectors.Add(TEXT("OnimushaEyeColor"), Vector(TEXT("Eye_ColorChange"), FLinearColor(.5f, .5f, .5f, 1)));
 		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "OnimushaEyeNeutralApproximation", "PL_Eye retains neutral alpha-weighted iris color, UV blending, source octahedral normals and non-metallic response. UE clear coat approximates lighting; awakening textures, view-dependent refraction, caustics and runtime morphs are not reproduced. Non-zero awakening values remain in source metadata but render as neutral.").ToString());
+	}
+	if (bOnimushaCornea)
+	{
+		// PS_Forward 0x266e73: UV0 primary alpha times saturate(BaseColor.a + 0.1).
+		M.bConstantColor = true;
+		M.Scalars.Add(TEXT("UseOnimushaCornea"), 1);
+		M.Scalars.Add(TEXT("UseSourceOctNormal"), 1);
+		M.Scalars.Add(TEXT("MetallicFromBase"), 0);
+		M.Scalars.Add(TEXT("Metallic"), 0);
+		M.Scalars.Add(TEXT("OnimushaCorneaAlphaAdjust"), Scalar(TEXT("AlphaAdjust"), .5f));
+		M.Scalars.Add(TEXT("OnimushaCorneaBaseAlpha"), Vector(TEXT("BaseColor"), FLinearColor::Black).A);
+		M.Scalars.Add(TEXT("EyeShellSpecular"), .5f * Scalar(TEXT("SpecularScale"), 1));
+		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "OnimushaCorneaApproximation", "V_Chara_Cornea retains primary UV0 alpha, BaseColor alpha offset and source octahedral normals as native UE translucency. Secondary-alpha dithering, source fake highlights, SSRO, one-eye masks and runtime VFX are not reproduced; non-zero secondary-alpha settings remain in metadata but render with primary alpha only.").ToString());
 	}
 	if (bEyeShell)
 	{

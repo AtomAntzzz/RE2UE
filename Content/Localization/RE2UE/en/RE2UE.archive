@@ -5605,6 +5605,15 @@
 				},
 				{
 					"Source": {
+						"Text": "V_Chara_Cornea retains primary UV0 alpha, BaseColor alpha offset and source octahedral normals as native UE translucency. Secondary-alpha dithering, source fake highlights, SSRO, one-eye masks and runtime VFX are not reproduced; non-zero secondary-alpha settings remain in metadata but render with primary alpha only."
+					},
+					"Translation": {
+						"Text": "V_Chara_Cornea retains primary UV0 alpha, BaseColor alpha offset and source octahedral normals as native UE translucency. Secondary-alpha dithering, source fake highlights, SSRO, one-eye masks and runtime VFX are not reproduced; non-zero secondary-alpha settings remain in metadata but render with primary alpha only."
+					},
+					"Key": "OnimushaCorneaApproximation"
+				},
+				{
+					"Source": {
 						"Text": "V_Chara_Eye_AO retains source static alpha from AlphaMap UV0, SecondAlphaMap UV1, AlphaAdjust and BaseColor alpha. UE translucent attenuation approximates the source GBuffer-decal shadow; runtime dissolve, morph, one-eye masks and source blend/light response are not reproduced."
 					},
 					"Translation": {

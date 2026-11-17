@@ -1,0 +1,4180 @@
+{
+  "scope": "One exact Onimusha V_Chara_Cornea primary-alpha/source-normal approximation. Full eye remains too dark; whole-eye visual acceptance is false.",
+  "native": {
+    "pid": 146204,
+    "status": "complete",
+    "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SK_ch001_00_10.SK_ch001_00_10",
+    "source": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch0\\ch001_00\\10\\ch001_00_10.mdf2.51",
+    "sha256": "c8235050b08473402fd6663b57cfb48272acf4551003023c33af7253c963be23",
+    "beforeSlots": [
+      {
+        "index": 0,
+        "name": "human_eyelash_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+      },
+      {
+        "index": 1,
+        "name": "ch001_00_10_teeth_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+      },
+      {
+        "index": 2,
+        "name": "human_eyeball_01_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeNeutralRepair/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat"
+      },
+      {
+        "index": 3,
+        "name": "human_cornea_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_cornea_Mat.MI_human_cornea_Mat"
+      },
+      {
+        "index": 4,
+        "name": "human_eye_shadow_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeAORepair/Materials/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat"
+      },
+      {
+        "index": 5,
+        "name": "human_tear_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+      },
+      {
+        "index": 6,
+        "name": "human_eyebrow_00_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+      },
+      {
+        "index": 7,
+        "name": "ch001_00_10_beard_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+      },
+      {
+        "index": 8,
+        "name": "ch001_00_10_skin_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+      },
+      {
+        "index": 9,
+        "name": "human_eyelash_Mat__REPart_250",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+      }
+    ],
+    "beforeOtherMaterials": {
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat": {
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat",
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6.MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6",
+        "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+        "metadata": {},
+        "scalars": {
+          "Opacity": 1.0,
+          "EmissiveStrength": 0.0,
+          "Roughness": 1.0,
+          "RoughnessScale": 1.0,
+          "Metallic": 1.0,
+          "AOIntensity": 1.0,
+          "DetailNormalStrength": 0.0,
+          "DetailRoughnessStrength": 0.0
+        },
+        "switches": {
+          "UseUV1": false,
+          "UseBaseUV1": false,
+          "UseAOUV1": false,
+          "UseBaseMap": true,
+          "MaskOpacityAlpha": false,
+          "UseMaskMSDF": false,
+          "UseBaseOpacity": false,
+          "UsePackedOpacity": false,
+          "UseMaskOpacity": false,
+          "UseEmissiveMap": false,
+          "NormalPacking": true,
+          "NormalRG": false,
+          "UseSourceOctNormal": false,
+          "UseNormalMap": true,
+          "UsePackedRoughness": true,
+          "InvertMetallic": true,
+          "UseMetallicMap": true,
+          "MaskAORed": false,
+          "UseMaskAO": false,
+          "UsePackedAO": true,
+          "UseDetailUV1": false,
+          "UseDetailMaskUV1": false,
+          "UseDetailMask": false,
+          "UseDetail": false,
+          "UseRecolor": false,
+          "UseColorVariation": false
+        },
+        "vectors": {
+          "UVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseColor": [
+            0.019607843831181526,
+            0.019607843831181526,
+            0.019607843831181526,
+            1.0
+          ],
+          "EmissiveColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "DetailUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "DetailMaskUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "RecolorColor0": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor1": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor2": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor3": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor4": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor5": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor6": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "textures": {
+          "BaseMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_human_eyelash_albd.T_human_eyelash_albd",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/face/human_eyelash_albd.tex.251111100"
+            ]
+          },
+          "PackedMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_human_eyelash_nrro.T_Linear_human_eyelash_nrro",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/face/human_eyelash_nrro.tex.251111100"
+            ]
+          },
+          "MaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white_data.tga"
+            ]
+          },
+          "EmissiveMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black.T_SurfaceV3_black",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black.tga"
+            ]
+          },
+          "DetailMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_normal.T_SurfaceV3_normal",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_normal.tga"
+            ]
+          },
+          "DetailMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white_data.tga"
+            ]
+          },
+          "RecolorMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          },
+          "RecolorMaskMap2": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          },
+          "VariationBaseMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white.T_SurfaceV3_white",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white.tga"
+            ]
+          },
+          "VariationMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          }
+        },
+        "route": {
+          "override_blend_mode": "True",
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "override_two_sided": "True",
+          "two_sided": "True"
+        },
+        "mother": {
+          "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>"
+        }
+      },
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat": {
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat",
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004",
+        "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+        "metadata": {},
+        "scalars": {
+          "Opacity": 1.0,
+          "EmissiveStrength": 0.0,
+          "Roughness": 0.44999998807907104,
+          "RoughnessScale": 0.44999998807907104,
+          "Metallic": 1.0,
+          "AOIntensity": 1.0,
+          "DetailNormalStrength": 0.0,
+          "DetailRoughnessStrength": 0.0
+        },
+        "switches": {
+          "UseUV1": false,
+          "UseBaseUV1": false,
+          "UseAOUV1": false,
+          "UseBaseMap": true,
+          "MaskOpacityAlpha": false,
+          "UseMaskMSDF": false,
+          "UseBaseOpacity": false,
+          "UsePackedOpacity": false,
+          "UseMaskOpacity": false,
+          "UseEmissiveMap": false,
+          "NormalPacking": true,
+          "NormalRG": false,
+          "UseSourceOctNormal": false,
+          "UseNormalMap": true,
+          "UsePackedRoughness": true,
+          "InvertMetallic": true,
+          "UseMetallicMap": true,
+          "MaskAORed": false,
+          "UseMaskAO": false,
+          "UsePackedAO": true,
+          "UseDetailUV1": false,
+          "UseDetailMaskUV1": false,
+          "UseDetailMask": false,
+          "UseDetail": false,
+          "UseRecolor": false,
+          "UseColorVariation": false
+        },
+        "vectors": {
+          "UVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissiveColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "DetailUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "DetailMaskUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "RecolorColor0": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor1": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor2": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor3": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor4": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor5": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor6": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "textures": {
+          "BaseMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_ch001_00_10_teeth_albd.T_ch001_00_10_teeth_albd",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_teeth_albd.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_teeth_albd.tex.251111100"
+            ]
+          },
+          "PackedMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_ch001_00_10_teeth_nrro.T_Linear_ch001_00_10_teeth_nrro",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_teeth_nrro.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_teeth_nrro.tex.251111100"
+            ]
+          },
+          "MaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white_data.tga"
+            ]
+          },
+          "EmissiveMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black.T_SurfaceV3_black",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black.tga"
+            ]
+          },
+          "DetailMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_normal.T_SurfaceV3_normal",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_normal.tga"
+            ]
+          },
+          "DetailMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white_data.tga"
+            ]
+          },
+          "RecolorMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          },
+          "RecolorMaskMap2": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          },
+          "VariationBaseMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white.T_SurfaceV3_white",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white.tga"
+            ]
+          },
+          "VariationMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          }
+        },
+        "route": {
+          "override_blend_mode": "True",
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "override_two_sided": "True",
+          "two_sided": "False"
+        },
+        "mother": {
+          "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>"
+        }
+      },
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeNeutralRepair/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat": {
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeNeutralRepair/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat",
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeNeutralRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_054ad91717140dffdfd7fd39911a0891.MR_DD2SurfaceV3_Eye_Opaque_OneSided_054ad91717140dffdfd7fd39911a0891",
+        "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Eye.M_DD2SurfaceV3_Eye",
+        "metadata": {},
+        "scalars": {
+          "OnimushaEyeSecondaryUVBlend": 0.0,
+          "Opacity": 1.0,
+          "EmissiveStrength": 4.0,
+          "Roughness": 1.0,
+          "RoughnessScale": 1.0,
+          "Metallic": 0.0,
+          "AOIntensity": 1.0,
+          "PragEyeIrisRadius": 1.0,
+          "PragEyeIrisEndUV": 1.0,
+          "PragEyeIrisStartUV": 0.0,
+          "PragEyeLayer1Rotation": 0.0,
+          "PragEyeScleraStartUV": 0.0,
+          "PragEyeLayer1Mask": 1.0,
+          "PragEyeLayer1Power": 0.0,
+          "PragEyeLayer2Rotation": 0.0,
+          "PragEyeLayer2Mask": 1.0,
+          "PragEyeLayer2Power": 0.0,
+          "PragEyeLayer3Rotation": 0.0,
+          "PragEyeLayer3Mask": 1.0,
+          "PragEyeLayer3Power": 0.0,
+          "PragEyeRednessMask": 1.0,
+          "PragEyeRednessPower": 0.0,
+          "PragEyeLimbusRadius": 1.0,
+          "PragEyeLimbusPower": 1.0,
+          "PragEyeBlendRadius": 1.0,
+          "PragEyeOutsideLimbusRadius": 1.0,
+          "OnimushaEyeBaseBlendMode": 0.0,
+          "EyeCoatRoughness": 0.20000000298023224
+        },
+        "switches": {
+          "UseUV1": false,
+          "UseBaseUV1": false,
+          "UseAOUV1": false,
+          "UseOnimushaEye": true,
+          "UseBaseMap": true,
+          "MaskOpacityAlpha": false,
+          "UseMaskMSDF": false,
+          "UseBaseOpacity": false,
+          "UsePackedOpacity": false,
+          "UseMaskOpacity": false,
+          "UseEmissiveMap": true,
+          "NormalPacking": true,
+          "NormalRG": false,
+          "UseSourceOctNormal": true,
+          "UseNormalMap": true,
+          "UsePackedRoughness": true,
+          "InvertMetallic": false,
+          "UseMetallicMap": false,
+          "MaskAORed": false,
+          "UseMaskAO": false,
+          "UsePackedAO": true,
+          "UseIrisColor": false,
+          "UsePragmataEye": false
+        },
+        "vectors": {
+          "UVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissiveColor": [
+            1.0,
+            0.3019607961177826,
+            0.003921568859368563,
+            1.0
+          ],
+          "IrisColor1": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "IrisColor2": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "IrisColor3": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "IrisColor4": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "PragEyeRotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "PragEyeIrisColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "PragEyeScleraColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "PragEyeLayer1Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "PragEyeLayer2Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "PragEyeLayer3Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "PragEyeRednessColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "PragEyeLimbusColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "OnimushaEyeColor": [
+            0.26274511218070984,
+            0.12941177189350128,
+            0.03529411926865578,
+            1.0
+          ]
+        },
+        "textures": {
+          "BaseMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeNeutralRepair/Materials/T_human_eyeball_01_albd.T_human_eyeball_01_albd",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/common/textures/human/eye/human_eyeball_01_albd.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/eye/human_eyeball_01_albd.tex.251111100"
+            ]
+          },
+          "PackedMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeNeutralRepair/Materials/T_Linear_human_eyeball_01_nrro.T_Linear_human_eyeball_01_nrro",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/common/textures/human/eye/human_eyeball_01_nrro.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/eye/human_eyeball_01_nrro.tex.251111100"
+            ]
+          },
+          "MaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white_data.tga"
+            ]
+          },
+          "EmissiveMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeNeutralRepair/Materials/T_nullblack.T_nullblack",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/rendering/nullblack.tex.251111100"
+            ]
+          },
+          "IrisMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          },
+          "PragEyeIrisMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white.T_SurfaceV3_white",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white.tga"
+            ]
+          },
+          "PragEyeScleraMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white_data.tga"
+            ]
+          }
+        },
+        "route": {
+          "override_blend_mode": "True",
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "override_two_sided": "True",
+          "two_sided": "False"
+        },
+        "mother": {
+          "shading_model": "<MaterialShadingModel.MSM_CLEAR_COAT: 4>",
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>"
+        }
+      },
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeAORepair/Materials/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat": {
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeAORepair/Materials/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat",
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeAORepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_e2923a19bb925adf352c0a513f4c6e12.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_e2923a19bb925adf352c0a513f4c6e12",
+        "parent": "/RE2UE/Materials/M_DD2SurfaceV3_EyeShell.M_DD2SurfaceV3_EyeShell",
+        "metadata": {},
+        "scalars": {
+          "Opacity": 1.0,
+          "EmissiveStrength": 0.0,
+          "Roughness": 1.0,
+          "RoughnessScale": 1.0,
+          "Metallic": 0.0,
+          "AOIntensity": 1.0,
+          "OnimushaEyeAOAlphaAdjust": 0.5,
+          "OnimushaEyeAOBaseAlpha": 1.0,
+          "EyeShellTopOutlineArea": 0.5,
+          "EyeShellTopOutlineSmooth": 1.0,
+          "EyeShellTopFillArea": 1.0,
+          "EyeShellTopFillSmooth": 1.0,
+          "EyeShellBottomOutlineArea": 0.5,
+          "EyeShellBottomOutlineSmooth": 1.0,
+          "EyeShellBottomFillArea": 1.0,
+          "EyeShellBottomFillSmooth": 1.0,
+          "EyeShellInnerOutlineArea": 0.5,
+          "EyeShellInnerOutlineSmooth": 1.0,
+          "EyeShellInnerFillArea": 1.0,
+          "EyeShellInnerFillSmooth": 1.0,
+          "EyeShellOuterOutlineArea": 0.5,
+          "EyeShellOuterOutlineSmooth": 1.0,
+          "EyeShellOuterFillArea": 1.0,
+          "EyeShellOuterFillSmooth": 1.0,
+          "EyeShellOcclusionStrength": 0.5,
+          "OnimushaCorneaAlphaAdjust": 0.5,
+          "OnimushaCorneaBaseAlpha": 0.0,
+          "EyeShellSpecular": 0.5,
+          "EyeShellNormalStrength": 1.0
+        },
+        "switches": {
+          "UseUV1": false,
+          "UseBaseUV1": false,
+          "UseAOUV1": false,
+          "UseBaseMap": false,
+          "MaskOpacityAlpha": false,
+          "UseMaskMSDF": false,
+          "UseBaseOpacity": false,
+          "UsePackedOpacity": false,
+          "UseMaskOpacity": true,
+          "UseEmissiveMap": false,
+          "NormalPacking": false,
+          "NormalRG": false,
+          "UseSourceOctNormal": false,
+          "UseNormalMap": false,
+          "UsePackedRoughness": false,
+          "InvertMetallic": false,
+          "UseMetallicMap": false,
+          "MaskAORed": false,
+          "UseMaskAO": false,
+          "UsePackedAO": false,
+          "UseOnimushaEyeAO": true,
+          "UseOnimushaCornea": false,
+          "UseOnimushaEyeAOSecond": true
+        },
+        "vectors": {
+          "UVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseColor": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "EmissiveColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "textures": {
+          "BaseMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white.T_SurfaceV3_white",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white.tga"
+            ]
+          },
+          "PackedMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_normal.T_SurfaceV3_normal",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_normal.tga"
+            ]
+          },
+          "MaskMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeAORepair/Materials/T_Linear_human_eye_shadow_alp.T_Linear_human_eye_shadow_alp",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/eye/human_eye_shadow_alp.tex.251111100"
+            ]
+          },
+          "EmissiveMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black.T_SurfaceV3_black",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black.tga"
+            ]
+          },
+          "OnimushaEyeAOSecondMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeAORepair/Materials/T_Linear_nullwhite.T_Linear_nullwhite",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/rendering/nullwhite.tex.251111100"
+            ]
+          }
+        },
+        "route": {
+          "override_blend_mode": "True",
+          "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+          "override_two_sided": "True",
+          "two_sided": "False"
+        },
+        "mother": {
+          "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+          "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING: 5>"
+        }
+      },
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat": {
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat",
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_27bfc80d930da3a70e97ecf6673f0c0e.MR_DD2SurfaceV3_Masked_OneSided_27bfc80d930da3a70e97ecf6673f0c0e",
+        "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+        "metadata": {},
+        "scalars": {
+          "Opacity": 1.0,
+          "EmissiveStrength": 0.0,
+          "Roughness": 0.3199999928474426,
+          "RoughnessScale": 0.3199999928474426,
+          "Metallic": 0.0,
+          "AOIntensity": 1.0,
+          "DetailNormalStrength": 0.0,
+          "DetailRoughnessStrength": 0.0
+        },
+        "switches": {
+          "UseUV1": false,
+          "UseBaseUV1": false,
+          "UseAOUV1": false,
+          "UseBaseMap": false,
+          "MaskOpacityAlpha": false,
+          "UseMaskMSDF": false,
+          "UseBaseOpacity": false,
+          "UsePackedOpacity": false,
+          "UseMaskOpacity": true,
+          "UseEmissiveMap": false,
+          "NormalPacking": true,
+          "NormalRG": false,
+          "UseSourceOctNormal": false,
+          "UseNormalMap": true,
+          "UsePackedRoughness": true,
+          "InvertMetallic": false,
+          "UseMetallicMap": false,
+          "MaskAORed": false,
+          "UseMaskAO": false,
+          "UsePackedAO": true,
+          "UseDetailUV1": false,
+          "UseDetailMaskUV1": false,
+          "UseDetailMask": false,
+          "UseDetail": false,
+          "UseRecolor": false,
+          "UseColorVariation": false
+        },
+        "vectors": {
+          "UVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseColor": [
+            0.6431372761726379,
+            0.21960784494876862,
+            0.20392157137393951,
+            0.4313725531101227
+          ],
+          "EmissiveColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "DetailUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "DetailMaskUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "RecolorColor0": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor1": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor2": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor3": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor4": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor5": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor6": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "textures": {
+          "BaseMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white.T_SurfaceV3_white",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white.tga"
+            ]
+          },
+          "PackedMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_human_tear_nrro.T_Linear_human_tear_nrro",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/common/textures/human/eye/human_tear_nrro.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/eye/human_tear_nrro.tex.251111100"
+            ]
+          },
+          "MaskMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_human_tear_alp.T_Linear_human_tear_alp",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/common/textures/human/eye/human_tear_alp.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/eye/human_tear_alp.tex.251111100"
+            ]
+          },
+          "EmissiveMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black.T_SurfaceV3_black",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black.tga"
+            ]
+          },
+          "DetailMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_normal.T_SurfaceV3_normal",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_normal.tga"
+            ]
+          },
+          "DetailMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white_data.tga"
+            ]
+          },
+          "RecolorMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          },
+          "RecolorMaskMap2": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          },
+          "VariationBaseMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white.T_SurfaceV3_white",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white.tga"
+            ]
+          },
+          "VariationMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          }
+        },
+        "route": {
+          "override_blend_mode": "True",
+          "blend_mode": "<BlendMode.BLEND_MASKED: 1>",
+          "override_two_sided": "True",
+          "two_sided": "False"
+        },
+        "mother": {
+          "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>"
+        }
+      },
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat": {
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat",
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08.MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08",
+        "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+        "metadata": {},
+        "scalars": {
+          "Opacity": 1.0,
+          "EmissiveStrength": 0.0,
+          "Roughness": 1.0,
+          "RoughnessScale": 1.0,
+          "Metallic": 1.0,
+          "AOIntensity": 1.0,
+          "DetailNormalStrength": 0.0,
+          "DetailRoughnessStrength": 0.0
+        },
+        "switches": {
+          "UseUV1": false,
+          "UseBaseUV1": false,
+          "UseAOUV1": false,
+          "UseBaseMap": true,
+          "MaskOpacityAlpha": false,
+          "UseMaskMSDF": false,
+          "UseBaseOpacity": false,
+          "UsePackedOpacity": false,
+          "UseMaskOpacity": true,
+          "UseEmissiveMap": false,
+          "NormalPacking": true,
+          "NormalRG": false,
+          "UseSourceOctNormal": false,
+          "UseNormalMap": true,
+          "UsePackedRoughness": true,
+          "InvertMetallic": true,
+          "UseMetallicMap": true,
+          "MaskAORed": false,
+          "UseMaskAO": false,
+          "UsePackedAO": true,
+          "UseDetailUV1": false,
+          "UseDetailMaskUV1": false,
+          "UseDetailMask": false,
+          "UseDetail": false,
+          "UseRecolor": false,
+          "UseColorVariation": false
+        },
+        "vectors": {
+          "UVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseColor": [
+            0.07450980693101883,
+            0.054901961237192154,
+            0.0470588244497776,
+            1.0
+          ],
+          "EmissiveColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "DetailUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "DetailMaskUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "RecolorColor0": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor1": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor2": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor3": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor4": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor5": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor6": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "textures": {
+          "BaseMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_human_eyebrow_00_albd.T_human_eyebrow_00_albd",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/common/textures/human/face/human_eyebrow_00_albd.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/face/human_eyebrow_00_albd.tex.251111100"
+            ]
+          },
+          "PackedMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_human_eyebrow_00_nrro.T_Linear_human_eyebrow_00_nrro",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/common/textures/human/face/human_eyebrow_00_nrro.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/face/human_eyebrow_00_nrro.tex.251111100"
+            ]
+          },
+          "MaskMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_human_eyebrow_00_alp.T_Linear_human_eyebrow_00_alp",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/common/textures/human/face/human_eyebrow_00_alp.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/face/human_eyebrow_00_alp.tex.251111100"
+            ]
+          },
+          "EmissiveMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black.T_SurfaceV3_black",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black.tga"
+            ]
+          },
+          "DetailMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_normal.T_SurfaceV3_normal",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_normal.tga"
+            ]
+          },
+          "DetailMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white_data.tga"
+            ]
+          },
+          "RecolorMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          },
+          "RecolorMaskMap2": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          },
+          "VariationBaseMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white.T_SurfaceV3_white",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white.tga"
+            ]
+          },
+          "VariationMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          }
+        },
+        "route": {
+          "override_blend_mode": "True",
+          "blend_mode": "<BlendMode.BLEND_MASKED: 1>",
+          "override_two_sided": "True",
+          "two_sided": "False"
+        },
+        "mother": {
+          "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>"
+        }
+      },
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat": {
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat",
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08.MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08",
+        "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+        "metadata": {},
+        "scalars": {
+          "Opacity": 1.0,
+          "EmissiveStrength": 0.0,
+          "Roughness": 1.0,
+          "RoughnessScale": 1.0,
+          "Metallic": 1.0,
+          "AOIntensity": 1.0,
+          "DetailNormalStrength": 0.0,
+          "DetailRoughnessStrength": 0.0
+        },
+        "switches": {
+          "UseUV1": false,
+          "UseBaseUV1": false,
+          "UseAOUV1": false,
+          "UseBaseMap": true,
+          "MaskOpacityAlpha": false,
+          "UseMaskMSDF": false,
+          "UseBaseOpacity": false,
+          "UsePackedOpacity": false,
+          "UseMaskOpacity": true,
+          "UseEmissiveMap": false,
+          "NormalPacking": true,
+          "NormalRG": false,
+          "UseSourceOctNormal": false,
+          "UseNormalMap": true,
+          "UsePackedRoughness": true,
+          "InvertMetallic": true,
+          "UseMetallicMap": true,
+          "MaskAORed": false,
+          "UseMaskAO": false,
+          "UsePackedAO": true,
+          "UseDetailUV1": false,
+          "UseDetailMaskUV1": false,
+          "UseDetailMask": false,
+          "UseDetail": false,
+          "UseRecolor": false,
+          "UseColorVariation": false
+        },
+        "vectors": {
+          "UVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "BaseColor": [
+            0.658823549747467,
+            0.47843137383461,
+            0.3803921639919281,
+            1.0
+          ],
+          "EmissiveColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "DetailUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "DetailMaskUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "RecolorColor0": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor1": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor2": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor3": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor4": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor5": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor6": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "textures": {
+          "BaseMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_ch001_00_10_beard_albd.T_ch001_00_10_beard_albd",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_beard_albd.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_beard_albd.tex.251111100"
+            ]
+          },
+          "PackedMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_ch001_00_10_beard_nrro.T_Linear_ch001_00_10_beard_nrro",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_beard_nrro.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_beard_nrro.tex.251111100"
+            ]
+          },
+          "MaskMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/T_Linear_ch001_00_10_beard_alp.T_Linear_ch001_00_10_beard_alp",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_beard_alp.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_beard_alp.tex.251111100"
+            ]
+          },
+          "EmissiveMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black.T_SurfaceV3_black",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black.tga"
+            ]
+          },
+          "DetailMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_normal.T_SurfaceV3_normal",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_normal.tga"
+            ]
+          },
+          "DetailMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white_data.tga"
+            ]
+          },
+          "RecolorMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          },
+          "RecolorMaskMap2": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          },
+          "VariationBaseMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white.T_SurfaceV3_white",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white.tga"
+            ]
+          },
+          "VariationMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          }
+        },
+        "route": {
+          "override_blend_mode": "True",
+          "blend_mode": "<BlendMode.BLEND_MASKED: 1>",
+          "override_two_sided": "True",
+          "two_sided": "False"
+        },
+        "mother": {
+          "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>"
+        }
+      },
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat": {
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat",
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_ce02589ddf532f3143f859c8077bc6d2.MR_DD2SurfaceV3_Skin_Opaque_OneSided_ce02589ddf532f3143f859c8077bc6d2",
+        "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Skin.M_DD2SurfaceV3_Skin",
+        "metadata": {},
+        "scalars": {
+          "Opacity": 1.0,
+          "EmissiveStrength": 0.0,
+          "Roughness": 1.0,
+          "RoughnessScale": 1.0,
+          "Metallic": 0.0,
+          "AOIntensity": 1.0,
+          "DetailNormalStrength": 0.0,
+          "DetailRoughnessStrength": 0.0,
+          "SubsurfaceStrength": 0.0,
+          "FaceBaseColor_BlendMode": 0.0,
+          "FaceMetalScale": 1.0,
+          "FaceMicroSkin_Tiling": 65.0,
+          "FaceMicroSkin_NormalScale": 0.4000000059604645,
+          "FaceMicroSkin_FadeStart": 1.0,
+          "FaceMicroSkin_FadeEnd": 10.0,
+          "FaceMicroSkin_FadeMin": 0.0,
+          "FaceMicroSkin_BlendRate": 1.0,
+          "FaceMicroSkin_CavityScale": 0.30000001192092896,
+          "FaceMicroSkin_CavityColorScale": 0.18000000715255737,
+          "FaceMicroSkin_RoughnessScale": 0.10000000149011612,
+          "FaceRoughnessScale": 1.0,
+          "FaceSweat_Tiling": 1.0,
+          "FaceSweat_MaskAdjust": 0.0,
+          "FaceSweat_Volume": 1.0,
+          "FaceSweat_Use_OnMetal": 0.0,
+          "FaceSweat_Roughness": 0.20000000298023224,
+          "FaceOcclusionScale": 1.0,
+          "FaceUseAOSecondaryUV": 0.0,
+          "FaceTranslucentScale": 0.20000000298023224,
+          "FaceSSSScale": 0.5
+        },
+        "switches": {
+          "UseUV1": false,
+          "UseBaseUV1": false,
+          "UseAOUV1": false,
+          "UseBaseMap": true,
+          "MaskOpacityAlpha": false,
+          "UseMaskMSDF": false,
+          "UseBaseOpacity": false,
+          "UsePackedOpacity": false,
+          "UseMaskOpacity": false,
+          "UseEmissiveMap": false,
+          "NormalPacking": false,
+          "NormalRG": false,
+          "UseSourceOctNormal": false,
+          "UseNormalMap": true,
+          "UsePackedRoughness": false,
+          "InvertMetallic": false,
+          "UseMetallicMap": false,
+          "MaskAORed": false,
+          "UseMaskAO": false,
+          "UsePackedAO": false,
+          "UseDetailUV1": false,
+          "UseDetailMaskUV1": false,
+          "UseDetailMask": false,
+          "UseDetail": false,
+          "UseRecolor": false,
+          "MaskTranslucencyAlpha": false,
+          "UseMaskTranslucency": false,
+          "UsePackedTranslucency": false,
+          "UseFaceRCTO": true,
+          "UseOnimushaFace": true
+        },
+        "vectors": {
+          "UVTilingOffset": [
+            0.5,
+            0.5,
+            0.0,
+            0.0
+          ],
+          "BaseUVTilingOffset": [
+            0.5,
+            0.5,
+            0.0,
+            0.0
+          ],
+          "BaseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissiveColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "DetailUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "DetailMaskUVTilingOffset": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "RecolorColor0": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor1": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor2": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor3": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor4": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor5": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "RecolorColor6": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "SubsurfaceColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "FaceBaseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "FaceMicroSkin_CavityColor": [
+            0.34117648005485535,
+            0.03529411926865578,
+            0.0117647061124444,
+            1.0
+          ]
+        },
+        "textures": {
+          "BaseMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/T_ch001_00_10_skin_fw_01_albd.T_ch001_00_10_skin_fw_01_albd",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_skin_fw_01_albd.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_skin_fw_01_albd.tex.251111100"
+            ]
+          },
+          "PackedMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/T_Linear_ch001_00_10_skin_fw_01_nrm.T_Linear_ch001_00_10_skin_fw_01_nrm",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_skin_fw_01_nrm.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_skin_fw_01_nrm.tex.251111100"
+            ]
+          },
+          "MaskMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/T_Linear_ch001_00_10_skin_rcto.T_Linear_ch001_00_10_skin_rcto",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_skin_rcto.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_skin_rcto.tex.251111100"
+            ]
+          },
+          "EmissiveMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black.T_SurfaceV3_black",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black.tga"
+            ]
+          },
+          "DetailMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_normal.T_SurfaceV3_normal",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_normal.tga"
+            ]
+          },
+          "DetailMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white_data.tga"
+            ]
+          },
+          "RecolorMaskMap": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          },
+          "RecolorMaskMap2": {
+            "path": "/RE2UE/Materials/T_SurfaceV3_black_data.T_SurfaceV3_black_data",
+            "sources": [
+              "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black_data.tga"
+            ]
+          },
+          "FaceMicroMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/T_Linear_skin_human_00_00_nrrc.T_Linear_skin_human_00_00_nrrc",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/materialshader/texture/detail/skin/skin_human_00_00_nrrc.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/materialshader/texture/detail/skin/skin_human_00_00_nrrc.tex.251111100"
+            ]
+          },
+          "FaceMicroMaskMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/T_Linear_nullwhite.T_Linear_nullwhite",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/rendering/nullwhite.tex.251111100"
+            ]
+          },
+          "FaceSweatMap": {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/T_Linear_ch001_00_10_skin_sweat_msk1.T_Linear_ch001_00_10_skin_sweat_msk1",
+            "sources": [
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_skin_sweat_msk1.tex.251111100",
+              "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_skin_sweat_msk1.tex.251111100"
+            ]
+          }
+        },
+        "route": {
+          "override_blend_mode": "True",
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "override_two_sided": "True",
+          "two_sided": "False"
+        },
+        "mother": {
+          "shading_model": "<MaterialShadingModel.MSM_SUBSURFACE: 2>",
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>"
+        }
+      }
+    },
+    "folder": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials",
+    "task": "909915AC464DC6AF395D0091C6843AE9",
+    "taskResult": {
+      "id": "909915AC464DC6AF395D0091C6843AE9",
+      "state": "<RETaskState.COMPLETED: 2>",
+      "message": "Imported 1 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 0",
+      "items": [
+        {
+          "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch001_00/10/ch001_00_10.mdf2||",
+          "outcome": "<REItemOutcome.IMPORTED: 2>",
+          "main_asset": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_tear_Mat",
+          "assets": [
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_ch001_00_10_beard_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_ch001_00_10_beard_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_ch001_00_10_beard_alp",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_ch001_00_10_skin_fw_01_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_ch001_00_10_skin_fw_01_nrm",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_ch001_00_10_skin_rcto",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_skin_human_00_00_nrrc",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_nullwhite",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_ch001_00_10_skin_sweat_msk1",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_ch001_00_10_teeth_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_ch001_00_10_teeth_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_human_cornea_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_human_eye_shadow_alp",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_human_eyeball_01_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_human_eyeball_01_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_nullblack",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_human_eyebrow_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_human_eyebrow_00_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_human_eyebrow_00_alp",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_human_eyelash_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_human_eyelash_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_human_tear_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_human_tear_alp",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_ch001_00_10_beard_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_ch001_00_10_skin_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_ce02589ddf532f3143f859c8077bc6d2",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_ch001_00_10_teeth_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_cornea_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_728007344495900c73781c34dd97f919",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_eye_shadow_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_e2923a19bb925adf352c0a513f4c6e12",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_eyeball_01_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_054ad91717140dffdfd7fd39911a0891",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_eyebrow_00_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_eyelash_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_tear_Mat",
+            "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_27bfc80d930da3a70e97ecf6673f0c0e"
+          ],
+          "issues": [
+            {
+              "code": "SurfaceApproximation",
+              "path": "ch001_00_10_skin_Mat",
+              "message": "PL_Face uses the source neutral atlas, RGB normal, RCTO, MicroSkin and static sweat inputs. Non-zero wrinkle weights are reported and retained but the imported face remains neutral. Runtime expression/state drivers are not executed. Source cavity remains metadata rather than native AO; native UE skin scattering approximates source SSSChannel and distance/FOV-dependent lighting."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "human_cornea_Mat",
+              "message": "V_Chara_Cornea retains primary UV0 alpha, BaseColor alpha offset and source octahedral normals as native UE translucency. Secondary-alpha dithering, source fake highlights, SSRO, one-eye masks and runtime VFX are not reproduced; non-zero secondary-alpha settings remain in metadata but render with primary alpha only."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "human_eye_shadow_Mat",
+              "message": "V_Chara_Eye_AO retains source static alpha from AlphaMap UV0, SecondAlphaMap UV1, AlphaAdjust and BaseColor alpha. UE translucent attenuation approximates the source GBuffer-decal shadow; runtime dissolve, morph, one-eye masks and source blend/light response are not reproduced."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "human_eyeball_01_Mat",
+              "message": "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "human_eyeball_01_Mat",
+              "message": "PL_Eye retains neutral alpha-weighted iris color, UV blending, source octahedral normals and non-metallic response. UE clear coat approximates lighting; awakening textures, view-dependent refraction, caustics and runtime morphs are not reproduced. Non-zero awakening values remain in source metadata but render as neutral."
+            },
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/ch001_00_10.mdf2.51",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            }
+          ]
+        }
+      ]
+    },
+    "cornea": {
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_cornea_Mat.MI_human_cornea_Mat",
+      "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_728007344495900c73781c34dd97f919.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_728007344495900c73781c34dd97f919",
+      "parent": "/RE2UE/Materials/M_DD2SurfaceV3_EyeShell.M_DD2SurfaceV3_EyeShell",
+      "metadata": {},
+      "scalars": {
+        "Opacity": 1.0,
+        "EmissiveStrength": 0.0,
+        "Roughness": 0.15000000596046448,
+        "RoughnessScale": 0.15000000596046448,
+        "Metallic": 0.0,
+        "AOIntensity": 1.0,
+        "OnimushaEyeAOAlphaAdjust": 0.5,
+        "OnimushaEyeAOBaseAlpha": 1.0,
+        "EyeShellTopOutlineArea": 0.5,
+        "EyeShellTopOutlineSmooth": 1.0,
+        "EyeShellTopFillArea": 1.0,
+        "EyeShellTopFillSmooth": 1.0,
+        "EyeShellBottomOutlineArea": 0.5,
+        "EyeShellBottomOutlineSmooth": 1.0,
+        "EyeShellBottomFillArea": 1.0,
+        "EyeShellBottomFillSmooth": 1.0,
+        "EyeShellInnerOutlineArea": 0.5,
+        "EyeShellInnerOutlineSmooth": 1.0,
+        "EyeShellInnerFillArea": 1.0,
+        "EyeShellInnerFillSmooth": 1.0,
+        "EyeShellOuterOutlineArea": 0.5,
+        "EyeShellOuterOutlineSmooth": 1.0,
+        "EyeShellOuterFillArea": 1.0,
+        "EyeShellOuterFillSmooth": 1.0,
+        "EyeShellOcclusionStrength": 0.5,
+        "OnimushaCorneaAlphaAdjust": 0.5,
+        "OnimushaCorneaBaseAlpha": 0.0,
+        "EyeShellSpecular": 0.5,
+        "EyeShellNormalStrength": 1.0
+      },
+      "switches": {
+        "UseUV1": false,
+        "UseBaseUV1": false,
+        "UseAOUV1": false,
+        "UseBaseMap": false,
+        "MaskOpacityAlpha": false,
+        "UseMaskMSDF": false,
+        "UseBaseOpacity": false,
+        "UsePackedOpacity": false,
+        "UseMaskOpacity": true,
+        "UseEmissiveMap": false,
+        "NormalPacking": true,
+        "NormalRG": false,
+        "UseSourceOctNormal": true,
+        "UseNormalMap": true,
+        "UsePackedRoughness": true,
+        "InvertMetallic": false,
+        "UseMetallicMap": false,
+        "MaskAORed": false,
+        "UseMaskAO": false,
+        "UsePackedAO": true,
+        "UseOnimushaEyeAO": false,
+        "UseOnimushaCornea": true,
+        "UseOnimushaEyeAOSecond": false
+      },
+      "vectors": {
+        "UVTilingOffset": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "BaseUVTilingOffset": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "BaseColor": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "EmissiveColor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "textures": {
+        "BaseMap": {
+          "path": "/RE2UE/Materials/T_SurfaceV3_white.T_SurfaceV3_white",
+          "sources": [
+            "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white.tga"
+          ]
+        },
+        "PackedMap": {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_human_cornea_nrro.T_Linear_human_cornea_nrro",
+          "sources": [
+            "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/common/textures/human/eye/human_cornea_nrro.tex.251111100",
+            "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/eye/human_cornea_nrro.tex.251111100"
+          ]
+        },
+        "MaskMap": {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/T_Linear_nullwhite.T_Linear_nullwhite",
+          "sources": [
+            "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/rendering/nullwhite.tex.251111100"
+          ]
+        },
+        "EmissiveMap": {
+          "path": "/RE2UE/Materials/T_SurfaceV3_black.T_SurfaceV3_black",
+          "sources": [
+            "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_black.tga"
+          ]
+        },
+        "OnimushaEyeAOSecondMap": {
+          "path": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+          "sources": [
+            "F:/Reverse/REEngine/AtomAntzzz/RE2UE/Saved/Acceptance/materials-v3-2026-11-11/authoring/T_SurfaceV3_white_data.tga"
+          ]
+        }
+      },
+      "route": {
+        "override_blend_mode": "True",
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "override_two_sided": "True",
+        "two_sided": "False"
+      },
+      "mother": {
+        "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+        "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+        "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING: 5>"
+      }
+    },
+    "afterSlots": [
+      {
+        "index": 0,
+        "name": "human_eyelash_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+      },
+      {
+        "index": 1,
+        "name": "ch001_00_10_teeth_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+      },
+      {
+        "index": 2,
+        "name": "human_eyeball_01_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeNeutralRepair/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat"
+      },
+      {
+        "index": 3,
+        "name": "human_cornea_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_cornea_Mat.MI_human_cornea_Mat"
+      },
+      {
+        "index": 4,
+        "name": "human_eye_shadow_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeAORepair/Materials/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat"
+      },
+      {
+        "index": 5,
+        "name": "human_tear_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+      },
+      {
+        "index": 6,
+        "name": "human_eyebrow_00_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+      },
+      {
+        "index": 7,
+        "name": "ch001_00_10_beard_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+      },
+      {
+        "index": 8,
+        "name": "ch001_00_10_skin_Mat",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+      },
+      {
+        "index": 9,
+        "name": "human_eyelash_Mat__REPart_250",
+        "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+      }
+    ]
+  },
+  "reload": {
+    "savedPid": 146204,
+    "reloadPid": 148924,
+    "allTenSlotsEqual": true,
+    "corneaFullSnapshotEqual": true,
+    "otherNineBindingsAndMaterialsEqual": true
+  },
+  "authoring": {
+    "asset": "/RE2UE/Materials/M_DD2SurfaceV3_EyeShell.M_DD2SurfaceV3_EyeShell",
+    "family": "EyeShell",
+    "parameters": {
+      "UseUV1": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "UV"
+      },
+      "UVTilingOffset": {
+        "type": "Vector",
+        "default": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "group": "UV"
+      },
+      "UseBaseUV1": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "UV"
+      },
+      "BaseUVTilingOffset": {
+        "type": "Vector",
+        "default": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "group": "UV"
+      },
+      "UseAOUV1": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "UV"
+      },
+      "BaseMap": {
+        "type": "Texture",
+        "default": "/RE2UE/Materials/T_SurfaceV3_white.T_SurfaceV3_white",
+        "group": "Base"
+      },
+      "UseBaseMap": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Base"
+      },
+      "BaseColor": {
+        "type": "Vector",
+        "default": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "group": "Base"
+      },
+      "PackedMap": {
+        "type": "Texture",
+        "default": "/RE2UE/Materials/T_SurfaceV3_normal.T_SurfaceV3_normal",
+        "group": "Base"
+      },
+      "MaskMap": {
+        "type": "Texture",
+        "default": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+        "group": "Base"
+      },
+      "MaskOpacityAlpha": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Mask"
+      },
+      "UseMaskMSDF": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Mask"
+      },
+      "Opacity": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Mask"
+      },
+      "UseBaseOpacity": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Mask"
+      },
+      "UsePackedOpacity": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Mask"
+      },
+      "UseMaskOpacity": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Eye Shell"
+      },
+      "EmissiveMap": {
+        "type": "Texture",
+        "default": "/RE2UE/Materials/T_SurfaceV3_black.T_SurfaceV3_black",
+        "group": "Emission"
+      },
+      "UseEmissiveMap": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Emission"
+      },
+      "EmissiveColor": {
+        "type": "Vector",
+        "default": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "group": "Emission"
+      },
+      "EmissiveStrength": {
+        "type": "Scalar",
+        "default": 0,
+        "group": "Emission"
+      },
+      "NormalPacking": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Normal and PBR"
+      },
+      "NormalRG": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Normal and PBR"
+      },
+      "UseSourceOctNormal": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Normal and PBR"
+      },
+      "UseNormalMap": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Normal and PBR"
+      },
+      "Roughness": {
+        "type": "Scalar",
+        "default": 0.5,
+        "group": "Normal and PBR"
+      },
+      "RoughnessScale": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Normal and PBR"
+      },
+      "UsePackedRoughness": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Normal and PBR"
+      },
+      "Metallic": {
+        "type": "Scalar",
+        "default": 0,
+        "group": "Normal and PBR"
+      },
+      "InvertMetallic": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Normal and PBR"
+      },
+      "UseMetallicMap": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Normal and PBR"
+      },
+      "MaskAORed": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Normal and PBR"
+      },
+      "UseMaskAO": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Normal and PBR"
+      },
+      "UsePackedAO": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Normal and PBR"
+      },
+      "AOIntensity": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Normal and PBR"
+      },
+      "UseOnimushaEyeAO": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Eye Shell"
+      },
+      "UseOnimushaCornea": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Eye Shell"
+      },
+      "OnimushaEyeAOSecondMap": {
+        "type": "Texture",
+        "default": "/RE2UE/Materials/T_SurfaceV3_white_data.T_SurfaceV3_white_data",
+        "group": "Normal and PBR"
+      },
+      "UseOnimushaEyeAOSecond": {
+        "type": "StaticSwitch",
+        "default": false,
+        "group": "Normal and PBR"
+      },
+      "OnimushaEyeAOAlphaAdjust": {
+        "type": "Scalar",
+        "default": 0.5,
+        "group": "Normal and PBR"
+      },
+      "OnimushaEyeAOBaseAlpha": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Normal and PBR"
+      },
+      "EyeShellTopOutlineArea": {
+        "type": "Scalar",
+        "default": 0.5,
+        "group": "Eye Shell"
+      },
+      "EyeShellTopOutlineSmooth": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Eye Shell"
+      },
+      "EyeShellTopFillArea": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Eye Shell"
+      },
+      "EyeShellTopFillSmooth": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Eye Shell"
+      },
+      "EyeShellBottomOutlineArea": {
+        "type": "Scalar",
+        "default": 0.5,
+        "group": "Eye Shell"
+      },
+      "EyeShellBottomOutlineSmooth": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Eye Shell"
+      },
+      "EyeShellBottomFillArea": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Eye Shell"
+      },
+      "EyeShellBottomFillSmooth": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Eye Shell"
+      },
+      "EyeShellInnerOutlineArea": {
+        "type": "Scalar",
+        "default": 0.5,
+        "group": "Eye Shell"
+      },
+      "EyeShellInnerOutlineSmooth": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Eye Shell"
+      },
+      "EyeShellInnerFillArea": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Eye Shell"
+      },
+      "EyeShellInnerFillSmooth": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Eye Shell"
+      },
+      "EyeShellOuterOutlineArea": {
+        "type": "Scalar",
+        "default": 0.5,
+        "group": "Eye Shell"
+      },
+      "EyeShellOuterOutlineSmooth": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Eye Shell"
+      },
+      "EyeShellOuterFillArea": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Eye Shell"
+      },
+      "EyeShellOuterFillSmooth": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Eye Shell"
+      },
+      "EyeShellOcclusionStrength": {
+        "type": "Scalar",
+        "default": 0.5,
+        "group": "Eye Shell"
+      },
+      "OnimushaCorneaAlphaAdjust": {
+        "type": "Scalar",
+        "default": 0.5,
+        "group": "Eye Shell"
+      },
+      "OnimushaCorneaBaseAlpha": {
+        "type": "Scalar",
+        "default": 0,
+        "group": "Eye Shell"
+      },
+      "EyeShellSpecular": {
+        "type": "Scalar",
+        "default": 0.5,
+        "group": "Eye Shell"
+      },
+      "EyeShellNormalStrength": {
+        "type": "Scalar",
+        "default": 1,
+        "group": "Eye Shell"
+      }
+    },
+    "static_switches": [
+      "InvertMetallic",
+      "MaskAORed",
+      "MaskOpacityAlpha",
+      "NormalPacking",
+      "NormalRG",
+      "UseAOUV1",
+      "UseBaseMap",
+      "UseBaseOpacity",
+      "UseBaseUV1",
+      "UseEmissiveMap",
+      "UseMaskAO",
+      "UseMaskMSDF",
+      "UseMaskOpacity",
+      "UseMetallicMap",
+      "UseNormalMap",
+      "UseOnimushaCornea",
+      "UseOnimushaEyeAO",
+      "UseOnimushaEyeAOSecond",
+      "UsePackedAO",
+      "UsePackedOpacity",
+      "UsePackedRoughness",
+      "UseSourceOctNormal",
+      "UseUV1"
+    ],
+    "roots": {
+      "Opacity": {
+        "node": "MaterialExpressionStaticSwitchParameter_53",
+        "output": ""
+      },
+      "EmissiveColor": {
+        "node": "MaterialExpressionConstant_1",
+        "output": ""
+      },
+      "BaseColor": {
+        "node": "MaterialExpressionStaticSwitchParameter_48",
+        "output": ""
+      },
+      "Normal": {
+        "node": "MaterialExpressionNormalize_1",
+        "output": ""
+      },
+      "Roughness": {
+        "node": "MaterialExpressionSaturate_0",
+        "output": ""
+      },
+      "Metallic": {
+        "node": "MaterialExpressionConstant_1",
+        "output": ""
+      },
+      "AmbientOcclusion": {
+        "node": "MaterialExpressionLinearInterpolate_0",
+        "output": ""
+      },
+      "Specular": {
+        "node": "MaterialExpressionStaticSwitchParameter_54",
+        "output": ""
+      }
+    },
+    "nodes": 183,
+    "shading_model": "MSM_DEFAULT_LIT",
+    "limitations": [
+      "Source UV0 outline/fill attenuation with native surface highlights; no RE HDR blur, depth gate, fake specular, source light list or debug views.",
+      "Exact V_Chara_Eye_AO static UV0/UV1 alpha uses native translucent attenuation; RE GBuffer-decal blending and runtime dissolve/morph/one-eye masks are not executed.",
+      "Exact V_Chara_Cornea primary UV0 alpha and octahedral normal inputs use native forward translucency; source secondary-alpha dithering, fake highlights, SSRO and runtime VFX are not executed."
+    ],
+    "compile_errors": {
+      "name": "M_DD2SurfaceV3_EyeShell",
+      "path": "/RE2UE/Materials/M_DD2SurfaceV3_EyeShell.M_DD2SurfaceV3_EyeShell",
+      "success": true,
+      "has_errors": false,
+      "total_error_count": 0,
+      "platforms_with_errors": 0,
+      "platform_errors": []
+    },
+    "pid": 146204
+  },
+  "nativeTests": {
+    "devices": [
+      {
+        "deviceName": "ATOMANT-002",
+        "instance": "04D063904765D7C961284AB78E6DBFC1",
+        "instanceName": "ATOMANT-002-141584",
+        "platform": "WindowsEditor",
+        "oSVersion": "Windows 11 (26H2) [10.0.26300.9974] ",
+        "model": "Default",
+        "gPU": "NVIDIA GeForce RTX 4070 Ti SUPER",
+        "cPUModel": "AMD Ryzen 9 5950X 16-Core Processor            ",
+        "rAMInGB": 48,
+        "renderMode": "SM6",
+        "rHI": "",
+        "appInstanceLog": ""
+      }
+    ],
+    "reportCreatedOn": "2026.11.17-23.10.00",
+    "succeeded": 9,
+    "succeededWithWarnings": 0,
+    "failed": 0,
+    "notRun": 0,
+    "inProcess": 0,
+    "totalDuration": 0.45137572288513184,
+    "comparisonExported": false,
+    "comparisonExportDirectory": "",
+    "tests": [
+      {
+        "testDisplayName": "RealMissingInputs",
+        "fullTestPath": "RE2UE.Materials.OnimushaCornea.RealMissingInputs",
+        "tags": [],
+        "state": "Success",
+        "deviceInstance": [
+          "04D063904765D7C961284AB78E6DBFC1"
+        ],
+        "duration": 0.17003610730171204,
+        "dateTime": "2026.11.17-23.10.00",
+        "entries": [
+          {
+            "event": {
+              "type": "Info",
+              "message": "Actual-byte isolated cases: F:/UEProject/G004/Saved/RE2UE/OnimushaCorneaMissing/3ADBE4414BEBAC1BDFDB24A35C587550",
+              "context": "",
+              "artifact": "00000000000000000000000000000000"
+            },
+            "filename": "",
+            "lineNumber": -1,
+            "timestamp": "2026.11.17-23.10.00"
+          }
+        ],
+        "warnings": 0,
+        "errors": 0,
+        "artifacts": []
+      },
+      {
+        "testDisplayName": "SourceInputs",
+        "fullTestPath": "RE2UE.Materials.OnimushaCornea.SourceInputs",
+        "tags": [],
+        "state": "Success",
+        "deviceInstance": [
+          "04D063904765D7C961284AB78E6DBFC1"
+        ],
+        "duration": 0.008582502603530884,
+        "dateTime": "2026.11.17-23.10.00",
+        "entries": [],
+        "warnings": 0,
+        "errors": 0,
+        "artifacts": []
+      },
+      {
+        "testDisplayName": "RealMissingInputs",
+        "fullTestPath": "RE2UE.Materials.OnimushaEye.RealMissingInputs",
+        "tags": [],
+        "state": "Success",
+        "deviceInstance": [
+          "04D063904765D7C961284AB78E6DBFC1"
+        ],
+        "duration": 0.1356213092803955,
+        "dateTime": "2026.11.17-23.10.00",
+        "entries": [
+          {
+            "event": {
+              "type": "Info",
+              "message": "Actual-byte isolated cases: F:/UEProject/G004/Saved/RE2UE/OnimushaEyeMissing/D44C73BB4C724734C89F75B12EE90787",
+              "context": "",
+              "artifact": "00000000000000000000000000000000"
+            },
+            "filename": "",
+            "lineNumber": -1,
+            "timestamp": "2026.11.17-23.10.00"
+          }
+        ],
+        "warnings": 0,
+        "errors": 0,
+        "artifacts": []
+      },
+      {
+        "testDisplayName": "SourceInputs",
+        "fullTestPath": "RE2UE.Materials.OnimushaEye.SourceInputs",
+        "tags": [],
+        "state": "Success",
+        "deviceInstance": [
+          "04D063904765D7C961284AB78E6DBFC1"
+        ],
+        "duration": 0.008073199540376663,
+        "dateTime": "2026.11.17-23.10.00",
+        "entries": [],
+        "warnings": 0,
+        "errors": 0,
+        "artifacts": []
+      },
+      {
+        "testDisplayName": "RealMissingInputs",
+        "fullTestPath": "RE2UE.Materials.OnimushaEyeAO.RealMissingInputs",
+        "tags": [],
+        "state": "Success",
+        "deviceInstance": [
+          "04D063904765D7C961284AB78E6DBFC1"
+        ],
+        "duration": 0.09619589895009995,
+        "dateTime": "2026.11.17-23.10.00",
+        "entries": [
+          {
+            "event": {
+              "type": "Info",
+              "message": "Actual-byte isolated cases: F:/UEProject/G004/Saved/RE2UE/OnimushaEyeAOMissing/73CA0ECA43EB7FFC3B5A57AEA16BB518",
+              "context": "",
+              "artifact": "00000000000000000000000000000000"
+            },
+            "filename": "",
+            "lineNumber": -1,
+            "timestamp": "2026.11.17-23.10.00"
+          }
+        ],
+        "warnings": 0,
+        "errors": 0,
+        "artifacts": []
+      },
+      {
+        "testDisplayName": "SourceInputs",
+        "fullTestPath": "RE2UE.Materials.OnimushaEyeAO.SourceInputs",
+        "tags": [],
+        "state": "Success",
+        "deviceInstance": [
+          "04D063904765D7C961284AB78E6DBFC1"
+        ],
+        "duration": 0.008133098483085632,
+        "dateTime": "2026.11.17-23.10.00",
+        "entries": [],
+        "warnings": 0,
+        "errors": 0,
+        "artifacts": []
+      },
+      {
+        "testDisplayName": "RouteIdentity",
+        "fullTestPath": "RE2UE.Materials.RouteIdentity",
+        "tags": [],
+        "state": "Success",
+        "deviceInstance": [
+          "04D063904765D7C961284AB78E6DBFC1"
+        ],
+        "duration": 0.008160397410392761,
+        "dateTime": "2026.11.17-23.10.00",
+        "entries": [],
+        "warnings": 0,
+        "errors": 0,
+        "artifacts": []
+      },
+      {
+        "testDisplayName": "SurfaceSemantics",
+        "fullTestPath": "RE2UE.Materials.SurfaceSemantics",
+        "tags": [],
+        "state": "Success",
+        "deviceInstance": [
+          "04D063904765D7C961284AB78E6DBFC1"
+        ],
+        "duration": 0.008058100938796997,
+        "dateTime": "2026.11.17-23.10.00",
+        "entries": [],
+        "warnings": 0,
+        "errors": 0,
+        "artifacts": []
+      },
+      {
+        "testDisplayName": "ValidationCacheMigration",
+        "fullTestPath": "RE2UE.Operations.ValidationCacheMigration",
+        "tags": [],
+        "state": "Success",
+        "deviceInstance": [
+          "04D063904765D7C961284AB78E6DBFC1"
+        ],
+        "duration": 0.008515100926160812,
+        "dateTime": "2026.11.17-23.10.00",
+        "entries": [],
+        "warnings": 0,
+        "errors": 0,
+        "artifacts": []
+      }
+    ]
+  },
+  "sourceOracle": {
+    "alphaVectors": 144,
+    "normalVectors": 64,
+    "note": "Independent source instruction slices; ordinary numeric tolerance, not GPU float32 bit equivalence."
+  },
+  "rhi": {
+    "instances": 15,
+    "routes": 12,
+    "results": [
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6.MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6.MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 76,
+        "pipelines": 4,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeNeutralRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_054ad91717140dffdfd7fd39911a0891.MR_DD2SurfaceV3_Eye_Opaque_OneSided_054ad91717140dffdfd7fd39911a0891",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeNeutralRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_054ad91717140dffdfd7fd39911a0891.MR_DD2SurfaceV3_Eye_Opaque_OneSided_054ad91717140dffdfd7fd39911a0891",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_728007344495900c73781c34dd97f919.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_728007344495900c73781c34dd97f919",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_728007344495900c73781c34dd97f919.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_728007344495900c73781c34dd97f919",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 100,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeAORepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_e2923a19bb925adf352c0a513f4c6e12.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_e2923a19bb925adf352c0a513f4c6e12",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeAORepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_e2923a19bb925adf352c0a513f4c6e12.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_e2923a19bb925adf352c0a513f4c6e12",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 100,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_27bfc80d930da3a70e97ecf6673f0c0e.MR_DD2SurfaceV3_Masked_OneSided_27bfc80d930da3a70e97ecf6673f0c0e",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_27bfc80d930da3a70e97ecf6673f0c0e.MR_DD2SurfaceV3_Masked_OneSided_27bfc80d930da3a70e97ecf6673f0c0e",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 124,
+        "pipelines": 12,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08.MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08.MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 124,
+        "pipelines": 12,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_ce02589ddf532f3143f859c8077bc6d2.MR_DD2SurfaceV3_Skin_Opaque_OneSided_ce02589ddf532f3143f859c8077bc6d2",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_ce02589ddf532f3143f859c8077bc6d2.MR_DD2SurfaceV3_Skin_Opaque_OneSided_ce02589ddf532f3143f859c8077bc6d2",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 100,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      }
+    ]
+  },
+  "rhiReloadPID": 148924,
+  "rhiReloadSuccessUTC": "2026-11-17 23:21:12.479",
+  "offlineTests": 20,
+  "sourceArchiveAudit": {
+    "scope": "Exact current source identity for Onimusha head MDF, Eye_AO / Cornea / PL_Eye masters and their present texture dependencies",
+    "pakCount": 25,
+    "hits": {
+      "natives/stm/art/model/character/ch0/ch001_00/10/ch001_00_10.mdf2.51": [
+        {
+          "resource": "natives/stm/art/model/character/ch0/ch001_00/10/ch001_00_10.mdf2.51",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak.patch_001.pak",
+          "bytes": 86736,
+          "sha256": "c8235050b08473402fd6663b57cfb48272acf4551003023c33af7253c963be23",
+          "localSHA256": "c8235050b08473402fd6663b57cfb48272acf4551003023c33af7253c963be23",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/materialshader/master/character/variation/pl/v_chara_pl_eye.mmtr.260605155": [
+        {
+          "resource": "natives/stm/materialshader/master/character/variation/pl/v_chara_pl_eye.mmtr.260605155",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak.patch_001.pak",
+          "bytes": 13742035,
+          "sha256": "eb3acc8e45d930af42f6f90e1bada3a28df3b909ac9f4c1787606f286ecb39f8",
+          "localSHA256": "eb3acc8e45d930af42f6f90e1bada3a28df3b909ac9f4c1787606f286ecb39f8",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/materialshader/master/character/variation/v_chara_cornea.mmtr.260605155": [
+        {
+          "resource": "natives/stm/materialshader/master/character/variation/v_chara_cornea.mmtr.260605155",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak.patch_001.pak",
+          "bytes": 23100435,
+          "sha256": "752f277ff4fb8615e4f9d0b7cc887d8ab88a794dd158254c24f61c45c0855fe9",
+          "localSHA256": "752f277ff4fb8615e4f9d0b7cc887d8ab88a794dd158254c24f61c45c0855fe9",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/materialshader/master/character/variation/v_chara_eye_ao.mmtr.260605155": [
+        {
+          "resource": "natives/stm/materialshader/master/character/variation/v_chara_eye_ao.mmtr.260605155",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak.patch_001.pak",
+          "bytes": 7327749,
+          "sha256": "1ea24a8965ba4c58275e7016f1a8ae324677561fd18bf9d92934cb553b53a905",
+          "localSHA256": "1ea24a8965ba4c58275e7016f1a8ae324677561fd18bf9d92934cb553b53a905",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/systems/rendering/nullwhite.tex.251111100": [
+        {
+          "resource": "natives/stm/systems/rendering/nullwhite.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 568,
+          "sha256": "9b5571054eef09d67deeb395272368e6caf18af68060415148932fd929a2eea9",
+          "localSHA256": "9b5571054eef09d67deeb395272368e6caf18af68060415148932fd929a2eea9",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/materialshader/texture/st201_02_matcap.tex.251111100": [
+        {
+          "resource": "natives/stm/materialshader/texture/st201_02_matcap.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 3672,
+          "sha256": "a1ed8a92571f0ee1a29584d904521117bcee18b0fe282811850bdf4531f926d7",
+          "localSHA256": "a1ed8a92571f0ee1a29584d904521117bcee18b0fe282811850bdf4531f926d7",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/materialshader/texture/st201_02_matcap.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/materialshader/texture/st201_02_matcap.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 48776,
+          "sha256": "d3cb12d11d52cca7f59ec5ffb4069c1f7546a98df3d52e8b920c4d3ac9b0ac71",
+          "localSHA256": "d3cb12d11d52cca7f59ec5ffb4069c1f7546a98df3d52e8b920c4d3ac9b0ac71",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/systems/rendering/nullblack.tex.251111100": [
+        {
+          "resource": "natives/stm/systems/rendering/nullblack.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 568,
+          "sha256": "8fead842eaf9a337d30b2f6b078a6037d4d4c6daef36e476d03207faa5bc524e",
+          "localSHA256": "8fead842eaf9a337d30b2f6b078a6037d4d4c6daef36e476d03207faa5bc524e",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/systems/rendering/nullnormal.tex.251111100": [
+        {
+          "resource": "natives/stm/systems/rendering/nullnormal.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 2104,
+          "sha256": "0d98d62bff65a565eb0f88a99c81e7931b4ea7913a23cd489a453bbe860622e8",
+          "localSHA256": "0d98d62bff65a565eb0f88a99c81e7931b4ea7913a23cd489a453bbe860622e8",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/art/model/common/textures/human/eye/human_cornea_nrro.tex.251111100": [
+        {
+          "resource": "natives/stm/art/model/common/textures/human/eye/human_cornea_nrro.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 89736,
+          "sha256": "e35608dc2b492053e612df13626ceeb39393c9d60d6e182510e520f3be694c7a",
+          "localSHA256": "e35608dc2b492053e612df13626ceeb39393c9d60d6e182510e520f3be694c7a",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/art/model/common/textures/human/eye/human_cornea_nrro.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/art/model/common/textures/human/eye/human_cornea_nrro.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 1400488,
+          "sha256": "c83179c03fd0d6be88720486ab603cd0802f8ddcfafbcbcb328ed16dac7410f5",
+          "localSHA256": "c83179c03fd0d6be88720486ab603cd0802f8ddcfafbcbcb328ed16dac7410f5",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/materialshader/texture/bluenoise_msk1.tex.251111100": [
+        {
+          "resource": "natives/stm/materialshader/texture/bluenoise_msk1.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 3672,
+          "sha256": "24e7629ace97ce2609c48353bf0e57416a6d23554b20f219bcdf3cd69bf3189a",
+          "localSHA256": "24e7629ace97ce2609c48353bf0e57416a6d23554b20f219bcdf3cd69bf3189a",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/art/vfx/resources/_texture/shader/19_shader_noise_900_msk4.tex.251111100": [
+        {
+          "resource": "natives/stm/art/vfx/resources/_texture/shader/19_shader_noise_900_msk4.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 24184,
+          "sha256": "8da61c05d6e25fba341aafc9afaec6368fbefa55e91cf1fd83724f2987090328",
+          "localSHA256": "8da61c05d6e25fba341aafc9afaec6368fbefa55e91cf1fd83724f2987090328",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/art/vfx/resources/_texture/shader/19_shader_noise_900_msk4.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/art/vfx/resources/_texture/shader/19_shader_noise_900_msk4.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 351896,
+          "sha256": "6034d641dba3eedee2bfb50d783f35cd22247589fa4328c8bb06de4c7697de5a",
+          "localSHA256": "6034d641dba3eedee2bfb50d783f35cd22247589fa4328c8bb06de4c7697de5a",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/art/vfx/texture/common/noise/19_noise_100_msk4.tex.251111100": [
+        {
+          "resource": "natives/stm/art/vfx/texture/common/noise/19_noise_100_msk4.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 2097208,
+          "sha256": "6555e4ad404861d8aef50cbc9dbf52d7b86bd369db46008f29252d65190c7bae",
+          "localSHA256": "6555e4ad404861d8aef50cbc9dbf52d7b86bd369db46008f29252d65190c7bae",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/art/model/character/ch0/ch001_00/10/textures/vfx/human_cornea_mat_morphmap_msk3.tex.251111100": [
+        {
+          "resource": "natives/stm/art/model/character/ch0/ch001_00/10/textures/vfx/human_cornea_mat_morphmap_msk3.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 15992,
+          "sha256": "39dd9335434cef9c0a1e2e80948fa9c324404125ac863cd90af5972c10795a6a",
+          "localSHA256": "39dd9335434cef9c0a1e2e80948fa9c324404125ac863cd90af5972c10795a6a",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/vfx/human_cornea_mat_morphmap_msk3.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/vfx/human_cornea_mat_morphmap_msk3.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 48776,
+          "sha256": "519225810c5a6f32ba418f7490915467ef651784ef5b99711fd3a1b793194db7",
+          "localSHA256": "519225810c5a6f32ba418f7490915467ef651784ef5b99711fd3a1b793194db7",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/art/vfx/resources/_texture/shader/19_shader_normal_005_msk1.tex.251111100": [
+        {
+          "resource": "natives/stm/art/vfx/resources/_texture/shader/19_shader_normal_005_msk1.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 15992,
+          "sha256": "fda1a49c479488a940d514b1df40e24c3b8275fbb3f537ccd2e442f93bb50fd7",
+          "localSHA256": "fda1a49c479488a940d514b1df40e24c3b8275fbb3f537ccd2e442f93bb50fd7",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/art/vfx/resources/_texture/shader/19_shader_normal_005_msk1.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/art/vfx/resources/_texture/shader/19_shader_normal_005_msk1.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 179864,
+          "sha256": "5a1cc98bbbf9d0625491dda088b87175fe7630c83189e7037ed999f71a37819d",
+          "localSHA256": "5a1cc98bbbf9d0625491dda088b87175fe7630c83189e7037ed999f71a37819d",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/art/vfx/resources/_texture/shader/19_shader_normal_005_nrm.tex.251111100": [
+        {
+          "resource": "natives/stm/art/vfx/resources/_texture/shader/19_shader_normal_005_nrm.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 24184,
+          "sha256": "10aa943320f4b0d9f0423be59efffdb916db247031c803fa9a5134ff62495bca",
+          "localSHA256": "10aa943320f4b0d9f0423be59efffdb916db247031c803fa9a5134ff62495bca",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/art/vfx/resources/_texture/shader/19_shader_normal_005_nrm.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/art/vfx/resources/_texture/shader/19_shader_normal_005_nrm.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 351896,
+          "sha256": "ac23ae5b1383f2a4d17be4bd3e4ebe4de10d7d3fd529a30e4a32114dddaf1722",
+          "localSHA256": "ac23ae5b1383f2a4d17be4bd3e4ebe4de10d7d3fd529a30e4a32114dddaf1722",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/materialshader/texture/fakehighlight_sample_msk4.tex.251111100": [
+        {
+          "resource": "natives/stm/materialshader/texture/fakehighlight_sample_msk4.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 89736,
+          "sha256": "7012c19220771f16df5836296e68e63f1fc9b54bb80c22b4ef7420e038dfee08",
+          "localSHA256": "7012c19220771f16df5836296e68e63f1fc9b54bb80c22b4ef7420e038dfee08",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/materialshader/texture/fakehighlight_sample_msk4.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/materialshader/texture/fakehighlight_sample_msk4.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 1400488,
+          "sha256": "35e793c96c5e6f82e40015a85719015a79ad1db6908d91c9e5029974e8078ab0",
+          "localSHA256": "35e793c96c5e6f82e40015a85719015a79ad1db6908d91c9e5029974e8078ab0",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/art/model/common/textures/human/eye/human_eye_shadow_alp.tex.251111100": [
+        {
+          "resource": "natives/stm/art/model/common/textures/human/eye/human_eye_shadow_alp.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 7784,
+          "sha256": "c484f2ea1ac755a50fe9c0b82b9a93adaf242eb8637d6a77f63fe572bf31cec5",
+          "localSHA256": "c484f2ea1ac755a50fe9c0b82b9a93adaf242eb8637d6a77f63fe572bf31cec5",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/art/model/character/ch0/ch001_00/10/textures/vfx/human_eye_shadow_mat_morphmap_msk3.tex.251111100": [
+        {
+          "resource": "natives/stm/art/model/character/ch0/ch001_00/10/textures/vfx/human_eye_shadow_mat_morphmap_msk3.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 15992,
+          "sha256": "5e55246beb1babb1bfc5eb4ba2549ea71434585973f8e56db5a1ee7adba0c67b",
+          "localSHA256": "5e55246beb1babb1bfc5eb4ba2549ea71434585973f8e56db5a1ee7adba0c67b",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/vfx/human_eye_shadow_mat_morphmap_msk3.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/vfx/human_eye_shadow_mat_morphmap_msk3.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 48776,
+          "sha256": "b71c53423add816bfd028144948ceaee39d3b22f3d6465af41a6bfc087fc0f4b",
+          "localSHA256": "b71c53423add816bfd028144948ceaee39d3b22f3d6465af41a6bfc087fc0f4b",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/materialshader/texture/parallax_eye_msk4.tex.251111100": [
+        {
+          "resource": "natives/stm/materialshader/texture/parallax_eye_msk4.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 24184,
+          "sha256": "54fac9e921710775e88c716dd1e7cce429fa27d6352436621e6513c87582fb72",
+          "localSHA256": "54fac9e921710775e88c716dd1e7cce429fa27d6352436621e6513c87582fb72",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/materialshader/texture/parallax_eye_msk4.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/materialshader/texture/parallax_eye_msk4.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 351896,
+          "sha256": "1c648d800aabf07a8112b37ec4d858bbb1bae0cc94fa6673695028338ef5d82d",
+          "localSHA256": "1c648d800aabf07a8112b37ec4d858bbb1bae0cc94fa6673695028338ef5d82d",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_eyeform_eaw_albd.tex.251111100": [
+        {
+          "resource": "natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_eyeform_eaw_albd.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 24184,
+          "sha256": "332691c62b906486a291edb0102478bacd23034144e070a720566236cf7fab52",
+          "localSHA256": "332691c62b906486a291edb0102478bacd23034144e070a720566236cf7fab52",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_eyeform_eaw_albd.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_eyeform_eaw_albd.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 351896,
+          "sha256": "46012a7442b778fd29fe08749e7f139830bf2002645a1446544acd09dec770c2",
+          "localSHA256": "46012a7442b778fd29fe08749e7f139830bf2002645a1446544acd09dec770c2",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_eyeform_eaw_nrro.tex.251111100": [
+        {
+          "resource": "natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_eyeform_eaw_nrro.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 24184,
+          "sha256": "e1de737adcaca713c9bbd4a1e228f802eb092c44ce497f192adde52b9837f1ef",
+          "localSHA256": "e1de737adcaca713c9bbd4a1e228f802eb092c44ce497f192adde52b9837f1ef",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_eyeform_eaw_nrro.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_eyeform_eaw_nrro.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 351896,
+          "sha256": "50654d4bb9045e51dfe600d93bed93484e5d727aca2cb94310ad9f5ae7f84d46",
+          "localSHA256": "50654d4bb9045e51dfe600d93bed93484e5d727aca2cb94310ad9f5ae7f84d46",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/art/model/common/textures/human/eye/human_eyeball_01_albd.tex.251111100": [
+        {
+          "resource": "natives/stm/art/model/common/textures/human/eye/human_eyeball_01_albd.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 24184,
+          "sha256": "6a934c7c09d40ce47925824eb807c71edfc340000d6f31003d616c3a3d5b31e3",
+          "localSHA256": "6a934c7c09d40ce47925824eb807c71edfc340000d6f31003d616c3a3d5b31e3",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/art/model/common/textures/human/eye/human_eyeball_01_albd.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/art/model/common/textures/human/eye/human_eyeball_01_albd.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 351896,
+          "sha256": "365b992a3b77cabcda9ce770d1715d0e81f8a90024db5fc955d544e7fd2eb98d",
+          "localSHA256": "365b992a3b77cabcda9ce770d1715d0e81f8a90024db5fc955d544e7fd2eb98d",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/art/model/common/textures/human/eye/human_eyeball_01_nrro.tex.251111100": [
+        {
+          "resource": "natives/stm/art/model/common/textures/human/eye/human_eyeball_01_nrro.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 24184,
+          "sha256": "f6881f1e7c7ebc49b3a8f6c1cd6260a8988dadf538d168e0180ca88c96ea8a2d",
+          "localSHA256": "f6881f1e7c7ebc49b3a8f6c1cd6260a8988dadf538d168e0180ca88c96ea8a2d",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/art/model/common/textures/human/eye/human_eyeball_01_nrro.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/art/model/common/textures/human/eye/human_eyeball_01_nrro.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 351896,
+          "sha256": "357ca51c16f1a384a9dc54a2cf221289057603af7760ca1ff48789a9c8de79f4",
+          "localSHA256": "357ca51c16f1a384a9dc54a2cf221289057603af7760ca1ff48789a9c8de79f4",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/art/model/character/ch0/ch001_00/10/textures/vfx/human_eyeball_01_mat_morphmap_msk3.tex.251111100": [
+        {
+          "resource": "natives/stm/art/model/character/ch0/ch001_00/10/textures/vfx/human_eyeball_01_mat_morphmap_msk3.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 15992,
+          "sha256": "f62e75ebc6263bf8d5cb8e1ca4c7aacedb7875df8c8849145b7c21be583d204c",
+          "localSHA256": "f62e75ebc6263bf8d5cb8e1ca4c7aacedb7875df8c8849145b7c21be583d204c",
+          "matchesLocal": true
+        }
+      ],
+      "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/vfx/human_eyeball_01_mat_morphmap_msk3.tex.251111100": [
+        {
+          "resource": "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/vfx/human_eyeball_01_mat_morphmap_msk3.tex.251111100",
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "bytes": 48776,
+          "sha256": "fa3ca0542c818eb83aa1693c8489bec3a002c52bbc6b410f04fbd91eb7c08908",
+          "localSHA256": "fa3ca0542c818eb83aa1693c8489bec3a002c52bbc6b410f04fbd91eb7c08908",
+          "matchesLocal": true
+        }
+      ]
+    },
+    "winners": [
+      {
+        "resource": "natives/stm/systems/rendering/nullwhite.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 568,
+        "sha256": "9b5571054eef09d67deeb395272368e6caf18af68060415148932fd929a2eea9",
+        "localSHA256": "9b5571054eef09d67deeb395272368e6caf18af68060415148932fd929a2eea9",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/materialshader/texture/st201_02_matcap.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 3672,
+        "sha256": "a1ed8a92571f0ee1a29584d904521117bcee18b0fe282811850bdf4531f926d7",
+        "localSHA256": "a1ed8a92571f0ee1a29584d904521117bcee18b0fe282811850bdf4531f926d7",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/materialshader/texture/st201_02_matcap.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 48776,
+        "sha256": "d3cb12d11d52cca7f59ec5ffb4069c1f7546a98df3d52e8b920c4d3ac9b0ac71",
+        "localSHA256": "d3cb12d11d52cca7f59ec5ffb4069c1f7546a98df3d52e8b920c4d3ac9b0ac71",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/systems/rendering/nullblack.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 568,
+        "sha256": "8fead842eaf9a337d30b2f6b078a6037d4d4c6daef36e476d03207faa5bc524e",
+        "localSHA256": "8fead842eaf9a337d30b2f6b078a6037d4d4c6daef36e476d03207faa5bc524e",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/systems/rendering/nullnormal.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 2104,
+        "sha256": "0d98d62bff65a565eb0f88a99c81e7931b4ea7913a23cd489a453bbe860622e8",
+        "localSHA256": "0d98d62bff65a565eb0f88a99c81e7931b4ea7913a23cd489a453bbe860622e8",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/model/common/textures/human/eye/human_cornea_nrro.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 89736,
+        "sha256": "e35608dc2b492053e612df13626ceeb39393c9d60d6e182510e520f3be694c7a",
+        "localSHA256": "e35608dc2b492053e612df13626ceeb39393c9d60d6e182510e520f3be694c7a",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/common/textures/human/eye/human_cornea_nrro.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 1400488,
+        "sha256": "c83179c03fd0d6be88720486ab603cd0802f8ddcfafbcbcb328ed16dac7410f5",
+        "localSHA256": "c83179c03fd0d6be88720486ab603cd0802f8ddcfafbcbcb328ed16dac7410f5",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/materialshader/texture/bluenoise_msk1.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 3672,
+        "sha256": "24e7629ace97ce2609c48353bf0e57416a6d23554b20f219bcdf3cd69bf3189a",
+        "localSHA256": "24e7629ace97ce2609c48353bf0e57416a6d23554b20f219bcdf3cd69bf3189a",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/vfx/resources/_texture/shader/19_shader_noise_900_msk4.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 24184,
+        "sha256": "8da61c05d6e25fba341aafc9afaec6368fbefa55e91cf1fd83724f2987090328",
+        "localSHA256": "8da61c05d6e25fba341aafc9afaec6368fbefa55e91cf1fd83724f2987090328",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/art/vfx/resources/_texture/shader/19_shader_noise_900_msk4.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 351896,
+        "sha256": "6034d641dba3eedee2bfb50d783f35cd22247589fa4328c8bb06de4c7697de5a",
+        "localSHA256": "6034d641dba3eedee2bfb50d783f35cd22247589fa4328c8bb06de4c7697de5a",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/vfx/texture/common/noise/19_noise_100_msk4.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 2097208,
+        "sha256": "6555e4ad404861d8aef50cbc9dbf52d7b86bd369db46008f29252d65190c7bae",
+        "localSHA256": "6555e4ad404861d8aef50cbc9dbf52d7b86bd369db46008f29252d65190c7bae",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/model/character/ch0/ch001_00/10/textures/vfx/human_cornea_mat_morphmap_msk3.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 15992,
+        "sha256": "39dd9335434cef9c0a1e2e80948fa9c324404125ac863cd90af5972c10795a6a",
+        "localSHA256": "39dd9335434cef9c0a1e2e80948fa9c324404125ac863cd90af5972c10795a6a",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/vfx/human_cornea_mat_morphmap_msk3.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 48776,
+        "sha256": "519225810c5a6f32ba418f7490915467ef651784ef5b99711fd3a1b793194db7",
+        "localSHA256": "519225810c5a6f32ba418f7490915467ef651784ef5b99711fd3a1b793194db7",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/vfx/resources/_texture/shader/19_shader_normal_005_msk1.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 15992,
+        "sha256": "fda1a49c479488a940d514b1df40e24c3b8275fbb3f537ccd2e442f93bb50fd7",
+        "localSHA256": "fda1a49c479488a940d514b1df40e24c3b8275fbb3f537ccd2e442f93bb50fd7",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/art/vfx/resources/_texture/shader/19_shader_normal_005_msk1.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 179864,
+        "sha256": "5a1cc98bbbf9d0625491dda088b87175fe7630c83189e7037ed999f71a37819d",
+        "localSHA256": "5a1cc98bbbf9d0625491dda088b87175fe7630c83189e7037ed999f71a37819d",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/vfx/resources/_texture/shader/19_shader_normal_005_nrm.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 24184,
+        "sha256": "10aa943320f4b0d9f0423be59efffdb916db247031c803fa9a5134ff62495bca",
+        "localSHA256": "10aa943320f4b0d9f0423be59efffdb916db247031c803fa9a5134ff62495bca",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/art/vfx/resources/_texture/shader/19_shader_normal_005_nrm.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 351896,
+        "sha256": "ac23ae5b1383f2a4d17be4bd3e4ebe4de10d7d3fd529a30e4a32114dddaf1722",
+        "localSHA256": "ac23ae5b1383f2a4d17be4bd3e4ebe4de10d7d3fd529a30e4a32114dddaf1722",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/materialshader/texture/fakehighlight_sample_msk4.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 89736,
+        "sha256": "7012c19220771f16df5836296e68e63f1fc9b54bb80c22b4ef7420e038dfee08",
+        "localSHA256": "7012c19220771f16df5836296e68e63f1fc9b54bb80c22b4ef7420e038dfee08",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/materialshader/texture/fakehighlight_sample_msk4.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 1400488,
+        "sha256": "35e793c96c5e6f82e40015a85719015a79ad1db6908d91c9e5029974e8078ab0",
+        "localSHA256": "35e793c96c5e6f82e40015a85719015a79ad1db6908d91c9e5029974e8078ab0",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/model/common/textures/human/eye/human_eye_shadow_alp.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 7784,
+        "sha256": "c484f2ea1ac755a50fe9c0b82b9a93adaf242eb8637d6a77f63fe572bf31cec5",
+        "localSHA256": "c484f2ea1ac755a50fe9c0b82b9a93adaf242eb8637d6a77f63fe572bf31cec5",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/model/character/ch0/ch001_00/10/textures/vfx/human_eye_shadow_mat_morphmap_msk3.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 15992,
+        "sha256": "5e55246beb1babb1bfc5eb4ba2549ea71434585973f8e56db5a1ee7adba0c67b",
+        "localSHA256": "5e55246beb1babb1bfc5eb4ba2549ea71434585973f8e56db5a1ee7adba0c67b",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/vfx/human_eye_shadow_mat_morphmap_msk3.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 48776,
+        "sha256": "b71c53423add816bfd028144948ceaee39d3b22f3d6465af41a6bfc087fc0f4b",
+        "localSHA256": "b71c53423add816bfd028144948ceaee39d3b22f3d6465af41a6bfc087fc0f4b",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/materialshader/texture/parallax_eye_msk4.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 24184,
+        "sha256": "54fac9e921710775e88c716dd1e7cce429fa27d6352436621e6513c87582fb72",
+        "localSHA256": "54fac9e921710775e88c716dd1e7cce429fa27d6352436621e6513c87582fb72",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/materialshader/texture/parallax_eye_msk4.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 351896,
+        "sha256": "1c648d800aabf07a8112b37ec4d858bbb1bae0cc94fa6673695028338ef5d82d",
+        "localSHA256": "1c648d800aabf07a8112b37ec4d858bbb1bae0cc94fa6673695028338ef5d82d",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_eyeform_eaw_albd.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 24184,
+        "sha256": "332691c62b906486a291edb0102478bacd23034144e070a720566236cf7fab52",
+        "localSHA256": "332691c62b906486a291edb0102478bacd23034144e070a720566236cf7fab52",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_eyeform_eaw_albd.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 351896,
+        "sha256": "46012a7442b778fd29fe08749e7f139830bf2002645a1446544acd09dec770c2",
+        "localSHA256": "46012a7442b778fd29fe08749e7f139830bf2002645a1446544acd09dec770c2",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_eyeform_eaw_nrro.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 24184,
+        "sha256": "e1de737adcaca713c9bbd4a1e228f802eb092c44ce497f192adde52b9837f1ef",
+        "localSHA256": "e1de737adcaca713c9bbd4a1e228f802eb092c44ce497f192adde52b9837f1ef",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/ch001_00_10_eyeform_eaw_nrro.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 351896,
+        "sha256": "50654d4bb9045e51dfe600d93bed93484e5d727aca2cb94310ad9f5ae7f84d46",
+        "localSHA256": "50654d4bb9045e51dfe600d93bed93484e5d727aca2cb94310ad9f5ae7f84d46",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/model/common/textures/human/eye/human_eyeball_01_albd.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 24184,
+        "sha256": "6a934c7c09d40ce47925824eb807c71edfc340000d6f31003d616c3a3d5b31e3",
+        "localSHA256": "6a934c7c09d40ce47925824eb807c71edfc340000d6f31003d616c3a3d5b31e3",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/common/textures/human/eye/human_eyeball_01_albd.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 351896,
+        "sha256": "365b992a3b77cabcda9ce770d1715d0e81f8a90024db5fc955d544e7fd2eb98d",
+        "localSHA256": "365b992a3b77cabcda9ce770d1715d0e81f8a90024db5fc955d544e7fd2eb98d",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/model/common/textures/human/eye/human_eyeball_01_nrro.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 24184,
+        "sha256": "f6881f1e7c7ebc49b3a8f6c1cd6260a8988dadf538d168e0180ca88c96ea8a2d",
+        "localSHA256": "f6881f1e7c7ebc49b3a8f6c1cd6260a8988dadf538d168e0180ca88c96ea8a2d",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/common/textures/human/eye/human_eyeball_01_nrro.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 351896,
+        "sha256": "357ca51c16f1a384a9dc54a2cf221289057603af7760ca1ff48789a9c8de79f4",
+        "localSHA256": "357ca51c16f1a384a9dc54a2cf221289057603af7760ca1ff48789a9c8de79f4",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/model/character/ch0/ch001_00/10/textures/vfx/human_eyeball_01_mat_morphmap_msk3.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 15992,
+        "sha256": "f62e75ebc6263bf8d5cb8e1ca4c7aacedb7875df8c8849145b7c21be583d204c",
+        "localSHA256": "f62e75ebc6263bf8d5cb8e1ca4c7aacedb7875df8c8849145b7c21be583d204c",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/streaming/art/model/character/ch0/ch001_00/10/textures/vfx/human_eyeball_01_mat_morphmap_msk3.tex.251111100",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "bytes": 48776,
+        "sha256": "fa3ca0542c818eb83aa1693c8489bec3a002c52bbc6b410f04fbd91eb7c08908",
+        "localSHA256": "fa3ca0542c818eb83aa1693c8489bec3a002c52bbc6b410f04fbd91eb7c08908",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/art/model/character/ch0/ch001_00/10/ch001_00_10.mdf2.51",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak.patch_001.pak",
+        "bytes": 86736,
+        "sha256": "c8235050b08473402fd6663b57cfb48272acf4551003023c33af7253c963be23",
+        "localSHA256": "c8235050b08473402fd6663b57cfb48272acf4551003023c33af7253c963be23",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/materialshader/master/character/variation/pl/v_chara_pl_eye.mmtr.260605155",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak.patch_001.pak",
+        "bytes": 13742035,
+        "sha256": "eb3acc8e45d930af42f6f90e1bada3a28df3b909ac9f4c1787606f286ecb39f8",
+        "localSHA256": "eb3acc8e45d930af42f6f90e1bada3a28df3b909ac9f4c1787606f286ecb39f8",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/materialshader/master/character/variation/v_chara_cornea.mmtr.260605155",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak.patch_001.pak",
+        "bytes": 23100435,
+        "sha256": "752f277ff4fb8615e4f9d0b7cc887d8ab88a794dd158254c24f61c45c0855fe9",
+        "localSHA256": "752f277ff4fb8615e4f9d0b7cc887d8ab88a794dd158254c24f61c45c0855fe9",
+        "matchesLocal": true
+      },
+      {
+        "resource": "natives/stm/materialshader/master/character/variation/v_chara_eye_ao.mmtr.260605155",
+        "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak.patch_001.pak",
+        "bytes": 7327749,
+        "sha256": "1ea24a8965ba4c58275e7016f1a8ae324677561fd18bf9d92934cb553b53a905",
+        "localSHA256": "1ea24a8965ba4c58275e7016f1a8ae324677561fd18bf9d92934cb553b53a905",
+        "matchesLocal": true
+      }
+    ]
+  },
+  "captures": [
+    {
+      "image": "2026-11-18-onimusha-cornea-final.png",
+      "sha256": "5ebce982c3f4bc9feeaf1e3ad781655e76baab0dbf20489adba59749bfe66c81",
+      "cameraLocation": [
+        454.68285466008206,
+        2815.191843828337,
+        272.31714533991783
+      ],
+      "cameraRotation": {
+        "pitch": -18.280994156924976,
+        "yaw": -70.7099537808112,
+        "roll": -1.7181537274925396e-07
+      },
+      "captureSource": "SCS_FINAL_COLOR_LDR",
+      "fixedExposureEV100": 0,
+      "sunIntensity": 3,
+      "scope": "Second Lit capture pass: original sun3 plus explicit camera-side fill5/2; original tested materials unchanged. No map saved.",
+      "pid": 148924,
+      "model": {
+        "index": 25,
+        "game": "OnimushaWOTS",
+        "kind": "Initial29",
+        "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SK_ch001_00_10.SK_ch001_00_10",
+        "actor": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11",
+        "scale": 6.212715742469585,
+        "boundsOrigin": [
+          600.0,
+          2400.0,
+          126.99999999999989
+        ],
+        "boundsExtent": [
+          84.99581002395746,
+          78.32844947163085,
+          125.0
+        ],
+        "cameraLocation": [
+          454.68285466008206,
+          2815.191843828337,
+          272.31714533991783
+        ],
+        "cameraTarget": [
+          600.0,
+          2400.0,
+          126.99999999999989
+        ],
+        "sourceSlots": [
+          {
+            "slot": "human_eyelash_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          },
+          {
+            "slot": "ch001_00_10_teeth_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+          },
+          {
+            "slot": "human_eyeball_01_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeNeutralRepair/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat"
+          },
+          {
+            "slot": "human_cornea_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_cornea_Mat.MI_human_cornea_Mat"
+          },
+          {
+            "slot": "human_eye_shadow_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeAORepair/Materials/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat"
+          },
+          {
+            "slot": "human_tear_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+          },
+          {
+            "slot": "human_eyebrow_00_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+          },
+          {
+            "slot": "ch001_00_10_beard_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+          },
+          {
+            "slot": "ch001_00_10_skin_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+          },
+          {
+            "slot": "human_eyelash_Mat__REPart_250",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          }
+        ],
+        "actualBindings": [
+          {
+            "index": 0,
+            "name": "human_eyelash_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          },
+          {
+            "index": 1,
+            "name": "ch001_00_10_teeth_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+          },
+          {
+            "index": 2,
+            "name": "human_eyeball_01_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat"
+          },
+          {
+            "index": 3,
+            "name": "human_cornea_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_cornea_Mat.MI_human_cornea_Mat"
+          },
+          {
+            "index": 4,
+            "name": "human_eye_shadow_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat"
+          },
+          {
+            "index": 5,
+            "name": "human_tear_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+          },
+          {
+            "index": 6,
+            "name": "human_eyebrow_00_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+          },
+          {
+            "index": 7,
+            "name": "ch001_00_10_beard_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+          },
+          {
+            "index": 8,
+            "name": "ch001_00_10_skin_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+          }
+        ]
+      },
+      "actualBindings": [
+        {
+          "index": 0,
+          "name": "human_eyelash_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+        },
+        {
+          "index": 1,
+          "name": "ch001_00_10_teeth_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+        },
+        {
+          "index": 2,
+          "name": "human_eyeball_01_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeNeutralRepair/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat"
+        },
+        {
+          "index": 3,
+          "name": "human_cornea_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_cornea_Mat.MI_human_cornea_Mat"
+        },
+        {
+          "index": 4,
+          "name": "human_eye_shadow_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeAORepair/Materials/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat"
+        },
+        {
+          "index": 5,
+          "name": "human_tear_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+        },
+        {
+          "index": 6,
+          "name": "human_eyebrow_00_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+        },
+        {
+          "index": 7,
+          "name": "ch001_00_10_beard_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+        },
+        {
+          "index": 8,
+          "name": "ch001_00_10_skin_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+        },
+        {
+          "index": 9,
+          "name": "human_eyelash_Mat__REPart_250",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+        }
+      ],
+      "temporaryFill": [
+        {
+          "intensity": 5.0,
+          "rotation": {
+            "pitch": -18.280994156924947,
+            "yaw": -70.70995378081126,
+            "roll": -1.7181535693036085e-07
+          },
+          "castShadows": false
+        },
+        {
+          "intensity": 2.0,
+          "rotation": {
+            "pitch": -60.81627721354134,
+            "yaw": -143.32505846935868,
+            "roll": -9.693142604705086e-07
+          },
+          "castShadows": false
+        }
+      ],
+      "temporaryLightsRemoved": true,
+      "role": "final"
+    },
+    {
+      "image": "2026-11-18-onimusha-cornea-prag-regression.png",
+      "sha256": "515726a0b521c19fe32847a00ba3481201ac06c1a25a83842edfa1279e505b70",
+      "cameraLocation": [
+        450.3249938600287,
+        3427.6428746856323,
+        276.6750061399713
+      ],
+      "cameraRotation": {
+        "pitch": -18.28099415692492,
+        "yaw": -70.7099537808112,
+        "roll": -1.718153744240594e-07
+      },
+      "captureSource": "SCS_FINAL_COLOR_LDR",
+      "fixedExposureEV100": 0,
+      "sunIntensity": 3,
+      "scope": "Second Lit capture pass: original sun3 plus explicit camera-side fill5/2; original tested materials unchanged. No map saved.",
+      "pid": 148924,
+      "model": {
+        "index": 31,
+        "game": "PRAGMATA",
+        "kind": "Extra03",
+        "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/SK_ch0000_10.SK_ch0000_10",
+        "actor": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_15",
+        "scale": 5.988980480617146,
+        "boundsOrigin": [
+          600.0,
+          3000.0,
+          127.0
+        ],
+        "boundsExtent": [
+          94.15120976290814,
+          79.1180649148605,
+          125.0
+        ],
+        "cameraLocation": [
+          450.3249938600287,
+          3427.6428746856323,
+          276.6750061399713
+        ],
+        "cameraTarget": [
+          600.0,
+          3000.0,
+          127.0
+        ],
+        "sourceSlots": [
+          {
+            "slot": "Face_mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_Face_mat.MI_Face_mat"
+          },
+          {
+            "slot": "Mouth_mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_Mouth_mat.MI_Mouth_mat"
+          },
+          {
+            "slot": "BrowsEyeLashes_mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_BrowsEyeLashes_mat.MI_BrowsEyeLashes_mat"
+          },
+          {
+            "slot": "EyeBall_L_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_L_Mat.MI_EyeBall_L_Mat"
+          },
+          {
+            "slot": "EyeBall_R_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_R_Mat.MI_EyeBall_R_Mat"
+          },
+          {
+            "slot": "EyeShell_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/MI_EyeShell_Mat.MI_EyeShell_Mat"
+          }
+        ],
+        "actualBindings": [
+          {
+            "index": 0,
+            "name": "Face_mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_Face_mat.MI_Face_mat"
+          },
+          {
+            "index": 1,
+            "name": "Mouth_mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_Mouth_mat.MI_Mouth_mat"
+          },
+          {
+            "index": 2,
+            "name": "BrowsEyeLashes_mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_BrowsEyeLashes_mat.MI_BrowsEyeLashes_mat"
+          },
+          {
+            "index": 3,
+            "name": "EyeBall_L_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_L_Mat.MI_EyeBall_L_Mat"
+          },
+          {
+            "index": 4,
+            "name": "EyeBall_R_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_R_Mat.MI_EyeBall_R_Mat"
+          },
+          {
+            "index": 5,
+            "name": "EyeShell_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_EyeShell_Mat.MI_EyeShell_Mat"
+          }
+        ]
+      },
+      "actualBindings": [
+        {
+          "index": 0,
+          "name": "Face_mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_Face_mat.MI_Face_mat"
+        },
+        {
+          "index": 1,
+          "name": "Mouth_mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_Mouth_mat.MI_Mouth_mat"
+        },
+        {
+          "index": 2,
+          "name": "BrowsEyeLashes_mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/MI_BrowsEyeLashes_mat.MI_BrowsEyeLashes_mat"
+        },
+        {
+          "index": 3,
+          "name": "EyeBall_L_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_L_Mat.MI_EyeBall_L_Mat"
+        },
+        {
+          "index": 4,
+          "name": "EyeBall_R_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_R_Mat.MI_EyeBall_R_Mat"
+        },
+        {
+          "index": 5,
+          "name": "EyeShell_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/EyeShellRepair/Materials/MI_EyeShell_Mat.MI_EyeShell_Mat"
+        }
+      ],
+      "temporaryFill": [
+        {
+          "intensity": 5.0,
+          "rotation": {
+            "pitch": -18.28099415692494,
+            "yaw": -70.70995378081128,
+            "roll": -1.718153545449449e-07
+          },
+          "castShadows": false
+        },
+        {
+          "intensity": 2.0,
+          "rotation": {
+            "pitch": -60.57830052704133,
+            "yaw": -139.66498780858186,
+            "roll": -9.423617089471551e-07
+          },
+          "castShadows": false
+        }
+      ],
+      "temporaryLightsRemoved": true,
+      "role": "prag-regression"
+    },
+    {
+      "image": "2026-11-18-onimusha-cornea-white-through-new-cornea.png",
+      "sha256": "71b7b26edef2e91d5b19f1e29c65e9ba3e057b44a800a241c4f5878419d2cf73",
+      "cameraLocation": [
+        454.68285466008206,
+        2815.191843828337,
+        272.31714533991783
+      ],
+      "cameraRotation": {
+        "pitch": -18.280994156924976,
+        "yaw": -70.7099537808112,
+        "roll": -1.7181537274925396e-07
+      },
+      "captureSource": "SCS_FINAL_COLOR_LDR",
+      "fixedExposureEV100": 0,
+      "sunIntensity": 3,
+      "scope": "Diagnostic only; component overrides applied in an earlier remote call before capture.",
+      "pid": 146204,
+      "model": {
+        "index": 25,
+        "game": "OnimushaWOTS",
+        "kind": "Initial29",
+        "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SK_ch001_00_10.SK_ch001_00_10",
+        "actor": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11",
+        "scale": 6.212715742469585,
+        "boundsOrigin": [
+          600.0,
+          2400.0,
+          126.99999999999989
+        ],
+        "boundsExtent": [
+          84.99581002395746,
+          78.32844947163085,
+          125.0
+        ],
+        "cameraLocation": [
+          454.68285466008206,
+          2815.191843828337,
+          272.31714533991783
+        ],
+        "cameraTarget": [
+          600.0,
+          2400.0,
+          126.99999999999989
+        ],
+        "sourceSlots": [
+          {
+            "slot": "human_eyelash_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          },
+          {
+            "slot": "ch001_00_10_teeth_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+          },
+          {
+            "slot": "human_eyeball_01_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11.SkeletalMeshComponent0.MID_M_EyeSourceUnlit_0"
+          },
+          {
+            "slot": "human_cornea_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_cornea_Mat.MI_human_cornea_Mat"
+          },
+          {
+            "slot": "human_eye_shadow_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/Diagnostics/M_HiddenSlots.M_HiddenSlots"
+          },
+          {
+            "slot": "human_tear_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+          },
+          {
+            "slot": "human_eyebrow_00_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+          },
+          {
+            "slot": "ch001_00_10_beard_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+          },
+          {
+            "slot": "ch001_00_10_skin_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+          },
+          {
+            "slot": "human_eyelash_Mat__REPart_250",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          }
+        ],
+        "actualBindings": [
+          {
+            "index": 0,
+            "name": "human_eyelash_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          },
+          {
+            "index": 1,
+            "name": "ch001_00_10_teeth_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+          },
+          {
+            "index": 2,
+            "name": "human_eyeball_01_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat"
+          },
+          {
+            "index": 3,
+            "name": "human_cornea_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_cornea_Mat.MI_human_cornea_Mat"
+          },
+          {
+            "index": 4,
+            "name": "human_eye_shadow_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat"
+          },
+          {
+            "index": 5,
+            "name": "human_tear_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+          },
+          {
+            "index": 6,
+            "name": "human_eyebrow_00_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+          },
+          {
+            "index": 7,
+            "name": "ch001_00_10_beard_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+          },
+          {
+            "index": 8,
+            "name": "ch001_00_10_skin_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+          }
+        ]
+      },
+      "actualBindings": [
+        {
+          "index": 0,
+          "name": "human_eyelash_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+        },
+        {
+          "index": 1,
+          "name": "ch001_00_10_teeth_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+        },
+        {
+          "index": 2,
+          "name": "human_eyeball_01_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11.SkeletalMeshComponent0.MID_M_EyeSourceUnlit_0"
+        },
+        {
+          "index": 3,
+          "name": "human_cornea_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_cornea_Mat.MI_human_cornea_Mat"
+        },
+        {
+          "index": 4,
+          "name": "human_eye_shadow_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/Diagnostics/M_HiddenSlots.M_HiddenSlots"
+        },
+        {
+          "index": 5,
+          "name": "human_tear_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+        },
+        {
+          "index": 6,
+          "name": "human_eyebrow_00_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+        },
+        {
+          "index": 7,
+          "name": "ch001_00_10_beard_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+        },
+        {
+          "index": 8,
+          "name": "ch001_00_10_skin_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+        },
+        {
+          "index": 9,
+          "name": "human_eyelash_Mat__REPart_250",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+        }
+      ],
+      "temporaryFill": [
+        {
+          "intensity": 5.0,
+          "rotation": {
+            "pitch": -18.280994156924947,
+            "yaw": -70.70995378081126,
+            "roll": -1.7181535693036085e-07
+          },
+          "castShadows": false
+        },
+        {
+          "intensity": 2.0,
+          "rotation": {
+            "pitch": -60.81627721354134,
+            "yaw": -143.32505846935868,
+            "roll": -9.693142604705086e-07
+          },
+          "castShadows": false
+        }
+      ],
+      "temporaryLightsRemoved": true,
+      "role": "white-through-new-cornea"
+    },
+    {
+      "image": "2026-11-18-onimusha-cornea-white-behind-old-cornea.png",
+      "sha256": "bc35db2a7ea9c2633253304c2d4b1d9db71bac14877714f5387bde54533a06f5",
+      "cameraLocation": [
+        454.68285466008206,
+        2815.191843828337,
+        272.31714533991783
+      ],
+      "cameraRotation": {
+        "pitch": -18.280994156924976,
+        "yaw": -70.7099537808112,
+        "roll": -1.7181537274925396e-07
+      },
+      "captureSource": "SCS_FINAL_COLOR_LDR",
+      "fixedExposureEV100": 0,
+      "sunIntensity": 3,
+      "scope": "Diagnostic only; component overrides applied in an earlier remote call before capture.",
+      "pid": 146204,
+      "model": {
+        "index": 25,
+        "game": "OnimushaWOTS",
+        "kind": "Initial29",
+        "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SK_ch001_00_10.SK_ch001_00_10",
+        "actor": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11",
+        "scale": 6.212715742469585,
+        "boundsOrigin": [
+          600.0,
+          2400.0,
+          126.99999999999989
+        ],
+        "boundsExtent": [
+          84.99581002395746,
+          78.32844947163085,
+          125.0
+        ],
+        "cameraLocation": [
+          454.68285466008206,
+          2815.191843828337,
+          272.31714533991783
+        ],
+        "cameraTarget": [
+          600.0,
+          2400.0,
+          126.99999999999989
+        ],
+        "sourceSlots": [
+          {
+            "slot": "human_eyelash_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          },
+          {
+            "slot": "ch001_00_10_teeth_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+          },
+          {
+            "slot": "human_eyeball_01_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11.SkeletalMeshComponent0.MID_M_EyeSourceUnlit_1"
+          },
+          {
+            "slot": "human_cornea_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_cornea_Mat.MI_human_cornea_Mat"
+          },
+          {
+            "slot": "human_eye_shadow_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/Diagnostics/M_HiddenSlots.M_HiddenSlots"
+          },
+          {
+            "slot": "human_tear_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+          },
+          {
+            "slot": "human_eyebrow_00_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+          },
+          {
+            "slot": "ch001_00_10_beard_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+          },
+          {
+            "slot": "ch001_00_10_skin_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+          },
+          {
+            "slot": "human_eyelash_Mat__REPart_250",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          }
+        ],
+        "actualBindings": [
+          {
+            "index": 0,
+            "name": "human_eyelash_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+          },
+          {
+            "index": 1,
+            "name": "ch001_00_10_teeth_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+          },
+          {
+            "index": 2,
+            "name": "human_eyeball_01_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat"
+          },
+          {
+            "index": 3,
+            "name": "human_cornea_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_cornea_Mat.MI_human_cornea_Mat"
+          },
+          {
+            "index": 4,
+            "name": "human_eye_shadow_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat"
+          },
+          {
+            "index": 5,
+            "name": "human_tear_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+          },
+          {
+            "index": 6,
+            "name": "human_eyebrow_00_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+          },
+          {
+            "index": 7,
+            "name": "ch001_00_10_beard_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+          },
+          {
+            "index": 8,
+            "name": "ch001_00_10_skin_Mat",
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+          }
+        ]
+      },
+      "actualBindings": [
+        {
+          "index": 0,
+          "name": "human_eyelash_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+        },
+        {
+          "index": 1,
+          "name": "ch001_00_10_teeth_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+        },
+        {
+          "index": 2,
+          "name": "human_eyeball_01_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11.SkeletalMeshComponent0.MID_M_EyeSourceUnlit_1"
+        },
+        {
+          "index": 3,
+          "name": "human_cornea_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_cornea_Mat.MI_human_cornea_Mat"
+        },
+        {
+          "index": 4,
+          "name": "human_eye_shadow_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/Diagnostics/M_HiddenSlots.M_HiddenSlots"
+        },
+        {
+          "index": 5,
+          "name": "human_tear_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat"
+        },
+        {
+          "index": 6,
+          "name": "human_eyebrow_00_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+        },
+        {
+          "index": 7,
+          "name": "ch001_00_10_beard_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+        },
+        {
+          "index": 8,
+          "name": "ch001_00_10_skin_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+        },
+        {
+          "index": 9,
+          "name": "human_eyelash_Mat__REPart_250",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+        }
+      ],
+      "temporaryFill": [
+        {
+          "intensity": 5.0,
+          "rotation": {
+            "pitch": -18.280994156924947,
+            "yaw": -70.70995378081126,
+            "roll": -1.7181535693036085e-07
+          },
+          "castShadows": false
+        },
+        {
+          "intensity": 2.0,
+          "rotation": {
+            "pitch": -60.81627721354134,
+            "yaw": -143.32505846935868,
+            "roll": -9.693142604705086e-07
+          },
+          "castShadows": false
+        }
+      ],
+      "temporaryLightsRemoved": true,
+      "role": "white-behind-old-cornea"
+    }
+  ],
+  "limits": "Primary alpha only. Actual Use2ndAlphaMap=0. Source fake highlights and SSRO are active but not reconstructed. UE native lighting/translucency is an approximation; secondary-alpha dithering, one-eye masks, dynamic VFX and full-eye appearance remain incomplete."
+}
