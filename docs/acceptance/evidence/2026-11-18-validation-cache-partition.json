@@ -1,0 +1,195 @@
+{
+  "scope": "Persistence repair only; no new game-format or rendering capability.",
+  "crash": {
+    "pid": 141528,
+    "combinedFileBytes": 2086150544,
+    "invalidTArraySize": 2147862237,
+    "site": "URE2UESubsystem::Tick Finish / FConfigFile::Write"
+  },
+  "before": {
+    "legacyBytes": 2086150544,
+    "legacySha256": "f7e664ecb19c4cdc79744ee08993b33b00b113054fe06ca700d3f4968f821d3a",
+    "bindings": {
+      "MHWILDS_Local": {
+        "sections": 60526,
+        "sectionDigest": "fe9dfa2d18537cf571edbc0cf1db24a70c1feda11389b722be57e35b58d1ad22"
+      },
+      "PRAGMATA": {
+        "sections": 29246,
+        "sectionDigest": "a040a20cf3dded45a8743505710a90bac2dbb8e9becfd4cd91813d335949bf2f"
+      },
+      "ONIMUSHA": {
+        "sections": 27088,
+        "sectionDigest": "bd413ac154b3001efce9096c31a0848b25204796ff34cddedbf880d8bda103d2"
+      }
+    }
+  },
+  "after": {
+    "legacyUnchanged": true,
+    "allThreeBindingSectionsExact": true,
+    "bindings": {
+      "MHWILDS_Local": {
+        "path": "F:\\UEProject\\G004\\Saved\\RE2UE\\Validation\\e5781f0fcf878524f9659ae1135ffd4e.ini",
+        "bytes": 1030090481,
+        "sha256": "76267ca169fecebb3af4239df998e97bd6396fff06242da908be095e62b9bec0",
+        "sections": 60526,
+        "sectionDigest": "fe9dfa2d18537cf571edbc0cf1db24a70c1feda11389b722be57e35b58d1ad22"
+      },
+      "PRAGMATA": {
+        "path": "F:\\UEProject\\G004\\Saved\\RE2UE\\Validation\\e2fc7a6314a97a70094321865caddc47.ini",
+        "bytes": 399989920,
+        "sha256": "b6d7b704399b7ec544ac9dc93928e6529b1f6beddd26f7b2cce4c73ae71ad6af",
+        "sections": 29246,
+        "sectionDigest": "a040a20cf3dded45a8743505710a90bac2dbb8e9becfd4cd91813d335949bf2f"
+      },
+      "ONIMUSHA": {
+        "path": "F:\\UEProject\\G004\\Saved\\RE2UE\\Validation\\8d0598d1c9cd19ca6cdc790e72dae530.ini",
+        "bytes": 655260585,
+        "sha256": "4ea30050a69585ef7bfd45ebe1a909181a27e6d1853a2d0bacd492de629f7e36",
+        "sections": 27088,
+        "sectionDigest": "bd413ac154b3001efce9096c31a0848b25204796ff34cddedbf880d8bda103d2"
+      }
+    }
+  },
+  "productionTasks": {
+    "pid": 147348,
+    "scope": "Cancel before first Tick to persist migration through production Finish without parsing or changing result contents.",
+    "tasks": {
+      "MHWILDS_Local": {
+        "task": "EAEC2C764A69C96750DC27A5EF53B4FE",
+        "state": "<RETaskState.CANCELLED: 3>",
+        "message": "Imported 0 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 1"
+      },
+      "PRAGMATA": {
+        "task": "EC2A79784255338006236C9EB4E553F5",
+        "state": "<RETaskState.CANCELLED: 3>",
+        "message": "Imported 0 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 1"
+      },
+      "ONIMUSHA": {
+        "task": "A7CC2A294351BBD65C60B4990AC624DF",
+        "state": "<RETaskState.CANCELLED: 3>",
+        "message": "Imported 0 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 1"
+      }
+    }
+  },
+  "nativeTests": {
+    "devices": [
+      {
+        "deviceName": "ATOMANT-002",
+        "instance": "7277D6934F90F54855F83ABD62BB0CBE",
+        "instanceName": "ATOMANT-002-147892",
+        "platform": "WindowsEditor",
+        "oSVersion": "Windows 11 (26H2) [10.0.26300.9974] ",
+        "model": "Default",
+        "gPU": "NVIDIA GeForce RTX 4070 Ti SUPER",
+        "cPUModel": "AMD Ryzen 9 5950X 16-Core Processor            ",
+        "rAMInGB": 48,
+        "renderMode": "SM6",
+        "rHI": "",
+        "appInstanceLog": ""
+      }
+    ],
+    "reportCreatedOn": "2026.11.17-22.49.22",
+    "succeeded": 2,
+    "succeededWithWarnings": 2,
+    "failed": 0,
+    "notRun": 0,
+    "inProcess": 0,
+    "totalDuration": 33.10926818847656,
+    "comparisonExported": false,
+    "comparisonExportDirectory": "",
+    "tests": [
+      {
+        "testDisplayName": "FlatCollision",
+        "fullTestPath": "RE2UE.Operations.FlatCollision",
+        "tags": [],
+        "state": "Success",
+        "deviceInstance": [
+          "7277D6934F90F54855F83ABD62BB0CBE"
+        ],
+        "duration": 26.043941497802734,
+        "dateTime": "2026.11.17-22.48.48",
+        "entries": [
+          {
+            "event": {
+              "type": "Warning",
+              "message": "LogHttp: HTTP request timed out after 3.00 seconds URL=https://www.google.com/generate_204",
+              "context": "log",
+              "artifact": "00000000000000000000000000000000"
+            },
+            "filename": "",
+            "lineNumber": -1,
+            "timestamp": "2026.11.17-22.48.49"
+          }
+        ],
+        "warnings": 1,
+        "errors": 0,
+        "artifacts": []
+      },
+      {
+        "testDisplayName": "LibraryRefresh",
+        "fullTestPath": "RE2UE.Operations.LibraryRefresh",
+        "tags": [],
+        "state": "Success",
+        "deviceInstance": [
+          "7277D6934F90F54855F83ABD62BB0CBE"
+        ],
+        "duration": 4.542321681976318,
+        "dateTime": "2026.11.17-22.49.14",
+        "entries": [
+          {
+            "event": {
+              "type": "Warning",
+              "message": "LogStreaming: Failed to read file 'C:/Users/14382/AppData/Local/RE2UE/Libraries/RE2UERefreshTest.reassetlib.index' error.",
+              "context": "log",
+              "artifact": "00000000000000000000000000000000"
+            },
+            "filename": "",
+            "lineNumber": -1,
+            "timestamp": "2026.11.17-22.49.16"
+          }
+        ],
+        "warnings": 1,
+        "errors": 0,
+        "artifacts": []
+      },
+      {
+        "testDisplayName": "ValidationCacheMigration",
+        "fullTestPath": "RE2UE.Operations.ValidationCacheMigration",
+        "tags": [],
+        "state": "Success",
+        "deviceInstance": [
+          "7277D6934F90F54855F83ABD62BB0CBE"
+        ],
+        "duration": 0.007529400289058685,
+        "dateTime": "2026.11.17-22.49.19",
+        "entries": [],
+        "warnings": 0,
+        "errors": 0,
+        "artifacts": []
+      },
+      {
+        "testDisplayName": "BrowserStatus",
+        "fullTestPath": "RE2UE.UI.BrowserStatus",
+        "tags": [],
+        "state": "Success",
+        "deviceInstance": [
+          "7277D6934F90F54855F83ABD62BB0CBE"
+        ],
+        "duration": 2.5154731273651123,
+        "dateTime": "2026.11.17-22.49.19",
+        "entries": [],
+        "warnings": 0,
+        "errors": 0,
+        "artifacts": []
+      }
+    ]
+  },
+  "unavailableRegressions": [
+    "RE2UE.Operations.QueuedImport: specified DD2 mesh version 240423143 fixture missing",
+    "RE2UE.Operations.TaskLifecycle: specified DD2 mesh version 240423143 fixture missing"
+  ],
+  "buildLog": "work/full-build-22-case-final.log",
+  "buildResult": "Succeeded, 36.06 seconds",
+  "review": "Read-only independent review found no definite new defect. Single-binding future overflow not claimed solved; no observed single-binding overflow in this collection."
+}

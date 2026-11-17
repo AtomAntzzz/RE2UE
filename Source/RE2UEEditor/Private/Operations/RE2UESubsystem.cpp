@@ -1,5 +1,6 @@
 #include "RE2UESubsystem.h"
 #include "REValidation.h"
+#include "REValidationCache.h"
 #include "REMaterialResolver.h"
 #include "Import/REAssetBuilder.h"
 #include "Async/Async.h"
@@ -35,10 +36,6 @@ static FString MachineConfig()
 static FString ProjectConfig()
 {
 	return FPaths::ProjectSavedDir() / TEXT("RE2UE/Settings.ini");
-}
-static FString ValidationConfig()
-{
-	return FPaths::ProjectSavedDir() / TEXT("RE2UE/Validation.ini");
 }
 static FString MappingConfig()
 {
@@ -103,7 +100,7 @@ void URE2UESubsystem::Initialize(FSubsystemCollectionBase& C)
 	Service = MakeUnique<FRE2UEService>();
 	// These are standalone plugin files, not engine config hierarchies. Register even
 	// an empty file: SetString only finds existing files and otherwise does nothing.
-	for (const FString& Path : {MachineConfig(), ProjectConfig(), ValidationConfig(), MappingConfig()})
+	for (const FString& Path : {MachineConfig(), ProjectConfig(), MappingConfig()})
 	{
 		FConfigFile File;
 		File.Read(Path);
@@ -217,7 +214,7 @@ TSet<FString> URE2UESubsystem::GetKnownAvailableKeys(const FString& BindingId) c
 {
 	TSet<FString> Keys;
 	const FString Prefix = BindingId + TEXT("|");
-	for (const auto& Section : *GConfig->FindConfigFile(ValidationConfig()))
+	for (const auto& Section : *GConfig->FindConfigFile(RE2UE::ValidationConfig(BindingId)))
 	{
 		if (Section.Key.StartsWith(Prefix))
 		{
@@ -242,27 +239,24 @@ void URE2UESubsystem::InvalidateLibrary(const FString& LibraryId)
 			Bindings.Add(Section.Key);
 		}
 	}
-	TArray<FString> Remove;
-	FConfigFile* Validation = GConfig->FindConfigFile(ValidationConfig());
-	for (const auto& Section : *Validation)
+	for (const FString& Binding : Bindings)
 	{
-		for (const auto& Binding : Bindings)
+		const FString Path = RE2UE::ValidationConfig(Binding);
+		FConfigFile* Validation = GConfig->FindConfigFile(Path);
+		const FString Prefix = Binding + TEXT("|");
+		TArray<FString> Sections;
+		Validation->GetKeys(Sections);
+		for (const FString& Section : Sections)
 		{
-			if (Section.Key.StartsWith(Binding + TEXT("|")))
+			if (Section.StartsWith(Prefix))
 			{
-				Remove.Add(Section.Key);
-				break;
+				Validation->Remove(Section);
 			}
 		}
+		// Save once per binding; keep the migration marker and other libraries.
+		Validation->Dirty = true;
+		Validation->Write(Path);
 	}
-	for (const auto& Section : Remove)
-	{
-		// EmptySection flushes the whole file on each call. A library can have
-		// thousands of cached results; remove them in memory and save once.
-		Validation->Remove(Section);
-	}
-	Validation->Dirty = true;
-	Validation->Write(ValidationConfig());
 	OnResultsChanged.Broadcast();
 }
 
@@ -428,12 +422,12 @@ FREItemResult URE2UESubsystem::GetEntryStatus(const FString& BindingId, const FS
 	}
 	const FString Section = CacheSection(BindingId, Key);
 	FString Signature, Json;
-	if (!GConfig->GetString(*Section, TEXT("Signature"), Signature, ValidationConfig()) || Signature != BindingSignature(Binding, **Library))
+	if (!GConfig->GetString(*Section, TEXT("Signature"), Signature, RE2UE::ValidationConfig(BindingId)) || Signature != BindingSignature(Binding, **Library))
 	{
 		return Result;
 	}
 	TArray<FString> Files;
-	GConfig->GetArray(*Section, TEXT("Files"), Files, ValidationConfig());
+	GConfig->GetArray(*Section, TEXT("Files"), Files, RE2UE::ValidationConfig(BindingId));
 	for (const auto& File : Files)
 	{
 		FString SizeText, Rest, TicksText, Path;
@@ -446,7 +440,7 @@ FREItemResult URE2UESubsystem::GetEntryStatus(const FString& BindingId, const FS
 			return Result;
 		}
 	}
-	if (GConfig->GetString(*Section, TEXT("Result"), Json, ValidationConfig()))
+	if (GConfig->GetString(*Section, TEXT("Result"), Json, RE2UE::ValidationConfig(BindingId)))
 	{
 		FJsonObjectConverter::JsonObjectStringToUStruct(Json, &Result);
 	}
@@ -589,7 +583,7 @@ bool URE2UESubsystem::Tick(float)
 		Job->Result.Message =
 		    FText::Format(NSLOCTEXT("RE2UE", "TaskCountSummary", "Imported {0} · Validated {1} · Skipped {2} · Failed {3} · Cancelled {4}"), Imported, Validated, Skipped, Failed, Cancelled)
 		        .ToString();
-		if (!GConfig->FindConfigFile(ValidationConfig())->Write(ValidationConfig()) || !GConfig->FindConfigFile(MappingConfig())->Write(MappingConfig()))
+		if (!GConfig->FindConfigFile(RE2UE::ValidationConfig(Job->Binding.Id))->Write(RE2UE::ValidationConfig(Job->Binding.Id)) || !GConfig->FindConfigFile(MappingConfig())->Write(MappingConfig()))
 		{
 			Job->Result.Message += NSLOCTEXT("RE2UE", "FailedToSaveValidationOrMappingRecords", "; failed to save validation or mapping records").ToString();
 		}
@@ -816,14 +810,14 @@ bool URE2UESubsystem::Tick(float)
 				const FString Section = CacheSection(Job->Binding.Id, Prepared.Result.Key);
 				FString Json;
 				FJsonObjectConverter::UStructToJsonObjectString(Prepared.Result, Json, 0, 0, 0, nullptr, false);
-				GConfig->SetString(*Section, TEXT("Signature"), *BindingSignature(Job->Binding, *Job->Library), ValidationConfig());
-				GConfig->SetString(*Section, TEXT("Result"), *Json, ValidationConfig());
+				GConfig->SetString(*Section, TEXT("Signature"), *BindingSignature(Job->Binding, *Job->Library), RE2UE::ValidationConfig(Job->Binding.Id));
+				GConfig->SetString(*Section, TEXT("Result"), *Json, RE2UE::ValidationConfig(Job->Binding.Id));
 				TArray<FString> Files;
 				for (const auto& File : Prepared.Files)
 				{
 					Files.Add(FString::Printf(TEXT("%lld|%lld|%s"), File.Size, File.Modified.GetTicks(), *File.Path));
 				}
-				GConfig->SetArray(*Section, TEXT("Files"), Files, ValidationConfig());
+				GConfig->SetArray(*Section, TEXT("Files"), Files, RE2UE::ValidationConfig(Job->Binding.Id));
 			}
 		}
 		// Preflight all target identities before writing the first object in a batch.

@@ -1,3 +1,4 @@
+#include "Operations/REValidationCache.h"
 #include "Misc/AutomationTest.h"
 #include "UI/SREAssetBrowser.h"
 #include "RE2UESubsystem.h"
@@ -76,7 +77,7 @@ public:
 
 		// Keep the signature and stamps produced by the real service. Only vary the
 		// persisted result to exercise the browser's state-to-presentation boundary.
-		const FString Validation = FPaths::ProjectSavedDir() / TEXT("RE2UE/Validation.ini");
+		const FString Validation = RE2UE::ValidationConfig(Binding.Id);
 		const FString Section = Binding.Id + TEXT("|") + Key;
 		FREItemResult Cached = Service->GetEntryStatus(Binding.Id, Key);
 		Cached.Source = ERESourceState::Available;

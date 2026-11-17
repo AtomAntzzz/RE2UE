@@ -1,3 +1,4 @@
+#include "Operations/REValidationCache.h"
 #include "Misc/AutomationTest.h"
 #include "Operations/REValidation.h"
 #include "HAL/PlatformMisc.h"
@@ -306,7 +307,7 @@ public:
 			GConfig->SetString(*(Request.BindingId + TEXT("|static")),
 			    TEXT("Result"),
 			    *Json,
-			    FPaths::ProjectSavedDir() / TEXT("RE2UE/Validation.ini"));
+			    RE2UE::ValidationConfig(Request.BindingId));
 			auto Check = Request;
 			Check.AssetKeys = {TEXT("static")};
 			Check.bRecheck = false;
