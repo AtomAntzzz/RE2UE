@@ -1,0 +1,1601 @@
+{
+  "scope": "all 11 RSZ sections, every serialized field; not entire BHVT graph",
+  "schemaSources": [
+    {
+      "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\pragmata-rsz-0.json",
+      "sha256": "8fac254d8d318837f7de50c258f943faeaa7546dcf91a9356c473acf8ff6e33f"
+    },
+    {
+      "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\pragmata-c244f86.json",
+      "sha256": "2ed3edcea6f372fe8be3e87a5242f21434bfe394f543287a214bdbad653fb51a"
+    }
+  ],
+  "bundledBeforeSha256": "d8a4212c89262f146428ff244128652273ff8a37e1b1bba4c7186ee27fd5c644",
+  "types": [
+    {
+      "key": "00000000:00000000",
+      "name": "",
+      "instances": 22,
+      "inPragmata": false,
+      "inLoadedUnion": true,
+      "bothDumpLayoutsEqual": true,
+      "dumpFieldNames": [
+        [],
+        []
+      ]
+    },
+    {
+      "key": "19f20f4e:f345be4e",
+      "name": "app.WakeupFlowMovieAction",
+      "instances": 2,
+      "inPragmata": false,
+      "inLoadedUnion": false,
+      "bothDumpLayoutsEqual": true,
+      "dumpFieldNames": [
+        [
+          "Enabled",
+          "ID",
+          "_PlayLogoWwiseID",
+          "_SkipLogoWwiseID"
+        ],
+        [
+          "v0_Enabled",
+          "v1_ID",
+          "_PlayLogoWwiseID",
+          "_SkipLogoWwiseID"
+        ]
+      ]
+    },
+    {
+      "key": "94283ded:869da9ae",
+      "name": "via.behaviortree.SelectorFSM",
+      "instances": 2,
+      "inPragmata": true,
+      "inLoadedUnion": true,
+      "bothDumpLayoutsEqual": true,
+      "dumpFieldNames": [
+        [
+          "LateSelect",
+          "Illegal"
+        ],
+        [
+          "v0_LateSelect",
+          "v1_Illegal"
+        ]
+      ]
+    },
+    {
+      "key": "d4591c11:ff6a6f05",
+      "name": "via.behaviortree.nodework.ConditionAllActionNodeWorkEnd",
+      "instances": 2,
+      "inPragmata": false,
+      "inLoadedUnion": true,
+      "bothDumpLayoutsEqual": true,
+      "dumpFieldNames": [
+        [
+          "ID",
+          "GUID",
+          "Condition"
+        ],
+        [
+          "v0_ID",
+          "v1_GUID",
+          "v2_Condition"
+        ]
+      ]
+    },
+    {
+      "key": "d6c47177:e9877760",
+      "name": "via.behaviortree.nodework.ConditionNodeWorkEnd",
+      "instances": 7,
+      "inPragmata": true,
+      "inLoadedUnion": true,
+      "bothDumpLayoutsEqual": true,
+      "dumpFieldNames": [
+        [
+          "ID",
+          "GUID",
+          "Condition"
+        ],
+        [
+          "v0_ID",
+          "v1_GUID",
+          "v2_Condition"
+        ]
+      ]
+    },
+    {
+      "key": "f72a1039:245b3e36",
+      "name": "app.WakeupFlowSlideGuiAction",
+      "instances": 7,
+      "inPragmata": false,
+      "inLoadedUnion": false,
+      "bothDumpLayoutsEqual": true,
+      "dumpFieldNames": [
+        [
+          "Enabled",
+          "ID",
+          "Texture",
+          "_WaitSkip"
+        ],
+        [
+          "v0_Enabled",
+          "v1_ID",
+          "Texture",
+          "_WaitSkip"
+        ]
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42",
+      "sha256": "93f34af96b4c5a902fbbba93dfd904c62271d9c87ffbcd7910393f8a773709c3",
+      "size": 2944,
+      "version": 42,
+      "sections": {
+        "action": {
+          "offset": 1072,
+          "limit": 1488,
+          "dataEnd": 1479,
+          "paddingBytes": 9,
+          "objects": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 1136,
+              "offset": 1184,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 1184
+            },
+            {
+              "index": 1,
+              "typeId": "f72a1039",
+              "crc": "245b3e36",
+              "type": "app.WakeupFlowSlideGuiAction",
+              "infoOffset": 1144,
+              "offset": 1184,
+              "fields": {
+                "Enabled": true,
+                "ID": 3618871167,
+                "Texture": "UI/Asset/ui1200/texture/ui1220_01_IAM.tex",
+                "_WaitSkip": false
+              },
+              "fieldEvidence": [
+                {
+                  "name": "Enabled",
+                  "kind": "Bool",
+                  "offset": 1184,
+                  "end": 1185,
+                  "bytes": "01",
+                  "value": true
+                },
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 1188,
+                  "end": 1192,
+                  "bytes": "7f97b3d7",
+                  "value": 3618871167
+                },
+                {
+                  "name": "Texture",
+                  "kind": "Resource",
+                  "offset": 1192,
+                  "end": 1280,
+                  "bytes": "2a000000550049002f00410073007300650074002f007500690031003200300030002f0074006500780074007500720065002f007500690031003200320030005f00300031005f00490041004d002e007400650078000000",
+                  "value": "UI/Asset/ui1200/texture/ui1220_01_IAM.tex"
+                },
+                {
+                  "name": "_WaitSkip",
+                  "kind": "Bool",
+                  "offset": 1280,
+                  "end": 1281,
+                  "bytes": "00",
+                  "value": false
+                }
+              ],
+              "end": 1281
+            },
+            {
+              "index": 2,
+              "typeId": "19f20f4e",
+              "crc": "f345be4e",
+              "type": "app.WakeupFlowMovieAction",
+              "infoOffset": 1152,
+              "offset": 1281,
+              "fields": {
+                "Enabled": true,
+                "ID": 740287478,
+                "_PlayLogoWwiseID": 2780413456,
+                "_SkipLogoWwiseID": 2095580624
+              },
+              "fieldEvidence": [
+                {
+                  "name": "Enabled",
+                  "kind": "Bool",
+                  "offset": 1281,
+                  "end": 1282,
+                  "bytes": "01",
+                  "value": true
+                },
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 1284,
+                  "end": 1288,
+                  "bytes": "f6e31f2c",
+                  "value": 740287478
+                },
+                {
+                  "name": "_PlayLogoWwiseID",
+                  "kind": "U32",
+                  "offset": 1288,
+                  "end": 1292,
+                  "bytes": "10beb9a5",
+                  "value": 2780413456
+                },
+                {
+                  "name": "_SkipLogoWwiseID",
+                  "kind": "U32",
+                  "offset": 1292,
+                  "end": 1296,
+                  "bytes": "d005e87c",
+                  "value": 2095580624
+                }
+              ],
+              "end": 1296
+            },
+            {
+              "index": 3,
+              "typeId": "f72a1039",
+              "crc": "245b3e36",
+              "type": "app.WakeupFlowSlideGuiAction",
+              "infoOffset": 1160,
+              "offset": 1296,
+              "fields": {
+                "Enabled": true,
+                "ID": 3681708362,
+                "Texture": "@UI/Asset/ui1200/texture/ui1220_70.tex",
+                "_WaitSkip": false
+              },
+              "fieldEvidence": [
+                {
+                  "name": "Enabled",
+                  "kind": "Bool",
+                  "offset": 1296,
+                  "end": 1297,
+                  "bytes": "01",
+                  "value": true
+                },
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 1300,
+                  "end": 1304,
+                  "bytes": "4a6972db",
+                  "value": 3681708362
+                },
+                {
+                  "name": "Texture",
+                  "kind": "Resource",
+                  "offset": 1304,
+                  "end": 1386,
+                  "bytes": "270000004000550049002f00410073007300650074002f007500690031003200300030002f0074006500780074007500720065002f007500690031003200320030005f00370030002e007400650078000000",
+                  "value": "@UI/Asset/ui1200/texture/ui1220_70.tex"
+                },
+                {
+                  "name": "_WaitSkip",
+                  "kind": "Bool",
+                  "offset": 1386,
+                  "end": 1387,
+                  "bytes": "00",
+                  "value": false
+                }
+              ],
+              "end": 1387
+            },
+            {
+              "index": 4,
+              "typeId": "f72a1039",
+              "crc": "245b3e36",
+              "type": "app.WakeupFlowSlideGuiAction",
+              "infoOffset": 1168,
+              "offset": 1387,
+              "fields": {
+                "Enabled": true,
+                "ID": 2812751099,
+                "Texture": "UI/Asset/ui1200/texture/ui1210_00_IM.tex",
+                "_WaitSkip": false
+              },
+              "fieldEvidence": [
+                {
+                  "name": "Enabled",
+                  "kind": "Bool",
+                  "offset": 1387,
+                  "end": 1388,
+                  "bytes": "01",
+                  "value": true
+                },
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 1388,
+                  "end": 1392,
+                  "bytes": "fb2ca7a7",
+                  "value": 2812751099
+                },
+                {
+                  "name": "Texture",
+                  "kind": "Resource",
+                  "offset": 1392,
+                  "end": 1478,
+                  "bytes": "29000000550049002f00410073007300650074002f007500690031003200300030002f0074006500780074007500720065002f007500690031003200310030005f00300030005f0049004d002e007400650078000000",
+                  "value": "UI/Asset/ui1200/texture/ui1210_00_IM.tex"
+                },
+                {
+                  "name": "_WaitSkip",
+                  "kind": "Bool",
+                  "offset": 1478,
+                  "end": 1479,
+                  "bytes": "00",
+                  "value": false
+                }
+              ],
+              "end": 1479
+            }
+          ]
+        },
+        "selector": {
+          "offset": 1488,
+          "limit": 1584,
+          "dataEnd": 1570,
+          "paddingBytes": 14,
+          "objects": [
+            1
+          ],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 1540,
+              "offset": 1568,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 1568
+            },
+            {
+              "index": 1,
+              "typeId": "94283ded",
+              "crc": "869da9ae",
+              "type": "via.behaviortree.SelectorFSM",
+              "infoOffset": 1548,
+              "offset": 1568,
+              "fields": {
+                "LateSelect": true,
+                "Illegal": false
+              },
+              "fieldEvidence": [
+                {
+                  "name": "LateSelect",
+                  "kind": "Bool",
+                  "offset": 1568,
+                  "end": 1569,
+                  "bytes": "01",
+                  "value": true
+                },
+                {
+                  "name": "Illegal",
+                  "kind": "Bool",
+                  "offset": 1569,
+                  "end": 1570,
+                  "bytes": "00",
+                  "value": false
+                }
+              ],
+              "end": 1570
+            }
+          ]
+        },
+        "selectorCaller": {
+          "offset": 1584,
+          "limit": 1648,
+          "dataEnd": 1648,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 1632,
+              "offset": 1648,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 1648
+            }
+          ]
+        },
+        "conditions": {
+          "offset": 1648,
+          "limit": 1712,
+          "dataEnd": 1712,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 1696,
+              "offset": 1712,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 1712
+            }
+          ]
+        },
+        "transitionEvent": {
+          "offset": 1712,
+          "limit": 1776,
+          "dataEnd": 1776,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 1760,
+              "offset": 1776,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 1776
+            }
+          ]
+        },
+        "expressionTreeConditions": {
+          "offset": 1776,
+          "limit": 1840,
+          "dataEnd": 1840,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 1824,
+              "offset": 1840,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 1840
+            }
+          ]
+        },
+        "staticAction": {
+          "offset": 1840,
+          "limit": 1904,
+          "dataEnd": 1904,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 1888,
+              "offset": 1904,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 1904
+            }
+          ]
+        },
+        "staticSelectorCaller": {
+          "offset": 1904,
+          "limit": 1968,
+          "dataEnd": 1968,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 1952,
+              "offset": 1968,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 1968
+            }
+          ]
+        },
+        "staticConditions": {
+          "offset": 1968,
+          "limit": 2192,
+          "dataEnd": 2177,
+          "paddingBytes": 15,
+          "objects": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 2032,
+              "offset": 2080,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 2080
+            },
+            {
+              "index": 1,
+              "typeId": "d6c47177",
+              "crc": "e9877760",
+              "type": "via.behaviortree.nodework.ConditionNodeWorkEnd",
+              "infoOffset": 2040,
+              "offset": 2080,
+              "fields": {
+                "ID": 3046475734,
+                "GUID": "00000000000000000000000000000000",
+                "Condition": true
+              },
+              "fieldEvidence": [
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 2080,
+                  "end": 2084,
+                  "bytes": "d68795b5",
+                  "value": 3046475734
+                },
+                {
+                  "name": "GUID",
+                  "kind": "Guid",
+                  "offset": 2088,
+                  "end": 2104,
+                  "bytes": "00000000000000000000000000000000",
+                  "value": "00000000000000000000000000000000"
+                },
+                {
+                  "name": "Condition",
+                  "kind": "Bool",
+                  "offset": 2104,
+                  "end": 2105,
+                  "bytes": "01",
+                  "value": true
+                }
+              ],
+              "end": 2105
+            },
+            {
+              "index": 2,
+              "typeId": "d4591c11",
+              "crc": "ff6a6f05",
+              "type": "via.behaviortree.nodework.ConditionAllActionNodeWorkEnd",
+              "infoOffset": 2048,
+              "offset": 2105,
+              "fields": {
+                "ID": 229193730,
+                "GUID": "00000000000000000000000000000000",
+                "Condition": true
+              },
+              "fieldEvidence": [
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 2108,
+                  "end": 2112,
+                  "bytes": "0238a90d",
+                  "value": 229193730
+                },
+                {
+                  "name": "GUID",
+                  "kind": "Guid",
+                  "offset": 2112,
+                  "end": 2128,
+                  "bytes": "00000000000000000000000000000000",
+                  "value": "00000000000000000000000000000000"
+                },
+                {
+                  "name": "Condition",
+                  "kind": "Bool",
+                  "offset": 2128,
+                  "end": 2129,
+                  "bytes": "01",
+                  "value": true
+                }
+              ],
+              "end": 2129
+            },
+            {
+              "index": 3,
+              "typeId": "d6c47177",
+              "crc": "e9877760",
+              "type": "via.behaviortree.nodework.ConditionNodeWorkEnd",
+              "infoOffset": 2056,
+              "offset": 2129,
+              "fields": {
+                "ID": 3658830259,
+                "GUID": "00000000000000000000000000000000",
+                "Condition": true
+              },
+              "fieldEvidence": [
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 2132,
+                  "end": 2136,
+                  "bytes": "b35115da",
+                  "value": 3658830259
+                },
+                {
+                  "name": "GUID",
+                  "kind": "Guid",
+                  "offset": 2136,
+                  "end": 2152,
+                  "bytes": "00000000000000000000000000000000",
+                  "value": "00000000000000000000000000000000"
+                },
+                {
+                  "name": "Condition",
+                  "kind": "Bool",
+                  "offset": 2152,
+                  "end": 2153,
+                  "bytes": "01",
+                  "value": true
+                }
+              ],
+              "end": 2153
+            },
+            {
+              "index": 4,
+              "typeId": "d6c47177",
+              "crc": "e9877760",
+              "type": "via.behaviortree.nodework.ConditionNodeWorkEnd",
+              "infoOffset": 2064,
+              "offset": 2153,
+              "fields": {
+                "ID": 3434999667,
+                "GUID": "00000000000000000000000000000000",
+                "Condition": true
+              },
+              "fieldEvidence": [
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 2156,
+                  "end": 2160,
+                  "bytes": "73efbdcc",
+                  "value": 3434999667
+                },
+                {
+                  "name": "GUID",
+                  "kind": "Guid",
+                  "offset": 2160,
+                  "end": 2176,
+                  "bytes": "00000000000000000000000000000000",
+                  "value": "00000000000000000000000000000000"
+                },
+                {
+                  "name": "Condition",
+                  "kind": "Bool",
+                  "offset": 2176,
+                  "end": 2177,
+                  "bytes": "01",
+                  "value": true
+                }
+              ],
+              "end": 2177
+            }
+          ]
+        },
+        "staticTransitionEvent": {
+          "offset": 2192,
+          "limit": 2256,
+          "dataEnd": 2256,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 2240,
+              "offset": 2256,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 2256
+            }
+          ]
+        },
+        "staticExpressionTreeConditions": {
+          "offset": 2256,
+          "limit": 2320,
+          "dataEnd": 2320,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 2304,
+              "offset": 2320,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 2320
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42.ja",
+      "sha256": "b5fd58410d873cbd1bc5dceb9136558a97e8cc29e326176207cc836d65c231f2",
+      "size": 3328,
+      "version": 42,
+      "sections": {
+        "action": {
+          "offset": 1200,
+          "limit": 1728,
+          "dataEnd": 1713,
+          "paddingBytes": 15,
+          "objects": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 1268,
+              "offset": 1328,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 1328
+            },
+            {
+              "index": 1,
+              "typeId": "f72a1039",
+              "crc": "245b3e36",
+              "type": "app.WakeupFlowSlideGuiAction",
+              "infoOffset": 1276,
+              "offset": 1328,
+              "fields": {
+                "Enabled": true,
+                "ID": 771444367,
+                "Texture": "UI/Asset/ui1200/texture/ui1210_00_IM.tex",
+                "_WaitSkip": false
+              },
+              "fieldEvidence": [
+                {
+                  "name": "Enabled",
+                  "kind": "Bool",
+                  "offset": 1328,
+                  "end": 1329,
+                  "bytes": "01",
+                  "value": true
+                },
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 1332,
+                  "end": 1336,
+                  "bytes": "8f4efb2d",
+                  "value": 771444367
+                },
+                {
+                  "name": "Texture",
+                  "kind": "Resource",
+                  "offset": 1336,
+                  "end": 1422,
+                  "bytes": "29000000550049002f00410073007300650074002f007500690031003200300030002f0074006500780074007500720065002f007500690031003200310030005f00300030005f0049004d002e007400650078000000",
+                  "value": "UI/Asset/ui1200/texture/ui1210_00_IM.tex"
+                },
+                {
+                  "name": "_WaitSkip",
+                  "kind": "Bool",
+                  "offset": 1422,
+                  "end": 1423,
+                  "bytes": "00",
+                  "value": false
+                }
+              ],
+              "end": 1423
+            },
+            {
+              "index": 2,
+              "typeId": "f72a1039",
+              "crc": "245b3e36",
+              "type": "app.WakeupFlowSlideGuiAction",
+              "infoOffset": 1284,
+              "offset": 1423,
+              "fields": {
+                "Enabled": true,
+                "ID": 2720200923,
+                "Texture": "UI/Asset/ui1200/texture/ui1220_20_IM.tex",
+                "_WaitSkip": false
+              },
+              "fieldEvidence": [
+                {
+                  "name": "Enabled",
+                  "kind": "Bool",
+                  "offset": 1423,
+                  "end": 1424,
+                  "bytes": "01",
+                  "value": true
+                },
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 1424,
+                  "end": 1428,
+                  "bytes": "dbf822a2",
+                  "value": 2720200923
+                },
+                {
+                  "name": "Texture",
+                  "kind": "Resource",
+                  "offset": 1428,
+                  "end": 1514,
+                  "bytes": "29000000550049002f00410073007300650074002f007500690031003200300030002f0074006500780074007500720065002f007500690031003200320030005f00320030005f0049004d002e007400650078000000",
+                  "value": "UI/Asset/ui1200/texture/ui1220_20_IM.tex"
+                },
+                {
+                  "name": "_WaitSkip",
+                  "kind": "Bool",
+                  "offset": 1514,
+                  "end": 1515,
+                  "bytes": "00",
+                  "value": false
+                }
+              ],
+              "end": 1515
+            },
+            {
+              "index": 3,
+              "typeId": "f72a1039",
+              "crc": "245b3e36",
+              "type": "app.WakeupFlowSlideGuiAction",
+              "infoOffset": 1292,
+              "offset": 1515,
+              "fields": {
+                "Enabled": true,
+                "ID": 244702474,
+                "Texture": "@UI/Asset/ui1200/texture/ui1220_70.tex",
+                "_WaitSkip": false
+              },
+              "fieldEvidence": [
+                {
+                  "name": "Enabled",
+                  "kind": "Bool",
+                  "offset": 1515,
+                  "end": 1516,
+                  "bytes": "01",
+                  "value": true
+                },
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 1516,
+                  "end": 1520,
+                  "bytes": "0add950e",
+                  "value": 244702474
+                },
+                {
+                  "name": "Texture",
+                  "kind": "Resource",
+                  "offset": 1520,
+                  "end": 1602,
+                  "bytes": "270000004000550049002f00410073007300650074002f007500690031003200300030002f0074006500780074007500720065002f007500690031003200320030005f00370030002e007400650078000000",
+                  "value": "@UI/Asset/ui1200/texture/ui1220_70.tex"
+                },
+                {
+                  "name": "_WaitSkip",
+                  "kind": "Bool",
+                  "offset": 1602,
+                  "end": 1603,
+                  "bytes": "00",
+                  "value": false
+                }
+              ],
+              "end": 1603
+            },
+            {
+              "index": 4,
+              "typeId": "19f20f4e",
+              "crc": "f345be4e",
+              "type": "app.WakeupFlowMovieAction",
+              "infoOffset": 1300,
+              "offset": 1603,
+              "fields": {
+                "Enabled": true,
+                "ID": 3444110855,
+                "_PlayLogoWwiseID": 2780413456,
+                "_SkipLogoWwiseID": 2095580624
+              },
+              "fieldEvidence": [
+                {
+                  "name": "Enabled",
+                  "kind": "Bool",
+                  "offset": 1603,
+                  "end": 1604,
+                  "bytes": "01",
+                  "value": true
+                },
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 1604,
+                  "end": 1608,
+                  "bytes": "07f648cd",
+                  "value": 3444110855
+                },
+                {
+                  "name": "_PlayLogoWwiseID",
+                  "kind": "U32",
+                  "offset": 1608,
+                  "end": 1612,
+                  "bytes": "10beb9a5",
+                  "value": 2780413456
+                },
+                {
+                  "name": "_SkipLogoWwiseID",
+                  "kind": "U32",
+                  "offset": 1612,
+                  "end": 1616,
+                  "bytes": "d005e87c",
+                  "value": 2095580624
+                }
+              ],
+              "end": 1616
+            },
+            {
+              "index": 5,
+              "typeId": "f72a1039",
+              "crc": "245b3e36",
+              "type": "app.WakeupFlowSlideGuiAction",
+              "infoOffset": 1308,
+              "offset": 1616,
+              "fields": {
+                "Enabled": true,
+                "ID": 1190562184,
+                "Texture": "UI/Asset/ui1200/texture/ui1220_01_IAM.tex",
+                "_WaitSkip": false
+              },
+              "fieldEvidence": [
+                {
+                  "name": "Enabled",
+                  "kind": "Bool",
+                  "offset": 1616,
+                  "end": 1617,
+                  "bytes": "01",
+                  "value": true
+                },
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 1620,
+                  "end": 1624,
+                  "bytes": "8889f646",
+                  "value": 1190562184
+                },
+                {
+                  "name": "Texture",
+                  "kind": "Resource",
+                  "offset": 1624,
+                  "end": 1712,
+                  "bytes": "2a000000550049002f00410073007300650074002f007500690031003200300030002f0074006500780074007500720065002f007500690031003200320030005f00300031005f00490041004d002e007400650078000000",
+                  "value": "UI/Asset/ui1200/texture/ui1220_01_IAM.tex"
+                },
+                {
+                  "name": "_WaitSkip",
+                  "kind": "Bool",
+                  "offset": 1712,
+                  "end": 1713,
+                  "bytes": "00",
+                  "value": false
+                }
+              ],
+              "end": 1713
+            }
+          ]
+        },
+        "selector": {
+          "offset": 1728,
+          "limit": 1824,
+          "dataEnd": 1810,
+          "paddingBytes": 14,
+          "objects": [
+            1
+          ],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 1780,
+              "offset": 1808,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 1808
+            },
+            {
+              "index": 1,
+              "typeId": "94283ded",
+              "crc": "869da9ae",
+              "type": "via.behaviortree.SelectorFSM",
+              "infoOffset": 1788,
+              "offset": 1808,
+              "fields": {
+                "LateSelect": true,
+                "Illegal": false
+              },
+              "fieldEvidence": [
+                {
+                  "name": "LateSelect",
+                  "kind": "Bool",
+                  "offset": 1808,
+                  "end": 1809,
+                  "bytes": "01",
+                  "value": true
+                },
+                {
+                  "name": "Illegal",
+                  "kind": "Bool",
+                  "offset": 1809,
+                  "end": 1810,
+                  "bytes": "00",
+                  "value": false
+                }
+              ],
+              "end": 1810
+            }
+          ]
+        },
+        "selectorCaller": {
+          "offset": 1824,
+          "limit": 1888,
+          "dataEnd": 1888,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 1872,
+              "offset": 1888,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 1888
+            }
+          ]
+        },
+        "conditions": {
+          "offset": 1888,
+          "limit": 1952,
+          "dataEnd": 1952,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 1936,
+              "offset": 1952,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 1952
+            }
+          ]
+        },
+        "transitionEvent": {
+          "offset": 1952,
+          "limit": 2016,
+          "dataEnd": 2016,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 2000,
+              "offset": 2016,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 2016
+            }
+          ]
+        },
+        "expressionTreeConditions": {
+          "offset": 2016,
+          "limit": 2080,
+          "dataEnd": 2080,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 2064,
+              "offset": 2080,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 2080
+            }
+          ]
+        },
+        "staticAction": {
+          "offset": 2080,
+          "limit": 2144,
+          "dataEnd": 2144,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 2128,
+              "offset": 2144,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 2144
+            }
+          ]
+        },
+        "staticSelectorCaller": {
+          "offset": 2144,
+          "limit": 2208,
+          "dataEnd": 2208,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 2192,
+              "offset": 2208,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 2208
+            }
+          ]
+        },
+        "staticConditions": {
+          "offset": 2208,
+          "limit": 2464,
+          "dataEnd": 2457,
+          "paddingBytes": 7,
+          "objects": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 2276,
+              "offset": 2336,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 2336
+            },
+            {
+              "index": 1,
+              "typeId": "d6c47177",
+              "crc": "e9877760",
+              "type": "via.behaviortree.nodework.ConditionNodeWorkEnd",
+              "infoOffset": 2284,
+              "offset": 2336,
+              "fields": {
+                "ID": 3434999667,
+                "GUID": "00000000000000000000000000000000",
+                "Condition": true
+              },
+              "fieldEvidence": [
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 2336,
+                  "end": 2340,
+                  "bytes": "73efbdcc",
+                  "value": 3434999667
+                },
+                {
+                  "name": "GUID",
+                  "kind": "Guid",
+                  "offset": 2344,
+                  "end": 2360,
+                  "bytes": "00000000000000000000000000000000",
+                  "value": "00000000000000000000000000000000"
+                },
+                {
+                  "name": "Condition",
+                  "kind": "Bool",
+                  "offset": 2360,
+                  "end": 2361,
+                  "bytes": "01",
+                  "value": true
+                }
+              ],
+              "end": 2361
+            },
+            {
+              "index": 2,
+              "typeId": "d6c47177",
+              "crc": "e9877760",
+              "type": "via.behaviortree.nodework.ConditionNodeWorkEnd",
+              "infoOffset": 2292,
+              "offset": 2361,
+              "fields": {
+                "ID": 335676376,
+                "GUID": "00000000000000000000000000000000",
+                "Condition": true
+              },
+              "fieldEvidence": [
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 2364,
+                  "end": 2368,
+                  "bytes": "d8030214",
+                  "value": 335676376
+                },
+                {
+                  "name": "GUID",
+                  "kind": "Guid",
+                  "offset": 2368,
+                  "end": 2384,
+                  "bytes": "00000000000000000000000000000000",
+                  "value": "00000000000000000000000000000000"
+                },
+                {
+                  "name": "Condition",
+                  "kind": "Bool",
+                  "offset": 2384,
+                  "end": 2385,
+                  "bytes": "01",
+                  "value": true
+                }
+              ],
+              "end": 2385
+            },
+            {
+              "index": 3,
+              "typeId": "d6c47177",
+              "crc": "e9877760",
+              "type": "via.behaviortree.nodework.ConditionNodeWorkEnd",
+              "infoOffset": 2300,
+              "offset": 2385,
+              "fields": {
+                "ID": 3658830259,
+                "GUID": "00000000000000000000000000000000",
+                "Condition": true
+              },
+              "fieldEvidence": [
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 2388,
+                  "end": 2392,
+                  "bytes": "b35115da",
+                  "value": 3658830259
+                },
+                {
+                  "name": "GUID",
+                  "kind": "Guid",
+                  "offset": 2392,
+                  "end": 2408,
+                  "bytes": "00000000000000000000000000000000",
+                  "value": "00000000000000000000000000000000"
+                },
+                {
+                  "name": "Condition",
+                  "kind": "Bool",
+                  "offset": 2408,
+                  "end": 2409,
+                  "bytes": "01",
+                  "value": true
+                }
+              ],
+              "end": 2409
+            },
+            {
+              "index": 4,
+              "typeId": "d4591c11",
+              "crc": "ff6a6f05",
+              "type": "via.behaviortree.nodework.ConditionAllActionNodeWorkEnd",
+              "infoOffset": 2308,
+              "offset": 2409,
+              "fields": {
+                "ID": 229193730,
+                "GUID": "00000000000000000000000000000000",
+                "Condition": true
+              },
+              "fieldEvidence": [
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 2412,
+                  "end": 2416,
+                  "bytes": "0238a90d",
+                  "value": 229193730
+                },
+                {
+                  "name": "GUID",
+                  "kind": "Guid",
+                  "offset": 2416,
+                  "end": 2432,
+                  "bytes": "00000000000000000000000000000000",
+                  "value": "00000000000000000000000000000000"
+                },
+                {
+                  "name": "Condition",
+                  "kind": "Bool",
+                  "offset": 2432,
+                  "end": 2433,
+                  "bytes": "01",
+                  "value": true
+                }
+              ],
+              "end": 2433
+            },
+            {
+              "index": 5,
+              "typeId": "d6c47177",
+              "crc": "e9877760",
+              "type": "via.behaviortree.nodework.ConditionNodeWorkEnd",
+              "infoOffset": 2316,
+              "offset": 2433,
+              "fields": {
+                "ID": 3046475734,
+                "GUID": "00000000000000000000000000000000",
+                "Condition": true
+              },
+              "fieldEvidence": [
+                {
+                  "name": "ID",
+                  "kind": "U32",
+                  "offset": 2436,
+                  "end": 2440,
+                  "bytes": "d68795b5",
+                  "value": 3046475734
+                },
+                {
+                  "name": "GUID",
+                  "kind": "Guid",
+                  "offset": 2440,
+                  "end": 2456,
+                  "bytes": "00000000000000000000000000000000",
+                  "value": "00000000000000000000000000000000"
+                },
+                {
+                  "name": "Condition",
+                  "kind": "Bool",
+                  "offset": 2456,
+                  "end": 2457,
+                  "bytes": "01",
+                  "value": true
+                }
+              ],
+              "end": 2457
+            }
+          ]
+        },
+        "staticTransitionEvent": {
+          "offset": 2464,
+          "limit": 2528,
+          "dataEnd": 2528,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 2512,
+              "offset": 2528,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 2528
+            }
+          ]
+        },
+        "staticExpressionTreeConditions": {
+          "offset": 2528,
+          "limit": 2592,
+          "dataEnd": 2592,
+          "paddingBytes": 0,
+          "objects": [],
+          "instances": [
+            {
+              "index": 0,
+              "typeId": "00000000",
+              "crc": "00000000",
+              "type": "",
+              "infoOffset": 2576,
+              "offset": 2592,
+              "fields": {},
+              "fieldEvidence": [],
+              "end": 2592
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "nativeTestStatus": "Success; Build14; NullRHI; PID79148; 2026-11-17 16:32:04.330 UTC",
+  "nativeAutomation": {
+    "pid": 79148,
+    "rhi": "NullRHI",
+    "completedUtc": "2026-11-17T16:32:04.330Z",
+    "report": {
+      "testDisplayName": "PragmataWakeupSchema",
+      "fullTestPath": "RE2UE.MotionFsm.PragmataWakeupSchema",
+      "tags": [],
+      "state": "Success",
+      "deviceInstance": [
+        "735A35344FBE66F0064D90803A1CFC9D"
+      ],
+      "duration": 0.10002250224351883,
+      "dateTime": "2026.11.17-16.32.04",
+      "entries": [
+        {
+          "event": {
+            "type": "Warning",
+            "message": "LogHttp: HTTP request timed out after 3.00 seconds URL=https://www.google.com/generate_204",
+            "context": "log",
+            "artifact": "00000000000000000000000000000000"
+          },
+          "filename": "",
+          "lineNumber": -1,
+          "timestamp": "2026.11.17-16.32.04"
+        }
+      ],
+      "warnings": 1,
+      "errors": 0,
+      "artifacts": []
+    }
+  },
+  "serviceRecheck": {
+    "pid": 82224,
+    "result": {
+      "id": "94727A684C36D2511C95E7A30C7CF8C2",
+      "state": "<RETaskState.COMPLETED: 2>",
+      "message": "Imported 0 · Validated 2 · Skipped 0 · Failed 0 · Cancelled 0",
+      "items": [
+        {
+          "key": "PRAGMATA|PRAGMATA|leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2||",
+          "outcome": "<REItemOutcome.VALIDATED: 1>",
+          "main_asset": "",
+          "assets": [],
+          "issues": [
+            {
+              "code": "MotionFsmReferenceMissing",
+              "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100",
+              "message": "Source reference missing or its version is undeclared"
+            },
+            {
+              "code": "MotionFsmGameLogic",
+              "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42",
+              "message": "Source nodes and conditions are preserved. Game action code and MTRE behavior are not executed. The ch00 profile generates an editable UE approximation, including ground movement, weapon stance and jumping."
+            }
+          ]
+        },
+        {
+          "key": "PRAGMATA|PRAGMATA|leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2||ja",
+          "outcome": "<REItemOutcome.VALIDATED: 1>",
+          "main_asset": "",
+          "assets": [],
+          "issues": [
+            {
+              "code": "MotionFsmReferenceMissing",
+              "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100",
+              "message": "Source reference missing or its version is undeclared"
+            },
+            {
+              "code": "MotionFsmGameLogic",
+              "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42.ja",
+              "message": "Source nodes and conditions are preserved. Game action code and MTRE behavior are not executed. The ch00 profile generates an editable UE approximation, including ground movement, weapon stance and jumping."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "build": {
+    "result": "Succeeded",
+    "totalSeconds": 36.66
+  },
+  "acceptanceBoundary": {
+    "rszFieldsCompared": 67,
+    "unknownCrcRejected": 4,
+    "invalidResourceLengthRejected": 2,
+    "serviceValidated": 2,
+    "actualImport": "not verified for these two files",
+    "savedAssetReload": "not verified for these two files",
+    "sourceGameFlowExecution": false,
+    "rendering": "not tested; native automation was NullRHI",
+    "standardRevisionChange": "none: fills existing R2/R8 exact-schema capability, no new work category"
+  },
+  "evidenceFiles": [
+    {
+      "path": "work\\full-build-14.log",
+      "sha256": "4150188e26d1bf1a0a3e76daa37ca1965a4a5203aba615e59e16a4cda72ae7cf"
+    },
+    {
+      "path": "work\\build14-tests.log",
+      "sha256": "698b07f71c0473c5a67b4ba74c69096a761b358e40443953a71c74a59edc6553"
+    },
+    {
+      "path": "work\\build14-tests-index.json",
+      "sha256": "e69f1d894371958844a30b7ef2a20fd5d93415cc65412406d29098239b9b5c59"
+    },
+    {
+      "path": "work\\prag-wakeup-service-recheck.json",
+      "sha256": "208b47d0cc4318a4d8c875d36324c717dd6ceeb8a919236c6fab8a2f2cad6d34"
+    },
+    {
+      "path": "work\\prag-wakeup-oracle.json",
+      "sha256": "d9ab97f75eb9aed1786f4a8cfb72743646bc08eea2c54c74d1694cd7e8637130"
+    },
+    {
+      "path": "work\\prag_wakeup_schema_audit.py",
+      "sha256": "7fa8ef97139324aaf3d7adbff90afcbdc6bfbf4e4e786f91bd8e6f401192ee4c"
+    },
+    {
+      "path": "work\\validate-PRAGMATA-5bcec09c89e64fc9ac61914fda98d3ed\\batch-00002.json",
+      "sha256": "4a39cc736737ae6d5d4dd5573d7f4955f69a315ae762e86474d6cfb0201ee0bc"
+    }
+  ]
+}
