@@ -593,7 +593,12 @@ def create_surface(family, functions, textures, scratch):
             broken = g.op('BreakMaterialAttributes', inputs={'Input': attributes})
             roots = {key: channel(broken, key) for key in roots}
             roots['Normal'] = g.op('Normalize', inputs={'Input': channel(broken, 'Normal')})
+            prag = runpy.run_path(str(Path(__file__).with_name('pragmata_lymo_graph.py')))[
+                'build_inputs'](g, functions, textures, uv0, uv1)
+            for name, value in prag.items():
+                roots[name] = g.switch('UsePragLymo', roots[name], value)
             limitations.append('LDOA/vertex or LYMO B/R/G texture layers; height masks, dirt/wear response and world projection remain unsupported.')
+            limitations.append('The three exact PRAG Dirt masters opt into source wear-weighted layers, unique alpha color, dirt and independent UV selectors. Source cavity/debug coloring and lighting remain separate limitations.')
 
         if family == 'Hair':
             g.section_start('Hair', 'Native Hair shading; UV.V root-to-tip approximation. Mesh tangent is the strand direction.')

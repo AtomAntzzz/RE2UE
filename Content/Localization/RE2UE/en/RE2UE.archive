@@ -250,6 +250,15 @@
 				},
 				{
 					"Source": {
+						"Text": "A source visibility dependency is unavailable. No default part visibility is applied."
+					},
+					"Translation": {
+						"Text": "A source visibility dependency is unavailable. No default part visibility is applied."
+					},
+					"Key": "ModelPartsDependencyMissing"
+				},
+				{
+					"Source": {
 						"Text": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
 					},
 					"Translation": {
@@ -526,6 +535,15 @@
 						"Text": "Available"
 					},
 					"Key": "Available"
+				},
+				{
+					"Source": {
+						"Text": "BaseAlphaMap could not be decoded. Only its unique color overlay is disabled; the available foundation and layer are retained."
+					},
+					"Translation": {
+						"Text": "BaseAlphaMap could not be decoded. Only its unique color overlay is disabled; the available foundation and layer are retained."
+					},
+					"Key": "PragUniqueColorInputMissing"
 				},
 				{
 					"Source": {
@@ -1519,6 +1537,15 @@
 				},
 				{
 					"Source": {
+						"Text": "DirtWearMap could not be decoded. Dirt modulation is disabled; the available base and layers are retained."
+					},
+					"Translation": {
+						"Text": "DirtWearMap could not be decoded. Dirt modulation is disabled; the available base and layers are retained."
+					},
+					"Key": "PragDirtInputMissing"
+				},
+				{
+					"Source": {
 						"Text": "Display name"
 					},
 					"Translation": {
@@ -2059,6 +2086,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Foundation ALBD could not be decoded. Only its sampled color and metallic are replaced by the source constant tint and dielectric value; available normal, roughness, layers, unique color and dirt are retained."
+					},
+					"Translation": {
+						"Text": "Foundation ALBD could not be decoded. Only its sampled color and metallic are replaced by the source constant tint and dielectric value; available normal, roughness, layers, unique color and dirt are retained."
+					},
+					"Key": "PragFoundationColorInputMissing"
+				},
+				{
+					"Source": {
+						"Text": "Foundation NRRC could not be decoded. Only its sampled normal and roughness are replaced by a flat normal and source roughness constant; available color, layers, unique color and dirt are retained."
+					},
+					"Translation": {
+						"Text": "Foundation NRRC could not be decoded. Only its sampled normal and roughness are replaced by a flat normal and source roughness constant; available color, layers, unique color and dirt are retained."
+					},
+					"Key": "PragFoundationNormalInputMissing"
+				},
+				{
+					"Source": {
 						"Text": "Fractional end frame {0} is rounded up to {1}; the last source pose is stored at the final UE key, extending duration by less than one source frame"
 					},
 					"Translation": {
@@ -2542,6 +2587,15 @@
 						"Text": "Kunitsu-Gami"
 					},
 					"Key": "CreatorGameKG"
+				},
+				{
+					"Source": {
+						"Text": "LYMO could not be decoded. Mask-driven layers and dirt are disabled and occlusion is neutral."
+					},
+					"Translation": {
+						"Text": "LYMO could not be decoded. Mask-driven layers and dirt are disabled and occlusion is neutral."
+					},
+					"Key": "PragLymoInputMissing"
 				},
 				{
 					"Source": {
@@ -3337,6 +3391,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Owning prefabs declare different default part visibility. No default part visibility is applied; original geometry is retained."
+					},
+					"Translation": {
+						"Text": "Owning prefabs declare different default part visibility. No default part visibility is applied; original geometry is retained."
+					},
+					"Key": "ModelPartsAmbiguous"
+				},
+				{
+					"Source": {
 						"Text": "PL_Face has non-zero wrinkle weights. They are retained in source metadata; the imported face uses the neutral atlas and does not reproduce that expression."
 					},
 					"Translation": {
@@ -3541,6 +3604,15 @@
 						"Text": "Provide the exact micro-skin texture and mask to restore this layer."
 					},
 					"Key": "OnimushaFaceRestoreMicroAction"
+				},
+				{
+					"Source": {
+						"Text": "Provide the exact missing source texture to restore this effect."
+					},
+					"Translation": {
+						"Text": "Provide the exact missing source texture to restore this effect."
+					},
+					"Key": "RestorePragLymoInput"
 				},
 				{
 					"Source": {
@@ -4036,6 +4108,15 @@
 						"Text": "Review the source data and tune the generated animation blueprint for your character."
 					},
 					"Key": "ReviewMotionFsm"
+				},
+				{
+					"Source": {
+						"Text": "Review the source prefab and default model-parts rules. Original geometry is retained."
+					},
+					"Translation": {
+						"Text": "Review the source prefab and default model-parts rules. Original geometry is retained."
+					},
+					"Key": "ReviewModelPartsSource"
 				},
 				{
 					"Source": {
@@ -4705,6 +4786,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Source default visibility was checked for this multi-part model. Owner associations are checked again on validation."
+					},
+					"Translation": {
+						"Text": "Source default visibility was checked for this multi-part model. Owner associations are checked again on validation."
+					},
+					"Key": "ModelPartsContextChecked"
+				},
+				{
+					"Source": {
 						"Text": "Source detail uses RGBA masks, ALBD color and dielectric, NRRH height/roughness and signed-square octahedral normals. UE reoriented normal blending and static modulation approximate the source composition; previous-layer height, per-layer overlay, ground blending and runtime wetness are not reproduced."
 					},
 					"Translation": {
@@ -5020,6 +5110,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The optional model-parts path is outside the source root. It was not read; original geometry is retained."
+					},
+					"Translation": {
+						"Text": "The optional model-parts path is outside the source root. It was not read; original geometry is retained."
+					},
+					"Key": "ModelPartsInvalidPath"
+				},
+				{
+					"Source": {
 						"Text": "The original category was removed; returned to the library root"
 					},
 					"Translation": {
@@ -5110,6 +5209,24 @@
 				},
 				{
 					"Source": {
+						"Text": "The three observed PRAG environment masters use source LYMO dirt, wear and unique-alpha color inputs. Source cavity and physical-material debug colors are not mapped to native AO; runtime state and native lighting remain approximations."
+					},
+					"Translation": {
+						"Text": "The three observed PRAG environment masters use source LYMO dirt, wear and unique-alpha color inputs. Source cavity and physical-material debug colors are not mapped to native AO; runtime state and native lighting remain approximations."
+					},
+					"Key": "PragLymoSourceScope"
+				},
+				{
+					"Source": {
+						"Text": "The unique NRRC could not be decoded. Only its normal contribution is replaced by an exact flat normal; available foundation, layer, color and dirt inputs are retained."
+					},
+					"Translation": {
+						"Text": "The unique NRRC could not be decoded. Only its normal contribution is replaced by an exact flat normal; available foundation, layer, color and dirt inputs are retained."
+					},
+					"Key": "PragUniqueNormalInputMissing"
+				},
+				{
+					"Source": {
 						"Text": "The upstream game entry is missing or ambiguous; specify the library source"
 					},
 					"Translation": {
@@ -5179,6 +5296,15 @@
 						"Text": "This motion list contains no supported skeletal animation clips to import."
 					},
 					"Key": "NoSupportedAnimationClips"
+				},
+				{
+					"Source": {
+						"Text": "This multi-part model is imported in a scene. Prefab default-part rules are not applied because the scene-instance context has not been interpreted. All source geometry is retained."
+					},
+					"Translation": {
+						"Text": "This multi-part model is imported in a scene. Prefab default-part rules are not applied because the scene-instance context has not been interpreted. All source geometry is retained."
+					},
+					"Key": "ModelPartsSceneContext"
 				},
 				{
 					"Source": {
@@ -5650,6 +5776,15 @@
 				},
 				{
 					"Source": {
+						"Text": "WearMap1 could not be decoded. Wear modification is disabled; the original layer mask and available layer textures are retained."
+					},
+					"Translation": {
+						"Text": "WearMap1 could not be decoded. Wear modification is disabled; the original layer mask and available layer textures are retained."
+					},
+					"Key": "PragWearInputMissing"
+				},
+				{
+					"Source": {
 						"Text": "Wrong type"
 					},
 					"Translation": {
@@ -5926,60 +6061,6 @@
 						"Text": "{0}: {1} source components are not recreated. Their scene nodes are retained."
 					},
 					"Key": "UnsupportedSceneComponentCount"
-				},
-				{
-					"Source": {
-						"Text": "A source visibility dependency is unavailable. No default part visibility is applied."
-					},
-					"Translation": {
-						"Text": "A source visibility dependency is unavailable. No default part visibility is applied."
-					},
-					"Key": "ModelPartsDependencyMissing"
-				},
-				{
-					"Source": {
-						"Text": "Owning prefabs declare different default part visibility. No default part visibility is applied; original geometry is retained."
-					},
-					"Translation": {
-						"Text": "Owning prefabs declare different default part visibility. No default part visibility is applied; original geometry is retained."
-					},
-					"Key": "ModelPartsAmbiguous"
-				},
-				{
-					"Source": {
-						"Text": "Review the source prefab and default model-parts rules. Original geometry is retained."
-					},
-					"Translation": {
-						"Text": "Review the source prefab and default model-parts rules. Original geometry is retained."
-					},
-					"Key": "ReviewModelPartsSource"
-				},
-				{
-					"Source": {
-						"Text": "Source default visibility was checked for this multi-part model. Owner associations are checked again on validation."
-					},
-					"Translation": {
-						"Text": "Source default visibility was checked for this multi-part model. Owner associations are checked again on validation."
-					},
-					"Key": "ModelPartsContextChecked"
-				},
-				{
-					"Source": {
-						"Text": "The optional model-parts path is outside the source root. It was not read; original geometry is retained."
-					},
-					"Translation": {
-						"Text": "The optional model-parts path is outside the source root. It was not read; original geometry is retained."
-					},
-					"Key": "ModelPartsInvalidPath"
-				},
-				{
-					"Source": {
-						"Text": "This multi-part model is imported in a scene. Prefab default-part rules are not applied because the scene-instance context has not been interpreted. All source geometry is retained."
-					},
-					"Translation": {
-						"Text": "This multi-part model is imported in a scene. Prefab default-part rules are not applied because the scene-instance context has not been interpreted. All source geometry is retained."
-					},
-					"Key": "ModelPartsSceneContext"
 				}
 			]
 		}

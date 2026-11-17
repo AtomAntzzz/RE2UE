@@ -13,7 +13,7 @@ namespace
 	    TEXT("UseDetailMask"), TEXT("UseDetailMaskUV1"), TEXT("UseRecolor"), TEXT("UseLayer"), TEXT("UseLayerUV1"),
 	    TEXT("UseLayerMaskUV1"), TEXT("UseLayerVertexColor"), TEXT("UseColorVariation"),
 	    TEXT("UseHairTipUV1"), TEXT("UseIrisColor"), TEXT("UseWaterDepth"), TEXT("UseWaterFlow")};
-	const TArray<FName> AdditionalSwitchNames = {TEXT("UseLayerFoundation"), TEXT("UseLayerFoundationUV1"), TEXT("UseLayer2"), TEXT("UseLayer2UV1"), TEXT("UseLayerMaskOcclusion"), TEXT("UseMaskMSDF"), TEXT("UseSourceDetail"), TEXT("UseSourceDetailR"), TEXT("UseSourceDetailG"), TEXT("UseSourceDetailB"), TEXT("UseSourceDetailA"), TEXT("UseSourceDetailUV1"), TEXT("UseSourceDetailMaskUV1"), TEXT("UseSourceOctNormal"), TEXT("UseOnimushaFace"), TEXT("UseFaceRCTO"), TEXT("UsePragmataEye"), TEXT("UseEmissionOnly"), TEXT("UseWildsHairAlpha"), TEXT("UseWildsHairDefaultAlpha")};
+	const TArray<FName> AdditionalSwitchNames = {TEXT("UseLayerFoundation"), TEXT("UseLayerFoundationUV1"), TEXT("UseLayer2"), TEXT("UseLayer2UV1"), TEXT("UseLayerMaskOcclusion"), TEXT("UseMaskMSDF"), TEXT("UseSourceDetail"), TEXT("UseSourceDetailR"), TEXT("UseSourceDetailG"), TEXT("UseSourceDetailB"), TEXT("UseSourceDetailA"), TEXT("UseSourceDetailUV1"), TEXT("UseSourceDetailMaskUV1"), TEXT("UseSourceOctNormal"), TEXT("UseOnimushaFace"), TEXT("UseFaceRCTO"), TEXT("UsePragmataEye"), TEXT("UsePragLymo"), TEXT("PragLymoTwoLayer"), TEXT("PragLymoCommonSingle"), TEXT("UseEmissionOnly"), TEXT("UseWildsHairAlpha"), TEXT("UseWildsHairDefaultAlpha")};
 }
 
 bool RE2UE::IsMaterialRouteScalar(FName Name)

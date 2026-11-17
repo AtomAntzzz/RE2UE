@@ -154,6 +154,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	const bool bPragEnvironmentNormal =
 	    D.Master.Equals(TEXT("MaterialShader/MasterMaterial/Master/Environment/Env_Default.mmtr"), ESearchCase::IgnoreCase) ||
 	    D.Master.Equals(TEXT("MaterialShader/MasterMaterial/Master/Environment/Env_1Layer_Dirt.mmtr"), ESearchCase::IgnoreCase) ||
+	    D.Master.Equals(TEXT("MaterialShader/MasterMaterial/Master/Environment/Env_1Layer_Common_Dirt.mmtr"), ESearchCase::IgnoreCase) ||
 	    D.Master.Equals(TEXT("MaterialShader/MasterMaterial/Master/Environment/Env_2Layer_Common_Dirt.mmtr"), ESearchCase::IgnoreCase);
 	if (bPragEnvironmentNormal && (M.NormalSlot == TEXT("NormalRoughnessCavityMap") || M.NormalSlot == TEXT("NormalRoughnessCavityMapBase")))
 	{
@@ -414,7 +415,63 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 			M.Vectors.Add(FName(*(Prefix + TEXT("BaseColor"))), Vector(*(TEXT("BaseColor") + Suffix), FLinearColor::White));
 			M.Scalars.Add(FName(*(Prefix + TEXT("Roughness"))), Scalar(*(TEXT("Roughness") + Suffix), 1));
 		}
-		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "ApproximateLymoSurface", "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced.").ToString());
+		if (!D.Master.Equals(TEXT("MaterialShader/MasterMaterial/Master/Environment/Env_1Layer_Dirt.mmtr"), ESearchCase::IgnoreCase) &&
+			!D.Master.Equals(TEXT("MaterialShader/MasterMaterial/Master/Environment/Env_1Layer_Common_Dirt.mmtr"), ESearchCase::IgnoreCase) &&
+			!D.Master.Equals(TEXT("MaterialShader/MasterMaterial/Master/Environment/Env_2Layer_Common_Dirt.mmtr"), ESearchCase::IgnoreCase))
+			M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "ApproximateLymoSurface", "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced.").ToString());
+	}
+	const bool bPragTwoLayer = D.Master.Equals(TEXT("MaterialShader/MasterMaterial/Master/Environment/Env_2Layer_Common_Dirt.mmtr"), ESearchCase::IgnoreCase);
+	const bool bPragCommonSingle = D.Master.Equals(TEXT("MaterialShader/MasterMaterial/Master/Environment/Env_1Layer_Common_Dirt.mmtr"), ESearchCase::IgnoreCase);
+	if (bPragTwoLayer || bPragCommonSingle || D.Master.Equals(TEXT("MaterialShader/MasterMaterial/Master/Environment/Env_1Layer_Dirt.mmtr"), ESearchCase::IgnoreCase))
+	{
+		M.Parent = TEXT("M_DD2SurfaceV3_Layered");
+		M.Scalars.Add(TEXT("UsePragLymo"), 1);
+		M.Scalars.Add(TEXT("PragLymoTwoLayer"), bPragTwoLayer ? 1 : 0);
+		M.Scalars.Add(TEXT("PragLymoCommonSingle"), bPragCommonSingle ? 1 : 0);
+		M.Scalars.Add(TEXT("PragDirtAvailable"), 1);
+		M.Scalars.Add(TEXT("PragMaskAvailable"), 1);
+		M.Scalars.Add(TEXT("PragFoundationBaseAvailable"), 1);
+		M.Scalars.Add(TEXT("PragFoundationPackedAvailable"), 1);
+		M.Scalars.Add(TEXT("PragUniqueNormalAvailable"), 1);
+		const TPair<const TCHAR*, float> SourceScalars[] = {
+			{TEXT("Dirt_Enable"),1}, {TEXT("DirtWearMap_Inverse"),0}, {TEXT("DirtMask_Brightness"),.44f}, {TEXT("DirtMask_Contrast"),0},
+			{TEXT("DirtColorControl"),.5f}, {TEXT("DirtColor_AddBlend"),0}, {TEXT("DirtColor_Override"),1}, {TEXT("Dirt_Metallic"),0}, {TEXT("Dirt_Roughness"),2},
+			{TEXT("Roughness"),1}, {TEXT("Roughness1"),1}, {TEXT("LayerMask_Brightness1"),.5f}, {TEXT("LayerMask_BrightnessMasking1"),0}, {TEXT("LayerMask_Contrast1"),0},
+			{TEXT("WearMap_Inverse1"),0}, {TEXT("WearMap_Blend1"),1}, {TEXT("WearMap_NormalIntensity1"),.5f}, {TEXT("WearMap_Normal_BlendMode1"),0}, {TEXT("NormalBlend_Balance1"),1},
+			{TEXT("MaterialColor_AddBlend"),0}, {TEXT("MaterialColor_AddBlend1"),0}, {TEXT("MaterialColor_Override"),0}, {TEXT("MaterialColor_Override1"),0},
+			{TEXT("MaterialColor_Intensity"),1}, {TEXT("MaterialColor_Intensity1"),1}};
+		for (const auto& P : SourceScalars) M.Scalars.Add(FName(*(FString(TEXT("Prag"))+P.Key)),Scalar(P.Key,P.Value));
+		for (const TCHAR* Name : {TEXT("BaseColor"),TEXT("BaseColor1"),TEXT("DirtColor1"),TEXT("DirtColor2"),TEXT("DirtColor3")})
+			M.Vectors.Add(FName(*(FString(TEXT("Prag"))+Name)),Vector(Name,FLinearColor::White));
+		// These PS_GBuffer programs distinguish tile texture selectors from mask/color selectors.
+		const float Swap = UV(TEXT("UV_Switch"));
+		auto SwappedUV = [&](const TCHAR* Name) { const float S=UV(Name); return S+Swap*(1-2*S); };
+		M.Scalars.Add(TEXT("PragFoundationUV"),UV(TEXT("BaseLayer_Use_SecondaryUV")));
+		M.Scalars.Add(TEXT("PragLayerUV"),UV(TEXT("ExtraLayer_Use_SecondaryUV")));
+		M.Scalars.Add(TEXT("PragMaskUV"),SwappedUV(TEXT("LayerMask_Use_SecondaryUV")));
+		M.Scalars.Add(TEXT("PragOcclusionUV"),SwappedUV(TEXT("Occlusion_Use_SecondaryUV")));
+		M.Scalars.Add(TEXT("PragUniqueUV"),SwappedUV(TEXT("MaterialColor_Use_SecondaryUV")));
+		M.Scalars.Add(TEXT("PragWearUV"),SwappedUV(TEXT("ExtraLayer_Use_SecondaryUV")));
+		M.Scalars.Add(TEXT("PragDirtUV"),UV(TEXT("DirtMap_Use_SecondaryUV")));
+		auto SourceUV = [&](const TCHAR* Target,const TCHAR* Tile,const TCHAR* Transform,const TCHAR* Advanced,bool bTileTexture)
+		{
+			const float T=Scalar(Tile,1), A=Scalar(Advanced,0); const FLinearColor V=Vector(Transform,FLinearColor(1,1,0,0));
+			const float X=FMath::Lerp(T,V.R,A), Y=FMath::Lerp(T,V.G,A);
+			// Tile texture shader uses (uv + offset/scale)*effectiveScale; zero scale explicitly removes offset.
+			const float OX=bTileTexture ? (V.R!=0 ? V.B/V.R*A*X : 0) : V.B*A;
+			const float OY=bTileTexture ? (V.G!=0 ? V.A/V.G*A*Y : 0) : V.A*A;
+			M.Vectors.Add(Target,FLinearColor(X,Y,OX,OY));
+		};
+		SourceUV(TEXT("PragFoundationUVTilingOffset"),TEXT("UV_Tiling"),TEXT("UV_Tiling_Offset"),TEXT("Use_AdvancedUVSetting"),true);
+		SourceUV(TEXT("PragLayerUVTilingOffset"),TEXT("UV_Tiling1"),TEXT("UV_Tiling_Offset1"),TEXT("Use_AdvancedUVSetting1"),true);
+		SourceUV(TEXT("PragWearUVTilingOffset"),TEXT("WearMap_Tiling1"),TEXT("WearMap_Tiling_Offset1"),TEXT("Use_AdvancedUVSetting_WearMap1"),false);
+		SourceUV(TEXT("PragDirtUVTilingOffset"),TEXT("DirtWearMap_Tiling"),TEXT("DirtWearMap_Tiling_Offset"),TEXT("Use_AdvancedUVSetting_DirtWearMap"),false);
+		FLinearColor Unique=Vector(TEXT("BaseAlphaMap_Tiling_Offset"),FLinearColor(1,1,0,0));
+		if (Unique.R==0) Unique.B=0; if (Unique.G==0) Unique.A=0;
+		M.Vectors.Add(TEXT("PragUniqueUVTilingOffset"),Unique);
+		if (D.Textures.Contains(TEXT("DirtWearMap"))) M.ExtraTextureSlots.Add(TEXT("PragDirtMap"),TEXT("DirtWearMap"));
+		if (bPragTwoLayer && D.Textures.Contains(TEXT("WearMap1"))) M.ExtraTextureSlots.Add(TEXT("PragWearMap"),TEXT("WearMap1"));
+		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE","PragLymoSourceScope","The three observed PRAG environment masters use source LYMO dirt, wear and unique-alpha color inputs. Source cavity and physical-material debug colors are not mapped to native AO; runtime state and native lighting remain approximations.").ToString());
 	}
 
 	const bool bSupportsExtras = M.Parent == TEXT("M_DD2SurfaceV3") || bSkin;
@@ -621,6 +678,49 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 
 void RE2UE::FinalizeMaterialInputs(FREPreparedMaterial& Material, FREItemResult& Result)
 {
+	if (Material.Scalars.FindRef(TEXT("UsePragLymo"))>0)
+	{
+		auto Missing = [&](const TCHAR* Code,const FText& Message)
+		{
+			Issue(Result,Code,TEXT("Material"),Material.Data.Name,Message.ToString(),NSLOCTEXT("RE2UE","RestorePragLymoInput","Provide the exact missing source texture to restore this effect.").ToString(),false);
+		};
+		if (!Material.ExtraTextures.Contains(TEXT("PragDirtMap")))
+		{
+			Material.Scalars.Add(TEXT("PragDirtAvailable"),0);
+			Missing(TEXT("MissingPragmataDirtInput"),NSLOCTEXT("RE2UE","PragDirtInputMissing","DirtWearMap could not be decoded. Dirt modulation is disabled; the available base and layers are retained."));
+		}
+		if (Material.Scalars.FindRef(TEXT("PragLymoTwoLayer"))>0 && !Material.ExtraTextures.Contains(TEXT("PragWearMap")))
+		{
+			Material.Scalars.Add(TEXT("PragWearMap_Blend1"),0);Material.Scalars.Add(TEXT("PragWearMap_Normal_BlendMode1"),0);
+			Missing(TEXT("MissingPragmataWearInput"),NSLOCTEXT("RE2UE","PragWearInputMissing","WearMap1 could not be decoded. Wear modification is disabled; the original layer mask and available layer textures are retained."));
+		}
+		if ((Material.Scalars.FindRef(TEXT("PragLymoTwoLayer"))>0 || Material.Scalars.FindRef(TEXT("PragLymoCommonSingle"))>0) && Material.BaseTexture.IsEmpty())
+		{
+			Material.Scalars.Add(TEXT("PragMaterialColor_Intensity"),0);Material.Scalars.Add(TEXT("PragMaterialColor_Intensity1"),0);
+			Missing(TEXT("MissingPragmataUniqueColorInput"),NSLOCTEXT("RE2UE","PragUniqueColorInputMissing","BaseAlphaMap could not be decoded. Only its unique color overlay is disabled; the available foundation and layer are retained."));
+		}
+		if (!Material.ExtraTextures.Contains(TEXT("LayerMaskMap")))
+		{
+			Material.Scalars.Add(TEXT("PragMaskAvailable"),0);
+			Missing(TEXT("MissingPragmataLymoInput"),NSLOCTEXT("RE2UE","PragLymoInputMissing","LYMO could not be decoded. Mask-driven layers and dirt are disabled and occlusion is neutral."));
+		}
+		const bool bUnique = Material.Scalars.FindRef(TEXT("PragLymoTwoLayer"))>0 || Material.Scalars.FindRef(TEXT("PragLymoCommonSingle"))>0;
+		if (bUnique ? !Material.ExtraTextures.Contains(TEXT("LayerFoundationBaseMap")) : Material.BaseTexture.IsEmpty())
+		{
+			Material.Scalars.Add(TEXT("PragFoundationBaseAvailable"),0);
+			Missing(TEXT("MissingPragmataFoundationColorInput"),NSLOCTEXT("RE2UE","PragFoundationColorInputMissing","Foundation ALBD could not be decoded. Only its sampled color and metallic are replaced by the source constant tint and dielectric value; available normal, roughness, layers, unique color and dirt are retained."));
+		}
+		if (bUnique ? !Material.ExtraTextures.Contains(TEXT("LayerFoundationPackedMap")) : Material.NormalTexture.IsEmpty())
+		{
+			Material.Scalars.Add(TEXT("PragFoundationPackedAvailable"),0);
+			Missing(TEXT("MissingPragmataFoundationNormalInput"),NSLOCTEXT("RE2UE","PragFoundationNormalInputMissing","Foundation NRRC could not be decoded. Only its sampled normal and roughness are replaced by a flat normal and source roughness constant; available color, layers, unique color and dirt are retained."));
+		}
+		if (bUnique && Material.NormalTexture.IsEmpty())
+		{
+			Material.Scalars.Add(TEXT("PragUniqueNormalAvailable"),0);
+			Missing(TEXT("MissingPragmataUniqueNormalInput"),NSLOCTEXT("RE2UE","PragUniqueNormalInputMissing","The unique NRRC could not be decoded. Only its normal contribution is replaced by an exact flat normal; available foundation, layer, color and dirt inputs are retained."));
+		}
+	}
 	if (Material.Scalars.FindRef(TEXT("UseOnimushaFace")) > 0)
 	{
 		bool bNonNeutral = false;
@@ -670,6 +770,7 @@ void RE2UE::FinalizeMaterialInputs(FREPreparedMaterial& Material, FREItemResult&
 		// A missing source disables its complete effect, rather than sampling
 		// a default texture that would silently change the source mask.
 		const FString ExtraName = Extra.Key.ToString();
+		if (ExtraName==TEXT("PragDirtMap") || ExtraName==TEXT("PragWearMap")) continue; // Specific effect and diagnostic above.
 		if (ExtraName == TEXT("FaceMicroMap") || ExtraName == TEXT("FaceMicroMaskMap") || ExtraName == TEXT("FaceSweatMap")) continue; // Diagnosed above; only its layer is disabled.
 		if (ExtraName.StartsWith(TEXT("SourceDetail"))) Material.Scalars.Add(TEXT("UseSourceDetail"), 0);
 		else if (ExtraName.StartsWith(TEXT("PragEye"))) Material.Scalars.Add(TEXT("UsePragmataEye"), 0);
