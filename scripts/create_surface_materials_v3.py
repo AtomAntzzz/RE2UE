@@ -404,6 +404,16 @@ def wilds_hair_opacity(g, alpha, occlusion, view_cosine):
     return g.switch('UseWildsHairDefaultAlpha', mul(g, coverage, smooth), adjusted)
 
 
+def onimusha_eye_ao_opacity(g, primary, secondary):
+    """V_Chara_Eye_AO PS_GBufferDecal 1a0695 / PS_Forward 7c589 static alpha."""
+    twice = g.op('Multiply', const_b=2, inputs={'A': mul(g, primary, secondary)})
+    low = g.op('Saturate', inputs={'Input': g.op('Subtract', const_b=1, inputs={'A': twice})})
+    high = g.op('Saturate', inputs={'Input': twice})
+    adjusted = g.op('Saturate', inputs={'Input': lerp(g, low, high, g.param('OnimushaEyeAOAlphaAdjust', .5))})
+    alpha = g.op('Max', const_b=0, inputs={'A': g.param('OnimushaEyeAOBaseAlpha', 1)})
+    return mul(g, adjusted, alpha)
+
+
 def eyeshell_opacity(g, uv):
     """PS_EyeballPostProcess 50c63:290-339,435-438,498; UV0 proven by paired VS."""
     g.section_start('Eye Shell', 'Source outline/fill background attenuation; UE specular approximation, no HDR blur/depth gate.')
@@ -649,14 +659,19 @@ def create_surface(family, functions, textures, scratch):
             roots['Metallic'] = zero
             limitations.append('Native depth-color/shore fade/UV flow only; source RT modifiers, normal sequences, foam simulation and refraction are unsupported.')
         if family == 'EyeShell':
-            roots['BaseColor'] = zero
+            roots['BaseColor'] = g.switch('UseOnimushaEyeAO', zero, base_tint)
             roots['EmissiveColor'] = zero
             roots['Metallic'] = zero
-            roots['Opacity'] = eyeshell_opacity(g, uv0)
-            roots['Specular'] = g.param('EyeShellSpecular', .5)
+            primary = channel(g.sample(mask_texture, uv0), 'R')
+            secondary = channel(g.sample(g.texture('OnimushaEyeAOSecondMap', textures['white_data']), uv1), 'R')
+            secondary = g.switch('UseOnimushaEyeAOSecond', one, secondary)
+            eye_ao = g.switch('UseMaskOpacity', zero, onimusha_eye_ao_opacity(g, primary, secondary))
+            roots['Opacity'] = g.switch('UseOnimushaEyeAO', eyeshell_opacity(g, uv0), eye_ao)
+            roots['Specular'] = g.switch('UseOnimushaEyeAO', g.param('EyeShellSpecular', .5), zero)
             roots['Normal'] = g.op('Normalize', inputs={'Input': lerp(g, flat, normal, g.param('EyeShellNormalStrength', 1))})
             roots.pop('OpacityMask')
             limitations.append('Source UV0 outline/fill attenuation with native surface highlights; no RE HDR blur, depth gate, fake specular, source light list or debug views.')
+            limitations.append('Exact V_Chara_Eye_AO static UV0/UV1 alpha uses native translucent attenuation; RE GBuffer-decal blending and runtime dissolve/morph/one-eye masks are not executed.')
         if family == 'Decal':
             roots.pop('OpacityMask')
             limitations.append('Native deferred decal domain; project decal rendering settings still determine visible outputs.')

@@ -5065,6 +5065,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The eye-shadow AlphaMap could not be decoded. Only this shadow layer becomes transparent; the underlying eyeball and other materials are retained."
+					},
+					"Translation": {
+						"Text": "The eye-shadow AlphaMap could not be decoded. Only this shadow layer becomes transparent; the underlying eyeball and other materials are retained."
+					},
+					"Key": "OnimushaEyeAOMissingAlpha"
+				},
+				{
+					"Source": {
 						"Text": "The library package changed or the cache is corrupt"
 					},
 					"Translation": {
@@ -5584,6 +5593,15 @@
 						"Text": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
 					},
 					"Key": "ApproximateVFXSurface"
+				},
+				{
+					"Source": {
+						"Text": "V_Chara_Eye_AO retains source static alpha from AlphaMap UV0, SecondAlphaMap UV1, AlphaAdjust and BaseColor alpha. UE translucent attenuation approximates the source GBuffer-decal shadow; runtime dissolve, morph, one-eye masks and source blend/light response are not reproduced."
+					},
+					"Translation": {
+						"Text": "V_Chara_Eye_AO retains source static alpha from AlphaMap UV0, SecondAlphaMap UV1, AlphaAdjust and BaseColor alpha. UE translucent attenuation approximates the source GBuffer-decal shadow; runtime dissolve, morph, one-eye masks and source blend/light response are not reproduced."
+					},
+					"Key": "OnimushaEyeAOApproximation"
 				},
 				{
 					"Source": {

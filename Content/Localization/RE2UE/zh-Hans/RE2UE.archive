@@ -5065,6 +5065,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The eye-shadow AlphaMap could not be decoded. Only this shadow layer becomes transparent; the underlying eyeball and other materials are retained."
+					},
+					"Translation": {
+						"Text": "眼部阴影的 AlphaMap 无法解码。仅将这一阴影层设为透明，保留底层眼球和其他材质。"
+					},
+					"Key": "OnimushaEyeAOMissingAlpha"
+				},
+				{
+					"Source": {
 						"Text": "The library package changed or the cache is corrupt"
 					},
 					"Translation": {
@@ -5584,6 +5593,15 @@
 						"Text": "特效使用 UE 无光照表面近似。未还原粒子输入、叠加与扭曲效果及游戏控制的动画。"
 					},
 					"Key": "ApproximateVFXSurface"
+				},
+				{
+					"Source": {
+						"Text": "V_Chara_Eye_AO retains source static alpha from AlphaMap UV0, SecondAlphaMap UV1, AlphaAdjust and BaseColor alpha. UE translucent attenuation approximates the source GBuffer-decal shadow; runtime dissolve, morph, one-eye masks and source blend/light response are not reproduced."
+					},
+					"Translation": {
+						"Text": "V_Chara_Eye_AO 保留 AlphaMap UV0、SecondAlphaMap UV1、AlphaAdjust 与 BaseColor 透明度的源静态计算。UE 半透明遮蔽仅近似源 GBuffer 贴花阴影；未还原运行时消隐、变形、单眼遮罩及源混合和光照响应。"
+					},
+					"Key": "OnimushaEyeAOApproximation"
 				},
 				{
 					"Source": {

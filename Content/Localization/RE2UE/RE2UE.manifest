@@ -188,7 +188,7 @@
 					"Keys": [
 						{
 							"Key": "OnimushaFaceMicroMissingWarning",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(744)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(759)"
 						}
 					]
 				},
@@ -199,7 +199,7 @@
 					"Keys": [
 						{
 							"Key": "OnimushaFaceCoreMissingWarning",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(737)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(752)"
 						}
 					]
 				},
@@ -320,7 +320,7 @@
 					"Keys": [
 						{
 							"Key": "UnavailableSurfaceInput",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(823)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(842)"
 						}
 					]
 				},
@@ -661,7 +661,7 @@
 					"Keys": [
 						{
 							"Key": "PragUniqueColorInputMissing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(700)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(715)"
 						}
 					]
 				},
@@ -1432,7 +1432,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateLocalColorVariation",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(532)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(533)"
 						}
 					]
 				},
@@ -1795,7 +1795,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateDetailRoughness",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(508)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(509)"
 						}
 					]
 				},
@@ -1806,7 +1806,7 @@
 					"Keys": [
 						{
 							"Key": "UnverifiedDetailRotation",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(504)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(505)"
 						}
 					]
 				},
@@ -1861,7 +1861,7 @@
 					"Keys": [
 						{
 							"Key": "PragDirtInputMissing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(690)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(705)"
 						}
 					]
 				},
@@ -2235,7 +2235,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateEyeSurface",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(572)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(573)"
 						}
 					]
 				},
@@ -2485,7 +2485,7 @@
 					"Keys": [
 						{
 							"Key": "UnverifiedFoliageDynamics",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(630)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(645)"
 						}
 					]
 				},
@@ -2518,7 +2518,7 @@
 					"Keys": [
 						{
 							"Key": "PragFoundationColorInputMissing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(711)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(726)"
 						}
 					]
 				},
@@ -2529,7 +2529,7 @@
 					"Keys": [
 						{
 							"Key": "PragFoundationNormalInputMissing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(716)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(731)"
 						}
 					]
 				},
@@ -2661,7 +2661,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateHairSurface",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(559)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(560)"
 						}
 					]
 				},
@@ -3134,7 +3134,7 @@
 					"Keys": [
 						{
 							"Key": "PragLymoInputMissing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(705)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(720)"
 						}
 					]
 				},
@@ -3145,7 +3145,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateLymoSurface",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(421)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(422)"
 						}
 					]
 				},
@@ -3167,7 +3167,7 @@
 					"Keys": [
 						{
 							"Key": "SourceHeightBlendNotReproduced",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(368)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(369)"
 						}
 					]
 				},
@@ -3332,7 +3332,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateMSDFCutout",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(629)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(644)"
 						}
 					]
 				},
@@ -3552,7 +3552,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateNRRTFoliage",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(627)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(642)"
 						}
 					]
 				},
@@ -3732,7 +3732,7 @@
 					"Keys": [
 						{
 							"Key": "MissingAlphaUseOpaque",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(829)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(848)"
 						}
 					]
 				},
@@ -4103,7 +4103,7 @@
 					"Keys": [
 						{
 							"Key": "OnimushaFaceNonNeutralWarning",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(731)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(746)"
 						}
 					]
 				},
@@ -4114,7 +4114,7 @@
 					"Keys": [
 						{
 							"Key": "OnimushaNeutralFaceScope",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(671)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(686)"
 						}
 					]
 				},
@@ -4345,7 +4345,7 @@
 					"Keys": [
 						{
 							"Key": "OnimushaFaceRestoreMicroAction",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(745)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(760)"
 						}
 					]
 				},
@@ -4356,7 +4356,7 @@
 					"Keys": [
 						{
 							"Key": "RestorePragLymoInput",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(685)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(700)"
 						}
 					]
 				},
@@ -4367,7 +4367,7 @@
 					"Keys": [
 						{
 							"Key": "OnimushaFaceRestoreCoreAction",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(738)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(753)"
 						}
 					]
 				},
@@ -4378,7 +4378,7 @@
 					"Keys": [
 						{
 							"Key": "OnimushaFaceRestoreSweatAction",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(752)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(767)"
 						}
 					]
 				},
@@ -4554,7 +4554,7 @@
 					"Keys": [
 						{
 							"Key": "ApproximateRecolorRegions",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(522)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(523)"
 						}
 					]
 				},
@@ -4895,7 +4895,7 @@
 					"Keys": [
 						{
 							"Key": "ReviewImportedAppearance",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(757)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(772)"
 						}
 					]
 				},
@@ -4917,7 +4917,7 @@
 					"Keys": [
 						{
 							"Key": "OnimushaFaceReviewNeutralAction",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(732)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(747)"
 						}
 					]
 				},
@@ -5610,7 +5610,7 @@
 					"Keys": [
 						{
 							"Key": "UnverifiedSkinCustomization",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(634)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(649)"
 						}
 					]
 				},
@@ -5808,7 +5808,7 @@
 					"Keys": [
 						{
 							"Key": "SourceDetailStaticApproximation",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(331)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(332)"
 						}
 					]
 				},
@@ -6133,6 +6133,17 @@
 				},
 				{
 					"Source": {
+						"Text": "The eye-shadow AlphaMap could not be decoded. Only this shadow layer becomes transparent; the underlying eyeball and other materials are retained."
+					},
+					"Keys": [
+						{
+							"Key": "OnimushaEyeAOMissingAlpha",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(776)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "The library package changed or the cache is corrupt"
 					},
 					"Keys": [
@@ -6171,7 +6182,7 @@
 					"Keys": [
 						{
 							"Key": "PragmataEyeStaticApproximation",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(608)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(623)"
 						}
 					]
 				},
@@ -6182,7 +6193,7 @@
 					"Keys": [
 						{
 							"Key": "PragmataEyeShellApproximation",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(587)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(588)"
 						}
 					]
 				},
@@ -6237,7 +6248,7 @@
 					"Keys": [
 						{
 							"Key": "MissingLayerBlendInput",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(353)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(354)"
 						}
 					]
 				},
@@ -6248,7 +6259,7 @@
 					"Keys": [
 						{
 							"Key": "UnverifiedOnimushaSkinMask",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(636)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(651)"
 						}
 					]
 				},
@@ -6281,7 +6292,7 @@
 					"Keys": [
 						{
 							"Key": "OnimushaFaceSweatMissingWarning",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(751)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(766)"
 						}
 					]
 				},
@@ -6314,7 +6325,7 @@
 					"Keys": [
 						{
 							"Key": "PragLymoSourceScope",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(474)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(475)"
 						}
 					]
 				},
@@ -6325,7 +6336,7 @@
 					"Keys": [
 						{
 							"Key": "PragUniqueNormalInputMissing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(721)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(736)"
 						}
 					]
 				},
@@ -6347,7 +6358,7 @@
 					"Keys": [
 						{
 							"Key": "MissingExtraSurfaceInput",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(785)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(804)"
 						}
 					]
 				},
@@ -6479,7 +6490,7 @@
 					"Keys": [
 						{
 							"Key": "StaticWaterColorApproximation",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(618)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(633)"
 						}
 					]
 				},
@@ -6765,7 +6776,18 @@
 					"Keys": [
 						{
 							"Key": "ApproximateVFXSurface",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(675)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(690)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "V_Chara_Eye_AO retains source static alpha from AlphaMap UV0, SecondAlphaMap UV1, AlphaAdjust and BaseColor alpha. UE translucent attenuation approximates the source GBuffer-decal shadow; runtime dissolve, morph, one-eye masks and source blend/light response are not reproduced."
+					},
+					"Keys": [
+						{
+							"Key": "OnimushaEyeAOApproximation",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(602)"
 						}
 					]
 				},
@@ -6996,7 +7018,7 @@
 					"Keys": [
 						{
 							"Key": "UnverifiedWaterDynamics",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(622)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(637)"
 						}
 					]
 				},
@@ -7007,7 +7029,7 @@
 					"Keys": [
 						{
 							"Key": "PragWearInputMissing",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(695)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REMaterialSurface.cpp(710)"
 						}
 					]
 				},

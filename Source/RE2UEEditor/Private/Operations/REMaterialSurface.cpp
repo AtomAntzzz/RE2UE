@@ -138,7 +138,8 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	const bool bWater = Family(TEXT("Env_DungeonWater")) || Family(TEXT("Env_River")) || Family(TEXT("Env_NRD_River")) || Family(TEXT("Env_Waterfall")) || Family(TEXT("Env_NRD_Waterfall"))
 	    || bWildsWater || bOnimushaWater || bPragmataWater;
 	const bool bEyeShell = Master == TEXT("EyeshellShader_Master") && D.Parameters.Contains(TEXT("OcclusionStrength")) && D.Parameters.Contains(TEXT("TopOutlineArea"));
-	M.bTranslucent = bWater || bEyeShell;
+	const bool bOnimushaEyeAO = D.Master.Equals(TEXT("MaterialShader/Master/Character/Variation/V_Chara_Eye_AO.mmtr"), ESearchCase::IgnoreCase);
+	M.bTranslucent = bWater || bEyeShell || bOnimushaEyeAO;
 	if (M.bTranslucent)
 	{
 		M.bMasked = false;
@@ -196,7 +197,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		M.Parent = TEXT("M_DD2SurfaceV3_Skin");
 	}
 	else if (bHair) M.Parent = TEXT("M_DD2SurfaceV3_Hair");
-	else if (bEyeShell) M.Parent = TEXT("M_DD2SurfaceV3_EyeShell");
+	else if (bEyeShell || bOnimushaEyeAO) M.Parent = TEXT("M_DD2SurfaceV3_EyeShell");
 	else if (bEye) M.Parent = TEXT("M_DD2SurfaceV3_Eye");
 	else if (bWater) M.Parent = TEXT("M_DD2SurfaceV3_Water");
 	else if (Family(TEXT("Env_Decal")) || Family(TEXT("Env_VolumeDecal")) || Family(TEXT("Character_Decal")) ||
@@ -586,6 +587,20 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 			}
 		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "PragmataEyeShellApproximation", "The observed eye shell uses its source UV0 outline/fill occlusion as translucent background attenuation with native UE surface highlights. Source HDR background blur, depth gating, fake specular, light-list response, SpecularClamp and debug views are not reproduced; normal strength uses a normalized native approximation.").ToString());
 	}
+	if (bOnimushaEyeAO)
+	{
+		M.bConstantColor = true;
+		M.Scalars.Add(TEXT("UseOnimushaEyeAO"), 1);
+		M.Scalars.Add(TEXT("OnimushaEyeAOAlphaAdjust"), Scalar(TEXT("AlphaAdjust"), .5f));
+		M.Scalars.Add(TEXT("OnimushaEyeAOBaseAlpha"), Vector(TEXT("BaseColor"), FLinearColor::Black).A);
+		M.Vectors.Add(TEXT("BaseColor"), Vector(TEXT("BaseColor"), FLinearColor::Black));
+		M.MaskSlot = D.Textures.Contains(TEXT("AlphaMap")) ? TEXT("AlphaMap") : FString();
+		M.Scalars.Add(TEXT("UseMaskOpacity"), M.MaskSlot.IsEmpty() ? 0.f : 1.f);
+		const bool bSecond = D.Textures.Contains(TEXT("SecondAlphaMap"));
+		M.Scalars.Add(TEXT("UseOnimushaEyeAOSecond"), bSecond ? 1.f : 0.f);
+		if (bSecond) M.ExtraTextureSlots.Add(TEXT("OnimushaEyeAOSecondMap"), TEXT("SecondAlphaMap"));
+		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "OnimushaEyeAOApproximation", "V_Chara_Eye_AO retains source static alpha from AlphaMap UV0, SecondAlphaMap UV1, AlphaAdjust and BaseColor alpha. UE translucent attenuation approximates the source GBuffer-decal shadow; runtime dissolve, morph, one-eye masks and source blend/light response are not reproduced.").ToString());
+	}
 	if (bPragmataEye)
 	{
 		M.bConstantColor = true;
@@ -756,7 +771,11 @@ void RE2UE::FinalizeMaterialInputs(FREPreparedMaterial& Material, FREItemResult&
 	{
 		Issue(Result, Code, TEXT("Material"), Path, Message.ToString(), NSLOCTEXT("RE2UE", "ReviewImportedAppearance", "Review the imported appearance in the Material Editor.").ToString(), false);
 	};
+	if (Material.Scalars.FindRef(TEXT("UseOnimushaEyeAO")) > 0 && Material.MaskTexture.IsEmpty())
+		Warn(TEXT("MissingOnimushaEyeAOInput"), Material.Data.Name,
+		    NSLOCTEXT("RE2UE", "OnimushaEyeAOMissingAlpha", "The eye-shadow AlphaMap could not be decoded. Only this shadow layer becomes transparent; the underlying eyeball and other materials are retained."));
 	const TMap<FName, FName> ExtraEffects = {
+	    {TEXT("OnimushaEyeAOSecondMap"), TEXT("UseOnimushaEyeAOSecond")},
 	    {TEXT("DetailMap"), TEXT("UseDetail")}, {TEXT("DetailMaskMap"), TEXT("UseDetail")},
 	    {TEXT("RecolorMaskMap"), TEXT("UseRecolor")}, {TEXT("RecolorMaskMap2"), TEXT("UseRecolor")},
 	    {TEXT("LayerBaseMap"), TEXT("UseLayer")}, {TEXT("LayerPackedMap"), TEXT("UseLayer")}, {TEXT("LayerMaskMap"), TEXT("UseLayer")},
