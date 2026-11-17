@@ -18,12 +18,24 @@ bool RE2UE::ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<
 	{
 		return R.Fail(TEXT("header"), 0, TEXT("unsupported MDF40 profile"));
 	}
-	// MDF's internal version remains 1. The external format revision selects
-	// the additional 8-byte block pointer preceding the property table in DD2 MDF51.
+	// MDF51 has two observed layouts despite sharing its suffix and internal version.
+	// The first texture table follows the complete material record array in both.
 	const bool bMdf51 = FPaths::GetExtension(Source) == TEXT("51");
-	const uint32 RecordSize = bMdf51 ? 108 : 100;
-	const uint32 ExtraPointer = bMdf51 ? 8 : 0;
 	const uint16 Count = R.Read<uint16>(6, TEXT("material count"));
+	uint32 RecordSize = 100, PointerShift = 0, CountShift = 0;
+	if (bMdf51 && Count)
+	{
+		if (!R.Range(16, 108, 1, TEXT("MDF51 layout"))) return false;
+		const bool bLayout104 = R.Read<uint64>(16 + 64, TEXT("104-byte texture table")) == 16 + uint64(Count) * 104;
+		const bool bLayout108 = R.Read<uint64>(16 + 68, TEXT("108-byte texture table")) == 16 + uint64(Count) * 108;
+		if (bLayout104 == bLayout108)
+		{
+			return R.Fail(TEXT("MDF51 layout"), 16, TEXT("unknown or ambiguous material record layout"));
+		}
+		RecordSize = bLayout104 ? 104 : 108;
+		PointerShift = bLayout104 ? 4 : 8;
+		CountShift = bLayout104 ? 4 : 0;
+	}
 	if (!R.Range(16, Count, RecordSize, TEXT("material table")))
 	{
 		return false;
@@ -34,11 +46,11 @@ bool RE2UE::ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<
 		const uint64 H = 16 + I * RecordSize;
 		FREMaterial Material;
 		Material.Name = R.String(R.Read<uint64>(H, TEXT("material name pointer")), true, TEXT("material name"));
-		Material.Master = R.String(R.Read<uint64>(H + 84 + ExtraPointer, TEXT("master pointer")), true, TEXT("master path"));
-		Material.Flags = R.Read<uint32>(H + 40, TEXT("flags"));
-		const uint32 Properties = R.Read<uint32>(H + 16, TEXT("property count")), Textures = R.Read<uint32>(H + 20, TEXT("texture count"));
-		const uint64 PropTable = R.Read<uint64>(H + 52 + ExtraPointer, TEXT("property table")), TexTable = R.Read<uint64>(H + 60 + ExtraPointer, TEXT("texture table")),
-		             PropData = R.Read<uint64>(H + 76 + ExtraPointer, TEXT("property data"));
+		Material.Master = R.String(R.Read<uint64>(H + 84 + PointerShift, TEXT("master pointer")), true, TEXT("master path"));
+		Material.Flags = R.Read<uint32>(H + 40 + CountShift, TEXT("flags"));
+		const uint32 Properties = R.Read<uint32>(H + 16, TEXT("property count")), Textures = R.Read<uint32>(H + 20 + CountShift, TEXT("texture count"));
+		const uint64 PropTable = R.Read<uint64>(H + 52 + PointerShift, TEXT("property table")), TexTable = R.Read<uint64>(H + 60 + PointerShift, TEXT("texture table")),
+		             PropData = R.Read<uint64>(H + 76 + PointerShift, TEXT("property data"));
 		const uint32 PropSize = R.Read<uint32>(H + 12, TEXT("property data length"));
 		if (!R.Range(PropTable, Properties, 24, TEXT("properties")) || !R.Range(TexTable, Textures, 32, TEXT("textures")) || !R.Range(PropData, PropSize, 1, TEXT("property values")))
 		{
