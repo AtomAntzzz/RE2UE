@@ -1,0 +1,648 @@
+{
+  "parentObservedUI": "sm26_008_09 main Import successful (65 outputs), Render Missing Thumbnails generated=0/skipped=1 before repair",
+  "sourceEvidence": [
+    {
+      "path": "F:\\Reverse\\REEngine\\PRAGMATA\\natives\\stm\\environment\\sm\\sm2x\\sm26\\sm26_008\\sm26_008_09.mesh.251121828",
+      "size": 1134432,
+      "magic": "MPLY",
+      "sha256": "950603892b92b78e1ea892cbdcf337fde22fbe6c0c60572d9af726625b156c3a"
+    },
+    {
+      "path": "F:\\Reverse\\REEngine\\PRAGMATA\\natives\\stm\\character\\ch\\ch00\\ch0000\\00\\ch0000_00_playergame.mesh.251121828",
+      "size": 23108800,
+      "magic": "MESH",
+      "sha256": "50321fa792c5396ccfdd6d1dae65a7e6277dd699ef6e836822b1bb55374f5bff"
+    },
+    {
+      "path": "F:\\Reverse\\REEngine\\PRAGMATA\\natives\\stm\\environment\\sm\\sm1x\\sm13\\sm13_020\\sm13_020_00.stmesh.251008524",
+      "size": 886892,
+      "magic": "STM8",
+      "sha256": "6fc965119469354aa1be75f30b0e04f352fd2232a6f62b33e3106338b42aeaa6"
+    }
+  ],
+  "cause": "Creator called ReadMesh for every mesh extension; MPLY failed ordinary MESH header check (unsupported MESH version). Main Prepare already selected ReadMply by magic.",
+  "change": "Use same STMESH priority then MPLY magic then ordinary MESH dispatch in existing async reader. No new public abstraction, renderer unchanged.",
+  "nativeTest": "RE2UE.UI.LibraryCreatorThumbnailMeshRead",
+  "environment": {
+    "RE2UE_TEST_PRAGMATA_SOURCE_ROOT": "F:/Reverse/REEngine/PRAGMATA"
+  },
+  "testScope": "Actual Creator read worker for three real formats; direct reader comparison and original ordinary-MESH rejection of MPLY. Wait/Get without Tick, so no renderer or thumbnail asset runs.",
+  "verification": "Build17 compiled; two native Creator tests passed; actual Render Missing produced one thumbnail, skipped zero; card remained visible in a separate normal Editor process. This does not prove material fidelity.",
+  "nativeTests": [
+    {
+      "testDisplayName": "LibraryCreatorState",
+      "fullTestPath": "RE2UE.UI.LibraryCreatorState",
+      "tags": [],
+      "state": "Success",
+      "deviceInstance": [
+        "C35D8BE5469CC93F7E6C0B94AFCED292"
+      ],
+      "duration": 0.033128999173641205,
+      "dateTime": "2026.11.17-20.09.35",
+      "entries": [],
+      "warnings": 0,
+      "errors": 0,
+      "artifacts": []
+    },
+    {
+      "testDisplayName": "LibraryCreatorThumbnailMeshRead",
+      "fullTestPath": "RE2UE.UI.LibraryCreatorThumbnailMeshRead",
+      "tags": [],
+      "state": "Success",
+      "deviceInstance": [
+        "C35D8BE5469CC93F7E6C0B94AFCED292"
+      ],
+      "duration": 0.37543800473213196,
+      "dateTime": "2026.11.17-20.09.35",
+      "entries": [
+        {
+          "event": {
+            "type": "Warning",
+            "message": "LogHttp: HTTP request timed out after 3.00 seconds URL=https://www.google.com/generate_204",
+            "context": "log",
+            "artifact": "00000000000000000000000000000000"
+          },
+          "filename": "",
+          "lineNumber": -1,
+          "timestamp": "2026.11.17-20.09.35"
+        }
+      ],
+      "warnings": 1,
+      "errors": 0,
+      "artifacts": []
+    }
+  ],
+  "visibleThumbnail": {
+    "generatedPid": 138516,
+    "generated": 1,
+    "existing": 0,
+    "skipped": 0,
+    "reloadPid": 130064,
+    "independentRestartCardObserved": true,
+    "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_PRAGMATA_UI_20261118.reassetlib.workspace\\Thumbnails\\sm26_008_09.mesh-3316047106.jp2",
+    "bytes": 16371,
+    "sha256": "14fc64a3f2a0a891ac9728e40e124e6ed9c5240296b268f1d00ac410fdb7847a"
+  },
+  "createdLibraries": {
+    "pid": 95840,
+    "records": [
+      {
+        "inspected": {
+          "pid": 95840,
+          "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_MHW_UI_20261118.reassetlib",
+          "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_MHW_UI_20261118.reassetlib",
+          "redirected": false,
+          "file_id": 2814749767650109,
+          "size": 1105,
+          "types": [
+            "mesh",
+            "mdf2",
+            "tex"
+          ],
+          "game_info": "MHWILDS/GameInfo_MHWILDS.json",
+          "game_info_sha256": "889e0e92618ad9d9e895390ef1cb23ec18e0d5e22a23f0eefe0b6f3b10627171"
+        },
+        "packageInfo": {
+          "timestamp": "2026-11-17T18:38:57.746Z",
+          "libraryName": "Acceptance_MHW_UI_20261118"
+        },
+        "gameInfo": {
+          "GameName": "MHWILDS",
+          "GameInfoVersion": 1,
+          "fileVersionDict": {
+            "TEX_VERSION": "241106027",
+            "MDF2_VERSION": "45",
+            "MESH_VERSION": "241111606"
+          },
+          "fileTypeWhiteList": [
+            "mesh",
+            "mdf2",
+            "tex"
+          ]
+        },
+        "catalog": [
+          [
+            "File Path",
+            "Display Name",
+            "Category (Forward Slash Separated)",
+            "Tags (Comma Separated)",
+            "Platform Extension",
+            "Language Extension",
+            "Version"
+          ],
+          [
+            "art/stage/st001/st001_a14/textures/st001_a14_10_nrro.tex",
+            "st001_a14_10_nrro.tex",
+            "TEX Files",
+            "st001_a14_10_nrro.tex",
+            "",
+            "",
+            "241106027"
+          ],
+          [
+            "art/stage/st101/st101_a08/st101_a08_01.mdf2",
+            "st101_a08_01.mdf2",
+            "MDF2 Files",
+            "st101_a08_01.mdf2",
+            "",
+            "",
+            "45"
+          ],
+          [
+            "art/stage/st101/st101_a08/st101_a08_01.mesh",
+            "st101_a08_01.mesh",
+            "",
+            "st101_a08_01.mesh",
+            "",
+            "",
+            "241111606"
+          ]
+        ],
+        "sha256": "8b70a45463c95870b71884b30a868960aabf7410846ec1228875d7c7fd8d0d74"
+      },
+      {
+        "inspected": {
+          "pid": 95840,
+          "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_ONIMUSHA_UI_20261118.reassetlib",
+          "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_ONIMUSHA_UI_20261118.reassetlib",
+          "redirected": false,
+          "file_id": 19984723347633467,
+          "size": 1174,
+          "types": [
+            "mesh",
+            "mdf2",
+            "tex"
+          ],
+          "game_info": "ONIMUSHA/GameInfo_ONIMUSHA.json",
+          "game_info_sha256": "b1c926a539ef264437f2d9e882aee3bcf98d07a26b0103a88395edc247418afa"
+        },
+        "packageInfo": {
+          "timestamp": "2026-11-17T18:52:56.467Z",
+          "libraryName": "Acceptance_ONIMUSHA_UI_20261118"
+        },
+        "gameInfo": {
+          "GameName": "ONIMUSHA",
+          "GameInfoVersion": 1,
+          "fileVersionDict": {
+            "MESH_VERSION": "260209350",
+            "MDF2_VERSION": "51",
+            "TEX_VERSION": "251111100"
+          },
+          "fileTypeWhiteList": [
+            "mesh",
+            "mdf2",
+            "tex"
+          ]
+        },
+        "catalog": [
+          [
+            "File Path",
+            "Display Name",
+            "Category (Forward Slash Separated)",
+            "Tags (Comma Separated)",
+            "Platform Extension",
+            "Language Extension",
+            "Version"
+          ],
+          [
+            "art/model/item/it1/it143_0010/it143_0010_00.mesh",
+            "it143_0010_00.mesh",
+            "",
+            "it143_0010_00.mesh",
+            "",
+            "",
+            "260209350"
+          ],
+          [
+            "art/model/item/it1/it143_0010/it143_0010_00_a.mdf2",
+            "it143_0010_00_a.mdf2",
+            "MDF2 Files",
+            "it143_0010_00_a.mdf2",
+            "",
+            "",
+            "51"
+          ],
+          [
+            "art/model/item/it1/it143_0010/textures/it143_0010_00_a_00_albd.tex",
+            "it143_0010_00_a_00_albd.tex",
+            "TEX Files",
+            "it143_0010_00_a_00_albd.tex",
+            "",
+            "",
+            "251111100"
+          ],
+          [
+            "art/model/item/it1/it143_0010/textures/it143_0010_00_a_00_nrmr.tex",
+            "it143_0010_00_a_00_nrmr.tex",
+            "TEX Files",
+            "it143_0010_00_a_00_nrmr.tex",
+            "",
+            "",
+            "251111100"
+          ],
+          [
+            "systems/rendering/nullwhite.tex",
+            "nullwhite.tex",
+            "TEX Files",
+            "nullwhite.tex",
+            "",
+            "",
+            "251111100"
+          ]
+        ],
+        "sha256": "b1f26f955afb58239f71c3ff02e20432850ec5678a471e3e10cc7df85b14c3b4"
+      },
+      {
+        "inspected": {
+          "pid": 95840,
+          "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_PRAGMATA_UI_20261118.reassetlib",
+          "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_PRAGMATA_UI_20261118.reassetlib",
+          "redirected": false,
+          "file_id": 44754521298170868,
+          "size": 1220,
+          "types": [
+            "mesh",
+            "mdf2",
+            "tex"
+          ],
+          "game_info": "PRAGMATA/GameInfo_PRAGMATA.json",
+          "game_info_sha256": "86bfcc0c7bcc3a3a717fb2dafd6a0c40cc417f7b045d12727e92661b634438f4"
+        },
+        "packageInfo": {
+          "timestamp": "2026-11-17T18:54:37.348Z",
+          "libraryName": "Acceptance_PRAGMATA_UI_20261118"
+        },
+        "gameInfo": {
+          "GameName": "PRAGMATA",
+          "GameInfoVersion": 1,
+          "fileVersionDict": {
+            "MESH_VERSION": "251121828",
+            "MDF2_VERSION": "51",
+            "TEX_VERSION": "251111100"
+          },
+          "fileTypeWhiteList": [
+            "mesh",
+            "mdf2",
+            "tex"
+          ]
+        },
+        "catalog": [
+          [
+            "File Path",
+            "Display Name",
+            "Category (Forward Slash Separated)",
+            "Tags (Comma Separated)",
+            "Platform Extension",
+            "Language Extension",
+            "Version"
+          ],
+          [
+            "environment/sm/sm2x/sm26/sm26_008/sm26_008_09.mesh",
+            "sm26_008_09.mesh",
+            "",
+            "sm26_008_09.mesh",
+            "",
+            "",
+            "251121828"
+          ],
+          [
+            "environment/sm/sm2x/sm26/sm26_008/sm26_008_09_mat.mdf2",
+            "sm26_008_09_mat.mdf2",
+            "MDF2 Files",
+            "sm26_008_09_mat.mdf2",
+            "",
+            "",
+            "51"
+          ],
+          [
+            "environment/textures/metal_painted_a_albd.tex",
+            "metal_painted_a_albd.tex",
+            "TEX Files",
+            "metal_painted_a_albd.tex",
+            "",
+            "",
+            "251111100"
+          ],
+          [
+            "environment/textures/metal_painted_a_nrrc.tex",
+            "metal_painted_a_nrrc.tex",
+            "TEX Files",
+            "metal_painted_a_nrrc.tex",
+            "",
+            "",
+            "251111100"
+          ],
+          [
+            "environment/textures/sm26_008_q_alba.tex",
+            "sm26_008_q_alba.tex",
+            "TEX Files",
+            "sm26_008_q_alba.tex",
+            "",
+            "",
+            "251111100"
+          ],
+          [
+            "environment/textures/sm26_008_q_lymo.tex",
+            "sm26_008_q_lymo.tex",
+            "TEX Files",
+            "sm26_008_q_lymo.tex",
+            "",
+            "",
+            "251111100"
+          ],
+          [
+            "systems/rendering/nullnormalroughnessocclusion.tex",
+            "nullnormalroughnessocclusion.tex",
+            "TEX Files",
+            "nullnormalroughnessocclusion.tex",
+            "",
+            "",
+            "251111100"
+          ]
+        ],
+        "sha256": "a4722960f2188f096e76a08de9358fc62321b6ab9a30a8d58737af9ec49e98ae"
+      }
+    ]
+  },
+  "editedExports": {
+    "scope": "Read-only audit of actual UI exports against pre-edit catalog; not installation/reload/thumbnail proof.",
+    "results": [
+      {
+        "game": "MHW",
+        "createdInPid": 95840,
+        "editedInPid": 21304,
+        "records": 3,
+        "changedRows": 1,
+        "unchangedRows": 2,
+        "versionMap": {
+          "TEX_VERSION": "241106027",
+          "MDF2_VERSION": "45",
+          "MESH_VERSION": "241111606"
+        },
+        "changedRow": [
+          "art/stage/st101/st101_a08/st101_a08_01.mesh",
+          "Wilds Sample Mesh",
+          "Acceptance/Models",
+          "acceptance,wilds,mesh",
+          "",
+          "",
+          "241111606"
+        ],
+        "exactCatalogAndGameInfo": true,
+        "files": [
+          {
+            "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\ui-library-workflow\\MHW-diff.zip",
+            "bytes": 489,
+            "sha256": "4512e5d71f67aaeb1d2c68c85bb2a0111d3b8f229958bd99c3a8942055190646"
+          },
+          {
+            "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\ui-library-workflow\\MHW-edited.reassetlib",
+            "bytes": 1588,
+            "sha256": "c075df3612e54cc901654f62b98dad7c656245f718f6a1f7eeafa82032245074"
+          }
+        ]
+      },
+      {
+        "game": "ONIMUSHA",
+        "createdInPid": 95840,
+        "editedInPid": 21304,
+        "records": 5,
+        "changedRows": 1,
+        "unchangedRows": 4,
+        "versionMap": {
+          "MESH_VERSION": "260209350",
+          "MDF2_VERSION": "51",
+          "TEX_VERSION": "251111100"
+        },
+        "changedRow": [
+          "art/model/item/it1/it143_0010/it143_0010_00.mesh",
+          "Onimusha Sample Mesh",
+          "Acceptance/Models",
+          "acceptance,onimusha,mesh",
+          "",
+          "",
+          "260209350"
+        ],
+        "exactCatalogAndGameInfo": true,
+        "files": [
+          {
+            "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\ui-library-workflow\\ONIMUSHA-diff.zip",
+            "bytes": 498,
+            "sha256": "1adad5d8ffd63bea0dd48c5a33ee77f2943b2e7e957b98aa08fc15093172b3d9"
+          },
+          {
+            "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\ui-library-workflow\\ONIMUSHA-edited.reassetlib",
+            "bytes": 1707,
+            "sha256": "6a1f1293de09d77d7cde1f02f55eb96ad55d70ddeafe3c86d81e5f65035cf2b5"
+          }
+        ]
+      },
+      {
+        "game": "PRAGMATA",
+        "createdInPid": 95840,
+        "editedInPid": 95840,
+        "records": 7,
+        "changedRows": 1,
+        "unchangedRows": 6,
+        "versionMap": {
+          "MESH_VERSION": "251121828",
+          "MDF2_VERSION": "51",
+          "TEX_VERSION": "251111100"
+        },
+        "changedRow": [
+          "environment/sm/sm2x/sm26/sm26_008/sm26_008_09.mesh",
+          "PRAGMATA Sample Mesh",
+          "Acceptance/Models",
+          "acceptance,pragmata,mesh",
+          "",
+          "",
+          "251121828"
+        ],
+        "exactCatalogAndGameInfo": true,
+        "files": [
+          {
+            "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\ui-library-workflow\\PRAGMATA-diff.zip",
+            "bytes": 506,
+            "sha256": "c1dbd30841603fd6e88f149ebd431fa7b7e478a62d7cce780dfacdfb6e320f93"
+          },
+          {
+            "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\ui-library-workflow\\PRAGMATA-edited.reassetlib",
+            "bytes": 1805,
+            "sha256": "d776e22915ca768b58833162aa5a00116356db392ecc9ae7b4cb543d2201203f"
+          }
+        ]
+      }
+    ]
+  },
+  "nativeImports": {
+    "pid": 21304,
+    "records": [
+      {
+        "library": "Acceptance_MHW_UI_20261118",
+        "package": {
+          "pid": 21304,
+          "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_MHW_UI_20261118.reassetlib",
+          "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_MHW_UI_20261118.reassetlib",
+          "redirected": false,
+          "file_id": 2814749767650109,
+          "size": 1105,
+          "types": [
+            "mesh",
+            "mdf2",
+            "tex"
+          ],
+          "game_info": "MHWILDS/GameInfo_MHWILDS.json",
+          "game_info_sha256": "889e0e92618ad9d9e895390ef1cb23ec18e0d5e22a23f0eefe0b6f3b10627171"
+        },
+        "binding": {
+          "id": "Acceptance_MHW_UI_20261118",
+          "library_id": "Acceptance_MHW_UI_20261118",
+          "game": "MHWILDS",
+          "platform": "stm",
+          "root": "F:/Reverse/REEngine/MHW",
+          "import_root": "/Game/MHWILDS"
+        },
+        "key": "Acceptance_MHW_UI_20261118|MHWILDS|art/stage/st101/st101_a08/st101_a08_01.mesh||",
+        "mesh": "/Game/MHWILDS/art/stage/st101/st101_a08/SM_st101_a08_01.SM_st101_a08_01",
+        "className": "/Script/Engine.StaticMesh",
+        "metadata": {},
+        "slots": [
+          {
+            "name": "River_Mat__P_Env_Base_RoughTransparent",
+            "material": "/Game/MHWILDS/art/stage/st101/st101_a08/MI_River_Mat__P_Env_Base_RoughTransparent.MI_River_Mat__P_Env_Base_RoughTransparent"
+          }
+        ]
+      },
+      {
+        "library": "Acceptance_ONIMUSHA_UI_20261118",
+        "package": {
+          "pid": 21304,
+          "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_ONIMUSHA_UI_20261118.reassetlib",
+          "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_ONIMUSHA_UI_20261118.reassetlib",
+          "redirected": false,
+          "file_id": 19984723347633467,
+          "size": 1174,
+          "types": [
+            "mesh",
+            "mdf2",
+            "tex"
+          ],
+          "game_info": "ONIMUSHA/GameInfo_ONIMUSHA.json",
+          "game_info_sha256": "b1c926a539ef264437f2d9e882aee3bcf98d07a26b0103a88395edc247418afa"
+        },
+        "binding": {
+          "id": "Acceptance_ONIMUSHA_UI_20261118",
+          "library_id": "Acceptance_ONIMUSHA_UI_20261118",
+          "game": "ONIMUSHA",
+          "platform": "stm",
+          "root": "F:/Reverse/REEngine/OnimushaWOTS",
+          "import_root": "/Game/ONIMUSHA"
+        },
+        "key": "Acceptance_ONIMUSHA_UI_20261118|ONIMUSHA|art/model/item/it1/it143_0010/it143_0010_00.mesh||",
+        "mesh": "/Game/ONIMUSHA/art/model/item/it1/it143_0010/SK_it143_0010_00.SK_it143_0010_00",
+        "className": "/Script/Engine.SkeletalMesh",
+        "metadata": {},
+        "slots": [
+          {
+            "name": "it143_0010_00_A_00_Mat__P_Env_Base_Basic",
+            "material": "/Game/ONIMUSHA/art/model/item/it1/it143_0010/MI_it143_0010_00_A_00_Mat__P_Env_Base_Basic.MI_it143_0010_00_A_00_Mat__P_Env_Base_Basic"
+          }
+        ]
+      },
+      {
+        "library": "Acceptance_PRAGMATA_UI_20261118",
+        "package": {
+          "pid": 21304,
+          "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_PRAGMATA_UI_20261118.reassetlib",
+          "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\Acceptance_PRAGMATA_UI_20261118.reassetlib",
+          "redirected": false,
+          "file_id": 44754521298170868,
+          "size": 1220,
+          "types": [
+            "mesh",
+            "mdf2",
+            "tex"
+          ],
+          "game_info": "PRAGMATA/GameInfo_PRAGMATA.json",
+          "game_info_sha256": "86bfcc0c7bcc3a3a717fb2dafd6a0c40cc417f7b045d12727e92661b634438f4"
+        },
+        "binding": {
+          "id": "Acceptance_PRAGMATA_UI_20261118",
+          "library_id": "Acceptance_PRAGMATA_UI_20261118",
+          "game": "PRAGMATA",
+          "platform": "stm",
+          "root": "F:/Reverse/REEngine/PRAGMATA",
+          "import_root": "/Game/PRAGMATA"
+        },
+        "key": "Acceptance_PRAGMATA_UI_20261118|PRAGMATA|environment/sm/sm2x/sm26/sm26_008/sm26_008_09.mesh||",
+        "mesh": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/SM_sm26_008_09.SM_sm26_008_09",
+        "className": "/Script/Engine.StaticMesh",
+        "metadata": {},
+        "slots": [
+          {
+            "name": "sm26_008_Q_Mat__Env_1Layer_Common_Dirt",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm26_008_Q_Mat__Env_1Layer_Common_Dirt.MI_sm26_008_Q_Mat__Env_1Layer_Common_Dirt"
+          },
+          {
+            "name": "sm26_008_T_Mat__Env_Default",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm26_008_T_Mat__Env_Default.MI_sm26_008_T_Mat__Env_Default"
+          },
+          {
+            "name": "sm26_008_R_Mat__Env_2Layer_Common_Dirt",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm26_008_R_Mat__Env_2Layer_Common_Dirt.MI_sm26_008_R_Mat__Env_2Layer_Common_Dirt"
+          },
+          {
+            "name": "sm26_008_D_Mat__Env_2Layer_Common_Dirt",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm26_008_D_Mat__Env_2Layer_Common_Dirt.MI_sm26_008_D_Mat__Env_2Layer_Common_Dirt"
+          },
+          {
+            "name": "sm26_008_H_Mat__Env_2Layer_Common_Dirt",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm26_008_H_Mat__Env_2Layer_Common_Dirt.MI_sm26_008_H_Mat__Env_2Layer_Common_Dirt"
+          },
+          {
+            "name": "sm26_008_I_Mat__Env_AlphaTest",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm26_008_I_Mat__Env_AlphaTest.MI_sm26_008_I_Mat__Env_AlphaTest"
+          },
+          {
+            "name": "sm26_008_M_Mat__Env_2Layer_Common_Dirt",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm26_008_M_Mat__Env_2Layer_Common_Dirt.MI_sm26_008_M_Mat__Env_2Layer_Common_Dirt"
+          },
+          {
+            "name": "sm30_029_B_Mat__Env_Decal",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm30_029_B_Mat__Env_Decal.MI_sm30_029_B_Mat__Env_Decal"
+          },
+          {
+            "name": "sm30_029_A_Mat__Env_Decal",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm30_029_A_Mat__Env_Decal.MI_sm30_029_A_Mat__Env_Decal"
+          },
+          {
+            "name": "sm26_008_S_Mat__Env_AlphaTest",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm26_008_S_Mat__Env_AlphaTest.MI_sm26_008_S_Mat__Env_AlphaTest"
+          },
+          {
+            "name": "sm28_018_C_Mat__Env_Default",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm28_018_C_Mat__Env_Default.MI_sm28_018_C_Mat__Env_Default"
+          },
+          {
+            "name": "sm30_001_A_Mat__Env_Emissive",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm30_001_A_Mat__Env_Emissive.MI_sm30_001_A_Mat__Env_Emissive"
+          },
+          {
+            "name": "sm28_014_A_Mat__Env_Decal",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm28_014_A_Mat__Env_Decal.MI_sm28_014_A_Mat__Env_Decal"
+          },
+          {
+            "name": "sm28_010_A_Mat__Env_Decal",
+            "material": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/MI_sm28_010_A_Mat__Env_Decal.MI_sm28_010_A_Mat__Env_Decal"
+          }
+        ]
+      }
+    ]
+  },
+  "reload": {
+    "savedPid": 21304,
+    "reloadPid": 138516,
+    "allBindingsMappingsSlotsAndMetadataEqual": true,
+    "models": 3
+  }
+}

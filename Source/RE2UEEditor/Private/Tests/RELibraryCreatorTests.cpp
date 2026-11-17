@@ -165,6 +165,70 @@ bool FRELibraryCreatorStateTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRELibraryCreatorMeshReadTest, "RE2UE.UI.LibraryCreatorThumbnailMeshRead", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRELibraryCreatorMeshReadTest::RunTest(const FString&)
+{
+	const FString Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_PRAGMATA_SOURCE_ROOT"));
+	if (!TestFalse(TEXT("Actual PRAG source root is configured"), Root.IsEmpty())) return false;
+	struct FSample { const TCHAR* Path; const TCHAR* Type; const TCHAR* Version; const ANSICHAR* Magic; };
+	const FSample Samples[] = {
+	    {TEXT("environment/sm/sm2x/sm26/sm26_008/sm26_008_09.mesh"), TEXT("mesh"), TEXT("251121828"), "MPLY"},
+	    {TEXT("character/ch/ch00/ch0000/00/ch0000_00_playergame.mesh"), TEXT("mesh"), TEXT("251121828"), "MESH"},
+	    {TEXT("environment/sm/sm1x/sm13/sm13_020/sm13_020_00.stmesh"), TEXT("stmesh"), TEXT("251008524"), "STM8"}};
+	const FString Output = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/CreatorRead") / FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	for (const auto& Sample : Samples)
+	{
+		const FString Source = Root / TEXT("natives/stm") / (FString(Sample.Path) + TEXT(".") + Sample.Version);
+		TArray<uint8> Bytes;
+		if (!TestTrue(TEXT("Read actual model: ") + Source, FFileHelper::LoadFileToArray(Bytes, *Source))) return false;
+		if (!TestTrue(TEXT("Sample has the pinned source magic"), Bytes.Num() >= 4 && FMemory::Memcmp(Bytes.GetData(), Sample.Magic, 4) == 0)) return false;
+		FREMesh Expected;
+		FString Error;
+		const bool bMply = FMemory::Memcmp(Bytes.GetData(), "MPLY", 4) == 0;
+		if (bMply)
+		{
+			FREMesh Rejected;
+			TestFalse(TEXT("The ordinary reader reproduces the previous MPLY dispatch failure"), RE2UE::ReadMesh(Bytes, Source, Rejected, Error));
+			TestTrue(TEXT("Previous failure is the MESH header mismatch"), Error.Contains(TEXT("unsupported MESH version")));
+			Error.Reset();
+		}
+		const bool bExpected = FCString::Strcmp(Sample.Type, TEXT("stmesh")) == 0 ? RE2UE::ReadStmesh(Bytes, Source, Expected, Error) :
+		    bMply ? RE2UE::ReadMply(Bytes, Source, Expected, Error) : RE2UE::ReadMesh(Bytes, Source, Expected, Error);
+		if (!TestTrue(TEXT("Pinned reader accepts source: ") + Error, bExpected)) return false;
+		auto Creator = SNew(SRELibraryCreator).DestinationDirectory(Output);
+		Creator->Request.SourcePath = Root;
+		Creator->Request.ThumbnailDirectory = Output;
+		Creator->Preview.Library.Game = TEXT("PRAGMATA");
+		Creator->Preview.NativePlatforms = {TEXT("stm")};
+		auto Entry = MakeShared<FREAssetEntry>();
+		Entry->Key = Entry->Path = Sample.Path;
+		Entry->Type = Sample.Type;
+		Entry->Version = Sample.Version;
+		Creator->ThumbnailEntries = {Entry};
+		Creator->Work = MakeShared<FRELibraryWork, ESPMode::ThreadSafe>();
+		Creator->StartNextThumbnail();
+		if (!TestTrue(TEXT("Actual creator starts the mesh read worker"), Creator->Future.IsValid())) return false;
+		Creator->Future.Wait();
+		auto Result = Creator->Future.Get();
+		Creator->Operation = SRELibraryCreator::EOperation::Idle;
+		// Deliberately do not Tick: consuming ReadMesh through Tick starts the RHI renderer.
+		if (!TestTrue(TEXT("Thumbnail worker accepts source: ") + Result.Error, Result.bSucceeded)) return false;
+		TestTrue(TEXT("All material identities match the pinned reader"), Result.Mesh.Materials == Expected.Materials);
+		TestEqual(TEXT("All source LODs are retained"), Result.Mesh.LODs.Num(), Expected.LODs.Num());
+		TestEqual(TEXT("Bones remain unchanged"), Result.Mesh.Bones.Num(), Expected.Bones.Num());
+		if (!TestTrue(TEXT("Actual geometry is present"), !Result.Mesh.LODs.IsEmpty() && !Result.Mesh.LODs[0].Vertices.IsEmpty())) return false;
+		for (int32 LOD = 0; LOD < FMath::Min(Result.Mesh.LODs.Num(), Expected.LODs.Num()); ++LOD)
+		{
+			TestEqual(TEXT("LOD vertex count unchanged"), Result.Mesh.LODs[LOD].Vertices.Num(), Expected.LODs[LOD].Vertices.Num());
+			TestEqual(TEXT("LOD submesh count unchanged"), Result.Mesh.LODs[LOD].SubMeshes.Num(), Expected.LODs[LOD].SubMeshes.Num());
+			TestEqual(TEXT("LOD source UV count unchanged"), Result.Mesh.LODs[LOD].UVChannels, Expected.LODs[LOD].UVChannels);
+		}
+		TestEqual(TEXT("Reader-only test performs no rendering"), Creator->GeneratedThumbnails, 0);
+		TestFalse(TEXT("Reader-only test writes no thumbnail"), IFileManager::Get().FileExists(*Creator->ThumbnailPath));
+	}
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(
     FRELibraryCreatorRenderTest, "RE2UE.UI.LibraryCreatorModelThumbnails", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter | EAutomationTestFlags::NonNullRHI)
 bool FRELibraryCreatorRenderTest::RunTest(const FString&)

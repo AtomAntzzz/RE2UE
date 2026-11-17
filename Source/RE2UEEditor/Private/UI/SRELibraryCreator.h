@@ -31,6 +31,7 @@ public:
 private:
 	friend class FRELibraryCreatorStateTest;
 	friend class FRELibraryCreatorRenderTest;
+	friend class FRELibraryCreatorMeshReadTest;
 
 	enum class EOperation : uint8
 	{

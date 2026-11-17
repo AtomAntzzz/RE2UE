@@ -900,7 +900,9 @@ void SRELibraryCreator::StartNextThumbnail()
 				Result.Error = NSLOCTEXT("RE2UE", "CreatorUnreadableMesh", "Cannot read model file").ToString();
 				return Result;
 			}
-			Result.bSucceeded = Type == TEXT("stmesh") ? RE2UE::ReadStmesh(Bytes, Source, Result.Mesh, Result.Error) : RE2UE::ReadMesh(Bytes, Source, Result.Mesh, Result.Error);
+			const bool bMply = Bytes.Num() >= 4 && FMemory::Memcmp(Bytes.GetData(), "MPLY", 4) == 0;
+			Result.bSucceeded = Type == TEXT("stmesh") ? RE2UE::ReadStmesh(Bytes, Source, Result.Mesh, Result.Error) :
+			    bMply ? RE2UE::ReadMply(Bytes, Source, Result.Mesh, Result.Error) : RE2UE::ReadMesh(Bytes, Source, Result.Mesh, Result.Error);
 			return Result;
 		});
 		return;
