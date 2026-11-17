@@ -11,7 +11,7 @@ bool RE2UE::ReadMotbank(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 	}
 	if (Reader.Read<uint32>(0, TEXT("version")) != 4 || Reader.Read<uint32>(4, TEXT("magic")) != 0x6b6e626d)
 	{
-		return Reader.Fail(TEXT("MOTBANK header"), 0, TEXT("expected DD2 MOTBANK 4"));
+		return Reader.Fail(TEXT("MOTBANK header"), 0, TEXT("expected MOTBANK 4"));
 	}
 	const uint64 Table = Reader.Read<uint64>(16, TEXT("entry table"));
 	const uint32 Count = Reader.Read<uint32>(40, TEXT("entry count"));
@@ -19,18 +19,22 @@ bool RE2UE::ReadMotbank(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 	{
 		return Reader.Fail(TEXT("entry table"), 16, TEXT("invalid entry table"));
 	}
-	auto Path = [&](uint64 Offset, const TCHAR* Extension, FString& Value) -> bool
+	auto Path = [&](uint64 Offset, const TCHAR* Extension, FString& Value, FString& RawValue) -> bool
 	{
 		if (Offset < 44)
 		{
 			return Reader.Fail(TEXT("resource path"), Offset, TEXT("path overlaps header"));
 		}
-		const FString Raw = Reader.String(Offset, true, TEXT("resource path"));
+		RawValue = Reader.String(Offset, true, TEXT("resource path"));
 		if (!Reader.Ok())
 		{
 			return false;
 		}
-		if (!FREPakArchive::ValidateResourcePath(Raw, Value, Error))
+		// MOTBANK resource strings can carry a leading @ marker. Current MHW PAK
+		// hashes and REE-Lib PrependBasePath agree on the unmarked lookup path.
+		// Preserve the exact source string and validate the resulting resource path.
+		const FString Lookup = RawValue.StartsWith(TEXT("@")) ? RawValue.Mid(1) : RawValue;
+		if (!FREPakArchive::ValidateResourcePath(Lookup, Value, Error))
 		{
 			return false;
 		}
@@ -44,11 +48,11 @@ bool RE2UE::ReadMotbank(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 	FREMotionBank Parsed;
 	const uint64 Uvar = Reader.Read<uint64>(24, TEXT("UVAR path"));
 	const uint64 Jmap = Reader.Read<uint64>(32, TEXT("JMAP path"));
-	if (Uvar && !Path(Uvar, TEXT(".uvar"), Parsed.UserVariables))
+	if (Uvar && !Path(Uvar, TEXT(".uvar"), Parsed.UserVariables, Parsed.RawUserVariables))
 	{
 		return false;
 	}
-	if (Jmap && !Path(Jmap, TEXT(".jmap"), Parsed.JointMap))
+	if (Jmap && !Path(Jmap, TEXT(".jmap"), Parsed.JointMap, Parsed.RawJointMap))
 	{
 		return false;
 	}
@@ -56,7 +60,7 @@ bool RE2UE::ReadMotbank(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 	{
 		const uint64 Offset = Table + uint64(I) * 24;
 		FREMotionBankEntry Entry;
-		if (!Path(Reader.Read<uint64>(Offset, TEXT("MOTLIST path")), TEXT(".motlist"), Entry.Path))
+		if (!Path(Reader.Read<uint64>(Offset, TEXT("MOTLIST path")), TEXT(".motlist"), Entry.Path, Entry.RawPath))
 		{
 			return false;
 		}

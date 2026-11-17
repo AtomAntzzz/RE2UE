@@ -207,7 +207,7 @@ bool FREExtractionMotbankTest::RunTest(const FString&)
 	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/DependencyMotbank") / FGuid::NewGuid().ToString(EGuidFormats::Digits);
 	const FString Bank = TEXT("natives/stm/test.motbank.4");
 	const FString Motion = TEXT("natives/stm/animation/test.motlist.1057");
-	auto Bytes = REMotbankTest::Bank({TEXT("animation/test.motlist"), TEXT("animation/test.motlist"), TEXT("animation/missing.motlist")});
+	auto Bytes = REMotbankTest::Bank({TEXT("@Animation/Test.motlist"), TEXT("animation/test.motlist"), TEXT("animation/missing.motlist")});
 	REMotbankTest::Put<uint64>(Bytes, 24, AppendDependencyWide(Bytes, TEXT("variables/test.uvar")));
 	REMotbankTest::Put<uint64>(Bytes, 32, AppendDependencyWide(Bytes, TEXT("skeleton/test.jmap")));
 	const FString Uvar = TEXT("natives/stm/variables/test.uvar.3"), Jmap = TEXT("natives/stm/skeleton/test.jmap.29");
@@ -233,7 +233,7 @@ bool FREExtractionMotbankTest::RunTest(const FString&)
 	TestTrue(TEXT("MOTLIST dependency included"), HasDependency(Plan, Motion));
 	TestTrue(TEXT("UVAR dependency included"), HasDependency(Plan, Uvar));
 	TestTrue(TEXT("JMAP dependency included"), HasDependency(Plan, Jmap));
-	TestEqual(TEXT("Repeated reference extracted once"), Plan.Items.Num(), 4);
+	TestEqual(TEXT("Marked and unmarked references resolve to one extracted file"), Plan.Items.Num(), 4);
 	TestEqual(TEXT("Absent reference remains explicit"), Report.MissingFiles, 1);
 	TestTrue(TEXT("Absent reference uses exact declared version"), Plan.MissingPaths.Contains(TEXT("natives/stm/animation/missing.motlist.1057")));
 	return true;

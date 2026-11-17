@@ -85,11 +85,23 @@ struct FREMotionExternalAction
 	uint16 SlotFlags = 0;
 };
 
+// A null action pointer still has a source identity record; it is not an animation.
+struct FREMotionNullSlot
+{
+	int32 BankEntryIndex = INDEX_NONE;
+	FString MotlistSource;
+	int32 SlotIndex = INDEX_NONE;
+	uint32 MotionId = 0;
+	uint16 SlotFlags = 0;
+	TArray<uint8> IdRecord;
+};
+
 struct FREMotionList
 {
 	FString Name;
 	int32 SlotCount = 0;
 	int32 EmptySlotCount = 0;
+	TArray<FREMotionNullSlot> NullSlots;
 	TArray<FREMotionClip> Clips;
 	// Curves with source bone identities but no known hierarchy/default pose.
 	// These records cannot be imported as playable skeletal animations.

@@ -4,7 +4,8 @@
 
 bool RE2UE::HasMotionSourceData(const FREPreparedAsset& P)
 {
-	return P.Type == TEXT("motbank") || !P.Motions.Trees.IsEmpty() || !P.Motions.EmptyActions.IsEmpty() || !P.Motions.UnboundActions.IsEmpty() || !P.Motions.ExternalActions.IsEmpty();
+	return P.Type == TEXT("motbank") || !P.Motions.NullSlots.IsEmpty() ||
+	    (P.Type == TEXT("motlist") && P.Motions.SlotCount == P.Motions.EmptySlotCount && P.Motions.Diagnostics.IsEmpty()) || !P.Motions.Trees.IsEmpty() || !P.Motions.EmptyActions.IsEmpty() || !P.Motions.UnboundActions.IsEmpty() || !P.Motions.ExternalActions.IsEmpty();
 }
 
 TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
@@ -15,10 +16,26 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 	Root->SetBoolField(TEXT("runtimeEvaluated"), false);
 	Root->SetNumberField(TEXT("slotCount"), P.Motions.SlotCount);
 	Root->SetNumberField(TEXT("nullSlotCount"), P.Motions.EmptySlotCount);
+	Root->SetStringField(TEXT("listName"), P.Motions.Name);
+	TArray<TSharedPtr<FJsonValue>> NullSlots;
+	for (const auto& Slot : P.Motions.NullSlots)
+	{
+		auto Row = MakeShared<FJsonObject>();
+		Row->SetNumberField(TEXT("bankEntryIndex"), Slot.BankEntryIndex);
+		Row->SetStringField(TEXT("motlistSource"), Slot.MotlistSource);
+		Row->SetNumberField(TEXT("slotIndex"), Slot.SlotIndex);
+		Row->SetNumberField(TEXT("motionId"), Slot.MotionId);
+		Row->SetNumberField(TEXT("slotFlags"), Slot.SlotFlags);
+		Row->SetStringField(TEXT("idRecordHex"), BytesToHex(Slot.IdRecord.GetData(), Slot.IdRecord.Num()));
+		NullSlots.Add(MakeShared<FJsonValueObject>(Row));
+	}
+	Root->SetArrayField(TEXT("nullSlots"), NullSlots);
 	if (P.Type == TEXT("motbank"))
 	{
 		Root->SetStringField(TEXT("userVariablesPath"), P.MotionBank.UserVariables);
 		Root->SetStringField(TEXT("jointMapPath"), P.MotionBank.JointMap);
+		Root->SetStringField(TEXT("rawUserVariablesPath"), P.MotionBank.RawUserVariables);
+		Root->SetStringField(TEXT("rawJointMapPath"), P.MotionBank.RawJointMap);
 		if (P.MotionUserVariables)
 		{
 			Root->SetObjectField(TEXT("userVariables"), P.MotionUserVariables);
@@ -34,6 +51,7 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 			auto Row = MakeShared<FJsonObject>();
 			Row->SetNumberField(TEXT("entryIndex"), I);
 			Row->SetStringField(TEXT("path"), Entry.Path);
+			Row->SetStringField(TEXT("rawPath"), Entry.RawPath);
 			// MOTBANK4 stores signed BankID and unsigned BankType in the first word.
 			// Keep exact words as hex; JSON numbers cannot preserve all uint64 values.
 			Row->SetNumberField(TEXT("bankId"), int32(uint32(Entry.Identity)));

@@ -646,6 +646,14 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 		if (!Slots[I])
 		{
 			++List.EmptySlotCount;
+			const uint64 Record = Ids + uint64(I) * 72;
+			FREMotionNullSlot Null;
+			Null.MotlistSource = Source;
+			Null.SlotIndex = I;
+			Null.MotionId = R.Read<uint32>(Record + 8, TEXT("null motion id"));
+			Null.SlotFlags = R.Read<uint16>(Record + 20, TEXT("null slot flags"));
+			Null.IdRecord.Append(Bytes.GetData() + Record, 72);
+			List.NullSlots.Add(MoveTemp(Null));
 			continue;
 		}
 		FString ClipError;

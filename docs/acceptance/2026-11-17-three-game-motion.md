@@ -130,3 +130,25 @@ MHW 实际任务 `7BDF95C743E696DC6C91C594DA616273` 完成 20 个去重动作、
 鬼武者 Reload 已从原日志独立确认：`F:/UEProject/G004/Saved/Logs/G004-backup-2026.11.17-09.29.05.log` 第 3007 行记录 `onimushawots-player-acceptance/real-import-manifest.json` 的排队调用；第 3999 行记录 09:03:36.922 UTC `RE2UE.MotionFSMReload.Real` Success，同日志第 2613 行确认 PID105096。它检查真实源 bank JSON 散列、角色/动作身份及动画图数据，补齐前文待确认的角色资产独立进程重载。
 
 PRAGMATA 演示关卡已由主任务在 PID104140 创建并保存为 `/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Player/L_PlayerDemo`。本子任务只读核对 `work/pragmata-player-acceptance/demo-manifest.json`：实际 BP 类为 `LOC_ch0000_emp/BP_LocomotionCharacter`，Player0 自动控制，地面碰撞为 QueryAndPhysics；该新关卡本身的独立进程重载与桌面键盘/PIE 仍待验证，不能用先前角色资产 Reload 代替。
+
+## 合法空容器与带标记的资源路径（R8）
+
+MHW 前 260 批实际 Validate 的失败审计发现 136 个 MOTLIST：39 个零槽，97 个所有动作指针为 null；另 17 个 MOTBANK 的 23 个实际存在引用列表均为空。它们是合法容器，不是曲线解码失败。旧 Validate 的 `NoAnimationClips` 把合法空来源与全部非空动作损坏合并拒绝，源资产入口也未覆盖纯空 MOTLIST。修复按结构结果区分：合法空来源仅生成 `ML_` 数据资产，继续显示无可播放动作的警告；所有引用缺失的 bank、非空动作全失败及结构损坏仍拒绝。
+
+空槽并非没有身份。独立读 `em0001_00.motlist.992` 确认 76 个 null 指针对应 76 条非零 ID 记录，首六个 motion ID 为 1..6。读取器新增逐空槽的源文件、bank 条目、slot、motion ID、flags 与完整 72 字节原 ID 记录，源 JSON 保存 `nullSlots` 和 `idRecordHex`。独立 Python 对上述 153 容器冻结了 7,720 个空槽身份，重复 bank 引用按条目保留，不当作可播放动画。
+
+第 18 个失败 bank 的两个原 UTF16 字符串以 `@GameDesign/` 开始。独立查询当前 32 个 Steam PAK：源 bank 的原字节与磁盘一致，两个带 `@` 的资源 hash 均不存在；去掉单个前导 `@` 的两个 `.motlist.992` 均在 base PAK 命中，解码字节与磁盘完全相同。REE-Lib `9fe1901968d6b2aff91c6ef34ac2a3b7af714cff` 的 `Workspace.PrependBasePath` 和 `FileListGenerator.CleanFilePath` 也移除单个前导 `@`，但注释没有解释原引擎标记语义。因此本实现只确认 MOTBANK 资源引用的查找规则，不宣称已还原该标记运行时含义：保留原大小写/标记字符串为 `rawPath`，查找使用无标记路径，再做原有安全校验；没有全局替换路径或在缺失时猜另一个文件。
+
+验收入口：`RE2UE.ThreeGameMotion.EmptySource` 覆盖零槽、全 null、零条目 bank、重复引用及带标记引用的五种源资产实导，并保持缺依赖/坏动作/路径越界拒绝；`EmptySourceReload` 要求不同 PID，逐字比较源 JSON；`EmptyCorpus` 用 `RE2UE_TEST_EMPTY_MOTION_ORACLE` 读取独立 153 容器/7,720 槽 oracle，并检查真实带标记 bank 的两依赖；`RE2UE.Pak.DependencyMotbank` 补查标记与普通引用指向同一提取文件。当前通过结果和实测范围见下文。旧资产需重导入才有空槽完整 ID 和原资源路径字段。
+
+Build11 后 11:13:02 UTC `EmptySource` 五种源资产实导和 `DependencyMotbank` 通过。`EmptyCorpus` 首轮失败来自独立 oracle 的路径构造：14 个语言变体（如 `.motlist.992.en`）只去掉了末段 `.en`，误把 `.992` 留在 logical；现改为按原 Validate 条目 key 分别保存 logical/platform/language，并对全部 153 条断言重建路径与原审计文件一致，没有换成无语言来源。新增 C++ 断言核对实际物理路径，Build12 复跑已通过。
+
+只读复审还确认真实 `plc_basemove_mir.motlist.992` 含 2 个可播放动作与 269 个 null 槽，纯空入口不足以保留这种混合源。已把非空 NullSlots 纳入源资产条件，并补真实混合来源的 Prepare、三输出（2 动画＋1 源数据）和 JSON 身份回归；另补“可读空列表＋缺失列表”的 bank 保留来源但继续显示 MissingSource 的检查。该增量已在 Build12 集中通过；此真实混合样本检查 Prepare、输出规划与 JSON，未在本测试额外创建两份 AnimSequence。
+
+Build12 后 11:33:19 UTC 原生测试共 8 项通过：`EmptyCorpus`、`EmptySource`、`MotlistBoundaries`、`MotlistEmptyActionsAndBoneAliases`、`Motbank.Reader`、`Motbank.Prepare` 及 DD2 `Animation.TaskImport.Motlist/Motbank`。其中 7 项无警告，MOTLIST TaskImport 只有两条 UE HTTP 连通性探测超时（`generate_204`），动作导入/补建/映射断言无错误。计数固定的 DD2 comlu 原文件是 2 槽/0 null，原两动画输出断言没有为通过测试放宽。
+
+验收层次分别为：153 个真实 MHW 空容器及 7,720 空槽（含 14 个语言变体）的 Prepare＋逐槽独立字节对照；1 个真实混合列表的 2 动画＋269 空槽＋ML 输出规划/源 JSON；1 个真实带 `@` bank 的两依赖解析；5 个合成但结构有效的空/重复/标记来源通过完整资产生成和保存。11:36:24.422 UTC 新 RHI Editor PID106696 相对原 PID109664 运行 `EmptySourceReload` 通过，对五个保存资产的完整源 JSON 逐字核对。这里没有把 153 份真实 Prepare 说成 153 份实导，也没有把新增通用空槽逻辑自动说成鬼武者/PRAGMATA 同类真实源实导通过。
+
+本轮深化 B04/B07/B08，标准同步提升为 R8；主角动作语义、材质、原游戏运行规则和其它能力要求均保持原有边界。证据汇总见[空来源与路径标记证据](evidence/2026-11-17-motion-empty-and-marker.json)。新增代码复查未引入猜测路径备用查找、目标骨架补源或占位动画；来源边界校验、坏非空动作和全缺依赖拒绝均由针对测试覆盖。
+
+R8 的可复用知识已同步到仓库外本机 `onboard-re2ue-game/references/animation.md`：混合动作/null 源数据、语言变体 oracle 和有证据的资源标记查找。个人 skill 不包含在仓库提交中。

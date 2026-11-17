@@ -348,6 +348,11 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				Action.BankEntryIndex = I;
 				Out.Motions.ExternalActions.Add(MoveTemp(Action));
 			}
+			for (auto& Null : List.NullSlots)
+			{
+				Null.BankEntryIndex = I;
+				Out.Motions.NullSlots.Add(MoveTemp(Null));
+			}
 			Out.Motions.SlotCount += List.SlotCount;
 			Out.Motions.EmptySlotCount += List.EmptySlotCount;
 			for (auto& Diagnostic : List.Diagnostics)
@@ -433,7 +438,11 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			    NSLOCTEXT("RE2UE", "ReviewUnsupportedMotion", "Review the unsupported motion. Other supported motions can still be imported.").ToString(),
 			    false);
 		}
-		if (Out.Motions.Clips.IsEmpty() && Out.Motions.Trees.IsEmpty() && Out.Motions.UnboundActions.IsEmpty() && Out.Motions.EmptyActions.IsEmpty() && Out.Motions.ExternalActions.IsEmpty())
+		// Empty but structurally valid containers retain source identities, not placeholder clips.
+		// A bank whose every dependency failed is not an empty readable container.
+		const bool bEmptyContainer = Out.Motions.SlotCount == Out.Motions.EmptySlotCount && Out.Motions.Diagnostics.IsEmpty() &&
+		    (Entry.Type == TEXT("motlist") || Out.MotionBank.Entries.IsEmpty() || !Out.MotionBankSources.IsEmpty());
+		if (!bEmptyContainer && Out.Motions.Clips.IsEmpty() && Out.Motions.Trees.IsEmpty() && Out.Motions.UnboundActions.IsEmpty() && Out.Motions.EmptyActions.IsEmpty() && Out.Motions.ExternalActions.IsEmpty())
 		{
 			Block(TEXT("NoAnimationClips"), Out.Source, NSLOCTEXT("RE2UE", "NoSupportedAnimationClips", "This motion list contains no supported skeletal animation clips to import.").ToString());
 			return Out;
