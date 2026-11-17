@@ -1,0 +1,86 @@
+{
+  "runs": [
+    {
+      "game": "MHW",
+      "result_file": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/chain-all/runtime-postprocess.json",
+      "sha256": "1dbe124289a38a357fc593a234ad95a443d4edf21c52b2cab26687b43e1c4343",
+      "metrics": {
+        "mesh": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/ChainMesh/SK_ch04_000_0050.SK_ch04_000_0050",
+        "blueprint": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Chain/ABP_ch04_000_0050.ABP_ch04_000_0050",
+        "physics": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Chain/PA_ch04_000_0050.PA_ch04_000_0050",
+        "simulation_steps": 120,
+        "fixed_delta_seconds": 0.01666666753590107,
+        "simulated_bones": 20,
+        "max_simulated_translation_cm": 18.46626658051384,
+        "max_simulated_rotation_rad": 3.1332020998917933,
+        "max_control_translation_cm": 0,
+        "max_control_rotation_rad": 2.9802322387695312e-08,
+        "stability_acceptance_limit_cm": 1,
+        "kinematic_anchors": 6,
+        "max_anchor_drift_cm": 0,
+        "max_segment_length_error_cm": 0.021002632031095203
+      }
+    },
+    {
+      "game": "OnimushaWOTS",
+      "result_file": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/chain-OnimushaWOTS/runtime-postprocess.json",
+      "sha256": "a1c082628217b23aca646b7b7f1634c108e6599863044c628da827a0beb6bf16",
+      "metrics": {
+        "mesh": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/ChainMesh/SK_ch115_00_05.SK_ch115_00_05",
+        "blueprint": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Chain/ABP_ch115_00_05.ABP_ch115_00_05",
+        "physics": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Chain/PA_ch115_00_05.PA_ch115_00_05",
+        "simulation_steps": 120,
+        "fixed_delta_seconds": 0.01666666753590107,
+        "simulated_bones": 14,
+        "stimulus": "Both components: 5 cm radius XY circle during frames 0-60, then stationary through frame 120",
+        "measurement_space": "Component space; common actor motion is excluded from movement/control/anchor metrics",
+        "gravity_enabled_simulated_bodies": 0,
+        "source_gravity_metadata": "X=0.000 Y=0.000 Z=0.000",
+        "blueprint_overrides_gravity": true,
+        "blueprint_gravity_cm_s2": "X=0.000 Y=0.000 Z=0.000",
+        "max_simulated_translation_cm": 44.68905624022084,
+        "max_simulated_rotation_rad": 3.1319578308406393,
+        "max_control_translation_cm": 0,
+        "max_control_rotation_rad": 4.2146848510894035e-08,
+        "stability_acceptance_limit_cm": 1,
+        "kinematic_anchors": 2,
+        "max_anchor_drift_cm": 0,
+        "max_segment_length_error_cm": 0.04230936374530714
+      }
+    },
+    {
+      "game": "PRAGMATA",
+      "result_file": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/chain-PRAGMATA/runtime-postprocess.json",
+      "sha256": "f7c91043e46931c401d945935f35cb89d4a771594027451121b4a200c5e85432",
+      "metrics": {
+        "mesh": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/ChainMesh/SK_ch0900_00.SK_ch0900_00",
+        "blueprint": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Chain/ABP_ch0900_00.ABP_ch0900_00",
+        "physics": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Chain/PA_ch0900_00.PA_ch0900_00",
+        "simulation_steps": 120,
+        "fixed_delta_seconds": 0.01666666753590107,
+        "simulated_bones": 7,
+        "max_simulated_translation_cm": 1.443623201509136,
+        "max_simulated_rotation_rad": 0.062018400428243595,
+        "max_control_translation_cm": 0,
+        "max_control_rotation_rad": 2.9802322387695312e-08,
+        "stability_acceptance_limit_cm": 1,
+        "kinematic_anchors": 4,
+        "max_anchor_drift_cm": 0,
+        "max_segment_length_error_cm": 1.9015082321161003e-05
+      }
+    }
+  ],
+  "independent_reload_verified": [
+    "MHW",
+    "OnimushaWOTS",
+    "PRAGMATA"
+  ],
+  "limitations": "Native Chaos approximation; no original-game equivalence claim. Oni uses explicitly recorded common component motion because source gravity is zero.",
+  "independent_reload_evidence": {
+    "report": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/chain-all/real-reload.json",
+    "sha256": "7d94ad59c001e5c40ed570e38ca6d7076ed0260c21c83d36c9ec8c172dfcb873",
+    "reloaded_fixtures": 3,
+    "manifest": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\chain-all\\real-import-manifest.json",
+    "utc": "2026-11-17 06:28 (parent execution record)"
+  }
+}

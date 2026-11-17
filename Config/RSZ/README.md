@@ -15,3 +15,14 @@ Regenerate with `scripts/build_scene_schema.py DUMP_JSON EXTRACTED_ROOT Config/R
 The initial ch00 samples contain 6,640 and 2,798 action-section instances respectively, plus separate selector/condition sections. The original 766-type subset passed native Reader/Dependency tests and parsed 25/280 files in the first native survey. The expanded subset now passes independent sequential decoding, section-end padding and all reference checks on 265/280 files. The expanded native Reader, InlineStruct and Survey tests passed in test-core-4: 265 readable files, 15 rejected CRC mismatches, and no other structural failures. The tests also cover the inline `(uint32,string)` tuple, static-action binding and raw-UVAR preservation. Unknown type/CRC pairs and unknown inline struct layouts are rejected. The old alphaZomega DD2 dump must not be used as an automatic fallback.
 
 The format, sample SHA256 values and declared limitations are in [MOTFSM format evidence](../../docs/acceptance/2026-11-13-motfsm-format.md). The table provides serialized data, not game action implementations or evaluated UVAR logic. A schema update requires repeating CRC, section-end and reference validation on the declared sample set before widening support.
+## 三游戏 SCN21 精确布局（2026-11-17）
+
+`AdditionalScenes.json` 增加本轮荒野、PRAGMATA、鬼武者实际场景中出现的 3,192 个精确 `(type, CRC)` 布局。读者不按路径或 `.scn.21` 后缀猜游戏，同一个 type 的不同 CRC 可以有不同字段表；未知组合仍拒绝。DD2 既有表保留，新增表不覆盖其组合。
+
+来源为 REasy 的对应当前或历史 dump，完整 commit URL、SHA-256、每个布局的来源见 `AdditionalScenes.sources.json`。沿用本目录 REasy MIT 许可证。不能用当前最新 dump 替换旧 CRC：荒野本集合同时保留了 2025 年多个版本的类。
+
+- 鬼武者与荒野这批灯光布局缺少 DD2 第 23 项 `NotBeautyIntensityScale`。从 `Unit`/`Direction` 起字段向前移动一项，表中明确记录 `lightFieldOffset=-1`；荒野局部光还缺少 `InfluenceRadiusTail`，从 `UseCustomAttenuation` 起再向前移动一项，记录 `lightAttenuationOffset=-1`。PRAGMATA 的对应字段位置与 DD2 相同。灯光本身仍使用现有 UE 近似。
+- 荒野 `app.FoliageSetting` CRC `95afa203` 第 28 项 `_MaterialValues` 是内嵌 `app.FoliageBAB.VALUE` 数组。dump 原来的 `size=1` 是未展开结构占位。其精确子类型 CRC `ad0cf490` 的固定字段占 39 字节、对齐 4 字节；生成器从子字段重新计算，不扫描字符串或猜下一个实例位置。
+- DD2 与新 dump 的 `via.physics.SphereShape` 同一 CRC 使用不同的固定字段分组，但总存储相同；保留 DD2 已验证的字段表，没有替换已有支持。
+
+使用 `scripts/build_additional_scene_schema.py --sources Config/RSZ/AdditionalScenes.sources.json --dump-directory DUMPS --base-schema Config/RSZ/DD2Scene.json --profile GAME_SCENE_PROFILE.json [--profile ...] --output Config/RSZ/AdditionalScenes.json` 可重建。输入 profile 是实际 SCN 实例头得到的 type → CRC 列表；输入 dump 必须匹配已记录哈希。生成后用 `scripts/survey_scene_profiles.py` 和原生 Reader 测试复查同一集合。独立读取、原生读取、真实导入与重载分别见[本轮报告](../../docs/acceptance/2026-11-17-three-game-scene-chain.md)。

@@ -36,7 +36,8 @@ namespace
 {
 FString ChainAcceptanceDirectory()
 {
-    return IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Saved/Acceptance/chain-2026-11-12");
+    const FString Directory = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_CHAIN_ACCEPTANCE_DIRECTORY"));
+    return Directory.IsEmpty() ? IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Saved/Acceptance/chain-2026-11-12") : Directory;
 }
 
 bool SaveChainReport(const FString& Name, const TSharedRef<FJsonObject>& Object)
@@ -205,6 +206,32 @@ bool FREChainRealImportTest::RunTest(const FString&)
     Report->SetStringField(TEXT("target_folder"), Folder);
     Report->SetArrayField(TEXT("fixtures"), Fixtures);
     TestTrue(TEXT("Save real chain import manifest"), SaveChainReport(TEXT("real-import-manifest.json"), Report));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREChainCaptureFixtureTest, "RE2UE.Chain.CaptureFixture",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREChainCaptureFixtureTest::RunTest(const FString&)
+{
+    FString Json;
+    TSharedPtr<FJsonObject> Manifest;
+    if (!TestTrue(TEXT("Chain fixture paths are configured"), FFileHelper::LoadFileToString(Json, *(ChainAcceptanceDirectory() / TEXT("real-import-manifest.json")))) ||
+        !TestTrue(TEXT("Parse chain fixture paths"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Manifest))) return false;
+    for (const auto& Value : Manifest->GetArrayField(TEXT("fixtures")))
+    {
+        const auto Fixture = Value->AsObject();
+        auto* Mesh = LoadObject<USkeletalMesh>(nullptr, *Fixture->GetStringField(TEXT("mesh")));
+        if (!TestNotNull(TEXT("Actual target mesh exists"), Mesh)) return false;
+        auto* Physics = LoadObject<UPhysicsAsset>(nullptr, *Fixture->GetStringField(TEXT("physics")));
+        auto* Blueprint = LoadObject<UAnimBlueprint>(nullptr, *Fixture->GetStringField(TEXT("blueprint")));
+        if (!CheckNativeChain(*this, Mesh, Physics, Blueprint)) return false;
+        // These native arrays are not Python-reflected in UE 5.8. Capture the
+        // successfully imported state here, then compare it after a fresh reload.
+        Fixture->SetNumberField(TEXT("bodies"), Physics->SkeletalBodySetups.Num());
+        Fixture->SetNumberField(TEXT("constraints"), Physics->ConstraintSetup.Num());
+        AddInfo(FString::Printf(TEXT("Captured native chain: %s, %d bodies, %d constraints"), *Physics->GetPathName(), Physics->SkeletalBodySetups.Num(), Physics->ConstraintSetup.Num()));
+    }
+    TestTrue(TEXT("Save native chain counts for reload comparison"), SaveChainReport(TEXT("real-import-manifest.json"), Manifest.ToSharedRef()));
     return true;
 }
 
@@ -466,8 +493,14 @@ bool FREChainRuntimeTest::RunTest(const FString&)
     auto* Mesh = LoadObject<USkeletalMesh>(nullptr, *Fixture->GetStringField(TEXT("mesh")));
     auto* Blueprint = LoadObject<UAnimBlueprint>(nullptr, *Fixture->GetStringField(TEXT("blueprint")));
     auto* Physics = LoadObject<UPhysicsAsset>(nullptr, *Fixture->GetStringField(TEXT("physics")));
-    if (!TestNotNull(TEXT("Load actual ch54 skeletal mesh"), Mesh) ||
+    if (!TestNotNull(TEXT("Load actual source skeletal mesh"), Mesh) ||
         !CheckNativeChain(*this, Mesh, Physics, Blueprint)) return false;
+    bool bTranslateComponent = false;
+    Fixture->TryGetBoolField(TEXT("translate_component"), bTranslateComponent);
+    TArray<UAnimGraphNode_RigidBody*> RigidNodes;
+    FBlueprintEditorUtils::GetAllNodesOfClass(Blueprint, RigidNodes);
+    if (bTranslateComponent && !TestTrue(TEXT("Moving-component fixture uses the imported world-space simulation"),
+        RigidNodes[0]->Node.SimulationSpace == ESimulationSpace::WorldSpace)) return false;
     FAssetCompilingManager::Get().FinishAllCompilation();
     UPhysicsAsset* OriginalPhysics = Mesh->GetPhysicsAsset();
     const auto OriginalPostProcess = Mesh->GetPostProcessAnimBlueprint();
@@ -499,10 +532,15 @@ bool FREChainRuntimeTest::RunTest(const FString&)
     TestNull(TEXT("Control component has no simulation graph"), Control->GetPostProcessInstance());
     TArray<FTransform> FirstPose, ControlFirstPose;
     TSet<int32> SimulatedBones, AnchorBones;
+    int32 GravityEnabledBodies = 0;
     for (const USkeletalBodySetup* Body : Physics->SkeletalBodySetups)
     {
         const int32 Bone = Mesh->GetRefSkeleton().FindBoneIndex(Body->BoneName);
-        if (Body->PhysicsType == PhysType_Simulated) SimulatedBones.Add(Bone);
+        if (Body->PhysicsType == PhysType_Simulated)
+        {
+            SimulatedBones.Add(Bone);
+            GravityEnabledBodies += Body->DefaultInstance.bEnableGravity ? 1 : 0;
+        }
         else AnchorBones.Add(Bone);
     }
     if (!TestFalse(TEXT("Real fixture has native simulated bones"), SimulatedBones.IsEmpty())) return false;
@@ -524,6 +562,17 @@ bool FREChainRuntimeTest::RunTest(const FString&)
     constexpr float DeltaSeconds = 1.f / 60.f;
     for (int32 Frame = 0; Frame <= FrameCount; ++Frame)
     {
+        // A zero-gravity source can remain at rest indefinitely. Apply an explicit
+        // fixture motion to both actors, without changing source gravity or the ABP.
+        // One 5 cm radius XY circle over the first second, then one second at rest.
+        FVector ComponentTranslation = FVector::ZeroVector;
+        if (bTranslateComponent && Frame <= 60)
+        {
+            const double Phase = 2.0 * PI * double(Frame) / 60.0;
+            ComponentTranslation = FVector(5.0 * FMath::Sin(Phase), 5.0 * (1.0 - FMath::Cos(Phase)), 0.0);
+        }
+        SimulatedActor->SetActorLocation(ComponentTranslation, false, nullptr, ETeleportType::None);
+        ControlActor->SetActorLocation(ComponentTranslation, false, nullptr, ETeleportType::None);
         for (USkeletalMeshComponent* Component : {Simulated, Control})
         {
             Component->TickAnimation(Frame == 0 ? 0.f : DeltaSeconds, false);
@@ -568,6 +617,7 @@ bool FREChainRuntimeTest::RunTest(const FString&)
             auto Sample = MakeShared<FJsonObject>();
             Sample->SetNumberField(TEXT("frame"), Frame);
             Sample->SetNumberField(TEXT("seconds"), Frame * DeltaSeconds);
+            Sample->SetStringField(TEXT("component_world_translation_cm"), ComponentTranslation.ToString());
             TArray<TSharedPtr<FJsonValue>> Bones;
             for (int32 Bone = 0; Bone < Pose.Num(); ++Bone)
             {
@@ -599,6 +649,12 @@ bool FREChainRuntimeTest::RunTest(const FString&)
     Report->SetNumberField(TEXT("simulation_steps"), FrameCount);
     Report->SetNumberField(TEXT("fixed_delta_seconds"), DeltaSeconds);
     Report->SetNumberField(TEXT("simulated_bones"), SimulatedBones.Num());
+    Report->SetStringField(TEXT("stimulus"), bTranslateComponent ? TEXT("Both components: 5 cm radius XY circle during frames 0-60, then stationary through frame 120") : TEXT("Stationary reference pose"));
+    Report->SetStringField(TEXT("measurement_space"), TEXT("Component space; common actor motion is excluded from movement/control/anchor metrics"));
+    Report->SetNumberField(TEXT("gravity_enabled_simulated_bodies"), GravityEnabledBodies);
+    Report->SetStringField(TEXT("source_gravity_metadata"), Physics->GetOutermost()->GetMetaData().GetValue(Physics, TEXT("RE2UE.Chain.Gravity")));
+    Report->SetBoolField(TEXT("blueprint_overrides_gravity"), RigidNodes[0]->Node.bOverrideWorldGravity);
+    Report->SetStringField(TEXT("blueprint_gravity_cm_s2"), RigidNodes[0]->Node.OverrideWorldGravity.ToString());
     Report->SetNumberField(TEXT("max_simulated_translation_cm"), MaxSimulatedTranslation);
     Report->SetNumberField(TEXT("max_simulated_rotation_rad"), MaxSimulatedRotation);
     Report->SetNumberField(TEXT("max_control_translation_cm"), MaxControlTranslation);

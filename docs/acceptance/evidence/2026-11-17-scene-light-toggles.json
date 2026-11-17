@@ -1,0 +1,838 @@
+{
+  "runs": [
+    {
+      "game": "PRAGMATA",
+      "kind": "Point",
+      "probe": {
+        "pid": 104388,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Scenes/small/L_st40_300_light_probes",
+        "native_light": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Scenes/small/L_st40_300_light_probes.L_st40_300_light_probes:PersistentLevel.RE_Node_0.Light_0",
+        "native_class": "PointLightComponent",
+        "intensity": 800.0,
+        "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+        "light_world_location": [
+          -9550.045013427734,
+          -39734.576416015625,
+          16781.463623046875
+        ],
+        "receiver_location": [
+          -9550.045013427734,
+          -39634.576416015625,
+          16781.463623046875
+        ],
+        "units": "<LightUnits.LUMENS: 2>",
+        "attenuation_radius_cm": 1000.0
+      },
+      "images": {
+        "on.png": {
+          "path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/lights-PRAG-point/on.png",
+          "sha256": "407807f3002265d56cb2023f8478811aac2d97dfa3170bb202f03de5017efa1c"
+        },
+        "off.png": {
+          "path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/lights-PRAG-point/off.png",
+          "sha256": "84967d9e6d610f5bae6cf8232aabe9e5b7b5662af8482dba5f44d2218c92273f"
+        }
+      },
+      "width": 512,
+      "height": 512,
+      "on_rgb_mean": 40.098008473714195,
+      "off_rgb_mean": 0.09453582763671875,
+      "maximum_channel_difference": 255,
+      "pixels_with_channel_difference_over_2": 43689,
+      "visual_review": "On: clearly lit white sphere. Off: black apart from near-zero background. This is an isolated native imported light contribution test, not a full scene/game visual match."
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Point",
+      "probe": {
+        "pid": 102172,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/small/L_sub_00",
+        "native_light": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/small/L_sub_00.L_sub_00:PersistentLevel.RE_Node_4.Light_0",
+        "native_class": "PointLightComponent",
+        "intensity": 7.0,
+        "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+        "light_world_location": [
+          -20247.438868503494,
+          -13570.44743808875,
+          11175.052031874657
+        ],
+        "receiver_location": [
+          -20249.382913149653,
+          -13530.494707388412,
+          11175.052031874657
+        ],
+        "requested_camera_location": [
+          -20248.11928412965,
+          -13556.463982343632,
+          11181.052031874657
+        ],
+        "actual_camera_location": [
+          -20248.11928412965,
+          -13556.463982343632,
+          11181.052031874657
+        ],
+        "actual_receiver_location": [
+          -20249.382913149653,
+          -13530.494707388412,
+          11175.052031874657
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "attenuation_radius_cm": 200.0
+      },
+      "images": {
+        "on.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-OnimushaWOTS-Point\\on.png",
+          "sha256": "0d53494c57b917fd124f8004e8951e738b724155e1c67d14792b11482110821d"
+        },
+        "off.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-OnimushaWOTS-Point\\off.png",
+          "sha256": "ea44bada435d72873d5d5f4b0bec87204dd1ca382972e04a259aaaa6c5cee466"
+        }
+      },
+      "width": 512,
+      "height": 512,
+      "on_rgb_mean": 32.994642893473305,
+      "off_rgb_mean": 0.09453582763671875,
+      "maximum_channel_difference": 255,
+      "pixels_with_channel_difference_over_2": 43612,
+      "visual_review": "On: clearly lit warm yellow sphere. Off: nearly black. Reviewed both images; isolated imported native light contribution only."
+    },
+    {
+      "game": "MHW",
+      "kind": "Point",
+      "probe": {
+        "pid": 102172,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/L_drawgrid_00_64_p00_n01_p00",
+        "native_light": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/L_drawgrid_00_64_p00_n01_p00.L_drawgrid_00_64_p00_n01_p00:PersistentLevel.RE_Node_210.Light_0",
+        "native_class": "PointLightComponent",
+        "intensity": 2500.0,
+        "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+        "light_world_location": [
+          -2426.1640548706055,
+          -7685.054779052734,
+          -1853.81281375885
+        ],
+        "receiver_location": [
+          -2489.3128295665333,
+          -7762.593364636964,
+          -1853.81281375885
+        ],
+        "requested_camera_location": [
+          -2448.2661260141804,
+          -7712.193284007214,
+          -1838.81281375885
+        ],
+        "actual_camera_location": [
+          -2448.2661260141804,
+          -7712.193284007214,
+          -1838.81281375885
+        ],
+        "actual_receiver_location": [
+          -2489.3128295665333,
+          -7762.593364636964,
+          -1853.81281375885
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "attenuation_radius_cm": 500.0
+      },
+      "images": {
+        "on.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-MHW-Point\\on.png",
+          "sha256": "1785bbd49fae78594085360519a87d56ec95f4569248df821f5f46fcbf5a884b"
+        },
+        "off.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-MHW-Point\\off.png",
+          "sha256": "f4baf4827205d4c9d02d4335504f0046b0b4af17017f16ebc761c3861975860d"
+        }
+      },
+      "width": 512,
+      "height": 512,
+      "on_rgb_mean": 41.86104965209961,
+      "off_rgb_mean": 0.09453582763671875,
+      "maximum_channel_difference": 255,
+      "pixels_with_channel_difference_over_2": 43671,
+      "visual_review": "On: bright white sphere, center clipped under unchanged source intensity. Off: nearly black. Proves light contribution, not radiometric fidelity."
+    },
+    {
+      "game": "MHW",
+      "kind": "Spot",
+      "probe": {
+        "pid": 102172,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/Lights/Spot/L_st103_a22_slot_00_light",
+        "native_light": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/Lights/Spot/L_st103_a22_slot_00_light.L_st103_a22_slot_00_light:PersistentLevel.RE_Node_0.Light_0",
+        "native_class": "SpotLightComponent",
+        "intensity": 25000.0,
+        "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+        "light_world_location": [
+          -97225.14038085938,
+          14871.820068359375,
+          -16651.19171142578
+        ],
+        "receiver_location": [
+          -97225.14038085938,
+          14871.820068359375,
+          -16551.19171142578
+        ],
+        "requested_camera_location": [
+          -97225.14038085938,
+          14871.820068359375,
+          -16601.19171142578
+        ],
+        "actual_camera_location": [
+          -97225.14038085938,
+          14871.820068359375,
+          -16601.19171142578
+        ],
+        "actual_receiver_location": [
+          -97225.14038085938,
+          14871.820068359375,
+          -16551.19171142578
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "attenuation_radius_cm": 5000.0
+      },
+      "images": {
+        "on.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-MHW-Spot\\on.png",
+          "sha256": "ff04fd44cf248b52e7435e2b5c4105259cf10030e64a00d8627dd59cceafe78b"
+        },
+        "off.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-MHW-Spot\\off.png",
+          "sha256": "cb85e02d772eea8be8c8116920ae945cc1b7d1fd947673c92b261204017a8abe"
+        }
+      },
+      "width": 512,
+      "height": 512,
+      "on_rgb_mean": 77.12425231933594,
+      "off_rgb_mean": 0.09453582763671875,
+      "maximum_channel_difference": 255,
+      "pixels_with_channel_difference_over_2": 80132,
+      "visual_review": "On: bright white sphere, center clipped under unchanged source intensity. Off: nearly black. Proves light contribution, not cone shape or radiometric fidelity.",
+      "source_type_check": {
+        "source": "F:/Reverse/REEngine/MHW/natives/stm/art/light/light_assets/scene/lightresource_env/st103/st103_a22_slot_00_light.scn.21",
+        "source_sha256": "4e97688196a67832d1e78b6e8abd0dbce6d87dd876ab6b93918542dd17697188",
+        "type": "Spot",
+        "matched": {
+          "type": "Spot",
+          "owner": 0,
+          "actor": "RE_Node_0",
+          "enabled": true,
+          "intensity": 25000.0,
+          "color": [
+            0.6920710802078247,
+            0.8377929329872131,
+            1.0
+          ],
+          "effective_visible": true,
+          "component": "Light_0"
+        }
+      }
+    },
+    {
+      "game": "MHW",
+      "kind": "Directional",
+      "probe": {
+        "pid": 102172,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/Lights/Directional/L_evc0130_light",
+        "native_light": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/Lights/Directional/L_evc0130_light.L_evc0130_light:PersistentLevel.RE_Node_5.Light_0",
+        "native_class": "DirectionalLightComponent",
+        "intensity": 10000.0,
+        "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+        "light_world_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "receiver_location": [
+          0.6093805844046007,
+          -33.03792635542546,
+          67.32847894789273
+        ],
+        "requested_camera_location": [
+          0.21328320454161026,
+          -11.563274224398914,
+          34.81496763176246
+        ],
+        "actual_camera_location": [
+          0.2132832045416535,
+          -11.563274224398924,
+          34.81496763176244
+        ],
+        "actual_receiver_location": [
+          0.6093805844045619,
+          -33.0379263554255,
+          67.32847894789273
+        ]
+      },
+      "images": {
+        "on.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-MHW-Directional\\on.png",
+          "sha256": "f11e6dfeb7b5c3b595d91c9d1b6da770e47a3e7bf40cafe0935206e5ba02b305"
+        },
+        "off.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-MHW-Directional\\off.png",
+          "sha256": "7b376052b75b46ae0a9c8107f13ec6f8ad553f3b1d651d7e249a9b2b528577c5"
+        }
+      },
+      "width": 512,
+      "height": 512,
+      "on_rgb_mean": 71.13568369547527,
+      "off_rgb_mean": 0.09453582763671875,
+      "maximum_channel_difference": 255,
+      "pixels_with_channel_difference_over_2": 73935,
+      "visual_review": "Bright white sphere on, nearly black off; clipped center at unchanged source intensity.",
+      "source_type_check": {
+        "source": "F:/Reverse/REEngine/MHW/natives/stm/gamedesign/event/evc/evc0130/evc0130_light.scn.21",
+        "source_sha256": "29f155772e9409fdf2c192fd809d1ac596976581eb48c1196b2e6f1593a51132",
+        "type": "Directional",
+        "matched": {
+          "type": "Directional",
+          "owner": 20,
+          "actor": "RE_Node_5",
+          "enabled": true,
+          "intensity": 10000.0,
+          "color": [
+            0.2632734179496765,
+            0.4818146526813507,
+            1.0
+          ],
+          "effective_visible": true,
+          "component": "Light_0"
+        }
+      }
+    },
+    {
+      "game": "MHW",
+      "kind": "ProjectionSpot",
+      "probe": {
+        "pid": 102172,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/Lights/ProjectionSpot/L_light",
+        "native_light": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/Lights/ProjectionSpot/L_light.L_light:PersistentLevel.RE_Node_30.Light_0",
+        "native_class": "SpotLightComponent",
+        "intensity": 1000000.0,
+        "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+        "light_world_location": [
+          -134.0464949607849,
+          -1602.2699356079102,
+          94.31896209716797
+        ],
+        "receiver_location": [
+          -134.04649496078488,
+          -1502.2699356079102,
+          94.31896209716797
+        ],
+        "requested_camera_location": [
+          -134.0464949607849,
+          -1567.2699356079102,
+          109.31896209716797
+        ],
+        "actual_camera_location": [
+          -134.0464949607849,
+          -1567.2699356079102,
+          109.31896209716797
+        ],
+        "actual_receiver_location": [
+          -134.0464949607849,
+          -1502.2699356079102,
+          94.31896209716797
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "attenuation_radius_cm": 1500.0
+      },
+      "images": {
+        "on.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-MHW-ProjectionSpot\\on.png",
+          "sha256": "9eb56855613cd7a090420916a65cbea7351b9be5e624a44ed18d3bf6d11a685a"
+        },
+        "off.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-MHW-ProjectionSpot\\off.png",
+          "sha256": "c671e608940e0d8766f38e7da18542dfabf3c55d4e84b5f32a4e466b8e2f00b4"
+        }
+      },
+      "width": 512,
+      "height": 512,
+      "on_rgb_mean": 41.97758356730143,
+      "off_rgb_mean": 0.09453582763671875,
+      "maximum_channel_difference": 255,
+      "pixels_with_channel_difference_over_2": 43753,
+      "visual_review": "Bright white sphere on, nearly black off; proves native spotlight approximation contributes, not source projection texture recreation.",
+      "source_type_check": {
+        "source": "F:/Reverse/REEngine/MHW/natives/stm/gamedesign/stage/st509/light/light.scn.21",
+        "source_sha256": "4206955a5c401da01f65a1e408dcf413d9bf649693b681758e5f1a4b42e9a77a",
+        "type": "ProjectionSpot",
+        "matched": {
+          "type": "ProjectionSpot",
+          "owner": 148,
+          "actor": "RE_Node_30",
+          "enabled": true,
+          "intensity": 1000000.0,
+          "color": [
+            0.02500000037252903,
+            0.0455833300948143,
+            0.05000000074505806
+          ],
+          "effective_visible": true,
+          "component": "Light_0"
+        }
+      }
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Spot",
+      "probe": {
+        "pid": 102172,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/Lights/Spot/L_stage204_group004_term007_light",
+        "native_light": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/Lights/Spot/L_stage204_group004_term007_light.L_stage204_group004_term007_light:PersistentLevel.RE_Node_2.Light_0",
+        "native_class": "SpotLightComponent",
+        "intensity": 150.0,
+        "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+        "light_world_location": [
+          -183.47668647766113,
+          31209.182739257812,
+          -7134.485626220703
+        ],
+        "receiver_location": [
+          -183.476671409406,
+          31109.39019306085,
+          -7128.047635577104
+        ],
+        "requested_camera_location": [
+          -183.47668120377182,
+          31174.25534808888,
+          -7117.232329495443
+        ],
+        "actual_camera_location": [
+          -183.47668120377182,
+          31174.25534808888,
+          -7117.232329495443
+        ],
+        "actual_receiver_location": [
+          -183.47667140940598,
+          31109.39019306085,
+          -7128.047635577104
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "attenuation_radius_cm": 1500.0
+      },
+      "images": {
+        "on.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-OnimushaWOTS-Spot\\on.png",
+          "sha256": "ecc6cf1f37bc2b5a8dfb31480643c0ef7e03fdf847f53987bd929cb1db57088e"
+        },
+        "off.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-OnimushaWOTS-Spot\\off.png",
+          "sha256": "4ba72c59294943871d9a0dfbc2045de21e1d5a0a85a0db154c9d2d4d0078ed72"
+        }
+      },
+      "width": 512,
+      "height": 512,
+      "on_rgb_mean": 42.21381632486979,
+      "off_rgb_mean": 0.09453582763671875,
+      "maximum_channel_difference": 255,
+      "pixels_with_channel_difference_over_2": 45025,
+      "visual_review": "Pale pink lit sphere on, nearly black off.",
+      "source_type_check": {
+        "source": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/environment/stage/stage204/light/stage204_group004_term007_light/stage204_group004_term007_light.scn.21",
+        "source_sha256": "b32d10fa38028ee3d19775c4120dd2faeafc7b79cd418b93a2be17ad732694d0",
+        "type": "Spot",
+        "matched": {
+          "type": "Spot",
+          "owner": 8,
+          "actor": "RE_Node_2",
+          "enabled": true,
+          "intensity": 150.0,
+          "color": [
+            1.0,
+            0.4757746458053589,
+            0.4827073812484741
+          ],
+          "effective_visible": true,
+          "component": "Light_0"
+        }
+      }
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Directional",
+      "probe": {
+        "pid": 102172,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/Lights/Directional/L_commonsky",
+        "native_light": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/Lights/Directional/L_commonsky.L_commonsky:PersistentLevel.RE_Node_0.Light_0",
+        "native_class": "DirectionalLightComponent",
+        "intensity": 100000.0,
+        "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+        "light_world_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "receiver_location": [
+          -35.90535698187319,
+          -18.2945696113213,
+          -63.25436002949337
+        ],
+        "requested_camera_location": [
+          -12.56687494365562,
+          -6.403099363962456,
+          -10.88902601032268
+        ],
+        "actual_camera_location": [
+          -12.566874943655648,
+          -6.403099363962497,
+          -10.88902601032268
+        ],
+        "actual_receiver_location": [
+          -35.90535698187318,
+          -18.29456961132132,
+          -63.25436002949337
+        ]
+      },
+      "images": {
+        "on.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-OnimushaWOTS-Directional\\on.png",
+          "sha256": "b6bb61ba1da0e838f33f046ced873c5de18269642f1798172c206503197f3211"
+        },
+        "off.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-OnimushaWOTS-Directional\\off.png",
+          "sha256": "cb85e02d772eea8be8c8116920ae945cc1b7d1fd947673c92b261204017a8abe"
+        }
+      },
+      "width": 512,
+      "height": 512,
+      "on_rgb_mean": 30.503028869628906,
+      "off_rgb_mean": 0.09453582763671875,
+      "maximum_channel_difference": 255,
+      "pixels_with_channel_difference_over_2": 31849,
+      "visual_review": "Bright white sphere on, nearly black off; clipped center at unchanged source intensity.",
+      "source_type_check": {
+        "source": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/light/lightcontroller/scene/subscene/commonsky.scn.21",
+        "source_sha256": "ca1303630f18a48d3c455aa5a853b4b94787165e4919a889bdff5d4a1d7385ee",
+        "type": "Directional",
+        "matched": {
+          "type": "Directional",
+          "owner": 0,
+          "actor": "RE_Node_0",
+          "enabled": true,
+          "intensity": 100000.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "effective_visible": true,
+          "component": "Light_0"
+        }
+      }
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "ProjectionSpot",
+      "probe": {
+        "pid": 102172,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/Lights/ProjectionSpot/L_commongamelight",
+        "native_light": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/Lights/ProjectionSpot/L_commongamelight.L_commongamelight:PersistentLevel.RE_Node_3.Light_0",
+        "native_class": "SpotLightComponent",
+        "intensity": 3.5,
+        "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+        "light_world_location": [
+          0.0,
+          10000.0,
+          0.0
+        ],
+        "receiver_location": [
+          2.220446049250313e-14,
+          10100.0,
+          0.0
+        ],
+        "requested_camera_location": [
+          7.771561172376096e-15,
+          10035.0,
+          15.0
+        ],
+        "actual_camera_location": [
+          0.0,
+          10035.0,
+          15.0
+        ],
+        "actual_receiver_location": [
+          0.0,
+          10100.0,
+          0.0
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "attenuation_radius_cm": 500000.0
+      },
+      "images": {
+        "on.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-OnimushaWOTS-ProjectionSpot\\on.png",
+          "sha256": "8ddef8dd4fa66154592f6f8b17f615d022b956d335a09bcc9b8b280902b515af"
+        },
+        "off.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-OnimushaWOTS-ProjectionSpot\\off.png",
+          "sha256": "5bf537875c7f64d3af358aafe0c1eda6297d19c869039c11f2fd97b7e730dcc6"
+        }
+      },
+      "width": 512,
+      "height": 512,
+      "on_rgb_mean": 23.70398203531901,
+      "off_rgb_mean": 0.09453582763671875,
+      "maximum_channel_difference": 184,
+      "pixels_with_channel_difference_over_2": 43042,
+      "visual_review": "Dim grey lit sphere on, nearly black off; proves spotlight approximation contributes, not source projection texture recreation.",
+      "source_type_check": {
+        "source": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/light/lightcontroller/scene/subscene/commongamelight.scn.21",
+        "source_sha256": "b3fccb3758629eb8aa8421a0648ff5cfe79263ec21434679df619dd31d9ce84b",
+        "type": "ProjectionSpot",
+        "matched": {
+          "type": "ProjectionSpot",
+          "owner": 12,
+          "actor": "RE_Node_3",
+          "enabled": true,
+          "intensity": 3.5,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "effective_visible": true,
+          "component": "Light_0"
+        }
+      }
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Spot",
+      "probe": {
+        "pid": 102172,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Scenes/Lights/Spot/L_st14_108_light_probes",
+        "native_light": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Scenes/Lights/Spot/L_st14_108_light_probes.L_st14_108_light_probes:PersistentLevel.RE_Node_0.Light_0",
+        "native_class": "SpotLightComponent",
+        "intensity": 200.0,
+        "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+        "light_world_location": [
+          -5679.766845703125,
+          5759.587097167969,
+          -1657.2025299072266
+        ],
+        "receiver_location": [
+          -5682.333478087591,
+          5722.241424863369,
+          -1564.4732833971827
+        ],
+        "requested_camera_location": [
+          -5680.665167037689,
+          5746.516111861359,
+          -1609.7472936287113
+        ],
+        "actual_camera_location": [
+          -5680.665167037689,
+          5746.516111861359,
+          -1609.7472936287113
+        ],
+        "actual_receiver_location": [
+          -5682.333478087591,
+          5722.241424863369,
+          -1564.4732833971827
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "attenuation_radius_cm": 900.0
+      },
+      "images": {
+        "on.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-PRAGMATA-Spot\\on.png",
+          "sha256": "d24aaef1f8d0e9141f922e3b315a438123893af2f76221d5f59a538d110b6fcc"
+        },
+        "off.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-PRAGMATA-Spot\\off.png",
+          "sha256": "5f91d6481973b65c496e040c0069c9fcbe3f527990271dc79838b6c550113765"
+        }
+      },
+      "width": 512,
+      "height": 512,
+      "on_rgb_mean": 72.53929138183594,
+      "off_rgb_mean": 0.09453582763671875,
+      "maximum_channel_difference": 255,
+      "pixels_with_channel_difference_over_2": 75614,
+      "visual_review": "On: clearly lit white sphere, bright/clipped center. Off: nearly black. Only verifies native light contribution.",
+      "source_type_check": {
+        "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/light/scene/stage/st14/st14_108/st14_108_light_probes.scn.21",
+        "source_sha256": "10fbd54fc82f03703b774e1e772ec55d023de5241d9fae15618bedad950843d9",
+        "type": "Spot",
+        "matched": {
+          "type": "Spot",
+          "owner": 0,
+          "actor": "RE_Node_0",
+          "enabled": true,
+          "intensity": 200.0,
+          "color": [
+            0.8752001523971558,
+            0.9403706192970276,
+            1.0
+          ],
+          "effective_visible": true,
+          "component": "Light_0"
+        }
+      }
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Directional",
+      "probe": {
+        "pid": 102172,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Scenes/Lights/Directional/L_st70_broad_light_edit",
+        "native_light": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Scenes/Lights/Directional/L_st70_broad_light_edit.L_st70_broad_light_edit:PersistentLevel.RE_Node_0.Light_0",
+        "native_class": "DirectionalLightComponent",
+        "intensity": 280.0,
+        "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+        "light_world_location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "receiver_location": [
+          -29.967856108685805,
+          47.89516431073371,
+          -49.32525555835378
+        ],
+        "requested_camera_location": [
+          -10.488749638040034,
+          16.763307508756796,
+          -6.0138394454238195
+        ],
+        "actual_camera_location": [
+          -10.488749638040076,
+          16.76330750875684,
+          -6.013839445423827
+        ],
+        "actual_receiver_location": [
+          -29.96785610868585,
+          47.89516431073366,
+          -49.325255558353774
+        ],
+        "source_selector": {
+          "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/light/scene/stage/st70/st70_broad/st70_broad_light_edit.scn.21",
+          "type": "Directional",
+          "actor": "RE_Node_0",
+          "component": "Light_0"
+        }
+      },
+      "images": {
+        "on.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-PRAGMATA-Directional\\on.png",
+          "sha256": "a38056804f318bd0df5f4a33cab7d040e3f46d6cd6913f83114401a403a8fe7c"
+        },
+        "off.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-PRAGMATA-Directional\\off.png",
+          "sha256": "9d2a9c63e65190f3cfc00ddfe031dae6a649a719eb37c78ae22157ae21fb9528"
+        }
+      },
+      "width": 512,
+      "height": 512,
+      "on_rgb_mean": 32.460933685302734,
+      "off_rgb_mean": 0.09453582763671875,
+      "maximum_channel_difference": 255,
+      "pixels_with_channel_difference_over_2": 33914,
+      "visual_review": "On: clearly lit white sphere, bright/clipped center. Off: nearly black. Only verifies native light contribution.",
+      "source_type_check": {
+        "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/light/scene/stage/st70/st70_broad/st70_broad_light_edit.scn.21",
+        "source_sha256": "ce8c15f6c0f634b71c4881ce073d4039e6e6ab514ac596f233a78cba4efa3da5",
+        "type": "Directional",
+        "matched": {
+          "type": "Directional",
+          "owner": 0,
+          "actor": "RE_Node_0",
+          "enabled": true,
+          "intensity": 280.0,
+          "color": [
+            0.9299671649932861,
+            0.9111223816871643,
+            1.0
+          ],
+          "effective_visible": true,
+          "component": "Light_0"
+        }
+      }
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "ProjectionSpot",
+      "probe": {
+        "pid": 102172,
+        "map": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Scenes/Lights/ProjectionSpot/L_maincamera",
+        "native_light": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Scenes/Lights/ProjectionSpot/L_maincamera.L_maincamera:PersistentLevel.RE_Node_5.Light_0",
+        "native_class": "SpotLightComponent",
+        "intensity": 2000.0,
+        "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+        "light_world_location": [
+          -311.82570457458496,
+          62.087059020996094,
+          -34.62097942829132
+        ],
+        "receiver_location": [
+          -391.0159926375658,
+          122.44467128743088,
+          -43.88688024779234
+        ],
+        "requested_camera_location": [
+          -339.54230539662825,
+          83.21222331424826,
+          -22.864044715116677
+        ],
+        "actual_camera_location": [
+          -339.5423053966283,
+          83.21222331424826,
+          -22.864044715116677
+        ],
+        "actual_receiver_location": [
+          -391.0159926375658,
+          122.44467128743088,
+          -43.886880247792334
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "attenuation_radius_cm": 550.0,
+        "source_selector": {
+          "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/maincamera.scn.21",
+          "type": "ProjectionSpot",
+          "actor": "RE_Node_5",
+          "component": "Light_0"
+        }
+      },
+      "images": {
+        "on.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-PRAGMATA-ProjectionSpot\\on.png",
+          "sha256": "97c66c26c9b4be4b5b6017b729c5971e500895c9ffc2b0c039f6ae4b07db0f36"
+        },
+        "off.png": {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\lights-PRAGMATA-ProjectionSpot\\off.png",
+          "sha256": "bf5d2932a6212c118be7316f6a74fe9521c71138313bd4de24f26427d87ceae9"
+        }
+      },
+      "width": 512,
+      "height": 512,
+      "on_rgb_mean": 40.23313649495443,
+      "off_rgb_mean": 0.09453582763671875,
+      "maximum_channel_difference": 255,
+      "pixels_with_channel_difference_over_2": 41969,
+      "visual_review": "On: clearly lit white sphere, bright/clipped center. Off: nearly black. Only verifies native light contribution.",
+      "source_type_check": {
+        "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/maincamera.scn.21",
+        "source_sha256": "4d0733bb153f21e2d67564690b0967bdd39861bdf13e18c55c67f0475e790356",
+        "type": "ProjectionSpot",
+        "matched": {
+          "type": "ProjectionSpot",
+          "owner": 46,
+          "actor": "RE_Node_5",
+          "enabled": true,
+          "intensity": 2000.0,
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "effective_visible": true,
+          "component": "Light_0"
+        }
+      }
+    }
+  ]
+}

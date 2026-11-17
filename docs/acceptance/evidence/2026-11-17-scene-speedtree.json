@@ -1,0 +1,43 @@
+{
+  "game": "OnimushaWOTS",
+  "editor_pid": 102172,
+  "task_id": "3C1C731444652D9C3441F686926A810B",
+  "map": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/L_sub_01",
+  "counts": {
+    "nodes": 25,
+    "meshes": 7,
+    "lights": 0
+  },
+  "stmesh": [
+    {
+      "actor": "RE_Node_20",
+      "mesh": {
+        "name": "Mesh_0",
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/SceneAssets/art/model/stagemodel/sm12/sm12_0021/Bindings/ffcc797fbbb41080b9bf41eaabb6530e/SM_sm12_0021_00.SM_sm12_0021_00",
+        "materials": [
+          "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/SceneAssets/art/model/stagemodel/sm12/sm12_0021/Bindings/ffcc797fbbb41080b9bf41eaabb6530e/MI_sm12_0021_00_Trunk_0000_Mat.MI_sm12_0021_00_Trunk_0000_Mat",
+          "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/SceneAssets/art/model/stagemodel/sm12/sm12_0021/Bindings/ffcc797fbbb41080b9bf41eaabb6530e/MI_sm12_0021_00_Atlas_0000_Mat.MI_sm12_0021_00_Atlas_0000_Mat",
+          "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/SpeedTree/SceneAssets/art/model/stagemodel/sm12/sm12_0021/Bindings/ffcc797fbbb41080b9bf41eaabb6530e/MI_sm12_0021_00_Billboard_Mat.MI_sm12_0021_00_Billboard_Mat"
+        ],
+        "visible": true
+      }
+    }
+  ],
+  "issues_by_code": {
+    "ApproximateMaterial": 7,
+    "SurfaceApproximation": 5,
+    "SceneApproximation": 1,
+    "UnsupportedSceneComponent": 9
+  },
+  "files": {
+    "OnimushaWOTS-scene-speedtree-before.json": {
+      "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\OnimushaWOTS-scene-speedtree-before.json",
+      "sha256": "68bf2dbbc67ab0aa9ca1ac7788327c17f37b275d655972f4e5f2a21e29ff3dbc"
+    },
+    "task-3C1C731444652D9C3441F686926A810B.json": {
+      "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\task-3C1C731444652D9C3441F686926A810B.json",
+      "sha256": "4ff537c74e52c722a0d007720dd7e7d52341ec0961f968adb4846daed530558e"
+    }
+  },
+  "scope": "Actual SCN import and saved-map snapshot; independent-process reload and visible tree rendering not yet verified"
+}

@@ -1,0 +1,629 @@
+{
+  "runs": [
+    {
+      "game": "MHW",
+      "kind": "Spot",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/art/light/light_assets/scene/lightresource_env/st103/st103_a22_slot_00_light.scn.21",
+      "source_sha256": "4e97688196a67832d1e78b6e8abd0dbce6d87dd876ab6b93918542dd17697188",
+      "source_values": {
+        "actor": "RE_Node_0",
+        "label": "a22_Slot_00_SpotLight",
+        "source_type": "Spot",
+        "enabled": true,
+        "intensity": 25000.0,
+        "color": [
+          0.6920710802078247,
+          0.8377929329872131,
+          1.0
+        ],
+        "temperature_enabled": false,
+        "temperature": 6400.0,
+        "bounce_intensity": 1.0,
+        "specular_scale": 1.0,
+        "unit": 1,
+        "source_radius_m": 0.009999999776482582,
+        "range_m": 50.0,
+        "shadow": false,
+        "cone": 45.0,
+        "spread": 15.0
+      },
+      "native": {
+        "name": "Light_0",
+        "class": "SpotLightComponent",
+        "intensity": 25000.0,
+        "color": [
+          217,
+          236,
+          255,
+          255
+        ],
+        "visible": true,
+        "temperature_enabled": false,
+        "temperature": 6400.0,
+        "cast_shadows": false,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          89.99999999999999,
+          -0.0
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "range": 5000.0,
+        "source_radius": 1.0,
+        "inner_cone": 19.125,
+        "outer_cone": 22.5
+      },
+      "checks": {
+        "component_class": true,
+        "intensity": true,
+        "color": true,
+        "enabled": true,
+        "temperature_enabled": true,
+        "temperature": true,
+        "shadows": true,
+        "unit": true,
+        "range_cm": true,
+        "source_radius_cm": true,
+        "outer_cone": true,
+        "inner_cone": true
+      }
+    },
+    {
+      "game": "MHW",
+      "kind": "Directional",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/gamedesign/event/evc/evc0130/evc0130_light.scn.21",
+      "source_sha256": "29f155772e9409fdf2c192fd809d1ac596976581eb48c1196b2e6f1593a51132",
+      "source_values": {
+        "actor": "RE_Node_5",
+        "label": "Basic00_DirLight_Dark",
+        "source_type": "Directional",
+        "enabled": true,
+        "intensity": 10000.0,
+        "color": [
+          0.2632734179496765,
+          0.4818146526813507,
+          1.0
+        ],
+        "temperature_enabled": false,
+        "temperature": 5500.0,
+        "bounce_intensity": 1.0,
+        "specular_scale": 1.0,
+        "direction": [
+          0.005158989690244198,
+          -0.5699999928474426,
+          0.2796976566314697
+        ],
+        "source_angle": 0.5,
+        "shadow": false
+      },
+      "native": {
+        "name": "Light_0",
+        "class": "DirectionalLightComponent",
+        "intensity": 10000.0,
+        "color": [
+          140,
+          184,
+          255,
+          255
+        ],
+        "visible": true,
+        "temperature_enabled": false,
+        "temperature": 5500.0,
+        "cast_shadows": false,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          63.85906770734713,
+          -88.94330605001804,
+          -1.4438014743838475e-14
+        ],
+        "source_angle": 0.5
+      },
+      "checks": {
+        "component_class": true,
+        "intensity": true,
+        "color": true,
+        "enabled": true,
+        "temperature_enabled": true,
+        "temperature": true,
+        "shadows": true
+      }
+    },
+    {
+      "game": "MHW",
+      "kind": "ProjectionSpot",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/gamedesign/stage/st509/light/light.scn.21",
+      "source_sha256": "4206955a5c401da01f65a1e408dcf413d9bf649693b681758e5f1a4b42e9a77a",
+      "source_values": {
+        "actor": "RE_Node_30",
+        "label": "Basic00_ProjSpotLight",
+        "source_type": "ProjectionSpot",
+        "enabled": true,
+        "intensity": 1000000.0,
+        "color": [
+          0.02500000037252903,
+          0.0455833300948143,
+          0.05000000074505806
+        ],
+        "temperature_enabled": false,
+        "temperature": 6400.0,
+        "bounce_intensity": 1.0,
+        "specular_scale": 1.0,
+        "unit": 1,
+        "source_radius_m": 0.009999999776482582,
+        "range_m": 15.0,
+        "shadow": false,
+        "cone": 60.0,
+        "spread": 0.0
+      },
+      "native": {
+        "name": "Light_0",
+        "class": "SpotLightComponent",
+        "intensity": 1000000.0,
+        "color": [
+          44,
+          60,
+          63,
+          255
+        ],
+        "visible": true,
+        "temperature_enabled": false,
+        "temperature": 6400.0,
+        "cast_shadows": false,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          89.99999999999999,
+          -0.0
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "range": 1500.0,
+        "source_radius": 1.0,
+        "inner_cone": 30.0,
+        "outer_cone": 30.0
+      },
+      "checks": {
+        "component_class": true,
+        "intensity": true,
+        "color": true,
+        "enabled": true,
+        "temperature_enabled": true,
+        "temperature": true,
+        "shadows": true,
+        "unit": true,
+        "range_cm": true,
+        "source_radius_cm": true,
+        "outer_cone": true,
+        "inner_cone": true
+      }
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Spot",
+      "source": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/environment/stage/stage204/light/stage204_group004_term007_light/stage204_group004_term007_light.scn.21",
+      "source_sha256": "b32d10fa38028ee3d19775c4120dd2faeafc7b79cd418b93a2be17ad732694d0",
+      "source_values": {
+        "actor": "RE_Node_2",
+        "label": "Basic00_SpotLight",
+        "source_type": "Spot",
+        "enabled": true,
+        "intensity": 150.0,
+        "color": [
+          1.0,
+          0.4757746458053589,
+          0.4827073812484741
+        ],
+        "temperature_enabled": false,
+        "temperature": 6400.0,
+        "bounce_intensity": 1.0,
+        "specular_scale": 1.0,
+        "unit": 1,
+        "source_radius_m": 0.009999999776482582,
+        "range_m": 15.0,
+        "shadow": true,
+        "cone": 70.0,
+        "spread": 70.0
+      },
+      "native": {
+        "name": "Light_0",
+        "class": "SpotLightComponent",
+        "intensity": 150.0,
+        "color": [
+          255,
+          183,
+          185,
+          255
+        ],
+        "visible": true,
+        "temperature_enabled": false,
+        "temperature": 6400.0,
+        "cast_shadows": true,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          89.99999999999999,
+          -0.0
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "range": 1500.0,
+        "source_radius": 1.0,
+        "inner_cone": 10.5,
+        "outer_cone": 35.0
+      },
+      "checks": {
+        "component_class": true,
+        "intensity": true,
+        "color": true,
+        "enabled": true,
+        "temperature_enabled": true,
+        "temperature": true,
+        "shadows": true,
+        "unit": true,
+        "range_cm": true,
+        "source_radius_cm": true,
+        "outer_cone": true,
+        "inner_cone": true
+      }
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Directional",
+      "source": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/light/lightcontroller/scene/subscene/commonsky.scn.21",
+      "source_sha256": "ca1303630f18a48d3c455aa5a853b4b94787165e4919a889bdff5d4a1d7385ee",
+      "source_values": {
+        "actor": "RE_Node_0",
+        "label": "CommonSky_DirLight",
+        "source_type": "Directional",
+        "enabled": true,
+        "intensity": 100000.0,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "temperature_enabled": false,
+        "temperature": 5500.0,
+        "bounce_intensity": 1.0,
+        "specular_scale": 1.0,
+        "direction": [
+          -0.47873809933662415,
+          0.843391478061676,
+          0.24392759799957275
+        ],
+        "source_angle": 0.5,
+        "shadow": true
+      },
+      "native": {
+        "name": "Light_0",
+        "class": "DirectionalLightComponent",
+        "intensity": 100000.0,
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "visible": true,
+        "temperature_enabled": false,
+        "temperature": 5500.0,
+        "cast_shadows": true,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          -57.50000226570972,
+          -153.0001565120774,
+          -0.0
+        ],
+        "source_angle": 0.5
+      },
+      "checks": {
+        "component_class": true,
+        "intensity": true,
+        "color": true,
+        "enabled": true,
+        "temperature_enabled": true,
+        "temperature": true,
+        "shadows": true
+      }
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "ProjectionSpot",
+      "source": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/light/lightcontroller/scene/subscene/commongamelight.scn.21",
+      "source_sha256": "b3fccb3758629eb8aa8421a0648ff5cfe79263ec21434679df619dd31d9ce84b",
+      "source_values": {
+        "actor": "RE_Node_3",
+        "label": "Common_BeautySpotLight_Back",
+        "source_type": "ProjectionSpot",
+        "enabled": true,
+        "intensity": 3.5,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "temperature_enabled": false,
+        "temperature": 6400.0,
+        "bounce_intensity": 1.0,
+        "specular_scale": 1.0,
+        "unit": 1,
+        "source_radius_m": 0.009999999776482582,
+        "range_m": 5000.0,
+        "shadow": false,
+        "cone": 120.0,
+        "spread": 25.0
+      },
+      "native": {
+        "name": "Light_0",
+        "class": "SpotLightComponent",
+        "intensity": 3.5,
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "visible": true,
+        "temperature_enabled": false,
+        "temperature": 6400.0,
+        "cast_shadows": false,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          89.99999999999999,
+          -0.0
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "range": 500000.0,
+        "source_radius": 1.0,
+        "inner_cone": 45.0,
+        "outer_cone": 60.0
+      },
+      "checks": {
+        "component_class": true,
+        "intensity": true,
+        "color": true,
+        "enabled": true,
+        "temperature_enabled": true,
+        "temperature": true,
+        "shadows": true,
+        "unit": true,
+        "range_cm": true,
+        "source_radius_cm": true,
+        "outer_cone": true,
+        "inner_cone": true
+      }
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Spot",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/light/scene/stage/st14/st14_108/st14_108_light_probes.scn.21",
+      "source_sha256": "10fbd54fc82f03703b774e1e772ec55d023de5241d9fae15618bedad950843d9",
+      "source_values": {
+        "actor": "RE_Node_0",
+        "label": "st14_108_S_x_door",
+        "source_type": "Spot",
+        "enabled": true,
+        "intensity": 200.0,
+        "color": [
+          0.8752001523971558,
+          0.9403706192970276,
+          1.0
+        ],
+        "temperature_enabled": false,
+        "temperature": 6400.0,
+        "bounce_intensity": 1.0,
+        "specular_scale": 1.0,
+        "unit": 1,
+        "source_radius_m": 0.009999999776482582,
+        "range_m": 9.0,
+        "shadow": false,
+        "cone": 168.6699981689453,
+        "spread": 135.99000549316406
+      },
+      "native": {
+        "name": "Light_0",
+        "class": "SpotLightComponent",
+        "intensity": 200.0,
+        "color": [
+          240,
+          248,
+          255,
+          255
+        ],
+        "visible": true,
+        "temperature_enabled": false,
+        "temperature": 6400.0,
+        "cast_shadows": false,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          89.99999999999999,
+          -0.0
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "range": 900.0,
+        "source_radius": 1.0,
+        "inner_cone": 0.0,
+        "outer_cone": 84.33499908447266
+      },
+      "checks": {
+        "component_class": true,
+        "intensity": true,
+        "color": true,
+        "enabled": true,
+        "temperature_enabled": true,
+        "temperature": true,
+        "shadows": true,
+        "unit": true,
+        "range_cm": true,
+        "source_radius_cm": true,
+        "outer_cone": true,
+        "inner_cone": true
+      }
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Directional",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/light/scene/stage/st70/st70_broad/st70_broad_light_edit.scn.21",
+      "source_sha256": "ce8c15f6c0f634b71c4881ce073d4039e6e6ab514ac596f233a78cba4efa3da5",
+      "source_values": {
+        "actor": "RE_Node_0",
+        "label": "st70_200_Directional",
+        "source_type": "Directional",
+        "enabled": true,
+        "intensity": 280.0,
+        "color": [
+          0.9299671649932861,
+          0.9111223816871643,
+          1.0
+        ],
+        "temperature_enabled": true,
+        "temperature": 6900.0,
+        "bounce_intensity": 1.0,
+        "specular_scale": 1.0,
+        "direction": [
+          -0.39957141876220703,
+          0.6576700806617737,
+          -0.6386021971702576
+        ],
+        "source_angle": 0.5,
+        "shadow": true
+      },
+      "native": {
+        "name": "Light_0",
+        "class": "DirectionalLightComponent",
+        "intensity": 280.0,
+        "color": [
+          247,
+          245,
+          255,
+          255
+        ],
+        "visible": true,
+        "temperature_enabled": true,
+        "temperature": 6900.0,
+        "cast_shadows": true,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          -41.122420545617274,
+          122.03408774814174,
+          4.222127897517902e-15
+        ],
+        "source_angle": 0.5
+      },
+      "checks": {
+        "component_class": true,
+        "intensity": true,
+        "color": true,
+        "enabled": true,
+        "temperature_enabled": true,
+        "temperature": true,
+        "shadows": true
+      }
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "ProjectionSpot",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/maincamera.scn.21",
+      "source_sha256": "4d0733bb153f21e2d67564690b0967bdd39861bdf13e18c55c67f0475e790356",
+      "source_values": {
+        "actor": "RE_Node_5",
+        "label": "BeautyLight_Camera_Default_00",
+        "source_type": "ProjectionSpot",
+        "enabled": true,
+        "intensity": 2000.0,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "temperature_enabled": false,
+        "temperature": 6400.0,
+        "bounce_intensity": 0.0,
+        "specular_scale": 1.0,
+        "unit": 1,
+        "source_radius_m": 0.009999999776482582,
+        "range_m": 5.5,
+        "shadow": false,
+        "cone": 59.58000183105469,
+        "spread": 42.0
+      },
+      "native": {
+        "name": "Light_0",
+        "class": "SpotLightComponent",
+        "intensity": 2000.0,
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "visible": true,
+        "temperature_enabled": false,
+        "temperature": 6400.0,
+        "cast_shadows": false,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          89.99999999999999,
+          -0.0
+        ],
+        "units": "<LightUnits.CANDELAS: 1>",
+        "range": 550.0,
+        "source_radius": 1.0,
+        "inner_cone": 17.278202056884766,
+        "outer_cone": 29.790000915527344
+      },
+      "checks": {
+        "component_class": true,
+        "intensity": true,
+        "color": true,
+        "enabled": true,
+        "temperature_enabled": true,
+        "temperature": true,
+        "shadows": true,
+        "unit": true,
+        "range_cm": true,
+        "source_radius_cm": true,
+        "outer_cone": true,
+        "inner_cone": true
+      }
+    }
+  ],
+  "scope": "Independent source decode versus native saved-map properties for selected lights; color permits 1 byte sRGB quantization, documented cone/range/unit mapping only"
+}

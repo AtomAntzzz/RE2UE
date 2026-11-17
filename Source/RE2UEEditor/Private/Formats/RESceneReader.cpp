@@ -22,49 +22,59 @@ namespace
 	struct FSceneType
 	{
 		FString Name;
-		TSet<uint32> CRCs;
+		// Exact older light schemas omit NotBeautyIntensityScale before the local-light fields.
+		int32 LightFieldOffset = 0;
+		// Wilds also omits InfluenceRadiusTail before custom attenuation.
+		int32 LightAttenuationOffset = 0;
 		TArray<FSceneField> Fields;
 	};
 	struct FSceneSchema
 	{
-		TMap<uint32, FSceneType> Types;
+		TMap<uint64, FSceneType> Types;
 		FString Error;
 		FSceneSchema()
 		{
-			FString Text;
-			TSharedPtr<FJsonObject> Json;
-			const FString Path = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Config/RSZ/DD2Scene.json");
-			if (!FFileHelper::LoadFileToString(Text, *Path) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json))
+			for (const TCHAR* Filename : {TEXT("DD2Scene.json"), TEXT("AdditionalScenes.json")})
 			{
-				Error = TEXT("Could not load the bundled DD2 scene schema: ") + Path;
-				return;
-			}
-			for (const auto& Pair : Json->Values)
-			{
-				const auto& J = Pair.Value->AsObject();
-				FSceneType Type;
-				Type.Name = J->GetStringField(TEXT("name"));
-				for (const auto& CRC : J->GetArrayField(TEXT("crcs")))
+				FString Text;
+				TSharedPtr<FJsonObject> Json;
+				const FString Path = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Config/RSZ") / Filename;
+				if (!FFileHelper::LoadFileToString(Text, *Path) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json))
 				{
-					Type.CRCs.Add(FCString::Strtoui64(*CRC->AsString(), nullptr, 16));
+					Error = TEXT("Could not load the bundled scene schema: ") + Path;
+					return;
 				}
-				for (const auto& Field : J->GetArrayField(TEXT("fields")))
+				for (const auto& Pair : Json->Values)
 				{
-					const auto& F = Field->AsArray();
-					if (F.Num() != 4 || F[0]->AsNumber() < 1 || F[1]->AsNumber() < 1 || !FMath::IsPowerOfTwo(uint32(F[1]->AsNumber())))
+					const auto& J = Pair.Value->AsObject();
+					FSceneType Type;
+					Type.Name = J->GetStringField(TEXT("name"));
+					J->TryGetNumberField(TEXT("lightFieldOffset"), Type.LightFieldOffset);
+					J->TryGetNumberField(TEXT("lightAttenuationOffset"), Type.LightAttenuationOffset);
+					for (const auto& Field : J->GetArrayField(TEXT("fields")))
 					{
-						Error = TEXT("Invalid bundled DD2 scene schema field: ") + Type.Name;
-						return;
+						const auto& F = Field->AsArray();
+						if (F.Num() != 4 || F[0]->AsNumber() < 1 || F[1]->AsNumber() < 1 || !FMath::IsPowerOfTwo(uint32(F[1]->AsNumber())))
+						{
+							Error = TEXT("Invalid bundled scene schema field: ") + Type.Name;
+							return;
+						}
+						Type.Fields.Add({uint32(F[0]->AsNumber()), uint32(F[1]->AsNumber()), F[2]->AsNumber() != 0, F[3]->AsNumber() != 0});
 					}
-					Type.Fields.Add({uint32(F[0]->AsNumber()), uint32(F[1]->AsNumber()), F[2]->AsNumber() != 0, F[3]->AsNumber() != 0});
+					const uint32 Id = FCString::Strtoui64(*Pair.Key, nullptr, 16);
+					for (const auto& CRC : J->GetArrayField(TEXT("crcs")))
+					{
+						Types.Add((uint64(Id) << 32) | FCString::Strtoui64(*CRC->AsString(), nullptr, 16), Type);
+					}
 				}
-				Types.Add(FCString::Strtoui64(*Pair.Key, nullptr, 16), MoveTemp(Type));
 			}
 		}
 	};
 	struct FSceneInstance
 	{
 		uint32 Type = 0;
+		bool bStaticSpeedTree = false;
+		const FSceneType* Layout = nullptr;
 		TArray<uint64> Fields;
 		TMap<int32, FString> Strings;
 	};
@@ -99,7 +109,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	}
 	if (R.Read<uint32>(0, TEXT("magic")) != 0x004e4353 || !Source.EndsWith(TEXT(".scn.21")))
 	{
-		return R.Fail(TEXT("SCN profile"), 0, TEXT("expected DD2 SCN21"));
+		return R.Fail(TEXT("SCN profile"), 0, TEXT("expected SCN21"));
 	}
 	const uint32 Objects = R.Read<uint32>(4, TEXT("objects")), Folders = R.Read<uint32>(12, TEXT("folders"));
 	const uint64 FolderTable = R.Read<uint64>(24, TEXT("folder table")), Base = R.Read<uint64>(56, TEXT("RSZ offset"));
@@ -156,12 +166,15 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 		{
 			continue;
 		}
-		const FSceneType* Type = Schema.Types.Find(Instance.Type);
-		if (!Type || !Type->CRCs.Contains(CRC))
+		const FSceneType* Type = Schema.Types.Find((uint64(Instance.Type) << 32) | CRC);
+		if (!Type)
 		{
-			return R.Fail(TEXT("RSZ layout"), Info + I * 8, *FString::Printf(TEXT("unsupported type %08x / CRC %08x; update the DD2 schema"), Instance.Type, CRC));
+			return R.Fail(TEXT("RSZ layout"), Info + I * 8, *FString::Printf(TEXT("unsupported type %08x / CRC %08x; no exact bundled scene schema"), Instance.Type, CRC));
 		}
-		const bool bCapture = Instance.Type == GameObjectType || Instance.Type == TransformType || Instance.Type == MeshType || Instance.Type == FolderType || IsLight(Instance.Type);
+		Instance.Layout = Type;
+		// Observed Oni SpeedTreeV8 layout: explicit STMESH/MDF resources at fields 13/14.
+		Instance.bStaticSpeedTree = Instance.Type == 0x24b89299 && CRC == 0x45b472cd;
+		const bool bCapture = Instance.bStaticSpeedTree || Instance.Type == GameObjectType || Instance.Type == TransformType || Instance.Type == MeshType || Instance.Type == FolderType || IsLight(Instance.Type);
 		for (int32 F = 0; F < Type->Fields.Num(); ++F)
 		{
 			const auto& Field = Type->Fields[F];
@@ -284,13 +297,19 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 					    NSLOCTEXT("RE2UE", "SceneJointConstraint", "Joint attachments use the authored local transform; source joint constraints are not recreated.").ToString());
 				}
 			}
-			else if (Instance.Type == MeshType)
+			else if (Instance.Type == MeshType || Instance.bStaticSpeedTree)
 			{
 				auto& Mesh = Node->Meshes.AddDefaulted_GetRef();
-				Mesh.Mesh = Instance.Strings.FindChecked(2);
-				Mesh.Material = Instance.Strings.FindChecked(3);
+				Mesh.Mesh = Instance.Strings.FindChecked(Instance.bStaticSpeedTree ? 13 : 2);
+				Mesh.Material = Instance.Strings.FindChecked(Instance.bStaticSpeedTree ? 14 : 3);
 				Mesh.bVisible = R.Read<uint8>(Instance.Fields[1], TEXT("mesh enabled")) != 0;
-				if (!ScenePath(Mesh.Mesh, TEXT("mesh"), R) || !ScenePath(Mesh.Material, TEXT("mdf2"), R))
+				if (Instance.bStaticSpeedTree)
+				{
+					Mesh.bVisible &= R.Read<uint8>(Instance.Fields[5], TEXT("SpeedTree default draw")) != 0;
+					Scene.Diagnostics.AddUnique(NSLOCTEXT("RE2UE", "SceneSpeedTreeApproximation",
+					    "SpeedTree uses static geometry and source MDF materials. Wind, billboarding, LOD transitions and component material overrides are not recreated.").ToString());
+				}
+				if (!ScenePath(Mesh.Mesh, Mesh.Mesh.EndsWith(TEXT(".stmesh"), ESearchCase::IgnoreCase) ? TEXT("stmesh") : TEXT("mesh"), R) || !ScenePath(Mesh.Material, TEXT("mdf2"), R))
 				{
 					return false;
 				}
@@ -303,8 +322,12 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				             : Instance.Type == PointLightType ? ERESceneLightType::Point
 				             : Instance.Type == SpotLightType  ? ERESceneLightType::Spot
 				                                               : ERESceneLightType::ProjectionSpot;
-				auto Float = [&](int32 F) { return R.Read<float>(Instance.Fields[F], TEXT("light parameter")); };
-				auto Flag = [&](int32 F) { return R.Read<uint8>(Instance.Fields[F], TEXT("light flag")) != 0; };
+				auto LightField = [&](int32 F)
+				{
+					return F + (F >= 26 ? Instance.Layout->LightFieldOffset : 0) + (F >= 31 ? Instance.Layout->LightAttenuationOffset : 0);
+				};
+				auto Float = [&](int32 F) { return R.Read<float>(Instance.Fields[LightField(F)], TEXT("light parameter")); };
+				auto Flag = [&](int32 F) { return R.Read<uint8>(Instance.Fields[LightField(F)], TEXT("light flag")) != 0; };
 				Light.bEnabled = Flag(0);
 				Light.Intensity = Float(1);
 				const FVector3f RGB = R.Read<FVector3f>(Instance.Fields[3], TEXT("light color"));
@@ -317,14 +340,14 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				{
 					// The dump calls this field v26. Treat it as a vector toward the sun in world space;
 					// its sign/space are inferred from DD2 samples, not a verified runtime API contract.
-					const FVector3f SourceDirection = R.Read<FVector3f>(Instance.Fields[26], TEXT("light direction"));
+					const FVector3f SourceDirection = R.Read<FVector3f>(Instance.Fields[LightField(26)], TEXT("light direction"));
 					Light.Direction = FVector(SourceDirection.X, -SourceDirection.Z, -SourceDirection.Y);
 					Light.SourceAngle = Float(27);
 					Light.bShadow = Flag(28);
 				}
 				else
 				{
-					Light.Unit = R.Read<int32>(Instance.Fields[26], TEXT("light power unit"));
+					Light.Unit = R.Read<int32>(Instance.Fields[LightField(26)], TEXT("light power unit"));
 					Light.Range = Float(29) * 100.f;
 					Light.SourceRadius = Float(28) * 100.f;
 					Light.bShadow = Flag(Instance.Type == PointLightType ? 37 : 40);
@@ -372,7 +395,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 						Scene.Diagnostics.AddUnique(
 						    NSLOCTEXT("RE2UE", "SceneLightAttenuation", "Custom light attenuation is approximated with Unreal Engine falloff and the source reference effective range.").ToString());
 					}
-					if (!Instance.Strings.FindChecked(Instance.Type == PointLightType ? 35 : 38).IsEmpty())
+					if (!Instance.Strings.FindChecked(LightField(Instance.Type == PointLightType ? 35 : 38)).IsEmpty())
 					{
 						Scene.Diagnostics.AddUnique(NSLOCTEXT("RE2UE", "SceneLightIES", "IES light profiles are not imported. The lights are retained without the profiles.").ToString());
 					}
@@ -390,7 +413,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 			}
 			else
 			{
-				++Scene.UnsupportedComponents.FindOrAdd(Schema.Types.FindChecked(Instance.Type).Name);
+				++Scene.UnsupportedComponents.FindOrAdd(Instance.Layout->Name);
 			}
 		}
 	}

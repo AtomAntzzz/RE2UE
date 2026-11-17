@@ -7,8 +7,8 @@
 
 namespace
 {
-// DD2 layouts established from the source files, independently checked against
-// NSACloud/RE-Chain-Editor format descriptions (54ed5d4). chain2.17 has its own header order.
+// CHAIN55 and CHAIN2 13/15/17 layouts checked against real source files and
+// REE-Lib Chain2File.cs (9fe1901). Version 17 removes two header pointers and adds chain2lod.
 bool Table(FREBinaryReader& R, uint64 Offset, uint64 Count, uint64 Stride, const TCHAR* Name)
 {
 	return (!Count || Offset) ? R.Range(Offset, Count, Stride, Name) : R.Fail(Name, Offset, TEXT("nonempty table has null offset"));
@@ -109,13 +109,15 @@ bool RE2UE::ReadChain(TConstArrayView<uint8> Bytes, const FString& Source, FRECh
 	const uint32 Magic = R.Read<uint32>(4, TEXT("magic"));
 	File.bChain2 = Magic == 0x326e6863;
 	if (Magic != 0x6e616863 && !File.bChain2) return R.Fail(TEXT("magic"), 4, TEXT("not a chain or chain2 file"));
-	if (File.Version != (File.bChain2 ? 17u : 55u)) return R.Fail(TEXT("version"), 0, TEXT("only DD2 chain.55 and chain2.17 layouts are supported"));
-	const uint64 SettingsAt = R.Read<uint64>(File.bChain2 ? 48 : 64, TEXT("settings offset"));
-	const uint64 CollisionsAt = R.Read<uint64>(File.bChain2 ? 16 : 24, TEXT("collisions offset"));
-	const uint64 GroupsAt = R.Read<uint64>(File.bChain2 ? 24 : 40, TEXT("groups offset"));
-	const uint64 LinksAt = R.Read<uint64>(File.bChain2 ? 32 : 48, TEXT("links offset"));
-	const uint64 WindAt = R.Read<uint64>(File.bChain2 ? 56 : 72, TEXT("wind offset"));
-	const uint64 Counts = File.bChain2 ? 72 : 80;
+	if (File.bChain2 ? (File.Version != 13 && File.Version != 15 && File.Version != 17) : File.Version != 55)
+		return R.Fail(TEXT("version"), 0, TEXT("supported layouts: chain.55 and chain2.13/15/17"));
+	const bool bCompactHeader = File.bChain2 && File.Version == 17;
+	const uint64 SettingsAt = R.Read<uint64>(bCompactHeader ? 48 : 64, TEXT("settings offset"));
+	const uint64 CollisionsAt = R.Read<uint64>(bCompactHeader ? 16 : 24, TEXT("collisions offset"));
+	const uint64 GroupsAt = R.Read<uint64>(bCompactHeader ? 24 : 40, TEXT("groups offset"));
+	const uint64 LinksAt = R.Read<uint64>(bCompactHeader ? 32 : 48, TEXT("links offset"));
+	const uint64 WindAt = R.Read<uint64>(bCompactHeader ? 56 : 72, TEXT("wind offset"));
+	const uint64 Counts = bCompactHeader ? 72 : 80;
 	File.GroupCount = R.Read<uint8>(Counts, TEXT("group count"));
 	const int32 SettingCount = R.Read<uint8>(Counts + 1, TEXT("settings count"));
 	const int32 CollisionCount = R.Read<uint8>(Counts + 2, TEXT("collision count"));
@@ -129,8 +131,13 @@ bool RE2UE::ReadChain(TConstArrayView<uint8> Bytes, const FString& Source, FRECh
 	    !Table(R, WindAt, WindCount, 184, TEXT("wind settings"))) return false;
 	auto Diagnostic = [&](int32 GroupIndex, FString Message) { File.Diagnostics.Add({GroupIndex, MoveTemp(Message)}); };
 	if (WindCount) Diagnostic(INDEX_NONE, TEXT("Wind settings retained in source metadata; native wind solver equivalence is unsupported."));
-	if (R.Read<uint64>(File.bChain2 ? 64 : 32, TEXT("extra data"))) Diagnostic(INDEX_NONE, TEXT("Extra chain data retained in source metadata; its semantics are unsupported."));
-	if (File.bChain2 && R.Read<uint64>(40, TEXT("free links"))) Diagnostic(INDEX_NONE, TEXT("Free links retained in source metadata; native conversion is unsupported."));
+	if (!bCompactHeader && R.Read<uint64>(32, TEXT("extra data"))) Diagnostic(INDEX_NONE, TEXT("Extra chain data retained in source metadata; its semantics are unsupported."));
+	if (bCompactHeader)
+	{
+		const uint64 Lod = R.Read<uint64>(64, TEXT("chain2 LOD path offset"));
+		if (Lod) { R.String(Lod, true, TEXT("chain2 LOD path")); Diagnostic(INDEX_NONE, TEXT("Chain2 LOD selection is retained in source metadata; simulation uses the authored chains.")); }
+	}
+	if (File.bChain2 && R.Read<uint64>(bCompactHeader ? 40 : 56, TEXT("free links"))) Diagnostic(INDEX_NONE, TEXT("Free links retained in source metadata; native conversion is unsupported."));
 	for (int32 I = 0; I < SettingCount; ++I)
 	{
 		FString RecordError;

@@ -1,0 +1,56 @@
+{
+  "test": "RE2UE.MultiGame.Readers",
+  "log": "F:/UEProject/G004/Saved/Logs/G004.log",
+  "runs": [
+    {
+      "result_file": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/scene-full-manifest.json.results.json",
+      "sha256": "ca3bebaec3fc0b88f78ce1921d527a7b8109d1d5f9152a2bcd0430778686c239",
+      "utc": "2026-11-17 03:00:24 UTC",
+      "log_line": 4529,
+      "total": 37945,
+      "readable": 37945,
+      "failed": 0,
+      "by_game": {
+        "MHW": 18264,
+        "PRAGMATA": 5430,
+        "OnimushaWOTS": 14251
+      }
+    },
+    {
+      "result_file": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/chain-full-manifest.json.results.json",
+      "sha256": "c02a82406a7d9209ab6803f8f9a1422beaf04ebf643b38d931e8e116bdb7fd53",
+      "utc": "2026-11-17 03:09:23 UTC",
+      "log_line": 6407,
+      "total": 1801,
+      "readable": 1801,
+      "failed": 0,
+      "by_game": {
+        "MHW": 1344,
+        "PRAGMATA": 14,
+        "OnimushaWOTS": 443
+      }
+    },
+    {
+      "result_file": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/pragmata-chain55.json.results.json",
+      "sha256": "1602412d83d7c6c4f51d8dbb6933f819024cf5af3bd5f1e180d19f0a75ed91f1",
+      "utc": "2026-11-17 04:20:45 UTC",
+      "total": 13,
+      "readable": 13,
+      "failed": 0,
+      "by_game": {
+        "PRAGMATA": 13
+      },
+      "type": "chain.55"
+    }
+  ],
+  "oracle_43": {
+    "test": "RE2UE.MultiGame.SceneChainOracle",
+    "utc": "2026-11-17 07:29:54.589 UTC",
+    "editor_pid": 102172,
+    "samples": 43,
+    "manifest": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/scene-chain-oracle.json",
+    "manifest_sha256": "37d406f9d394483e7be94a84b404859660bb132b4fd16d5e0eea3b6b342613ef",
+    "scope": "30 chain2 +13 SCN; newest SCN has25nodes/7meshes/0lights including exact observed SpeedTreeV8; reference paths and unknown CRC rejection asserted",
+    "result": "Success"
+  }
+}
