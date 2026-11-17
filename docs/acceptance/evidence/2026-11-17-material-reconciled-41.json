@@ -1,0 +1,253 @@
+{
+  "reason": "SaveLoadedAsset pumped Slate and reentered final callback; two identical records, no missing groups.",
+  "groups": 39,
+  "slots": 41,
+  "independently_rechecked": [
+    {
+      "game": "MHW",
+      "group": "Initial00",
+      "slot": "dither_p000_Mat__P_Env_BaseSimple",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial00/Materials/MI_dither_p000_Mat__P_Env_BaseSimple.MI_dither_p000_Mat__P_Env_BaseSimple"
+    },
+    {
+      "game": "MHW",
+      "group": "Initial01",
+      "slot": "it5610_0000_M1",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial01/Materials/MI_it5610_0000_M1.MI_it5610_0000_M1"
+    },
+    {
+      "game": "MHW",
+      "group": "Initial02",
+      "slot": "skin",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial02/Materials/MI_skin.MI_skin"
+    },
+    {
+      "game": "MHW",
+      "group": "Initial03",
+      "slot": "hair",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial03/Materials/MI_hair.MI_hair"
+    },
+    {
+      "game": "MHW",
+      "group": "Initial04",
+      "slot": "eye_L",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial04/Materials/MI_eye_L.MI_eye_L"
+    },
+    {
+      "game": "MHW",
+      "group": "Initial05",
+      "slot": "River_Mat__P_Env_Base_RoughTransparent",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial05/Materials/MI_River_Mat__P_Env_Base_RoughTransparent.MI_River_Mat__P_Env_Base_RoughTransparent"
+    },
+    {
+      "game": "MHW",
+      "group": "Initial06",
+      "slot": "lambert1",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial06/Materials/MI_lambert1.MI_lambert1"
+    },
+    {
+      "game": "MHW",
+      "group": "Initial07",
+      "slot": "lambert2_Mat__P_Env_BaseSimple",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial07/Materials/MI_lambert2_Mat__P_Env_BaseSimple.MI_lambert2_Mat__P_Env_BaseSimple"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Initial08",
+      "slot": "it143_0010_00_A_00_Mat__P_Env_Base_Basic",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial08/Materials/MI_it143_0010_00_A_00_Mat__P_Env_Base_Basic.MI_it143_0010_00_A_00_Mat__P_Env_Base_Basic"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Initial09",
+      "slot": "ch001_00_00_Body_Mat",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial09/Materials/MI_ch001_00_00_Body_Mat.MI_ch001_00_00_Body_Mat"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Initial10",
+      "slot": "ch003_00_20_Hair_Mat",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial10/Materials/MI_ch003_00_20_Hair_Mat.MI_ch003_00_20_Hair_Mat"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Initial11",
+      "slot": "ch031_00_70_Ghost_Eye_Mat",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial11/Materials/MI_ch031_00_70_Ghost_Eye_Mat.MI_ch031_00_70_Ghost_Eye_Mat"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Initial12",
+      "slot": "lambert1",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial12/Materials/MI_lambert1.MI_lambert1"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Initial13",
+      "slot": "sm41_0470_00_A_00_Mat__P_Env_Decal_Basic",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial13/Materials/MI_sm41_0470_00_A_00_Mat__P_Env_Decal_Basic.MI_sm41_0470_00_A_00_Mat__P_Env_Decal_Basic"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Initial14",
+      "slot": "sm11_0080_01_Atlas_0000_Mat",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial14/Materials/MI_sm11_0080_01_Atlas_0000_Mat.MI_sm11_0080_01_Atlas_0000_Mat"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Initial15",
+      "slot": "sm23_020_F_Mat__Env_Default",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/MI_sm23_020_F_Mat__Env_Default.MI_sm23_020_F_Mat__Env_Default"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Initial15",
+      "slot": "sm23_021_A_Mat__Env_2Layer_Common_Dirt",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/MI_sm23_021_A_Mat__Env_2Layer_Common_Dirt.MI_sm23_021_A_Mat__Env_2Layer_Common_Dirt"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Initial17",
+      "slot": "sm26_008_Q_Mat__Env_1Layer_Common_Dirt",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial17/Materials/MI_sm26_008_Q_Mat__Env_1Layer_Common_Dirt.MI_sm26_008_Q_Mat__Env_1Layer_Common_Dirt"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Initial18",
+      "slot": "ch0101_30_Body",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial18/Materials/MI_ch0101_30_Body.MI_ch0101_30_Body"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Initial19",
+      "slot": "ch0000_13_Fur",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial19/Materials/MI_ch0000_13_Fur.MI_ch0000_13_Fur"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Initial20",
+      "slot": "st30_500_sea_Mat__Env_Default",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial20/Materials/MI_st30_500_sea_Mat__Env_Default.MI_st30_500_sea_Mat__Env_Default"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Initial21",
+      "slot": "ch0000_00_DetailDecal",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial21/Materials/MI_ch0000_00_DetailDecal.MI_ch0000_00_DetailDecal"
+    },
+    {
+      "game": "MHW",
+      "group": "Initial22",
+      "slot": "sm12_457_00_Billboard_Mat",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial22/Materials/MI_sm12_457_00_Billboard_Mat.MI_sm12_457_00_Billboard_Mat"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Initial23",
+      "slot": "sm11_0070_00_Atlas_0000_Mat",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial23/Materials/MI_sm11_0070_00_Atlas_0000_Mat.MI_sm11_0070_00_Atlas_0000_Mat"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Initial24",
+      "slot": "sm11_0051_00_Atlas_0000_Mat",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial24/Materials/MI_sm11_0051_00_Atlas_0000_Mat.MI_sm11_0051_00_Atlas_0000_Mat"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Initial25",
+      "slot": "tx_013_Mat",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial25/Materials/MI_tx_013_Mat.MI_tx_013_Mat"
+    },
+    {
+      "game": "MHW",
+      "group": "Initial26",
+      "slot": "River_Mat__P_Env_Base_RoughTransparent",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial26/Materials/MI_River_Mat__P_Env_Base_RoughTransparent.MI_River_Mat__P_Env_Base_RoughTransparent"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Initial27",
+      "slot": "sm23_016_N_Mat__Env_1Layer_Dirt",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial27/Materials/MI_sm23_016_N_Mat__Env_1Layer_Dirt.MI_sm23_016_N_Mat__Env_1Layer_Dirt"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Initial28",
+      "slot": "sm31_200_B_Mat__Env_2Layer_Dirt",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial28/Materials/MI_sm31_200_B_Mat__Env_2Layer_Dirt.MI_sm31_200_B_Mat__Env_2Layer_Dirt"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Initial29",
+      "slot": "human_eyeball_01_Mat",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Initial30",
+      "slot": "ch102_01_00_eye_Mat",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial30/Materials/MI_ch102_01_00_eye_Mat.MI_ch102_01_00_eye_Mat"
+    },
+    {
+      "game": "MHW",
+      "group": "Initial31",
+      "slot": "it8261_0000_0_Mat",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial31/Materials/MI_it8261_0000_0_Mat.MI_it8261_0000_0_Mat"
+    },
+    {
+      "game": "MHW",
+      "group": "Extra00",
+      "slot": "lambert1_Mat__P_Env_BaseSimple",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Materials/MI_lambert1_Mat__P_Env_BaseSimple.MI_lambert1_Mat__P_Env_BaseSimple"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Extra01",
+      "slot": "it623_0011_00_A_00_Mat__P_Env_Base_Detail2Layer",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra01/Materials/MI_it623_0011_00_A_00_Mat__P_Env_Base_Detail2Layer.MI_it623_0011_00_A_00_Mat__P_Env_Base_Detail2Layer"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Extra02",
+      "slot": "sm15_0101_00_A_00_Mat__P_Env_GB_Detail3Layer",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Materials/MI_sm15_0101_00_A_00_Mat__P_Env_GB_Detail3Layer.MI_sm15_0101_00_A_00_Mat__P_Env_GB_Detail3Layer"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Extra03",
+      "slot": "EyeBall_L_Mat",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_L_Mat.MI_EyeBall_L_Mat"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Extra03",
+      "slot": "EyeBall_R_Mat",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_R_Mat.MI_EyeBall_R_Mat"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Extra05",
+      "slot": "mt_Emi_omote",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra05/Materials/MI_mt_Emi_omote.MI_mt_Emi_omote"
+    },
+    {
+      "game": "OnimushaWOTS",
+      "group": "Extra06",
+      "slot": "lambert1",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra06/Materials/MI_lambert1.MI_lambert1"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Extra07",
+      "slot": "lambert1",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra07/Materials/MI_lambert1.MI_lambert1"
+    },
+    {
+      "game": "PRAGMATA",
+      "group": "Extra08",
+      "slot": "ch5800_00_RedWeak_NoStamp",
+      "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra08/Materials/MI_ch5800_00_RedWeak_NoStamp.MI_ch5800_00_RedWeak_NoStamp"
+    }
+  ]
+}

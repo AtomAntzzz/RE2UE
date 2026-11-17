@@ -112,12 +112,12 @@ MHW 新增实际源方向走跑候选 `wp03/wp03_00/wp03_00.motlist.992`：275/2
 MHW 最终地面选择按新身体实际画面修正：wp00 401 显示趴低移动，排除持械跑；basemove416/418 显示蹲身转向，排除站立转向。WeaponIdle/Walk/Run 改用已观察的 wp03 0/275/430，普通和持械 TurnLeft/Right 均采用已观察的 wp00 33/35 站立姿态。普通转向因此也带持械姿态，明确是 UE 近似；没有把被排除片段记为适合该角色。
 
 
-07:53 实际服务任务 `161D0C724D47F395644EFAB5FE0A7056` 完成鬼武者角色导入：23 个去重动作和共 28 资产；角色 `/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Player/LOC_common/BP_LocomotionCharacter`。已保存 `/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Player/L_PlayerDemo`，包含可控制角色（AutoPossess Player0）、BlockAll 实体地面和灯光。07:54:47 Snapshot 通过，07:56 的实际运动清单记录前移 492.122 cm、跳高 127.531 cm、速度 150/350/600 cm/s、左右后方向 -90/90/180°；1169 个变化姿态帧、全部有限，观察到 Idle/Start/Move/Stop/Jump/Fall/Land。来源区间只在 UE 资产采样时使用；原始 source 曲线未改。保存关卡与此原生运动测试不代替该关卡的 viewport 键盘/PIE 观察，独立进程重载仍待后续。
+07:53 实际服务任务 `161D0C724D47F395644EFAB5FE0A7056` 完成鬼武者角色导入：23 个去重动作和共 28 资产；角色 `/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Player/LOC_common/BP_LocomotionCharacter`。已保存 `/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Player/L_PlayerDemo`，包含可控制角色（AutoPossess Player0）、BlockAll 实体地面和灯光。07:54:47 Snapshot 通过，07:56 的实际运动清单记录前移 492.122 cm、跳高 127.531 cm、速度 150/350/600 cm/s、左右后方向 -90/90/180°；1169 个变化姿态帧、全部有限，观察到 Idle/Start/Move/Stop/Jump/Fall/Land。来源区间只在 UE 资产采样时使用；原始 source 曲线未改。保存关卡与此原生运动测试不代替该关卡的 viewport 键盘/PIE 观察；后续独立进程重载已通过，证据见末节。
 
 
 鬼武者后续 Runtime 07:57:56、Render 07:59:20 UTC 均通过。已逐张查看普通移动、持械移动、Jump、Fall 四张实际 RHI 图：普通/持械姿态有差别，空中状态呈屈腿伸臂，采样段没有沿原悬崖 root 沉到画外。使用 WorldGrid 诊断材质，且头是独立部件，不能称源材质或完整装扮验收。
 
-MHW 实际任务 `7BDF95C743E696DC6C91C594DA616273` 完成 20 个去重动作、共 25 资产，保存 `/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Player/L_PlayerDemo`（Player0 自动控制、实体地面）。Snapshot 08:02:44、Movement 08:06:29 UTC 通过：前移 492.122249 cm、跳高 127.530555 cm，观察到全部七种移动/空中状态，973 个变化姿态帧且全部有限。08:08:49 的 Runtime 在固定 3 秒断言 Move 时失败；独立源数据确认起步 006 为 229 帧/60 Hz=3.816667 秒，产品转移规则要求剩余时间 <=0.12 秒，因此 3 秒仍处于 Start 符合产品规则。已将测试改为按原生状态机报告的真实片段时长检查转移阈值两侧；fullbuild7 后正常新 Editor PID105096 于 08:46:09.615 UTC Runtime 通过，日志确认实际 3.816667 秒。08:46:08.638 UTC MHW 独立进程 Reload 同样通过。没有为通过测试修改源动作或放宽状态断言。Render 同轮暴露同一固定 3 秒等待，已改为实际 Start 阈值前后验证，再采集 Move 图并把真实时长写入图像来源记录；build9 后正常用户 Editor PID104140 于 09:39:24.311 UTC 通过。其余测试中的 180 帧仅用于落地或物理跳跃观察，不用于等待 Start，且本轮 MHW 对应用例已通过；鬼武者独立进程重载仍待后续。
+MHW 实际任务 `7BDF95C743E696DC6C91C594DA616273` 完成 20 个去重动作、共 25 资产，保存 `/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Player/L_PlayerDemo`（Player0 自动控制、实体地面）。Snapshot 08:02:44、Movement 08:06:29 UTC 通过：前移 492.122249 cm、跳高 127.530555 cm，观察到全部七种移动/空中状态，973 个变化姿态帧且全部有限。08:08:49 的 Runtime 在固定 3 秒断言 Move 时失败；独立源数据确认起步 006 为 229 帧/60 Hz=3.816667 秒，产品转移规则要求剩余时间 <=0.12 秒，因此 3 秒仍处于 Start 符合产品规则。已将测试改为按原生状态机报告的真实片段时长检查转移阈值两侧；fullbuild7 后正常新 Editor PID105096 于 08:46:09.615 UTC Runtime 通过，日志确认实际 3.816667 秒。08:46:08.638 UTC MHW 独立进程 Reload 同样通过。没有为通过测试修改源动作或放宽状态断言。Render 同轮暴露同一固定 3 秒等待，已改为实际 Start 阈值前后验证，再采集 Move 图并把真实时长写入图像来源记录；build9 后正常用户 Editor PID104140 于 09:39:24.311 UTC 通过。其余测试中的 180 帧仅用于落地或物理跳跃观察，不用于等待 Start，且本轮 MHW 对应用例已通过；鬼武者独立进程重载也于 09:03:36.922 UTC 通过，证据见末节。
 
 本轮已回顾并更新本机 `onboard-re2ue-game/references/animation.md`：补充真实几何确认、显式跨源骨载体、空中采样区间与根锁定的验证边界。该个人 skill 位于仓库外，不属于本仓库 Git 提交；本报告保留独立完整证据。主交付标准和三游戏支持表由主任务统一更新。
 
@@ -125,4 +125,8 @@ MHW 实际任务 `7BDF95C743E696DC6C91C594DA616273` 完成 20 个去重动作、
 
 09:39 的 MHW 四张实际 RHI 图已分别查看：`normal_move` 和 `weapon_move` 均确认为 Move，身体和四肢完整入画，普通与持械姿态不同；Jump 收膝，Fall 下肢展开，没有沿原悬崖 root 沉到画外。图像来源记录实际 Start 长度 3.8166666 秒、阈值 0.12 秒及进入 Move 前推进 224 帧。此处证明指定等价人形身体上的动作姿态，不证明源材质、头部/武器等独立部件组装或原游戏动作语义；使用 WorldGrid 诊断材质。
 
-截至上述验证，PRAGMATA 和 MHW 的实际导入、源快照、原生输入运动、受控图运行、诊断 RHI 与独立进程 Reload 已通过；鬼武者相同层次中独立进程 Reload 尚未在本报告取得结果。三者的桌面键盘/viewport PIE 观察和游戏行为等价对照没有由本动画子任务执行。已保存的演示关卡、自动输入运动与诊断画面各自按实际范围记录，不合并称为整个 B01–B13 完整交付。
+截至上述验证，PRAGMATA、MHW 与鬼武者的实际导入、源快照、原生输入运动、受控图运行、诊断 RHI 与独立进程 Reload 均已通过。三者的桌面键盘/viewport PIE 观察和游戏行为等价对照没有由本动画子任务执行。已保存的演示关卡、自动输入运动与诊断画面各自按实际范围记录，不合并称为整个 B01–B13 完整交付。
+
+鬼武者 Reload 已从原日志独立确认：`F:/UEProject/G004/Saved/Logs/G004-backup-2026.11.17-09.29.05.log` 第 3007 行记录 `onimushawots-player-acceptance/real-import-manifest.json` 的排队调用；第 3999 行记录 09:03:36.922 UTC `RE2UE.MotionFSMReload.Real` Success，同日志第 2613 行确认 PID105096。它检查真实源 bank JSON 散列、角色/动作身份及动画图数据，补齐前文待确认的角色资产独立进程重载。
+
+PRAGMATA 演示关卡已由主任务在 PID104140 创建并保存为 `/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Player/L_PlayerDemo`。本子任务只读核对 `work/pragmata-player-acceptance/demo-manifest.json`：实际 BP 类为 `LOC_ch0000_emp/BP_LocomotionCharacter`，Player0 自动控制，地面碰撞为 QueryAndPhysics；该新关卡本身的独立进程重载与桌面键盘/PIE 仍待验证，不能用先前角色资产 Reload 代替。

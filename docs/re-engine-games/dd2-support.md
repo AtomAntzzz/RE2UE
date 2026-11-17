@@ -4,13 +4,14 @@
 
 本节是当前 DD2 支持入口，下方按日期保留各轮历史范围。验证环境为 UE 5.8 / Win64，最近实导为 UE 5.8.4；Steam build 未记录，不能仅凭游戏名称认定所有版本可用。数量是所链接报告中的验证集合，不随本机文件增减自动更新。
 
-当前能力作为 [新游戏交付标准](delivery-standard.md) R2 的能力基线；当前标准已升至 R4，DD2 的 MDF 回归通过，但尚未按 R3 补齐代表文件全部字段的独立核对；R4 的新游戏PAK原始长度反例及独立编码集合不自动算作DD2新增验收；新游戏默认至少覆盖所有适用项，后续新增内容或支持深化必须同步维护该标准。本页记录实际支持事实，不把交付要求当成已通过的验收；跨对话来源与旧范围取代关系见 [本次盘点](../acceptance/2026-11-13-dd2-delivery-baseline.md)。
+当前能力作为 [新游戏交付标准](delivery-standard.md) R2 的能力基线；当前标准已升至 R7，DD2 的 MDF 回归通过，但尚未按 R3 补齐代表文件全部字段的独立核对；R4 的新游戏PAK原始长度反例及独立编码集合不自动算作DD2新增验收；R5混合源版本能力保留旧库，但不自动更新DD2资产；R6新增STMESH/TEX/显式源骨补齐证据不自动算作DD2同项验收；R7独立MDF共用构建回归与DD2 MDF40二进制UV夹具已过，但DD2真实源独立MDF实导/重载仍未在本轮验证；新游戏默认至少覆盖所有适用项，后续新增内容或支持深化必须同步维护该标准。本页记录实际支持事实，不把交付要求当成已通过的验收；跨对话来源与旧范围取代关系见 [本次盘点](../acceptance/2026-11-13-dd2-delivery-baseline.md)。
 
 | 内容 / 源版本 | 当前结果 | 证据与主要边界 |
 | --- | --- | --- |
 | 库浏览、PAK 提取、建库 | 可安装/创建 `.reassetlib`、预览与提取资源，主动检查已知材质依赖 | [工作流](../acceptance/2026-11-03-workflow-alignment.md)、[依赖补提](../acceptance/2026-11-10-extraction-dependencies.md)；未确认的 MDF 关系仍报告歧义，不保证发现所有未知依赖 |
 | MESH `260421070` / 内部 `251205828`，普通 MESH 与 MPLY | StaticMesh / SkeletalMesh、Skeleton、全部源 LOD | [LOD](../acceptance/2026-11-12-mesh-lods.md)：实导 5 件 / 18 级；此前 12,354 mesh 的 LOD0 Validate 不能当作全库全部 LOD 实导证明 |
 | MDF `51`、TEX `251211553` | 九类 V3 母材质，`M → MR_ → MI_`；已知贴图输入与缺项降级 | [材质继承与验证](../acceptance/2026-11-11-material-v3-routes.md)、[通道约定](../acceptance/2026-11-11-material-v3-graph-contract.md)；特殊表面仍有近似，不等于游戏 shader 复刻 |
+| 独立 MDF，共用构建与 MDF40 UV 夹具 | 非空材料经统一服务构建，空输入拒绝；多输出补建、保留用户值、Override与无模型UV引用回归通过 | [独立 MDF 验收](../acceptance/2026-11-17-standalone-mdf.md)；本轮未新增 DD2 真实源独立 MDF 的实导/重载证明，不继承三游戏样本数量 |
 | MOTLIST `1057` / MOT `993` / MTRE `22` | 兼容曲线生成 AnimSequence；动作树、空动作和未绑定曲线保留到 `ML_` 源资产 | [离线补齐](../acceptance/2026-11-17-motion-offline.md)：2,740/2,740 容器可读，39,490 槽全部分类；17,310 可绑定曲线槽、681 未绑定曲线槽、85 空动作、289 动作树、21,125 空槽。未绑定曲线不能播放；动作树不执行。新增 XY24 真实动画实导与压缩姿势已验证 |
 | MOTBANK `4` → MOTLIST / UVAR `3` / JMAP `29` | 引用展开、兼容动画批量导入，以及完整源身份/元数据资产 | [离线补齐](../acceptance/2026-11-17-motion-offline.md)：301/301 结构可读，1,695 引用全部解析；291 bank 有可导入数据，4 无引用、6 仅空列表。11 UVAR、84 JMAP 独立逐字段核对；真实 bank 保存 371 动画及含 640 个有源骨架动作及 1 个未绑定动作身份的 ML。规则尚未执行，无样本的 JMAP expression/IK 明确未验证 |
 | MOTFSM2 `45` / BHVT + RSZ | 源图、精确 CRC 变体和结构化变量区；ch00 原生移动配置 | [离线补齐](../acceptance/2026-11-17-motion-offline.md)：280/280 可读、81,967 节点，旧 15 个 CRC 拒绝项已按历史准确 schema 接入，未知 CRC 仍拒绝。[移动配置](../acceptance/2026-11-13-motfsm-locomotion.md)：24 段动作，普通移动、通用持武器姿态、跳跃落地；UE 近似可运行，不执行原游戏 action/UVAR 或逐职业战斗规则。游戏行为采集与 UE 规则对照见 [TODO](../TODO.md) |
@@ -21,7 +22,7 @@
 
 旧 MESH `240423143` / MDF `40` / TEX `760230703` 的首轮样本证据继续有效，但不自动覆盖后续全部 LOD 或新功能。Morph、完整特殊材质、玩法/天气/时间控制器、RE 写回及全游戏运行效果不在当前已验证支持声明内。
 
-其他游戏：MHWILDS 已有[库安装/浏览证据](../acceptance/2026-10-31-mhwilds-duplicates.md)，不等于其模型、材质、动画或场景导入已验收。新增游戏必须单独记录版本与样本验证。MHWILDS 尚未建立完整导入交付，对照 R2 的 B07–B09 仍缺动画/源数据实导及重载证据，不能自动继承 DD2 的新结果。
+其他游戏：MHWILDS 已有[库安装/浏览证据](../acceptance/2026-10-31-mhwilds-duplicates.md)，不等于其模型、材质、动画或场景导入已验收。新增游戏必须单独记录版本与样本验证。MHWILDS 等三游戏仍未达到完整交付；当前各项实际结果和未达项见[荒野](monster-hunter-wilds-support.md)、[鬼武者](onimusha-wots-support.md)、[PRAGMATA](pragmata-support.md)的 R7 对照表，不能自动继承 DD2 的结果。
 
 共用流程也属于接入范围：UE 原生风格浏览/搜索/多选筛选、分类与收藏/集合、状态与折叠日志、中英文；12 类用途选择性解包、单项失败继续、大文件流式写入；库目录编辑保存、独立打包/差异与缩略图维护；原路径/Flat、拖放、来源与多输出映射、覆盖/失败清理。具体行为及未完成的历史 UI 场景见 [工作流](../acceptance/2026-11-03-workflow-alignment.md)、[流程修复](../acceptance/2026-10-30-fixes.md)、[界面精修](../acceptance/2026-10-30-ui-refinement.md)。不因资产格式表没有逐项展开而省略这些能力。
 

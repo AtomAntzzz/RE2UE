@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-17",
+  "scope": "Standalone MDF pipeline and UV-reference regression only; not complete game or all41 rendered-material acceptance.",
+  "environment": {
+    "engine": "UE5.8 / Win64",
+    "project": "F:/UEProject/G004/G004.uproject",
+    "builds": [
+      {
+        "name": "full-build-7",
+        "sha256": "5c23ed28a6d2f0cdb1439965e78eb3b8bbf7a2cb7ed31faf93f8a5b4d45c749e",
+        "succeeded": true
+      },
+      {
+        "name": "full-build-9",
+        "sha256": "92fb1abf07cedb7a6b4a28b6cf565b266ac1cf68296eca6391ffd107e5efe0c8",
+        "succeeded": true
+      }
+    ]
+  },
+  "tests": [
+    {
+      "test": "RE2UE.Import.StandaloneMDF",
+      "editorPid": 105096,
+      "log": "F:\\UEProject\\G004\\Saved\\Logs\\G004-backup-2026.11.17-09.29.05.log",
+      "lineNumber": 2688,
+      "exactCompletionLine": "[2026.11.17-08.46.07:846][ 42]LogAutomationController: Display: Test Completed. Result={Success} Name={StandaloneMDF} Path={RE2UE.Import.StandaloneMDF}"
+    },
+    {
+      "test": "RE2UE.Operations.StandaloneMDFUV",
+      "editorPid": 104140,
+      "log": "F:\\UEProject\\G004\\Saved\\Logs\\G004.log",
+      "lineNumber": 2662,
+      "exactCompletionLine": "[2026.11.17-09.39.24:357][899]LogAutomationController: Display: Test Completed. Result={Success} Name={StandaloneMDFUV} Path={RE2UE.Operations.StandaloneMDFUV}"
+    }
+  ],
+  "coverage": {
+    "Import.StandaloneMDF": [
+      "two materials share one MR",
+      "saved multioutputs",
+      "complete collection skipped without override",
+      "missing first MI package restored although last MI exists",
+      "user scalar retained without override",
+      "Override restores source scalar and same object identity",
+      "empty MDF rejected"
+    ],
+    "Operations.StandaloneMDFUV": [
+      "real MDF40 binary fixture with Game DD2 and isolated library ID",
+      "Prepare returns one material",
+      "source UV1 remains1 without mesh",
+      "no fabricated MissingSecondaryUV warning"
+    ]
+  },
+  "limitations": [
+    "UV regression is a synthetic MDF40 fixture, not a DD2 real-source standalone import/reload claim.",
+    "Final41 native binding and currentSM6 test passed; nine-use visible review, three Decal on/off captures and independent saved reload remain separate gates."
+  ],
+  "realImportSnapshot": {
+    "status": "complete",
+    "groups": 39,
+    "selectedSlots": 41,
+    "groupsByGame": {
+      "MHW": 12,
+      "OnimushaWOTS": 15,
+      "PRAGMATA": 12
+    },
+    "nativeSnapshotSha256": "1a62afb1d73317fb988849655c4894eb6a9e317387ce7d141a06c0470dc63ab4",
+    "evidence": "2026-11-17-material-native-41.json",
+    "reconciliationEvidence": "2026-11-17-material-reconciled-41.json"
+  },
+  "realShaderTest": {
+    "editorPid": 104140,
+    "log": "F:/UEProject/G004/Saved/Logs/G004.log",
+    "lineNumber": 7147,
+    "exactCompletionLine": "[2026.11.17-09.52.29:592][  2]LogAutomationController: Display: Test Completed. Result={Success} Name={RealCompiledInstances} Path={RE2UE.Materials.RealCompiledInstances}",
+    "instances": 41,
+    "routes": 40,
+    "evidence": "2026-11-17-material-shaders-41.json"
+  }
+}

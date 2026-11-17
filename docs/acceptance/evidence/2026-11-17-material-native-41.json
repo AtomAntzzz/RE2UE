@@ -1,0 +1,2368 @@
+{
+  "scope": "Native import and explicit source-variant binding; RHI/Decal projection/visual/reload are separate gates.",
+  "models": [
+    {
+      "game": "MHW",
+      "kind": "Initial00",
+      "sourceMesh": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/14/0000/it8014_0000_1.mesh.241111606",
+      "sourceMdf": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/14/0000/it8014_0000_1_a.mdf2.45",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial00/Mesh/SK_it8014_0000_1.SK_it8014_0000_1",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "dither_p000_Mat__P_Env_BaseSimple",
+          "batch": "Initial",
+          "sample": 0,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial00/Materials/MI_dither_p000_Mat__P_Env_BaseSimple.MI_dither_p000_Mat__P_Env_BaseSimple",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial00/Materials/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e.MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial00/Materials/T_it8014_0000_a_02_albd.T_it8014_0000_a_02_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/14/0000/textures/it8014_0000_a_02_albd.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/14/0000/textures/it8014_0000_a_02_albd.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial00/Materials/T_Linear_it8014_0000_a_02_nrro.T_Linear_it8014_0000_a_02_nrro",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/14/0000/textures/it8014_0000_a_02_nrro.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/14/0000/textures/it8014_0000_a_02_nrro.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {},
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "kind": "Initial01",
+      "sourceMesh": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it56/10/0000/it5610_0000_2.mesh.241111606",
+      "sourceMdf": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it56/10/0000/it5610_0000_2.mdf2.45",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial01/Mesh/SK_it5610_0000_2.SK_it5610_0000_2",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "it5610_0000_M1",
+          "batch": "Initial",
+          "sample": 1,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial01/Materials/MI_it5610_0000_M1.MI_it5610_0000_M1",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial01/Materials/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_48fa634a496f394fa32e30b9d9f6f0ec.MR_DD2SurfaceV3_Masked_TwoSided_48fa634a496f394fa32e30b9d9f6f0ec",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial01/Materials/T_it8302_0000_a_03_albd.T_it8302_0000_a_03_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it83/02/0000/textures/it8302_0000_a_03_albd.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it83/02/0000/textures/it8302_0000_a_03_albd.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial01/Materials/T_Linear_nullnormalroughnessocclusion.T_Linear_nullnormalroughnessocclusion",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullnormalroughnessocclusion.tex.241106027"
+              ]
+            },
+            {
+              "name": "MaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial01/Materials/T_Linear_it8302_0000_a_03_atos.T_Linear_it8302_0000_a_03_atos",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it83/02/0000/textures/it8302_0000_a_03_atos.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it83/02/0000/textures/it8302_0000_a_03_atos.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseMaskAO": true,
+            "UseMaskOpacity": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "kind": "Initial02",
+      "sourceMesh": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch02/002/200/1/ch02_002_2001.mesh.241111606",
+      "sourceMdf": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch02/002/200/1/ch02_002_2001.mdf2.45",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial02/Mesh/SK_ch02_002_2001.SK_ch02_002_2001",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "skin",
+          "batch": "Initial",
+          "sample": 2,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial02/Materials/MI_skin.MI_skin",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial02/Materials/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_5fc0d59eaf2795f3b0956f98793963ea.MR_DD2SurfaceV3_Skin_Opaque_OneSided_5fc0d59eaf2795f3b0956f98793963ea",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Skin.M_DD2SurfaceV3_Skin",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial02/Materials/T_m_body_base_albd.T_m_body_base_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/character/ch02/commontextures/skin/m_body_base_albd.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch02/commontextures/skin/m_body_base_albd.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial02/Materials/T_Linear_m_body_base_nrro.T_Linear_m_body_base_nrro",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/character/ch02/commontextures/skin/m_body_base_nrro.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch02/commontextures/skin/m_body_base_nrro.tex.241106027"
+              ]
+            },
+            {
+              "name": "MaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial02/Materials/T_Linear_nullatos.T_Linear_nullatos",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullatos.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "SubsurfaceStrength": 0.5,
+            "RoughnessScale": 1.0
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.5,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "kind": "Initial03",
+      "sourceMesh": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/523/0/000/ch01_523_0000.mesh.241111606",
+      "sourceMdf": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/523/0/000/ch01_523_0000.mdf2.45",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial03/Mesh/SK_ch01_523_0000.SK_ch01_523_0000",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "hair",
+          "batch": "Initial",
+          "sample": 3,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial03/Materials/MI_hair.MI_hair",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial03/Materials/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_6c47d3b87f0871ca18ecceab6bed4c3f.MR_DD2SurfaceV3_Hair_Masked_TwoSided_6c47d3b87f0871ca18ecceab6bed4c3f",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Hair.M_DD2SurfaceV3_Hair",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial03/Materials/T_ch01_523_0000_alba.T_ch01_523_0000_alba",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/character/ch01/523/0/000/textures/ch01_523_0000_alba.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/523/0/000/textures/ch01_523_0000_alba.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial03/Materials/T_Linear_ch01_523_0000_nrro.T_Linear_ch01_523_0000_nrro",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/character/ch01/523/0/000/textures/ch01_523_0000_nrro.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/523/0/000/textures/ch01_523_0000_nrro.tex.241106027"
+              ]
+            },
+            {
+              "name": "MaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial03/Materials/T_Linear_nullwhite.T_Linear_nullwhite",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullwhite.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseBaseOpacity": true,
+            "UseMaskOpacity": false
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0,
+            "HairTipOpacity": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "kind": "Initial04",
+      "sourceMesh": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch00/000/0000/ch00_000_0000.mesh.241111606",
+      "sourceMdf": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch00/000/0000/ch00_000_0000.mdf2.45",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial04/Mesh/SK_ch00_000_0000.SK_ch00_000_0000",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "eye_L",
+          "batch": "Initial",
+          "sample": 4,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial04/Materials/MI_eye_L.MI_eye_L",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial04/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_3ff70fb516f38706a286eb051d4a8f79.MR_DD2SurfaceV3_Eye_Opaque_OneSided_3ff70fb516f38706a286eb051d4a8f79",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Eye.M_DD2SurfaceV3_Eye",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial04/Materials/T_eye_02_albd.T_eye_02_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/character/ch00/commontextures/eye/eye_02_albd.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch00/commontextures/eye/eye_02_albd.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial04/Materials/T_Linear_eye_01_nrro.T_Linear_eye_01_nrro",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/character/ch00/commontextures/eye/eye_01_nrro.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch00/commontextures/eye/eye_01_nrro.tex.241106027"
+              ]
+            },
+            {
+              "name": "EmissiveMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial04/Materials/T_nullblack_alpha_msk4.T_nullblack_alpha_msk4",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/mastermaterial/textures/nullblack_alpha_msk4.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {},
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 1.0,
+            "EyeCoatRoughness": 0.20000000298023224
+          }
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "kind": "Initial05",
+      "sourceMesh": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a08/st101_a08_01.mesh.241111606",
+      "sourceMdf": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a08/st101_a08_01.mdf2.45",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial05/Mesh/SM_st101_a08_01.SM_st101_a08_01",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "River_Mat__P_Env_Base_RoughTransparent",
+          "batch": "Initial",
+          "sample": 5,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial05/Materials/MI_River_Mat__P_Env_Base_RoughTransparent.MI_River_Mat__P_Env_Base_RoughTransparent",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial05/Materials/MaterialRoutes/MR_DD2SurfaceV3_Water_Translucent_OneSided_88903e1a3a372c17d25de67bfab40e25.MR_DD2SurfaceV3_Water_Translucent_OneSided_88903e1a3a372c17d25de67bfab40e25",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Water.M_DD2SurfaceV3_Water",
+          "textures": [
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial05/Materials/T_Linear_st001_a14_10_nrro.T_Linear_st001_a14_10_nrro",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/stage/st001/st001_a14/textures/st001_a14_10_nrro.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st001/st001_a14/textures/st001_a14_10_nrro.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {},
+          "scalars": {
+            "RoughnessScale": 0.0,
+            "Roughness": 0.0,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "kind": "Initial06",
+      "sourceMesh": null,
+      "sourceMdf": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/common/decal/dacal_roughnesswhite.mdf2.45",
+      "mesh": "",
+      "decal": true,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "lambert1",
+          "batch": "Initial",
+          "sample": 6,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial06/Materials/MI_lambert1.MI_lambert1",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial06/Materials/MaterialRoutes/MR_DD2SurfaceV3_Decal_Translucent_OneSided_efb708ab9ad3cc535d95940a735de9a9.MR_DD2SurfaceV3_Decal_Translucent_OneSided_efb708ab9ad3cc535d95940a735de9a9",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Decal.M_DD2SurfaceV3_Decal",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial06/Materials/T_lp_nullwhite.T_lp_nullwhite",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/art/library/light/lightpostlibrary/lp_assets/texture/check/lp_nullwhite.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {},
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "kind": "Initial07",
+      "sourceMesh": "F:/Reverse/REEngine/MHW/natives/stm/art/light/light_assets/mesh/st001_a27/st001_a27_screen_00.mesh.241111606",
+      "sourceMdf": "F:/Reverse/REEngine/MHW/natives/stm/art/light/light_assets/mesh/st001_a27/st001_a27_screen_00_a.mdf2.45",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial07/Mesh/SM_st001_a27_screen_00.SM_st001_a27_screen_00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "lambert2_Mat__P_Env_BaseSimple",
+          "batch": "Initial",
+          "sample": 7,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial07/Materials/MI_lambert2_Mat__P_Env_BaseSimple.MI_lambert2_Mat__P_Env_BaseSimple",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial07/Materials/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d.MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Unlit.M_DD2SurfaceV3_Unlit",
+          "textures": [
+            {
+              "name": "EmissiveMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial07/Materials/T_ibl_st001_a27_default.T_ibl_st001_a27_default",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/art/light/light_assets/ibl/ibl_st001_a27_default.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "EmissiveStrength": 1.0
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 0.5,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Initial08",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it1/it143_0010/it143_0010_00.mesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it1/it143_0010/it143_0010_00_a.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial08/Mesh/SK_it143_0010_00.SK_it143_0010_00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "it143_0010_00_A_00_Mat__P_Env_Base_Basic",
+          "batch": "Initial",
+          "sample": 8,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial08/Materials/MI_it143_0010_00_A_00_Mat__P_Env_Base_Basic.MI_it143_0010_00_A_00_Mat__P_Env_Base_Basic",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial08/Materials/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_47e5084710be3e9837f8495fff73f9e0.MR_DD2SurfaceV3_Opaque_OneSided_47e5084710be3e9837f8495fff73f9e0",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial08/Materials/T_it143_0010_00_a_00_albd.T_it143_0010_00_a_00_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/item/it1/it143_0010/textures/it143_0010_00_a_00_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it1/it143_0010/textures/it143_0010_00_a_00_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial08/Materials/T_Linear_it143_0010_00_a_00_nrmr.T_Linear_it143_0010_00_a_00_nrmr",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/item/it1/it143_0010/textures/it143_0010_00_a_00_nrmr.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it1/it143_0010/textures/it143_0010_00_a_00_nrmr.tex.251111100"
+              ]
+            },
+            {
+              "name": "MaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial08/Materials/T_Linear_nullwhite.T_Linear_nullwhite",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/rendering/nullwhite.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {},
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Initial09",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/00/ch001_00_00.mesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/00/ch001_00_00.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial09/Mesh/SK_ch001_00_00.SK_ch001_00_00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "ch001_00_00_Body_Mat",
+          "batch": "Initial",
+          "sample": 9,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial09/Materials/MI_ch001_00_00_Body_Mat.MI_ch001_00_00_Body_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial09/Materials/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_cfda1fffe3cbf99b9aec1b3e3d3839e6.MR_DD2SurfaceV3_Skin_Opaque_OneSided_cfda1fffe3cbf99b9aec1b3e3d3839e6",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Skin.M_DD2SurfaceV3_Skin",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial09/Materials/T_pl_common_body_mat_albd.T_pl_common_body_mat_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/common/textures/human/player/pl_common_body_mat_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/player/pl_common_body_mat_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial09/Materials/T_Linear_pl_common_body_mat_nrro.T_Linear_pl_common_body_mat_nrro",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/common/textures/human/player/pl_common_body_mat_nrro.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/player/pl_common_body_mat_nrro.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "SubsurfaceStrength": 0.5
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.5,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Initial10",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch003_00/20/ch003_00_20.mesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch003_00/20/ch003_00_20.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial10/Mesh/SK_ch003_00_20.SK_ch003_00_20",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "ch003_00_20_Hair_Mat",
+          "batch": "Initial",
+          "sample": 10,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial10/Materials/MI_ch003_00_20_Hair_Mat.MI_ch003_00_20_Hair_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial10/Materials/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_2fa24e09667dec90f5f776498d7aaf83.MR_DD2SurfaceV3_Hair_Masked_TwoSided_2fa24e09667dec90f5f776498d7aaf83",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Hair.M_DD2SurfaceV3_Hair",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial10/Materials/T_ch003_00_20_albd.T_ch003_00_20_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch0/ch003_00/20/textures/ch003_00_20_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch003_00/20/textures/ch003_00_20_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial10/Materials/T_Linear_ch003_00_20_nrro.T_Linear_ch003_00_20_nrro",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch0/ch003_00/20/textures/ch003_00_20_nrro.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch003_00/20/textures/ch003_00_20_nrro.tex.251111100"
+              ]
+            },
+            {
+              "name": "MaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial10/Materials/T_Linear_ch003_00_20_alp.T_Linear_ch003_00_20_alp",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch0/ch003_00/20/textures/ch003_00_20_alp.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch003_00/20/textures/ch003_00_20_alp.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {},
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0,
+            "HairTipOpacity": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Initial11",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/70/ch031_00_70_b.mesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/70/ch031_00_70_b.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial11/Mesh/SK_ch031_00_70_b.SK_ch031_00_70_b",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "ch031_00_70_Ghost_Eye_Mat",
+          "batch": "Initial",
+          "sample": 11,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial11/Materials/MI_ch031_00_70_Ghost_Eye_Mat.MI_ch031_00_70_Ghost_Eye_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial11/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_3df802e9010bd2f3a3ad328d2b2a595b.MR_DD2SurfaceV3_Eye_Opaque_OneSided_3df802e9010bd2f3a3ad328d2b2a595b",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Eye.M_DD2SurfaceV3_Eye",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial11/Materials/T_nullgray.T_nullgray",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/rendering/nullgray.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial11/Materials/T_Linear_nullnormalroughnessocclusion.T_Linear_nullnormalroughnessocclusion",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/rendering/nullnormalroughnessocclusion.tex.251111100"
+              ]
+            },
+            {
+              "name": "MaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial11/Materials/T_Linear_nullwhite.T_Linear_nullwhite",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/rendering/nullwhite.tex.251111100"
+              ]
+            },
+            {
+              "name": "EmissiveMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial11/Materials/T_nullwhite.T_nullwhite",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/rendering/nullwhite.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {},
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 1.0,
+            "EyeCoatRoughness": 0.20000000298023224
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Initial12",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/stage/st100/st100_000/st100_000_109_river00.mesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/stage/st100/st100_000/st100_000_109_river00_a.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial12/Mesh/SM_st100_000_109_river00.SM_st100_000_109_river00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "lambert1",
+          "batch": "Initial",
+          "sample": 12,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial12/Materials/MI_lambert1.MI_lambert1",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial12/Materials/MaterialRoutes/MR_DD2SurfaceV3_Water_Translucent_OneSided_ee7c01dd481c150db3cc55ec358e706f.MR_DD2SurfaceV3_Water_Translucent_OneSided_ee7c01dd481c150db3cc55ec358e706f",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Water.M_DD2SurfaceV3_Water",
+          "textures": [
+            {
+              "name": "MaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial12/Materials/T_Linear_nullwhite.T_Linear_nullwhite",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/rendering/nullwhite.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "Opacity": 0.5
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 0.5,
+            "Metallic": 0.0,
+            "Opacity": 0.5,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Initial13",
+      "sourceMesh": null,
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm41/sm41_0470/sm41_0470_00_a.mdf2.51",
+      "mesh": "",
+      "decal": true,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "sm41_0470_00_A_00_Mat__P_Env_Decal_Basic",
+          "batch": "Initial",
+          "sample": 13,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial13/Materials/MI_sm41_0470_00_A_00_Mat__P_Env_Decal_Basic.MI_sm41_0470_00_A_00_Mat__P_Env_Decal_Basic",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial13/Materials/MaterialRoutes/MR_DD2SurfaceV3_Decal_Translucent_OneSided_2dcd1629ab3e2ac134dbafe6d818ec21.MR_DD2SurfaceV3_Decal_Translucent_OneSided_2dcd1629ab3e2ac134dbafe6d818ec21",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Decal.M_DD2SurfaceV3_Decal",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial13/Materials/T_sm41_0470_00_a_00_albd.T_sm41_0470_00_a_00_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/stagemodel/sm41/sm41_0470/textures/sm41_0470_00_a_00_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm41/sm41_0470/textures/sm41_0470_00_a_00_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial13/Materials/T_Linear_sm41_0470_00_a_00_nrmr.T_Linear_sm41_0470_00_a_00_nrmr",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/stagemodel/sm41/sm41_0470/textures/sm41_0470_00_a_00_nrmr.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm41/sm41_0470/textures/sm41_0470_00_a_00_nrmr.tex.251111100"
+              ]
+            },
+            {
+              "name": "MaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial13/Materials/T_Linear_sm41_0470_00_a_00_alp.T_Linear_sm41_0470_00_a_00_alp",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/stagemodel/sm41/sm41_0470/textures/sm41_0470_00_a_00_alp.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm41/sm41_0470/textures/sm41_0470_00_a_00_alp.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {},
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Initial14",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0080/sm11_0080_01.stmesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0080/sm11_0080_01_a.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial14/Mesh/SM_sm11_0080_01.SM_sm11_0080_01",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "sm11_0080_01_Atlas_0000_Mat",
+          "batch": "Initial",
+          "sample": 14,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial14/Materials/MI_sm11_0080_01_Atlas_0000_Mat.MI_sm11_0080_01_Atlas_0000_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial14/Materials/MaterialRoutes/MR_DD2SurfaceV3_Foliage_Masked_TwoSided_c35e0845d751ddf1421f9a81dae02a1b.MR_DD2SurfaceV3_Foliage_Masked_TwoSided_c35e0845d751ddf1421f9a81dae02a1b",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Foliage.M_DD2SurfaceV3_Foliage",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial14/Materials/T_sm11_0080_00_atlas_0001_albd.T_sm11_0080_00_atlas_0001_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/stagemodel/sm11/sm11_0080/textures/sm11_0080_00_atlas_0001_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0080/textures/sm11_0080_00_atlas_0001_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial14/Materials/T_Linear_sm11_0080_00_atlas_0001_nrrt.T_Linear_sm11_0080_00_atlas_0001_nrrt",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/stagemodel/sm11/sm11_0080/textures/sm11_0080_00_atlas_0001_nrrt.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0080/textures/sm11_0080_00_atlas_0001_nrrt.tex.251111100"
+              ]
+            },
+            {
+              "name": "MaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial14/Materials/T_Linear_sm11_0080_00_atlas_0001_alp.T_Linear_sm11_0080_00_atlas_0001_alp",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/stagemodel/sm11/sm11_0080/textures/sm11_0080_00_atlas_0001_alp.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0080/textures/sm11_0080_00_atlas_0001_alp.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "SubsurfaceStrength": 0.6000000238418579
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.6000000238418579,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Initial15",
+      "sourceMesh": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm23/sm23_016/sm23_016_01.mesh.251121828",
+      "sourceMdf": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm23/sm23_016/sm23_016_01_mat.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Mesh/SM_sm23_016_01.SM_sm23_016_01",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "sm23_020_F_Mat__Env_Default",
+          "batch": "Initial",
+          "sample": 15,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/MI_sm23_020_F_Mat__Env_Default.MI_sm23_020_F_Mat__Env_Default",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_517c33a9bafbb15eb0410b9a8f37291d.MR_DD2SurfaceV3_Opaque_OneSided_517c33a9bafbb15eb0410b9a8f37291d",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/T_sm23_020_f_albd.T_sm23_020_f_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/sm23_020_f_albd.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/sm23_020_f_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/T_Linear_sm23_020_f_nrrc.T_Linear_sm23_020_f_nrrc",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/sm23_020_f_nrrc.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/sm23_020_f_nrrc.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {},
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        },
+        {
+          "slot": "sm23_021_A_Mat__Env_2Layer_Common_Dirt",
+          "batch": "Initial",
+          "sample": 16,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/MI_sm23_021_A_Mat__Env_2Layer_Common_Dirt.MI_sm23_021_A_Mat__Env_2Layer_Common_Dirt",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_db3d83fb23d4ebfff437ffdfe23d0518.MR_DD2SurfaceV3_Layered_Opaque_OneSided_db3d83fb23d4ebfff437ffdfe23d0518",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Layered.M_DD2SurfaceV3_Layered",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/T_sm23_021_a_alba.T_sm23_021_a_alba",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/sm23_021_a_alba.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/sm23_021_a_alba.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/T_Linear_nullnormalroughnessocclusion.T_Linear_nullnormalroughnessocclusion",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/systems/rendering/nullnormalroughnessocclusion.tex.251111100"
+              ]
+            },
+            {
+              "name": "LayerMaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/T_Linear_sm23_021_a_lymo.T_Linear_sm23_021_a_lymo",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/sm23_021_a_lymo.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/sm23_021_a_lymo.tex.251111100"
+              ]
+            },
+            {
+              "name": "LayerFoundationBaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/T_metal_b_albd.T_metal_b_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/metal_b_albd.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/metal_b_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "LayerFoundationPackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/T_Linear_metal_b_nrrc.T_Linear_metal_b_nrrc",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/metal_b_nrrc.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/metal_b_nrrc.tex.251111100"
+              ]
+            },
+            {
+              "name": "LayerBaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/T_metal_painted_a_albd.T_metal_painted_a_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/metal_painted_a_albd.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/metal_painted_a_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "LayerPackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Materials/T_Linear_metal_painted_a_nrrc.T_Linear_metal_painted_a_nrrc",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/metal_painted_a_nrrc.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/metal_painted_a_nrrc.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseLayerFoundation": true,
+            "UseLayer": true,
+            "UseLayer2": false,
+            "UseLayerMaskOcclusion": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.2000000476837158,
+            "Roughness": 1.2000000476837158,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0,
+            "LayerBlend": 1.0,
+            "LayerFoundationRoughness": 1.2000000476837158,
+            "LayerMetallic": 1.0,
+            "LayerRoughness": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Initial17",
+      "sourceMesh": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm26/sm26_008/sm26_008_09.mesh.251121828",
+      "sourceMdf": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm26/sm26_008/sm26_008_09_mat.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial17/Mesh/SM_sm26_008_09.SM_sm26_008_09",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "sm26_008_Q_Mat__Env_1Layer_Common_Dirt",
+          "batch": "Initial",
+          "sample": 17,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial17/Materials/MI_sm26_008_Q_Mat__Env_1Layer_Common_Dirt.MI_sm26_008_Q_Mat__Env_1Layer_Common_Dirt",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial17/Materials/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_55a4a329ec935f222dd5effdd804a589.MR_DD2SurfaceV3_Layered_Opaque_OneSided_55a4a329ec935f222dd5effdd804a589",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Layered.M_DD2SurfaceV3_Layered",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial17/Materials/T_sm26_008_q_alba.T_sm26_008_q_alba",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/sm26_008_q_alba.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/sm26_008_q_alba.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial17/Materials/T_Linear_nullnormalroughnessocclusion.T_Linear_nullnormalroughnessocclusion",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/systems/rendering/nullnormalroughnessocclusion.tex.251111100"
+              ]
+            },
+            {
+              "name": "LayerMaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial17/Materials/T_Linear_sm26_008_q_lymo.T_Linear_sm26_008_q_lymo",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/sm26_008_q_lymo.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/sm26_008_q_lymo.tex.251111100"
+              ]
+            },
+            {
+              "name": "LayerFoundationBaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial17/Materials/T_metal_painted_a_albd.T_metal_painted_a_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/metal_painted_a_albd.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/metal_painted_a_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "LayerFoundationPackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial17/Materials/T_Linear_metal_painted_a_nrrc.T_Linear_metal_painted_a_nrrc",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/metal_painted_a_nrrc.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/metal_painted_a_nrrc.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseLayerFoundation": true,
+            "UseLayer": false,
+            "UseLayerMaskOcclusion": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0,
+            "LayerBlend": 1.0,
+            "LayerFoundationRoughness": 1.0,
+            "LayerMetallic": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Initial18",
+      "sourceMesh": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0101/00/ch0101_00.mesh.251121828",
+      "sourceMdf": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0101/00/ch0101_00_mat.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial18/Mesh/SK_ch0101_00.SK_ch0101_00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "ch0101_30_Body",
+          "batch": "Initial",
+          "sample": 18,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial18/Materials/MI_ch0101_30_Body.MI_ch0101_30_Body",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial18/Materials/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_TwoSided_d7a65b862c3822f0d332aee086243784.MR_DD2SurfaceV3_Skin_Opaque_TwoSided_d7a65b862c3822f0d332aee086243784",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Skin.M_DD2SurfaceV3_Skin",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial18/Materials/T_ch0101_30_body_test_albd.T_ch0101_30_body_test_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch01/ch0101/30/ch0101_30_body_test_albd.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0101/30/ch0101_30_body_test_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial18/Materials/T_Linear_ch0101_30_body_test_nrmr.T_Linear_ch0101_30_body_test_nrmr",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch01/ch0101/30/ch0101_30_body_test_nrmr.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0101/30/ch0101_30_body_test_nrmr.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {},
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Initial19",
+      "sourceMesh": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/13/ch0000_13.mesh.251121828",
+      "sourceMdf": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/13/ch0000_13_mat.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial19/Mesh/SK_ch0000_13.SK_ch0000_13",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "ch0000_13_Fur",
+          "batch": "Initial",
+          "sample": 19,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial19/Materials/MI_ch0000_13_Fur.MI_ch0000_13_Fur",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial19/Materials/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_fb3eef4df30cd6befc206c8332913465.MR_DD2SurfaceV3_Hair_Masked_TwoSided_fb3eef4df30cd6befc206c8332913465",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Hair.M_DD2SurfaceV3_Hair",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial19/Materials/T_nullwhite.T_nullwhite",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/systems/rendering/nullwhite.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {},
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0,
+            "HairTipOpacity": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Initial20",
+      "sourceMesh": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm15/sm15_003/sm15_003_00.mesh.251121828",
+      "sourceMdf": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm15/sm15_003/sm15_003_00_mat.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial20/Mesh/SM_sm15_003_00.SM_sm15_003_00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "st30_500_sea_Mat__Env_Default",
+          "batch": "Initial",
+          "sample": 20,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial20/Materials/MI_st30_500_sea_Mat__Env_Default.MI_st30_500_sea_Mat__Env_Default",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial20/Materials/MaterialRoutes/MR_DD2SurfaceV3_Water_Translucent_OneSided_bac279300f07d14101a855bc3688220f.MR_DD2SurfaceV3_Water_Translucent_OneSided_bac279300f07d14101a855bc3688220f",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Water.M_DD2SurfaceV3_Water",
+          "textures": [],
+          "expectedScalars": {},
+          "scalars": {
+            "RoughnessScale": 0.10000000149011612,
+            "Roughness": 0.10000000149011612,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Initial21",
+      "sourceMesh": null,
+      "sourceMdf": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/00/ch0000_00_playergame_mat.mdf2.51",
+      "mesh": "",
+      "decal": true,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "ch0000_00_DetailDecal",
+          "batch": "Initial",
+          "sample": 21,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial21/Materials/MI_ch0000_00_DetailDecal.MI_ch0000_00_DetailDecal",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial21/Materials/MaterialRoutes/MR_DD2SurfaceV3_Decal_Translucent_OneSided_78830ae2600c7aa0a744082b83a0696d.MR_DD2SurfaceV3_Decal_Translucent_OneSided_78830ae2600c7aa0a744082b83a0696d",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Decal.M_DD2SurfaceV3_Decal",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial21/Materials/T_ch0000_00_detaildcal_albd.T_ch0000_00_detaildcal_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch00/ch0000/00/ch0000_00_detaildcal_albd.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/00/ch0000_00_detaildcal_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial21/Materials/T_Linear_nullnormalroughnesscavity.T_Linear_nullnormalroughnesscavity",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/mastermaterial/textures/nullnormalroughnesscavity.tex.251111100"
+              ]
+            },
+            {
+              "name": "MaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial21/Materials/T_Linear_ch0000_00_detaildcal_atoc.T_Linear_ch0000_00_detaildcal_atoc",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch00/ch0000/00/ch0000_00_detaildcal_atoc.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/00/ch0000_00_detaildcal_atoc.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {},
+          "scalars": {
+            "RoughnessScale": 0.0,
+            "Roughness": 0.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "kind": "Initial22",
+      "sourceMesh": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm12/sm12_457/sm12_457_00.stmesh.241111606",
+      "sourceMdf": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm12/sm12_457/sm12_457_00_a.mdf2.45",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial22/Mesh/SM_sm12_457_00.SM_sm12_457_00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "sm12_457_00_Billboard_Mat",
+          "batch": "Initial",
+          "sample": 22,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial22/Materials/MI_sm12_457_00_Billboard_Mat.MI_sm12_457_00_Billboard_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial22/Materials/MaterialRoutes/MR_DD2SurfaceV3_Foliage_Masked_TwoSided_651a053eac4ffdd49f4a8e7accb2b085.MR_DD2SurfaceV3_Foliage_Masked_TwoSided_651a053eac4ffdd49f4a8e7accb2b085",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Foliage.M_DD2SurfaceV3_Foliage",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial22/Materials/T_sm12_457_00_billboard_alba.T_sm12_457_00_billboard_alba",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/stagemodel/sm12/sm12_457/textures/sm12_457_00_billboard_alba.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm12/sm12_457/textures/sm12_457_00_billboard_alba.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial22/Materials/T_Linear_sm12_457_00_billboard_nrrt.T_Linear_sm12_457_00_billboard_nrrt",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/stagemodel/sm12/sm12_457/textures/sm12_457_00_billboard_nrrt.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm12/sm12_457/textures/sm12_457_00_billboard_nrrt.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "NormalPacking": true,
+            "UsePackedTranslucency": true,
+            "SubsurfaceStrength": 1.0
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 1.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Initial23",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0070/sm11_0070_02.stmesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0070/sm11_0070_02_a.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial23/Mesh/SM_sm11_0070_02.SM_sm11_0070_02",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "sm11_0070_00_Atlas_0000_Mat",
+          "batch": "Initial",
+          "sample": 23,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial23/Materials/MI_sm11_0070_00_Atlas_0000_Mat.MI_sm11_0070_00_Atlas_0000_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial23/Materials/MaterialRoutes/MR_DD2SurfaceV3_Foliage_Masked_TwoSided_e7c23ef19240267dec5f9bdfc30f1b15.MR_DD2SurfaceV3_Foliage_Masked_TwoSided_e7c23ef19240267dec5f9bdfc30f1b15",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Foliage.M_DD2SurfaceV3_Foliage",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial23/Materials/T_sm11_0070_00_atlas_0000_albd.T_sm11_0070_00_atlas_0000_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/stagemodel/sm11/sm11_0070/textures/sm11_0070_00_atlas_0000_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0070/textures/sm11_0070_00_atlas_0000_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial23/Materials/T_Linear_sm11_0070_00_atlas_0000_nrrt.T_Linear_sm11_0070_00_atlas_0000_nrrt",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/stagemodel/sm11/sm11_0070/textures/sm11_0070_00_atlas_0000_nrrt.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0070/textures/sm11_0070_00_atlas_0000_nrrt.tex.251111100"
+              ]
+            },
+            {
+              "name": "MaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial23/Materials/T_Linear_sm11_0070_00_atlas_0000_msdf.T_Linear_sm11_0070_00_atlas_0000_msdf",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/stagemodel/sm11/sm11_0070/textures/sm11_0070_00_atlas_0000_msdf.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0070/textures/sm11_0070_00_atlas_0000_msdf.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "NormalPacking": true,
+            "UsePackedTranslucency": true,
+            "SubsurfaceStrength": 0.6000000238418579,
+            "UseMaskMSDF": true,
+            "UseMaskOpacity": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.6000000238418579,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Initial24",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0051/sm11_0051_00.stmesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0051/sm11_0051_00_b.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial24/Mesh/SM_sm11_0051_00.SM_sm11_0051_00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "sm11_0051_00_Atlas_0000_Mat",
+          "batch": "Initial",
+          "sample": 24,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial24/Materials/MI_sm11_0051_00_Atlas_0000_Mat.MI_sm11_0051_00_Atlas_0000_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial24/Materials/MaterialRoutes/MR_DD2SurfaceV3_Foliage_Masked_TwoSided_c35e0845d751ddf1421f9a81dae02a1b.MR_DD2SurfaceV3_Foliage_Masked_TwoSided_c35e0845d751ddf1421f9a81dae02a1b",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Foliage.M_DD2SurfaceV3_Foliage",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial24/Materials/T_sm11_0051_00_atlas_0000_albd.T_sm11_0051_00_atlas_0000_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/stagemodel/sm11/sm11_0051/textures/sm11_0051_00_atlas_0000_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0051/textures/sm11_0051_00_atlas_0000_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial24/Materials/T_Linear_sm11_0051_00_atlas_0000_nrrt.T_Linear_sm11_0051_00_atlas_0000_nrrt",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/stagemodel/sm11/sm11_0051/textures/sm11_0051_00_atlas_0000_nrrt.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0051/textures/sm11_0051_00_atlas_0000_nrrt.tex.251111100"
+              ]
+            },
+            {
+              "name": "MaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial24/Materials/T_Linear_sm11_0051_00_atlas_0000_alp.T_Linear_sm11_0051_00_atlas_0000_alp",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/stagemodel/sm11/sm11_0051/textures/sm11_0051_00_atlas_0000_alp.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0051/textures/sm11_0051_00_atlas_0000_alp.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "NormalPacking": true,
+            "UsePackedTranslucency": true,
+            "SubsurfaceStrength": 0.4000000059604645
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.4000000059604645,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Initial25",
+      "sourceMesh": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm16/sm16_010/sm16_010_00.stmesh.251008524",
+      "sourceMdf": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm16/sm16_010/sm16_010_00_mat.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial25/Mesh/SM_sm16_010_00.SM_sm16_010_00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "tx_013_Mat",
+          "batch": "Initial",
+          "sample": 25,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial25/Materials/MI_tx_013_Mat.MI_tx_013_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial25/Materials/MaterialRoutes/MR_DD2SurfaceV3_Foliage_Masked_TwoSided_c55e4f279d5a4a3774e1c7c7e06b778b.MR_DD2SurfaceV3_Foliage_Masked_TwoSided_c55e4f279d5a4a3774e1c7c7e06b778b",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Foliage.M_DD2SurfaceV3_Foliage",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial25/Materials/T_tx_013_alba.T_tx_013_alba",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/tx_013_alba.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/tx_013_alba.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial25/Materials/T_Linear_tx_013_nrrt.T_Linear_tx_013_nrrt",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/tx_013_nrrt.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/tx_013_nrrt.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "NormalPacking": true,
+            "UsePackedTranslucency": true,
+            "SubsurfaceStrength": 1.0
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 0.5,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 1.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "kind": "Initial26",
+      "sourceMesh": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a08/st101_a08_03.mesh.241111606",
+      "sourceMdf": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a08/st101_a08_03.mdf2.45",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial26/Mesh/SM_st101_a08_03.SM_st101_a08_03",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "River_Mat__P_Env_Base_RoughTransparent",
+          "batch": "Initial",
+          "sample": 26,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial26/Materials/MI_River_Mat__P_Env_Base_RoughTransparent.MI_River_Mat__P_Env_Base_RoughTransparent",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial26/Materials/MaterialRoutes/MR_DD2SurfaceV3_Water_Translucent_OneSided_88903e1a3a372c17d25de67bfab40e25.MR_DD2SurfaceV3_Water_Translucent_OneSided_88903e1a3a372c17d25de67bfab40e25",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Water.M_DD2SurfaceV3_Water",
+          "textures": [
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial26/Materials/T_Linear_st001_a14_10_nrro.T_Linear_st001_a14_10_nrro",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/stage/st001/st001_a14/textures/st001_a14_10_nrro.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st001/st001_a14/textures/st001_a14_10_nrro.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "RoughnessScale": 0.0,
+            "UseWaterDepth": false,
+            "UseWaterFlow": false
+          },
+          "scalars": {
+            "RoughnessScale": 0.0,
+            "Roughness": 0.0,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Initial27",
+      "sourceMesh": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm26/sm26_023/sm26_023_0005.mesh.251121828",
+      "sourceMdf": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm26/sm26_023/sm26_023_0005_mat.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial27/Mesh/SM_sm26_023_0005.SM_sm26_023_0005",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "sm23_016_N_Mat__Env_1Layer_Dirt",
+          "batch": "Initial",
+          "sample": 27,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial27/Materials/MI_sm23_016_N_Mat__Env_1Layer_Dirt.MI_sm23_016_N_Mat__Env_1Layer_Dirt",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial27/Materials/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_5c8c1b9c140277028257f08d26af1c89.MR_DD2SurfaceV3_Layered_Opaque_OneSided_5c8c1b9c140277028257f08d26af1c89",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Layered.M_DD2SurfaceV3_Layered",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial27/Materials/T_metal_painted_a_albd.T_metal_painted_a_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/metal_painted_a_albd.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/metal_painted_a_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial27/Materials/T_Linear_metal_painted_a_nrrc.T_Linear_metal_painted_a_nrrc",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/metal_painted_a_nrrc.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/metal_painted_a_nrrc.tex.251111100"
+              ]
+            },
+            {
+              "name": "LayerMaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial27/Materials/T_Linear_sm23_016_n_lymo.T_Linear_sm23_016_n_lymo",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/environment/textures/sm23_016_n_lymo.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/textures/sm23_016_n_lymo.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseBaseMap": true,
+            "UseNormalMap": true,
+            "NormalPacking": true,
+            "UseLayerFoundation": false,
+            "UseLayerMaskOcclusion": true,
+            "UseBaseUV1": false
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0,
+            "LayerBlend": 1.0,
+            "LayerMetallic": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Initial28",
+      "sourceMesh": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm29/sm29_089/sm29_089_8104.mesh.251121828",
+      "sourceMdf": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm29/sm29_089/sm29_089_8104_mat.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial28/Mesh/SM_sm29_089_8104.SM_sm29_089_8104",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "sm31_200_B_Mat__Env_2Layer_Dirt",
+          "batch": "Initial",
+          "sample": 28,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial28/Materials/MI_sm31_200_B_Mat__Env_2Layer_Dirt.MI_sm31_200_B_Mat__Env_2Layer_Dirt",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial28/Materials/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_d2782db12032ee000e4d2e95b5adb413.MR_DD2SurfaceV3_Layered_Opaque_OneSided_d2782db12032ee000e4d2e95b5adb413",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Layered.M_DD2SurfaceV3_Layered",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial28/Materials/T_18gray.T_18gray",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/mastermaterial/textures/18gray.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial28/Materials/T_Linear_nullnormalroughnessocclusion.T_Linear_nullnormalroughnessocclusion",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/systems/rendering/nullnormalroughnessocclusion.tex.251111100"
+              ]
+            },
+            {
+              "name": "LayerMaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial28/Materials/T_Linear_nullwhite.T_Linear_nullwhite",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/systems/rendering/nullwhite.tex.251111100"
+              ]
+            },
+            {
+              "name": "LayerBaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial28/Materials/T_18gray.T_18gray",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/mastermaterial/textures/18gray.tex.251111100"
+              ]
+            },
+            {
+              "name": "LayerPackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial28/Materials/T_Linear_nullnormalroughnessocclusion.T_Linear_nullnormalroughnessocclusion",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/systems/rendering/nullnormalroughnessocclusion.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseBaseMap": true,
+            "UseNormalMap": true,
+            "NormalPacking": true,
+            "UseLayerFoundation": false,
+            "UseLayerMaskOcclusion": true,
+            "UseBaseUV1": false
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0,
+            "LayerBlend": 1.0,
+            "LayerMetallic": 1.0,
+            "LayerRoughness": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Initial29",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/ch001_00_10.mesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/ch001_00_10.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SK_ch001_00_10.SK_ch001_00_10",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "human_eyeball_01_Mat",
+          "batch": "Initial",
+          "sample": 29,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_3ff70fb516f38706a286eb051d4a8f79.MR_DD2SurfaceV3_Eye_Opaque_OneSided_3ff70fb516f38706a286eb051d4a8f79",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Eye.M_DD2SurfaceV3_Eye",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/T_human_eyeball_01_albd.T_human_eyeball_01_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/common/textures/human/eye/human_eyeball_01_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/eye/human_eyeball_01_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/T_Linear_human_eyeball_01_nrro.T_Linear_human_eyeball_01_nrro",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/common/textures/human/eye/human_eyeball_01_nrro.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/common/textures/human/eye/human_eyeball_01_nrro.tex.251111100"
+              ]
+            },
+            {
+              "name": "EmissiveMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Materials/T_nullblack.T_nullblack",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/rendering/nullblack.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseBaseMap": true,
+            "UseNormalMap": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 4.0,
+            "EyeCoatRoughness": 0.20000000298023224
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Initial30",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch1/ch102/01/00/ch102_01_00.mesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch1/ch102/01/00/ch102_01_00.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial30/Mesh/SK_ch102_01_00.SK_ch102_01_00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "ch102_01_00_eye_Mat",
+          "batch": "Initial",
+          "sample": 30,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial30/Materials/MI_ch102_01_00_eye_Mat.MI_ch102_01_00_eye_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial30/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_3ff70fb516f38706a286eb051d4a8f79.MR_DD2SurfaceV3_Eye_Opaque_OneSided_3ff70fb516f38706a286eb051d4a8f79",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Eye.M_DD2SurfaceV3_Eye",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial30/Materials/T_ch101_01_00_eye_albd.T_ch101_01_00_eye_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch1/ch101/01/00/textures/ch101_01_00_eye_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch1/ch101/01/00/textures/ch101_01_00_eye_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial30/Materials/T_Linear_ch101_01_00_eye_nrro.T_Linear_ch101_01_00_eye_nrro",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch1/ch101/01/00/textures/ch101_01_00_eye_nrro.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch1/ch101/01/00/textures/ch101_01_00_eye_nrro.tex.251111100"
+              ]
+            },
+            {
+              "name": "EmissiveMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial30/Materials/T_ch101_01_00_eye_emi.T_ch101_01_00_eye_emi",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/character/ch1/ch101/01/00/textures/ch101_01_00_eye_emi.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch1/ch101/01/00/textures/ch101_01_00_eye_emi.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseBaseMap": true,
+            "UseNormalMap": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 3.0,
+            "EyeCoatRoughness": 0.20000000298023224
+          }
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "kind": "Initial31",
+      "sourceMesh": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/61/it8261_0000_0.stmesh.241111606",
+      "sourceMdf": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/61/it8261_0000_0_a.mdf2.45",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial31/Mesh/SM_it8261_0000_0.SM_it8261_0000_0",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "it8261_0000_0_Mat",
+          "batch": "Initial",
+          "sample": 31,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial31/Materials/MI_it8261_0000_0_Mat.MI_it8261_0000_0_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial31/Materials/MaterialRoutes/MR_DD2SurfaceV3_Foliage_Masked_TwoSided_e7c23ef19240267dec5f9bdfc30f1b15.MR_DD2SurfaceV3_Foliage_Masked_TwoSided_e7c23ef19240267dec5f9bdfc30f1b15",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Foliage.M_DD2SurfaceV3_Foliage",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial31/Materials/T_it8261_0000_0_alb.T_it8261_0000_0_alb",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it82/61/textures/it8261_0000_0_alb.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/61/textures/it8261_0000_0_alb.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial31/Materials/T_Linear_it8261_0000_0_nrrt.T_Linear_it8261_0000_0_nrrt",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it82/61/textures/it8261_0000_0_nrrt.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/61/textures/it8261_0000_0_nrrt.tex.241106027"
+              ]
+            },
+            {
+              "name": "MaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial31/Materials/T_Linear_it8261_0000_0_msdf.T_Linear_it8261_0000_0_msdf",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it82/61/textures/it8261_0000_0_msdf.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/61/textures/it8261_0000_0_msdf.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseMaskMSDF": true,
+            "UseMaskOpacity": true,
+            "UsePackedTranslucency": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 2.0999999046325684,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "kind": "Extra00",
+      "sourceMesh": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it91/07/0080/it9107_0080_0.mesh.241111606",
+      "sourceMdf": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it91/07/0080/it9107_0080_0_a.mdf2.45",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Mesh/SK_it9107_0080_0.SK_it9107_0080_0",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "lambert1_Mat__P_Env_BaseSimple",
+          "batch": "Extra",
+          "sample": 0,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Materials/MI_lambert1_Mat__P_Env_BaseSimple.MI_lambert1_Mat__P_Env_BaseSimple",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Materials/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_0647ad586379087862e8945d25185174.MR_DD2SurfaceV3_Layered_Opaque_OneSided_0647ad586379087862e8945d25185174",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Layered.M_DD2SurfaceV3_Layered",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Materials/T_sm43_644_a_00_albd.T_sm43_644_a_00_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/stagemodel/sm43/sm43_644/textures/sm43_644_a_00_albd.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm43/sm43_644/textures/sm43_644_a_00_albd.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Materials/T_Linear_sm43_644_a_00_nrro.T_Linear_sm43_644_a_00_nrro",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/stagemodel/sm43/sm43_644/textures/sm43_644_a_00_nrro.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm43/sm43_644/textures/sm43_644_a_00_nrro.tex.241106027"
+              ]
+            },
+            {
+              "name": "SourceDetailRBaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Materials/T_cc_pattern_02_l_albd.T_cc_pattern_02_l_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/library/detail/001/textures/capcom/surface/cc_pattern_02_l/cc_pattern_02_l_albd.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/library/detail/001/textures/capcom/surface/cc_pattern_02_l/cc_pattern_02_l_albd.tex.241106027"
+              ]
+            },
+            {
+              "name": "SourceDetailRPackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Materials/T_Linear_cc_pattern_02_l_nrrh.T_Linear_cc_pattern_02_l_nrrh",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/library/detail/001/textures/capcom/surface/cc_pattern_02_l/cc_pattern_02_l_nrrh.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/library/detail/001/textures/capcom/surface/cc_pattern_02_l/cc_pattern_02_l_nrrh.tex.241106027"
+              ]
+            },
+            {
+              "name": "SourceDetailGBaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Materials/T_cc_pattern_03_l_albd.T_cc_pattern_03_l_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/library/detail/001/textures/capcom/surface/cc_pattern_03_l/cc_pattern_03_l_albd.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/library/detail/001/textures/capcom/surface/cc_pattern_03_l/cc_pattern_03_l_albd.tex.241106027"
+              ]
+            },
+            {
+              "name": "SourceDetailGPackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Materials/T_Linear_cc_pattern_03_l_nrrh.T_Linear_cc_pattern_03_l_nrrh",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/library/detail/001/textures/capcom/surface/cc_pattern_03_l/cc_pattern_03_l_nrrh.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/library/detail/001/textures/capcom/surface/cc_pattern_03_l/cc_pattern_03_l_nrrh.tex.241106027"
+              ]
+            },
+            {
+              "name": "SourceDetailBBaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Materials/T_cc_metal_03_l_albd.T_cc_metal_03_l_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/library/detail/001/textures/capcom/surface/cc_metal_03_l/cc_metal_03_l_albd.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/library/detail/001/textures/capcom/surface/cc_metal_03_l/cc_metal_03_l_albd.tex.241106027"
+              ]
+            },
+            {
+              "name": "SourceDetailBPackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Materials/T_Linear_cc_metal_03_l_nrrh.T_Linear_cc_metal_03_l_nrrh",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/library/detail/001/textures/capcom/surface/cc_metal_03_l/cc_metal_03_l_nrrh.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/library/detail/001/textures/capcom/surface/cc_metal_03_l/cc_metal_03_l_nrrh.tex.241106027"
+              ]
+            },
+            {
+              "name": "SourceDetailMaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Materials/T_Linear_sm43_644_a_00_detail_msk4.T_Linear_sm43_644_a_00_detail_msk4",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/stagemodel/sm43/sm43_644/textures/sm43_644_a_00_detail_msk4.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm43/sm43_644/textures/sm43_644_a_00_detail_msk4.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseSourceDetail": true,
+            "UseSourceDetailR": true,
+            "UseSourceDetailG": true,
+            "UseSourceDetailB": true,
+            "UseSourceOctNormal": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0,
+            "SourceDetailRRoughness": 0.7099999785423279,
+            "SourceDetailRRoughnessBlend": 1.0,
+            "SourceDetailRMetallic": 0.5,
+            "SourceDetailRNormalStrength": 0.5,
+            "SourceDetailRHeightThreshold": 0.5,
+            "SourceDetailRHeightWidth": 0.0,
+            "SourceDetailRUseHeight": 0.0,
+            "SourceDetailRFlip": 0.0,
+            "SourceDetailRNormalYSign": 1.0,
+            "SourceDetailGRoughness": 0.6899999976158142,
+            "SourceDetailGRoughnessBlend": 1.0,
+            "SourceDetailGMetallic": 0.5,
+            "SourceDetailGNormalStrength": 0.5,
+            "SourceDetailGHeightThreshold": 0.5,
+            "SourceDetailGHeightWidth": 0.0,
+            "SourceDetailGUseHeight": 0.0,
+            "SourceDetailGFlip": 0.0,
+            "SourceDetailGNormalYSign": 1.0,
+            "SourceDetailBRoughness": 0.28999999165534973,
+            "SourceDetailBRoughnessBlend": 1.0,
+            "SourceDetailBMetallic": 0.5,
+            "SourceDetailBNormalStrength": 0.5,
+            "SourceDetailBHeightThreshold": 0.5,
+            "SourceDetailBHeightWidth": 0.20000000298023224,
+            "SourceDetailBUseHeight": 0.0,
+            "SourceDetailBFlip": 0.0,
+            "SourceDetailBNormalYSign": 1.0,
+            "SourceDetailModulate": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Extra01",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it6/it623_0011/it623_0011_00.mesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it6/it623_0011/it623_0011_00_a.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra01/Mesh/SK_it623_0011_00.SK_it623_0011_00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "it623_0011_00_A_00_Mat__P_Env_Base_Detail2Layer",
+          "batch": "Extra",
+          "sample": 1,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra01/Materials/MI_it623_0011_00_A_00_Mat__P_Env_Base_Detail2Layer.MI_it623_0011_00_A_00_Mat__P_Env_Base_Detail2Layer",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra01/Materials/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_273cc89deb6274373cd1942248e9280a.MR_DD2SurfaceV3_Layered_Opaque_OneSided_273cc89deb6274373cd1942248e9280a",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Layered.M_DD2SurfaceV3_Layered",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra01/Materials/T_it623_0011_00_a_00_albd.T_it623_0011_00_a_00_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/item/it6/it623_0011/textures/it623_0011_00_a_00_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it6/it623_0011/textures/it623_0011_00_a_00_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra01/Materials/T_Linear_it623_0011_00_a_00_nrmr.T_Linear_it623_0011_00_a_00_nrmr",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/item/it6/it623_0011/textures/it623_0011_00_a_00_nrmr.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it6/it623_0011/textures/it623_0011_00_a_00_nrmr.tex.251111100"
+              ]
+            },
+            {
+              "name": "SourceDetailRBaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra01/Materials/T_se1ndbya_detail_albd.T_se1ndbya_detail_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/library/ground/002/textures/megascans/detail/sand_surface_se1ndbya_detail/se1ndbya_detail_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/ground/002/textures/megascans/detail/sand_surface_se1ndbya_detail/se1ndbya_detail_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "SourceDetailRPackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra01/Materials/T_Linear_se1ndbya_detail_nrrh.T_Linear_se1ndbya_detail_nrrh",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/library/ground/002/textures/megascans/detail/sand_surface_se1ndbya_detail/se1ndbya_detail_nrrh.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/ground/002/textures/megascans/detail/sand_surface_se1ndbya_detail/se1ndbya_detail_nrrh.tex.251111100"
+              ]
+            },
+            {
+              "name": "SourceDetailGBaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra01/Materials/T_vl1lfb3fw_detail_albd.T_vl1lfb3fw_detail_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/library/ground/002/textures/megascans/detail/ground_forest_vl1lfb3fw_detail/vl1lfb3fw_detail_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/ground/002/textures/megascans/detail/ground_forest_vl1lfb3fw_detail/vl1lfb3fw_detail_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "SourceDetailGPackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra01/Materials/T_Linear_vl1lfb3fw_detail_nrrh.T_Linear_vl1lfb3fw_detail_nrrh",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/library/ground/002/textures/megascans/detail/ground_forest_vl1lfb3fw_detail/vl1lfb3fw_detail_nrrh.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/ground/002/textures/megascans/detail/ground_forest_vl1lfb3fw_detail/vl1lfb3fw_detail_nrrh.tex.251111100"
+              ]
+            },
+            {
+              "name": "SourceDetailMaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra01/Materials/T_Linear_it623_0011_00_a_00_detail_msk2.T_Linear_it623_0011_00_a_00_detail_msk2",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/item/it6/it623_0011/textures/it623_0011_00_a_00_detail_msk2.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it6/it623_0011/textures/it623_0011_00_a_00_detail_msk2.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseSourceDetail": true,
+            "UseSourceDetailR": true,
+            "UseSourceDetailG": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0,
+            "SourceDetailRRoughness": 0.5,
+            "SourceDetailRRoughnessBlend": 1.0,
+            "SourceDetailRMetallic": 0.5,
+            "SourceDetailRNormalStrength": 0.9800000190734863,
+            "SourceDetailRHeightThreshold": 1.0,
+            "SourceDetailRHeightWidth": 0.0,
+            "SourceDetailRUseHeight": 1.0,
+            "SourceDetailRFlip": 0.0,
+            "SourceDetailRNormalYSign": 1.0,
+            "SourceDetailGRoughness": 0.6000000238418579,
+            "SourceDetailGRoughnessBlend": 1.0,
+            "SourceDetailGMetallic": 0.5,
+            "SourceDetailGNormalStrength": 1.0,
+            "SourceDetailGHeightThreshold": 1.0,
+            "SourceDetailGHeightWidth": 0.0,
+            "SourceDetailGUseHeight": 1.0,
+            "SourceDetailGFlip": 0.0,
+            "SourceDetailGNormalYSign": 1.0,
+            "SourceDetailModulate": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Extra02",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm15/sm15_0101/sm15_0101_00.mesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm15/sm15_0101/sm15_0101_00_a.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Mesh/SM_sm15_0101_00.SM_sm15_0101_00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "sm15_0101_00_A_00_Mat__P_Env_GB_Detail3Layer",
+          "batch": "Extra",
+          "sample": 2,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Materials/MI_sm15_0101_00_A_00_Mat__P_Env_GB_Detail3Layer.MI_sm15_0101_00_A_00_Mat__P_Env_GB_Detail3Layer",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Materials/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_283fc95b73401f8e29d17c9b2de6f1d4.MR_DD2SurfaceV3_Layered_Opaque_OneSided_283fc95b73401f8e29d17c9b2de6f1d4",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Layered.M_DD2SurfaceV3_Layered",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Materials/T_ms_scnml1p0_00_albd.T_ms_scnml1p0_00_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/library/ground/002/textures/megascans/surface/soil_mud_scnml1p0_00/ms_scnml1p0_00_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/ground/002/textures/megascans/surface/soil_mud_scnml1p0_00/ms_scnml1p0_00_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Materials/T_Linear_ms_scnml1p0_00_nrmr.T_Linear_ms_scnml1p0_00_nrmr",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/library/ground/002/textures/megascans/surface/soil_mud_scnml1p0_00/ms_scnml1p0_00_nrmr.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/ground/002/textures/megascans/surface/soil_mud_scnml1p0_00/ms_scnml1p0_00_nrmr.tex.251111100"
+              ]
+            },
+            {
+              "name": "SourceDetailRBaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Materials/T_ms_olgtnop0_00_albd.T_ms_olgtnop0_00_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/library/ground/002/textures/megascans/surface/grass_dried_olgtnop0_00/ms_olgtnop0_00_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/ground/002/textures/megascans/surface/grass_dried_olgtnop0_00/ms_olgtnop0_00_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "SourceDetailRPackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Materials/T_Linear_ms_olgtnop0_00_nrrh.T_Linear_ms_olgtnop0_00_nrrh",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/library/ground/002/textures/megascans/surface/grass_dried_olgtnop0_00/ms_olgtnop0_00_nrrh.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/ground/002/textures/megascans/surface/grass_dried_olgtnop0_00/ms_olgtnop0_00_nrrh.tex.251111100"
+              ]
+            },
+            {
+              "name": "SourceDetailGBaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Materials/T_ms_pjwhw0_00_albd.T_ms_pjwhw0_00_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/library/ground/002/textures/megascans/surface/grass_dried_pjwhw0_00/ms_pjwhw0_00_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/ground/002/textures/megascans/surface/grass_dried_pjwhw0_00/ms_pjwhw0_00_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "SourceDetailGPackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Materials/T_Linear_ms_pjwhw0_00_nrrh.T_Linear_ms_pjwhw0_00_nrrh",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/library/ground/002/textures/megascans/surface/grass_dried_pjwhw0_00/ms_pjwhw0_00_nrrh.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/ground/002/textures/megascans/surface/grass_dried_pjwhw0_00/ms_pjwhw0_00_nrrh.tex.251111100"
+              ]
+            },
+            {
+              "name": "SourceDetailBBaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Materials/T_ms_scnml1p0_00_albd.T_ms_scnml1p0_00_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/library/ground/002/textures/megascans/surface/soil_mud_scnml1p0_00/ms_scnml1p0_00_albd.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/ground/002/textures/megascans/surface/soil_mud_scnml1p0_00/ms_scnml1p0_00_albd.tex.251111100"
+              ]
+            },
+            {
+              "name": "SourceDetailBPackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Materials/T_Linear_ms_scnml1p0_00_nrrh.T_Linear_ms_scnml1p0_00_nrrh",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/library/ground/002/textures/megascans/surface/soil_mud_scnml1p0_00/ms_scnml1p0_00_nrrh.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/ground/002/textures/megascans/surface/soil_mud_scnml1p0_00/ms_scnml1p0_00_nrrh.tex.251111100"
+              ]
+            },
+            {
+              "name": "SourceDetailMaskMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Materials/T_Linear_sm15_0101_00_a_00_detail_msk3.T_Linear_sm15_0101_00_a_00_detail_msk3",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/streaming/art/model/stagemodel/sm15/sm15_0101/textures/sm15_0101_00_a_00_detail_msk3.tex.251111100",
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm15/sm15_0101/textures/sm15_0101_00_a_00_detail_msk3.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseSourceDetail": true,
+            "UseSourceDetailR": true,
+            "UseSourceDetailG": true,
+            "UseSourceDetailB": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 1.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0,
+            "SourceDetailRRoughness": 0.4399999976158142,
+            "SourceDetailRRoughnessBlend": 1.0,
+            "SourceDetailRMetallic": 0.5,
+            "SourceDetailRNormalStrength": 1.0,
+            "SourceDetailRHeightThreshold": 1.0,
+            "SourceDetailRHeightWidth": 0.0,
+            "SourceDetailRUseHeight": 1.0,
+            "SourceDetailRFlip": 0.0,
+            "SourceDetailRNormalYSign": 1.0,
+            "SourceDetailGRoughness": 0.5799999833106995,
+            "SourceDetailGRoughnessBlend": 1.0,
+            "SourceDetailGMetallic": 0.5,
+            "SourceDetailGNormalStrength": 1.0,
+            "SourceDetailGHeightThreshold": 1.0,
+            "SourceDetailGHeightWidth": 0.0,
+            "SourceDetailGUseHeight": 1.0,
+            "SourceDetailGFlip": 0.0,
+            "SourceDetailGNormalYSign": 1.0,
+            "SourceDetailBRoughness": 0.4699999988079071,
+            "SourceDetailBRoughnessBlend": 1.0,
+            "SourceDetailBMetallic": 0.5,
+            "SourceDetailBNormalStrength": 1.0,
+            "SourceDetailBHeightThreshold": 1.0,
+            "SourceDetailBHeightWidth": 0.0,
+            "SourceDetailBUseHeight": 1.0,
+            "SourceDetailBFlip": 1.0,
+            "SourceDetailBNormalYSign": 1.0,
+            "SourceDetailModulate": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Extra03",
+      "sourceMesh": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/10/ch0000_10.mesh.251121828",
+      "sourceMdf": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/10/ch0000_10_mat.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/SK_ch0000_10.SK_ch0000_10",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "EyeBall_L_Mat",
+          "batch": "Extra",
+          "sample": 3,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_L_Mat.MI_EyeBall_L_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Eye.M_DD2SurfaceV3_Eye",
+          "textures": [
+            {
+              "name": "PragEyeIrisMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/T_ch0000_00_iris_typeg_alb.T_ch0000_00_iris_typeg_alb",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch00/ch0000/10/ch0000_00_iris_typeg_alb.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/10/ch0000_00_iris_typeg_alb.tex.251111100"
+              ]
+            },
+            {
+              "name": "PragEyeScleraMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/T_Linear_vein_master.T_Linear_vein_master",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/mastermaterial/textures/eyetextures/vein_master.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/mastermaterial/textures/eyetextures/vein_master.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UsePragmataEye": true,
+            "PragEyeIrisRadius": 0.6200000047683716,
+            "EyeCoatRoughness": 0.009999999776482582
+          },
+          "scalars": {
+            "RoughnessScale": 0.009999999776482582,
+            "Roughness": 0.009999999776482582,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0,
+            "EyeCoatRoughness": 0.009999999776482582,
+            "PragEyeRednessMask": 0.4000000059604645,
+            "PragEyeRednessPower": 1.0,
+            "PragEyeScleraStartUV": -0.07000000029802322,
+            "PragEyeIrisRadius": 0.6200000047683716,
+            "PragEyeIrisStartUV": 0.0,
+            "PragEyeIrisEndUV": 1.0,
+            "PragEyeBlendRadius": 0.30000001192092896,
+            "PragEyeLimbusRadius": 0.3400000035762787,
+            "PragEyeLimbusPower": 1.0,
+            "PragEyeOutsideLimbusRadius": 0.15000000596046448,
+            "PragEyeLayer1Mask": 1.0,
+            "PragEyeLayer1Power": 0.699999988079071,
+            "PragEyeLayer2Mask": 1.0,
+            "PragEyeLayer2Power": 0.0,
+            "PragEyeLayer3Mask": 0.0,
+            "PragEyeLayer3Power": 0.0,
+            "PragEyeLayer1Rotation": 0.5972222089767456,
+            "PragEyeLayer2Rotation": 0.5422500371932983,
+            "PragEyeLayer3Rotation": 0.622249960899353
+          }
+        },
+        {
+          "slot": "EyeBall_R_Mat",
+          "batch": "Extra",
+          "sample": 4,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MI_EyeBall_R_Mat.MI_EyeBall_R_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Eye.M_DD2SurfaceV3_Eye",
+          "textures": [
+            {
+              "name": "PragEyeIrisMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/T_ch0000_00_iris_typeg_alb.T_ch0000_00_iris_typeg_alb",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch00/ch0000/10/ch0000_00_iris_typeg_alb.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/10/ch0000_00_iris_typeg_alb.tex.251111100"
+              ]
+            },
+            {
+              "name": "PragEyeScleraMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Materials/T_Linear_vein_master.T_Linear_vein_master",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/mastermaterial/textures/eyetextures/vein_master.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/mastermaterial/textures/eyetextures/vein_master.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UsePragmataEye": true,
+            "PragEyeIrisRadius": 0.5799999833106995,
+            "EyeCoatRoughness": 0.009999999776482582
+          },
+          "scalars": {
+            "RoughnessScale": 0.009999999776482582,
+            "Roughness": 0.009999999776482582,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0,
+            "EyeCoatRoughness": 0.009999999776482582,
+            "PragEyeRednessMask": 0.4000000059604645,
+            "PragEyeRednessPower": 1.0,
+            "PragEyeScleraStartUV": -0.07000000029802322,
+            "PragEyeIrisRadius": 0.5799999833106995,
+            "PragEyeIrisStartUV": 0.0,
+            "PragEyeIrisEndUV": 1.0,
+            "PragEyeBlendRadius": 0.30000001192092896,
+            "PragEyeLimbusRadius": 0.3400000035762787,
+            "PragEyeLimbusPower": 1.0,
+            "PragEyeOutsideLimbusRadius": 0.15000000596046448,
+            "PragEyeLayer1Mask": 1.0,
+            "PragEyeLayer1Power": 0.699999988079071,
+            "PragEyeLayer2Mask": 1.0,
+            "PragEyeLayer2Power": 0.0,
+            "PragEyeLayer3Mask": 0.0,
+            "PragEyeLayer3Power": 0.0,
+            "PragEyeLayer1Rotation": 0.5972222089767456,
+            "PragEyeLayer2Rotation": 0.5422500371932983,
+            "PragEyeLayer3Rotation": 0.622249960899353
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Extra05",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/light/light_assets/mesh/probebakemesh/emilight_cylinder_00.mesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/light/light_assets/mesh/probebakemesh/emilight_cylinder_00.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra05/Mesh/SM_emilight_cylinder_00.SM_emilight_cylinder_00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "mt_Emi_omote",
+          "batch": "Extra",
+          "sample": 5,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra05/Materials/MI_mt_Emi_omote.MI_mt_Emi_omote",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra05/Materials/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_TwoSided_6cdefc90ae13ac0ce6d36eb1c9ae0642.MR_DD2SurfaceV3_Unlit_Opaque_TwoSided_6cdefc90ae13ac0ce6d36eb1c9ae0642",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Unlit.M_DD2SurfaceV3_Unlit",
+          "textures": [
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra05/Materials/T_Linear_lp_nullnormal.T_Linear_lp_nullnormal",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/library/light/lightpostlibrary/lp_assets/texture/check/lp_nullnormal.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseEmissionOnly": true,
+            "EmissiveStrength": 0.0,
+            "UseEmissiveMap": false
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 0.5,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "kind": "Extra06",
+      "sourceMesh": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/effect/vfx_default_axis.mesh.260209350",
+      "sourceMdf": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/effect/vfx_default_axis.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra06/Mesh/SM_vfx_default_axis.SM_vfx_default_axis",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "lambert1",
+          "batch": "Extra",
+          "sample": 6,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra06/Materials/MI_lambert1.MI_lambert1",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra06/Materials/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d.MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Unlit.M_DD2SurfaceV3_Unlit",
+          "textures": [
+            {
+              "name": "EmissiveMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra06/Materials/T_vfx_default_axis_alb.T_vfx_default_axis_alb",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/effect/vfx_default_axis_alb.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseEmissionOnly": true,
+            "EmissiveStrength": 1.0,
+            "UseEmissiveMap": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 0.5,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Extra07",
+      "sourceMesh": "F:/Reverse/REEngine/PRAGMATA/natives/stm/systems/effect/vfx_default_axis.mesh.251121828",
+      "sourceMdf": "F:/Reverse/REEngine/PRAGMATA/natives/stm/systems/effect/vfx_default_axis.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra07/Mesh/SM_vfx_default_axis.SM_vfx_default_axis",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "lambert1",
+          "batch": "Extra",
+          "sample": 7,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra07/Materials/MI_lambert1.MI_lambert1",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra07/Materials/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d.MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Unlit.M_DD2SurfaceV3_Unlit",
+          "textures": [
+            {
+              "name": "EmissiveMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra07/Materials/T_vfx_default_axis_alb.T_vfx_default_axis_alb",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/systems/effect/vfx_default_axis_alb.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseEmissionOnly": true,
+            "EmissiveStrength": 1.0,
+            "UseEmissiveMap": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 0.5,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "Extra08",
+      "sourceMesh": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch58/ch5800/00/ch5800_00.mesh.251121828",
+      "sourceMdf": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch58/ch5800/00/ch5800_00_mat.mdf2.51",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra08/Mesh/SK_ch5800_00.SK_ch5800_00",
+      "decal": false,
+      "scope": "Exact selected MDF imported separately; tested mesh slots explicitly rebound to selected variant.",
+      "slots": [
+        {
+          "slot": "ch5800_00_RedWeak_NoStamp",
+          "batch": "Extra",
+          "sample": 8,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra08/Materials/MI_ch5800_00_RedWeak_NoStamp.MI_ch5800_00_RedWeak_NoStamp",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra08/Materials/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d.MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Unlit.M_DD2SurfaceV3_Unlit",
+          "textures": [
+            {
+              "name": "EmissiveMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra08/Materials/T_ch5800_00_weakness_albd.T_ch5800_00_weakness_albd",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch58/ch5800/00/ch5800_00_weakness_albd.tex.251111100",
+                "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch58/ch5800/00/ch5800_00_weakness_albd.tex.251111100"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseEmissionOnly": true,
+            "EmissiveStrength": 300.0,
+            "UseEmissiveMap": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 0.5,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 300.0
+          }
+        }
+      ]
+    }
+  ]
+}
