@@ -289,7 +289,7 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 		}
 		Entry->Platform = Platform;
 		Entry->Language = Language;
-		if (Type != TEXT("mesh") && Type != TEXT("chain") && Type != TEXT("chain2") && Type != TEXT("fbxskel"))
+		if (Type != TEXT("mesh") && Type != TEXT("stmesh") && Type != TEXT("chain") && Type != TEXT("chain2") && Type != TEXT("fbxskel"))
 		{
 			const FString* Category = Categories.Find(Type);
 			Entry->Category = Category ? *Category : Type.ToUpper() + TEXT(" Files");

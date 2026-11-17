@@ -109,7 +109,7 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 		bHasPreview = bGenerateThumbnails = true;
 		RefreshNativePlatforms();
 		RefreshEntries();
-		Status = NSLOCTEXT("RE2UE", "CreatorMaintainThumbnails", "Import existing JP2 thumbnails, or render missing thumbnails for supported DD2 meshes with a neutral material. Existing files are preserved.");
+		Status = NSLOCTEXT("RE2UE", "CreatorMaintainThumbnails", "Import existing JP2 thumbnails, or render missing thumbnails for supported models with a neutral material. Existing files are preserved.");
 	}
 
 	ChildSlot
@@ -290,9 +290,9 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 					SNew(SCheckBox).IsEnabled(this, &SRELibraryCreator::CanGenerateThumbnails)
 					.IsChecked_Lambda([this] { return bGenerateThumbnails ? ECheckBoxState::Checked : ECheckBoxState::Unchecked; })
 					.OnCheckStateChanged_Lambda([this](ECheckBoxState State) { bGenerateThumbnails = State == ECheckBoxState::Checked; })
-					.ToolTipText(NSLOCTEXT("RE2UE", "CreatorGenerateThumbnailsTip", "Requires a preview of one native platform and a thumbnail folder. Renders supported DD2 meshes using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."))
+					.ToolTipText(NSLOCTEXT("RE2UE", "CreatorGenerateThumbnailsTip", "Requires a preview of one native platform and a thumbnail folder. Renders supported models using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."))
 					[
-						SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "CreatorGenerateThumbnails", "Generate missing model thumbnails (supported DD2 meshes only)"))
+						SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "CreatorGenerateThumbnails", "Generate missing model thumbnails"))
 					]
 				]
 			]
@@ -792,7 +792,7 @@ FReply SRELibraryCreator::StartCreation()
 		TSet<FString> ThumbnailNames;
 		for (const TSharedPtr<FREAssetEntry>& Entry : Preview.Library.BrowseEntries)
 		{
-			if (Entry->Type == TEXT("mesh"))
+			if (Entry->Type == TEXT("mesh") || Entry->Type == TEXT("stmesh"))
 			{
 				const FString Name = Preview.Library.ThumbnailMember(*Entry);
 				if (!ThumbnailNames.Contains(Name))
@@ -886,7 +886,7 @@ void SRELibraryCreator::StartNextThumbnail()
 		}
 		Operation = EOperation::ReadMesh;
 		Future = Async(EAsyncExecution::ThreadPool,
-		    [Source = MeshSource, Job = Work]
+		    [Source = MeshSource, Type = Entry.Type, Job = Work]
 		{
 			FResult Result;
 			TArray<uint8> Bytes;
@@ -899,7 +899,7 @@ void SRELibraryCreator::StartNextThumbnail()
 				Result.Error = NSLOCTEXT("RE2UE", "CreatorUnreadableMesh", "Cannot read model file").ToString();
 				return Result;
 			}
-			Result.bSucceeded = RE2UE::ReadMesh(Bytes, Source, Result.Mesh, Result.Error);
+			Result.bSucceeded = Type == TEXT("stmesh") ? RE2UE::ReadStmesh(Bytes, Source, Result.Mesh, Result.Error) : RE2UE::ReadMesh(Bytes, Source, Result.Mesh, Result.Error);
 			return Result;
 		});
 		return;

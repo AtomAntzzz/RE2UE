@@ -4,7 +4,7 @@
 
 bool RE2UE::HasMotionSourceData(const FREPreparedAsset& P)
 {
-	return P.Type == TEXT("motbank") || !P.Motions.Trees.IsEmpty() || !P.Motions.EmptyActions.IsEmpty() || !P.Motions.UnboundActions.IsEmpty();
+	return P.Type == TEXT("motbank") || !P.Motions.Trees.IsEmpty() || !P.Motions.EmptyActions.IsEmpty() || !P.Motions.UnboundActions.IsEmpty() || !P.Motions.ExternalActions.IsEmpty();
 }
 
 TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
@@ -44,7 +44,19 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 		}
 		Root->SetArrayField(TEXT("entries"), Entries);
 	}
-	TArray<TSharedPtr<FJsonValue>> Trees, Empty, Clips, Unbound, Diagnostics;
+	TArray<TSharedPtr<FJsonValue>> Trees, Empty, Clips, Unbound, Diagnostics, External;
+	for (const auto& Action : P.Motions.ExternalActions)
+	{
+		auto Row = MakeShared<FJsonObject>();
+		Row->SetNumberField(TEXT("bankEntryIndex"), Action.BankEntryIndex);
+		Row->SetStringField(TEXT("motlistSource"), Action.MotlistSource);
+		Row->SetNumberField(TEXT("slotIndex"), Action.SlotIndex);
+		Row->SetNumberField(TEXT("motionId"), Action.MotionId);
+		Row->SetStringField(TEXT("resourcePath"), Action.ResourcePath);
+		Row->SetNumberField(TEXT("referenceType"), Action.ReferenceType);
+		Row->SetNumberField(TEXT("slotFlags"), Action.SlotFlags);
+		External.Add(MakeShared<FJsonValueObject>(Row));
+	}
 	for (const auto& Tree : P.Motions.Trees)
 	{
 		Trees.Add(MakeShared<FJsonValueObject>(Tree));
@@ -73,8 +85,37 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 		Row->SetNumberField(TEXT("sourceBoneCount"), Clip.SourceBoneCount);
 		Row->SetNumberField(TEXT("frameRate"), Clip.FrameRate);
 		Row->SetNumberField(TEXT("endFrame"), Clip.EndFrame);
+		TArray<TSharedPtr<FJsonValue>> Carriers;
+		for (const auto& Carrier : Clip.SourceRigCarriers)
+		{
+			Carriers.Add(MakeShared<FJsonValueString>(Carrier));
+		}
+		Row->SetArrayField(TEXT("sourceRigCarriers"), Carriers);
 		return Row;
 	};
+	if (!P.PlayerLocomotionClips.IsEmpty())
+	{
+		TArray<TSharedPtr<FJsonValue>> ProfileClips;
+		for (const auto& Clip : P.PlayerLocomotionClips)
+		{
+			auto Profile = Identity(Clip);
+			if (Clip.ImportFrameRange.IsSet())
+			{
+				const FVector2f Range = Clip.ImportFrameRange.GetValue();
+				Profile->SetArrayField(TEXT("importSourceFrameRange"), {MakeShared<FJsonValueNumber>(Range.X), MakeShared<FJsonValueNumber>(Range.Y)});
+				Profile->SetStringField(TEXT("importRootLock"), TEXT("Zero: CharacterMovement owns the sampled airborne root origin"));
+			}
+			ProfileClips.Add(MakeShared<FJsonValueObject>(Profile));
+		}
+		Root->SetArrayField(TEXT("playerProfileClips"), ProfileClips);
+		auto Roles = MakeShared<FJsonObject>();
+		for (const auto& Role : P.LocomotionRoles)
+		{
+			Roles->SetNumberField(Role.Key.ToString(), Role.Value);
+		}
+		Root->SetObjectField(TEXT("playerProfileRoles"), Roles);
+		Root->SetStringField(TEXT("playerProfileNotes"), P.PlayerLocomotionNotes);
+	}
 	for (const auto& Clip : P.Motions.Clips)
 	{
 		Clips.Add(MakeShared<FJsonValueObject>(Identity(Clip)));
@@ -131,5 +172,6 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 	Root->SetArrayField(TEXT("boundClips"), Clips);
 	Root->SetArrayField(TEXT("unboundActions"), Unbound);
 	Root->SetArrayField(TEXT("diagnostics"), Diagnostics);
+	Root->SetArrayField(TEXT("externalReferences"), External);
 	return Root;
 }

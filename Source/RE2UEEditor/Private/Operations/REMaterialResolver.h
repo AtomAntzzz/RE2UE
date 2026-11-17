@@ -2,18 +2,20 @@
 #include "CoreMinimal.h"
 #include "Formats/REFormats.h"
 
+class FREAssetLibrary;
+
 namespace RE2UE
 {
 	// Complete parsed material semantics, independent of map insertion order.
 	FString MaterialSignature(const FREMaterial& Material);
 } // namespace RE2UE
 
-// Task-local DD2 material associations. PlatformRoot is the actual natives/stm
+// Task-local material associations. PlatformRoot is the actual natives/stm
 // directory. Exact, same-name MDF selection remains the caller's responsibility.
 class FREMaterialResolver
 {
 public:
-	FREMaterialResolver(const FString& PlatformRoot, const FString& InMdfVersion);
+	FREMaterialResolver(const FString& PlatformRoot, const FREAssetLibrary& InLibrary);
 
 	// Pass every mesh material name, not only unresolved slots. A shared MDF must
 	// contain that complete set. Returns true when at least one slot is recovered;
@@ -34,7 +36,8 @@ private:
 	{
 		TMap<FString, FString> Signatures;
 	};
-	FString Root, MdfVersion;
+	FString Root;
+	const FREAssetLibrary& Library;
 	bool bIndexed = false;
 	TArray<FResourceGroup> ResourceGroups;
 	TMap<FString, TArray<int32>> MeshGroups;

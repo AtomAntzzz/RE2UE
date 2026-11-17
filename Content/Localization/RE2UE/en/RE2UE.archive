@@ -1006,6 +1006,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose a Skeleton for motion clips, or select a Skeletal Mesh below to create a playable player demonstration. The generated movement graph is an editable UE approximation."
+					},
+					"Translation": {
+						"Text": "Choose a Skeleton for motion clips, or select a Skeletal Mesh below to create a playable player demonstration. The generated movement graph is an editable UE approximation."
+					},
+					"Key": "PlayerBankLocomotionHelp"
+				},
+				{
+					"Source": {
 						"Text": "Choose a Skeleton with matching source bone names and hierarchy."
 					},
 					"Translation": {
@@ -2095,10 +2104,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Generate missing model thumbnails (supported DD2 meshes only)"
+						"Text": "Generate missing model thumbnails"
 					},
 					"Translation": {
-						"Text": "Generate missing model thumbnails (supported DD2 meshes only)"
+						"Text": "Generate missing model thumbnails"
 					},
 					"Key": "CreatorGenerateThumbnails"
 				},
@@ -2230,10 +2239,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported DD2 meshes with a neutral material. Existing files are preserved."
+						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported models with a neutral material. Existing files are preserved."
 					},
 					"Translation": {
-						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported DD2 meshes with a neutral material. Existing files are preserved."
+						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported models with a neutral material. Existing files are preserved."
 					},
 					"Key": "CreatorMaintainThumbnails"
 				},
@@ -2245,15 +2254,6 @@
 						"Text": "Import is not supported for this type"
 					},
 					"Key": "ImportIsNotSupportedForThisType"
-				},
-				{
-					"Source": {
-						"Text": "Import standalone MDF through its associated MESH"
-					},
-					"Translation": {
-						"Text": "Import standalone MDF through its associated MESH"
-					},
-					"Key": "ImportStandaloneMDFThroughItsAssociatedMESH"
 				},
 				{
 					"Source": {
@@ -2527,6 +2527,15 @@
 				},
 				{
 					"Source": {
+						"Text": "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+					},
+					"Translation": {
+						"Text": "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+					},
+					"Key": "ApproximateLymoSurface"
+				},
+				{
+					"Source": {
 						"Text": "Large"
 					},
 					"Translation": {
@@ -2599,12 +2608,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Library, game or platform binding mismatch; the first pass supports DD2 / stm"
+						"Text": "Library, game or platform binding mismatch; an stm binding is required."
 					},
 					"Translation": {
-						"Text": "Library, game or platform binding mismatch; the first pass supports DD2 / stm"
+						"Text": "Library, game or platform binding mismatch; an stm binding is required."
 					},
-					"Key": "LibraryGameOrPlatformBindingMismatchTheFirstPass"
+					"Key": "LibraryGamePlatformMismatch"
 				},
 				{
 					"Source": {
@@ -2668,6 +2677,15 @@
 						"Text": "Logical path"
 					},
 					"Key": "LogicalPath"
+				},
+				{
+					"Source": {
+						"Text": "MSDF opacity uses median RGB with a static 0.5 cutout. Source derivative filtering and AlphaAdjust evaluation are not reproduced."
+					},
+					"Translation": {
+						"Text": "MSDF opacity uses median RGB with a static 0.5 cutout. Source derivative filtering and AlphaAdjust evaluation are not reproduced."
+					},
+					"Key": "ApproximateMSDFCutout"
 				},
 				{
 					"Source": {
@@ -2839,6 +2857,15 @@
 						"Text": "Multiple material definitions match. All candidates are included; the binding remains unresolved."
 					},
 					"Key": "ExtractMaterialAmbiguous"
+				},
+				{
+					"Source": {
+						"Text": "NRRT blue transmission and the source intensity use native foliage shading. Source scattering profiles, backface-normal adjustments and animated surface effects are not reproduced."
+					},
+					"Translation": {
+						"Text": "NRRT blue transmission and the source intensity use native foliage shading. Source scattering profiles, backface-normal adjustments and animated surface effects are not reproduced."
+					},
+					"Key": "ApproximateNRRTFoliage"
 				},
 				{
 					"Source": {
@@ -3733,10 +3760,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported DD2 meshes using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
+						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported models using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
 					},
 					"Translation": {
-						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported DD2 meshes using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
+						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported models using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
 					},
 					"Key": "CreatorGenerateThumbnailsTip"
 				},
@@ -4174,6 +4201,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select an MDF containing material definitions."
+					},
+					"Translation": {
+						"Text": "Select an MDF containing material definitions."
+					},
+					"Key": "SelectMaterialDefinitions"
+				},
+				{
+					"Source": {
 						"Text": "Select an asset library first"
 					},
 					"Translation": {
@@ -4270,15 +4306,6 @@
 						"Text": "Select the Extracted Root Folder Containing Natives"
 					},
 					"Key": "SelectTheExtractedRootFolderContainingNatives"
-				},
-				{
-					"Source": {
-						"Text": "Select the associated MESH"
-					},
-					"Translation": {
-						"Text": "Select the associated MESH"
-					},
-					"Key": "SelectTheAssociatedMESH"
 				},
 				{
 					"Source": {
@@ -4597,6 +4624,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Source detail uses RGBA masks, ALBD color and dielectric, NRRH height/roughness and signed-square octahedral normals. UE reoriented normal blending and static modulation approximate the source composition; previous-layer height, per-layer overlay, ground blending and runtime wetness are not reproduced."
+					},
+					"Translation": {
+						"Text": "Source detail uses RGBA masks, ALBD color and dielectric, NRRH height/roughness and signed-square octahedral normals. UE reoriented normal blending and static modulation approximate the source composition; previous-layer height, per-layer overlay, ground blending and runtime wetness are not reproduced."
+					},
+					"Key": "SourceDetailStaticApproximation"
+				},
+				{
+					"Source": {
 						"Text": "Source file found."
 					},
 					"Translation": {
@@ -4657,6 +4693,15 @@
 						"Text": "Sources Panel"
 					},
 					"Key": "ToggleSourcesView_NewStyle"
+				},
+				{
+					"Source": {
+						"Text": "SpeedTree uses static geometry and source MDF materials. Wind, billboarding, LOD transitions and component material overrides are not recreated."
+					},
+					"Translation": {
+						"Text": "SpeedTree uses static geometry and source MDF materials. Wind, billboarding, LOD transitions and component material overrides are not recreated."
+					},
+					"Key": "SceneSpeedTreeApproximation"
 				},
 				{
 					"Source": {
@@ -4804,6 +4849,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The MDF contains no material definitions to import."
+					},
+					"Translation": {
+						"Text": "The MDF contains no material definitions to import."
+					},
+					"Key": "EmptyMaterialFile"
+				},
+				{
+					"Source": {
 						"Text": "The UE main asset type does not match the import record"
 					},
 					"Translation": {
@@ -4867,6 +4921,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The observed PRAGMATA eye shader supplies UV0 iris radius/rotation, UV1 RGB sclera veins, redness and sinusoidal limbus blending. This is a static front-view native approximation: view-dependent lens distortion, displacement, caustics, pupil deformation and layered cornea normals are not reproduced."
+					},
+					"Translation": {
+						"Text": "The observed PRAGMATA eye shader supplies UV0 iris radius/rotation, UV1 RGB sclera veins, redness and sinusoidal limbus blending. This is a static front-view native approximation: view-dependent lens distortion, displacement, caustics, pupil deformation and layered cornea normals are not reproduced."
+					},
+					"Key": "PragmataEyeStaticApproximation"
+				},
+				{
+					"Source": {
 						"Text": "The original category was removed; returned to the library root"
 					},
 					"Translation": {
@@ -4900,6 +4963,15 @@
 						"Text": "The second layer has neither the selected vertex-color mask nor a supported LDOA texture. Layer blending is disabled."
 					},
 					"Key": "MissingLayerBlendInput"
+				},
+				{
+					"Source": {
+						"Text": "The source SSSScale is retained as a uniform subsurface approximation. SSSTranslucentCavityDetailMaskMap, SSSChannel profiles and distance-dependent scattering are not reproduced."
+					},
+					"Translation": {
+						"Text": "The source SSSScale is retained as a uniform subsurface approximation. SSSTranslucentCavityDetailMaskMap, SSSChannel profiles and distance-dependent scattering are not reproduced."
+					},
+					"Key": "UnverifiedOnimushaSkinMask"
 				},
 				{
 					"Source": {
@@ -4975,6 +5047,15 @@
 				},
 				{
 					"Source": {
+						"Text": "This game's asset import profile has not been enabled."
+					},
+					"Translation": {
+						"Text": "This game's asset import profile has not been enabled."
+					},
+					"Key": "UnsupportedGameProfile"
+				},
+				{
+					"Source": {
 						"Text": "This material effect is not reproduced: {0}"
 					},
 					"Translation": {
@@ -5035,6 +5116,15 @@
 						"Text": "This source imports reference data only; it contains no playable skeletal animation clips."
 					},
 					"Key": "MotionSourceDataOnly"
+				},
+				{
+					"Source": {
+						"Text": "This water profile uses its source water color as a constant surface approximation. Source depth blending, foam and wave inputs are not reproduced."
+					},
+					"Translation": {
+						"Text": "This water profile uses its source water color as a constant surface approximation. Source depth blending, foam and wave inputs are not reproduced."
+					},
+					"Key": "StaticWaterColorApproximation"
 				},
 				{
 					"Source": {
@@ -5341,15 +5431,6 @@
 						"Text": "Validation has warnings"
 					},
 					"Key": "ValidationHasWarnings"
-				},
-				{
-					"Source": {
-						"Text": "Validation is currently supported for Dragon's Dogma 2 assets."
-					},
-					"Translation": {
-						"Text": "Validation is currently supported for Dragon's Dogma 2 assets."
-					},
-					"Key": "SupportedGameValidation"
 				},
 				{
 					"Source": {

@@ -1,4 +1,5 @@
 #include "REMaterialResolver.h"
+#include "Library/REAssetLibrary.h"
 #include "Algo/AllOf.h"
 #include "Formats/REBinaryReader.h"
 #include "Formats/REDependencyReader.h"
@@ -55,7 +56,7 @@ namespace
 	}
 } // namespace
 
-FREMaterialResolver::FREMaterialResolver(const FString& PlatformRoot, const FString& InMdfVersion) : Root(FPaths::ConvertRelativePathToFull(PlatformRoot)), MdfVersion(InMdfVersion)
+FREMaterialResolver::FREMaterialResolver(const FString& PlatformRoot, const FREAssetLibrary& InLibrary) : Root(FPaths::ConvertRelativePathToFull(PlatformRoot)), Library(InLibrary)
 {
 	FPaths::NormalizeDirectoryName(Root);
 }
@@ -117,7 +118,7 @@ void FREMaterialResolver::IndexResources(const FString& Path, bool bScene)
 	TArray<FString> Meshes, Materials;
 	for (FString& Resource : References)
 	{
-		if (!Resource.EndsWith(TEXT(".mesh")) && !Resource.EndsWith(TEXT(".mdf2")))
+		if (!Resource.EndsWith(TEXT(".mesh")) && !Resource.EndsWith(TEXT(".stmesh")) && !Resource.EndsWith(TEXT(".mdf2")))
 		{
 			continue;
 		}
@@ -126,13 +127,22 @@ void FREMaterialResolver::IndexResources(const FString& Path, bool bScene)
 			Diagnostics.Add(Path + TEXT(": resource path outside platform root: ") + Resource);
 			return;
 		}
-		if (Resource.EndsWith(TEXT(".mesh")))
+		if (Resource.EndsWith(TEXT(".mesh")) || Resource.EndsWith(TEXT(".stmesh")))
 		{
 			Meshes.AddUnique(MoveTemp(Resource));
 		}
 		else
 		{
-			Materials.AddUnique(Root / (Resource + TEXT(".") + MdfVersion));
+			FREAssetEntry Reference;
+			Reference.Path = Resource;
+			Reference.Type = TEXT("mdf2");
+			FString Version;
+			if (!Library.ResolveVersion(Reference, Version, Error))
+			{
+				Diagnostics.Add(Path + TEXT(": ") + Error);
+				return;
+			}
+			Materials.AddUnique(Root / (Resource + TEXT(".") + Version));
 		}
 	}
 	if (Meshes.IsEmpty() || Materials.IsEmpty())

@@ -47,7 +47,12 @@ public:
 	bool GetOverridePreference() const;
 
 private:
+#if WITH_DEV_AUTOMATION_TESTS
+	friend class FRETaskCPUThrottlingTest;
+	friend class FREValidationNotificationsTest;
+#endif
 	TUniquePtr<FRE2UEService> Service;
 	FString Start(const FREOperationRequest& Request, bool bImport);
 	bool Tick(float Delta);
+	bool ShouldDisableCPUThrottling() const;
 };

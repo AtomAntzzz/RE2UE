@@ -50,7 +50,8 @@ static bool LoadSceneMeshPayload(FREPreparedAsset& Child, const FREOperationRequ
 	{
 		return false;
 	}
-	if (!(Bytes.Num() > 1 && Bytes[1] == 'P' ? RE2UE::ReadMply(Bytes, Child.Source, Child.Mesh, Error) : RE2UE::ReadMesh(Bytes, Child.Source, Child.Mesh, Error)))
+	if (!(Child.Type == TEXT("stmesh") ? RE2UE::ReadStmesh(Bytes, Child.Source, Child.Mesh, Error) :
+	      Bytes.Num() > 1 && Bytes[1] == 'P' ? RE2UE::ReadMply(Bytes, Child.Source, Child.Mesh, Error) : RE2UE::ReadMesh(Bytes, Child.Source, Child.Mesh, Error)))
 	{
 		return false;
 	}

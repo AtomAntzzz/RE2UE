@@ -73,3 +73,9 @@ RE2UE_TEST_PAK_WORKFLOW=<证据目录>/workflow.json
 - 成功报告分别是 `G004/Saved/RE2UE/ExtractionReports/20261117-114059-699300094363D72A2E1BD4916AAE2C90.txt`、`20261117-114102-93BB1B924B026483EF02B1ADF24D2266.txt`、`20261117-114104-93FFC91B4749487D1A656CBBD360C29B.txt`。取消报告分别以同时间戳的 `D8B0D4B546B0FB592A35AF8C12AB863C`、`3777CF9A49BF86A6467A36AA1555377C`、`50F25E78446F79A843ED57A5ADF4A46F` 结尾。
 - MHW 报告保留一条明确诊断：`systems/rendering/nullnormal.tex` 在源库有 241106027 和 143221013 两个版本，无法唯一确定，报告 `Ambiguous source versions`。其余两游戏无该诊断。0 missing 不等于没有预览诊断，不能省略此差异。
 - MHW 小场景缺失的 morihako_enkei01 与 ms_sj0jahwa_00_nrrc 两个 TEX，regular + streaming 共 4 文件，实际版本均 241106027，owner 均为 `re_chunk_000.pak.sub_000.pak`；通过正常 SCN→MDF→TEX 提取流程补出，独立比对一致。完整输出路径/SHA 在 `mhw-small-missing-textures-ui-output.json`，仅供补齐缺失文件，不覆盖原有源文件。
+
+## 复杂场景精确缺失依赖补提
+
+04:09:58 UTC，单独 `mhw-complex-workflow.json` 的 513 个精确 TEX 依赖通过现有 `RE2UE.Pak.RealGameWorkflow`：独立参考总计 297,689,864 字节，真实提取、预览大小、字节核对、重跑与预取消均成功。来源为旧场景任务明确缺失的257个 `.241106027` 资源及256个存在的streaming同伴，不提取或替换场景/MDF/MESH。
+
+04:14:51–54 UTC，经明确授权后，按 manifest 对真实提取结果逐个检查SHA、大小、resolved目标边界，然后以 `xb` 仅创建缺失文件：513文件全部新增，0覆盖，写后SHA一致；日志 `work/pak-actual/mhw-complex-source-supplement.json`。5个系统Null TEX 的本地双版本歧义没有被当前PAK存在性擅自消解。

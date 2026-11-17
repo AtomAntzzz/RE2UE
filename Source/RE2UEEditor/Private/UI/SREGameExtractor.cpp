@@ -341,7 +341,7 @@ FReply SREGameExtractor::Preview()
 			}
 		}
 		Result.bSuccess = Archives.MakePlan(Resources, Result.Plan, Result.Error);
-		if (Result.bSuccess && Config.Game.Equals(TEXT("DD2"), ESearchCase::IgnoreCase))
+		if (Result.bSuccess)
 		{
 			FString CatalogError;
 			const FString SupplementalPath = RE2UE::ExtractionCatalogPath(*Source, Config);
@@ -350,7 +350,7 @@ FReply SREGameExtractor::Preview()
 			{
 				State->Issues.Add({SupplementalPath, FString(), NSLOCTEXT("RE2UE", "ExtractCatalogIgnored", "Supplemental catalog ignored: ").ToString() + CatalogError});
 			}
-			Result.bSuccess = RE2UE::AddDD2ExtractionDependencies(Archives, *Source, Config, Result.CatalogPaths, Result.Plan, *State, Result.DependencyReport, Result.Error);
+			Result.bSuccess = RE2UE::AddExtractionDependencies(Archives, *Source, Config, Result.CatalogPaths, Result.Plan, *State, Result.DependencyReport, Result.Error);
 			Result.CatalogPaths.Append(Result.DependencyReport.DiscoveredPaths);
 		}
 		Result.Plan.Issues.Append(State->Issues);

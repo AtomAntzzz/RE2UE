@@ -11,6 +11,44 @@
 #include "HAL/FileManager.h"
 #include "ObjectTools.h"
 
+void RE2UE::ResolveExternalMotionActions(FREMotionList& List, TFunctionRef<bool(const FString&, TArray<uint8>&, FString&)> Load)
+{
+	for (const FREMotionExternalAction& Action : List.ExternalActions)
+	{
+		TArray<uint8> Bytes;
+		FString Error;
+		FREMotionClip Clip;
+		if (!Load(Action.ResourcePath, Bytes, Error) || !ReadMot(Bytes, Action.ResourcePath, Clip, Error))
+		{
+			List.Diagnostics.Add({Action.SlotIndex, Action.ResourcePath + TEXT(": ") + Error});
+			continue;
+		}
+		Clip.BankEntryIndex = Action.BankEntryIndex;
+		Clip.MotlistSource = Action.MotlistSource;
+		Clip.SlotIndex = Action.SlotIndex;
+		Clip.MotionId = Action.MotionId;
+		if (Clip.Tracks.IsEmpty())
+		{
+			FREMotionEmptyAction Empty;
+			Empty.BankEntryIndex = Clip.BankEntryIndex;
+			Empty.MotlistSource = Clip.MotlistSource;
+			Empty.SlotIndex = Clip.SlotIndex;
+			Empty.MotionId = Clip.MotionId;
+			Empty.Name = MoveTemp(Clip.Name);
+			Empty.BoneCount = Clip.SourceBoneCount;
+			Empty.FrameRate = Clip.FrameRate;
+			Empty.EndFrame = Clip.EndFrame;
+			List.EmptyActions.Add(MoveTemp(Empty));
+		}
+		else if (Clip.Bones.IsEmpty())
+		{
+			List.UnboundActions.Add(MoveTemp(Clip));
+			List.Diagnostics.Add({Action.SlotIndex, Action.ResourcePath + TEXT(": decoded curves have no source hierarchy/default pose")});
+		}
+		else List.Clips.Add(MoveTemp(Clip));
+	}
+}
+
 void RE2UE::Issue(FREItemResult& Result, const FString& Code, const FString& Stage, const FString& Path, const FString& Message, const FString& Action, bool bBlocking)
 {
 	FREIssue I;
@@ -67,8 +105,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		    NSLOCTEXT("RE2UE", "FixTheSourceOrBindingThenValidateAgain", "Fix the source or binding, then validate again").ToString(),
 		    !bOptionalDependency);
 	};
-	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && Entry.Type != TEXT("motlist") && Entry.Type != TEXT("motbank") && Entry.Type != TEXT("chain") &&
-	    Entry.Type != TEXT("chain2") && Entry.Type != TEXT("scn") && Entry.Type != TEXT("motfsm2"))
+	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("stmesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && Entry.Type != TEXT("motlist") && Entry.Type != TEXT("motbank") && Entry.Type != TEXT("chain") &&
+	    Entry.Type != TEXT("chain2") && Entry.Type != TEXT("scn") && Entry.Type != TEXT("motfsm2") && Entry.Type != TEXT("fsmv2"))
 	{
 		Block(TEXT("UnsupportedType"), Entry.Path, NSLOCTEXT("RE2UE", "ThisResourceTypeIsNotSupportedInTheFirst", "This resource type is not supported in the first pass").ToString());
 		Out.Result.Check = ERECheckState::Unsupported;
@@ -84,12 +122,12 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	{
 		Block(TEXT("BindingMismatch"),
 		    Binding.Root,
-		    NSLOCTEXT("RE2UE", "LibraryGameOrPlatformBindingMismatchTheFirstPass", "Library, game or platform binding mismatch; the first pass supports DD2 / stm").ToString());
+		    NSLOCTEXT("RE2UE", "LibraryGamePlatformMismatch", "Library, game or platform binding mismatch; an stm binding is required.").ToString());
 		return Out;
 	}
-	if (Library.Game != TEXT("DD2"))
+	if (Library.Game != TEXT("DD2") && Library.Game != TEXT("ONIMUSHA") && Library.Game != TEXT("MHWILDS") && Library.Game != TEXT("PRAGMATA"))
 	{
-		Block(TEXT("UnsupportedProfile"), Entry.Path, NSLOCTEXT("RE2UE", "SupportedGameValidation", "Validation is currently supported for Dragon's Dogma 2 assets.").ToString());
+		Block(TEXT("UnsupportedProfile"), Entry.Path, NSLOCTEXT("RE2UE", "UnsupportedGameProfile", "This game's asset import profile has not been enabled.").ToString());
 		Out.Result.Check = ERECheckState::Unsupported;
 		return Out;
 	}
@@ -144,9 +182,12 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	}
 	Out.Result.Source = ERESourceState::Available;
 	Out.Result.Check = ERECheckState::Passed;
-	if (Entry.Type == TEXT("motfsm2"))
+	if (Entry.Type == TEXT("motfsm2") || Entry.Type == TEXT("fsmv2"))
 	{
-		if (!ReadMotfsm(Bytes, Out.Source, Out.MotionFsm, Error))
+		const bool bReadFsm = Entry.Type == TEXT("fsmv2")
+            ? ReadFsmv2(Bytes, Out.Source, uint32(FCString::Atoi(*Library.Versions.FindChecked(TEXT("FSMV2_VERSION")))), Out.MotionFsm, Error)
+            : ReadMotfsm(Bytes, Out.Source, Out.MotionFsm, Error);
+        if (!bReadFsm)
 		{
 			Block(TEXT("InvalidMotfsm"), Out.Source, Error);
 			return Out;
@@ -256,6 +297,21 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Out.Result.Outcome = EREItemOutcome::Validated;
 		return Out;
 	}
+	auto ReadExternalMotion = [&](const FString& Resource, TArray<uint8>& Data, FString& ReadError)
+	{
+		FREAssetEntry Motion;
+		Motion.Path = Resource;
+		Motion.Type = TEXT("mot");
+		FString Source;
+		if (!Library.SourcePath(Motion, Binding.Root, Binding.Platform, Source, ReadError)) return false;
+		Out.ExternalMotionSources.Add(Resource, Source);
+		const bool bPreviousOptional = bOptionalDependency;
+		bOptionalDependency = true;
+		const bool bLoaded = Read(Source, Data);
+		bOptionalDependency = bPreviousOptional;
+		if (!bLoaded) ReadError = TEXT("external MOT source unavailable: ") + Source;
+		return bLoaded;
+	};
 	if (Entry.Type == TEXT("motbank"))
 	{
 		if (!ReadMotbank(Bytes, Out.Source, Out.MotionBank, Error))
@@ -286,6 +342,12 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				continue;
 			}
 			Out.MotionBankSources.Add(I, Source);
+			ResolveExternalMotionActions(List, ReadExternalMotion);
+			for (auto& Action : List.ExternalActions)
+			{
+				Action.BankEntryIndex = I;
+				Out.Motions.ExternalActions.Add(MoveTemp(Action));
+			}
 			Out.Motions.SlotCount += List.SlotCount;
 			Out.Motions.EmptySlotCount += List.EmptySlotCount;
 			for (auto& Diagnostic : List.Diagnostics)
@@ -343,6 +405,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				Block(TEXT("SourcePath"), Path, Error);
 			}
 		}
+		if (IsPlayerLocomotionBank(Out.LogicalPath)) PreparePlayerLocomotion(Out, Library, Binding);
 		bOptionalDependency = false;
 		Issue(Out.Result,
 		    TEXT("MotbankRuntimeSemantics"),
@@ -359,6 +422,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			Block(TEXT("InvalidMotlist"), Out.Source, Error);
 			return Out;
 		}
+		if (Entry.Type == TEXT("motlist")) ResolveExternalMotionActions(Out.Motions, ReadExternalMotion);
 		for (const auto& Diagnostic : Out.Motions.Diagnostics)
 		{
 			Issue(Out.Result,
@@ -369,7 +433,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			    NSLOCTEXT("RE2UE", "ReviewUnsupportedMotion", "Review the unsupported motion. Other supported motions can still be imported.").ToString(),
 			    false);
 		}
-		if (Out.Motions.Clips.IsEmpty() && Out.Motions.Trees.IsEmpty() && Out.Motions.UnboundActions.IsEmpty() && Out.Motions.EmptyActions.IsEmpty())
+		if (Out.Motions.Clips.IsEmpty() && Out.Motions.Trees.IsEmpty() && Out.Motions.UnboundActions.IsEmpty() && Out.Motions.EmptyActions.IsEmpty() && Out.Motions.ExternalActions.IsEmpty())
 		{
 			Block(TEXT("NoAnimationClips"), Out.Source, NSLOCTEXT("RE2UE", "NoSupportedAnimationClips", "This motion list contains no supported skeletal animation clips to import.").ToString());
 			return Out;
@@ -387,7 +451,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Out.Result.Outcome = EREItemOutcome::Validated;
 		return Out;
 	}
-	if (Entry.Type == TEXT("mesh"))
+	if (Entry.Type == TEXT("mesh") || Entry.Type == TEXT("stmesh"))
 	{
 		// External MESH LOD data is read by the geometry reader. Track its presence
 		// as well as its contents so adding or replacing a companion invalidates the cache.
@@ -399,7 +463,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Stamp.Modified = IFileManager::Get().GetTimeStamp(*StreamingMesh);
 		Out.Files.Add(MoveTemp(Stamp));
 		const bool bMply = Bytes.Num() >= 4 && FMemory::Memcmp(Bytes.GetData(), "MPLY", 4) == 0;
-		if (!(bMply ? ReadMply(Bytes, Out.Source, Out.Mesh, Error) : ReadMesh(Bytes, Out.Source, Out.Mesh, Error)))
+		if (!(Entry.Type == TEXT("stmesh") ? ReadStmesh(Bytes, Out.Source, Out.Mesh, Error) :
+		      bMply ? ReadMply(Bytes, Out.Source, Out.Mesh, Error) : ReadMesh(Bytes, Out.Source, Out.Mesh, Error)))
 		{
 			Block(TEXT("InvalidMesh"), Out.Source, Error);
 			return Out;
@@ -424,6 +489,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		TexEntry.Type = TEXT("tex");
 		TexEntry.Platform = Platform;
 		TexEntry.Language = Language;
+		if (Entry.Type == TEXT("tex") && Logical == Entry.Path) TexEntry.Version = Entry.Version;
 		FREPreparedTexture Prepared;
 		Prepared.LogicalPath = Logical.ToLower();
 		Prepared.Identity = Identity;
@@ -439,7 +505,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			Warn(TEXT("KeptDependency"), Logical, NSLOCTEXT("RE2UE", "ReusedTextureSourceUnchecked", "An existing texture will be reused. Its source was not checked."));
 			return true;
 		}
-		if (!Library.SourcePath(TexEntry, Binding.Root, Binding.Platform, Prepared.BaseSource, Error))
+		if (!Library.ResolveVersion(TexEntry, TexEntry.Version, Error) || !Library.SourcePath(TexEntry, Binding.Root, Binding.Platform, Prepared.BaseSource, Error))
 		{
 			Block(TEXT("SourcePath"), Logical, Error);
 			return false;
@@ -474,7 +540,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				{
 					Block(TEXT("InvalidStreamingTexture"), Streaming, Error);
 				}
-				else if (High.Width < Selected.Width || High.Height < Selected.Height || High.Format != Selected.Format || High.bSRGB != Selected.bSRGB)
+				else if (High.Width < Selected.Width || High.Height < Selected.Height || High.Format != Selected.Format || High.bSRGB != Selected.bSRGB || High.bSignedBC6 != Selected.bSignedBC6)
 				{
 					Warn(TEXT("StreamingMismatch"), Streaming, NSLOCTEXT("RE2UE", "StreamingMismatchUseBase", "The streaming texture does not match the base texture. The base texture will be used."));
 				}
@@ -523,12 +589,13 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	{
 		FString MdfSource = Out.Source;
 		TArray<FREMaterial> Materials;
-		if (Entry.Type == TEXT("mesh"))
+		if (Entry.Type == TEXT("mesh") || Entry.Type == TEXT("stmesh"))
 		{
 			bOptionalDependency = true;
 			FREAssetEntry MdfEntry = Entry;
 			MdfEntry.Path = ExplicitMdf.IsEmpty() ? FPaths::ChangeExtension(Entry.Path, TEXT("mdf2")) : ExplicitMdf;
 			MdfEntry.Type = TEXT("mdf2");
+			MdfEntry.Version.Reset();
 			if (!Library.SourcePath(MdfEntry, Binding.Root, Binding.Platform, MdfSource, Error))
 			{
 				Block(TEXT("SourcePath"), MdfEntry.Path, Error);
@@ -548,7 +615,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		}
 		// Equipment variants and generated meshes can share a sibling MDF. Select
 		// by actual material names, then filename proximity; never by list order.
-		if (Entry.Type == TEXT("mesh") && ExplicitMdf.IsEmpty())
+		if ((Entry.Type == TEXT("mesh") || Entry.Type == TEXT("stmesh")) && ExplicitMdf.IsEmpty())
 		{
 			TArray<FString> SiblingAmbiguous;
 			auto Matches = [&](const TArray<FREMaterial>& Candidate)
@@ -633,7 +700,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			}
 			if (Matches(Materials) < Out.Mesh.Materials.Num())
 			{
-				FREMaterialResolver LocalResolver(Binding.Root / TEXT("natives") / Binding.Platform, Library.Versions.FindRef(TEXT("MDF2_VERSION")));
+				FREMaterialResolver LocalResolver(Binding.Root / TEXT("natives") / Binding.Platform, Library);
 				FREMaterialResolver& Resolver = MaterialResolver ? *MaterialResolver : LocalResolver;
 				const int32 BeforeDiagnostics = Resolver.GetDiagnostics().Num();
 				TMap<FString, FREMaterial> Resolved;
@@ -673,8 +740,9 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			}
 		}
 		bOptionalDependency = true;
-		// Standalone MDF imports have no mesh UV layout.
-		const int32 UVChannels = Out.Mesh.LODs.IsEmpty() ? 1 : Out.Mesh.LODs[0].UVChannels;
+		// Independent materials retain source UV0/UV1 references. Only a real mesh
+		// supplies a layout against which those references can be checked.
+		const int32 UVChannels = Entry.Type == TEXT("mdf2") ? 2 : (Out.Mesh.LODs.IsEmpty() ? 1 : Out.Mesh.LODs[0].UVChannels);
 		TArray<FString> Names = Out.Mesh.Materials;
 		if (Entry.Type == TEXT("mdf2"))
 		{

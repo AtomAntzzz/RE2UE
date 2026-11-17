@@ -1,4 +1,5 @@
 #include "SREAssetBrowser.h"
+#include "Operations/RELocomotionPreparation.h"
 #include "Widgets/Layout/SExpandableArea.h"
 #include "RE2UELog.h"
 #include "SREAssetToolTip.h"
@@ -1145,10 +1146,10 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeListRow(TSharedPtr<FREAssetEntry> Ite
 	const bool bFolder = Item->Type == TEXT("folder");
 	auto Thumbnail = bFolder ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
 	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder                                                            ? TEXT("ContentBrowser.ListViewFolderIcon")
-	                                              : Item->Type == TEXT("mesh")                                       ? TEXT("ClassIcon.StaticMesh")
+	                                              : (Item->Type == TEXT("mesh") || Item->Type == TEXT("stmesh"))                                       ? TEXT("ClassIcon.StaticMesh")
 	                                              : Item->Type == TEXT("scn")                                        ? TEXT("ClassIcon.World")
 	                                              : (Item->Type == TEXT("chain") || Item->Type == TEXT("chain2"))    ? TEXT("ClassIcon.PhysicsAsset")
-	                                              : Item->Type == TEXT("motfsm2")                                    ? TEXT("ClassIcon.AnimBlueprint")
+	                                              : (Item->Type == TEXT("motfsm2") || Item->Type == TEXT("fsmv2"))                                    ? TEXT("ClassIcon.AnimBlueprint")
 	                                              : (Item->Type == TEXT("motlist") || Item->Type == TEXT("motbank")) ? TEXT("ClassIcon.AnimSequence")
 	                                                                                                                 : TEXT("ContentBrowser.ColumnViewAssetIcon"));
 	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner).Padding(FMargin(2.f)).OnDragDetected(this, &SREAssetBrowser::BeginDrag);
@@ -1205,10 +1206,10 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
 	const bool bFolder = Item->Type == TEXT("folder");
 	auto Thumbnail = bFolder ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
 	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder ? TEXT("ContentBrowser.ListViewFolderIcon") :
-	    Item->Type == TEXT("mesh") ? TEXT("ClassThumbnail.StaticMesh") :
+	    (Item->Type == TEXT("mesh") || Item->Type == TEXT("stmesh")) ? TEXT("ClassThumbnail.StaticMesh") :
 	    Item->Type == TEXT("scn") ? TEXT("ClassThumbnail.World") :
 	    (Item->Type == TEXT("chain") || Item->Type == TEXT("chain2")) ? TEXT("ClassThumbnail.PhysicsAsset") :
-	    Item->Type == TEXT("motfsm2") ? TEXT("ClassThumbnail.AnimBlueprint") :
+	    (Item->Type == TEXT("motfsm2") || Item->Type == TEXT("fsmv2")) ? TEXT("ClassThumbnail.AnimBlueprint") :
 	    (Item->Type == TEXT("motlist") || Item->Type == TEXT("motbank")) ? TEXT("ClassThumbnail.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
 	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner)
 		.Style(FSlateStyleRegistry::FindSlateStyle(TEXT("ContentBrowser")),TEXT("ContentBrowser.AssetListView.TileTableRow"))
@@ -1805,13 +1806,19 @@ void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 		const auto* Entry = Library->ByKey.Find(Key);
 		return Entry && (*Entry)->Type == TEXT("motfsm2") && (*Entry)->Path.Equals(TEXT("appsystem/ch/ch000/motionfsm/ch000000.motfsm2"), ESearchCase::IgnoreCase);
 	});
+    const bool bHasPlayerBank = Request.AssetKeys.ContainsByPredicate([this](const FString& Key)
+    {
+        const auto* Entry = Library->ByKey.Find(Key);
+        return Entry && (*Entry)->Type == TEXT("motbank") && RE2UE::IsPlayerLocomotionBank((*Entry)->Path);
+    });
+    const bool bHasProfile = bHasMotionFsm || bHasPlayerBank;
 	if (!bValidate && ((bHasAnimations && Request.AnimationSkeleton.IsEmpty()) || (bHasMotionFsm && Request.LocomotionTargetMesh.IsEmpty())))
 	{
 		auto Selected = MakeShared<FString>(Request.AnimationSkeleton);
 		auto SelectedMesh = MakeShared<FString>(Request.LocomotionTargetMesh);
 		auto Window = SNew(SWindow)
 		                  .Title(NSLOCTEXT("RE2UE", "AnimationImportOptions", "Animation Import Options"))
-		                  .ClientSize(FVector2D(520, bHasMotionFsm ? 290 : 180))
+		                  .ClientSize(FVector2D(520, bHasProfile ? 290 : 180))
 		                  .SupportsMaximize(false)
 		                  .SupportsMinimize(false);
 		Window->SetContent(
@@ -1819,7 +1826,9 @@ void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 		    SVerticalBox::Slot().AutoHeight().Padding(12)[SNew(STextBlock)
 		            .AutoWrapText(true)
 		            .Text(
-		                bHasMotionFsm
+                    bHasPlayerBank
+                        ? NSLOCTEXT("RE2UE", "PlayerBankLocomotionHelp", "Choose a Skeleton for motion clips, or select a Skeletal Mesh below to create a playable player demonstration. The generated movement graph is an editable UE approximation.")
+                        : bHasMotionFsm
 		                    ? NSLOCTEXT("RE2UE", "LocomotionSkeletonHelp", "Select the character's Skeletal Mesh. Its Skeleton is used to create the ch00 Animation Blueprint and playable character.")
 		                    : NSLOCTEXT("RE2UE",
 		                          "AnimationSkeletonHelp",
@@ -1832,20 +1841,20 @@ void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 		    SVerticalBox::Slot().AutoHeight().Padding(12,
 		        12,
 		        12,
-		        0)[SNew(STextBlock).Visibility(bHasMotionFsm ? EVisibility::Visible : EVisibility::Collapsed).Text(NSLOCTEXT("RE2UE", "LocomotionTargetMesh", "Locomotion Skeletal Mesh"))] +
+		        0)[SNew(STextBlock).Visibility(bHasProfile ? EVisibility::Visible : EVisibility::Collapsed).Text(NSLOCTEXT("RE2UE", "LocomotionTargetMesh", "Locomotion Skeletal Mesh"))] +
 		    SVerticalBox::Slot().AutoHeight().Padding(12, 0)[SNew(SObjectPropertyEntryBox)
 		            .AllowedClass(USkeletalMesh::StaticClass())
-		            .Visibility(bHasMotionFsm ? EVisibility::Visible : EVisibility::Collapsed)
+		            .Visibility(bHasProfile ? EVisibility::Visible : EVisibility::Collapsed)
 		            .ObjectPath_Lambda([SelectedMesh] { return *SelectedMesh; })
 		            .OnObjectChanged_Lambda(
 		                [SelectedMesh, Selected, bHasAnimations](const FAssetData& Asset)
 		{
 			*SelectedMesh = Asset.GetSoftObjectPath().ToString();
-			if (!bHasAnimations)
-			{
-				auto* Mesh = Cast<USkeletalMesh>(Asset.GetAsset());
-				*Selected = Mesh && Mesh->GetSkeleton() ? Mesh->GetSkeleton()->GetPathName() : FString();
-			}
+			if (auto* Mesh = Cast<USkeletalMesh>(Asset.GetAsset()))
+            {
+                *Selected = Mesh->GetSkeleton() ? Mesh->GetSkeleton()->GetPathName() : FString();
+            }
+            else if (!bHasAnimations) Selected->Reset();
 		})] +
 		    SVerticalBox::Slot()
 		        .AutoHeight()
@@ -1965,7 +1974,7 @@ TSharedPtr<SWidget> SREAssetBrowser::SelectionMenu()
 	{
 		const auto Items = GetSelectedAssets();
 		return !Items.IsEmpty() &&
-		       !Items.ContainsByPredicate([](const auto& Item) { return Item->Type != TEXT("mesh"); });
+		       !Items.ContainsByPredicate([](const auto& Item) { return Item->Type != TEXT("mesh") && Item->Type != TEXT("stmesh"); });
 	})));
 	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ViewValidationDependencyResults", "View validation / dependency results"),
 	    FText(),

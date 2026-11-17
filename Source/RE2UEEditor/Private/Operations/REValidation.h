@@ -52,8 +52,11 @@ struct FREPreparedAsset
 	TSharedPtr<FJsonObject> MotionUserVariables, MotionJointMap;
 	FREMotionFsm MotionFsm;
 	TMap<FName, int32> LocomotionRoles;
+	TArray<FREMotionClip> PlayerLocomotionClips;
+	FString PlayerLocomotionNotes, PlayerLocomotionError;
 	// Successfully decoded references, in bank order, for bounded batch reloading.
 	TMap<int32, FString> MotionBankSources;
+	TMap<FString, FString> ExternalMotionSources;
 	FREChainFile Chain;
 	FREScene Scene;
 	TMap<FString, TSharedPtr<FREPreparedAsset>> SceneMeshes;
@@ -65,6 +68,7 @@ struct FREPreparedAsset
 
 namespace RE2UE
 {
+	void ResolveExternalMotionActions(FREMotionList& List, TFunctionRef<bool(const FString&, TArray<uint8>&, FString&)> Load);
 	struct FREPrepareReuse
 	{
 		FREOperationRequest Request;

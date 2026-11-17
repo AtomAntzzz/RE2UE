@@ -1006,6 +1006,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose a Skeleton for motion clips, or select a Skeletal Mesh below to create a playable player demonstration. The generated movement graph is an editable UE approximation."
+					},
+					"Translation": {
+						"Text": "选择 Skeleton 可导入动作；也可在下方选择骨骼网格体，生成可操作的角色演示。生成的移动动画图可编辑，采用 UE 近似实现。"
+					},
+					"Key": "PlayerBankLocomotionHelp"
+				},
+				{
+					"Source": {
 						"Text": "Choose a Skeleton with matching source bone names and hierarchy."
 					},
 					"Translation": {
@@ -1144,7 +1153,7 @@
 						"Text": "Color variation blends SecondaryBaseMap with local ColorVariationMaskMap red. WorldColorMaskMap, world-space levels and HSBC adjustments are not reproduced; local mixing is a native approximation."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "颜色变化使用 ColorVariationMaskMap 的红色通道混合 SecondaryBaseMap。未还原世界空间颜色遮罩、层级和 HSBC 调整；当前为局部颜色混合近似。"
 					},
 					"Key": "ApproximateLocalColorVariation"
 				},
@@ -1441,7 +1450,7 @@
 						"Text": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "细节贴图 Alpha 的粗糙度采用 UE 近似实现，尚未与游戏着色效果对齐。"
 					},
 					"Key": "ApproximateDetailRoughness"
 				},
@@ -1450,7 +1459,7 @@
 						"Text": "DetailMap_Rotation is nonzero; its source rotation units are unverified, so detail UV rotation is not reproduced."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "DetailMap_Rotation 非零，但源旋转单位尚未确认，因此未还原细节 UV 旋转。"
 					},
 					"Key": "UnverifiedDetailRotation"
 				},
@@ -1792,7 +1801,7 @@
 						"Text": "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "眼睛采用 UE 清漆与虹膜颜色近似。未还原角膜法线、视差、瞳孔变形及眼部遮蔽。"
 					},
 					"Key": "ApproximateEyeSurface"
 				},
@@ -2008,7 +2017,7 @@
 						"Text": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "植被和 SpeedTree 的风、交互及面向相机的朝向依赖运行时输入，当前未还原。"
 					},
 					"Key": "UnverifiedFoliageDynamics"
 				},
@@ -2095,10 +2104,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Generate missing model thumbnails (supported DD2 meshes only)"
+						"Text": "Generate missing model thumbnails"
 					},
 					"Translation": {
-						"Text": "生成缺失的模型缩略图（仅支持部分 DD2 网格格式）"
+						"Text": "生成缺失的模型缩略图"
 					},
 					"Key": "CreatorGenerateThumbnails"
 				},
@@ -2134,7 +2143,7 @@
 						"Text": "Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "毛发使用 UE 毛发着色与沿 UV 的发根至发梢渐变。未还原 HairMap 通道、源发梢范围响应及定向高光。"
 					},
 					"Key": "ApproximateHairSurface"
 				},
@@ -2230,10 +2239,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported DD2 meshes with a neutral material. Existing files are preserved."
+						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported models with a neutral material. Existing files are preserved."
 					},
 					"Translation": {
-						"Text": "导入已有 JP2 缩略图，或使用素色材质为支持的 DD2 网格渲染缺失的缩略图。现有文件会保留。"
+						"Text": "导入已有 JP2 缩略图，或使用素色材质为支持的模型渲染缺失的缩略图。现有文件会保留。"
 					},
 					"Key": "CreatorMaintainThumbnails"
 				},
@@ -2245,15 +2254,6 @@
 						"Text": "暂不支持导入此类型"
 					},
 					"Key": "ImportIsNotSupportedForThisType"
-				},
-				{
-					"Source": {
-						"Text": "Import standalone MDF through its associated MESH"
-					},
-					"Translation": {
-						"Text": "独立 MDF 请从关联 MESH 导入"
-					},
-					"Key": "ImportStandaloneMDFThroughItsAssociatedMESH"
 				},
 				{
 					"Source": {
@@ -2527,6 +2527,15 @@
 				},
 				{
 					"Source": {
+						"Text": "LYMO uses blue foundation, red/green extra layers and alpha occlusion. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+					},
+					"Translation": {
+						"Text": "LYMO 蓝色通道控制基础层，红色和绿色控制附加层，Alpha 控制遮蔽。未还原 DirtWearMap、磨损、高度与亮度遮罩及高级 UV 变换。"
+					},
+					"Key": "ApproximateLymoSurface"
+				},
+				{
+					"Source": {
 						"Text": "Large"
 					},
 					"Translation": {
@@ -2539,7 +2548,7 @@
 						"Text": "LayerMask_HeightBlend1 is active. V3 blends the two surfaces with LDOA/vertex red; source height blending is not reproduced."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "LayerMask_HeightBlend1 已启用。V3 使用 LDOA 或顶点红色通道混合两层表面，未还原源高度混合。"
 					},
 					"Key": "SourceHeightBlendNotReproduced"
 				},
@@ -2599,12 +2608,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Library, game or platform binding mismatch; the first pass supports DD2 / stm"
+						"Text": "Library, game or platform binding mismatch; an stm binding is required."
 					},
 					"Translation": {
-						"Text": "库、游戏或平台绑定不匹配；首轮支持 DD2 / stm"
+						"Text": "库、游戏或平台绑定不一致；需要 stm 平台绑定。"
 					},
-					"Key": "LibraryGameOrPlatformBindingMismatchTheFirstPass"
+					"Key": "LibraryGamePlatformMismatch"
 				},
 				{
 					"Source": {
@@ -2668,6 +2677,15 @@
 						"Text": "逻辑路径"
 					},
 					"Key": "LogicalPath"
+				},
+				{
+					"Source": {
+						"Text": "MSDF opacity uses median RGB with a static 0.5 cutout. Source derivative filtering and AlphaAdjust evaluation are not reproduced."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "ApproximateMSDFCutout"
 				},
 				{
 					"Source": {
@@ -2839,6 +2857,15 @@
 						"Text": "多个材质定义都匹配，已纳入全部候选；尚未确定对应关系。"
 					},
 					"Key": "ExtractMaterialAmbiguous"
+				},
+				{
+					"Source": {
+						"Text": "NRRT blue transmission and the source intensity use native foliage shading. Source scattering profiles, backface-normal adjustments and animated surface effects are not reproduced."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "ApproximateNRRTFoliage"
 				},
 				{
 					"Source": {
@@ -3601,7 +3628,7 @@
 						"Text": "Recolor uses the two RGB masks and Color0-6 as a native region-color approximation. Source Roughness0-6 and dielectric-mask alpha behavior are not yet reproduced."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "染色使用两张 RGB 遮罩和 Color0-6 近似分区颜色。尚未还原 Roughness0-6 及介电遮罩 Alpha 的作用。"
 					},
 					"Key": "ApproximateRecolorRegions"
 				},
@@ -3733,10 +3760,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported DD2 meshes using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
+						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported models using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
 					},
 					"Translation": {
-						"Text": "需要先预览仅含一个平台的来源，并选择缩略图目录。对支持的 DD2 网格使用素色材质渲染，其他网格格式会列为已跳过。已有 JP2 文件会保留；取消后，已生成的文件也会保留在此目录。不会保存虚幻资产。"
+						"Text": "需要先预览仅含一个平台的来源，并选择缩略图目录。对支持的模型使用素色材质渲染，其他网格格式会列为已跳过。已有 JP2 文件会保留；取消后，已生成的文件也会保留在此目录。不会保存虚幻资产。"
 					},
 					"Key": "CreatorGenerateThumbnailsTip"
 				},
@@ -4174,6 +4201,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select an MDF containing material definitions."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "SelectMaterialDefinitions"
+				},
+				{
+					"Source": {
 						"Text": "Select an asset library first"
 					},
 					"Translation": {
@@ -4270,15 +4306,6 @@
 						"Text": "选择含 natives 的解压根目录"
 					},
 					"Key": "SelectTheExtractedRootFolderContainingNatives"
-				},
-				{
-					"Source": {
-						"Text": "Select the associated MESH"
-					},
-					"Translation": {
-						"Text": "选择关联 MESH"
-					},
-					"Key": "SelectTheAssociatedMESH"
 				},
 				{
 					"Source": {
@@ -4447,7 +4474,7 @@
 						"Text": "Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "皮肤使用 UE 次表面着色。未还原运行时面部与身体自定义和烘焙输入。"
 					},
 					"Key": "UnverifiedSkinCustomization"
 				},
@@ -4597,6 +4624,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Source detail uses RGBA masks, ALBD color and dielectric, NRRH height/roughness and signed-square octahedral normals. UE reoriented normal blending and static modulation approximate the source composition; previous-layer height, per-layer overlay, ground blending and runtime wetness are not reproduced."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "SourceDetailStaticApproximation"
+				},
+				{
+					"Source": {
 						"Text": "Source file found."
 					},
 					"Translation": {
@@ -4657,6 +4693,15 @@
 						"Text": "源面板"
 					},
 					"Key": "ToggleSourcesView_NewStyle"
+				},
+				{
+					"Source": {
+						"Text": "SpeedTree uses static geometry and source MDF materials. Wind, billboarding, LOD transitions and component material overrides are not recreated."
+					},
+					"Translation": {
+						"Text": "SpeedTree 使用静态几何和源 MDF 材质；不重建风、公告板朝向、LOD 过渡及组件材质覆盖。"
+					},
+					"Key": "SceneSpeedTreeApproximation"
 				},
 				{
 					"Source": {
@@ -4804,6 +4849,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The MDF contains no material definitions to import."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "EmptyMaterialFile"
+				},
+				{
+					"Source": {
 						"Text": "The UE main asset type does not match the import record"
 					},
 					"Translation": {
@@ -4867,6 +4921,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The observed PRAGMATA eye shader supplies UV0 iris radius/rotation, UV1 RGB sclera veins, redness and sinusoidal limbus blending. This is a static front-view native approximation: view-dependent lens distortion, displacement, caustics, pupil deformation and layered cornea normals are not reproduced."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "PragmataEyeStaticApproximation"
+				},
+				{
+					"Source": {
 						"Text": "The original category was removed; returned to the library root"
 					},
 					"Translation": {
@@ -4897,9 +4960,18 @@
 						"Text": "The second layer has neither the selected vertex-color mask nor a supported LDOA texture. Layer blending is disabled."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "第二层既没有所选顶点颜色遮罩，也没有受支持的 LDOA 贴图，已关闭分层混合。"
 					},
 					"Key": "MissingLayerBlendInput"
+				},
+				{
+					"Source": {
+						"Text": "The source SSSScale is retained as a uniform subsurface approximation. SSSTranslucentCavityDetailMaskMap, SSSChannel profiles and distance-dependent scattering are not reproduced."
+					},
+					"Translation": {
+						"Text": "源 SSSScale 保留为统一次表面近似。未还原 SSSTranslucentCavityDetailMaskMap、SSSChannel 配置及随距离变化的散射。"
+					},
+					"Key": "UnverifiedOnimushaSkinMask"
 				},
 				{
 					"Source": {
@@ -4951,7 +5023,7 @@
 						"Text": "The {0} input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "无法读取或解码 {0} 输入，已关闭其表面效果；材质仍可导入。"
 					},
 					"Key": "MissingExtraSurfaceInput"
 				},
@@ -4972,6 +5044,15 @@
 						"Text": "此文件没有可导入的受支持骨骼链。"
 					},
 					"Key": "NoSupportedChainGroups"
+				},
+				{
+					"Source": {
+						"Text": "This game's asset import profile has not been enabled."
+					},
+					"Translation": {
+						"Text": "尚未启用此游戏的资产导入配置。"
+					},
+					"Key": "UnsupportedGameProfile"
 				},
 				{
 					"Source": {
@@ -5035,6 +5116,15 @@
 						"Text": "此源文件仅导入参考数据，不含可播放的骨骼动画片段。"
 					},
 					"Key": "MotionSourceDataOnly"
+				},
+				{
+					"Source": {
+						"Text": "This water profile uses its source water color as a constant surface approximation. Source depth blending, foam and wave inputs are not reproduced."
+					},
+					"Translation": {
+						"Text": ""
+					},
+					"Key": "StaticWaterColorApproximation"
 				},
 				{
 					"Source": {
@@ -5266,7 +5356,7 @@
 						"Text": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "特效使用 UE 无光照表面近似。未还原粒子输入、叠加与扭曲效果及游戏控制的动画。"
 					},
 					"Key": "ApproximateVFXSurface"
 				},
@@ -5341,15 +5431,6 @@
 						"Text": "检查存在警告"
 					},
 					"Key": "ValidationHasWarnings"
-				},
-				{
-					"Source": {
-						"Text": "Validation is currently supported for Dragon's Dogma 2 assets."
-					},
-					"Translation": {
-						"Text": "目前支持验证 Dragon’s Dogma 2 资产。"
-					},
-					"Key": "SupportedGameValidation"
 				},
 				{
 					"Source": {
@@ -5464,7 +5545,7 @@
 						"Text": "Water retains source base color and opacity. Depth-color textures, normal sequences, foam, flow and runtime ripple textures are not reproduced; source depth units are unverified."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "水材质保留源基础颜色与不透明度。未还原深度颜色贴图、法线序列、泡沫、流动及运行时波纹贴图；源深度单位尚未确认。"
 					},
 					"Key": "UnverifiedWaterDynamics"
 				},
@@ -5545,7 +5626,7 @@
 						"Text": "{0} = {1} is not a UV0/UV1 selection. V3 uses UV0; the original value is retained in source metadata."
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "{0} = {1} 不是 UV0 或 UV1 选择。V3 使用 UV0，原值保留在源元数据中。"
 					},
 					"Key": "UnsupportedSurfaceUVSelection"
 				},

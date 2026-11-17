@@ -23,6 +23,10 @@
 #include "Components/StaticMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Editor.h"
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#include "UObject/StrongObjectPtr.h"
+#endif
 
 static FString MachineConfig()
 {
@@ -84,6 +88,7 @@ struct FREJob
 struct FRE2UEService
 {
 	FTSTicker::FDelegateHandle TickHandle;
+	FDelegateHandle CPUThrottlingHandle;
 	TMap<FString, TSharedPtr<FREAssetLibrary>> Libraries;
 	TArray<TSharedPtr<FREJob>> Jobs;
 };
@@ -107,11 +112,20 @@ void URE2UESubsystem::Initialize(FSubsystemCollectionBase& C)
 		IFileManager::Get().MakeDirectory(*FPaths::GetPath(Path), true);
 	}
 	Service->TickHandle = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateUObject(this, &URE2UESubsystem::Tick));
+	GEditor->ShouldDisableCPUThrottlingDelegates.Add(UEditorEngine::FShouldDisableCPUThrottling::CreateUObject(this, &URE2UESubsystem::ShouldDisableCPUThrottling));
+	Service->CPUThrottlingHandle = GEditor->ShouldDisableCPUThrottlingDelegates.Last().GetHandle();
 	IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir() / TEXT("RE2UE/Tasks")), true);
 }
 
 void URE2UESubsystem::Deinitialize()
 {
+	if (GEditor)
+	{
+		GEditor->ShouldDisableCPUThrottlingDelegates.RemoveAll([this](const UEditorEngine::FShouldDisableCPUThrottling& Delegate)
+		{
+			return Delegate.GetHandle() == Service->CPUThrottlingHandle;
+		});
+	}
 	FTSTicker::GetCoreTicker().RemoveTicker(Service->TickHandle);
 	for (auto& Job : Service->Jobs)
 	{
@@ -126,6 +140,16 @@ void URE2UESubsystem::Deinitialize()
 	}
 	Service.Reset();
 	Super::Deinitialize();
+}
+
+bool URE2UESubsystem::ShouldDisableCPUThrottling() const
+{
+	// Hidden editor windows throttle even when the user's background-CPU option is off.
+	// Keep the existing preparation/publication lifecycle moving without changing that preference.
+	return Service->Jobs.ContainsByPredicate([](const auto& Job)
+	{
+		return Job->Result.State == ERETaskState::Preparing || Job->Result.State == ERETaskState::Running || Job->Preparing.IsValid();
+	});
 }
 
 bool URE2UESubsystem::SetBinding(const FRESourceBinding& Binding, FString& Error)
@@ -460,7 +484,7 @@ TArray<FREImportMapping> URE2UESubsystem::GetMappingDetails(const FString& Key) 
 		}
 		GConfig->GetString(*Target, TEXT("ExpectedClass"), Mapping.ExpectedClass, MappingConfig());
 		GConfig->GetBool(*Target, TEXT("NeedsRecheck"), Mapping.bNeedsRecheck, MappingConfig());
-		if (Mapping.Source.SourcePath.Contains(TEXT(".mesh.")) || Mapping.Source.SourcePath.Contains(TEXT(".mdf2.")))
+		if (Mapping.Source.SourcePath.Contains(TEXT(".mesh.")) || Mapping.Source.SourcePath.Contains(TEXT(".stmesh.")) || Mapping.Source.SourcePath.Contains(TEXT(".mdf2.")))
 		{
 			Mapping.bNeedsRecheck |= Mapping.Source.ImporterVersion != FREImportSource::CurrentImporterVersion;
 		}
@@ -650,7 +674,7 @@ bool URE2UESubsystem::Tick(float)
 					continue;
 				}
 			}
-			if (Job->bImport && !Job->Request.bReplaceExisting && Entry.Type == TEXT("mesh"))
+			if (Job->bImport && !Job->Request.bReplaceExisting && (Entry.Type == TEXT("mesh") || Entry.Type == TEXT("stmesh")))
 			{
 				TArray<TPair<FString, UClass*>> Candidates;
 				Candidates.Emplace(RE2UE::TargetPackage(Job->Request, Entry.Path, TEXT("SM_")), UStaticMesh::StaticClass());
@@ -702,7 +726,7 @@ bool URE2UESubsystem::Tick(float)
 		Job->Preparing = Async(EAsyncExecution::ThreadPool,
 		    [Job, Seeds = MoveTemp(Seeds), Reuse = MoveTemp(Reuse)]() mutable
 		{
-			FREMaterialResolver MaterialResolver(Job->Binding.Root / TEXT("natives") / Job->Binding.Platform, Job->Library->Versions.FindRef(TEXT("MDF2_VERSION")));
+			FREMaterialResolver MaterialResolver(Job->Binding.Root / TEXT("natives") / Job->Binding.Platform, *Job->Library);
 			for (int32 I = 0; I < Seeds.Num(); ++I)
 			{
 				if (Job->bCancel)
@@ -859,7 +883,7 @@ bool URE2UESubsystem::Tick(float)
 	auto& Prepared = Job->Prepared[Job->Next];
 	FREItemResult Result = Prepared.Result;
 	const bool bMultipleOutputs =
-	    Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
+	    Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
 	TSet<FString> KeptTargets;
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Validated)
 	{
@@ -1002,7 +1026,92 @@ bool URE2UESubsystem::Tick(float)
 	Prepared.Motions = FREMotionList();
 	++Job->Next;
 	Job->Result.Current = Job->Next;
-	OnResultsChanged.Broadcast();
+	// Validate cached the entire prepared batch above; Finish publishes that change once.
+	// Import still updates badges as each newly created asset becomes available.
+	if (Job->bImport) OnResultsChanged.Broadcast();
 	Job->Result.Progress = float(Job->Next) / Job->Prepared.Num();
 	return true;
 }
+
+#if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREValidationNotificationsTest, "RE2UE.Tasks.ValidationNotifications", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREValidationNotificationsTest::RunTest(const FString&)
+{
+	for (int32 Case = 0; Case < 3; ++Case)
+	{
+		const bool bImport = Case == 2;
+		const bool bCancelAfterFirst = Case == 1;
+		TStrongObjectPtr<URE2UESubsystem> Subsystem(NewObject<URE2UESubsystem>());
+		Subsystem->Service = MakeUnique<FRE2UEService>();
+		const auto Job = MakeShared<FREJob>();
+		Job->bStarted = true;
+		Job->bImport = bImport;
+		Job->Result.Id = TEXT("ValidationNotifications_") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
+		Job->Result.State = ERETaskState::Running;
+		Job->Result.Total = 2;
+		Job->Result.Items.SetNum(2);
+		Job->Prepared.SetNum(2);
+		for (int32 I = 0; I < 2; ++I)
+		{
+			Job->Prepared[I].Result.Key = Job->Result.Id + FString::FromInt(I);
+			// Failed import publication tests the notification path without creating an asset.
+			Job->Prepared[I].Result.Outcome = bImport ? EREItemOutcome::Failed : EREItemOutcome::Validated;
+		}
+		Subsystem->Service->Jobs.Add(Job);
+		int32 Notifications = 0;
+		Subsystem->OnResultsChanged.AddLambda([&Notifications] { ++Notifications; });
+		Subsystem->Tick(0);
+		TestEqual(TEXT("Per-item progress still advances"), Job->Result.Current, 1);
+		TestEqual(TEXT("Only imports notify after the first item"), Notifications, bImport ? 1 : 0);
+		if (bCancelAfterFirst)
+		{
+			Job->bCancel = true;
+		}
+		else
+		{
+			Subsystem->Tick(0);
+			TestEqual(TEXT("Second item progress still advances"), Job->Result.Current, 2);
+			TestEqual(TEXT("Only imports notify after the second item"), Notifications, bImport ? 2 : 0);
+		}
+		Subsystem->Tick(0);
+		TestTrue(TEXT("Terminal state preserves cancellation/completion"), Job->Result.State == (bCancelAfterFirst ? ERETaskState::Cancelled : ERETaskState::Completed));
+		TestEqual(TEXT("Finish emits one final change notification"), Notifications, bImport ? 3 : 1);
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRETaskCPUThrottlingTest, "RE2UE.Tasks.CPUThrottling", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRETaskCPUThrottlingTest::RunTest(const FString&)
+{
+	TStrongObjectPtr<URE2UESubsystem> Subsystem(NewObject<URE2UESubsystem>());
+	Subsystem->Service = MakeUnique<FRE2UEService>();
+	TestFalse(TEXT("Idle service preserves normal editor throttling"), Subsystem->ShouldDisableCPUThrottling());
+	const auto Job = MakeShared<FREJob>();
+	Subsystem->Service->Jobs.Add(Job);
+	Job->Result.State = ERETaskState::Preparing;
+	TestTrue(TEXT("Queued and preparing tasks prevent throttling"), Subsystem->ShouldDisableCPUThrottling());
+	Job->Result.State = ERETaskState::Running;
+	TestTrue(TEXT("Publishing and importing tasks prevent throttling"), Subsystem->ShouldDisableCPUThrottling());
+	for (ERETaskState State : {ERETaskState::Completed, ERETaskState::Cancelled, ERETaskState::InvalidRequest})
+	{
+		Job->Result.State = State;
+		TestFalse(TEXT("Terminal task without preparation restores normal throttling"), Subsystem->ShouldDisableCPUThrottling());
+	}
+	Job->Result.State = ERETaskState::Cancelled;
+	TPromise<TArray<FREPreparedAsset>> Preparation;
+	Job->Preparing = Preparation.GetFuture();
+	TestTrue(TEXT("Cancelled task still draining its worker prevents throttling"), Subsystem->ShouldDisableCPUThrottling());
+	Preparation.SetValue(TArray<FREPreparedAsset>());
+	TestTrue(TEXT("Ready worker awaiting consumption prevents throttling"), Subsystem->ShouldDisableCPUThrottling());
+	Job->Preparing.Consume();
+	TestFalse(TEXT("Consumed cancelled preparation restores normal throttling"), Subsystem->ShouldDisableCPUThrottling());
+	const auto* Installed = GEditor->GetEditorSubsystem<URE2UESubsystem>();
+	int32 Registrations = 0;
+	for (const auto& Delegate : GEditor->ShouldDisableCPUThrottlingDelegates)
+	{
+		Registrations += Delegate.IsBoundToObject(Installed);
+	}
+	TestEqual(TEXT("Live subsystem has one engine throttling delegate"), Registrations, 1);
+	return true;
+}
+#endif

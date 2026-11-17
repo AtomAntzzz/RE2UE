@@ -1,6 +1,7 @@
 #include "REExtractionDependencies.h"
 #include "Formats/REDependencyReader.h"
 #include "Formats/REMotbankReader.h"
+#include "Formats/REMotlistReader.h"
 #include "Formats/REMotfsmReader.h"
 #include "Formats/REFormats.h"
 #include "Library/REAssetLibrary.h"
@@ -23,18 +24,17 @@ namespace
 	};
 
 	// One preview owns this index. Persist only discovered paths, never stale bindings.
-	class FDD2DependencyPlanner
+	class FExtractionDependencyPlanner
 	{
 	public:
-		FDD2DependencyPlanner(const FREPakSet& InArchives,
+		FExtractionDependencyPlanner(const FREPakSet& InArchives,
 		    const FREAssetLibrary& InLibrary,
 		    const FRESourceBinding& Binding,
 		    FREPakExtractPlan& InPlan,
 		    FREPakWorkState& InState,
 		    FREExtractionDependencyReport& InReport,
 		    FString& InError)
-		    : Archives(InArchives), Library(InLibrary), Plan(InPlan), State(InState), Report(InReport), Error(InError), Prefix(TEXT("natives/") + Binding.Platform.ToLower() + TEXT("/")),
-		      MdfVersion(Library.Versions.FindRef(TEXT("MDF2_VERSION")))
+		    : Archives(InArchives), Library(InLibrary), Plan(InPlan), State(InState), Report(InReport), Error(InError), Prefix(TEXT("natives/") + Binding.Platform.ToLower() + TEXT("/"))
 		{
 		}
 
@@ -72,12 +72,12 @@ namespace
 				}
 				IndexPath(Normalized.ToLower());
 			}
-			TArray<FString> MotionContainers;
+			TArray<FString> Containers;
 			for (const FREPakExtractItem& Item : Plan.Items)
 			{
-				if (Item.ResourcePath.EndsWith(TEXT(".motbank.4")) || Item.ResourcePath.EndsWith(TEXT(".motfsm2.45")))
+				if (Item.ResourcePath.Contains(TEXT(".motbank.")) || Item.ResourcePath.Contains(TEXT(".motfsm2.")) || Item.ResourcePath.Contains(TEXT(".fsmv2.")) || Item.ResourcePath.Contains(TEXT(".motlist.")) || Item.ResourcePath.EndsWith(TEXT(".scn.21")))
 				{
-					MotionContainers.AddUnique(Item.ResourcePath);
+					Containers.AddUnique(Item.ResourcePath);
 				}
 				Seen.Add(Item.ResourcePath.ToLower());
 				IndexPath(Item.ResourcePath.ToLower());
@@ -85,7 +85,7 @@ namespace
 				{
 					MaterialsToExpand.Add(Item.ResourcePath.ToLower());
 				}
-				if (Item.ResourcePath.StartsWith(Prefix) && !Item.ResourcePath.StartsWith(Prefix + TEXT("streaming/")) && Item.ResourcePath.Contains(TEXT(".mesh.")))
+				if (Item.ResourcePath.StartsWith(Prefix) && !Item.ResourcePath.StartsWith(Prefix + TEXT("streaming/")) && (Item.ResourcePath.Contains(TEXT(".mesh.")) || Item.ResourcePath.Contains(TEXT(".stmesh."))))
 				{
 					Meshes.Add({Item.ResourcePath.ToLower(), {}, {}});
 				}
@@ -94,14 +94,14 @@ namespace
 			{
 				Missing.Add(Path.ToLower());
 			}
-			for (int32 ContainerIndex = 0; ContainerIndex < MotionContainers.Num(); ++ContainerIndex)
+			for (int32 ContainerIndex = 0; ContainerIndex < Containers.Num(); ++ContainerIndex)
 			{
 				if (Cancelled())
 				{
 					return false;
 				}
 				TArray<uint8> Bytes;
-				const FString Source = MotionContainers[ContainerIndex];
+				const FString Source = Containers[ContainerIndex];
 				FString ContainerError;
 				if (!Archives.Read(Source, Bytes, ContainerError))
 				{
@@ -109,8 +109,18 @@ namespace
 					continue;
 				}
 				TArray<FString> References;
-				const bool bBank = Source.EndsWith(TEXT(".motbank.4"));
-				if (bBank)
+				const bool bBank = Source.Contains(TEXT(".motbank."));
+				const bool bList = Source.Contains(TEXT(".motlist."));
+				const bool bScene = Source.EndsWith(TEXT(".scn.21")) || Source.EndsWith(TEXT(".pfb.18"));
+				if (bScene)
+				{
+					if (!RE2UE::ReadResourceReferences(Bytes, Source, References, ContainerError))
+					{
+						Plan.Issues.Add({Source, FString(), ContainerError});
+						continue;
+					}
+				}
+				else if (bBank)
 				{
 					FREMotionBank Bank;
 					if (!RE2UE::ReadMotbank(Bytes, Source, Bank, ContainerError))
@@ -130,11 +140,40 @@ namespace
 					{
 						References.AddUnique(Bank.JointMap);
 					}
+					// This player profile uses a weapon bank alongside the general source bank.
+					if (Library.Game == TEXT("PRAGMATA") && Source == Prefix + TEXT("character/animation/ch/ch00/ch0000/motbank/ch0000_emp.motbank.4"))
+					{
+						References.AddUnique(TEXT("character/animation/ch/ch00/ch0000/motlist/ch0000_wp0000h.motlist"));
+					}
+					if (Source == Prefix + TEXT("motion/player/common/common.motbank.4"))
+					{
+						if (Library.Game == TEXT("ONIMUSHA"))
+						{
+							References.AddUnique(TEXT("motion/player/weapon/plw_katatemove/plw_katatemove.motlist"));
+							References.AddUnique(TEXT("motion/player/weapon/plw_ryotemove/plw_ryotemove.motlist"));
+						}
+						else if (Library.Game == TEXT("MHWILDS"))
+						{
+							References.AddUnique(TEXT("motion/player/weapon/wp00/wp00_00/wp00_00.motlist"));
+							References.AddUnique(TEXT("motion/player/weapon/wp03/wp03_00/wp03_00.motlist"));
+						}
+					}
+				}
+				else if (bList)
+				{
+					FREMotionList List;
+					if (!RE2UE::ReadMotlist(Bytes, Source, List, ContainerError))
+					{
+						Plan.Issues.Add({Source, FString(), ContainerError});
+						continue;
+					}
+					for (const auto& Action : List.ExternalActions) References.AddUnique(Action.ResourcePath);
 				}
 				else
 				{
 					FREMotionFsm Fsm;
-					if (!RE2UE::ReadMotfsm(Bytes, Source, Fsm, ContainerError))
+					const bool bFsmV2 = Source.Contains(TEXT(".fsmv2."));
+					if (!(bFsmV2 ? RE2UE::ReadFsmv2(Bytes, Source, FCString::Atoi(*FPaths::GetExtension(Source)), Fsm, ContainerError) : RE2UE::ReadMotfsm(Bytes, Source, Fsm, ContainerError)))
 					{
 						Plan.Issues.Add({Source, FString(), ContainerError});
 						continue;
@@ -155,20 +194,31 @@ namespace
 						References.AddUnique(TEXT("appsystem/ch/ch000/motionfsm/ch000000_upperbody.motfsm2"));
 					}
 				}
-				for (const FString& Path : References)
+				for (FString Path : References)
 				{
+					Path.ReplaceInline(TEXT("\\"), TEXT("/"));
+					Path.ReplaceInline(TEXT("@"), TEXT(""));
+					Path.ToLowerInline();
 					const FString Type = FPaths::GetExtension(Path);
-					const FString* Version = Library.Versions.Find(Type.ToUpper() + TEXT("_VERSION"));
-					if (!Version)
+					FREAssetEntry Dependency;
+					Dependency.Path = Path;
+					Dependency.Type = Type;
+					FString Version, VersionError;
+					if (!Library.ResolveVersion(Dependency, Version, VersionError))
 					{
-						Plan.Issues.Add({Path, FString(), TEXT("No declared version for ") + Type});
+						Plan.Issues.Add({Path, FString(), VersionError});
 						continue;
 					}
-					const FString Resource = Prefix + Path + TEXT(".") + *Version;
-					Add(Resource, Source, bBank ? TEXT("MOTBANK") : TEXT("MOTFSM2"), false);
-					if ((Type == TEXT("motbank") || Type == TEXT("motfsm2")) && Archives.Find(Resource))
+					const FString Resource = Prefix + Path + TEXT(".") + Version;
+					const bool bAlreadySeen = Seen.Contains(Resource);
+					Add(Resource, Source, bScene ? TEXT("SCN/PFB") : bBank ? TEXT("MOTBANK") : bList ? TEXT("MOTLIST") : TEXT("MOTFSM2"), false);
+					if (!Archives.Find(Resource)) continue;
+					IndexPath(Resource);
+					if (IsMdf(Resource)) MaterialsToExpand.Add(Resource);
+					if ((Type == TEXT("mesh") || Type == TEXT("stmesh")) && !bAlreadySeen) Meshes.Add({Resource, {}, {}});
+					if (Type == TEXT("motbank") || Type == TEXT("motfsm2") || Type == TEXT("fsmv2") || Type == TEXT("motlist") || Type == TEXT("scn") || Type == TEXT("pfb"))
 					{
-						MotionContainers.AddUnique(Resource);
+						Containers.AddUnique(Resource);
 					}
 				}
 			}
@@ -186,20 +236,26 @@ namespace
 					Plan.Issues.Add({Mesh.Path, FString(), MeshError});
 					continue;
 				}
-				if (MdfVersion.IsEmpty())
-				{
-					continue;
-				}
-				const FString Stem = Mesh.Path.Left(Mesh.Path.Find(TEXT(".mesh.")));
+				const FString Stem = FPaths::ChangeExtension(FPaths::ChangeExtension(Mesh.Path, TEXT("")), TEXT(""));
 				TArray<FString> Candidates;
+				TArray<FString> CandidatePaths;
 				for (const TCHAR* Suffix : {TEXT(""), TEXT("_mat"), TEXT("_v00"), TEXT("_00"), TEXT("_01"), TEXT("_02"), TEXT("_03"), TEXT("_a")})
 				{
-					Candidates.Add(Stem + Suffix + TEXT(".mdf2.") + MdfVersion);
+					CandidatePaths.Add(Stem.Mid(Prefix.Len()) + Suffix + TEXT(".mdf2"));
 				}
 				// DD2 equipment variants share a male MDF even when the selected mesh is female.
-				if (Stem.EndsWith(TEXT("_f")))
+				if (Library.Game == TEXT("DD2") && Stem.EndsWith(TEXT("_f")))
 				{
-					Candidates.Add(Stem.LeftChop(2) + TEXT("_m.mdf2.") + MdfVersion);
+					CandidatePaths.Add(Stem.Mid(Prefix.Len()).LeftChop(2) + TEXT("_m.mdf2"));
+				}
+				for (const FString& Path : CandidatePaths)
+				{
+					FREAssetEntry Entry;
+					Entry.Path = Path;
+					Entry.Type = TEXT("mdf2");
+					FString Version, VersionError;
+					if (Library.ResolveVersion(Entry, Version, VersionError)) Candidates.Add(Prefix + Path + TEXT(".") + Version);
+					else Plan.Issues.Add({Path, FString(), VersionError});
 				}
 				if (const TArray<FString>* Nearby = MaterialsByFolder.Find(FPaths::GetPath(Mesh.Path)))
 				{
@@ -295,18 +351,20 @@ namespace
 					{
 						return false;
 					}
-					const FString Type = FPaths::GetExtension(Texture).ToUpper();
-					const FString* Version = Library.Versions.Find(Type + TEXT("_VERSION"));
-					if (!Version)
+					FREAssetEntry TextureEntry;
+					TextureEntry.Path = Texture.ToLower();
+					TextureEntry.Type = FPaths::GetExtension(Texture).ToLower();
+					FString Version, VersionError;
+					if (!Library.ResolveVersion(TextureEntry, Version, VersionError))
 					{
-						Plan.Issues.Add({Texture, FString(), TEXT("No declared version for material resource type ") + Type + TEXT(": ") + Path});
+						Plan.Issues.Add({Texture, FString(), VersionError + TEXT(": ") + Path});
 						continue;
 					}
-					const FString Base = Prefix + Texture.ToLower() + TEXT(".") + *Version;
+					const FString Base = Prefix + Texture.ToLower() + TEXT(".") + Version;
 					Add(Base, Path, NSLOCTEXT("RE2UE", "ExtractKindTexture", "Texture").ToString(), false);
-					if (Type == TEXT("TEX"))
+					if (TextureEntry.Type == TEXT("tex"))
 					{
-						Add(Prefix + TEXT("streaming/") + Texture.ToLower() + TEXT(".") + *Version, Path, NSLOCTEXT("RE2UE", "ExtractKindStreaming", "Streaming").ToString(), true);
+						Add(Prefix + TEXT("streaming/") + Texture.ToLower() + TEXT(".") + Version, Path, NSLOCTEXT("RE2UE", "ExtractKindStreaming", "Streaming").ToString(), true);
 					}
 				}
 			}
@@ -322,7 +380,7 @@ namespace
 		FREPakWorkState& State;
 		FREExtractionDependencyReport& Report;
 		FString& Error;
-		FString Prefix, MdfVersion;
+		FString Prefix;
 		TSet<FString> Catalog, Seen, Missing, Discovered, ResourceFiles, MaterialsToExpand;
 		TMap<FString, TArray<FString>> MaterialsByFolder;
 		TMap<FString, FMaterialDependencies> MaterialCache;
@@ -339,7 +397,7 @@ namespace
 		}
 		static bool IsMdf(const FString& Path)
 		{
-			return Path.EndsWith(TEXT(".mdf2.40")) || Path.EndsWith(TEXT(".mdf2.51"));
+			return Path.EndsWith(TEXT(".mdf2.32")) || Path.EndsWith(TEXT(".mdf2.40")) || Path.EndsWith(TEXT(".mdf2.45")) || Path.EndsWith(TEXT(".mdf2.51"));
 		}
 		void IndexPath(const FString& Path)
 		{
@@ -447,7 +505,6 @@ namespace
 		{
 			TArray<FString> Sources = ResourceFiles.Array();
 			Sources.Sort();
-			const FString MeshVersion = Library.Versions.FindRef(TEXT("MESH_VERSION"));
 			for (const FString& Source : Sources)
 			{
 				if (Cancelled())
@@ -473,16 +530,27 @@ namespace
 					Reference.ReplaceInline(TEXT("\\"), TEXT("/"));
 					Reference.ReplaceInline(TEXT("@"), TEXT(""));
 					Reference.ToLowerInline();
-					if (Reference.EndsWith(TEXT(".mesh")))
+					const FString Type = FPaths::GetExtension(Reference);
+					if (Type != TEXT("mesh") && Type != TEXT("stmesh") && Type != TEXT("mdf2")) continue;
+					FREAssetEntry Entry;
+					Entry.Path = Reference;
+					Entry.Type = Type;
+					FString Version, VersionError;
+					if (!Library.ResolveVersion(Entry, Version, VersionError))
 					{
-						if (const int32* Index = Unresolved.Find(Prefix + Reference + TEXT(".") + MeshVersion))
+						Plan.Issues.Add({Reference, FString(), VersionError});
+						continue;
+					}
+					if (Type == TEXT("mesh") || Type == TEXT("stmesh"))
+					{
+						if (const int32* Index = Unresolved.Find(Prefix + Reference + TEXT(".") + Version))
 						{
 							MatchingMeshes.AddUnique(*Index);
 						}
 					}
 					else if (Reference.EndsWith(TEXT(".mdf2")))
 					{
-						Candidates.AddUnique(Prefix + Reference + TEXT(".") + MdfVersion);
+						Candidates.AddUnique(Prefix + Reference + TEXT(".") + Version);
 					}
 				}
 				bool bUsed = false;
@@ -515,7 +583,7 @@ namespace
 	};
 } // namespace
 
-bool RE2UE::AddDD2ExtractionDependencies(const FREPakSet& Archives,
+bool RE2UE::AddExtractionDependencies(const FREPakSet& Archives,
     const FREAssetLibrary& Library,
     const FRESourceBinding& Binding,
     const TArray<FString>& SupplementPaths,
@@ -524,15 +592,15 @@ bool RE2UE::AddDD2ExtractionDependencies(const FREPakSet& Archives,
     FREExtractionDependencyReport& Report,
     FString& Error)
 {
-	return FDD2DependencyPlanner(Archives, Library, Binding, Plan, State, Report, Error).Run(Binding, SupplementPaths);
+	return FExtractionDependencyPlanner(Archives, Library, Binding, Plan, State, Report, Error).Run(Binding, SupplementPaths);
 }
 
-bool RE2UE::AddDD2MaterialTextureDependencies(const FREPakSet& Archives, const FString& TextureVersion, const FString& Platform, FREPakExtractPlan& Plan, FREPakWorkState& State, FString& Error)
+bool RE2UE::AddMaterialTextureDependencies(const FREPakSet& Archives, const FString& TextureVersion, const FString& Platform, FREPakExtractPlan& Plan, FREPakWorkState& State, FString& Error)
 {
 	FREAssetLibrary Library;
 	Library.Versions.Add(TEXT("TEX_VERSION"), TextureVersion);
 	FRESourceBinding Binding;
 	Binding.Platform = Platform;
 	FREExtractionDependencyReport Report;
-	return AddDD2ExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error);
+	return AddExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error);
 }

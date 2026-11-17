@@ -44,8 +44,9 @@ namespace
 			Put<uint32>(Bytes, H + 16, Material.Parameters.Num());
 			Put<uint32>(Bytes, H + 20, Material.Textures.Num());
 			Put<uint32>(Bytes, H + 40, Material.Flags);
-			const int32 Properties = Bytes.AddZeroed(Material.Parameters.Num() * 24);
+			// Real MDF51 records are immediately followed by the first texture table.
 			const int32 Textures = Bytes.AddZeroed(Material.Textures.Num() * 32);
+			const int32 Properties = Bytes.AddZeroed(Material.Parameters.Num() * 24);
 			Put<uint64>(Bytes, H + 60, Properties);
 			Put<uint64>(Bytes, H + 68, Textures);
 			const int32 Data = Bytes.Num();
@@ -140,7 +141,9 @@ bool FREMaterialResolverTest::RunTest(const FString&)
 	FREMaterial Generic = A;
 	Generic.Name = TEXT("lambert6");
 	TestTrue(TEXT("Write unrelated unique generic name"), SaveMdf(Root / TEXT("unrelated/only.mdf2.51"), {Generic}));
-	FREMaterialResolver Resolver(Root, TEXT("51"));
+	FREAssetLibrary Library;
+	Library.Versions.Add(TEXT("MDF2_VERSION"), TEXT("51"));
+	FREMaterialResolver Resolver(Root, Library);
 	TMap<FString, FREMaterial> Resolved;
 	TArray<FString> Sources, Ambiguous;
 	TestTrue(TEXT("Shared resources with complete matching names resolve"), Resolver.Resolve(Root / TEXT("generated/road.mesh.260421070"), {A.Name, B.Name}, Resolved, Sources, Ambiguous));
@@ -176,11 +179,45 @@ bool FREMaterialResolverBoundaryTest::RunTest(const FString&)
 	Put<uint64>(Truncated, 32, 1000);
 	Put<uint64>(Truncated, 56, 64);
 	TestTrue(TEXT("Write truncated resource table"), FFileHelper::SaveArrayToFile(Truncated, *(Root / TEXT("truncated.scn.21"))));
-	FREMaterialResolver Resolver(Root, TEXT("51"));
+	FREAssetLibrary Library;
+	Library.Versions.Add(TEXT("MDF2_VERSION"), TEXT("51"));
+	FREMaterialResolver Resolver(Root, Library);
 	TMap<FString, FREMaterial> Resolved;
 	TArray<FString> Sources, Ambiguous;
 	TestFalse(TEXT("Invalid resource metadata cannot produce materials"), Resolver.Resolve(Root / TEXT("mesh/test.mesh.260421070"), {TEXT("Material")}, Resolved, Sources, Ambiguous));
 	TestEqual(TEXT("Both boundary errors reported"), Resolver.GetDiagnostics().Num(), 2);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREMaterialResourceVersionTest, "RE2UE.Operations.MaterialResourceVersions", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREMaterialResourceVersionTest::RunTest(const FString&)
+{
+	const FString Root = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("RE2UE/MaterialResourceVersions") / FGuid::NewGuid().ToString(EGuidFormats::Digits));
+	ON_SCOPE_EXIT { IFileManager::Get().DeleteDirectory(*Root, false, true); };
+	FREMaterial Material;
+	Material.Name = TEXT("OriginalMaterial");
+	Material.Master = TEXT("MaterialShader/Master/Env_Default.mmtr");
+	const FString Mdf = Root / TEXT("shared/original.mdf2.51");
+	TestTrue(TEXT("Write original version material"), SaveMdf(Mdf, {Material}));
+	TestTrue(TEXT("Write resource association"), SaveResources(Root / TEXT("scene/association.scn.21"), {TEXT("model/hero.mesh"), TEXT("shared/original.mdf2")}, true));
+	FREAssetLibrary Library;
+	Library.Id = TEXT("Mixed");
+	Library.Game = TEXT("Mixed");
+	Library.Versions.Add(TEXT("MDF2_VERSION"), TEXT("45"));
+	const FString Header = TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\tVersion\n");
+	const FString Original = TEXT("shared/original.mdf2\tOriginal\t\t\t\t\t51\n");
+	FString Error;
+	if (!TestTrue(TEXT("Catalog retains original material version"), Library.ParseCatalog(Header + Original, Error))) return false;
+	FREMaterialResolver Resolver(Root, Library);
+	TMap<FString, FREMaterial> Resolved;
+	TArray<FString> Sources, Ambiguous;
+	TestTrue(TEXT("Resource reference uses entry version despite different global suffix"), Resolver.Resolve(Root / TEXT("model/hero.mesh.241111606"), {Material.Name}, Resolved, Sources, Ambiguous));
+	TestTrue(TEXT("Original material source recorded"), Sources.Contains(Mdf));
+	TestEqual(TEXT("Version-aware association has no diagnostic"), Resolver.GetDiagnostics().Num(), 0);
+	if (!TestTrue(TEXT("Two actual versions can coexist in the catalog"), Library.ParseCatalog(Header + Original + TEXT("shared/original.mdf2\tNew\t\t\t\t\t45\n"), Error))) return false;
+	FREMaterialResolver AmbiguousResolver(Root, Library);
+	TestFalse(TEXT("Unversioned resource with two versions cannot silently choose global suffix"), AmbiguousResolver.Resolve(Root / TEXT("model/hero.mesh.241111606"), {Material.Name}, Resolved, Sources, Ambiguous));
+	TestTrue(TEXT("Version ambiguity is explicitly reported"), AmbiguousResolver.GetDiagnostics().ContainsByPredicate([](const FString& Message) { return Message.Contains(TEXT("Ambiguous source versions")); }));
 	return true;
 }
 
@@ -222,6 +259,7 @@ bool FRESiblingMaterialAmbiguityTest::RunTest(const FString&)
 	Entry.Key = LogicalMesh;
 	Entry.Path = LogicalMesh;
 	Entry.Type = TEXT("mesh");
+	Entry.Version = TEXT("260421070");
 	FRESourceBinding Binding;
 	Binding.Id = TEXT("DD2");
 	Binding.LibraryId = Library.Id;
@@ -252,6 +290,7 @@ bool FRESiblingMaterialAmbiguityTest::RunTest(const FString&)
 	}
 	TestTrue(TEXT("Write exact same-name definition"), SaveMdf(Directory / TEXT("sm80_253_00.mdf2.51"), {A}));
 	auto Exact = RE2UE::Prepare(Library, Entry, Binding, false);
+	TestFalse(TEXT("A mesh entry version must not leak into an MDF source"), Exact.Files.ContainsByPredicate([](const FREFileStamp& File) { return File.Path.EndsWith(TEXT(".mdf2.260421070")); }));
 	TestFalse(TEXT("Exact MDF has priority over sibling variants"), HasAmbiguity(Exact));
 	const TArray<float>* ExactRoughness = Exact.Materials[0].Data.Parameters.Find(TEXT("Roughness"));
 	if (TestNotNull(TEXT("Exact material parameters recovered"), ExactRoughness))

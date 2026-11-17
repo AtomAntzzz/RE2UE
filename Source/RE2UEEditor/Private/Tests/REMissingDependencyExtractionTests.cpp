@@ -43,7 +43,7 @@ bool FREMissingDependencyExtractionTest::RunTest(const FString&)
 	const FString MissingBase = TEXT("natives/stm/environment/textures/sm82_032_albd.tex.251211553");
 	const FString MissingStreaming = TEXT("natives/stm/streaming/environment/textures/sm82_032_albd.tex.251211553");
 	if (!TestTrue(TEXT("Plan actual MDF seed"), Archives.MakePlan({Seed}, MaterialPlan, Error)) ||
-	    !TestTrue(TEXT("Resolve native material texture dependencies"), RE2UE::AddDD2MaterialTextureDependencies(Archives, TEXT("251211553"), TEXT("stm"), MaterialPlan, State, Error)))
+	    !TestTrue(TEXT("Resolve native material texture dependencies"), RE2UE::AddMaterialTextureDependencies(Archives, TEXT("251211553"), TEXT("stm"), MaterialPlan, State, Error)))
 	{
 		AddError(Error);
 		return false;
@@ -52,11 +52,11 @@ bool FREMissingDependencyExtractionTest::RunTest(const FString&)
 	TestTrue(TEXT("MDF restores matching streaming texture"), MaterialPlan.Items.ContainsByPredicate([&](const FREPakExtractItem& Item) { return Item.ResourcePath == MissingStreaming; }));
 	const int32 DependencyCount = MaterialPlan.Items.Num();
 	const uint64 DependencyBytes = MaterialPlan.TotalBytes;
-	TestTrue(TEXT("Repeated expansion succeeds"), RE2UE::AddDD2MaterialTextureDependencies(Archives, TEXT("251211553"), TEXT("stm"), MaterialPlan, State, Error));
+	TestTrue(TEXT("Repeated expansion succeeds"), RE2UE::AddMaterialTextureDependencies(Archives, TEXT("251211553"), TEXT("stm"), MaterialPlan, State, Error));
 	TestEqual(TEXT("Dependencies deduplicated"), MaterialPlan.Items.Num(), DependencyCount);
 	TestEqual(TEXT("Dependency byte totals deduplicated"), MaterialPlan.TotalBytes, DependencyBytes);
 	State.bCancel = true;
-	TestFalse(TEXT("Material expansion observes cancellation"), RE2UE::AddDD2MaterialTextureDependencies(Archives, TEXT("251211553"), TEXT("stm"), MaterialPlan, State, Error));
+	TestFalse(TEXT("Material expansion observes cancellation"), RE2UE::AddMaterialTextureDependencies(Archives, TEXT("251211553"), TEXT("stm"), MaterialPlan, State, Error));
 	State.bCancel = false;
 	Error.Reset();
 	if (!TestEqual(TEXT("Every requested dependency exists in PAK"), Plan.Items.Num(), Resources.Num()) || !TestTrue(TEXT("No missing manifest entries"), Plan.MissingPaths.IsEmpty()) ||

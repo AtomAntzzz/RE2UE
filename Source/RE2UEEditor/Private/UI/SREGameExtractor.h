@@ -32,6 +32,7 @@ public:
 private:
 	friend class FREGameExtractorInteractionTest;
 	friend class FREGameExtractorDD2Test;
+	friend class FREGameExtractorActualTest;
 	friend class FREGameExtractorDependencyReportTest;
 	struct FChoice
 	{

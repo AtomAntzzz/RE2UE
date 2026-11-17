@@ -1,0 +1,105 @@
+{
+  "test": "RE2UE.Stmesh.Pipeline",
+  "status": "Success",
+  "utc": "2026-11-17 04:07:39",
+  "editor": "G004 UE 5.8",
+  "log": "F:/UEProject/G004/Saved/Logs/G004.log",
+  "log_line": 23456,
+  "result_file": "F:/UEProject/G004/Saved/RE2UE/Tests/StmeshPipeline/1DE9DCF0476DD27EBF5362BE08B99DE0/result.json",
+  "samples": [
+    {
+      "game": "MHW",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm33/sm33_039/sm33_039_01.stmesh.241111606",
+      "asset": "/Game/RE2UEAcceptance/Stmesh_1DE9DCF0476DD27EBF5362BE08B99DE0/MHW/SM_sm33_039_01",
+      "lods": [
+        {
+          "vertices": 26,
+          "triangles": 36
+        },
+        {
+          "vertices": 26,
+          "triangles": 36
+        },
+        {
+          "vertices": 19,
+          "triangles": 23
+        },
+        {
+          "vertices": 19,
+          "triangles": 23
+        },
+        {
+          "vertices": 18,
+          "triangles": 21
+        },
+        {
+          "vertices": 54,
+          "triangles": 36
+        }
+      ],
+      "materials": [
+        "sm33_039_01_Billboard_Mat",
+        "sm33_039_01_Mat"
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "source": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0050/sm11_0050_00.stmesh.260209350",
+      "asset": "/Game/RE2UEAcceptance/Stmesh_1DE9DCF0476DD27EBF5362BE08B99DE0/OnimushaWOTS/SM_sm11_0050_00",
+      "lods": [
+        {
+          "vertices": 19,
+          "triangles": 23
+        },
+        {
+          "vertices": 19,
+          "triangles": 23
+        },
+        {
+          "vertices": 13,
+          "triangles": 14
+        },
+        {
+          "vertices": 13,
+          "triangles": 14
+        },
+        {
+          "vertices": 6,
+          "triangles": 4
+        },
+        {
+          "vertices": 54,
+          "triangles": 36
+        }
+      ],
+      "materials": [
+        "sm11_0050_00_Leaf_0000_Mat",
+        "sm11_0050_00_Billboard_Mat"
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm16/sm16_010/sm16_010_00.stmesh.251008524",
+      "asset": "/Game/RE2UEAcceptance/Stmesh_1DE9DCF0476DD27EBF5362BE08B99DE0/PRAGMATA/SM_sm16_010_00",
+      "lods": [
+        {
+          "vertices": 147,
+          "triangles": 107
+        },
+        {
+          "vertices": 21,
+          "triangles": 11
+        }
+      ],
+      "materials": [
+        "tx_013_Mat"
+      ]
+    }
+  ],
+  "unverified": [
+    "independent-process reload",
+    "visible RHI model/lighting review",
+    "in-game reference comparison",
+    "actual stmesh reference embedded in a SCN"
+  ]
+}

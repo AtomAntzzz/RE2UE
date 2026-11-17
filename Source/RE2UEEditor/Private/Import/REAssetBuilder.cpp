@@ -5,6 +5,7 @@
 #include "REChainBuilder.h"
 #include "RESceneBuilder.h"
 #include "REMotfsmImporter.h"
+#include "Operations/RELocomotionPreparation.h"
 #include "REMotionSourceData.h"
 #include "REMotionLibrarySource.h"
 #include "Dom/JsonObject.h"
@@ -54,7 +55,7 @@ static FString MotionLogicalPath(const FREPreparedAsset& Prepared, const FREMoti
 TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FREOperationRequest& Request)
 {
 	TArray<FREAssetTarget> Out;
-	if (Prepared.Type == TEXT("motfsm2"))
+	if (Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || (IsPlayerLocomotionBank(Prepared.LogicalPath) && !Request.LocomotionTargetMesh.IsEmpty()))
 	{
 		return MotfsmTargets(Prepared, Request);
 	}
@@ -109,7 +110,7 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 		FString Logical = FPaths::GetPath(Prepared.LogicalPath) / (M.Data.Name + TEXT(".material"));
 		Out.Add({TargetPackage(Request, Logical, TEXT("MI_")), Prepared.LogicalPath + TEXT("|") + M.Data.Name, UMaterialInstanceConstant::StaticClass()});
 	}
-	if (Prepared.Type == TEXT("mesh"))
+	if (Prepared.Type == TEXT("mesh") || Prepared.Type == TEXT("stmesh"))
 	{
 		const bool bSkinned = !Prepared.Mesh.Bones.IsEmpty();
 		if (bSkinned)
@@ -123,7 +124,7 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 
 bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& Completed, FREItemResult& Result)
 {
-	if (Prepared.Type == TEXT("motfsm2"))
+	if (Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || (IsPlayerLocomotionBank(Prepared.LogicalPath) && !Request.LocomotionTargetMesh.IsEmpty()))
 	{
 		return ImportMotfsm(Prepared, Request, Completed, Result);
 	}
@@ -193,6 +194,13 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			}
 			TArray<uint8> Bytes;
 			FString Error;
+			auto ReadExternalMotion = [&](const FString& Resource, TArray<uint8>& Data, FString& ReadError)
+			{
+				const FString* Source = Prepared.ExternalMotionSources.Find(Resource);
+				if (Source && FFileHelper::LoadFileToArray(Data, **Source)) return true;
+				ReadError = TEXT("external MOT source unavailable: ") + Resource;
+				return false;
+			};
 			if (Prepared.Type == TEXT("motbank"))
 			{
 				FREMotionList Reloaded;
@@ -213,6 +221,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 					{
 						break;
 					}
+					ResolveExternalMotionActions(List, ReadExternalMotion);
 					for (auto& Clip : List.Clips)
 					{
 						Clip.BankEntryIndex = I;
@@ -250,6 +259,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			}
 			else if (ReadMotlist(Bytes, Prepared.Source, Prepared.Motions, Error))
 			{
+				ResolveExternalMotionActions(Prepared.Motions, ReadExternalMotion);
 				Prepared.bAnimationMetadataOnly = false;
 			}
 			if (Prepared.bAnimationMetadataOnly)
@@ -295,14 +305,14 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			return false;
 		}
 	}
-	if (Prepared.Type == TEXT("mdf2"))
+	if (Prepared.Type == TEXT("mdf2") && Prepared.Materials.IsEmpty())
 	{
 		Issue(Result,
-		    TEXT("ImportFromMesh"),
+		    TEXT("EmptyMaterialFile"),
 		    TEXT("Import"),
 		    Prepared.Source,
-		    NSLOCTEXT("RE2UE", "ImportStandaloneMDFThroughItsAssociatedMESH", "Import standalone MDF through its associated MESH").ToString(),
-		    NSLOCTEXT("RE2UE", "SelectTheAssociatedMESH", "Select the associated MESH").ToString());
+		    NSLOCTEXT("RE2UE", "EmptyMaterialFile", "The MDF contains no material definitions to import.").ToString(),
+		    NSLOCTEXT("RE2UE", "SelectMaterialDefinitions", "Select an MDF containing material definitions.").ToString());
 		return false;
 	}
 	const TArray<FREAssetTarget> Plan = Targets(Prepared, Request);
@@ -404,7 +414,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		}
 	}
 	const FString MainPackage = Plan.Last().Package;
-	const bool bMultipleOutputs = Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || bChain;
+	const bool bMultipleOutputs = Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("mdf2") || bChain;
 	const bool bAllOutputsExist =
 	    !bMultipleOutputs || !Plan.ContainsByPredicate([](const FREAssetTarget& Target) { return !ExistingAsset(Target.Package) || !FPackageName::DoesPackageExist(Target.Package); });
 	if (!Request.bReplaceExisting && ExistingAsset(MainPackage) && bAllOutputsExist)
@@ -569,7 +579,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		Texture->PreEditChange(nullptr);
 		Texture->Source.Init(T.Image);
 		Texture->SRGB = T.bSRGB;
-		Texture->CompressionSettings = TC_BC7;
+		Texture->CompressionSettings = T.Image.Format == ERawImageFormat::RGBA16F ? TC_HDR : TC_BC7;
 		Texture->MipGenSettings = TMGS_FromTextureGroup;
 		Texture->CompressionNoAlpha = false;
 		if (!Texture->AssetImportData)
@@ -741,7 +751,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			}
 		}
 	}
-	if (Prepared.Type == TEXT("mesh"))
+	if (Prepared.Type == TEXT("mesh") || Prepared.Type == TEXT("stmesh"))
 	{
 		FString Error;
 		bool bWrite;

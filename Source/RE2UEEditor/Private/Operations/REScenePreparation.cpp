@@ -116,7 +116,7 @@ void RE2UE::PrepareSceneDependencies(FREPreparedAsset& Out, const FREAssetLibrar
 			FREAssetEntry Entry;
 			Entry.Path = Ref.Mesh;
 			Entry.Key = Ref.Mesh;
-			Entry.Type = TEXT("mesh");
+			Entry.Type = FPaths::GetExtension(Ref.Mesh);
 			// Reuse is resolved at import time. Scene MI paths include the explicit binding,
 			// so a standalone mesh's material cache cannot validate a different scene variant.
 			// Validate each dependency, but retain only the metadata needed for target planning.

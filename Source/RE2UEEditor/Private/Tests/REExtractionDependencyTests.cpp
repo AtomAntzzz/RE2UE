@@ -169,6 +169,38 @@ namespace
 	}
 } // namespace
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREExtractionSceneRecursiveTest, "RE2UE.Pak.DependencySceneRecursive", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREExtractionSceneRecursiveTest::RunTest(const FString&)
+{
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/DependencyScene") / FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	ON_SCOPE_EXIT { IFileManager::Get().DeleteDirectory(*Root, false, true); };
+	const FString Main = TEXT("natives/stm/scene/main.scn.21"), Child = TEXT("natives/stm/scene/child.scn.21");
+	const FString Mesh = TEXT("natives/stm/props/item.mesh.260421070"), Mdf = TEXT("natives/stm/props/item.mdf2.51");
+	const FString Tex = TEXT("natives/stm/props/item.tex.251211553");
+	const TMap<FString, TArray<uint8>> Resources{
+	    {Main, DependencyResources({TEXT("scene/child.scn")}, true)},
+	    {Child, DependencyResources({TEXT("scene/main.scn"), TEXT("props/item.mesh"), TEXT("props/item.mdf2"), TEXT("scene/missing.scn")}, true)},
+	    {Mesh, DependencyMesh({TEXT("Item")})},
+	    {Mdf, DependencyMdf({DependencyMaterial(TEXT("Item"), TEXT("props/item.tex"))})}, {Tex, {1}}};
+	FREAssetLibrary Library;
+	FString Error;
+	FREPakSet Archives;
+	FREPakExtractPlan Plan;
+	FREPakWorkState State;
+	FREExtractionDependencyReport Report;
+	if (!TestTrue(TEXT("Scene catalog"), ParseDependencyCatalog(Library, {TEXT("scene/main.scn")}, Error)) ||
+	    !TestTrue(TEXT("Scene dependency PAK"), SaveDependencyPak(Root / TEXT("fixture.pak"), Resources)) ||
+	    !TestTrue(TEXT("Open scene PAK"), Archives.Open({Root / TEXT("fixture.pak")}, Error)) ||
+	    !TestTrue(TEXT("Select only root scene"), Archives.MakePlan({Main}, Plan, Error))) return false;
+	FRESourceBinding Binding;
+	Binding.Game = TEXT("DD2"); Binding.Platform = TEXT("stm"); Binding.Root = Root / TEXT("Extracted");
+	TestTrue(TEXT("Expand scene recursively"), RE2UE::AddExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
+	for (const FString& Path : {Main, Child, Mesh, Mdf, Tex}) TestTrue(TEXT("Included scene dependency: ") + Path, HasDependency(Plan, Path));
+	TestEqual(TEXT("Cycle does not duplicate resources"), Plan.Items.Num(), 5);
+	TestEqual(TEXT("Missing child remains explicit"), Report.MissingFiles, 1);
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREExtractionMotbankTest, "RE2UE.Pak.DependencyMotbank", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREExtractionMotbankTest::RunTest(const FString&)
 {
@@ -197,7 +229,7 @@ bool FREExtractionMotbankTest::RunTest(const FString&)
 	Binding.Game = TEXT("DD2");
 	Binding.Platform = TEXT("stm");
 	Binding.Root = Root / TEXT("Extracted");
-	TestTrue(TEXT("Expand bank references"), RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
+	TestTrue(TEXT("Expand bank references"), RE2UE::AddExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
 	TestTrue(TEXT("MOTLIST dependency included"), HasDependency(Plan, Motion));
 	TestTrue(TEXT("UVAR dependency included"), HasDependency(Plan, Uvar));
 	TestTrue(TEXT("JMAP dependency included"), HasDependency(Plan, Jmap));
@@ -205,6 +237,70 @@ bool FREExtractionMotbankTest::RunTest(const FString&)
 	TestEqual(TEXT("Absent reference remains explicit"), Report.MissingFiles, 1);
 	TestTrue(TEXT("Absent reference uses exact declared version"), Plan.MissingPaths.Contains(TEXT("natives/stm/animation/missing.motlist.1057")));
 	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREExtractionPlayerProfilesTest, "RE2UE.Pak.DependencyPlayerProfiles", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREExtractionPlayerProfilesTest::RunTest(const FString&)
+{
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/DependencyPlayerProfiles") / FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	ON_SCOPE_EXIT { IFileManager::Get().DeleteDirectory(*Root, false, true); };
+	struct FProfile
+	{
+		FString Game, Version, Bank;
+		TArray<FString> BankReferences, ProfileReferences;
+	};
+	const FProfile Profiles[] = {
+	    {TEXT("PRAGMATA"), TEXT("1057"), TEXT("character/animation/ch/ch00/ch0000/motbank/ch0000_emp.motbank"),
+	        {TEXT("character/animation/ch/ch00/ch0000/motlist/ch0000_general.motlist"), TEXT("character/animation/ch/ch00/ch0000/motlist/ch0000_damage.motlist")},
+	        {TEXT("character/animation/ch/ch00/ch0000/motlist/ch0000_wp0000h.motlist")}},
+	    {TEXT("ONIMUSHA"), TEXT("1036"), TEXT("motion/player/common/common.motbank"),
+	        {TEXT("motion/player/common/plc_basemove/plc_basemove.motlist"), TEXT("motion/player/common/plc_baseblend/plc_baseblend.motlist")},
+	        {TEXT("motion/player/weapon/plw_katatemove/plw_katatemove.motlist"), TEXT("motion/player/weapon/plw_ryotemove/plw_ryotemove.motlist")}},
+	    {TEXT("MHWILDS"), TEXT("992"), TEXT("motion/player/common/common.motbank"),
+	        {TEXT("motion/player/common/plc_basemove/plc_basemove.motlist")},
+	        {TEXT("motion/player/weapon/wp00/wp00_00/wp00_00.motlist"), TEXT("motion/player/weapon/wp03/wp03_00/wp03_00.motlist")}}};
+	for (const FProfile& Profile : Profiles)
+	{
+		for (bool bPlayerBank : {true, false})
+		{
+			const FString Bank = TEXT("natives/stm/") + (bPlayerBank ? Profile.Bank : TEXT("motion/unrelated.motbank")) + TEXT(".4");
+			TMap<FString, TArray<uint8>> Resources{{Bank, REMotbankTest::Bank(Profile.BankReferences)}};
+			TArray<FString> AllReferences = Profile.BankReferences;
+			AllReferences.Append(Profile.ProfileReferences);
+			for (const FString& Reference : AllReferences)
+			{
+				Resources.Add(TEXT("natives/stm/") + Reference + TEXT(".") + Profile.Version, TArray<uint8>{1});
+			}
+			const FString WrongVersion = TEXT("natives/stm/") + Profile.ProfileReferences[0] + TEXT(".999999");
+			Resources.Add(WrongVersion, TArray<uint8>{1});
+			FREAssetLibrary Library;
+			Library.Id = Library.Game = Profile.Game;
+			Library.Versions = {{TEXT("MOTBANK_VERSION"), TEXT("4")}, {TEXT("MOTLIST_VERSION"), Profile.Version}};
+			FString Error;
+			FREPakSet Archives;
+			FREPakExtractPlan Plan;
+			FREPakWorkState State;
+			FREExtractionDependencyReport Report;
+			const FString CaseRoot = Root / (Profile.Game + (bPlayerBank ? TEXT("_player") : TEXT("_unrelated")));
+			if (!TestTrue(TEXT("Write isolated player dependency archive"), SaveDependencyPak(CaseRoot / TEXT("fixture.pak"), Resources)) ||
+			    !TestTrue(TEXT("Open isolated player dependency archive"), Archives.Open({CaseRoot / TEXT("fixture.pak")}, Error)) ||
+			    !TestTrue(TEXT("Select only source bank"), Archives.MakePlan({Bank}, Plan, Error))) return false;
+			FRESourceBinding Binding;
+			Binding.Game = Profile.Game;
+			Binding.Platform = TEXT("stm");
+			Binding.Root = CaseRoot / TEXT("Extracted");
+			TestTrue(TEXT("Expand player profile dependencies"), RE2UE::AddExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
+			for (const FString& Reference : Profile.ProfileReferences)
+			{
+				TestEqual(TEXT("Only the exact player bank adds its explicit profile source: ") + Reference,
+				    HasDependency(Plan, TEXT("natives/stm/") + Reference + TEXT(".") + Profile.Version), bPlayerBank);
+			}
+			TestFalse(TEXT("Profile source resolves its own declared MOTLIST version"), HasDependency(Plan, WrongVersion));
+			TestEqual(TEXT("No synthetic profile dependency is missing"), Report.MissingFiles, 0);
+			TestEqual(TEXT("Each profile source occurs once"), Plan.Items.Num(), 1 + Profile.BankReferences.Num() + (bPlayerBank ? Profile.ProfileReferences.Num() : 0));
+		}
+	}
+	return !HasAnyErrors();
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREExtractionMotfsmTest, "RE2UE.Pak.DependencyMotfsm", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
@@ -245,16 +341,16 @@ bool FREExtractionMotfsmTest::RunTest(const FString&)
 	Binding.Game = TEXT("DD2");
 	Binding.Platform = TEXT("stm");
 	Binding.Root = Root / TEXT("Extracted");
-	TestTrue(TEXT("Expand ch00 profile dependencies"), RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
+	TestTrue(TEXT("Expand ch00 profile dependencies"), RE2UE::AddExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
 	TestTrue(TEXT("Main graph includes profile upper-body graph"), HasDependency(Plan, Upper));
 	TestTrue(TEXT("Main graph includes profile human motion bank"), HasDependency(Plan, Bank));
 	TestTrue(TEXT("Discovered bank expands into MOTLIST dependencies"), HasDependency(Plan, Motion));
 	TestTrue(TEXT("Missing nested bank reference remains explicit"), Plan.MissingPaths.Contains(TEXT("natives/stm/animation/missing.motlist.1057")));
 	TestTrue(TEXT("Plan unrelated graph"), Archives.MakePlan({TEXT("natives/stm/unrelated.motfsm2.45")}, Plan, Error));
-	TestTrue(TEXT("Expand unrelated graph"), RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
+	TestTrue(TEXT("Expand unrelated graph"), RE2UE::AddExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
 	TestFalse(TEXT("Profile dependencies are not applied to arbitrary graph paths"), HasDependency(Plan, Bank));
 	TestTrue(TEXT("Plan malformed graph"), Archives.MakePlan({TEXT("natives/stm/broken.motfsm2.45")}, Plan, Error));
-	TestTrue(TEXT("Malformed graph remains an explicit per-file issue"), RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
+	TestTrue(TEXT("Malformed graph remains an explicit per-file issue"), RE2UE::AddExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
 	TestTrue(TEXT("Malformed graph is diagnosed"), Plan.Issues.ContainsByPredicate([](const FREPakIssue& Issue) { return Issue.ResourcePath == TEXT("natives/stm/broken.motfsm2.45"); }));
 	return true;
 }
@@ -293,7 +389,7 @@ bool FREExtractionMeshOnlyTest::RunTest(const FString&)
 	Binding.Game = TEXT("DD2");
 	Binding.Platform = TEXT("stm");
 	Binding.Root = Root / TEXT("Extracted");
-	TestTrue(TEXT("Mesh dependency preview completes"), RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
+	TestTrue(TEXT("Mesh dependency preview completes"), RE2UE::AddExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
 	TestTrue(TEXT("Mesh-only catalog recovers same-name MDF from PAK"), HasDependency(Plan, Mdf));
 	TestTrue(TEXT("Recovered MDF adds base texture"), HasDependency(Plan, Base));
 	TestTrue(TEXT("Recovered MDF adds streaming texture"), HasDependency(Plan, Stream));
@@ -384,7 +480,7 @@ bool FREExtractionCandidateTest::RunTest(const FString&)
 	Binding.Platform = TEXT("stm");
 	Binding.Root = Root / TEXT("Extracted");
 	TestTrue(TEXT("Candidate ambiguity does not reject extraction preview"),
-	    RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {EquivalentFirst, EquivalentSecond}, Plan, State, Report, Error));
+	    RE2UE::AddExtractionDependencies(Archives, Library, Binding, {EquivalentFirst, EquivalentSecond}, Plan, State, Report, Error));
 	TestTrue(TEXT("Same-directory candidate covering every mesh slot is selected"), HasDependency(Plan, Complete));
 	TestFalse(TEXT("Partial material-name collision is not selected"), HasDependency(Plan, Partial));
 	TestTrue(TEXT("Female mesh recovers male material variant"), HasDependency(Plan, Male));
@@ -436,7 +532,7 @@ bool FREExtractionGenericSiblingTest::RunTest(const FString&)
 	Binding.Game = TEXT("DD2");
 	Binding.Platform = TEXT("stm");
 	Binding.Root = Root / TEXT("Extracted");
-	TestTrue(TEXT("Generic sibling does not prevent dependency preview"), RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
+	TestTrue(TEXT("Generic sibling does not prevent dependency preview"), RE2UE::AddExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
 	TestTrue(TEXT("Generic sibling cannot suppress discovery of actual scene-associated MDF"), HasDependency(Plan, Actual));
 	TestTrue(TEXT("Actual material association evidence is extracted"), HasDependency(Plan, Scene));
 	TestFalse(TEXT("Unrelated sibling matching only lambert1 is not extracted"), HasDependency(Plan, Unrelated));
@@ -482,7 +578,7 @@ bool FREExtractionFailureTest::RunTest(const FString&)
 	Binding.Platform = TEXT("stm");
 	Binding.Root = Root / TEXT("Extracted");
 	Library.Versions.Add(TEXT("RTEX_VERSION"), TEXT("6"));
-	TestTrue(TEXT("Unreadable material and missing texture do not discard usable files"), RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
+	TestTrue(TEXT("Unreadable material and missing texture do not discard usable files"), RE2UE::AddExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error));
 	TestTrue(TEXT("Dynamic texture uses its own format version"), HasDependency(Plan, RenderTexture));
 	TestTrue(TEXT("Later usable material and texture still planned"), HasDependency(Plan, Good) && HasDependency(Plan, Base));
 	TestTrue(TEXT("Missing base appears in plan report"), Plan.MissingPaths.Contains(Missing));
@@ -492,14 +588,14 @@ bool FREExtractionFailureTest::RunTest(const FString&)
 	const int32 Count = Plan.Items.Num();
 	const uint64 Bytes = Plan.TotalBytes;
 	FREExtractionDependencyReport Repeated;
-	TestTrue(TEXT("Repeated extension succeeds"), RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Repeated, Error));
+	TestTrue(TEXT("Repeated extension succeeds"), RE2UE::AddExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Repeated, Error));
 	TestEqual(TEXT("Repeated extension does not duplicate files"), Plan.Items.Num(), Count);
 	TestEqual(TEXT("Repeated extension does not duplicate bytes"), Plan.TotalBytes, Bytes);
 	FREPakExtractPlan CancelledPlan;
 	TestTrue(TEXT("Create cancellable plan"), Archives.MakePlan({Mesh}, CancelledPlan, Error));
 	FREPakWorkState Cancelled;
 	Cancelled.bCancel = true;
-	TestFalse(TEXT("Cancellation stops dependency preview"), RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, {}, CancelledPlan, Cancelled, Report, Error));
+	TestFalse(TEXT("Cancellation stops dependency preview"), RE2UE::AddExtractionDependencies(Archives, Library, Binding, {}, CancelledPlan, Cancelled, Report, Error));
 	TestFalse(TEXT("Cancellation explains why preview stopped"), Error.IsEmpty());
 	return true;
 }
@@ -610,7 +706,7 @@ bool FREExtractionDD2SurveyTest::RunTest(const FString&)
 		AddError(Error);
 		return false;
 	}
-	const bool bPreview = RE2UE::AddDD2ExtractionDependencies(Archives, Library, Binding, SupplementalPaths, Plan, State, Report, Error);
+	const bool bPreview = RE2UE::AddExtractionDependencies(Archives, Library, Binding, SupplementalPaths, Plan, State, Report, Error);
 	TestTrue(TEXT("Real PAK dependency preview completes: ") + Error, bPreview);
 	if (bPreview && bSaveCatalog)
 	{
