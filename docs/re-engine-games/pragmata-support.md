@@ -69,3 +69,5 @@ R10 B06：Extra03 一个真实 EyeShell 已采用源 UV0 四边遮蔽的透明�
 2026-11-18 建库入口：[三游戏选择与真实小库创建](../acceptance/2026-11-18-library-game-picker.md)已验证；修正 ONIMUSHA 缺项和 PRAGMATA 标识，保留 ONI2。仅清单预览/建包及记录中的重载可见性通过，B01/B02/B13其余流程不自动升级。
 
 R11 B06：三个精确Env family的主/子NRRC法线改用源八面体公式，三槽实导、4MI/4MR集合实际RHI及PID104136→21304独立重载通过；LYMO泥污/层混合与完整模型画面仍未达标。鬼武者Face公式不自动套用于本游戏。见[静态输入验收](../acceptance/2026-11-18-face-prag-inputs.md)。
+
+2026-11-18 追加源数据核对：wp2700_00 的235个零权重顶点均被三角形引用，base/streaming与当前10PAK赢家一致；[证据](../acceptance/2026-11-18-additional-mesh-refusals.md)。仍记失败，没有删除声明项、降低解析要求或宣称已修复。全库最终汇总仍待完成，交付标准不变。

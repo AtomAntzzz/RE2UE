@@ -1,0 +1,651 @@
+{
+  "scope": "Two additional observed Validate failures, exact current-PAK provenance and independent source-data inspection. No parser behavior or source files changed.",
+  "pak": {
+    "scope": "Two additional full-catalog failures; current archive priority, independent decode and exact byte comparison. Source and archives unchanged.",
+    "games": [
+      {
+        "game": "PRAGMATA",
+        "batch": 206,
+        "item": {
+          "key": "PRAGMATA|PRAGMATA|item/model/it02500/wp2700/00/wp2700_00.mesh||",
+          "outcome": "<REItemOutcome.FAILED: 4>",
+          "issues": [
+            {
+              "code": "InvalidMesh",
+              "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828",
+              "message": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828: weights at offset 0xb7a60: unweighted skeletal vertex"
+            }
+          ]
+        },
+        "archives": [
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+            "bytes": 19863027807,
+            "mtime_ns": 1776423504119945300,
+            "entries": 81661
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+            "bytes": 16085379792,
+            "mtime_ns": 1776423468649849900,
+            "entries": 22430
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.patch_001.pak",
+            "bytes": 27812445,
+            "mtime_ns": 1781931873123641800,
+            "entries": 1274
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak.patch_001.pak",
+            "bytes": 5453696,
+            "mtime_ns": 1781931873124705800,
+            "entries": 7
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.patch_002.pak",
+            "bytes": 14824504,
+            "mtime_ns": 1789653941154581500,
+            "entries": 1194
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak.patch_002.pak",
+            "bytes": 287776,
+            "mtime_ns": 1789653941154581500,
+            "entries": 1
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/dlc/re_dlc_stm_3859920.pak",
+            "bytes": 20877792,
+            "mtime_ns": 1776423468034068800,
+            "entries": 38
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/dlc/re_dlc_stm_3859920.pak.sub_000.pak",
+            "bytes": 69180476,
+            "mtime_ns": 1776423468066769600,
+            "entries": 52
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/dlc/re_dlc_stm_3859930.pak",
+            "bytes": 75846001,
+            "mtime_ns": 1776423721790948900,
+            "entries": 283
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/dlc/re_dlc_stm_3859930.pak.sub_000.pak",
+            "bytes": 223011948,
+            "mtime_ns": 1776423721791984700,
+            "entries": 252
+          }
+        ],
+        "resources": [
+          {
+            "resource": "natives/stm/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828",
+            "local_exists": true,
+            "local_sha256": "25f173009f570316a564278e96d67020a6b1e283c1cdf86b2e77a814c19a52f4",
+            "hits": [
+              {
+                "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+                "priority": 0,
+                "bytes": 745024,
+                "sha256": "25f173009f570316a564278e96d67020a6b1e283c1cdf86b2e77a814c19a52f4",
+                "exact_bytes_equal_local": true
+              }
+            ],
+            "winning_occurrence": {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "bytes": 745024,
+              "sha256": "25f173009f570316a564278e96d67020a6b1e283c1cdf86b2e77a814c19a52f4",
+              "exact_bytes_equal_local": true
+            }
+          },
+          {
+            "resource": "natives/stm/streaming/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828",
+            "local_exists": true,
+            "local_sha256": "8b4483c89f955803e5d61b82c86a4b60453bdf9dfa255d99cd140e27f2d013f9",
+            "hits": [
+              {
+                "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+                "priority": 0,
+                "bytes": 2197008,
+                "sha256": "8b4483c89f955803e5d61b82c86a4b60453bdf9dfa255d99cd140e27f2d013f9",
+                "exact_bytes_equal_local": true
+              }
+            ],
+            "winning_occurrence": {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "bytes": 2197008,
+              "sha256": "8b4483c89f955803e5d61b82c86a4b60453bdf9dfa255d99cd140e27f2d013f9",
+              "exact_bytes_equal_local": true
+            }
+          }
+        ]
+      },
+      {
+        "game": "OnimushaWOTS",
+        "batch": 27,
+        "item": {
+          "key": "ONIMUSHA|ONIMUSHA|art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh||",
+          "outcome": "<REItemOutcome.FAILED: 4>",
+          "issues": [
+            {
+              "code": "InvalidMesh",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh.260209350",
+              "message": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh.260209350: UV at offset 0x174b10: non-finite UV"
+            }
+          ]
+        },
+        "archives": [
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+            "bytes": 52902070206,
+            "mtime_ns": 1788529441140345600,
+            "entries": 133381
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak.patch_001.pak",
+            "bytes": 5153402327,
+            "mtime_ns": 1788529436286489900,
+            "entries": 15733
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3932690.pak",
+            "bytes": 759774,
+            "mtime_ns": 1788529850529190200,
+            "entries": 42
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935590.pak",
+            "bytes": 9115325,
+            "mtime_ns": 1788529850529190200,
+            "entries": 40
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935610.pak",
+            "bytes": 1762275,
+            "mtime_ns": 1788529850530193500,
+            "entries": 48
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935620.pak",
+            "bytes": 907740,
+            "mtime_ns": 1788529850531193200,
+            "entries": 43
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935630.pak",
+            "bytes": 3540505,
+            "mtime_ns": 1788529850532193800,
+            "entries": 43
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935640.pak",
+            "bytes": 22082288,
+            "mtime_ns": 1788529850533194000,
+            "entries": 83
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935650.pak",
+            "bytes": 25629997,
+            "mtime_ns": 1788529850533696900,
+            "entries": 95
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+            "bytes": 38457313,
+            "mtime_ns": 1788529850533696900,
+            "entries": 83
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935670.pak",
+            "bytes": 21920501,
+            "mtime_ns": 1788529850534700200,
+            "entries": 68
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935680.pak",
+            "bytes": 24206143,
+            "mtime_ns": 1788529850535700400,
+            "entries": 73
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935710.pak",
+            "bytes": 36485384,
+            "mtime_ns": 1788529850535700400,
+            "entries": 89
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935720.pak",
+            "bytes": 18514952,
+            "mtime_ns": 1788529850536699800,
+            "entries": 35
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935730.pak",
+            "bytes": 22655044,
+            "mtime_ns": 1788529850536699800,
+            "entries": 37
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935740.pak",
+            "bytes": 90661063,
+            "mtime_ns": 1788529850537699800,
+            "entries": 143
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+            "bytes": 21800421,
+            "mtime_ns": 1788529850538699900,
+            "entries": 47
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935770.pak",
+            "bytes": 96581343,
+            "mtime_ns": 1788529850538699900,
+            "entries": 117
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935780.pak",
+            "bytes": 98175141,
+            "mtime_ns": 1788529850539699600,
+            "entries": 120
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935790.pak",
+            "bytes": 192116213,
+            "mtime_ns": 1788529850539699600,
+            "entries": 241
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935820.pak",
+            "bytes": 65203656,
+            "mtime_ns": 1788529850540699900,
+            "entries": 119
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935830.pak",
+            "bytes": 65281968,
+            "mtime_ns": 1788529850541699800,
+            "entries": 141
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935840.pak",
+            "bytes": 88952789,
+            "mtime_ns": 1788529850541699800,
+            "entries": 160
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3936020.pak",
+            "bytes": 22680167,
+            "mtime_ns": 1788529850542700000,
+            "entries": 14
+          },
+          {
+            "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_4053020.pak",
+            "bytes": 14573649,
+            "mtime_ns": 1788529850543202000,
+            "entries": 30
+          }
+        ],
+        "resources": [
+          {
+            "resource": "natives/stm/art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh.260209350",
+            "local_exists": true,
+            "local_sha256": "56003382d157ef41f37358011945d408a7d1689203a9d2407848a66fa63eee9f",
+            "hits": [
+              {
+                "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+                "priority": 0,
+                "bytes": 2481904,
+                "sha256": "56003382d157ef41f37358011945d408a7d1689203a9d2407848a66fa63eee9f",
+                "exact_bytes_equal_local": true
+              }
+            ],
+            "winning_occurrence": {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+              "priority": 0,
+              "bytes": 2481904,
+              "sha256": "56003382d157ef41f37358011945d408a7d1689203a9d2407848a66fa63eee9f",
+              "exact_bytes_equal_local": true
+            }
+          },
+          {
+            "resource": "natives/stm/streaming/art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh.260209350",
+            "local_exists": false,
+            "local_sha256": null,
+            "hits": [],
+            "winning_occurrence": null
+          }
+        ]
+      }
+    ]
+  },
+  "weights": {
+    "meshes": [
+      {
+        "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828",
+        "geometry_source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828",
+        "base_sha256": "25f173009f570316a564278e96d67020a6b1e283c1cdf86b2e77a814c19a52f4",
+        "streaming_sha256": "8b4483c89f955803e5d61b82c86a4b60453bdf9dfa255d99cd140e27f2d013f9",
+        "matches_current_pak_references": true,
+        "main_shape_key_weight_offset": 0,
+        "main_header_hex": "e02b000000000000702c0000000000000000000000000000d0310b00104f0a000600060000000000000000000000000000000000d0310b00d0310b0090d3ffff90d3ffff90d3ffff0000000000000000102c0000000000000000000000000000",
+        "reader_error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828: weights at offset 0xb7a60: unweighted skeletal vertex",
+        "failure_offset": "0xb7a60",
+        "bone_count": 38,
+        "palette_count": 26,
+        "index_width": 2,
+        "buffers": [
+          {
+            "slot": 0,
+            "start": 11376,
+            "size": 733648,
+            "index_relative": 675600,
+            "elements": {
+              "0": {
+                "stride": 12,
+                "offset": 0
+              },
+              "1": {
+                "stride": 8,
+                "offset": 168900
+              },
+              "2": {
+                "stride": 4,
+                "offset": 281500
+              },
+              "3": {
+                "stride": 4,
+                "offset": 337800
+              },
+              "4": {
+                "stride": 16,
+                "offset": 394100
+              },
+              "5": {
+                "stride": 4,
+                "offset": 619300
+              }
+            },
+            "vertex_count": 14075,
+            "zero_weight_count": 65,
+            "referenced_zero_weight_count": 65,
+            "all_zero_vertices_primary_indices_equal_palette_end": true,
+            "zero_vertex_ranges_by_submesh": [
+              {
+                "lod": 2,
+                "group": 0,
+                "submesh": 0,
+                "count": 50
+              },
+              {
+                "lod": 3,
+                "group": 0,
+                "submesh": 0,
+                "count": 15
+              }
+            ],
+            "failure_vertices": []
+          },
+          {
+            "slot": 1,
+            "start": 0,
+            "size": 1374336,
+            "index_relative": 1219488,
+            "elements": {
+              "0": {
+                "stride": 12,
+                "offset": 0
+              },
+              "1": {
+                "stride": 8,
+                "offset": 304872
+              },
+              "2": {
+                "stride": 4,
+                "offset": 508120
+              },
+              "3": {
+                "stride": 4,
+                "offset": 609744
+              },
+              "4": {
+                "stride": 16,
+                "offset": 711368
+              },
+              "5": {
+                "stride": 4,
+                "offset": 1117864
+              }
+            },
+            "vertex_count": 25406,
+            "zero_weight_count": 103,
+            "referenced_zero_weight_count": 103,
+            "all_zero_vertices_primary_indices_equal_palette_end": true,
+            "zero_vertex_ranges_by_submesh": [
+              {
+                "lod": 0,
+                "group": 0,
+                "submesh": 1,
+                "count": 103
+              }
+            ],
+            "failure_vertices": [
+              {
+                "vertex": 2553,
+                "primary_offset": "0xb7a58",
+                "primary_hex": "1a68a0c11a68a0c10000000000000000",
+                "primary_indices": [
+                  26,
+                  26,
+                  26,
+                  26,
+                  26,
+                  26
+                ],
+                "primary_weight_bytes": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "extra_offset": null,
+                "extra_hex": "",
+                "extra_indices": [],
+                "extra_weight_bytes": [],
+                "actual_used_weight_bytes": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "all_primary_indices_equal_palette_count": true,
+                "failure_vertex": true,
+                "usages": [
+                  {
+                    "lod": 0,
+                    "group": 0,
+                    "submesh": 1,
+                    "material": 1,
+                    "submesh_vertex": 1962,
+                    "reference_count": 7,
+                    "triangle_ids": [
+                      2130,
+                      2133,
+                      2134,
+                      2135,
+                      2136,
+                      2137,
+                      2138
+                    ],
+                    "triangles_local_indices": [
+                      [
+                        1962,
+                        1963,
+                        1964
+                      ],
+                      [
+                        1962,
+                        1964,
+                        1966
+                      ],
+                      [
+                        1967,
+                        1963,
+                        1962
+                      ],
+                      [
+                        1966,
+                        1968,
+                        1962
+                      ],
+                      [
+                        1969,
+                        1967,
+                        1962
+                      ],
+                      [
+                        1969,
+                        1962,
+                        1970
+                      ],
+                      [
+                        1968,
+                        1970,
+                        1962
+                      ]
+                    ],
+                    "triangle_index_bytes": [
+                      "aa07ab07ac07",
+                      "aa07ac07ae07",
+                      "af07ab07aa07",
+                      "ae07b007aa07",
+                      "b107af07aa07",
+                      "b107aa07b207",
+                      "b007b207aa07"
+                    ]
+                  }
+                ],
+                "position": [
+                  0.010094625875353813,
+                  -0.024739602580666542,
+                  -0.24208955466747284
+                ]
+              }
+            ]
+          },
+          {
+            "slot": 2,
+            "start": 1374336,
+            "size": 822672,
+            "index_relative": 745248,
+            "elements": {
+              "0": {
+                "stride": 12,
+                "offset": 0
+              },
+              "1": {
+                "stride": 8,
+                "offset": 186312
+              },
+              "2": {
+                "stride": 4,
+                "offset": 310520
+              },
+              "3": {
+                "stride": 4,
+                "offset": 372624
+              },
+              "4": {
+                "stride": 16,
+                "offset": 434728
+              },
+              "5": {
+                "stride": 4,
+                "offset": 683144
+              }
+            },
+            "vertex_count": 15526,
+            "zero_weight_count": 67,
+            "referenced_zero_weight_count": 67,
+            "all_zero_vertices_primary_indices_equal_palette_end": true,
+            "zero_vertex_ranges_by_submesh": [
+              {
+                "lod": 1,
+                "group": 0,
+                "submesh": 0,
+                "count": 67
+              }
+            ],
+            "failure_vertices": []
+          }
+        ]
+      }
+    ]
+  },
+  "uv": {
+    "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh.260209350",
+    "magic": "MESH",
+    "sha256": "56003382d157ef41f37358011945d408a7d1689203a9d2407848a66fa63eee9f",
+    "error": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh.260209350: UV at offset 0x174b10: non-finite UV",
+    "first_failure": [
+      {
+        "lod": 0,
+        "group": 0,
+        "submesh": 0,
+        "material": "texture_material",
+        "buffer": 0,
+        "buffer_vertex": 10,
+        "channel": 0,
+        "vertex": 10,
+        "offset": "0x174b10",
+        "half_words": [
+          "0x7e00",
+          "0x7e00"
+        ],
+        "values": [
+          "nan",
+          "nan"
+        ],
+        "raw_hex": "007e007e",
+        "uniform": false,
+        "reference_count": 1,
+        "triangle_ids": [
+          5
+        ],
+        "triangle_indices": [
+          [
+            8,
+            9,
+            10
+          ]
+        ]
+      }
+    ],
+    "bad_uv_record_count": 1199,
+    "referenced_bad_uv_record_count": 1199
+  },
+  "audit_scripts": [
+    {
+      "name": "audit_latest_mesh_failures.py",
+      "sha256": "4616f60798826dfafb3b26641256b2c0c672866f476ab56020c8fabc6bdcf7e5"
+    },
+    {
+      "name": "audit_prag_latest_unweighted_vertices.py",
+      "sha256": "7d082f8433a2e97ec389e6f88865cb7449f13bfc613073821a4ccf0c1bebaa8f"
+    },
+    {
+      "name": "audit_oni_latest_nonfinite_vertices.py",
+      "sha256": "873f0bff918c3e937b91ec5348f590e0a7eb124fec5b575a38debe60fdcc8e30"
+    }
+  ]
+}
