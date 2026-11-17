@@ -84,6 +84,8 @@ Build14 后，2026-11-17 16:32:04.163 UTC，独立 **NullRHI PID 79148** 的 `RE
 
 后续正常 RHI Editor **PID 82224** 又在 16:43:45.496 UTC 通过 `MeshThirdUV.ReloadWilds`：同一服务保存资产、不同进程、208,107 对 authored/render-buffer UV 全部匹配，零警告。由此补齐真实 RHI 环境的原生资产重载；仍不等于材质使用第三 UV 的可见画面通过。
 
-材质阶段：缺失的六个唯一基础 TEX 与六个 streaming 文件，已在 14:35:02.649 UTC 经 `RE2UE.UI.GameExtractorActualGames` 原生提取通过并发布，12 文件共 9,295,312 字节，本轮复核本地 SHA256 全部等于当前 PAK 胜出字节。**尚未在发布后重导该模型材质**，现有 MI 仍是前述缺输入阶段的资产；原库 Null 歧义也仍需明确处理。UV2 实际材质用途与画面尚未验收，独立 NullRHI 重载不证明 GPU 画面。
+材质阶段：缺失的六个唯一基础 TEX 与六个 streaming 文件，已在 14:35:02.649 UTC 经 `RE2UE.UI.GameExtractorActualGames` 原生提取通过并发布，12 文件共 9,295,312 字节，本轮复核本地 SHA256 全部等于当前 PAK 胜出字节。**当时尚未在发布后重导该模型材质**，现有 MI 仍是前述缺输入阶段的资产；原库 Null 歧义也仍需明确处理。UV2 实际材质用途与画面尚未验收，独立 NullRHI 重载不证明 GPU 画面。
 
 [精简机器证据](evidence/2026-11-17-mesh-third-uv.json)保存源与 oracle SHA、逐 LOD 数量、实际服务任务、独立 PID/测试结果和补图来源，不复制大型 oracle 二进制。该新增能力不自动修改已有资产，须显式 Override 重导或在新目录创建。历史全库统计不因新来源单例通过而改写。
+
+2026-11-18 后续：上述缺输入阶段已由[依赖补齐后的重导与重载](2026-11-18-mhw-dependency-reimport.md)更新。六基础 TEX/streaming 已进入实际 MI，四槽在 PID131716→118924 独立重载一致，4MI/3MR实际RHI通过，正反两图独立确认可见几何/贴图近似；保留同名MDF缺失与同目录匹配、材质近似诊断。不把可见图称作第三UV材质用途或源颜色/游戏视觉等价。

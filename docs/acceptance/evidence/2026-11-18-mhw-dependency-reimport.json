@@ -1,0 +1,1362 @@
+{
+  "date": "2026-11-18",
+  "game": "MHW",
+  "ue": "5.8 Win64",
+  "scope": "Dependency/catalog corrections and reimport evidence; no new product capability, R10 unchanged. Existing original mixed library and all earlier snapshots preserved.",
+  "catalogUpdates": [
+    {
+      "beforeSha256": "6b49180e44cdf3cd60717cde1388f83d5411d627739bf6965ba12360e41c69c4",
+      "afterSha256": "9c904119d7c2cb64612fbf0e6a044c0b64a8f5e861d9728793eabb64431a875c",
+      "beforeCount": 192807,
+      "afterCount": 192827,
+      "added": [
+        [
+          "art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_08_detail_msk4.tex",
+          "sm43_619_a_08_detail_msk4.tex",
+          "TEX Files",
+          "sm43_619_a_08_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_07_detail_msk4.tex",
+          "sm43_619_a_07_detail_msk4.tex",
+          "TEX Files",
+          "sm43_619_a_07_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_09_detail_msk4.tex",
+          "sm43_619_a_09_detail_msk4.tex",
+          "TEX Files",
+          "sm43_619_a_09_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_06_detail_msk4.tex",
+          "sm43_619_a_06_detail_msk4.tex",
+          "TEX Files",
+          "sm43_619_a_06_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_12_detail_msk4.tex",
+          "sm43_619_a_12_detail_msk4.tex",
+          "TEX Files",
+          "sm43_619_a_12_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_11_detail_msk4.tex",
+          "sm43_619_a_11_detail_msk4.tex",
+          "TEX Files",
+          "sm43_619_a_11_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_13_detail_msk4.tex",
+          "sm43_619_a_13_detail_msk4.tex",
+          "TEX Files",
+          "sm43_619_a_13_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/library/ground/001/textures/megascans/surface/grass_lawn_wffpcflbw_00/ms_wffpcflbw_00_albd.tex",
+          "ms_wffpcflbw_00_albd.tex",
+          "TEX Files",
+          "ms_wffpcflbw_00_albd.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/library/ground/001/textures/megascans/surface/grass_lawn_wffpcflbw_00/ms_wffpcflbw_00_nrrh.tex",
+          "ms_wffpcflbw_00_nrrh.tex",
+          "TEX Files",
+          "ms_wffpcflbw_00_nrrh.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/library/ground/001/textures/megascans/surface/sand_debris_seuiec0a_01/ms_seuiec0a_01_albd.tex",
+          "ms_seuiec0a_01_albd.tex",
+          "TEX Files",
+          "ms_seuiec0a_01_albd.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/library/ground/001/textures/megascans/surface/sand_debris_seuiec0a_01/ms_seuiec0a_01_nrrh.tex",
+          "ms_seuiec0a_01_nrrh.tex",
+          "TEX Files",
+          "ms_seuiec0a_01_nrrh.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/library/ground/001/textures/megascans/surface/moss_forest_xiboab2r_00/ms_xiboab2r_00_albd.tex",
+          "ms_xiboab2r_00_albd.tex",
+          "TEX Files",
+          "ms_xiboab2r_00_albd.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/library/ground/001/textures/megascans/surface/moss_forest_xiboab2r_00/ms_xiboab2r_00_nrrh.tex",
+          "ms_xiboab2r_00_nrrh.tex",
+          "TEX Files",
+          "ms_xiboab2r_00_nrrh.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm01/sm01_120/textures/sm01_120_a_00_msk4.tex",
+          "sm01_120_a_00_msk4.tex",
+          "TEX Files",
+          "sm01_120_a_00_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/library/detail/001/textures/capcom/surface/cc_metal_04_l/cc_metal_04_l_albd.tex",
+          "cc_metal_04_l_albd.tex",
+          "TEX Files",
+          "cc_metal_04_l_albd.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/library/detail/001/textures/capcom/surface/cc_metal_04_l/cc_metal_04_l_nrrh.tex",
+          "cc_metal_04_l_nrrh.tex",
+          "TEX Files",
+          "cc_metal_04_l_nrrh.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm01/sm01_123/textures/sm01_123_a_00_msk4.tex",
+          "sm01_123_a_00_msk4.tex",
+          "TEX Files",
+          "sm01_123_a_00_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm43/sm43_625/textures/sm43_625_a_03_detail_msk4.tex",
+          "sm43_625_a_03_detail_msk4.tex",
+          "TEX Files",
+          "sm43_625_a_03_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm43/sm43_625/textures/sm43_625_a_02_detail_msk4.tex",
+          "sm43_625_a_02_detail_msk4.tex",
+          "TEX Files",
+          "sm43_625_a_02_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm43/sm43_625/textures/sm43_625_a_01_detail_msk4.tex",
+          "sm43_625_a_01_detail_msk4.tex",
+          "TEX Files",
+          "sm43_625_a_01_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm43/sm43_625/textures/sm43_625_a_00_detail_msk4.tex",
+          "sm43_625_a_00_detail_msk4.tex",
+          "TEX Files",
+          "sm43_625_a_00_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm43/sm43_622/textures/sm43_622_a_00_detail_msk4.tex",
+          "sm43_622_a_00_detail_msk4.tex",
+          "TEX Files",
+          "sm43_622_a_00_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm43/sm43_622/textures/sm43_622_a_01_detail_msk4.tex",
+          "sm43_622_a_01_detail_msk4.tex",
+          "TEX Files",
+          "sm43_622_a_01_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/library/materiallibrary/textures/megascans/surface/02_detail/wood_board_vlzhfekn/ms_vlzhfekn_albd.tex",
+          "ms_vlzhfekn_albd.tex",
+          "TEX Files",
+          "ms_vlzhfekn_albd.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/library/materiallibrary/textures/megascans/surface/02_detail/wood_board_vlzhfekn/ms_vlzhfekn_nrrh.tex",
+          "ms_vlzhfekn_nrrh.tex",
+          "TEX Files",
+          "ms_vlzhfekn_nrrh.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/stagemodel/sm43/sm43_061/textures/sm43_061_a_03_detail_msk4.tex",
+          "sm43_061_a_03_detail_msk4.tex",
+          "TEX Files",
+          "sm43_061_a_03_detail_msk4.tex",
+          "",
+          "",
+          "241106027"
+        ]
+      ],
+      "removed": [
+        [
+          "systems/develop/colorchecker_sphere.mdf2",
+          "colorchecker_sphere.mdf2",
+          "MDF2 Files",
+          "colorchecker_sphere.mdf2",
+          "",
+          "",
+          "32"
+        ],
+        [
+          "systems/develop/colorchecker_sphere.mesh",
+          "colorchecker_sphere.mesh",
+          "",
+          "colorchecker_sphere.mesh",
+          "",
+          "",
+          "221108797"
+        ],
+        [
+          "systems/effect/vfx_default_axis.mdf2",
+          "vfx_default_axis.mdf2",
+          "MDF2 Files",
+          "vfx_default_axis.mdf2",
+          "",
+          "",
+          "32"
+        ],
+        [
+          "systems/effect/vfx_default_axis.mesh",
+          "vfx_default_axis.mesh",
+          "",
+          "vfx_default_axis.mesh",
+          "",
+          "",
+          "221108797"
+        ],
+        [
+          "systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mdf2",
+          "sm00024_vfxlooktable_00.mdf2",
+          "MDF2 Files",
+          "sm00024_vfxlooktable_00.mdf2",
+          "",
+          "",
+          "32"
+        ],
+        [
+          "systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mesh",
+          "sm00024_vfxlooktable_00.mesh",
+          "",
+          "sm00024_vfxlooktable_00.mesh",
+          "",
+          "",
+          "221108797"
+        ]
+      ],
+      "preservedHistoricalSha256": "dc19329d36eb22791b0ee9a17f7514841ed9781c1aeca6ac4d44de1d564528b4"
+    },
+    {
+      "beforeSha256": "9c904119d7c2cb64612fbf0e6a044c0b64a8f5e861d9728793eabb64431a875c",
+      "afterSha256": "336cd41381fffde7ecd1ec1491df0721753b14892787aeffb54a7d9afea9a859",
+      "beforeCount": 192827,
+      "afterCount": 192833,
+      "added": [
+        [
+          "art/model/item/it80/72/0000/textures/it8072_0000_a_00_albd.tex",
+          "it8072_0000_a_00_albd.tex",
+          "TEX Files",
+          "it8072_0000_a_00_albd.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/item/it80/72/0000/textures/it8072_0000_a_00_nrro.tex",
+          "it8072_0000_a_00_nrro.tex",
+          "TEX Files",
+          "it8072_0000_a_00_nrro.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/item/it80/74/0000/textures/it8074_0000_a_00_albd.tex",
+          "it8074_0000_a_00_albd.tex",
+          "TEX Files",
+          "it8074_0000_a_00_albd.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/item/it80/74/0000/textures/it8074_0000_a_00_nrro.tex",
+          "it8074_0000_a_00_nrro.tex",
+          "TEX Files",
+          "it8074_0000_a_00_nrro.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/item/it80/74/0000/textures/it8074_0000_a_01_albd.tex",
+          "it8074_0000_a_01_albd.tex",
+          "TEX Files",
+          "it8074_0000_a_01_albd.tex",
+          "",
+          "",
+          "241106027"
+        ],
+        [
+          "art/model/item/it80/74/0000/textures/it8074_0000_a_01_nrro.tex",
+          "it8074_0000_a_01_nrro.tex",
+          "TEX Files",
+          "it8074_0000_a_01_nrro.tex",
+          "",
+          "",
+          "241106027"
+        ]
+      ],
+      "removed": [],
+      "preservedHistoricalSha256": "dc19329d36eb22791b0ee9a17f7514841ed9781c1aeca6ac4d44de1d564528b4"
+    }
+  ],
+  "nativeExtraction": [
+    {
+      "test": "RE2UE.UI.GameExtractorActualGames",
+      "utc": "2026-11-17 12:17:14.962",
+      "files": 52,
+      "bytes": 4509404,
+      "resources": [
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_08_detail_msk4.tex.241106027",
+          "sha256": "9eca221ab30b562fe448724ebd23a73dba3c90f5b773ed8da48a2f58ed1ebf2d",
+          "bytes": 3216
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_08_detail_msk4.tex.241106027",
+          "sha256": "68e3f69fe90c3a07a6ca837152e3b4a17b861c8a9ae0119f485c0956505b64a8",
+          "bytes": 94356
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_07_detail_msk4.tex.241106027",
+          "sha256": "7d537bbcdd383533dd494b83bd4281093e575f88a53103fb9b9a483162ad9f18",
+          "bytes": 2892
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_07_detail_msk4.tex.241106027",
+          "sha256": "d58f84436b56a77cc6d4e70a8cf1fbe373ee9d6fec3df19509df16024460c537",
+          "bytes": 88092
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_09_detail_msk4.tex.241106027",
+          "sha256": "a3ea824ee5def52c6da2aab3b129afbf38e60db4ce9e7bdf17c4bf35005d67a5",
+          "bytes": 3152
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_09_detail_msk4.tex.241106027",
+          "sha256": "671816b3689807e2d4f36af44461ed51aa924a965402aa45ab72fd6a1cad967e",
+          "bytes": 92808
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_06_detail_msk4.tex.241106027",
+          "sha256": "8ebd42426eea99c25dcbcdba323c1f0d5a4c309d97836eb77338a4000e3b1f3c",
+          "bytes": 2780
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_06_detail_msk4.tex.241106027",
+          "sha256": "3f813e5dbc6e0a7e109b824c57509e406f4eb02de952ffcdc1f8d7f8483df171",
+          "bytes": 87504
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_12_detail_msk4.tex.241106027",
+          "sha256": "8f350699605e50d92fbe3fb8264e5f80684631001a2d938d7da04e48fed4852d",
+          "bytes": 3176
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_12_detail_msk4.tex.241106027",
+          "sha256": "c2cc36a5d5ef9bbcfe18c18f69dd66953ea691eab1a885f3cd1c22b25f6be556",
+          "bytes": 97836
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_11_detail_msk4.tex.241106027",
+          "sha256": "4a813a7b3734f9c31020ab3e8d6c88f9ca24c363b4a4a050b3ff1ef046c15d31",
+          "bytes": 3384
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_11_detail_msk4.tex.241106027",
+          "sha256": "10ae4ea021e18d3ab4af4d82524005565cbc0623cf1dc18d571d928cec22ee86",
+          "bytes": 103024
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_13_detail_msk4.tex.241106027",
+          "sha256": "4e84b2e9ecd2e1372bc292a6816fde05d3070f427f1bab89d74d78f91b55b995",
+          "bytes": 3336
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_619/textures/sm43_619_a_13_detail_msk4.tex.241106027",
+          "sha256": "0a7f929df85583d8ada0a45b75b566de5d4275cba3816cfd8b8cfb2217f8132c",
+          "bytes": 99536
+        },
+        {
+          "resource": "natives/stm/art/library/ground/001/textures/megascans/surface/grass_lawn_wffpcflbw_00/ms_wffpcflbw_00_albd.tex.241106027",
+          "sha256": "0612417abe57e402fd97e96aac72cea0c0004405ff462a2288c4e895d959b5a9",
+          "bytes": 1924
+        },
+        {
+          "resource": "natives/stm/streaming/art/library/ground/001/textures/megascans/surface/grass_lawn_wffpcflbw_00/ms_wffpcflbw_00_albd.tex.241106027",
+          "sha256": "a8a267baa749db25e4966d16109ca696d159dc480fba3af3259f816b044575b2",
+          "bytes": 262172
+        },
+        {
+          "resource": "natives/stm/art/library/ground/001/textures/megascans/surface/grass_lawn_wffpcflbw_00/ms_wffpcflbw_00_nrrh.tex.241106027",
+          "sha256": "08989536f9bc53e4183d3f4baa4082b227fe40aaa8049690c0986073e6cdb85b",
+          "bytes": 3552
+        },
+        {
+          "resource": "natives/stm/streaming/art/library/ground/001/textures/megascans/surface/grass_lawn_wffpcflbw_00/ms_wffpcflbw_00_nrrh.tex.241106027",
+          "sha256": "320e0b6cf06d69994c39e30f6924c145ee750b7983fb767109441242d91b25c3",
+          "bytes": 668284
+        },
+        {
+          "resource": "natives/stm/art/library/ground/001/textures/megascans/surface/sand_debris_seuiec0a_01/ms_seuiec0a_01_albd.tex.241106027",
+          "sha256": "c996f675c1bd66eaf0e9485a2e5acc1688043c1e3c750b15df804f40f6b5e447",
+          "bytes": 1160
+        },
+        {
+          "resource": "natives/stm/streaming/art/library/ground/001/textures/megascans/surface/sand_debris_seuiec0a_01/ms_seuiec0a_01_albd.tex.241106027",
+          "sha256": "a3425a885c75a014454113516e904c29f276af8e2183c0517dbf5c2975c0babd",
+          "bytes": 163900
+        },
+        {
+          "resource": "natives/stm/art/library/ground/001/textures/megascans/surface/sand_debris_seuiec0a_01/ms_seuiec0a_01_nrrh.tex.241106027",
+          "sha256": "3b8beb7dc1b90c107532f4b925879d603822a1e2ba106c656f7384beb7e79ab1",
+          "bytes": 3568
+        },
+        {
+          "resource": "natives/stm/streaming/art/library/ground/001/textures/megascans/surface/sand_debris_seuiec0a_01/ms_seuiec0a_01_nrrh.tex.241106027",
+          "sha256": "6fbd26eaa3887b9eb2a8e5375c0d5b98b107a2cd73f9056a06eb9fac0b63fa54",
+          "bytes": 651232
+        },
+        {
+          "resource": "natives/stm/art/library/ground/001/textures/megascans/surface/moss_forest_xiboab2r_00/ms_xiboab2r_00_albd.tex.241106027",
+          "sha256": "5645de2c64064d70dec688fd89a9c709591192d3aa57ea550793739c22d8bac4",
+          "bytes": 1984
+        },
+        {
+          "resource": "natives/stm/streaming/art/library/ground/001/textures/megascans/surface/moss_forest_xiboab2r_00/ms_xiboab2r_00_albd.tex.241106027",
+          "sha256": "1de61a21bdcef5e04da3bfc43a9687caf9061fba97acfbdc4fe571206844ae09",
+          "bytes": 272384
+        },
+        {
+          "resource": "natives/stm/art/library/ground/001/textures/megascans/surface/moss_forest_xiboab2r_00/ms_xiboab2r_00_nrrh.tex.241106027",
+          "sha256": "43ee55f8f307819aae605ad054af283badc4a101261d95fab9d3ed9b20620a8b",
+          "bytes": 3416
+        },
+        {
+          "resource": "natives/stm/streaming/art/library/ground/001/textures/megascans/surface/moss_forest_xiboab2r_00/ms_xiboab2r_00_nrrh.tex.241106027",
+          "sha256": "35d1d631e1dc07e7ed196712cab800448ca75a8284b495e9b1514a2645d55d62",
+          "bytes": 633028
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm01/sm01_120/textures/sm01_120_a_00_msk4.tex.241106027",
+          "sha256": "0b0ff723fabfda4cbc43e020736cc0271e7ab5fea0064816aae0425215cd35b0",
+          "bytes": 4900
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm01/sm01_120/textures/sm01_120_a_00_msk4.tex.241106027",
+          "sha256": "e338e88123c937a7a586c274d662ecfc90552eab38a3599c5688be8901a82cc4",
+          "bytes": 418912
+        },
+        {
+          "resource": "natives/stm/art/library/detail/001/textures/capcom/surface/cc_metal_04_l/cc_metal_04_l_albd.tex.241106027",
+          "sha256": "b2fec11bb6e47de152bd01da1fcbea231df47af1bfa88d14310258ac1adf9c1f",
+          "bytes": 3048
+        },
+        {
+          "resource": "natives/stm/streaming/art/library/detail/001/textures/capcom/surface/cc_metal_04_l/cc_metal_04_l_albd.tex.241106027",
+          "sha256": "64fbb935a5b386d41fefc065d5fc9af7da71aa11f7c19db3ee3c76f6d9188c25",
+          "bytes": 124500
+        },
+        {
+          "resource": "natives/stm/art/library/detail/001/textures/capcom/surface/cc_metal_04_l/cc_metal_04_l_nrrh.tex.241106027",
+          "sha256": "cf7829a83dedd7a68b3fa6f1a7f4c1d8cc5c72e17f1c5c583e6be725e70fd8ba",
+          "bytes": 3580
+        },
+        {
+          "resource": "natives/stm/streaming/art/library/detail/001/textures/capcom/surface/cc_metal_04_l/cc_metal_04_l_nrrh.tex.241106027",
+          "sha256": "75999c38a27dadab3c5200d1e3a47f463dec60a90a4d565e90c9ace55ec2fad6",
+          "bytes": 171912
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm01/sm01_123/textures/sm01_123_a_00_msk4.tex.241106027",
+          "sha256": "109f0bc2719ec5dbbdb29bfe41d33ba463ef4ab2c1fcf74925b00c23b91c6539",
+          "bytes": 1248
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm01/sm01_123/textures/sm01_123_a_00_msk4.tex.241106027",
+          "sha256": "974e93236c281ee41dde55a8d0438309bd10422ffa659c8cd9cbbdb569de2413",
+          "bytes": 10520
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_625/textures/sm43_625_a_03_detail_msk4.tex.241106027",
+          "sha256": "09f78736402e480923b37fa727f8ae8df36493cf166f044b14270d050c0d1746",
+          "bytes": 1188
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_625/textures/sm43_625_a_03_detail_msk4.tex.241106027",
+          "sha256": "033ae1ebc8e93a51a6b6bbd2ae4f16e50036fe0c573c70bdbfaa1ab18868129d",
+          "bytes": 9656
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_625/textures/sm43_625_a_02_detail_msk4.tex.241106027",
+          "sha256": "05efab77b7d0f78a7d3f02601f2e0b4240288b5c708e2e9b8f7baf3d17bc6260",
+          "bytes": 3128
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_625/textures/sm43_625_a_02_detail_msk4.tex.241106027",
+          "sha256": "a4589e23e64971e31190a755dc13e2e0ed931f3cb55c7290fdd619cdd953cce2",
+          "bytes": 30248
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_625/textures/sm43_625_a_01_detail_msk4.tex.241106027",
+          "sha256": "046c21626d1e1b2d0a09062a25ce90130585280fb366f0732e7d2233290d61bd",
+          "bytes": 2760
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_625/textures/sm43_625_a_01_detail_msk4.tex.241106027",
+          "sha256": "be6f5e034ef033cfb1db37dddb8a04326550d77c580c6dfe5062d7a83268861f",
+          "bytes": 27464
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_625/textures/sm43_625_a_00_detail_msk4.tex.241106027",
+          "sha256": "cfcdffa43f0661a2caf4afb25ac0ed72d9ad98459218bc995c4c0f0ae6f1cc7d",
+          "bytes": 3180
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_625/textures/sm43_625_a_00_detail_msk4.tex.241106027",
+          "sha256": "0dbe6598f471dbb292382a2a2a7eb7bb92dc03d3eee15559dea97c8e92e7297b",
+          "bytes": 31220
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_622/textures/sm43_622_a_00_detail_msk4.tex.241106027",
+          "sha256": "95c77f17795b9db2ec7d8dc282e172db0dcc44dbf457d452afc91d5c4d552ab1",
+          "bytes": 1252
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_622/textures/sm43_622_a_00_detail_msk4.tex.241106027",
+          "sha256": "79b84acec829dca0c6fb84492e9f6728853d2ec015b57c15ec902d2798bf5429",
+          "bytes": 10648
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_622/textures/sm43_622_a_01_detail_msk4.tex.241106027",
+          "sha256": "6c2dad1aa403fa8144e9581c0d8822a069154e811cf182755d1238b91419e4ba",
+          "bytes": 1256
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_622/textures/sm43_622_a_01_detail_msk4.tex.241106027",
+          "sha256": "c88b3e3d07ece6c9fb1c6dace1dd397a3ce7d1282017c974e7c9da1e1e7ac469",
+          "bytes": 10276
+        },
+        {
+          "resource": "natives/stm/art/library/materiallibrary/textures/megascans/surface/02_detail/wood_board_vlzhfekn/ms_vlzhfekn_albd.tex.241106027",
+          "sha256": "20f747f3f9084d8ad6ab3ab56944ecddcf59f499de6ae6ec97bb39055429f747",
+          "bytes": 5608
+        },
+        {
+          "resource": "natives/stm/streaming/art/library/materiallibrary/textures/megascans/surface/02_detail/wood_board_vlzhfekn/ms_vlzhfekn_albd.tex.241106027",
+          "sha256": "c9f974aa28273a4d0290bb617bf56790e49952b5e4d9f70c9e5173b2d9e0a8cf",
+          "bytes": 71760
+        },
+        {
+          "resource": "natives/stm/art/library/materiallibrary/textures/megascans/surface/02_detail/wood_board_vlzhfekn/ms_vlzhfekn_nrrh.tex.241106027",
+          "sha256": "ed30b758614cc6bb322ad23779d84a12fe9aec225e250451328abf083e916295",
+          "bytes": 11092
+        },
+        {
+          "resource": "natives/stm/streaming/art/library/materiallibrary/textures/megascans/surface/02_detail/wood_board_vlzhfekn/ms_vlzhfekn_nrrh.tex.241106027",
+          "sha256": "cfdea26cf1d97dbfc505769ee453c382292f2d2a28aa42816bb7bc657e185210",
+          "bytes": 161204
+        },
+        {
+          "resource": "natives/stm/art/model/stagemodel/sm43/sm43_061/textures/sm43_061_a_03_detail_msk4.tex.241106027",
+          "sha256": "1ed78b704cb3cb2e3f233b2a8b8ed7e7dd2f6b3cf2a132fb251167c3d66eeb14",
+          "bytes": 1856
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_061/textures/sm43_061_a_03_detail_msk4.tex.241106027",
+          "sha256": "5e10ce07475ff8424bb51063067d3981decd2db0973d42067ab54dbacc2adc06",
+          "bytes": 35292
+        }
+      ]
+    },
+    {
+      "test": "RE2UE.UI.GameExtractorActualGames",
+      "utc": "2026-11-17 14:35:02.649",
+      "files": 12,
+      "bytes": 9295312,
+      "resources": [
+        {
+          "resource": "natives/stm/art/model/item/it80/72/0000/textures/it8072_0000_a_00_albd.tex.241106027",
+          "sha256": "1f5772372c37040c55358109211e80b56d0134a4dec42b15b4a3b1caaa438c6b",
+          "bytes": 1872
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/item/it80/72/0000/textures/it8072_0000_a_00_albd.tex.241106027",
+          "sha256": "2a3231899e98e91ef96e78c6a9b422196ffc16a8e36beff039b5027efe08a630",
+          "bytes": 546332
+        },
+        {
+          "resource": "natives/stm/art/model/item/it80/72/0000/textures/it8072_0000_a_00_nrro.tex.241106027",
+          "sha256": "2794e95dc10f359eb7933a387c0f99cf714e45640e4eec8bb2a23b526108b7e9",
+          "bytes": 3600
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/item/it80/72/0000/textures/it8072_0000_a_00_nrro.tex.241106027",
+          "sha256": "630e75e85b890fd774e24da2c04b4ebbbe2c9ec9a1b87c64c38865eeeac5d7b5",
+          "bytes": 2460804
+        },
+        {
+          "resource": "natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_00_albd.tex.241106027",
+          "sha256": "8866ca9d027c5ff0ddb72915316240646be9f1a66cd07fa418db1f0296d34d69",
+          "bytes": 1964
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_00_albd.tex.241106027",
+          "sha256": "eb2ca0eb8dd22b415d8736aab01d76011a1c311182f6c17dec0c7be21b1f342e",
+          "bytes": 576916
+        },
+        {
+          "resource": "natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_00_nrro.tex.241106027",
+          "sha256": "4d105f42bec83aede6d81c86231190b1c89f145037fbee0048a4fe9e61e63bc6",
+          "bytes": 3608
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_00_nrro.tex.241106027",
+          "sha256": "79498a4bfe3a1fb5089d21507dff494b466e95b5733e564dc2ee5d09f85cdeb1",
+          "bytes": 2442116
+        },
+        {
+          "resource": "natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_01_albd.tex.241106027",
+          "sha256": "0a221adaf909a01ef43241b00569174f84645444ba704adfed59e5f68bcb5930",
+          "bytes": 1960
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_01_albd.tex.241106027",
+          "sha256": "a16dcbd226a4ac627de3538f9413a9a1b8bdb57ce926b65b0f2c308be3a9b53b",
+          "bytes": 705240
+        },
+        {
+          "resource": "natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_01_nrro.tex.241106027",
+          "sha256": "e67868d2c617851c195a4f32d5b51105019e425cee5276441e822fd27d71ea5e",
+          "bytes": 3596
+        },
+        {
+          "resource": "natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_01_nrro.tex.241106027",
+          "sha256": "da501e60e659c3c9179ebea19a43bce23619405d2faf3b0aad70c99d2c7b2b26",
+          "bytes": 2547304
+        }
+      ]
+    }
+  ],
+  "thirdUVMaterial": {
+    "task": "65052DF24147E047A4957AA201CA92F7",
+    "savedPid": 131716,
+    "import": {
+      "outputs": 16,
+      "outputTypes": {
+        "T": 8,
+        "MI": 4,
+        "MR": 3,
+        "SM": 1
+      },
+      "diagnostics": 3,
+      "diagnosticsByCode": {
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "ApproximateMaterial": 1
+      }
+    },
+    "issues": [
+      {
+        "code": "MissingSource",
+        "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/74/0000/it8074_0000_1.mdf2.45",
+        "message": "The specified file version is missing; other versions will not be used automatically"
+      },
+      {
+        "code": "SharedMaterialFile",
+        "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/74/0000/it8074_0000_1_a.mdf2.45",
+        "message": "A material file in the same folder was matched by material name."
+      },
+      {
+        "code": "ApproximateMaterial",
+        "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/74/0000/it8074_0000_1_a.mdf2.45",
+        "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      }
+    ],
+    "reload": {
+      "savedPid": 131716,
+      "reloadPid": 118924,
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/SM_it8074_0000_1.SM_it8074_0000_1",
+      "allSlotsEqual": true,
+      "slots": [
+        {
+          "name": "dither_POP_p000_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MI_dither_POP_p000_Mat.MI_dither_POP_p000_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_2c9538565875d1502000591636ce5a7f.MR_DD2SurfaceV3_Opaque_OneSided_2c9538565875d1502000591636ce5a7f",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "asset": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/T_it8072_0000_a_00_albd.T_it8072_0000_a_00_albd",
+              "sources": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/72/0000/textures/it8072_0000_a_00_albd.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/72/0000/textures/it8072_0000_a_00_albd.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "asset": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/T_Linear_it8072_0000_a_00_nrro.T_Linear_it8072_0000_a_00_nrro",
+              "sources": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/72/0000/textures/it8072_0000_a_00_nrro.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/72/0000/textures/it8072_0000_a_00_nrro.tex.241106027"
+              ]
+            },
+            {
+              "name": "MaskMap",
+              "asset": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/T_Linear_nullatos.T_Linear_nullatos",
+              "sources": [
+                "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullatos.tex.241106027"
+              ]
+            },
+            {
+              "name": "EmissiveMap",
+              "asset": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/T_nullwhite.T_nullwhite",
+              "sources": [
+                "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/nullwhite.tex.241106027"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "dither_POP_p001_Mat",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MI_dither_POP_p001_Mat.MI_dither_POP_p001_Mat",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e.MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "asset": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/T_it8074_0000_a_00_albd.T_it8074_0000_a_00_albd",
+              "sources": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_00_albd.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_00_albd.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "asset": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/T_Linear_it8074_0000_a_00_nrro.T_Linear_it8074_0000_a_00_nrro",
+              "sources": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_00_nrro.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_00_nrro.tex.241106027"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "it8074_0000_A_00",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MI_it8074_0000_A_00.MI_it8074_0000_A_00",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "asset": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/T_it8074_0000_a_00_albd.T_it8074_0000_a_00_albd",
+              "sources": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_00_albd.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_00_albd.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "asset": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/T_Linear_it8074_0000_a_00_nrro.T_Linear_it8074_0000_a_00_nrro",
+              "sources": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_00_nrro.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_00_nrro.tex.241106027"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "it8074_0000_A_01",
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MI_it8074_0000_A_01.MI_it8074_0000_A_01",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "asset": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/T_it8074_0000_a_01_albd.T_it8074_0000_a_01_albd",
+              "sources": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_01_albd.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_01_albd.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "asset": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/T_Linear_it8074_0000_a_01_nrro.T_Linear_it8074_0000_a_01_nrro",
+              "sources": [
+                "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/74/0000/textures/it8074_0000_a_01_nrro.tex.241106027",
+                "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/74/0000/textures/it8074_0000_a_01_nrro.tex.241106027"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shaderUtc": "2026-11-17 18:13:34.861 UTC",
+    "shader": {
+      "instances": 4,
+      "routes": 3,
+      "results": [
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_2c9538565875d1502000591636ce5a7f.MR_DD2SurfaceV3_Opaque_OneSided_2c9538565875d1502000591636ce5a7f",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_2c9538565875d1502000591636ce5a7f.MR_DD2SurfaceV3_Opaque_OneSided_2c9538565875d1502000591636ce5a7f",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e.MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e.MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        }
+      ]
+    },
+    "capture": {
+      "pid": 118924,
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/ThirdUVR9/SM_it8074_0000_1.SM_it8074_0000_1",
+      "images": [
+        {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\type6-uv2\\material-captures\\front.png",
+          "sha256": "a9eb3d0228b6dae53cb5fc982e9d7a9712841669ab8dba8a733a967a188e1f1d",
+          "camera": [
+            1000078.0249252319,
+            1000274.3195495605,
+            1000134.9209079742
+          ]
+        },
+        {
+          "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\type6-uv2\\material-captures\\back.png",
+          "sha256": "4deb54a4fe25dfb7f7d0c319559a885f08bcd9ec8dbb6efd345b059c58c1c0b0",
+          "camera": [
+            999910.5748138428,
+            999716.1525115967,
+            1000134.9209079742
+          ]
+        }
+      ],
+      "boundsExtent": [
+        58.17618942260742,
+        53.08279800415039,
+        93.02783966064453
+      ],
+      "ev100": 0,
+      "temporarySunIntensities": [
+        3,
+        2
+      ],
+      "scope": "Actual saved mesh and all four material slots; two temporary directional lights at far location; show-only mesh; no material or map save. Visual review separate."
+    },
+    "independentVisualReview": "Both images show geometry and gray/white/brown surface variation; no WorldGrid appearance. Visible approximation only, no source-color equivalence, UV2 semantic usage or game appearance claim."
+  },
+  "scene": {
+    "oldTask": "02213D8B4F3952F40DA5019BA0CE40E8",
+    "oldPid": 106696,
+    "newTask": "E3358FC24882A53E4C99ABB08AE61FB0",
+    "newPid": 118924,
+    "source": "F:/Reverse/REEngine/MHW/natives/stm/gamedesign/stage/st105/_export/scene/drawgrid_00_64_p00_n01_p00.scn.21",
+    "before": {
+      "outputs": 610,
+      "outputTypes": {
+        "T": 269,
+        "MI": 199,
+        "MR": 24,
+        "SM": 97,
+        "SKEL": 10,
+        "SK": 10,
+        "L": 1
+      },
+      "diagnostics": 329,
+      "diagnosticsByCode": {
+        "SurfaceApproximation": 20,
+        "MissingSource": 30,
+        "MissingSurfaceEffect": 30,
+        "ApproximateMaterial": 107,
+        "SourcePath": 65,
+        "DefaultMaterialSlot": 38,
+        "DefaultOpacity": 11,
+        "SceneApproximation": 2,
+        "UnsupportedSceneComponent": 26
+      }
+    },
+    "after": {
+      "outputs": 637,
+      "outputTypes": {
+        "T": 301,
+        "MI": 199,
+        "MR": 19,
+        "SM": 97,
+        "SKEL": 10,
+        "SK": 10,
+        "L": 1
+      },
+      "diagnostics": 167,
+      "diagnosticsByCode": {
+        "SurfaceApproximation": 20,
+        "ApproximateMaterial": 107,
+        "DefaultOpacity": 9,
+        "DefaultMaterialSlot": 3,
+        "SceneApproximation": 2,
+        "UnsupportedSceneComponent": 26
+      }
+    },
+    "outputAdded": [
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_0647ad586379087862e8945d25185174",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_2e74c4a55edf5f70c8fcde3d4bfb9975",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_b63e2f33b6c42b840af02c8368163fd4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7f054046198a41a09a604073a4950f50",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_faa08a48bded294979df538fd95b4fb5",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/library/detail/001/textures/capcom/surface/cc_metal_04_l/T_Linear_cc_metal_04_l_nrrh",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/library/detail/001/textures/capcom/surface/cc_metal_04_l/T_cc_metal_04_l_albd",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/library/ground/001/textures/megascans/surface/grass_lawn_wffpcflbw_00/T_Linear_ms_wffpcflbw_00_nrrh",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/library/ground/001/textures/megascans/surface/grass_lawn_wffpcflbw_00/T_ms_wffpcflbw_00_albd",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/library/ground/001/textures/megascans/surface/moss_forest_xiboab2r_00/T_Linear_ms_xiboab2r_00_nrrh",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/library/ground/001/textures/megascans/surface/moss_forest_xiboab2r_00/T_ms_xiboab2r_00_albd",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/library/ground/001/textures/megascans/surface/sand_debris_seuiec0a_01/T_Linear_ms_seuiec0a_01_nrrh",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/library/ground/001/textures/megascans/surface/sand_debris_seuiec0a_01/T_ms_seuiec0a_01_albd",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/library/materiallibrary/textures/megascans/surface/02_detail/wood_board_vlzhfekn/T_Linear_ms_vlzhfekn_nrrh",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/library/materiallibrary/textures/megascans/surface/02_detail/wood_board_vlzhfekn/T_ms_vlzhfekn_albd",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm01/sm01_120/textures/T_Linear_sm01_120_a_00_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm01/sm01_123/textures/T_Linear_sm01_123_a_00_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_061/textures/T_Linear_sm43_061_a_03_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_619/textures/T_Linear_sm43_619_a_06_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_619/textures/T_Linear_sm43_619_a_07_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_619/textures/T_Linear_sm43_619_a_08_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_619/textures/T_Linear_sm43_619_a_09_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_619/textures/T_Linear_sm43_619_a_11_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_619/textures/T_Linear_sm43_619_a_12_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_619/textures/T_Linear_sm43_619_a_13_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_622/textures/T_Linear_sm43_622_a_00_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_622/textures/T_Linear_sm43_622_a_01_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_625/textures/T_Linear_sm43_625_a_00_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_625/textures/T_Linear_sm43_625_a_01_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_625/textures/T_Linear_sm43_625_a_02_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/art/model/stagemodel/sm43/sm43_625/textures/T_Linear_sm43_625_a_03_detail_msk4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/systems/rendering/T_Linear_nullatos",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/systems/rendering/T_Linear_nullnormalroughnessocclusion",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/systems/rendering/T_Linear_nullwhite",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/systems/rendering/T_nullblack",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/systems/rendering/T_nullgray",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/systems/rendering/T_nullwhite"
+    ],
+    "outputNoLongerReported": [
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_0b713b11dbec9814ab17730a84db2ad6",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_1881bed4f719c9c18a073f627c87a5be",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_1d3579e20deed04bfe620fd19dab52f4",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_c15f69cdbc11e6eda40ced7a4b76bb41",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_ccca2377226d76b5feefb173028d6ded",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_2d2d40996e2d718e1ecf51d349af37f8",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_704527c38b05d4f88b1c1555c47384fc",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_ba73fabebbaa2b984777471a2d480665",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_18b1a724c81a088030fd5ccb28041b3b",
+      "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_e226d88ec828b9124c76ab624bf35ba1"
+    ],
+    "noClaimOfDeletingPreviousAssets": true,
+    "nullAmbiguityOccurrencesByPath": {
+      "systems/rendering/NullGray.tex": 26,
+      "systems/rendering/NullNormalRoughnessOcclusion.tex": 21,
+      "systems/rendering/NullBlack.tex": 1,
+      "systems/rendering/NullWhite.tex": 4,
+      "systems/rendering/NullATOS.tex": 13
+    },
+    "snapshot": {
+      "map": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/L_drawgrid_00_64_p00_n01_p00",
+      "nodes": 2059,
+      "meshes": 1256,
+      "lights": 72
+    },
+    "reload": {
+      "identical": true,
+      "map": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/L_drawgrid_00_64_p00_n01_p00",
+      "nodes": 2059,
+      "meshes": 1256,
+      "lights": 72,
+      "savedPid": 118924,
+      "reloadPid": 126500
+    },
+    "fullSnapshotEqualityIndependentlyChecked": true,
+    "shaderUtc": "2026-11-17 18:21:38.663 UTC",
+    "shader": {
+      "instances": 199,
+      "routes": 19,
+      "results": [
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e.MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e.MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_0647ad586379087862e8945d25185174.MR_DD2SurfaceV3_Layered_Opaque_OneSided_0647ad586379087862e8945d25185174",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_0647ad586379087862e8945d25185174.MR_DD2SurfaceV3_Layered_Opaque_OneSided_0647ad586379087862e8945d25185174",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_b63e2f33b6c42b840af02c8368163fd4.MR_DD2SurfaceV3_Layered_Opaque_OneSided_b63e2f33b6c42b840af02c8368163fd4",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_b63e2f33b6c42b840af02c8368163fd4.MR_DD2SurfaceV3_Layered_Opaque_OneSided_b63e2f33b6c42b840af02c8368163fd4",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7f054046198a41a09a604073a4950f50.MR_DD2SurfaceV3_Opaque_OneSided_7f054046198a41a09a604073a4950f50",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7f054046198a41a09a604073a4950f50.MR_DD2SurfaceV3_Opaque_OneSided_7f054046198a41a09a604073a4950f50",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_48fa634a496f394fa32e30b9d9f6f0ec.MR_DD2SurfaceV3_Masked_TwoSided_48fa634a496f394fa32e30b9d9f6f0ec",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_48fa634a496f394fa32e30b9d9f6f0ec.MR_DD2SurfaceV3_Masked_TwoSided_48fa634a496f394fa32e30b9d9f6f0ec",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 124,
+          "pipelines": 12,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_8facc488da7f46183b319a9ab737e7fe.MR_DD2SurfaceV3_Masked_TwoSided_8facc488da7f46183b319a9ab737e7fe",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_8facc488da7f46183b319a9ab737e7fe.MR_DD2SurfaceV3_Masked_TwoSided_8facc488da7f46183b319a9ab737e7fe",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 124,
+          "pipelines": 12,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_524abfa97014f00e8e048bcc8ff73ac1.MR_DD2SurfaceV3_Opaque_TwoSided_524abfa97014f00e8e048bcc8ff73ac1",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_524abfa97014f00e8e048bcc8ff73ac1.MR_DD2SurfaceV3_Opaque_TwoSided_524abfa97014f00e8e048bcc8ff73ac1",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 76,
+          "pipelines": 4,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_e75246fe1a1e171a432762227453a25b.MR_DD2SurfaceV3_Opaque_TwoSided_e75246fe1a1e171a432762227453a25b",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_e75246fe1a1e171a432762227453a25b.MR_DD2SurfaceV3_Opaque_TwoSided_e75246fe1a1e171a432762227453a25b",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 76,
+          "pipelines": 4,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_ab1ca3164c2dd4ee3d2390831e2c0678.MR_DD2SurfaceV3_Masked_TwoSided_ab1ca3164c2dd4ee3d2390831e2c0678",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_ab1ca3164c2dd4ee3d2390831e2c0678.MR_DD2SurfaceV3_Masked_TwoSided_ab1ca3164c2dd4ee3d2390831e2c0678",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 124,
+          "pipelines": 12,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Decal_Translucent_OneSided_c6ea68fd2d3de84dfaf25df88f983c00.MR_DD2SurfaceV3_Decal_Translucent_OneSided_c6ea68fd2d3de84dfaf25df88f983c00",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Decal_Translucent_OneSided_c6ea68fd2d3de84dfaf25df88f983c00.MR_DD2SurfaceV3_Decal_Translucent_OneSided_c6ea68fd2d3de84dfaf25df88f983c00",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 107,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_f2d2ae5de9b142612d15868128477aee.MR_DD2SurfaceV3_Opaque_OneSided_f2d2ae5de9b142612d15868128477aee",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_f2d2ae5de9b142612d15868128477aee.MR_DD2SurfaceV3_Opaque_OneSided_f2d2ae5de9b142612d15868128477aee",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_bac011f04396bd5c2f8f6b54259e4c14.MR_DD2SurfaceV3_Masked_OneSided_bac011f04396bd5c2f8f6b54259e4c14",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_bac011f04396bd5c2f8f6b54259e4c14.MR_DD2SurfaceV3_Masked_OneSided_bac011f04396bd5c2f8f6b54259e4c14",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 124,
+          "pipelines": 12,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_faa08a48bded294979df538fd95b4fb5.MR_DD2SurfaceV3_Opaque_OneSided_faa08a48bded294979df538fd95b4fb5",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_faa08a48bded294979df538fd95b4fb5.MR_DD2SurfaceV3_Opaque_OneSided_faa08a48bded294979df538fd95b4fb5",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_2c9538565875d1502000591636ce5a7f.MR_DD2SurfaceV3_Opaque_OneSided_2c9538565875d1502000591636ce5a7f",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_2c9538565875d1502000591636ce5a7f.MR_DD2SurfaceV3_Opaque_OneSided_2c9538565875d1502000591636ce5a7f",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_e5831c2daa03bff324213c9a041d6e67.MR_DD2SurfaceV3_Opaque_TwoSided_e5831c2daa03bff324213c9a041d6e67",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_e5831c2daa03bff324213c9a041d6e67.MR_DD2SurfaceV3_Opaque_TwoSided_e5831c2daa03bff324213c9a041d6e67",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 76,
+          "pipelines": 4,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_2e74c4a55edf5f70c8fcde3d4bfb9975.MR_DD2SurfaceV3_Layered_Opaque_OneSided_2e74c4a55edf5f70c8fcde3d4bfb9975",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_2e74c4a55edf5f70c8fcde3d4bfb9975.MR_DD2SurfaceV3_Layered_Opaque_OneSided_2e74c4a55edf5f70c8fcde3d4bfb9975",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_2137b861de27790262f06a7f35e329e9.MR_DD2SurfaceV3_Masked_OneSided_2137b861de27790262f06a7f35e329e9",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_2137b861de27790262f06a7f35e329e9.MR_DD2SurfaceV3_Masked_OneSided_2137b861de27790262f06a7f35e329e9",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 124,
+          "pipelines": 12,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        },
+        {
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3.MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3",
+          "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3.MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3",
+          "shaderPlatform": 49,
+          "qualityLevel": 4,
+          "shaders": 60,
+          "pipelines": 0,
+          "shaderMapComplete": true,
+          "renderable": true,
+          "isCompilationFinished": true
+        }
+      ]
+    }
+  },
+  "scriptIncident": {
+    "pid": 131716,
+    "utc": "2026-11-17 17:53:33 UTC",
+    "beforeSceneTaskStarted": true,
+    "failure": "EditorServer.cpp:1951 World Memory Leaks; FPyReferenceCollector held gallery Package",
+    "scriptFix": "Retain only dirty_names strings before load_map, not get_dirty_map_packages UObject list",
+    "subsequentImportPid": 118924,
+    "subsequentReloadPid": 126500,
+    "scope": "Acceptance-script object lifetime, not RE2UE source-reader crash. No claim of engine fix or deliberate crash reproduction."
+  },
+  "artifacts": [
+    {
+      "path": "work/type6-uv2/material-reimport.json",
+      "sha256": "e0b83af9dbd724fda0c615aa8ac26421852e70a21f11349f6f88f4655c9b80a5"
+    },
+    {
+      "path": "work/type6-uv2/material-reload.json",
+      "sha256": "9fe4c8eb9606b0802da013c2d451211902570c49c3d8d447ad0118f98d3f9f9b"
+    },
+    {
+      "path": "work/type6-uv2/material-shader-manifest-complete.json.shaders.json",
+      "sha256": "ebb1f62c2b87c17486e048b9a146247e2e844c18b5ebeae13c0c298a5e3c75c8"
+    },
+    {
+      "path": "work/type6-uv2/material-captures/capture.json",
+      "sha256": "d894dec4da175aaf64f83ccc7efa8aa4710ded3f68f271fabceff9bebefb306d"
+    },
+    {
+      "path": "work/type6-uv2/material-captures/front.png",
+      "sha256": "a9eb3d0228b6dae53cb5fc982e9d7a9712841669ab8dba8a733a967a188e1f1d"
+    },
+    {
+      "path": "work/type6-uv2/material-captures/back.png",
+      "sha256": "4deb54a4fe25dfb7f7d0c319559a885f08bcd9ec8dbb6efd345b059c58c1c0b0"
+    },
+    {
+      "path": "work/MHW-scene-complex-reimport-result.json",
+      "sha256": "7ac4e1a7eb3f45113dd7ad31c0174473a6e1f3a0b03acd4b60fecb957a7e55f1"
+    },
+    {
+      "path": "work/MHW-scene-complex-curated-reimport.json",
+      "sha256": "50caea1a929d41fee97b5bedd8d21d067e3d9a41bc343913d8ce2785ee4a2b91"
+    },
+    {
+      "path": "work/MHW-scene-complex-curated-snapshot.json",
+      "sha256": "a17c5954091e3c345a759d1131ecc527c9968aa1a10d0b7f645ccb5cc3c13b7d"
+    },
+    {
+      "path": "work/MHW-scene-complex-curated-reload.json",
+      "sha256": "a17c5954091e3c345a759d1131ecc527c9968aa1a10d0b7f645ccb5cc3c13b7d"
+    },
+    {
+      "path": "work/MHW-scene-complex-curated-reload-evidence.json",
+      "sha256": "f60fa5075b06db5c3c3ee6ac2124e2ec10e808d81a14f7fd26b39cd4b63e4386"
+    },
+    {
+      "path": "work/MHW-scene-complex-curated-materials.json.shaders.json",
+      "sha256": "0afa71f3924488ecd49d88f27a9f27b154630677bc083573ad7964d04a501153"
+    },
+    {
+      "path": "work/mhw-curated-catalog-update/published.json",
+      "sha256": "314ad177d82d3612ef0c1e0f36bffceaa646de9499d5c3e3a981b2d86e9da3a9"
+    },
+    {
+      "path": "work/mhw-third-uv-catalog/published.json",
+      "sha256": "354b057ab002ede37ae2a414f875beb874beba8d807177428550da105634d264"
+    },
+    {
+      "path": "work/MHW-scene-remaining-published.json",
+      "sha256": "d41c17338cc6657fbc3e1184f8f39ba01c2bb1c4958ab2d61bf65518d71f6faf"
+    },
+    {
+      "path": "work/pak-actual/it8074-third-uv-textures/published.json",
+      "sha256": "f8757c93de139a251d9d8c85c60dcf596869cfa1dcfe9a266738121322a5b938"
+    },
+    {
+      "path": "work/editor-131716-map-reload-crash.log",
+      "sha256": "1cb47b853fd71c25c2a353d9c6318534a48f3ec87e1973e477e3620a7bce1f87"
+    }
+  ]
+}
