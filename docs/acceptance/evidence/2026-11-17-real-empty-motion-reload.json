@@ -1,0 +1,56 @@
+{
+  "scope": "Four real source-only empty MHW motion assets; not 153 real imports",
+  "source_pid": 106696,
+  "reload_pid": 124456,
+  "roles": [
+    {
+      "role": "zero_slots",
+      "asset": "/Game/RE2UE/ThreeGameAcceptance/EmptyMotionR8/zero_slots/ML_em0005_05.ML_em0005_05",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/motion/enemy/em0005/00/em0005_05/em0005_05.motlist.992",
+      "slotCount": 0,
+      "source_sha256": {
+        "F:/Reverse/REEngine/MHW/natives/stm/motion/enemy/em0005/00/em0005_05/em0005_05.motlist.992": "954014cb5bd5879078232a15deeef788b9926a0b404db901c99e8f3bd8ae7be0"
+      },
+      "library_json_sha256": "6c8af202a88a2e5d9826d80d39400a347b20f2f8e3145b8305d1a7f724ed8fbf",
+      "exact_json_equal": true,
+      "exact_mapping_equal": true
+    },
+    {
+      "role": "all_null",
+      "asset": "/Game/RE2UE/ThreeGameAcceptance/EmptyMotionR8/all_null/ML_em0001_00.ML_em0001_00",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/motion/enemy/em0001/00/em0001_00/em0001_00.motlist.992",
+      "slotCount": 76,
+      "source_sha256": {
+        "F:/Reverse/REEngine/MHW/natives/stm/motion/enemy/em0001/00/em0001_00/em0001_00.motlist.992": "5b27d6f961de5b90c0b806af359e6ea1700a51d333fe4925a4484b1e087f758a"
+      },
+      "library_json_sha256": "f4dfb446c7b78c8274fcc767cf234a956c2e6aa4916b39c251a9475f4cee4a27",
+      "exact_json_equal": true,
+      "exact_mapping_equal": true
+    },
+    {
+      "role": "language_zero_slots",
+      "asset": "/Game/RE2UE/ThreeGameAcceptance/EmptyMotionR8/language_zero_slots/ML_evc0006_50_pl_00_face_4.ML_evc0006_50_pl_00_face_4",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/gamedesign/event/evc/evc0006/evc0006_50/chara/pl_00/face_4/evc0006_50_pl_00_face_4.motlist.992.en",
+      "slotCount": 0,
+      "source_sha256": {
+        "F:/Reverse/REEngine/MHW/natives/stm/gamedesign/event/evc/evc0006/evc0006_50/chara/pl_00/face_4/evc0006_50_pl_00_face_4.motlist.992.en": "b12b6c835982fcd4dabd9125fd7648eb2144bbb65ec9a73262602f16aeb69bf0"
+      },
+      "library_json_sha256": "4c71bed9841de92278f0c042a004895835d55be2fd2cf031cbb14f1c833354a4",
+      "exact_json_equal": true,
+      "exact_mapping_equal": true
+    },
+    {
+      "role": "all_null_bank",
+      "asset": "/Game/RE2UE/ThreeGameAcceptance/EmptyMotionR8/all_null_bank/ML_wp00_04gimmick.ML_wp00_04gimmick",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/motion/player/weapongimmick/wp00_04/wp00_04gimmick.motbank.4",
+      "slotCount": 9,
+      "source_sha256": {
+        "F:/Reverse/REEngine/MHW/natives/stm/motion/player/weapongimmick/wp00_04/wp00_04gimmick.motbank.4": "8f0c935b519902a88ed515e9f6307de53050a8cec1551a2d12f6bf170b5ec316",
+        "F:/Reverse/REEngine/MHW/natives/stm/motion/player/weapongimmick/wp00_04/wpg00_04/wpg00_04.motlist.992": "0dae6f15b0cf7da068a2a975f8aed66ab053a10fb3a70996e968f92003960d4b"
+      },
+      "library_json_sha256": "89947ecf225c48a21a8b0b23dbe5c2d7300e44729b9ccbe7b65d96f1375c168d",
+      "exact_json_equal": true,
+      "exact_mapping_equal": true
+    }
+  ]
+}

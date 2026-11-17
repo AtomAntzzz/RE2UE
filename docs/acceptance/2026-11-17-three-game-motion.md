@@ -152,3 +152,9 @@ Build12 后 11:33:19 UTC 原生测试共 8 项通过：`EmptyCorpus`、`EmptySou
 本轮深化 B04/B07/B08，标准同步提升为 R8；主角动作语义、材质、原游戏运行规则和其它能力要求均保持原有边界。证据汇总见[空来源与路径标记证据](evidence/2026-11-17-motion-empty-and-marker.json)。新增代码复查未引入猜测路径备用查找、目标骨架补源或占位动画；来源边界校验、坏非空动作和全缺依赖拒绝均由针对测试覆盖。
 
 R8 的可复用知识已同步到仓库外本机 `onboard-re2ue-game/references/animation.md`：混合动作/null 源数据、语言变体 oracle 和有证据的资源标记查找。个人 skill 不包含在仓库提交中。
+
+### 四个真实空来源的服务实导与独立重载
+
+后续在 PID106696 通过正常任务服务分别导入真实零槽 MOTLIST、76 个 null 槽 MOTLIST、零槽 `.992.en` 语言变体和 9 个 null 槽 MOTBANK，不选目标 Skeleton，每项恰好生成一个 `REMotionLibrarySource`。保存前逐项核对源路径、完整 JSON、所有 null 槽身份、原始 ID 记录和持久化映射。
+
+从资源管理器启动的新 Editor PID124456 对四项全部重载通过：资产类、源路径、完整 JSON、导入备注及映射与保存快照一致。该验收新增的是 **4 份真实实导和重载**，不扩大为前述 153 份 Prepare 全部实导；14 个语言变体中没有非零 all-null 样本，语言代表只证明零槽情况。具体源哈希和资产见[真实空来源重载证据](evidence/2026-11-17-real-empty-motion-reload.json)。本次补齐 R8 既定验收，未新增交付能力，无需再次提升标准修订。
