@@ -30,35 +30,38 @@ namespace
 		FString Error;
 		FFsmSchema()
 		{
-			FString Text;
-			TSharedPtr<FJsonObject> Json;
-			const FString Path = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Config/RSZ/DD2Motfsm.json");
-			if (!FFileHelper::LoadFileToString(Text, *Path) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json))
+			for (const TCHAR* File : {TEXT("DD2Motfsm.json"), TEXT("PragmataMotfsm.json"), TEXT("MHWFsmv2.json"), TEXT("OnimushaWOTSFsmv2.json")})
 			{
-				Error = TEXT("Could not load bundled DD2 MOTFSM schema: ") + Path;
-				return;
-			}
-			for (const auto& Pair : Json->Values)
-			{
-				const auto Type = Pair.Value->AsObject();
-				for (const auto& Value : Type->GetArrayField(TEXT("fields")))
+				FString Text;
+				TSharedPtr<FJsonObject> Json;
+				const FString Path = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Config/RSZ") / File;
+				if (!FFileHelper::LoadFileToString(Text, *Path) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json))
 				{
-					const auto Field = Value->AsObject();
-					if (Field->GetStringField(TEXT("type")) == TEXT("Struct") && Field->GetStringField(TEXT("original_type")) != TEXT("System.ValueTuple`2<System.UInt32,System.String>"))
+					Error = TEXT("Could not load bundled MOTFSM schema: ") + Path;
+					return;
+				}
+				for (const auto& Pair : Json->Values)
+				{
+					const auto Type = Pair.Value->AsObject();
+					for (const auto& Value : Type->GetArrayField(TEXT("fields")))
 					{
-						Error = TEXT("Unsupported inline struct in bundled MOTFSM schema: ") + Type->GetStringField(TEXT("name"));
-						return;
+						const auto Field = Value->AsObject();
+						if (Field->GetStringField(TEXT("type")) == TEXT("Struct") && Field->GetStringField(TEXT("original_type")) != TEXT("System.ValueTuple`2<System.UInt32,System.String>"))
+						{
+							Error = TEXT("Unsupported inline struct in bundled MOTFSM schema: ") + Type->GetStringField(TEXT("name"));
+							return;
+						}
 					}
+					const FString Key(*Pair.Key);
+					FString TypeId, Variant;
+					if (!Key.Split(TEXT(":"), &TypeId, &Variant))
+					{
+						TypeId = Key;
+					}
+					const uint32 ID = uint32(FCString::Strtoui64(*TypeId, nullptr, 16));
+					const uint32 CRC = uint32(FCString::Strtoui64(*Type->GetStringField(TEXT("crc")), nullptr, 16));
+					Types.Add((uint64(ID) << 32) | CRC, Type);
 				}
-				const FString Key(*Pair.Key);
-				FString TypeId, Variant;
-				if (!Key.Split(TEXT(":"), &TypeId, &Variant))
-				{
-					TypeId = Key;
-				}
-				const uint32 ID = uint32(FCString::Strtoui64(*TypeId, nullptr, 16));
-				const uint32 CRC = uint32(FCString::Strtoui64(*Type->GetStringField(TEXT("crc")), nullptr, 16));
-				Types.Add((uint64(ID) << 32) | CRC, Type);
 			}
 		}
 	};
@@ -207,7 +210,7 @@ namespace
 			const uint64 InfoOffset = Get<uint64>(TEXT("instance offset")), DataOffset = Get<uint64>(TEXT("data offset")), UserOffset = Get<uint64>(TEXT("userdata offset"));
 			if (Magic != 0x5a5352 || Version != 16 || InfoOffset > Limit - Base || DataOffset > Limit - Base || UserOffset > Limit - Base || !InstanceCount)
 			{
-				R.Fail(TEXT("RSZ header"), Base, TEXT("invalid DD2 RSZ16 header"));
+				R.Fail(TEXT("RSZ header"), Base, TEXT("invalid RSZ16 header"));
 				return nullptr;
 			}
 			const TArray<uint32> Objects = Words(ObjectCount);
@@ -252,7 +255,7 @@ namespace
 				const auto* Found = Schema.Types.Find((uint64(Types[I].Key) << 32) | Types[I].Value);
 				if (!Found)
 				{
-					R.Fail(TEXT("RSZ schema"), Base + InfoOffset + I * 8, *FString::Printf(TEXT("unknown DD2 MOTFSM type/CRC %08x/%08x; layout cannot be skipped"), Types[I].Key, Types[I].Value));
+					R.Fail(TEXT("RSZ schema"), Base + InfoOffset + I * 8, *FString::Printf(TEXT("unknown MOTFSM type/CRC %08x/%08x; layout cannot be skipped"), Types[I].Key, Types[I].Value));
 					return nullptr;
 				}
 				const auto& Type = *Found;
@@ -431,7 +434,7 @@ namespace
 	};
 } // namespace
 
-bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionFsm& Out, FString& Error)
+static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 BehaviorVersion, FREMotionFsm& Out, FString& Error)
 {
 	Out = {};
 	FFsmReader C(Bytes, Source, Error);
@@ -442,24 +445,42 @@ bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 		Error = Schema.Error;
 		return false;
 	}
-	if (!R.Range(0, 80, 1, TEXT("MOTFSM45 header")) || R.Read<uint32>(0, TEXT("version")) != 45 || R.Read<uint32>(4, TEXT("magic")) != 0x3273666d)
+	const bool bMotionContainer = BehaviorVersion == 0;
+	uint64 Tree = 0, TreeSize = Bytes.Num(), Map = 0, Data = 0;
+	uint32 MapCount = 0, DataCount = 0;
+	if (bMotionContainer)
 	{
-		return R.Fail(TEXT("header"), 0, TEXT("expected DD2 MOTFSM2.45"));
+		if (!R.Range(0, 80, 1, TEXT("MOTFSM45 header")) || R.Read<uint32>(0, TEXT("version")) != 45 || R.Read<uint32>(4, TEXT("magic")) != 0x3273666d)
+		{
+			return R.Fail(TEXT("header"), 0, TEXT("expected MOTFSM2.45"));
+		}
+		Tree = R.Read<uint64>(16, TEXT("BHVT offset"));
+		Map = R.Read<uint64>(24, TEXT("transition map"));
+		Data = R.Read<uint64>(32, TEXT("transition data"));
+		const uint64 Info = R.Read<uint64>(48, TEXT("tree info"));
+		MapCount = R.Read<uint32>(56, TEXT("map count"));
+		DataCount = R.Read<uint32>(60, TEXT("transition count"));
+		if (!R.Range(Info, 1, 4, TEXT("tree size")) || !R.Range(Map, MapCount, 8, TEXT("transition map")) || !R.Range(Data, DataCount, 40, TEXT("transition data")))
+		{
+			return false;
+		}
+		TreeSize = R.Read<uint32>(Info, TEXT("tree size"));
+		if (Tree < 80)
+		{
+			return R.Fail(TEXT("BHVT"), Tree, TEXT("tree overlaps motion header"));
+		}
 	}
-	const uint64 Tree = R.Read<uint64>(16, TEXT("BHVT offset"));
-	const uint64 Map = R.Read<uint64>(24, TEXT("transition map")), Data = R.Read<uint64>(32, TEXT("transition data"));
-	const uint64 Info = R.Read<uint64>(48, TEXT("tree info"));
-	const uint32 MapCount = R.Read<uint32>(56, TEXT("map count")), DataCount = R.Read<uint32>(60, TEXT("transition count"));
-	if (!R.Range(Tree, 156, 1, TEXT("BHVT header")) || !R.Range(Info, 1, 4, TEXT("tree size")) || !R.Range(Map, MapCount, 8, TEXT("transition map")) ||
-	    !R.Range(Data, DataCount, 40, TEXT("transition data")))
+	else if (BehaviorVersion != 41 && BehaviorVersion != 42)
 	{
-		return false;
+		return R.Fail(TEXT("FSMV2 version"), 0, TEXT("expected explicit version 41 or 42"));
 	}
-	const uint64 TreeSize = R.Read<uint32>(Info, TEXT("tree size"));
-	if (Tree < 80 || R.Read<uint32>(Tree, TEXT("BHVT magic")) != 0x54564842 || !R.Range(Tree, TreeSize, 1, TEXT("BHVT data")) || TreeSize < 156)
+	const uint64 SectionTable = BehaviorVersion == 41 ? 8 : 12;
+	const uint64 TreeHeaderSize = SectionTable + 18 * 8;
+	if (!R.Range(Tree, TreeHeaderSize, 1, TEXT("BHVT header")) || R.Read<uint32>(Tree, TEXT("BHVT magic")) != 0x54564842 || !R.Range(Tree, TreeSize, 1, TEXT("BHVT data")) || TreeSize < TreeHeaderSize)
 	{
 		return R.Fail(TEXT("BHVT"), Tree, TEXT("invalid tree header"));
 	}
+
 	const TCHAR* Names[] = {TEXT("node"),
 	    TEXT("action"),
 	    TEXT("selector"),
@@ -482,15 +503,15 @@ bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 	auto Header = MakeShared<FJsonObject>();
 	for (int32 I = 0; I < 18; ++I)
 	{
-		const uint64 Relative = R.Read<uint64>(Tree + 12 + I * 8, TEXT("BHVT section offset"));
-		if (Relative < 156 || Relative >= TreeSize)
+		const uint64 Relative = R.Read<uint64>(Tree + SectionTable + I * 8, TEXT("BHVT section offset"));
+		if (Relative < TreeHeaderSize || Relative >= TreeSize)
 		{
-			return R.Fail(TEXT("BHVT section"), Tree + 12 + I * 8, TEXT("section outside tree"));
+			return R.Fail(TEXT("BHVT section"), Tree + SectionTable + I * 8, TEXT("section outside tree"));
 		}
 		Offsets[I] = Tree + Relative;
 		Header->SetNumberField(Names[I], double(Relative));
 	}
-	C.Parsed.Version = 45;
+	C.Parsed.Version = bMotionContainer ? 45 : BehaviorVersion;
 	C.P = Offsets[0];
 	C.End = Offsets[1];
 	const uint32 NodeCount = C.Get<uint32>(TEXT("node count"));
@@ -577,10 +598,17 @@ bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 		return false;
 	}
 	auto Metadata = MakeShared<FJsonObject>();
-	Metadata->SetNumberField(TEXT("version"), 45);
+	Metadata->SetNumberField(TEXT("version"), C.Parsed.Version);
+	Metadata->SetStringField(TEXT("format"), bMotionContainer ? TEXT("motfsm2") : TEXT("fsmv2"));
 	Metadata->SetObjectField(TEXT("bhvtHeader"), Header);
-	Metadata->SetNumberField(TEXT("bhvtExtra08"), R.Read<uint32>(Tree + 8, TEXT("BHVT extra word")));
-	Metadata->SetNumberField(TEXT("headerExtra44"), R.Read<uint32>(68, TEXT("header extra word")));
+	if (SectionTable == 12)
+	{
+		Metadata->SetNumberField(TEXT("bhvtExtra08"), R.Read<uint32>(Tree + 8, TEXT("BHVT extra word")));
+	}
+	if (bMotionContainer)
+	{
+		Metadata->SetNumberField(TEXT("headerExtra44"), R.Read<uint32>(68, TEXT("header extra word")));
+	}
 	Metadata->SetArrayField(TEXT("actionObjectTable"), Numbers(ActionObjects));
 	Metadata->SetArrayField(TEXT("staticActionObjectTable"), Numbers(StaticActionObjects));
 	auto Sections = MakeShared<FJsonObject>();
@@ -635,7 +663,7 @@ bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 		if (I == 15)
 		{
 			TSharedPtr<FJsonObject> Variables;
-			if (!ReadMotionUserVariables(Bytes.Slice(int32(Tree), int32(Limit - Tree)), Source, Variables, Error, Offsets[I] - Tree))
+			if (!RE2UE::ReadMotionUserVariables(Bytes.Slice(int32(Tree), int32(Limit - Tree)), Source, Variables, Error, Offsets[I] - Tree))
 			{
 				return false;
 			}
@@ -710,7 +738,7 @@ bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 			{
 				const uint64 VariableEnd = Entry + 1 < VariableOffsets.Num() ? VariableOffsets[Entry + 1] : Limit - Tree;
 				TSharedPtr<FJsonObject> Variables;
-				if (!ReadMotionUserVariables(Bytes.Slice(int32(Tree), int32(VariableEnd)), Source, Variables, Error, VariableOffsets[Entry]))
+				if (!RE2UE::ReadMotionUserVariables(Bytes.Slice(int32(Tree), int32(VariableEnd)), Source, Variables, Error, VariableOffsets[Entry]))
 				{
 					return false;
 				}
@@ -811,7 +839,10 @@ bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 	}
 	Metadata->SetArrayField(TEXT("transitionMap"), Maps);
 	Metadata->SetArrayField(TEXT("transitionDataWords"), TransitionData);
-	Metadata->SetNumberField(TEXT("startTransitionDataIndex"), R.Read<uint32>(64, TEXT("start transition index")));
+	if (bMotionContainer)
+	{
+		Metadata->SetNumberField(TEXT("startTransitionDataIndex"), R.Read<uint32>(64, TEXT("start transition index")));
+	}
 	struct FActionReference
 	{
 		FString Section;
@@ -828,7 +859,9 @@ bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 			const int32 InstanceIndex = int32(Objects[I]->AsNumber());
 			const auto Fields = Instances[InstanceIndex]->AsObject()->GetObjectField(TEXT("fields"));
 			double ID;
-			if (!Fields->TryGetNumberField(TEXT("ID"), ID))
+			// Historical Wilds dumps name the same serialized base-action field v1_ID.
+			// Keep the original schema field name in JSON; only resolve its graph identity here.
+			if (!Fields->TryGetNumberField(TEXT("ID"), ID) && !(BehaviorVersion == 41 && Fields->TryGetNumberField(TEXT("v1_ID"), ID)))
 			{
 				return R.Fail(TEXT("action ID"), Offsets[1], TEXT("action object has no serialized ID"));
 			}
@@ -922,7 +955,7 @@ bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 				if (!bEntry)
 				{
 					const uint32 MapID = uint32(State->GetNumberField(TEXT("mapId")));
-					if (MapID != 0 && !MapIndexes.Contains(MapID))
+					if (bMotionContainer && MapID != 0 && !MapIndexes.Contains(MapID))
 					{
 						return R.Fail(TEXT("state transition map"), Offsets[0], TEXT("unknown transition map ID"));
 					}
@@ -934,7 +967,8 @@ bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 			const auto& State = StateValue->AsArray();
 			const uint64 Target = uint64(uint32(State[0]->AsNumber())) | (uint64(uint32(State[3]->AsNumber())) << 32);
 			const uint32 MapID = uint32(State[2]->AsNumber());
-			if (!NodeIndexes.Contains(Target) || (MapID != 0 && !MapIndexes.Contains(MapID)) || !CheckReference(uint32(State[1]->AsNumber()), TEXT("conditions"), TEXT("staticConditions")))
+			if (!NodeIndexes.Contains(Target) || (bMotionContainer && MapID != 0 && !MapIndexes.Contains(MapID)) ||
+			    !CheckReference(uint32(State[1]->AsNumber()), TEXT("conditions"), TEXT("staticConditions")))
 			{
 				return R.Fail(TEXT("all-state transition"), Offsets[0], TEXT("invalid node, map or condition reference"));
 			}
@@ -977,4 +1011,14 @@ bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 	}
 	Out = MoveTemp(C.Parsed);
 	return true;
+}
+
+bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionFsm& Out, FString& Error)
+{
+	return ReadFsm(Bytes, Source, 0, Out, Error);
+}
+
+bool RE2UE::ReadFsmv2(TConstArrayView<uint8> Bytes, const FString& Source, uint32 Version, FREMotionFsm& Out, FString& Error)
+{
+	return ReadFsm(Bytes, Source, Version, Out, Error);
 }

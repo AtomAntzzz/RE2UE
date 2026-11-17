@@ -2,7 +2,8 @@
 #include "REBinaryReader.h"
 #include "Dom/JsonObject.h"
 
-// DD2 MTRE22 layout independently checked against all 272 distinct source trees.
+// MTRE21/22/28 share the header, 48-byte node and 40-byte link layout.
+// Target byte evidence is recorded in the three-game motion acceptance report.
 // Layout reference: MIT REE-Lib, MotTreeFile.cs (shadowcookie). No runtime evaluator.
 bool RE2UE::ReadMotionTree(TConstArrayView<uint8> Bytes, const FString& Source, TSharedPtr<FJsonObject>& Out, FString& Error)
 {
@@ -11,9 +12,10 @@ bool RE2UE::ReadMotionTree(TConstArrayView<uint8> Bytes, const FString& Source, 
 	{
 		return false;
 	}
-	if (R.Read<uint32>(0, TEXT("version")) != 22 || R.Read<uint32>(4, TEXT("magic")) != 0x6572746d)
+	const uint32 Version = R.Read<uint32>(0, TEXT("version"));
+	if ((Version != 21 && Version != 22 && Version != 28) || R.Read<uint32>(4, TEXT("magic")) != 0x6572746d)
 	{
-		return R.Fail(TEXT("MTRE header"), 0, TEXT("expected DD2 MTRE 22"));
+		return R.Fail(TEXT("MTRE header"), 0, TEXT("expected MTRE 21, 22 or 28"));
 	}
 	const uint64 NodesAt = R.Read<uint64>(32, TEXT("nodes"));
 	const uint64 LinksAt = R.Read<uint64>(40, TEXT("links"));
@@ -27,7 +29,7 @@ bool RE2UE::ReadMotionTree(TConstArrayView<uint8> Bytes, const FString& Source, 
 		return false;
 	}
 	auto Root = MakeShared<FJsonObject>();
-	Root->SetNumberField(TEXT("version"), 22);
+	Root->SetNumberField(TEXT("version"), Version);
 	Root->SetStringField(TEXT("name"), R.String(NameAt, true, TEXT("tree name")));
 	Root->SetBoolField(TEXT("evaluated"), false);
 	Root->SetStringField(TEXT("reserved"), FString::Printf(TEXT("%016llx"), R.Read<uint64>(8, TEXT("reserved"))));

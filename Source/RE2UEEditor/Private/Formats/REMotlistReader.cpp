@@ -1,10 +1,26 @@
 #include "REMotlistReader.h"
 #include "REBinaryReader.h"
 #include "REMotionTreeReader.h"
+#include "REPakReader.h"
 #include "Dom/JsonObject.h"
+#include "Misc/Crc.h"
 
 namespace
 {
+	// Source bone names are case sensitive. Onimusha contains distinct sodeD_CH/soded_ch
+	// joints; preserve both here and let the target Skeleton check report UE name collisions.
+	struct FSourceBoneNameKeyFuncs : TDefaultMapHashableKeyFuncs<FString, int32, false>
+	{
+		static bool Matches(KeyInitType A, KeyInitType B)
+		{
+			return A.Equals(B, ESearchCase::CaseSensitive);
+		}
+		static uint32 GetKeyHash(KeyInitType Key)
+		{
+			return FCrc::StrCrc32(*Key);
+		}
+	};
+
 	bool Finite(const FVector3f& V)
 	{
 		return FMath::IsFinite(V.X) && FMath::IsFinite(V.Y) && FMath::IsFinite(V.Z);
@@ -21,7 +37,7 @@ namespace
 		return Value;
 	}
 
-	// Formats are selected from observed DD2 1057 / MOT 993 descriptors, independently
+	// Formats are selected from observed MOT932/973/993 descriptors, independently
 	// decoded from their byte layout. Unsupported formats reject their action.
 	bool ReadChannel(FREBinaryReader& R, uint32 Descriptor, int32 Kind, float EndFrame, FREMotionTrack& Track)
 	{
@@ -41,7 +57,8 @@ namespace
 		{
 			return R.Fail(TEXT("track flags"), Descriptor, *FString::Printf(TEXT("unsupported flags 0x%x"), Flags));
 		}
-		if (!Count || Count > double(EndFrame) + 2 || (!Times && Count != 1))
+		// Quantization can produce repeated frame indices (Onimusha: 4543 keys over 3769 frames).
+		if (!Count || (!Times && Count != 1))
 		{
 			return R.Fail(TEXT("key count"), Descriptor, TEXT("invalid count or missing time indices"));
 		}
@@ -162,6 +179,7 @@ namespace
 				Width = 6;
 				Coefficients = 5;
 				break;
+			case 0x76000:
 			case 0x77000:
 				Width = 7;
 				Coefficients = 5;
@@ -235,9 +253,9 @@ namespace
 		for (uint32 I = 0; I < Count; ++I)
 		{
 			const uint32 Frame = Times ? uint32(Packed(R, uint64(Times) + uint64(I) * TimeWidth, TimeWidth, false)) : 0;
-			if (Frame < Previous || Frame > FMath::CeilToDouble(EndFrame))
+			if (Frame < Previous || Frame > FMath::CeilToDouble(EndFrame) + 1)
 			{
-				return R.Fail(TEXT("key time"), Times, TEXT("descending or beyond end frame"));
+				return R.Fail(TEXT("key time"), Times, TEXT("descending or beyond final interpolation key"));
 			}
 			Previous = Frame;
 			const uint64 At = uint64(Values) + uint64(I) * Width;
@@ -286,7 +304,7 @@ namespace
 					const uint64 Mask = (uint64(1) << Bits) - 1;
 					const float A = U[0] * (double(Raw & Mask) / double(Mask));
 					const float B = U[1] * (double((Raw >> Bits) & Mask) / double(Mask));
-					if (Codec == 0x35000 || Codec == 0x56000 || Codec == 0x66000 || Codec == 0x27000 || Codec == 0x47000)
+					if (Codec == 0x35000 || Codec == 0x56000 || Codec == 0x66000 || Codec == 0x76000 || Codec == 0x27000 || Codec == 0x47000)
 					{
 						V = FVector3f(U[2], A + U[3], B + U[4]);
 					}
@@ -367,7 +385,7 @@ namespace
 			return R.Fail(TEXT("bone table"), Descriptor, TEXT("invalid count"));
 		}
 		TMap<uint32, int32> Hashes;
-		TMap<FString, int32> Names;
+		TMap<FString, int32, FDefaultSetAllocator, FSourceBoneNameKeyFuncs> Names;
 		TArray<int32> SourceToCanonical;
 		for (uint64 I = 0; I < Count; ++I)
 		{
@@ -443,8 +461,7 @@ namespace
 		{
 			return false;
 		}
-		if ((!BoneCount && GroupCount) || !FMath::IsFinite(Clip.EndFrame) || Clip.EndFrame < 0 || double(Clip.EndFrame) > double(MAX_int32) - 1 || Clip.FrameRate <= 0 ||
-		    (!GroupCount && Clip.EndFrame != 0))
+		if ((!BoneCount && GroupCount) || !FMath::IsFinite(Clip.EndFrame) || Clip.EndFrame < 0 || double(Clip.EndFrame) > double(MAX_int32) - 1 || Clip.FrameRate <= 0)
 		{
 			return R.Fail(TEXT("MOT header"), 0x60, TEXT("invalid bone count or timing"));
 		}
@@ -545,6 +562,28 @@ namespace
 	}
 } // namespace
 
+bool RE2UE::ReadMot(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionClip& Out, FString& Error)
+{
+	FREBinaryReader R(Bytes, Source, Error);
+	if (!R.Range(0, 8, 1, TEXT("MOT header")))
+	{
+		return false;
+	}
+	const uint32 Version = R.Read<uint32>(0, TEXT("version"));
+	if ((Version != 932 && Version != 973 && Version != 993) || R.Read<uint32>(4, TEXT("magic")) != 0x20746f6d)
+	{
+		return R.Fail(TEXT("MOT header"), 0, TEXT("expected MOT 932, 973 or 993"));
+	}
+	FREMotionClip Clip;
+	Clip.MotlistSource = Source;
+	if (!ReadClip(Bytes, Source, {}, Clip, Error))
+	{
+		return false;
+	}
+	Out = MoveTemp(Clip);
+	return true;
+}
+
 bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionList& Out, FString& Error)
 {
 	FREBinaryReader R(Bytes, Source, Error);
@@ -552,13 +591,15 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 	{
 		return false;
 	}
-	if (R.Read<uint32>(0, TEXT("version")) != 1057 || R.Read<uint32>(4, TEXT("magic")) != 0x74736c6d)
+	const uint32 Version = R.Read<uint32>(0, TEXT("version"));
+	const uint32 MotVersion = Version == 992 ? 932 : Version == 1036 ? 973 : 993;
+	if ((Version != 992 && Version != 1036 && Version != 1057) || R.Read<uint32>(4, TEXT("magic")) != 0x74736c6d)
 	{
-		return R.Fail(TEXT("MOTLIST header"), 0, TEXT("expected DD2 MOTLIST 1057"));
+		return R.Fail(TEXT("MOTLIST header"), 0, TEXT("expected MOTLIST 992, 1036 or 1057"));
 	}
 	const uint64 Pointers = R.Read<uint64>(0x10, TEXT("pointer table"));
 	const uint64 Ids = R.Read<uint64>(0x18, TEXT("motion id table"));
-	const uint32 Count = R.Read<uint32>(0x38, TEXT("slot count"));
+	const uint32 Count = R.Read<uint32>(Version == 992 ? 0x30 : 0x38, TEXT("slot count"));
 	if (!R.Range(Pointers, Count, 8, TEXT("pointer table")) || !R.Range(Ids, Count, 72, TEXT("motion id table")))
 	{
 		return false;
@@ -590,7 +631,7 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 		Actions.Add(Starts[I], Action);
 		FString BoneError;
 		FREBinaryReader A(Action, Source, BoneError);
-		if (Action.Num() < 8 || A.Read<uint32>(0, TEXT("version")) != 993 || A.Read<uint32>(4, TEXT("magic")) != 0x20746f6d)
+		if (Action.Num() < 8 || A.Read<uint32>(0, TEXT("version")) != MotVersion || A.Read<uint32>(4, TEXT("magic")) != 0x20746f6d)
 		{
 			continue;
 		}
@@ -624,7 +665,27 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 			if (!A.Range(0, 8, 1, TEXT("action header")))
 			{
 			}
-			else if (A.Read<uint32>(0, TEXT("version")) == 22 && A.Read<uint32>(4, TEXT("magic")) == 0x6572746d)
+			else if (R.Read<uint16>(Ids + uint64(I) * 72 + 20, TEXT("slot flags")) & 0x800)
+			{
+				FREMotionExternalAction External;
+				External.MotlistSource = Source;
+				External.SlotIndex = I;
+				External.MotionId = Clip.MotionId;
+				External.SlotFlags = R.Read<uint16>(Ids + uint64(I) * 72 + 20, TEXT("slot flags"));
+				External.ReferenceType = A.Read<uint32>(0, TEXT("reference type"));
+				const FString Path = A.String(4, true, TEXT("external MOT path"));
+				if (A.Ok() && External.ReferenceType == 1 && FREPakArchive::ValidateResourcePath(Path, External.ResourcePath, ClipError))
+				{
+					External.ResourcePath.ToLowerInline();
+					List.ExternalActions.Add(MoveTemp(External));
+				}
+				else if (ClipError.IsEmpty())
+				{
+					ClipError = Context + TEXT(": unsupported external action reference");
+				}
+			}
+			else if ((A.Read<uint32>(0, TEXT("version")) == 21 || A.Read<uint32>(0, TEXT("version")) == 22 || A.Read<uint32>(0, TEXT("version")) == 28) &&
+			         A.Read<uint32>(4, TEXT("magic")) == 0x6572746d)
 			{
 				TSharedPtr<FJsonObject> Tree;
 				if (ReadMotionTree(*Action, Context, Tree, ClipError))
@@ -635,9 +696,13 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 					List.Trees.Add(MoveTemp(Tree));
 				}
 			}
-			else if (A.Read<uint32>(0, TEXT("version")) != 993 || A.Read<uint32>(4, TEXT("magic")) != 0x20746f6d)
+			else if (A.Read<uint32>(0, TEXT("version")) != MotVersion || A.Read<uint32>(4, TEXT("magic")) != 0x20746f6d)
 			{
-				ClipError = Context + TEXT(": unsupported action (MOT 993 or MTRE 22 required)");
+				ClipError = FString::Printf(TEXT("%s: unsupported action version %u magic %08x (MOT %u or MTRE 21/22/28 required)"),
+				    *Context,
+				    A.Read<uint32>(0, TEXT("version")),
+				    A.Read<uint32>(4, TEXT("magic")),
+				    MotVersion);
 			}
 			else if (ReadClip(*Action, Context, Skeletons, Clip, ClipError))
 			{

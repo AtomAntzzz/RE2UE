@@ -1,5 +1,7 @@
 #include "Import/REAssetBuilder.h"
 #include "REMotionFsmSource.h"
+#include "REMotionLibrarySource.h"
+#include "Misc/SecureHash.h"
 #include "Animation/AnimBlueprint.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimSequence.h"
@@ -18,6 +20,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/FileManager.h"
+#include "HAL/PlatformMisc.h"
 #include "Interfaces/IPluginManager.h"
 #include "Kismet2/BlueprintEditorUtils.h"
 #include "Misc/AutomationTest.h"
@@ -40,9 +43,22 @@ namespace
 
 	bool LoadFsmManifest(FAutomationTestBase& Test, TSharedPtr<FJsonObject>& Manifest)
 	{
+		FString Path = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_LOCOMOTION_MANIFEST"));
+		if (Path.IsEmpty())
+		{
+			Path = FsmAcceptanceDirectory() / TEXT("real-import-manifest.json");
+		}
 		FString Json;
-		return Test.TestTrue(TEXT("Read real locomotion import manifest"), FFileHelper::LoadFileToString(Json, *(FsmAcceptanceDirectory() / TEXT("real-import-manifest.json")))) &&
+		return Test.TestTrue(TEXT("Read real locomotion import manifest"), FFileHelper::LoadFileToString(Json, *Path)) &&
 		       Test.TestTrue(TEXT("Parse real locomotion import manifest"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Manifest));
+	}
+
+	FString SourceJsonHash(const FString& Json)
+	{
+		FTCHARToUTF8 Utf8(*Json);
+		FSHAHash Hash;
+		FSHA1::HashBuffer(Utf8.Get(), Utf8.Length(), Hash.Hash);
+		return Hash.ToString();
 	}
 
 	bool CheckSavedLocomotion(FAutomationTestBase& Test, const TSharedPtr<FJsonObject>& Manifest)
@@ -50,8 +66,8 @@ namespace
 		auto* Mesh = LoadObject<USkeletalMesh>(nullptr, *Manifest->GetStringField(TEXT("mesh")));
 		auto* Animation = LoadObject<UAnimBlueprint>(nullptr, *Manifest->GetStringField(TEXT("animation_blueprint")));
 		auto* Character = LoadObject<UBlueprint>(nullptr, *Manifest->GetStringField(TEXT("character_blueprint")));
-		auto* Source = LoadObject<UREMotionFsmSource>(nullptr, *Manifest->GetStringField(TEXT("source_asset")));
-		if (!Test.TestNotNull(TEXT("Load actual ch00 body"), Mesh) || !Test.TestNotNull(TEXT("Load generated ABP"), Animation) || !Test.TestNotNull(TEXT("Load generated character BP"), Character) ||
+		auto* Source = LoadObject<UDataAsset>(nullptr, *Manifest->GetStringField(TEXT("source_asset")));
+		if (!Test.TestNotNull(TEXT("Load saved player mesh"), Mesh) || !Test.TestNotNull(TEXT("Load generated ABP"), Animation) || !Test.TestNotNull(TEXT("Load generated character BP"), Character) ||
 		    !Test.TestNotNull(TEXT("Load source graph data"), Source))
 		{
 			return false;
@@ -116,10 +132,30 @@ namespace
 			}
 		}
 		TSharedPtr<FJsonObject> GraphJson;
-		Test.TestTrue(TEXT("Source metadata survives as valid JSON"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Source->GraphJson), GraphJson));
-		if (GraphJson)
+		if (auto* Bank = Cast<UREMotionLibrarySource>(Source))
 		{
-			Test.TestTrue(TEXT("Upper-body source graph is retained"), GraphJson->HasTypedField<EJson::Object>(TEXT("upperBody")));
+			Test.TestEqual(TEXT("Complete saved source bank JSON survives reload"), SourceJsonHash(Bank->LibraryJson), Manifest->GetStringField(TEXT("source_json_sha1")));
+			if (!Test.TestTrue(TEXT("Source bank metadata is valid JSON"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Bank->LibraryJson), GraphJson)))
+			{
+				return false;
+			}
+			Test.TestEqual(
+			    TEXT("Source profile roles survive reload"), GraphJson->GetObjectField(TEXT("playerProfileRoles"))->Values.Num(), int32(Manifest->GetNumberField(TEXT("expected_profile_roles"))));
+			Test.TestEqual(
+			    TEXT("Source profile clip identities survive reload"), GraphJson->GetArrayField(TEXT("playerProfileClips")).Num(), int32(Manifest->GetNumberField(TEXT("expected_animations"))));
+		}
+		else
+		{
+			auto* Fsm = Cast<UREMotionFsmSource>(Source);
+			if (!Test.TestNotNull(TEXT("Expected source graph data class"), Fsm))
+			{
+				return false;
+			}
+			Test.TestTrue(TEXT("Source metadata survives as valid JSON"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Fsm->GraphJson), GraphJson));
+			if (GraphJson)
+			{
+				Test.TestTrue(TEXT("Upper-body source graph is retained"), GraphJson->HasTypedField<EJson::Object>(TEXT("upperBody")));
+			}
 		}
 		for (const auto& Value : Manifest->GetArrayField(TEXT("animations")))
 		{
@@ -335,6 +371,66 @@ bool FREMotfsmRealImportTest::RunTest(const FString&)
 	TestTrue(TEXT("Save fresh-process artifact manifest"), FFileHelper::SaveStringToFile(Json, *(FsmAcceptanceDirectory() / TEXT("real-import-manifest.json"))));
 	AddInfo(TEXT("Actual ch00 profile assets: ") + Request.FlatTarget);
 	return CheckSavedLocomotion(*this, Manifest);
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREPlayerLocomotionSnapshotTest, "RE2UE.PlayerLocomotionSnapshot.Real", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREPlayerLocomotionSnapshotTest::RunTest(const FString&)
+{
+	const FString Path = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_LOCOMOTION_MANIFEST"));
+	if (!TestFalse(TEXT("Explicit player artifact manifest configured"), Path.IsEmpty()))
+	{
+		return false;
+	}
+	TSharedPtr<FJsonObject> Manifest;
+	if (!LoadFsmManifest(*this, Manifest))
+	{
+		return false;
+	}
+	TArray<TSharedPtr<FJsonValue>> Animations;
+	for (const auto& Value : Manifest->GetArrayField(TEXT("assets")))
+	{
+		const FString Package = Value->AsString();
+		if (!TestTrue(TEXT("Imported player package exists on disk"), FPackageName::DoesPackageExist(Package)))
+		{
+			return false;
+		}
+		UObject* Asset = RE2UE::ExistingAsset(Package);
+		if (!TestNotNull(TEXT("Imported player package loads"), Asset))
+		{
+			return false;
+		}
+		if (auto* Sequence = Cast<UAnimSequence>(Asset))
+		{
+			Sequence->WaitOnExistingCompression();
+			auto Row = MakeShared<FJsonObject>();
+			Row->SetStringField(TEXT("path"), Sequence->GetPathName());
+			Row->SetNumberField(TEXT("keys"), Sequence->GetDataModel()->GetNumberOfKeys());
+			Row->SetNumberField(TEXT("tracks"), Sequence->GetDataModel()->GetNumBoneTracks());
+			Animations.Add(MakeShared<FJsonValueObject>(Row));
+		}
+		else if (auto* Bank = Cast<UREMotionLibrarySource>(Asset))
+		{
+			Manifest->SetStringField(TEXT("source_asset"), Bank->GetPathName());
+			Manifest->SetStringField(TEXT("source_json_sha1"), SourceJsonHash(Bank->LibraryJson));
+		}
+		else
+		{
+			const TCHAR* Key = Asset->IsA<UAnimBlueprint>()          ? TEXT("animation_blueprint")
+			                   : Asset->IsA<UBlueprint>()            ? TEXT("character_blueprint")
+			                   : Asset->GetName() == TEXT("BS_Move") ? TEXT("normal_blend")
+			                                                         : TEXT("weapon_blend");
+			Manifest->SetStringField(Key, Asset->GetPathName());
+		}
+	}
+	TestEqual(TEXT("All expected player source animations were imported"), Animations.Num(), int32(Manifest->GetNumberField(TEXT("expected_animations"))));
+	Manifest->SetArrayField(TEXT("animations"), Animations);
+	if (!CheckSavedLocomotion(*this, Manifest) || HasAnyErrors())
+	{
+		return false;
+	}
+	FString Json;
+	FJsonSerializer::Serialize(Manifest, TJsonWriterFactory<>::Create(&Json));
+	return TestTrue(TEXT("Save artifact baseline for independent fresh-process reload"), FFileHelper::SaveStringToFile(Json, *Path));
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREMotfsmReloadTest, "RE2UE.MotionFSMReload.Real", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)

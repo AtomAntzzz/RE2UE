@@ -1,0 +1,3352 @@
+{
+  "f9f6d4d6:3c202d60": {
+    "crc": "3c202d60",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Motion",
+        "native": true,
+        "original_type": "via.motion.MotionBaseResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BankID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Speed",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "WrapMode",
+        "native": true,
+        "original_type": "via.motion.WrapMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Mirror",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "FrameControl",
+        "native": true,
+        "original_type": "via.motion.Fsm2ActionPlayMotion.FrameControl",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "StopAtEnd",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "NotResetWhenSameID",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "PrevMotRefClear",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "via.motion.Fsm2ActionPlayMotion",
+    "parent": "via.behaviortree.Action"
+  },
+  "94283ded:869da9ae": {
+    "crc": "869da9ae",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "LateSelect",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Illegal",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "via.behaviortree.SelectorFSM",
+    "parent": "via.behaviortree.Selector"
+  },
+  "eae5c615:f09eb737": {
+    "crc": "f09eb737",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "Expression",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      }
+    ],
+    "name": "via.behaviortree.ConditionUserVariable",
+    "parent": "via.behaviortree.Condition"
+  },
+  "c1d5c6db:b7f977cd": {
+    "crc": "b7f977cd",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "via.behaviortree.nodework.ConditionUnderLayerEnd",
+    "parent": "via.behaviortree.Condition"
+  },
+  "157c4edd:2919b437": {
+    "crc": "2919b437",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "via.motion.Fsm2ConditionMotionEnd",
+    "parent": "via.behaviortree.Condition"
+  },
+  "0afdbebc:37b762eb": {
+    "crc": "37b762eb",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_IsOverrideActionName",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_OverrideActionName",
+        "native": false,
+        "original_type": "System.String",
+        "size": 4,
+        "type": "String"
+      }
+    ],
+    "name": "app.MotionFsmAction_CharacterActionState",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "f8502e4f:80aa1963": {
+    "crc": "80aa1963",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      }
+    ],
+    "name": "app.MotionFsmAction_PlayerEventAction",
+    "parent": "app.MotionFsmAction_EventAction"
+  },
+  "c3d77f4b:b73e1b41": {
+    "crc": "b73e1b41",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "Functions",
+        "native": false,
+        "original_type": "app.MotionFsmAction_ChangeAnimation.DataSet",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": true,
+        "name": "Groups",
+        "native": false,
+        "original_type": "app.MotionFsmAction_ChangeAnimation.GroupSet",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "app.MotionFsmAction_ChangeAnimation",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "b4df3263:6bfbeac7": {
+    "crc": "6bfbeac7",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Rate",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Time",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      }
+    ],
+    "name": "app.DampingParam",
+    "parent": "app.AppObjectBase"
+  },
+  "3f911a98:fca2ede1": {
+    "crc": "fca2ede1",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Rotate",
+        "native": false,
+        "original_type": "app.DampingParam",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_PositionX",
+        "native": false,
+        "original_type": "app.DampingParam",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_PositionY",
+        "native": false,
+        "original_type": "app.DampingParam",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_PositionZ",
+        "native": false,
+        "original_type": "app.DampingParam",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "app.ClingPoseDampingParam",
+    "parent": "System.Object"
+  },
+  "5bd782c5:1d5c60c4": {
+    "crc": "1d5c60c4",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT_RotateXLimit__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "STRUCT_RotateXLimit__Value",
+        "native": false,
+        "original_type": "via.Range",
+        "size": 8,
+        "type": "Range"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT_RotateYLimit__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "STRUCT_RotateYLimit__Value",
+        "native": false,
+        "original_type": "via.Range",
+        "size": 8,
+        "type": "Range"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT_RotateZLimit__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "STRUCT_RotateZLimit__Value",
+        "native": false,
+        "original_type": "via.Range",
+        "size": 8,
+        "type": "Range"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT_PositionXLimit__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "STRUCT_PositionXLimit__Value",
+        "native": false,
+        "original_type": "via.Range",
+        "size": 8,
+        "type": "Range"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT_PositionYLimit__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "STRUCT_PositionYLimit__Value",
+        "native": false,
+        "original_type": "via.Range",
+        "size": 8,
+        "type": "Range"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT_PositionZLimit__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "STRUCT_PositionZLimit__Value",
+        "native": false,
+        "original_type": "via.Range",
+        "size": 8,
+        "type": "Range"
+      }
+    ],
+    "name": "app.ClingPoseDampingLimitParam",
+    "parent": "System.Object"
+  },
+  "ff9715ae:b23a635e": {
+    "crc": "b23a635e",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_EnableClingPoseDamping",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_OrverRideClingPoseDamping",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_OrverRideClingPoseDampingLimit",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_DampingParam",
+        "native": false,
+        "original_type": "app.ClingPoseDampingParam",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_DampingLimitParam",
+        "native": false,
+        "original_type": "app.ClingPoseDampingLimitParam",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "app.MotionFsmAction_ClingPoseDampingPartner",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "7aeaf818:e18dd9ae": {
+    "crc": "e18dd9ae",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 16,
+        "array": false,
+        "name": "_LocalOffsetPosition",
+        "native": false,
+        "original_type": "via.vec3",
+        "size": 16,
+        "type": "Vec3"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Height",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Radius",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      }
+    ],
+    "name": "app.MotionFsmAction_CharacterController_SetupParameter",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "091f1e41:12968ae6": {
+    "crc": "12968ae6",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Type",
+        "native": false,
+        "original_type": "app.MotionFsmAction_OrientRotation.DirectionType",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Param",
+        "native": false,
+        "original_type": "app.DampingParam",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_RotationJointHash",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_OnlyTracks",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.MotionFsmAction_OrientRotation",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "3383c9d2:2a8f8b6d": {
+    "crc": "2a8f8b6d",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_BankId",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_MotionId",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_PlaySpeed",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_IsSkipIfSameAnimation",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_IsSkipIfSameAnimationSyncAnimationController",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.MotionFsmAction_RequestChangeMotion",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "1ca1fee9:71ebd3e6": {
+    "crc": "71ebd3e6",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_StateName",
+        "native": false,
+        "original_type": "System.String",
+        "size": 4,
+        "type": "String"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_ManualStateName",
+        "native": false,
+        "original_type": "System.String",
+        "size": 4,
+        "type": "String"
+      }
+    ],
+    "name": "app.MotionFsmAction_CharacterActionSubState",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "0b9d8dc7:91ba6ba3": {
+    "crc": "91ba6ba3",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_AutoTriggerType",
+        "native": false,
+        "original_type": "app.MotionFsmAction_SoundPreventAutoTrigger.AutoTriggerType",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_PreventStartToEnd",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_PreventTimeMs",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      }
+    ],
+    "name": "app.MotionFsmAction_SoundPreventAutoTrigger",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "aa3f60e5:c464b9ff": {
+    "crc": "c464b9ff",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      }
+    ],
+    "name": "app.MotionFsmAction_PlayerRequestSyncUpperBody",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "b1c729e7:53fe21fe": {
+    "crc": "53fe21fe",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "FunctionName",
+        "native": false,
+        "original_type": "System.String",
+        "size": 4,
+        "type": "String"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ParamName",
+        "native": false,
+        "original_type": "System.String",
+        "size": 4,
+        "type": "String"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "EnableType",
+        "native": false,
+        "original_type": "app.animation.EnableType",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Hash",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      }
+    ],
+    "name": "app.MotionFsmAction_ChangeAnimation.DataSet",
+    "parent": "app.AppObjectBase"
+  },
+  "f06c00b8:6d03d519": {
+    "crc": "6d03d519",
+    "fields": [
+      {
+        "align": 4,
+        "array": true,
+        "name": "Functions",
+        "native": false,
+        "original_type": "app.MotionFsmAction_ChangeAnimation.DataSet",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "TargetBankType",
+        "native": false,
+        "original_type": "System.Int32",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "app.MotionFsmAction_ChangeAnimation.GroupSet",
+    "parent": "app.AppObjectBase"
+  },
+  "6274d143:bf795b1a": {
+    "crc": "bf795b1a",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Type",
+        "native": false,
+        "original_type": "app.MotionFsmAction_PlayerOrientRotation.DirectionType",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Param",
+        "native": false,
+        "original_type": "app.DampingParam",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_RotationJointHash",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_OnlyTracks",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.MotionFsmAction_PlayerOrientRotation",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "706344b2:8a8d882b": {
+    "crc": "8a8d882b",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "_Guid",
+        "native": false,
+        "original_type": "System.Guid",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__Start__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__Start__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__Update__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__Update__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__NodeEndNotified__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__NodeEndNotified__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__End__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__End__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.MotionFsmAction_SetBool",
+    "parent": "app.BehaviorTreeAction_SetVariableBase`1<System.Boolean>"
+  },
+  "e44b9d68:1dacfb1c": {
+    "crc": "1dacfb1c",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Type",
+        "native": false,
+        "original_type": "app.MotionFsmAction_OrientAdsorp.DirectionType",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Param",
+        "native": false,
+        "original_type": "app.DampingParam",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_RotationJointHash",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_OnlyTracks",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.MotionFsmAction_OrientAdsorp",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "721632c9:754911f2": {
+    "crc": "754911f2",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.EndEvent",
+    "parent": "app.BehaviorTreeConditionBase"
+  },
+  "f02506c2:4f3cad47": {
+    "crc": "4f3cad47",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__TargetMotionLayerNo__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "STRUCT__TargetMotionLayerNo__Value",
+        "native": false,
+        "original_type": "System.Int32",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "app.MotionFsmCondition_MotionLayerInterpolating",
+    "parent": "app.MotionFsmCondition_MotionLayerBase"
+  },
+  "d6c47177:e9877760": {
+    "crc": "e9877760",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "via.behaviortree.nodework.ConditionNodeWorkEnd",
+    "parent": "via.behaviortree.Condition"
+  },
+  "87645ce2:51c27b58": {
+    "crc": "51c27b58",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      }
+    ],
+    "name": "app.MotionFsmAction_PlayerChangeWeaponAnimation",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "1439d044:4f4823dc": {
+    "crc": "4f4823dc",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Type",
+        "native": false,
+        "original_type": "System.String",
+        "size": 4,
+        "type": "String"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enable",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "HighPriority",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "SubParamIndex",
+        "native": false,
+        "original_type": "System.Int32",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "STRUCT_SubParamNameHash__Hash",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "IsSameParam",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "anim.AnimSettingAction",
+    "parent": "via.behaviortree.Action"
+  },
+  "c9cf6c1c:3de3fa93": {
+    "crc": "3de3fa93",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "SyncLayerIndex",
+        "native": false,
+        "original_type": "System.Int32",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "app.MotionFsmAction_SyncPlayMotion",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "970b12f1:ea615a4a": {
+    "crc": "ea615a4a",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "BankID",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionID",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      }
+    ],
+    "name": "app.MotionFsmAction_PartnerEventAction.MotionInfo",
+    "parent": "System.Object"
+  },
+  "4a0cb527:af27d207": {
+    "crc": "af27d207",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Idle",
+        "native": false,
+        "original_type": "app.MotionFsmAction_PartnerEventAction.MotionInfo",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Cling",
+        "native": false,
+        "original_type": "app.MotionFsmAction_PartnerEventAction.MotionInfo",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Drawing_Title",
+        "native": false,
+        "original_type": "app.MotionFsmAction_PartnerEventAction.MotionInfo",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Drawing_InGame",
+        "native": false,
+        "original_type": "app.MotionFsmAction_PartnerEventAction.MotionInfo",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "app.MotionFsmAction_PartnerEventAction",
+    "parent": "app.MotionFsmAction_EventAction"
+  },
+  "cb8b5387:627260ed": {
+    "crc": "627260ed",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Speed",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Type",
+        "native": false,
+        "original_type": "app.MotionFsmAction_CharacterRotate.DirectionType",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "app.MotionFsmAction_CharacterRotate",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "17d9d917:91dc2bcc": {
+    "crc": "91dc2bcc",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.MotionFsmCondition_MotionEnd",
+    "parent": "app.BehaviorTreeConditionBase"
+  },
+  "1463468a:41236d7c": {
+    "crc": "41236d7c",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      }
+    ],
+    "name": "app.MotionFsmAction_NpcEventAction",
+    "parent": "app.MotionFsmAction_EventAction"
+  },
+  "f87401db:82a8109d": {
+    "crc": "82a8109d",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BankID",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionID",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      }
+    ],
+    "name": "app.MotionFsmAction_RequestChangeConciergeHeadMotion",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "b4227cce:99a3251a": {
+    "crc": "99a3251a",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BankID",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionID",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      }
+    ],
+    "name": "app.MotionFsmAction_RequestChangeConciergeArmPadMotion",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "628f7863:28ab475a": {
+    "crc": "28ab475a",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_LinkHead",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_HeadBankID",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_LinkArmPad",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_ArmPadBankID",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_DisableWhenOccupied",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.MotionFsmAction_LinkHeadArmPadMotion",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "d4c49667:ff399bbd": {
+    "crc": "ff399bbd",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "IsEqual",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "reactionType",
+        "native": false,
+        "original_type": "app.ch05000.ch06000ReactionType",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "app.MotionFsmCondition_GreetingCondition",
+    "parent": "app.MotionFsmCondition_ConciergeCondition"
+  },
+  "ee3fbe62:b3298f2e": {
+    "crc": "b3298f2e",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.MotionFsmCondition_IsPadOpen",
+    "parent": "app.MotionFsmCondition_ConciergeCondition"
+  },
+  "be8482dd:7d3d9d6b": {
+    "crc": "7d3d9d6b",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "UseRno0",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Rno0",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "UseRno1",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Rno1",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      }
+    ],
+    "name": "app.MotionFsmCondition_ConciergeActionProgress",
+    "parent": "app.MotionFsmCondition_ConciergeCondition"
+  },
+  "a848a6ee:3134cb98": {
+    "crc": "3134cb98",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "BankID",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionID",
+        "native": false,
+        "original_type": "System.UInt32",
+        "size": 4,
+        "type": "U32"
+      }
+    ],
+    "name": "app.MotionFsmAction_EnemyEventAction.MotionInfo",
+    "parent": "System.Object"
+  },
+  "883a4db2:c0810b60": {
+    "crc": "c0810b60",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Idle",
+        "native": false,
+        "original_type": "app.MotionFsmAction_EnemyEventAction.MotionInfo",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "app.MotionFsmAction_EnemyEventAction",
+    "parent": "app.MotionFsmAction_EventAction"
+  },
+  "79beb05f:a296f76e": {
+    "crc": "a296f76e",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__LocalMode__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__LocalMode__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__IgnoreRotation__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__IgnoreRotation__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__IgnoreParentRotation__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__IgnoreParentRotation__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__AdsorbMode__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__AdsorbMode__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__OverwritePosition__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__OverwritePosition__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__LocalOffsetPosition__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 16,
+        "array": false,
+        "name": "STRUCT__LocalOffsetPosition__Value",
+        "native": false,
+        "original_type": "via.vec3",
+        "size": 16,
+        "type": "Vec3"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__Height__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "STRUCT__Height__Value",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__Radius__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "STRUCT__Radius__Value",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "_SyncMotionInterpolationRate",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.MotionFsmAction_CharacterController_ApplyParameter.StartParam",
+    "parent": "app.MotionFsmAction_CharacterController_ApplyParameter.Param"
+  },
+  "f9656365:58e5b44c": {
+    "crc": "58e5b44c",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__LocalMode__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__LocalMode__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__IgnoreRotation__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__IgnoreRotation__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__IgnoreParentRotation__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__IgnoreParentRotation__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__AdsorbMode__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__AdsorbMode__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__OverwritePosition__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__OverwritePosition__Value",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__LocalOffsetPosition__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 16,
+        "array": false,
+        "name": "STRUCT__LocalOffsetPosition__Value",
+        "native": false,
+        "original_type": "via.vec3",
+        "size": 16,
+        "type": "Vec3"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__Height__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "STRUCT__Height__Value",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "STRUCT__Radius__HasValue",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "STRUCT__Radius__Value",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      }
+    ],
+    "name": "app.MotionFsmAction_CharacterController_ApplyParameter.EndParam",
+    "parent": "app.MotionFsmAction_CharacterController_ApplyParameter.Param"
+  },
+  "652660dd:5a428226": {
+    "crc": "5a428226",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_StartParam",
+        "native": false,
+        "original_type": "app.MotionFsmAction_CharacterController_ApplyParameter.StartParam",
+        "size": 4,
+        "type": "Object"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_EndParam",
+        "native": false,
+        "original_type": "app.MotionFsmAction_CharacterController_ApplyParameter.EndParam",
+        "size": 4,
+        "type": "Object"
+      }
+    ],
+    "name": "app.MotionFsmAction_CharacterController_ApplyParameter",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "7b517784:659f03f8": {
+    "crc": "659f03f8",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_RotationType",
+        "native": false,
+        "original_type": "app.EnemyMFSMAction_EnemyRotationBody.RotationType",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_TypeParam",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_DirectionType",
+        "native": false,
+        "original_type": "app.EnemyMFSMAction_EnemyRotationBody.DirectionType",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "isInverse",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "isRotationXZ",
+        "native": false,
+        "original_type": "System.Boolean",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_FinishType",
+        "native": false,
+        "original_type": "app.EnemyMFSMAction_EnemyRotationBody.FinishType",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "app.EnemyMFSMAction_EnemyRotationBody",
+    "parent": "app.EnemyMFSMActionBase"
+  },
+  "9a0a7143:2b6e5fb5": {
+    "crc": "2b6e5fb5",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_FixCountMax",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_RandomCountMax",
+        "native": false,
+        "original_type": "System.Single",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_ReturnState",
+        "native": false,
+        "original_type": "app.EnemyMFSMAction_ActionTimer.ReturnState",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "app.EnemyMFSMAction_ActionTimer",
+    "parent": "app.EnemyMFSMActionBase"
+  },
+  "63840527:12302121": {
+    "crc": "12302121",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_ReturnState",
+        "native": false,
+        "original_type": "app.EnemyMFSMAction_RequestActionEnd.Timing",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "app.EnemyMFSMAction_RequestActionEnd",
+    "parent": "app.EnemyMFSMActionBase"
+  },
+  "3a4ae737:f586783e": {
+    "crc": "f586783e",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_ActionType",
+        "native": false,
+        "original_type": "app.ch17100.AttackActionType",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "app.Ch17100MFSMCondition_IsExecutableAttack",
+    "parent": "app.EnemyMFSMConditionBase"
+  },
+  "266796e4:50a3fef3": {
+    "crc": "50a3fef3",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.Ch17100MFSMCondition_UseAttackCombo",
+    "parent": "app.EnemyMFSMConditionBase"
+  },
+  "9fdb44f0:1a47876f": {
+    "crc": "1a47876f",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.Ch17100MFSMCondition_IsWanderingAroundLeft",
+    "parent": "app.EnemyMFSMConditionBase"
+  },
+  "f8a99560:1f4a5455": {
+    "crc": "1f4a5455",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Motion",
+        "native": true,
+        "original_type": "via.motion.MotionBaseResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BankID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Speed",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "WrapMode",
+        "native": true,
+        "original_type": "via.motion.WrapMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Mirror",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "FrameControl",
+        "native": true,
+        "original_type": "via.motion.Fsm2ActionPlayMotion.FrameControl",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "StopAtEnd",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "NotResetWhenSameID",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "PrevMotRefClear",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.MotionFsmAction_OccupyEventPlayMotion",
+    "parent": "via.motion.Fsm2ActionPlayMotion"
+  },
+  "f56a6840:1484aae5": {
+    "crc": "1484aae5",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.SimpleZipLineBehavior.SimpleZipLineFSMCondition",
+    "parent": "app.BehaviorTreeConditionBase"
+  },
+  "3fade818:bcc82ca2": {
+    "crc": "bcc82ca2",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_MaterialName",
+        "native": false,
+        "original_type": "System.String",
+        "size": 4,
+        "type": "String"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_MaterialParamName",
+        "native": false,
+        "original_type": "System.String",
+        "size": 4,
+        "type": "String"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_FlickTotalCount",
+        "native": false,
+        "original_type": "System.Int32",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "app.sm76_031HologramFlickingAction",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "1b43b512:d3e4e3b6": {
+    "crc": "d3e4e3b6",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_Layer",
+        "native": false,
+        "original_type": "System.Int32",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "app.sm76_031HologramMotionController.MotionReversePlayEndCondition",
+    "parent": "app.BehaviorTreeConditionBase"
+  },
+  "44d38f89:751b9711": {
+    "crc": "751b9711",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.sm73_000_10FSMCondition",
+    "parent": "app.PropFSMConditionBase"
+  },
+  "adbd70ed:08fae8ed": {
+    "crc": "8fae8ed",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Motion",
+        "native": true,
+        "original_type": "via.motion.MotionBaseResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BankID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Speed",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "WrapMode",
+        "native": true,
+        "original_type": "via.motion.WrapMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Mirror",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "FrameControl",
+        "native": true,
+        "original_type": "via.motion.Fsm2ActionPlayMotion.FrameControl",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "StopAtEnd",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "NotResetWhenSameID",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "PrevMotRefClear",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.MotionFsmAction_GameDemoPlayMotion",
+    "parent": "via.motion.Fsm2ActionPlayMotion"
+  },
+  "b22cb0e6:16099260": {
+    "crc": "16099260",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      }
+    ],
+    "name": "app.MotionFsmAction_GameDemoAction",
+    "parent": "app.BehaviorTreeActionBase"
+  },
+  "21e34a4d:6123542c": {
+    "crc": "6123542c",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Motion",
+        "native": true,
+        "original_type": "via.motion.MotionBaseResourceHolder",
+        "size": 4,
+        "type": "Resource"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "BankID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "MotionID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Speed",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "F32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "WrapMode",
+        "native": true,
+        "original_type": "via.motion.WrapMode",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Mirror",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "FrameControl",
+        "native": true,
+        "original_type": "via.motion.Fsm2ActionPlayMotion.FrameControl",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "StopAtEnd",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "NotResetWhenSameID",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "PrevMotRefClear",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "_StepIndex",
+        "native": false,
+        "original_type": "System.Int32",
+        "size": 4,
+        "type": "S32"
+      }
+    ],
+    "name": "app.MotionFsmAction_GameDemoPlayMotionForTitle",
+    "parent": "app.MotionFsmAction_GameDemoPlayMotion"
+  },
+  "64398cb1:e3f1dd0f": {
+    "crc": "e3f1dd0f",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "Guid",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "Status",
+        "native": true,
+        "original_type": "via.behaviortree.action.SetBool.Status",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "SetMethod",
+        "native": true,
+        "original_type": "via.behaviortree.action.DataSetOn",
+        "size": 4,
+        "type": "S32"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "NotifyNodeEnd",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "ActionEnd",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "via.behaviortree.action.SetBool",
+    "parent": "via.behaviortree.Action"
+  },
+  "c3e68e80:e9f5264c": {
+    "crc": "e9f5264c",
+    "fields": [
+      {
+        "align": 1,
+        "array": false,
+        "name": "Enabled",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      },
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "_CommonStatus",
+        "native": false,
+        "original_type": "app.weapon.CommonStatus",
+        "size": 8,
+        "type": "U64"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "_ActionStatus",
+        "native": false,
+        "original_type": "app.weapon.CommonStatus",
+        "size": 8,
+        "type": "U64"
+      }
+    ],
+    "name": "app.MotionFsmAction_WeaponActionState",
+    "parent": "app.MotionFsmAction_Weapon"
+  },
+  "8ab2ec47:629c2ddd": {
+    "crc": "629c2ddd",
+    "fields": [
+      {
+        "align": 4,
+        "array": false,
+        "name": "ID",
+        "native": true,
+        "original_type": "",
+        "size": 4,
+        "type": "U32"
+      },
+      {
+        "align": 8,
+        "array": false,
+        "name": "GUID",
+        "native": true,
+        "original_type": "",
+        "size": 16,
+        "type": "Guid"
+      },
+      {
+        "align": 1,
+        "array": false,
+        "name": "Condition",
+        "native": true,
+        "original_type": "",
+        "size": 1,
+        "type": "Bool"
+      }
+    ],
+    "name": "app.MotionFsmCondition_FinishShell",
+    "parent": "app.BehaviorTreeConditionBase"
+  }
+}

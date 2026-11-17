@@ -12,6 +12,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/FileManager.h"
+#include "HAL/PlatformMisc.h"
 #include "Interfaces/IPluginManager.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
@@ -24,10 +25,15 @@
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREMotfsmMovementTest, "RE2UE.MotionFSMMovement.Real", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREMotfsmMovementTest::RunTest(const FString&)
 {
-	const FString Directory = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Saved/Acceptance/motfsm-2026-11-13");
+	FString ManifestPath = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_LOCOMOTION_MANIFEST"));
+	if (ManifestPath.IsEmpty())
+	{
+		ManifestPath = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Saved/Acceptance/motfsm-2026-11-13/real-import-manifest.json");
+	}
+	const FString Directory = FPaths::GetPath(ManifestPath);
 	FString Json;
 	TSharedPtr<FJsonObject> Manifest;
-	if (!TestTrue(TEXT("Read saved locomotion manifest"), FFileHelper::LoadFileToString(Json, *(Directory / TEXT("real-import-manifest.json")))) ||
+	if (!TestTrue(TEXT("Read saved locomotion manifest"), FFileHelper::LoadFileToString(Json, *ManifestPath)) ||
 	    !TestTrue(TEXT("Parse saved locomotion manifest"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Manifest)))
 	{
 		return false;
@@ -95,6 +101,15 @@ bool FREMotfsmMovementTest::RunTest(const FString&)
 	{
 		return false;
 	}
+	const int32 Machine = Instance->GetStateMachineIndex(TEXT("Locomotion"));
+	if (!TestTrue(TEXT("Saved locomotion state machine exists"), Machine != INDEX_NONE))
+	{
+		return false;
+	}
+	TSet<FName> ObservedStates;
+	bool bFinitePose = true;
+	int32 ChangedPoseFrames = 0;
+	TArray<FTransform> PreviousPose;
 	auto Key = [&](FKey KeyName, EInputEvent Event)
 	{
 		FInputKeyBinding* Binding =
@@ -111,6 +126,21 @@ bool FREMotfsmMovementTest::RunTest(const FString&)
 		for (int32 Frame = 0; Frame < Frames; ++Frame)
 		{
 			Runtime.TickTestWorld(1.f / 60.f);
+			ObservedStates.Add(Instance->GetCurrentStateName(Machine));
+			const auto& Pose = Component->GetComponentSpaceTransforms();
+			bFinitePose &= !Pose.IsEmpty() && !Pose.ContainsByPredicate([](const FTransform& Bone) { return Bone.ContainsNaN(); });
+			if (PreviousPose.Num() == Pose.Num())
+			{
+				for (int32 Bone = 0; Bone < Pose.Num(); ++Bone)
+				{
+					if (!Pose[Bone].Equals(PreviousPose[Bone], .001))
+					{
+						++ChangedPoseFrames;
+						break;
+					}
+				}
+			}
+			PreviousPose = Pose;
 		}
 	};
 	TArray<TSharedPtr<FJsonValue>> Samples;
@@ -118,6 +148,7 @@ bool FREMotfsmMovementTest::RunTest(const FString&)
 	{
 		auto Row = MakeShared<FJsonObject>();
 		Row->SetStringField(TEXT("phase"), Phase);
+		Row->SetStringField(TEXT("animation_state"), Instance->GetCurrentStateName(Machine).ToString());
 		Row->SetStringField(TEXT("position"), Character->GetActorLocation().ToString());
 		Row->SetNumberField(TEXT("physical_speed"), Movement->Velocity.Size2D());
 		Row->SetNumberField(TEXT("animation_speed"), Speed->GetPropertyValue_InContainer(Instance));
@@ -170,6 +201,34 @@ bool FREMotfsmMovementTest::RunTest(const FString&)
 	TestTrue(TEXT("Animation receives actual leftward direction"), FMath::IsNearlyEqual(Direction->GetPropertyValue_InContainer(Instance), -90., 2.));
 	Record(TEXT("strafe_left"));
 	if (!Key(EKeys::A, IE_Released))
+	{
+		return false;
+	}
+	Tick(60);
+	const double BeforeBack = Character->GetActorLocation().X;
+	if (!Key(EKeys::S, IE_Pressed))
+	{
+		return false;
+	}
+	Tick(60);
+	TestTrue(TEXT("S input physically moves backward"), Character->GetActorLocation().X < BeforeBack - 100.);
+	TestTrue(TEXT("Animation receives actual backward direction"), FMath::IsNearlyEqual(FMath::Abs(Direction->GetPropertyValue_InContainer(Instance)), 180., 2.));
+	Record(TEXT("backward"));
+	if (!Key(EKeys::S, IE_Released))
+	{
+		return false;
+	}
+	Tick(60);
+	const double BeforeRight = Character->GetActorLocation().Y;
+	if (!Key(EKeys::D, IE_Pressed))
+	{
+		return false;
+	}
+	Tick(60);
+	TestTrue(TEXT("D input physically strafes right"), Character->GetActorLocation().Y > BeforeRight + 100.);
+	TestTrue(TEXT("Animation receives actual rightward direction"), FMath::IsNearlyEqual(Direction->GetPropertyValue_InContainer(Instance), 90., 2.));
+	Record(TEXT("strafe_right"));
+	if (!Key(EKeys::D, IE_Released))
 	{
 		return false;
 	}
@@ -243,7 +302,21 @@ bool FREMotfsmMovementTest::RunTest(const FString&)
 	Tick(30);
 	TestFalse(TEXT("Generated Q input disables weapon mode"), Weapon->GetPropertyValue_InContainer(Instance));
 	Record(TEXT("weapon_off"));
+	TestTrue(TEXT("Input-driven animation produces finite evaluated bone poses throughout"), bFinitePose);
+	TestTrue(TEXT("Saved source animation changes evaluated bone poses"), ChangedPoseFrames > 30);
+	TArray<TSharedPtr<FJsonValue>> StateNames;
+	for (const FName State : ObservedStates)
+	{
+		StateNames.Add(MakeShared<FJsonValueString>(State.ToString()));
+	}
+	for (const TCHAR* State : {TEXT("Idle"), TEXT("Move"), TEXT("Jump"), TEXT("Fall"), TEXT("Land")})
+	{
+		TestTrue(FString(TEXT("Real input and physics evaluate animation state: ")) + State, ObservedStates.Contains(FName(State)));
+	}
 	auto Report = MakeShared<FJsonObject>();
+	Report->SetArrayField(TEXT("observed_animation_states"), StateNames);
+	Report->SetNumberField(TEXT("changed_pose_frames"), ChangedPoseFrames);
+	Report->SetBoolField(TEXT("all_evaluated_poses_finite"), bFinitePose);
 	Report->SetStringField(TEXT("character_blueprint"), Blueprint->GetPathName());
 	Report->SetStringField(TEXT("scope"),
 	    TEXT(

@@ -48,6 +48,8 @@ struct FREMotionClip
 	uint16 SourceBoneCount = 0;
 	TArray<FREMotionBone> Bones;
 	TArray<FREMotionTrack> Tracks;
+	// Explicit source MOTLIST/slot identities used to resolve missing bone identities.
+	TArray<FString> SourceRigCarriers;
 };
 
 struct FREMotionDiagnostic
@@ -69,6 +71,18 @@ struct FREMotionEmptyAction
 	float EndFrame = 0;
 };
 
+// External MOT references retain source slot identity until dependencies are resolved.
+struct FREMotionExternalAction
+{
+	int32 BankEntryIndex = INDEX_NONE;
+	FString MotlistSource;
+	int32 SlotIndex = INDEX_NONE;
+	uint32 MotionId = 0;
+	FString ResourcePath;
+	uint32 ReferenceType = 0;
+	uint16 SlotFlags = 0;
+};
+
 struct FREMotionList
 {
 	FString Name;
@@ -79,12 +93,18 @@ struct FREMotionList
 	// These records cannot be imported as playable skeletal animations.
 	TArray<FREMotionClip> UnboundActions;
 	TArray<FREMotionEmptyAction> EmptyActions;
+	TArray<FREMotionExternalAction> ExternalActions;
 	TArray<TSharedPtr<FJsonObject>> Trees;
 	TArray<FREMotionDiagnostic> Diagnostics;
 };
 
 namespace RE2UE
 {
+	// Resolve unbound curves using their own container's default pose and explicitly
+	// selected source carriers. Target mesh/Skeleton poses never participate.
+	bool BindMotionSourceRig(FREMotionClip& Clip, const FREMotionClip& DefaultPose, TConstArrayView<FREMotionClip> Carriers, FString& Error);
+	// Standalone MOT: absent source bones remain unbound; callers retain container identity.
+	bool ReadMot(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionClip& Out, FString& Error);
 	// Invalid containers fail; independent invalid/unsupported actions are diagnosed.
 	bool ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionList& Out, FString& Error);
 } // namespace RE2UE

@@ -24,5 +24,7 @@ struct FREMotionFsm
 
 namespace RE2UE
 {
+	// FSMV2 stores a bare BHVT; its version comes from the validated source suffix.
+	bool ReadFsmv2(TConstArrayView<uint8> Bytes, const FString& Source, uint32 Version, FREMotionFsm& Out, FString& Error);
 	bool ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionFsm& Out, FString& Error);
-}
+} // namespace RE2UE

@@ -155,9 +155,9 @@ namespace
 					Value->SetStringField(TEXT("value"), R.Hex(Guid, 16, TEXT("parameter GUID")));
 					End = Guid + 16;
 				}
-				else if (Type == 7 || Type == 10)
+				else if (Type == 6 || Type == 7 || Type == 10)
 				{
-					Value->SetField(TEXT("value"), Scalar(R, Param + 8, Type == 10 ? 11 : 7));
+					Value->SetField(TEXT("value"), Scalar(R, Param + 8, Type == 10 ? 11 : Type == 6 ? 8 : 7));
 				}
 				else
 				{
@@ -284,26 +284,40 @@ namespace
 			uint64 Tables[4];
 			for (int32 I = 0; I < 4; ++I)
 			{
-				Tables[I] = R.Address(Base, R.Read<uint64>(HashInfo + I * 8, TEXT("hash table offset")), TEXT("hash table offset"));
-				if (!R.Range(Tables[I], Count, I == 0 ? 16 : 4, TEXT("hash table")))
+				const uint64 Relative = R.Read<uint64>(HashInfo + I * 8, TEXT("hash table offset"));
+				Tables[I] = Relative ? R.Address(Base, Relative, TEXT("hash table offset")) : 0;
+				if (Tables[I] && !R.Range(Tables[I], Count, I == 0 ? 16 : 4, TEXT("hash table")))
 				{
 					return Result;
 				}
+			}
+			if (!Tables[0] || !Tables[1] || bool(Tables[2]) != bool(Tables[3]))
+			{
+				R.Fail(TEXT("hash table"), HashInfo, TEXT("missing GUID table or incomplete name-hash pair"));
+				return Result;
 			}
 			for (int32 I = 0; I < Count && R.Ok(); ++I)
 			{
 				auto Row = MakeShared<FJsonObject>();
 				const uint32 GuidIndex = R.Read<uint32>(Tables[1] + I * 4, TEXT("GUID index"));
-				const uint32 NameIndex = R.Read<uint32>(Tables[3] + I * 4, TEXT("name index"));
-				if (GuidIndex >= uint32(Count) || NameIndex >= uint32(Count))
+				const uint32 NameIndex = Tables[3] ? R.Read<uint32>(Tables[3] + I * 4, TEXT("name index")) : 0;
+				if (GuidIndex >= uint32(Count) || (Tables[3] && NameIndex >= uint32(Count)))
 				{
 					R.Fail(TEXT("hash index"), HashInfo, TEXT("variable index out of bounds"));
 					break;
 				}
 				Row->SetStringField(TEXT("guid_bytes"), R.Hex(Tables[0] + I * 16, 16, TEXT("hash GUID")));
 				Row->SetNumberField(TEXT("guid_index"), GuidIndex);
-				Row->SetNumberField(TEXT("name_hash"), R.Read<uint32>(Tables[2] + I * 4, TEXT("name hash")));
-				Row->SetNumberField(TEXT("name_index"), NameIndex);
+				if (Tables[2])
+				{
+					Row->SetNumberField(TEXT("name_hash"), R.Read<uint32>(Tables[2] + I * 4, TEXT("name hash")));
+					Row->SetNumberField(TEXT("name_index"), NameIndex);
+				}
+				else
+				{
+					Row->SetField(TEXT("name_hash"), MakeShared<FJsonValueNull>());
+					Row->SetField(TEXT("name_index"), MakeShared<FJsonValueNull>());
+				}
 				Hashes.Add(MakeShared<FJsonValueObject>(Row));
 			}
 		}
@@ -349,24 +363,34 @@ bool RE2UE::ReadMotionJointMap(TConstArrayView<uint8> Bytes, const FString& Sour
 {
 	Out.Reset();
 	FMetadataReader R(Bytes, Source, Error);
-	if (!R.Range(0, 1, 120, TEXT("JMAP header")))
+	if (!R.Range(0, 1, 8, TEXT("JMAP header")))
 	{
 		return false;
 	}
-	if (R.Read<uint32>(0, TEXT("version")) != 29 || R.Read<uint32>(4, TEXT("magic")) != 0x70616d6a)
+	const uint32 Version = R.Read<uint32>(0, TEXT("version"));
+	if ((Version != 26 && Version != 28 && Version != 29) || R.Read<uint32>(4, TEXT("magic")) != 0x70616d6a)
 	{
-		return R.Fail(TEXT("JMAP header"), 0, TEXT("expected JMAP version 29"));
+		return R.Fail(TEXT("JMAP header"), 0, TEXT("expected JMAP version 26, 28 or 29"));
+	}
+	const uint64 AttributesAt = Version == 26 ? 88 : 112;
+	const uint64 SymmetryAt = 56;
+	const uint64 SkeletonAt = 104;
+	const uint32 MirrorStride = 3;
+	if (!R.Range(0, 1, AttributesAt + 8, TEXT("JMAP header")))
+	{
+		return false;
 	}
 	auto Result = MakeShared<FJsonObject>();
 	Result->SetStringField(TEXT("format"), TEXT("jmap"));
-	Result->SetNumberField(TEXT("version"), 29);
+	Result->SetNumberField(TEXT("version"), Version);
 	Result->SetBoolField(TEXT("runtime_evaluated"), false);
-	Result->SetNumberField(TEXT("attributes"), R.Read<uint32>(112, TEXT("attributes")));
-	Result->SetStringField(
-	    TEXT("reserved_bytes"), R.Hex(8, 8, TEXT("header reserved")) + R.Hex(40, 8, TEXT("header reserved")) + R.Hex(72, 32, TEXT("header reserved")) + R.Hex(119, 1, TEXT("header reserved")));
+	Result->SetNumberField(TEXT("attributes"), R.Read<uint32>(AttributesAt, TEXT("attributes")));
+	Result->SetStringField(TEXT("reserved_bytes"),
+	    R.Hex(8, 8, TEXT("header reserved")) + (Version == 26 ? R.Hex(72, 8, TEXT("header reserved")) : R.Hex(40, 8, TEXT("header reserved")) + R.Hex(72, 32, TEXT("header reserved"))) +
+	        R.Hex(AttributesAt + 7, 1, TEXT("header reserved")));
 	FValues Groups, Extra, Ik, Symmetry, Skeleton;
 	const uint64 GroupsOffset = R.Read<uint64>(16, TEXT("mask groups offset"));
-	const uint16 GroupCount = R.Read<uint16>(116, TEXT("mask group count"));
+	const uint16 GroupCount = R.Read<uint16>(AttributesAt + 4, TEXT("mask group count"));
 	if (GroupCount && !R.Range(GroupsOffset, GroupCount, 32, TEXT("mask groups")))
 	{
 		return false;
@@ -435,15 +459,36 @@ bool RE2UE::ReadMotionJointMap(TConstArrayView<uint8> Bytes, const FString& Sour
 			Extra.Add(MakeShared<FJsonValueObject>(Joint));
 		}
 	}
-	const uint8 IkCount = R.Read<uint8>(118, TEXT("IK count"));
+	const uint8 IkCount = R.Read<uint8>(AttributesAt + 6, TEXT("IK count"));
 	if (IkCount)
 	{
-		return R.Fail(TEXT("IK count"), 118, TEXT("populated IK records have no validated DD2 samples"));
+		if (Version != 26)
+		{
+			return R.Fail(TEXT("IK count"), AttributesAt + 6, TEXT("populated IK records have no validated samples for this version"));
+		}
+		const uint64 IkAt = R.Read<uint64>(48, TEXT("IK offset"));
+		if (!R.Range(IkAt, IkCount, 12, TEXT("IK records")))
+		{
+			return false;
+		}
+		for (uint32 I = 0; I < IkCount; ++I)
+		{
+			const uint64 P = IkAt + I * 12;
+			auto Joint = MakeShared<FJsonObject>();
+			Joint->SetNumberField(TEXT("ik_joint_hash"), R.Read<uint32>(P, TEXT("IK hash")));
+			Joint->SetNumberField(TEXT("fk_joint_hash"), R.Read<uint32>(P + 4, TEXT("FK hash")));
+			const TCHAR* Fields[] = {TEXT("type"), TEXT("descendant_level"), TEXT("direction"), TEXT("upvector")};
+			for (uint32 J = 0; J < 4; ++J)
+			{
+				Joint->SetNumberField(Fields[J], R.Read<uint8>(P + 8 + J, Fields[J]));
+			}
+			Ik.Add(MakeShared<FJsonValueObject>(Joint));
+		}
 	}
 	// Empty IK table offsets are preserved by the original file; no entries are invented.
-	for (uint64 Header : {uint64(56), uint64(64)})
+	for (uint32 SymmetryIndex = 0; SymmetryIndex < (Version == 26 ? 1u : 2u); ++SymmetryIndex)
 	{
-		const uint64 P = R.Read<uint64>(Header, TEXT("symmetry offset"));
+		const uint64 P = R.Read<uint64>(SymmetryAt + SymmetryIndex * 8, TEXT("symmetry offset"));
 		if (!P)
 		{
 			Symmetry.Add(MakeShared<FJsonValueNull>());
@@ -452,7 +497,7 @@ bool RE2UE::ReadMotionJointMap(TConstArrayView<uint8> Bytes, const FString& Sour
 		const uint64 Hashes = R.Read<uint64>(P, TEXT("symmetry hashes"));
 		const uint64 Maps = R.Read<uint64>(P + 8, TEXT("symmetry maps"));
 		const int32 Count = R.Read<int32>(P + 16, TEXT("symmetry count"));
-		if (Count < 0 || !R.Range(Hashes, uint32(Count), 4, TEXT("symmetry hashes")) || !R.Range(Maps, uint32(Count), 3, TEXT("symmetry maps")))
+		if (Count < 0 || !R.Range(Hashes, uint32(Count), 4, TEXT("symmetry hashes")) || !R.Range(Maps, uint32(Count), MirrorStride, TEXT("symmetry maps")))
 		{
 			return R.Fail(TEXT("symmetry count"), P + 16, TEXT("invalid count"));
 		}
@@ -466,16 +511,16 @@ bool RE2UE::ReadMotionJointMap(TConstArrayView<uint8> Bytes, const FString& Sour
 		{
 			auto Joint = MakeShared<FJsonObject>();
 			Joint->SetNumberField(TEXT("joint_hash"), R.Read<uint32>(Hashes + I * 4, TEXT("symmetry joint hash")));
-			Joint->SetNumberField(TEXT("position_flags"), R.Read<uint8>(Maps + I * 3, TEXT("position flags")));
-			Joint->SetNumberField(TEXT("rotation_flags"), R.Read<uint8>(Maps + I * 3 + 1, TEXT("rotation flags")));
-			Joint->SetNumberField(TEXT("unknown_attribute"), R.Read<uint8>(Maps + I * 3 + 2, TEXT("symmetry unknown")));
+			Joint->SetNumberField(TEXT("position_flags"), R.Read<uint8>(Maps + I * MirrorStride, TEXT("position flags")));
+			Joint->SetNumberField(TEXT("rotation_flags"), R.Read<uint8>(Maps + I * MirrorStride + 1, TEXT("rotation flags")));
+			Joint->SetNumberField(TEXT("unknown_attribute"), R.Read<uint8>(Maps + I * MirrorStride + 2, TEXT("symmetry unknown")));
 			Joints.Add(MakeShared<FJsonValueObject>(Joint));
 		}
 		Group->SetArrayField(TEXT("default_flags"), Defaults);
 		Group->SetArrayField(TEXT("joints"), Joints);
 		Symmetry.Add(MakeShared<FJsonValueObject>(Group));
 	}
-	const uint64 SkeletonOffset = R.Read<uint64>(104, TEXT("skeleton mask offset"));
+	const uint64 SkeletonOffset = Version == 26 ? 0 : R.Read<uint64>(SkeletonAt, TEXT("skeleton mask offset"));
 	if (SkeletonOffset)
 	{
 		const uint64 Hashes = R.Read<uint64>(SkeletonOffset, TEXT("skeleton hashes"));
@@ -488,6 +533,42 @@ bool RE2UE::ReadMotionJointMap(TConstArrayView<uint8> Bytes, const FString& Sour
 		{
 			Skeleton.Add(MakeShared<FJsonValueNumber>(R.Read<uint32>(Hashes + I * 4, TEXT("skeleton hash"))));
 		}
+	}
+	// Wilds 26 has additional tables absent from the older public JMAP layout.
+	// Preserve their exact bytes explicitly; do not invent joint semantics.
+	if (Version == 26)
+	{
+		FValues UnknownSections;
+		for (uint64 HeaderAt : {uint64(40), uint64(64), uint64(80)})
+		{
+			const uint64 Start = R.Read<uint64>(HeaderAt, TEXT("extension table offset"));
+			if (!Start)
+			{
+				continue;
+			}
+			uint64 End = Bytes.Num();
+			for (uint64 OtherAt = 16; OtherAt <= 80; OtherAt += 8)
+			{
+				const uint64 Other = R.Read<uint64>(OtherAt, TEXT("extension boundary"));
+				if (Other > Start)
+				{
+					End = FMath::Min(End, Other);
+				}
+			}
+			if (Start > End)
+			{
+				return R.Fail(TEXT("extension section"), Start, TEXT("outside file"));
+			}
+			auto Section = MakeShared<FJsonObject>();
+			Section->SetNumberField(TEXT("header_offset"), HeaderAt);
+			Section->SetNumberField(TEXT("offset"), Start);
+			Section->SetStringField(TEXT("data"), R.Hex(Start, End - Start, TEXT("uninterpreted extension")));
+			Section->SetBoolField(TEXT("decoded"), false);
+			UnknownSections.Add(MakeShared<FJsonValueObject>(Section));
+		}
+		Result->SetArrayField(TEXT("uninterpreted_sections"), UnknownSections);
+		Result->SetStringField(TEXT("header_bytes"), R.Hex(0, 112, TEXT("Wilds header")));
+		Result->SetBoolField(TEXT("fully_decoded"), UnknownSections.IsEmpty());
 	}
 	Result->SetArrayField(TEXT("mask_groups"), Groups);
 	Result->SetArrayField(TEXT("extra_joints"), Extra);

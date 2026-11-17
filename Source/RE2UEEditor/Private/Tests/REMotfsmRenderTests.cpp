@@ -13,6 +13,7 @@
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "HAL/FileManager.h"
+#include "HAL/PlatformMisc.h"
 #include "ImageUtils.h"
 #include "Interfaces/IPluginManager.h"
 #include "Materials/Material.h"
@@ -39,7 +40,12 @@ bool FREMotfsmRenderTest::RunTest(const FString&)
 		AddWarning(TEXT("Skipped RE2UE.MotionFSMRender.Real: a real rendering device is required; NullRHI is not visual acceptance."));
 		return true;
 	}
-	const FString Acceptance = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Saved/Acceptance/motfsm-2026-11-13");
+	FString ManifestPath = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_LOCOMOTION_MANIFEST"));
+	if (ManifestPath.IsEmpty())
+	{
+		ManifestPath = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Saved/Acceptance/motfsm-2026-11-13/real-import-manifest.json");
+	}
+	const FString Acceptance = FPaths::GetPath(ManifestPath);
 	FString CaptureMode;
 	FParse::Value(FCommandLine::Get(), TEXT("RE2UECapture="), CaptureMode);
 	const bool bRefPose = FParse::Param(FCommandLine::Get(), TEXT("RE2UERefPose"));
@@ -49,7 +55,7 @@ bool FREMotfsmRenderTest::RunTest(const FString&)
 	}
 	FString Json;
 	TSharedPtr<FJsonObject> Manifest;
-	if (!TestTrue(TEXT("Read saved locomotion manifest"), FFileHelper::LoadFileToString(Json, *(Acceptance / TEXT("real-import-manifest.json")))) ||
+	if (!TestTrue(TEXT("Read saved locomotion manifest"), FFileHelper::LoadFileToString(Json, *ManifestPath)) ||
 	    !TestTrue(TEXT("Parse saved locomotion manifest"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Manifest)))
 	{
 		return false;

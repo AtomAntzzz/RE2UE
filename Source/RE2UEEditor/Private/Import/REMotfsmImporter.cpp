@@ -4,6 +4,8 @@
 #include "RELocomotionSkeleton.h"
 #include "Operations/RELocomotionPreparation.h"
 #include "REMotionFsmSource.h"
+#include "REMotionLibrarySource.h"
+#include "REMotionSourceData.h"
 #include "Animation/AnimBlueprint.h"
 #include "Animation/AnimSequence.h"
 #include "Animation/BlendSpace.h"
@@ -33,13 +35,17 @@ static FString LocomotionClipPackage(const FString& Directory, int32 Index, cons
 TArray<FREAssetTarget> RE2UE::MotfsmTargets(const FREPreparedAsset& Prepared, const FREOperationRequest& Request)
 {
 	TArray<FREAssetTarget> Plan;
-	Plan.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("FSM_")), Prepared.Source, UREMotionFsmSource::StaticClass()});
-	if (IsCh00Locomotion(Prepared.LogicalPath))
+	const bool bPlayerBank = IsPlayerLocomotionBank(Prepared.LogicalPath);
+	const auto& Clips = bPlayerBank ? Prepared.PlayerLocomotionClips : Prepared.Motions.Clips;
+	Plan.Add({TargetPackage(Request, Prepared.LogicalPath, bPlayerBank ? TEXT("ML_") : TEXT("FSM_")),
+	    Prepared.Source,
+	    bPlayerBank ? UREMotionLibrarySource::StaticClass() : UREMotionFsmSource::StaticClass()});
+	if (IsCh00Locomotion(Prepared.LogicalPath) || bPlayerBank)
 	{
 		const FString Directory = LocomotionDirectory(Prepared, Request);
-		for (int32 I = 0; I < Prepared.Motions.Clips.Num(); ++I)
+		for (int32 I = 0; I < Clips.Num(); ++I)
 		{
-			const auto& Clip = Prepared.Motions.Clips[I];
+			const auto& Clip = Clips[I];
 			Plan.Add({LocomotionClipPackage(Directory, I, Clip), Clip.MotlistSource + FString::Printf(TEXT("|motion:%u"), Clip.MotionId), UAnimSequence::StaticClass()});
 		}
 		Plan.Add({Directory / TEXT("BS_Move"), Prepared.Source + TEXT("|move"), UBlendSpace::StaticClass()});
@@ -96,7 +102,13 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 		}
 		return false;
 	};
-	const bool bProfile = IsCh00Locomotion(Prepared.LogicalPath);
+	const bool bPlayerBank = IsPlayerLocomotionBank(Prepared.LogicalPath);
+	const bool bProfile = IsCh00Locomotion(Prepared.LogicalPath) || bPlayerBank;
+	auto& Clips = bPlayerBank ? Prepared.PlayerLocomotionClips : Prepared.Motions.Clips;
+	if (bPlayerBank && (!Prepared.PlayerLocomotionError.IsEmpty() || Prepared.LocomotionRoles.IsEmpty()))
+	{
+		return Fail(TEXT("PlayerLocomotionSource"), Prepared.Source, Prepared.PlayerLocomotionError.IsEmpty() ? TEXT("No player locomotion roles were prepared") : Prepared.PlayerLocomotionError);
+	}
 	USkeletalMesh* Mesh = nullptr;
 	if (bProfile)
 	{
@@ -109,17 +121,17 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 		}
 		if (Mesh->GetRefSkeleton().FindBoneIndex(TEXT("Spine_0")) == INDEX_NONE)
 		{
-			return Fail(TEXT("LocomotionLayerBoneMissing"), Request.LocomotionTargetMesh, TEXT("The ch00 weapon layer requires Spine_0 in the target mesh"));
+			return Fail(TEXT("LocomotionLayerBoneMissing"), Request.LocomotionTargetMesh, TEXT("The locomotion weapon layer requires Spine_0 in the target mesh"));
 		}
 		if (!Request.AnimationSkeleton.IsEmpty() && LoadObject<USkeleton>(nullptr, *Request.AnimationSkeleton) != Mesh->GetSkeleton())
 		{
 			return Fail(TEXT("LocomotionSkeletonMismatch"), Request.AnimationSkeleton, TEXT("Selected Skeleton differs from the locomotion mesh's Skeleton"));
 		}
-		for (auto& Clip : Prepared.Motions.Clips)
+		for (auto& Clip : Clips)
 		{
 			FString Error;
 			TArray<FString> Warnings;
-			if (!PrepareCh00LocomotionClip(Clip, Mesh, Error, Warnings))
+			if (!(bPlayerBank ? CheckAnimationSkeleton(Clip, Mesh->GetSkeleton(), Error, Warnings) : PrepareCh00LocomotionClip(Clip, Mesh, Error, Warnings)))
 			{
 				return Fail(TEXT("LocomotionSkeletonMismatch"), Clip.MotlistSource, Error);
 			}
@@ -204,24 +216,38 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 	}
 	TArray<UObject*> ToSave;
 	bWritingStarted = true;
-	auto* SourceAsset = Cast<UREMotionFsmSource>(ExistingAsset(Plan[0].Package));
+	UObject* SourceAsset = ExistingAsset(Plan[0].Package);
 	if (!SourceAsset)
 	{
-		SourceAsset = NewObject<UREMotionFsmSource>(CreatePackage(*Plan[0].Package), FName(FPackageName::GetShortName(Plan[0].Package)), RF_Public | RF_Standalone | RF_Transactional);
+		SourceAsset = NewObject<UObject>(CreatePackage(*Plan[0].Package), Plan[0].Class, FName(FPackageName::GetShortName(Plan[0].Package)), RF_Public | RF_Standalone | RF_Transactional);
 	}
 	else
 	{
 		SourceAsset->Modify();
 		Modified.Add(SourceAsset);
 	}
-	SourceAsset->SourcePath = Prepared.Source;
-	SourceAsset->GraphJson.Reset();
-	FJsonSerializer::Serialize(Prepared.MotionFsm.Metadata.ToSharedRef(), TJsonWriterFactory<>::Create(&SourceAsset->GraphJson));
-	SourceAsset->ImportNotes =
-	    bProfile
+	const FString ImportNotes =
+	    bPlayerBank ? Prepared.PlayerLocomotionNotes
+	    : bProfile
 	        ? TEXT(
 	              "DD2 ch00 UE approximation. Source HumanNormalLocomotionAction executes game code that is not translated. Battle stance is not all vocation combat logic. Shared normal dash/start/stop are explicit approximations. CharacterMovement drives translation; imported clips lock root motion. Edit the generated graph and speed thresholds.")
 	        : TEXT("Source graph and RSZ fields preserved. No runnable UE profile exists for this source; game action code and MTRE are not translated.");
+	if (bPlayerBank)
+	{
+		auto* BankSource = CastChecked<UREMotionLibrarySource>(SourceAsset);
+		BankSource->SourcePath = Prepared.Source;
+		BankSource->LibraryJson.Reset();
+		BankSource->ImportNotes = ImportNotes;
+		FJsonSerializer::Serialize(MotionSourceData(Prepared), TJsonWriterFactory<>::Create(&BankSource->LibraryJson));
+	}
+	else
+	{
+		auto* FsmSource = CastChecked<UREMotionFsmSource>(SourceAsset);
+		FsmSource->SourcePath = Prepared.Source;
+		FsmSource->GraphJson.Reset();
+		FsmSource->ImportNotes = ImportNotes;
+		FJsonSerializer::Serialize(Prepared.MotionFsm.Metadata.ToSharedRef(), TJsonWriterFactory<>::Create(&FsmSource->GraphJson));
+	}
 	ToSave.Add(SourceAsset);
 	FString Error;
 	if (bProfile)
@@ -231,9 +257,9 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 		Input.PackagePath = LocomotionDirectory(Prepared, Request);
 		Input.WeaponLayerBone = TEXT("Spine_0");
 		TArray<UAnimSequence*> Sequences;
-		for (int32 I = 0; I < Prepared.Motions.Clips.Num(); ++I)
+		for (int32 I = 0; I < Clips.Num(); ++I)
 		{
-			const auto& Clip = Prepared.Motions.Clips[I];
+			const auto& Clip = Clips[I];
 			const FString Package = LocomotionClipPackage(Input.PackagePath, I, Clip);
 			auto* Sequence = Cast<UAnimSequence>(ExistingAsset(Package));
 			if (!Sequence)
@@ -266,7 +292,7 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 		ToSave.Append(Built.Assets);
 		for (const auto& Warning : Built.Warnings)
 		{
-			Issue(Result, TEXT("LocomotionApproximation"), TEXT("MotionFsmImport"), Prepared.Source, Warning, SourceAsset->ImportNotes, false);
+			Issue(Result, TEXT("LocomotionApproximation"), TEXT("MotionFsmImport"), Prepared.Source, Warning, ImportNotes, false);
 		}
 	}
 	FAssetCompilingManager::Get().FinishAllCompilation();
