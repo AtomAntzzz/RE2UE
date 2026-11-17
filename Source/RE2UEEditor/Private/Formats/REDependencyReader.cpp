@@ -9,14 +9,37 @@ bool RE2UE::ReadMeshMaterialNames(TConstArrayView<uint8> Bytes, const FString& S
 		return false;
 	}
 	const uint32 Magic = Reader.Read<uint32>(0, TEXT("magic"));
+	if (Magic == 0x384d5453)
+	{
+		const bool bKnown = Source.EndsWith(TEXT(".stmesh.241111606")) || Source.EndsWith(TEXT(".stmesh.260209350")) || Source.EndsWith(TEXT(".stmesh.251008524"));
+		const uint32 Buffer = Reader.Read<uint32>(12, TEXT("STM8 buffer descriptor"));
+		if (!bKnown || Reader.Read<uint32>(4, TEXT("STM8 reserved")) || Reader.Read<uint32>(8, TEXT("STM8 runtime offset")) != 16 || Buffer < 16 + 0x480)
+			return Reader.Fail(TEXT("STM8 header"), 0, TEXT("unsupported STM8 material profile"));
+		if (!Reader.Range(16, Buffer - 16, 1, TEXT("STM8 runtime metadata"))) return false;
+		FREBinaryReader Runtime(Bytes.Slice(16, int32(Buffer - 16)), Source + TEXT(" [STM8 runtime]"), Error);
+		const uint8 Count = Runtime.Read<uint8>(0x42, TEXT("material count"));
+		const uint64 Table = Runtime.Read<uint64>(0x68, TEXT("material names"));
+		if (!Count || !Runtime.Range(Table, Count, 8, TEXT("material names"))) return Runtime.Fail(TEXT("material names"), Table, TEXT("missing material names"));
+		TArray<FString> Parsed;
+		for (uint32 I = 0; I < Count; ++I)
+		{
+			FString Name = Runtime.String(Runtime.Read<uint64>(Table + I * 8, TEXT("material name pointer")), true, TEXT("material name"));
+			if (!Runtime.Ok()) return false;
+			if (Name.IsEmpty() || Parsed.Contains(Name)) return Runtime.Fail(TEXT("material name"), Table + I * 8, TEXT("empty or duplicate material name"));
+			Parsed.Add(MoveTemp(Name));
+		}
+		Names = MoveTemp(Parsed);
+		return true;
+	}
 	const uint32 Version = Reader.Read<uint32>(4, TEXT("version"));
 	const bool bMply = Magic == 0x594c504d;
-	const bool bCurrent = Version == 251205828;
-	if ((Magic != 0x4853454d && !bMply) || (Version != 230517984 && !bCurrent) || (bMply && !bCurrent))
+	const bool bLegacyRE4 = Version == 220822879;
+	const bool bCurrent = Version == 251205828 || Version == 240704828 || Version == 250203152 || Version == 250707828;
+	if ((Magic != 0x4853454d && !bMply) || (Version != 230517984 && !bLegacyRE4 && !bCurrent) || (bMply && !bCurrent))
 	{
-		return Reader.Fail(TEXT("mesh header"), 0, TEXT("unsupported DD2 MESH/MPLY version"));
+		return Reader.Fail(TEXT("mesh header"), 0, TEXT("unsupported MESH/MPLY version"));
 	}
-	if (bCurrent && !Reader.Range(0, 176, 1, TEXT("mesh header")))
+	if (!Reader.Range(0, bCurrent ? 176 : bLegacyRE4 ? 168 : 144, 1, TEXT("mesh header")))
 	{
 		return false;
 	}
@@ -26,7 +49,7 @@ bool RE2UE::ReadMeshMaterialNames(TConstArrayView<uint8> Bytes, const FString& S
 	}
 	const uint32 NameCount = bCurrent ? Reader.Read<uint16>(20, TEXT("name count")) : Reader.Read<uint32>(20, TEXT("name count"));
 	const uint64 MaterialIndices = Reader.Read<uint64>(bCurrent ? 128 : 112, TEXT("material names"));
-	const uint64 NameTable = Reader.Read<uint64>(bCurrent ? 152 : 136, TEXT("name table"));
+	const uint64 NameTable = Reader.Read<uint64>(bCurrent ? 152 : bLegacyRE4 ? 144 : 136, TEXT("name table"));
 	uint32 MaterialCount = 0;
 	if (bMply)
 	{
@@ -45,6 +68,12 @@ bool RE2UE::ReadMeshMaterialNames(TConstArrayView<uint8> Bytes, const FString& S
 	else
 	{
 		const uint64 Main = Reader.Read<uint64>(bCurrent ? 48 : 32, TEXT("LOD header"));
+		if (Version == 250707828 && !Main && !NameCount && !MaterialIndices &&
+		    Reader.Read<uint64>(64, TEXT("occlusion LOD")) && !Reader.Read<uint64>(120, TEXT("bone header")))
+		{
+			Names = {TEXT("Occlusion")};
+			return Reader.Ok();
+		}
 		if (!Reader.Range(Main, 2, 1, TEXT("LOD header")))
 		{
 			return false;

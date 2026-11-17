@@ -1,0 +1,453 @@
+{
+  "scope": "16 remaining MESH/MPLY refusals; source bytes read independently and referenced indices inspected, not repaired",
+  "counts": {
+    "zero_skin_weights": 7,
+    "unknown_nonzero_type6": 1,
+    "nonfinite_uv": 8
+  },
+  "files": [
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch03/061/000/4/ch03_061_0004.mesh.241111606",
+      "geometryFile": "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/character/ch03/061/000/4/ch03_061_0004.mesh.241111606",
+      "sourceSha256": "9b90acb185718bbd04f70af524da8fdbfc301e1c4249b33e3e497dc70378b509",
+      "offset": "0x2e8960",
+      "category": "zero_skin_weights",
+      "actualReaderError": "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/character/ch03/061/000/4/ch03_061_0004.mesh.241111606: weights at offset 0x2e8960: unweighted skeletal vertex",
+      "independentTriangleReferenceTrace": [
+        "slot 2 typ 4 vi 19877 refs [(1, 0, 2, 2)] raw 00000000"
+      ],
+      "primaryRecordHex": "35d450c335d450c30000000000000000",
+      "primaryWeightBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "packedIndices": [
+        53,
+        53,
+        53,
+        53,
+        53,
+        53
+      ],
+      "boneCount": 383,
+      "paletteCount": 53,
+      "indicesEqualPaletteEnd": true,
+      "extraRecordHex": "35d4500335d450030000000000000000",
+      "extraWeightBytes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/74/0000/it8074_0000_1.mesh.241111606",
+      "geometryFile": "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/74/0000/it8074_0000_1.mesh.241111606",
+      "sourceSha256": "24c69afae009b9ce0a0510e6ad7b9a058b9b3b0fb288dc6293bc9bcbdefe2625",
+      "offset": "0xe37c8",
+      "category": "unknown_nonzero_type6",
+      "actualReaderError": "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/74/0000/it8074_0000_1.mesh.241111606: auxiliary vertex data at offset 0xe37c8: unsupported nonzero type-6 data",
+      "independentTriangleReferenceTrace": [],
+      "firstNonzeroWordHex": "2039453b",
+      "observedType": 6,
+      "stride": 4,
+      "streamSlots": {
+        "main": {
+          "vertices": 2196,
+          "nonzero": 0
+        },
+        "1": {
+          "vertices": 33278,
+          "nonzero": 33278
+        },
+        "2": {
+          "vertices": 17835,
+          "nonzero": 0
+        },
+        "3": {
+          "vertices": 10169,
+          "nonzero": 0
+        }
+      },
+      "semanticStatus": "Unknown. Half-like bit patterns alone do not establish UV semantics; source is rejected."
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it85/76/0000/it8576_0000_0.mesh.241111606",
+      "geometryFile": "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it85/76/0000/it8576_0000_0.mesh.241111606",
+      "sourceSha256": "dae91876c0a3ddb94d1a9dda871ff012935c7e240a997e3472ab437e3e705972",
+      "offset": "0x86458",
+      "category": "zero_skin_weights",
+      "actualReaderError": "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it85/76/0000/it8576_0000_0.mesh.241111606: weights at offset 0x86458: unweighted skeletal vertex",
+      "independentTriangleReferenceTrace": [
+        "slot 2 typ 4 vi 236 refs [(1, 0, 0, 3)] raw 00000000"
+      ],
+      "primaryRecordHex": "010410c0010410c00000000000000000",
+      "primaryWeightBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "packedIndices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "boneCount": 2,
+      "paletteCount": 1,
+      "indicesEqualPaletteEnd": true
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it83/17/0000/it8317_0000_1.mesh.241111606",
+      "geometryFile": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it83/17/0000/it8317_0000_1.mesh.241111606",
+      "sourceSha256": "45ebde0685f188b44bcd2353d1ba0d4fb94b970bd936d9d0bc8653c0ddcdcc18",
+      "offset": "0x8940e4",
+      "category": "nonfinite_uv",
+      "actualReaderError": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it83/17/0000/it8317_0000_1.mesh.241111606: UV at offset 0x8940e4: non-finite UV",
+      "independentTriangleReferenceTrace": [
+        "MPLY lod 0 cluster 1399 uv 1 vi 49 raw b73900fc references 4"
+      ],
+      "halfWords": [
+        "0x39b7",
+        "0xfc00"
+      ],
+      "values": [
+        "0.71435546875",
+        "-inf"
+      ],
+      "rawUVHex": "b73900fc"
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm45/sm45_062/sm45_062_00.mesh.241111606",
+      "geometryFile": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm45/sm45_062/sm45_062_00.mesh.241111606",
+      "sourceSha256": "dbb9e399ee6fde7af76ae8240fa4bf590866c554ac28069d206437ff96f83ccc",
+      "offset": "0x1442cc",
+      "category": "nonfinite_uv",
+      "actualReaderError": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm45/sm45_062/sm45_062_00.mesh.241111606: UV at offset 0x1442cc: non-finite UV",
+      "independentTriangleReferenceTrace": [
+        "MPLY lod 0 cluster 119 uv 0 vi 29 raw 007c507b references 1"
+      ],
+      "halfWords": [
+        "0x7c00",
+        "0x7b50"
+      ],
+      "values": [
+        "inf",
+        "59904.0"
+      ],
+      "rawUVHex": "007c507b"
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh.221108797",
+      "geometryFile": "F:/Reverse/REEngine/MHW/natives/stm/re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh.221108797",
+      "sourceSha256": "87496a85de68a8bb003b60575d5ff7ab6087e2bade6917f13e402e789cc5f8f3",
+      "offset": "0xf5a94",
+      "category": "nonfinite_uv",
+      "actualReaderError": "F:/Reverse/REEngine/MHW/natives/stm/re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh.221108797: UV at offset 0xf5a94: non-finite UV",
+      "independentTriangleReferenceTrace": [
+        "slot 0 typ 2 vi 9553 refs [(0, 10, 0, 1)] raw f8fff8ff"
+      ],
+      "halfWords": [
+        "0xfff8",
+        "0xfff8"
+      ],
+      "values": [
+        "nan",
+        "nan"
+      ],
+      "rawUVHex": "f8fff8ff"
+    },
+    {
+      "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh.260209350",
+      "geometryFile": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh.260209350",
+      "sourceSha256": "56003382d157ef41f37358011945d408a7d1689203a9d2407848a66fa63eee9f",
+      "offset": "0x174b10",
+      "category": "nonfinite_uv",
+      "actualReaderError": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh.260209350: UV at offset 0x174b10: non-finite UV",
+      "independentTriangleReferenceTrace": [
+        "slot 0 typ 2 vi 10 refs [(0, 0, 0, 1)] raw 007e007e"
+      ],
+      "halfWords": [
+        "0x7e00",
+        "0x7e00"
+      ],
+      "values": [
+        "nan",
+        "nan"
+      ],
+      "rawUVHex": "007e007e"
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0150/40/ch0150_40.mesh.251121828",
+      "geometryFile": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0150/40/ch0150_40.mesh.251121828",
+      "sourceSha256": "d6fc7ba00a27c102d544aef830bf78f5e11db7ec7b7accc1ccd490061808131a",
+      "offset": "0x4a69ec",
+      "category": "zero_skin_weights",
+      "actualReaderError": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0150/40/ch0150_40.mesh.251121828: weights at offset 0x4a69ec: unweighted skeletal vertex",
+      "independentTriangleReferenceTrace": [
+        "slot 0 typ 4 vi 109647 refs [(0, 0, 3, 2)] raw 00000000"
+      ],
+      "primaryRecordHex": "b3cc32cbb3cc32cb0000000000000000",
+      "primaryWeightBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "packedIndices": [
+        179,
+        179,
+        179,
+        179,
+        179,
+        179
+      ],
+      "boneCount": 185,
+      "paletteCount": 179,
+      "indicesEqualPaletteEnd": true,
+      "extraRecordHex": "b3cc320bb3cc320b0000000000000000",
+      "extraWeightBytes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch05/ch0545/01/ch0545_01.mesh.251121828",
+      "geometryFile": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch05/ch0545/01/ch0545_01.mesh.251121828",
+      "sourceSha256": "144c6b28e8bc9df930bdc2980d162982cd462721f1bb63e8b741d96875182bae",
+      "offset": "0x1cb20c",
+      "category": "zero_skin_weights",
+      "actualReaderError": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch05/ch0545/01/ch0545_01.mesh.251121828: weights at offset 0x1cb20c: unweighted skeletal vertex",
+      "independentTriangleReferenceTrace": [
+        "slot 1 typ 4 vi 4460 refs [(0, 0, 1, 2)] raw 00000000"
+      ],
+      "primaryRecordHex": "4c30c1c44c30c1c40000000000000000",
+      "primaryWeightBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "packedIndices": [
+        76,
+        76,
+        76,
+        76,
+        76,
+        76
+      ],
+      "boneCount": 85,
+      "paletteCount": 76,
+      "indicesEqualPaletteEnd": true,
+      "extraRecordHex": "4c30c1044c30c1040000000000000000",
+      "extraWeightBytes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch62/ch6200/00/ch6200_00.mesh.251121828",
+      "geometryFile": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch62/ch6200/00/ch6200_00.mesh.251121828",
+      "sourceSha256": "2f050f9f8eae0abf4041bd91a8eb990bb5b322d1bae4f588bb12ad2d04ac4d7c",
+      "offset": "0xda8ee8",
+      "category": "zero_skin_weights",
+      "actualReaderError": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch62/ch6200/00/ch6200_00.mesh.251121828: weights at offset 0xda8ee8: unweighted skeletal vertex",
+      "independentTriangleReferenceTrace": [
+        "slot 0 typ 4 vi 317606 refs [(3, 4, 3, 2)] raw 00000000"
+      ],
+      "primaryRecordHex": "eaa8a3ceeaa8a3ce0000000000000000",
+      "primaryWeightBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "packedIndices": [
+        234,
+        234,
+        234,
+        234,
+        234,
+        234
+      ],
+      "boneCount": 265,
+      "paletteCount": 234,
+      "indicesEqualPaletteEnd": true
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch81/ch8100/10/ch8100_10.mesh.251121828",
+      "geometryFile": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch81/ch8100/10/ch8100_10.mesh.251121828",
+      "sourceSha256": "a12fc6bb4483eebcd00dd3b9c71b0022697d8edd5d2e458e948c408ecd5c97da",
+      "offset": "0x5c011c",
+      "category": "zero_skin_weights",
+      "actualReaderError": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch81/ch8100/10/ch8100_10.mesh.251121828: weights at offset 0x5c011c: unweighted skeletal vertex",
+      "independentTriangleReferenceTrace": [
+        "slot 1 typ 4 vi 75305 refs [(0, 0, 1, 5)] raw 00000000"
+      ],
+      "primaryRecordHex": "071c70c0071c70c00000000000000000",
+      "primaryWeightBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "packedIndices": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "boneCount": 16,
+      "paletteCount": 7,
+      "indicesEqualPaletteEnd": true
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_057/sm33_057_00.mesh.251121828",
+      "geometryFile": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_057/sm33_057_00.mesh.251121828",
+      "sourceSha256": "8e28551e0499e3034af2daeeea2248310369deea99d2bb895303c757e669ae33",
+      "offset": "0x129f60",
+      "category": "nonfinite_uv",
+      "actualReaderError": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_057/sm33_057_00.mesh.251121828: UV at offset 0x129f60: non-finite UV",
+      "independentTriangleReferenceTrace": [
+        "slot 0 typ 2 vi 31749 refs [(0, 0, 2, 1)] raw 007e007e"
+      ],
+      "halfWords": [
+        "0x7e00",
+        "0x7e00"
+      ],
+      "values": [
+        "nan",
+        "nan"
+      ],
+      "rawUVHex": "007e007e"
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828",
+      "geometryFile": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828",
+      "sourceSha256": "25f173009f570316a564278e96d67020a6b1e283c1cdf86b2e77a814c19a52f4",
+      "offset": "0xb7a60",
+      "category": "zero_skin_weights",
+      "actualReaderError": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828: weights at offset 0xb7a60: unweighted skeletal vertex",
+      "independentTriangleReferenceTrace": [
+        "slot 1 typ 4 vi 2553 refs [(0, 0, 1, 7)] raw 00000000"
+      ],
+      "primaryRecordHex": "1a68a0c11a68a0c10000000000000000",
+      "primaryWeightBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "packedIndices": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "boneCount": 38,
+      "paletteCount": 26,
+      "indicesEqualPaletteEnd": true
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm32/sm32_041/sm32_041_00.mesh.251121828",
+      "geometryFile": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm32/sm32_041/sm32_041_00.mesh.251121828",
+      "sourceSha256": "4324121f8e2b70190095c2990cf3bc219625a930b4bc320a698a3d3051e4c02f",
+      "offset": "0x1e9cac",
+      "category": "nonfinite_uv",
+      "actualReaderError": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm32/sm32_041/sm32_041_00.mesh.251121828: UV at offset 0x1e9cac: non-finite UV",
+      "independentTriangleReferenceTrace": [
+        "MPLY lod 0 cluster 337 uv 1 vi 1 raw 007e007e references 1"
+      ],
+      "halfWords": [
+        "0x7e00",
+        "0x7e00"
+      ],
+      "values": [
+        "nan",
+        "nan"
+      ],
+      "rawUVHex": "007e007e"
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh.251121828",
+      "geometryFile": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh.251121828",
+      "sourceSha256": "e724c682ddfa68b48512cc5e7e7e3f58777a650c4267b2cfc8dec2781b0acae5",
+      "offset": "0x41e06c",
+      "category": "nonfinite_uv",
+      "actualReaderError": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh.251121828: UV at offset 0x41e06c: non-finite UV",
+      "independentTriangleReferenceTrace": [
+        "MPLY lod 0 cluster 224 uv 0 vi 91 raw 007e007e references 1"
+      ],
+      "halfWords": [
+        "0x7e00",
+        "0x7e00"
+      ],
+      "values": [
+        "nan",
+        "nan"
+      ],
+      "rawUVHex": "007e007e"
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm36/sm36_040/sm36_040_00.mesh.251121828",
+      "geometryFile": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm36/sm36_040/sm36_040_00.mesh.251121828",
+      "sourceSha256": "e9035b3c992cbef81baabb3187b63cbc78763d5c6bbf4a7c7445ad03020047e4",
+      "offset": "0xd33c0",
+      "category": "nonfinite_uv",
+      "actualReaderError": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm36/sm36_040/sm36_040_00.mesh.251121828: UV at offset 0xd33c0: non-finite UV",
+      "independentTriangleReferenceTrace": [
+        "MPLY lod 1 cluster 162 uv 0 vi 29 raw 007e007e references 1"
+      ],
+      "halfWords": [
+        "0x7e00",
+        "0x7e00"
+      ],
+      "values": [
+        "nan",
+        "nan"
+      ],
+      "rawUVHex": "007e007e"
+    }
+  ]
+}

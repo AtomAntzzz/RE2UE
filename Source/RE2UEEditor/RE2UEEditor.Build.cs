@@ -15,6 +15,7 @@ public class RE2UEEditor : ModuleRules
 			"AnimGraph", "AnimGraphRuntime", "BlueprintGraph", "KismetCompiler", "PhysicsCore", "Chaos", "AgentGraphTools"
 		});
 		PrivateIncludePaths.Add(System.IO.Path.Combine(ModuleDirectory, "../ThirdParty/zstd"));
+		RuntimeDependencies.Add("$(PluginDir)/Source/ThirdParty/GDeflate/Win64/pragmata_gdeflate_x64.dll");
 		AddEngineThirdPartyPrivateStaticDependencies(Target, "FreeImage", "zlib", "OpenSSL");
 	}
 }

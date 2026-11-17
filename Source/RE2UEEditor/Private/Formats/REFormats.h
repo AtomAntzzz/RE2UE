@@ -8,8 +8,8 @@ struct FREVertex
 	float TangentSign = 1;
 	FVector2f UV[3];
 	FColor Color = FColor::White;
-	uint16 Bones[8] = {};
-	float Weights[8] = {};
+	uint16 Bones[12] = {};
+	float Weights[12] = {};
 };
 
 struct FRESubMesh
@@ -31,6 +31,7 @@ struct FREMeshLOD
 	TArray<FRESubMesh> SubMeshes;
 	int32 UVChannels = 1;
 	bool bRecomputeTangents = false;
+	bool bRecomputeNormals = false;
 };
 
 struct FREMesh
@@ -54,6 +55,7 @@ struct FRETexture
 	int32 Width = 0, Height = 0;
 	EPixelFormat Format = PF_Unknown;
 	bool bSRGB = false;
+	bool bSignedBC6 = false;
 	TArray<uint8> Blocks;
 };
 
@@ -61,6 +63,7 @@ namespace RE2UE
 {
 	bool ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error);
 	bool ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error);
+	bool ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error);
 	bool ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FREMaterial>& Out, FString& Error);
 	bool ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FRETexture& Out, FString& Error);
 } // namespace RE2UE

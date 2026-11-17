@@ -169,7 +169,7 @@ bool FREPixelReferenceTest::RunTest(const FString&)
 	}
 	FImage Image;
 	FString Error;
-	if (!TestTrue(TEXT("Native decode"), RE2UE::DecodeBC(Blocks, 512, 1024, PF_BC7, false, Image, Error)))
+	if (!TestTrue(TEXT("Native decode"), RE2UE::DecodeBC(Blocks, 512, 1024, PF_BC7, false, Image, Error, false)))
 	{
 		return false;
 	}

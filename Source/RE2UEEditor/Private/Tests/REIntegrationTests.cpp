@@ -35,14 +35,14 @@ bool FREBC7Test::RunTest(const FString&)
 	}
 	FImage Image;
 	FString Error;
-	if (!TestTrue(TEXT("Decode source BC7 through Oodle"), RE2UE::DecodeBC(Bytes, 512, 1024, PF_BC7, false, Image, Error)))
+	if (!TestTrue(TEXT("Decode source BC7 through Oodle"), RE2UE::DecodeBC(Bytes, 512, 1024, PF_BC7, false, Image, Error, false)))
 	{
 		return false;
 	}
 	TestEqual(TEXT("Decoded width"), Image.SizeX, 512);
 	TestEqual(TEXT("Decoded height"), Image.SizeY, 1024);
 	TestEqual(TEXT("BGRA8 buffer length"), Image.RawData.Num(), int64(512 * 1024 * 4));
-	TestFalse(TEXT("Truncated BC7 rejected"), RE2UE::DecodeBC(MakeArrayView(Bytes).Left(16), 512, 1024, PF_BC7, false, Image, Error));
+	TestFalse(TEXT("Truncated BC7 rejected"), RE2UE::DecodeBC(MakeArrayView(Bytes).Left(16), 512, 1024, PF_BC7, false, Image, Error, false));
 	return true;
 }
 

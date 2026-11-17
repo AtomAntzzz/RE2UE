@@ -3,17 +3,20 @@
 
 bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error)
 {
-	// DD2 .260421070, internal 251205828. Meshlets keep their compressed
-	// attributes and byte indices in the main file; streaming holds an index copy.
+	// DD2, Wilds, Onimusha and PRAGMATA keep compressed meshlet attributes
+	// and byte indices in the main file; streaming holds an index copy.
 	FREBinaryReader R(Bytes, Source, Error);
 	if (!R.Range(0, 176, 1, TEXT("MPLY header")))
 	{
 		return false;
 	}
+	const uint32 Version = R.Read<uint32>(4, TEXT("version"));
+	const bool bWilds = Version == 240704828;
+	const bool bPragmata = Version == 250707828;
 	if (R.Read<uint32>(0, TEXT("magic")) != 0x594c504d ||
-	    R.Read<uint32>(4, TEXT("version")) != 251205828)
+	    (Version != 251205828 && Version != 250203152 && !bWilds && !bPragmata))
 	{
-		return R.Fail(TEXT("MPLY header"), 0, TEXT("unsupported DD2 MPLY version"));
+		return R.Fail(TEXT("MPLY header"), 0, TEXT("unsupported MPLY version"));
 	}
 	if (R.Read<uint32>(8, TEXT("file size")) != uint32(Bytes.Num()))
 	{
@@ -148,6 +151,7 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			const uint32 Material = R.Read<uint8>(Entry + 14, TEXT("cluster material"));
 			const uint64 Packed = R.Read<uint64>(Compact + I * 16, TEXT("compact cluster"));
 			const uint32 Flags = R.Read<uint32>(Entry + 28, TEXT("cluster flags"));
+			const bool bSkin = !bWilds && (Flags & 0x40);
 			if (!VertexCount || !IndexCount || Material >= MaterialCount || VertexCount != (Packed & 255) ||
 			    IndexCount != ((Packed >> 8) & 511) || Material != ((Packed >> 23) & 255))
 			{
@@ -159,7 +163,7 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			{
 				return R.Fail(TEXT("cluster flags"), Entry + 28, TEXT("unsupported position or skin encoding"));
 			}
-			if (!Palette.IsEmpty() && !(Flags & 0x40))
+			if (!Palette.IsEmpty() && !bSkin)
 			{
 				return R.Fail(TEXT("cluster skin"), Entry + 28, TEXT("deforming meshlet is missing weights"));
 			}
@@ -177,7 +181,7 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			}
 			uint64 Cursor = Align(Positions + VertexCount * PositionStride, uint64(4));
 			const uint64 Normals = Cursor;
-			const uint32 NormalStride = Flags & 0x20 ? 4 : 8;
+			const uint32 NormalStride = Flags & (bWilds ? 0x40 : 0x20) ? 4 : 8;
 			const uint32 NormalCount = Flags & 1 ? 1 : VertexCount;
 			if (!R.Range(Cursor, NormalCount, NormalStride, TEXT("cluster normals")))
 			{
@@ -185,7 +189,7 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			}
 			Cursor += NormalCount * NormalStride;
 			LOD.bRecomputeTangents |= NormalStride == 4;
-			if ((Flags & 0x8020) == 0x8020)
+			if (!bPragmata && (Flags & 0x8000) && (bWilds || NormalStride == 4))
 			{
 				const uint32 Size = ((VertexCount + 31) / 32) * 4;
 				if (!R.Range(Cursor, Size, 1, TEXT("tangent bitset")))
@@ -210,7 +214,7 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 				}
 			}
 			const uint64 Skin = Cursor;
-			if (Flags & 0x40)
+			if (bSkin)
 			{
 				const uint32 Count = Flags & 0x80 ? 1 : VertexCount;
 				if (!R.Range(Cursor, Count, 16, TEXT("cluster skin")))
@@ -233,6 +237,8 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			{
 				return R.Fail(TEXT("cluster attributes"), Cursor, TEXT("attribute sizes disagree with next cluster"));
 			}
+			// Compact 8/10-bit positions retain the 16-bit quantization step;
+			// only the midpoint and stored integer width change.
 			const double PositionStep = FMath::Pow(2.0, int32(Flags >> 24) - 127) / 65535.0;
 			const double CenterScale = FMath::Pow(2.0, int32((Flags >> 16) & 255) - 127);
 			const double Midpoint = ((1u << PositionBits) - 1) * 0.5;
@@ -289,14 +295,24 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 						}
 					}
 				}
-				if (Flags & 0x40)
+				if (bSkin)
 				{
 					const uint64 W = Skin + (Flags & 0x80 ? 0 : V * 16);
+					const bool bPackedBones = Version != 251205828;
+					if (bPackedBones &&
+					    ((R.Read<uint32>(W, TEXT("packed weight bones")) >> 30) != 3 ||
+					     (R.Read<uint32>(W + 4, TEXT("packed weight bones")) >> 30) != 3 ||
+					     R.Read<uint16>(W + 14, TEXT("unused weights"))))
+					{
+						return R.Fail(TEXT("cluster skin"), W, TEXT("unsupported packed weight layout"));
+					}
 					uint32 Sum = 0;
-					for (uint32 Influence = 0; Influence < 8; ++Influence)
+					for (uint32 Influence = 0; Influence < (bPackedBones ? 6u : 8u); ++Influence)
 					{
 						const uint8 Weight = R.Read<uint8>(W + 8 + Influence, TEXT("weight"));
-						const uint8 Bone = R.Read<uint8>(W + Influence, TEXT("weight bone"));
+						const uint16 Bone = bPackedBones ?
+						    (R.Read<uint32>(W + (Influence / 3) * 4, TEXT("weight bone")) >> ((Influence % 3) * 10)) & 1023 :
+						    R.Read<uint8>(W + Influence, TEXT("weight bone"));
 						if (Weight && !Palette.IsValidIndex(Bone))
 						{
 							return R.Fail(TEXT("weight bone"), W + Influence, TEXT("outside bone palette"));

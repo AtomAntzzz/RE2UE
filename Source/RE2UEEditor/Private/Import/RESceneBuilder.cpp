@@ -64,7 +64,7 @@ static bool LoadSceneMeshPayload(FREPreparedAsset& Child, const FREOperationRequ
 		}
 		FRETexture Source;
 		if (!Read(Texture.UsedSource) || !RE2UE::ReadTex(Bytes, Texture.UsedSource, Source, Error) ||
-		    !RE2UE::DecodeBC(Source.Blocks, Source.Width, Source.Height, Source.Format, Texture.bSRGB, Texture.Image, Error))
+		    !RE2UE::DecodeBC(Source.Blocks, Source.Width, Source.Height, Source.Format, Texture.bSRGB, Texture.Image, Error, Source.bSignedBC6))
 		{
 			FailedTextures.Add(Package);
 			RE2UE::Issue(Result,

@@ -73,8 +73,8 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, 
 		auto Weights = Skeletal.GetVertexSkinWeights();
 		for (int32 I = 0; I < LOD.Vertices.Num(); ++I)
 		{
-			TArray<UE::AnimationCore::FBoneWeight, TInlineAllocator<8>> Values;
-			for (int32 B = 0; B < 8; ++B)
+			TArray<UE::AnimationCore::FBoneWeight, TInlineAllocator<12>> Values;
+			for (int32 B = 0; B < UE_ARRAY_COUNT(LOD.Vertices[I].Weights); ++B)
 			{
 				if (LOD.Vertices[I].Weights[B] > 0)
 				{
@@ -124,7 +124,7 @@ bool RE2UE::BuildStatic(UStaticMesh* Asset,
 		Model.ReductionSettings.PercentTriangles = 1.f;
 		Model.ReductionSettings.PercentVertices = 1.f;
 		Model.ReductionSettings.BaseLODModel = LODIndex;
-		Model.BuildSettings.bRecomputeNormals = false;
+		Model.BuildSettings.bRecomputeNormals = LOD.bRecomputeNormals;
 		Model.BuildSettings.bRecomputeTangents = LOD.bRecomputeTangents;
 		Model.BuildSettings.bGenerateLightmapUVs = false;
 		Model.BuildSettings.bRemoveDegenerates = false;
@@ -211,8 +211,8 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 		LODInfo->ReductionSettings.BaseLOD = LODIndex;
 		LODInfo->ReductionSettings.NumOfTrianglesPercentage = 1.f;
 		LODInfo->ReductionSettings.NumOfVertPercentage = 1.f;
-		LODInfo->ReductionSettings.MaxBonesPerVertex = 8;
-		LODInfo->BuildSettings.bRecomputeNormals = false;
+		LODInfo->ReductionSettings.MaxBonesPerVertex = UE_ARRAY_COUNT(LOD.Vertices[0].Weights);
+		LODInfo->BuildSettings.bRecomputeNormals = LOD.bRecomputeNormals;
 		LODInfo->BuildSettings.bRecomputeTangents = LOD.bRecomputeTangents;
 		LODInfo->BuildSettings.bRemoveDegenerates = false;
 		LODInfo->BuildSettings.bUseFullPrecisionUVs = true;

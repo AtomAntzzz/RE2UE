@@ -498,7 +498,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			Out.Result.Dependencies.Add(MoveTemp(Dependency));
 		}
 		bOptionalDependency = bWasOptional;
-		if (bDecode && !DecodeBC(Selected.Blocks, Selected.Width, Selected.Height, Selected.Format, bColor, Prepared.Image, Error))
+		if (bDecode && !DecodeBC(Selected.Blocks, Selected.Width, Selected.Height, Selected.Format, bColor, Prepared.Image, Error, Selected.bSignedBC6))
 		{
 			Block(TEXT("DecodeFailed"), Prepared.UsedSource, Error);
 			return false;

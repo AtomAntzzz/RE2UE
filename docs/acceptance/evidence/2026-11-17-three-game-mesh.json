@@ -1,0 +1,378 @@
+{
+  "scope": "Three-game MESH/MPLY source readers only; no import/render claim",
+  "selection_seed": 20261117,
+  "inventory": {
+    "MHW": {
+      "mesh": 4825,
+      "mply": 3832,
+      "legacy_mesh": 77
+    },
+    "OnimushaWOTS": {
+      "mesh": 1555,
+      "mply": 3915
+    },
+    "PRAGMATA": {
+      "mesh": 1610,
+      "mply": 11454
+    }
+  },
+  "reference_parser": {
+    "repository": "F:/Reverse/REEngine/alphazolam/fmt_RE_MESH-onimusha-wots",
+    "commit": "4c003f66486ddf5e774a5c01a3ff7d865985702f",
+    "files_attempted": 45,
+    "files_parsed": 42,
+    "vertices": 2105507,
+    "lods": 156,
+    "refusals": [
+      {
+        "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/49/0000/it8249_0000_3.mesh.241111606",
+        "type": "mesh",
+        "game": "MHW",
+        "ok": false,
+        "error": "bone-index-out-of-range"
+      },
+      {
+        "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/74/0000/it8074_0000_1.mesh.241111606",
+        "type": "mesh",
+        "game": "MHW",
+        "ok": false,
+        "error": "structural-profile-mismatch:vertex-elements"
+      },
+      {
+        "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/st/st20/st20_302/st20_302_occ.mesh.251121828",
+        "type": "mesh",
+        "game": "PRAGMATA",
+        "ok": false,
+        "error": "structural-profile-mismatch:name-count"
+      }
+    ]
+  },
+  "mply_bbox_oracle": {
+    "files": 112,
+    "vertices_by_bits": {
+      "8": 487802,
+      "10": 1845373,
+      "16": 10713225
+    },
+    "bbox_rounding_exceptions": [
+      {
+        "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/st/st12/st12_105/st12_105.mesh.251121828",
+        "violations": {
+          "16": 24
+        },
+        "max_excess": {
+          "16": 1.5139810788128427e-05
+        }
+      }
+    ]
+  },
+  "wide_rigid_oracle": [
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/01/0000/it8201_0000_1.mesh.241111606",
+      "palette": 1432,
+      "vertices": 179781,
+      "used": 1432,
+      "invalid_records": 0,
+      "bbox_violations": 0,
+      "max_bbox_excess": 1.1920928955078125e-07,
+      "truncated_u10_outside_bone_bbox": 44870,
+      "expectedSkinSha1": "b97f54866ce8215e3fb9dca1af20cb6b1089326d"
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/56/0000/it8256_0000_0.mesh.241111606",
+      "palette": 1110,
+      "vertices": 41698,
+      "used": 1110,
+      "invalid_records": 0,
+      "bbox_violations": 0,
+      "max_bbox_excess": 1.487741059236214e-07,
+      "truncated_u10_outside_bone_bbox": 3901,
+      "expectedSkinSha1": "2cf01f5a9cbfce222ab1dc1e59000128876a9909"
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/03/0000/it8203_0000_1.mesh.241111606",
+      "palette": 1175,
+      "vertices": 117659,
+      "used": 1175,
+      "invalid_records": 0,
+      "bbox_violations": 0,
+      "max_bbox_excess": 8.614733815193176e-08,
+      "truncated_u10_outside_bone_bbox": 15707,
+      "expectedSkinSha1": "8fca8df1e9b2c4a2b20e716fa0f2ad88a76b7bb5"
+    }
+  ],
+  "numerical_comparison": {
+    "compared": 153,
+    "expected": 154,
+    "compared_by_game": {
+      "MHW": 54,
+      "OnimushaWOTS": 53,
+      "PRAGMATA": 46
+    },
+    "issues": [],
+    "paths": [
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it02/00/0005/it0200_0005_1.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch02/006/001/2/ch02_006_0012.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it89/45/0000/it8945_0000_0.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it90/02/0018/it9002_0018_0.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm43/sm43_215/sm43_215_04.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch02/066/000/6/ch02_066_0006.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/001/0/513/ch01_001_0513.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch05/002/2000/ch05_002_2000.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/vfx/mesh/common/other/bubble/11_bubble_00.mesh.241111606",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch1/ch100/12/00/ch100_12_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch2/ch210/20/40/ch210_20_40.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch023_00/11/ch023_00_11.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it4/it453_0341/it453_0341_00.mesh.260209350",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch75/ch7500/03/ch7500_03.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm7x/sm75/sm75_028/sm75_028_00.mesh.251121828",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/library/light/lightpostlibrary/lp_assets/mesh/check/cube_a.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch00/000/0000/ch00_000_0000.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch80/506/0000/ch80_506_0000_wing.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it00/00/0027/it0000_0027_0.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it02/99/0000/it0299_0000_0.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/000/0/999/ch01_000_0999.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch02/001/001/5/ch02_001_0015.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch02/002/000/2/ch02_002_0002.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch02/061/000/5/ch02_061_0005.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch02/061/000/6/ch02_061_0006.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it11/99/0004/it1199_0004_0.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it51/02/0002/it5102_0002_0.mesh.241111606",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/light/light_assets/mesh/probebakemesh/emilight_cylinder_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch2/ch200/01/01/ch200_01_01.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch2/ch200/02/05/ch200_02_05.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch011_00/11/ch011_00_11.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch2/ch200/03/02/ch200_03_02.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch2/ch200/10/61/ch200_10_61.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch002_00/10/ch002_00_10.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch2/ch200/06/00/ch200_06_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it4/it452_0181/it452_0181_00.mesh.260209350",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/00/ch0000_00_playergame.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch79/ch7900/62/ch7900_62.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0050/00/ch0050_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch75/ch7500/20/ch7500_20.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/15/ch0000_15.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/item/model/it00010/wp7100/00/wp7100_00.mesh.251121828",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm01/sm01_130/sm01_130_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm43/sm43_062/sm43_062_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/03/0000/it8203_0000_4.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/56/0000/it8256_0000_4.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm43/sm43_356/sm43_356_03.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm42/sm42_210/sm42_210_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm01/sm01_150/sm01_150_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm43/sm43_520/sm43_520_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm43/sm43_668/sm43_668_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/gamedesign/stage/st101/_export/proxylod/drawgrid_64_00_n12_p00_p18/drawgrid_64_00_n12_p00_p18.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm01/sm01_011/sm01_011_15.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm01/sm01_150/sm01_150_01.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm01/sm01_151/sm01_151_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm21/sm21_202/sm21_202_01.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm24/sm24_025/sm24_025_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm41/sm41_041/sm41_041_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm42/sm42_070/sm42_070_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it83/27/0000/it8327_0000_0.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm01/sm01_011/sm01_011_13.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm01/sm01_150/sm01_150_03.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm01/sm01_150/sm01_150_04.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm01/sm01_150/sm01_150_06.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm21/sm21_006/sm21_006_01.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm23/sm23_212/sm23_212_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm32/sm32_308/sm32_308_01.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm41/sm41_092/sm41_092_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm42/sm42_144/sm42_144_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm43/sm43_416/sm43_416_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm43/sm43_423/sm43_423_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm43/sm43_604/sm43_604_00.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm43/sm43_656/sm43_656_02.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/gamedesign/stage/st101/_export/proxylod/drawgrid_64_00_n15_p00_p20/drawgrid_64_00_n15_p00_p20.mesh.241111606",
+      "F:/Reverse/REEngine/MHW/natives/stm/gamedesign/stage/st101/_export/proxylod/drawgrid_64_00_n20_p00_p21/drawgrid_64_00_n20_p00_p21.mesh.241111606",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm53/sm53_0610/sm53_0610_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/stage/st214/st214_001/st214_001_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_0443/sm43_0443_00_100.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_0320/sm43_0320_00_100.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it4/it453_0311/it453_0311_02.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_0221/sm43_0221_00_200.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm53/sm53_1090/sm53_1090_00_101.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it3/it347_0000/it347_0000_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm13/sm13_0102/sm13_0102_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_0880/sm43_0880_011.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/stage/st201/st201_002/st201_002_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it4/it441_0030/it441_0030_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it4/it442_0221/it442_0221_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/item/it6/it653_0101/it653_0101_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0030/sm11_0030_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0030/sm11_0030_01.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm13/sm13_0160/sm13_0160_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm24/sm24_0010/sm24_0010_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm24/sm24_0010/sm24_0010_01.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm32/sm32_0016/sm32_0016_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm41/sm41_0004/sm41_0004_03.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_0280/sm43_0280_01.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_0860/sm43_0860_00_100.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_0880/sm43_0880_015.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_1220/sm43_1220_00_101.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm44/sm44_0000/sm44_0000_01.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm52/sm52_0120/sm52_0120_04.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm52/sm52_0120/sm52_0120_05.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm53/sm53_0601/sm53_0601_02.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm53/sm53_1020/sm53_1020_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm54/sm54_0050/sm54_0050_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm54/sm54_0051/sm54_0051_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm54/sm54_0250/sm54_0250_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm57/sm57_0024/sm57_0024_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/stage/st100/st100_000/st100_000_997.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/stage/st100/st100_001/st100_001_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/stage/st100/st100_002/st100_002_01.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/stage/st100/st100_006/st100_006_00.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/stage/st100/st100_201/st100_201_10.mesh.260209350",
+      "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/stage/st213/st213_050/st213_050_00.mesh.260209350",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm31/sm31_217/sm31_217_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm23/sm23_027/sm23_027_02.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm14/sm14_007/sm14_007_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm4x/sm43/sm43_047/sm43_047_01.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm29/sm29_076/sm29_076_01.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm29/sm29_108/sm29_108_0002.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm23/sm23_041/sm23_041_80.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm29/sm29_102/sm29_102_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm39/sm39_124/sm39_124_03.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm7x/sm75/sm75_011/sm75_011_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm20/sm20_012/sm20_012_02.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm29/sm29_027/sm29_027_0114.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm31/sm31_223/sm31_223_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm39/sm39_060/sm39_060_0001.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm4x/sm43/sm43_063/sm43_063_02.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm29/sm29_022/sm29_022_0749.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm30/sm30_024/sm30_024_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm12/sm12_009/sm12_009_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm13/sm13_013/sm13_013_85.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm13/sm13_029/sm13_029_0001.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm14/sm14_002/sm14_002_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm14/sm14_004/sm14_004_01.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm14/sm14_009/sm14_009_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm14/sm14_014/sm14_014_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm21/sm21_035/sm21_035_0000.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm23/sm23_018/sm23_018_0051.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm23/sm23_018/sm23_018_0102.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm23/sm23_039/sm23_039_8528.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm2x/sm26/sm26_023/sm26_023_0013.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm30/sm30_199/sm30_199_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm36/sm36_010/sm36_010_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm39/sm39_144/sm39_144_0402.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm39/sm39_203/sm39_203_01.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm39/sm39_203/sm39_203_02.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm39/sm39_208/sm39_208_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm6x/sm61/sm61_039/sm61_039_00.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm6x/sm69/sm69_103/sm69_103_01.mesh.251121828",
+      "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/st/st12/st12_105/st12_105.mesh.251121828"
+    ]
+  },
+  "failed_set_rerun": {
+    "total": 169,
+    "readable": 153,
+    "combined_counts_not_new_full_rerun": {
+      "MHW": {
+        "total": 8734,
+        "readable": 8728
+      },
+      "OnimushaWOTS": {
+        "total": 5470,
+        "readable": 5469
+      },
+      "PRAGMATA": {
+        "total": 13064,
+        "readable": 13055
+      }
+    },
+    "remaining_failures": [
+      {
+        "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch03/061/000/4/ch03_061_0004.mesh.241111606",
+        "error": "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/character/ch03/061/000/4/ch03_061_0004.mesh.241111606: weights at offset 0x2e8960: unweighted skeletal vertex"
+      },
+      {
+        "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/74/0000/it8074_0000_1.mesh.241111606",
+        "error": "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it80/74/0000/it8074_0000_1.mesh.241111606: auxiliary vertex data at offset 0xe37c8: unsupported nonzero type-6 data"
+      },
+      {
+        "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it85/76/0000/it8576_0000_0.mesh.241111606",
+        "error": "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it85/76/0000/it8576_0000_0.mesh.241111606: weights at offset 0x86458: unweighted skeletal vertex"
+      },
+      {
+        "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it83/17/0000/it8317_0000_1.mesh.241111606",
+        "error": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it83/17/0000/it8317_0000_1.mesh.241111606: UV at offset 0x8940e4: non-finite UV"
+      },
+      {
+        "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm45/sm45_062/sm45_062_00.mesh.241111606",
+        "error": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm45/sm45_062/sm45_062_00.mesh.241111606: UV at offset 0x1442cc: non-finite UV"
+      },
+      {
+        "path": "F:/Reverse/REEngine/MHW/natives/stm/re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh.221108797",
+        "error": "F:/Reverse/REEngine/MHW/natives/stm/re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh.221108797: UV at offset 0xf5a94: non-finite UV"
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh.260209350",
+        "error": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh.260209350: UV at offset 0x174b10: non-finite UV"
+      },
+      {
+        "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0150/40/ch0150_40.mesh.251121828",
+        "error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0150/40/ch0150_40.mesh.251121828: weights at offset 0x4a69ec: unweighted skeletal vertex"
+      },
+      {
+        "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch05/ch0545/01/ch0545_01.mesh.251121828",
+        "error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch05/ch0545/01/ch0545_01.mesh.251121828: weights at offset 0x1cb20c: unweighted skeletal vertex"
+      },
+      {
+        "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch62/ch6200/00/ch6200_00.mesh.251121828",
+        "error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch62/ch6200/00/ch6200_00.mesh.251121828: weights at offset 0xda8ee8: unweighted skeletal vertex"
+      },
+      {
+        "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch81/ch8100/10/ch8100_10.mesh.251121828",
+        "error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch81/ch8100/10/ch8100_10.mesh.251121828: weights at offset 0x5c011c: unweighted skeletal vertex"
+      },
+      {
+        "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_057/sm33_057_00.mesh.251121828",
+        "error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_057/sm33_057_00.mesh.251121828: UV at offset 0x129f60: non-finite UV"
+      },
+      {
+        "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828",
+        "error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828: weights at offset 0xb7a60: unweighted skeletal vertex"
+      },
+      {
+        "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm32/sm32_041/sm32_041_00.mesh.251121828",
+        "error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm32/sm32_041/sm32_041_00.mesh.251121828: UV at offset 0x1e9cac: non-finite UV"
+      },
+      {
+        "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh.251121828",
+        "error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh.251121828: UV at offset 0x41e06c: non-finite UV"
+      },
+      {
+        "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm36/sm36_040/sm36_040_00.mesh.251121828",
+        "error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm36/sm36_040/sm36_040_00.mesh.251121828: UV at offset 0xd33c0: non-finite UV"
+      }
+    ]
+  },
+  "stmesh": {
+    "reference": "REasy MIT 7277c235520d582ebd14e9d54df8649541ab89d0",
+    "reference_files": 508,
+    "reference_errors": [],
+    "re2ue_status": "2026-11-17 04:07:35 all 508 complete geometry hashes and boundaries passed; 04:07:39 all three native pipeline imports passed. Normal/tangent full hash, independent reload and render not claimed.",
+    "manifest": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/stmesh-full.json",
+    "manifest_sha256": "4bdb57e638e09f120b35142b55eb9f11e1bb95fbbaa9be553d990db819157183",
+    "games": {
+      "MHW": {
+        "files": 293,
+        "lods": 1747,
+        "vertices": 7358715
+      },
+      "OnimushaWOTS": {
+        "files": 187,
+        "lods": 1113,
+        "vertices": 3380098
+      },
+      "PRAGMATA": {
+        "files": 28,
+        "lods": 77,
+        "vertices": 337204
+      }
+    }
+  }
+}

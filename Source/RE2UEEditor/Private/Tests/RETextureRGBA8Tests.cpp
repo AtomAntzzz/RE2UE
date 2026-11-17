@@ -59,7 +59,7 @@ bool FRETextureRGBA8PixelsTest::RunTest(const FString&)
 			TestEqual(TEXT("Only packed top mip pixels retained"), Texture.Blocks.Num(), 16);
 			FImage Image;
 			if (!TestTrue(TEXT("Decode RGBA8 through the existing texture import entry point"),
-			        RE2UE::DecodeBC(Texture.Blocks, Texture.Width, Texture.Height, Texture.Format, Texture.bSRGB, Image, Error)))
+			        RE2UE::DecodeBC(Texture.Blocks, Texture.Width, Texture.Height, Texture.Format, Texture.bSRGB, Image, Error, Texture.bSignedBC6)))
 			{
 				AddError(Error);
 				return false;
@@ -106,13 +106,13 @@ bool FRETextureRGBA8InvalidTest::RunTest(const FString&)
 	FImage Image;
 	const uint8 Pixels[] = {1, 2, 3, 4, 5};
 	TestFalse(TEXT("Short RGBA pixel is rejected"),
-	    RE2UE::DecodeBC(MakeArrayView(Pixels).Left(3), 1, 1, PF_R8G8B8A8, false, Image, Error));
+	    RE2UE::DecodeBC(MakeArrayView(Pixels).Left(3), 1, 1, PF_R8G8B8A8, false, Image, Error, false));
 	TestFalse(TEXT("Trailing RGBA byte is rejected"),
-	    RE2UE::DecodeBC(Pixels, 1, 1, PF_R8G8B8A8, false, Image, Error));
+	    RE2UE::DecodeBC(Pixels, 1, 1, PF_R8G8B8A8, false, Image, Error, false));
 	TestFalse(TEXT("Wrong RGBA dimensions are rejected"),
-	    RE2UE::DecodeBC(MakeArrayView(Pixels).Left(4), 2, 1, PF_R8G8B8A8, false, Image, Error));
+	    RE2UE::DecodeBC(MakeArrayView(Pixels).Left(4), 2, 1, PF_R8G8B8A8, false, Image, Error, false));
 	TestFalse(TEXT("Empty RGBA dimensions are rejected"),
-	    RE2UE::DecodeBC(MakeArrayView(Pixels).Left(4), 0, 1, PF_R8G8B8A8, false, Image, Error));
+	    RE2UE::DecodeBC(MakeArrayView(Pixels).Left(4), 0, 1, PF_R8G8B8A8, false, Image, Error, false));
 	return true;
 }
 
@@ -158,7 +158,7 @@ bool FRETextureRGBA8CurrentSamplesTest::RunTest(const FString&)
 		TestEqual(TEXT("File row padding removed"), Texture.Blocks.Num(), Sample.Size * Sample.Size * 4);
 		FImage Image;
 		if (!TestTrue(TEXT("Decode actual RGBA8 import payload"),
-		        RE2UE::DecodeBC(Texture.Blocks, Texture.Width, Texture.Height, Texture.Format, false, Image, Error)))
+		        RE2UE::DecodeBC(Texture.Blocks, Texture.Width, Texture.Height, Texture.Format, false, Image, Error, Texture.bSignedBC6)))
 		{
 			AddError(Error);
 			return false;
