@@ -598,6 +598,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			MdfEntry.Version.Reset();
 			if (!Library.SourcePath(MdfEntry, Binding.Root, Binding.Platform, MdfSource, Error))
 			{
+				bOptionalDependency = false;
 				Block(TEXT("SourcePath"), MdfEntry.Path, Error);
 				return Out;
 			}

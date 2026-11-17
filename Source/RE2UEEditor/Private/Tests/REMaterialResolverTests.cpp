@@ -249,8 +249,6 @@ bool FRESiblingMaterialAmbiguityTest::RunTest(const FString&)
 	B.Parameters[TEXT("Roughness")][0] = 0.8f;
 	const FString First = Directory / TEXT("sm80_253_01.mdf2.51");
 	const FString Second = Directory / TEXT("sm80_253_02.mdf2.51");
-	TestTrue(TEXT("Write first equally ranked sibling"), SaveMdf(First, {A}));
-	TestTrue(TEXT("Write conflicting equally ranked sibling"), SaveMdf(Second, {B}));
 	FREAssetLibrary Library;
 	Library.Id = TEXT("DD2");
 	Library.Game = TEXT("DD2");
@@ -266,6 +264,12 @@ bool FRESiblingMaterialAmbiguityTest::RunTest(const FString&)
 	Binding.Game = Library.Game;
 	Binding.Platform = TEXT("stm");
 	Binding.Root = Root;
+	const auto MissingMdf = RE2UE::Prepare(Library, Entry, Binding, false);
+	TestEqual(TEXT("Missing optional MDF still validates geometry"), MissingMdf.Result.Outcome, EREItemOutcome::Validated);
+	TestEqual(TEXT("Missing optional MDF retains an explicit warning"), MissingMdf.Result.Check, ERECheckState::Warning);
+	TestEqual(TEXT("Missing optional MDF retains every material slot"), MissingMdf.Materials.Num(), MissingMdf.Mesh.Materials.Num());
+	TestTrue(TEXT("Write first equally ranked sibling"), SaveMdf(First, {A}));
+	TestTrue(TEXT("Write conflicting equally ranked sibling"), SaveMdf(Second, {B}));
 	auto HasAmbiguity = [](const FREPreparedAsset& Asset) { return Asset.Result.Issues.ContainsByPredicate([](const FREIssue& Issue) { return Issue.Code == TEXT("AmbiguousMaterial"); }); };
 	auto Ambiguous = RE2UE::Prepare(Library, Entry, Binding, false);
 	TestTrue(TEXT("Equal-score conflicting siblings are reported"), HasAmbiguity(Ambiguous));
@@ -297,5 +301,15 @@ bool FRESiblingMaterialAmbiguityTest::RunTest(const FString&)
 	{
 		TestEqual(TEXT("Exact definition retained"), (*ExactRoughness)[0], 0.2f);
 	}
+	const FString Catalog = TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\tVersion\n")
+	    TEXT("environment/props/sm8x/sm80/sm80_253/sm80_253_00.mdf2\tOld\t\t\t\t\t32\n")
+	    TEXT("environment/props/sm8x/sm80/sm80_253/sm80_253_00.mdf2\tCurrent\t\t\t\t\t51\n");
+	FString CatalogError;
+	if (!TestTrue(TEXT("Catalog retains both exact MDF versions"), Library.ParseCatalog(Catalog, CatalogError))) return false;
+	const auto VersionAmbiguous = RE2UE::Prepare(Library, Entry, Binding, false);
+	TestEqual(TEXT("Ambiguous MDF version is a failure, not pending cancellation"), VersionAmbiguous.Result.Outcome, EREItemOutcome::Failed);
+	TestEqual(TEXT("Ambiguous MDF version explicitly blocks validation"), VersionAmbiguous.Result.Check, ERECheckState::Blocked);
+	TestTrue(TEXT("Ambiguous MDF version reports the source selection problem"), VersionAmbiguous.Result.Issues.ContainsByPredicate([](const FREIssue& Issue)
+	    { return Issue.Code == TEXT("SourcePath") && Issue.Message.Contains(TEXT("Ambiguous source versions")); }));
 	return true;
 }
