@@ -1,0 +1,809 @@
+{
+  "scope": "Two exact missing motion dependencies; extraction and Validate only, no animation playback claim.",
+  "pakAudit": {
+    "scope": "Only two Onimusha batch32 MOTBANK failures; source/catalog/PAKs unchanged. PAK matching entries decoded in memory only.",
+    "current_pak_count": 25,
+    "pak_set_equals_current_installation": true,
+    "version_candidates": {
+      "first": 0,
+      "last": 4096,
+      "inclusive": true
+    },
+    "version_search_limit": "Only exact referenced native resource path with numeric suffixes 0..4096; unidentified PAK hashes do not prove that no differently named asset exists.",
+    "local_search": "rg --files over the full OnimushaWOTS/natives tree; same filename stem with any motlist version and directory",
+    "archives": [
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "priority": 0,
+        "bytes": 52902070206,
+        "mtime_ns": 1788529441140345600,
+        "entries": 133381,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak.patch_001.pak",
+        "priority": 1,
+        "bytes": 5153402327,
+        "mtime_ns": 1788529436286489900,
+        "entries": 15733,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3932690.pak",
+        "priority": 2,
+        "bytes": 759774,
+        "mtime_ns": 1788529850529190200,
+        "entries": 42,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935590.pak",
+        "priority": 3,
+        "bytes": 9115325,
+        "mtime_ns": 1788529850529190200,
+        "entries": 40,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935610.pak",
+        "priority": 4,
+        "bytes": 1762275,
+        "mtime_ns": 1788529850530193500,
+        "entries": 48,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935620.pak",
+        "priority": 5,
+        "bytes": 907740,
+        "mtime_ns": 1788529850531193200,
+        "entries": 43,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935630.pak",
+        "priority": 6,
+        "bytes": 3540505,
+        "mtime_ns": 1788529850532193800,
+        "entries": 43,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935640.pak",
+        "priority": 7,
+        "bytes": 22082288,
+        "mtime_ns": 1788529850533194000,
+        "entries": 83,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935650.pak",
+        "priority": 8,
+        "bytes": 25629997,
+        "mtime_ns": 1788529850533696900,
+        "entries": 95,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+        "priority": 9,
+        "bytes": 38457313,
+        "mtime_ns": 1788529850533696900,
+        "entries": 83,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935670.pak",
+        "priority": 10,
+        "bytes": 21920501,
+        "mtime_ns": 1788529850534700200,
+        "entries": 68,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935680.pak",
+        "priority": 11,
+        "bytes": 24206143,
+        "mtime_ns": 1788529850535700400,
+        "entries": 73,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935710.pak",
+        "priority": 12,
+        "bytes": 36485384,
+        "mtime_ns": 1788529850535700400,
+        "entries": 89,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935720.pak",
+        "priority": 13,
+        "bytes": 18514952,
+        "mtime_ns": 1788529850536699800,
+        "entries": 35,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935730.pak",
+        "priority": 14,
+        "bytes": 22655044,
+        "mtime_ns": 1788529850536699800,
+        "entries": 37,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935740.pak",
+        "priority": 15,
+        "bytes": 90661063,
+        "mtime_ns": 1788529850537699800,
+        "entries": 143,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+        "priority": 16,
+        "bytes": 21800421,
+        "mtime_ns": 1788529850538699900,
+        "entries": 47,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935770.pak",
+        "priority": 17,
+        "bytes": 96581343,
+        "mtime_ns": 1788529850538699900,
+        "entries": 117,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935780.pak",
+        "priority": 18,
+        "bytes": 98175141,
+        "mtime_ns": 1788529850539699600,
+        "entries": 120,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935790.pak",
+        "priority": 19,
+        "bytes": 192116213,
+        "mtime_ns": 1788529850539699600,
+        "entries": 241,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935820.pak",
+        "priority": 20,
+        "bytes": 65203656,
+        "mtime_ns": 1788529850540699900,
+        "entries": 119,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935830.pak",
+        "priority": 21,
+        "bytes": 65281968,
+        "mtime_ns": 1788529850541699800,
+        "entries": 141,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935840.pak",
+        "priority": 22,
+        "bytes": 88952789,
+        "mtime_ns": 1788529850541699800,
+        "entries": 160,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3936020.pak",
+        "priority": 23,
+        "bytes": 22680167,
+        "mtime_ns": 1788529850542700000,
+        "entries": 14,
+        "toc_boundary_errors": []
+      },
+      {
+        "path": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_4053020.pak",
+        "priority": 24,
+        "bytes": 14573649,
+        "mtime_ns": 1788529850543202000,
+        "entries": 30,
+        "toc_boundary_errors": []
+      }
+    ],
+    "resources": [
+      {
+        "bank": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motbank.4",
+        "bank_size": 166,
+        "bank_sha256": "2fdd56ad6346f990ac8e9d8066c6ecad8143674b64c25d4d5473cf1904fc35c9",
+        "references": [
+          {
+            "offset": 72,
+            "raw": "Motion/Gimmick/ch001/32/60/ch001_32_60.motlist",
+            "identity": 10000,
+            "attributes": 0
+          }
+        ],
+        "dependency": "natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motlist.1036",
+        "dependency_hash": "e02f7ff8d9b3ffcf",
+        "local_exact_exists": false,
+        "local_same_basename_any_directory_or_version": [],
+        "local_directory_files": [
+          "ch001_32_60.motbank.4",
+          "ch001_32_60_mcb.user.3",
+          "ch001_32_60_mct.user.3",
+          "ch001_32_60_meb.user.3",
+          "ch001_32_60_mex.user.3"
+        ],
+        "batch_item": {
+          "key": "ONIMUSHA|ONIMUSHA|motion/gimmick/ch001/32/60/ch001_32_60.motbank||",
+          "outcome": "<REItemOutcome.FAILED: 4>",
+          "issues": [
+            {
+              "code": "MissingSource",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motlist.1036",
+              "message": "The specified file version is missing; other versions will not be used automatically"
+            },
+            {
+              "code": "MotbankRuntimeSemantics",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motbank.4",
+              "message": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
+            },
+            {
+              "code": "NoAnimationClips",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motbank.4",
+              "message": "This motion list contains no supported skeletal animation clips to import."
+            }
+          ]
+        },
+        "bank_hits": [
+          {
+            "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+            "priority": 16,
+            "resource": "natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motbank.4",
+            "version": 4,
+            "hash": "d151f94cda17e30e",
+            "encoding": {
+              "offset": 21684593,
+              "compressed": 92,
+              "size": 166,
+              "compression": 2,
+              "encryption": 0,
+              "chunk_mode": 0
+            },
+            "decoded_bytes": 166,
+            "decoded_sha256": "2fdd56ad6346f990ac8e9d8066c6ecad8143674b64c25d4d5473cf1904fc35c9",
+            "first_48_bytes": "040000006d626e6b00000000000000003000000000000000000000000000000000000000000000000100000000000000",
+            "exactly_equals_local": true
+          }
+        ],
+        "dependency_hits": [
+          {
+            "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+            "priority": 16,
+            "resource": "natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motlist.1036",
+            "version": 1036,
+            "hash": "e02f7ff8d9b3ffcf",
+            "encoding": {
+              "offset": 21673491,
+              "compressed": 11102,
+              "size": 41568,
+              "compression": 2,
+              "encryption": 0,
+              "chunk_mode": 0
+            },
+            "decoded_bytes": 41568,
+            "decoded_sha256": "07964154baad8b988dc3e83670d652c7c89c2aa5ed72eb11582bc95f2eae943d",
+            "first_48_bytes": "0c0400006d6c73740000000000000000600000000000000020a00000000000003e000000000000000000000000000000",
+            "independent_header": {
+              "version": 1036,
+              "magic": "mlst",
+              "slot_count": 8,
+              "null_pointers": 0,
+              "pointer_table": 96,
+              "id_table": 40992,
+              "nonnull_actions": [
+                {
+                  "slot": 0,
+                  "offset": 160,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 1,
+                  "offset": 20784,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 2,
+                  "offset": 26816,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 3,
+                  "offset": 33248,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 4,
+                  "offset": 37728,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 5,
+                  "offset": 38208,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 6,
+                  "offset": 39376,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 7,
+                  "offset": 40544,
+                  "version": 973,
+                  "magic": "mot "
+                }
+              ]
+            }
+          }
+        ],
+        "other_version_hits": [],
+        "bank_winner": {
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+          "priority": 16,
+          "resource": "natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motbank.4",
+          "version": 4,
+          "hash": "d151f94cda17e30e",
+          "encoding": {
+            "offset": 21684593,
+            "compressed": 92,
+            "size": 166,
+            "compression": 2,
+            "encryption": 0,
+            "chunk_mode": 0
+          },
+          "decoded_bytes": 166,
+          "decoded_sha256": "2fdd56ad6346f990ac8e9d8066c6ecad8143674b64c25d4d5473cf1904fc35c9",
+          "first_48_bytes": "040000006d626e6b00000000000000003000000000000000000000000000000000000000000000000100000000000000",
+          "exactly_equals_local": true
+        },
+        "dependency_winner": {
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+          "priority": 16,
+          "resource": "natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motlist.1036",
+          "version": 1036,
+          "hash": "e02f7ff8d9b3ffcf",
+          "encoding": {
+            "offset": 21673491,
+            "compressed": 11102,
+            "size": 41568,
+            "compression": 2,
+            "encryption": 0,
+            "chunk_mode": 0
+          },
+          "decoded_bytes": 41568,
+          "decoded_sha256": "07964154baad8b988dc3e83670d652c7c89c2aa5ed72eb11582bc95f2eae943d",
+          "first_48_bytes": "0c0400006d6c73740000000000000000600000000000000020a00000000000003e000000000000000000000000000000",
+          "independent_header": {
+            "version": 1036,
+            "magic": "mlst",
+            "slot_count": 8,
+            "null_pointers": 0,
+            "pointer_table": 96,
+            "id_table": 40992,
+            "nonnull_actions": [
+              {
+                "slot": 0,
+                "offset": 160,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 1,
+                "offset": 20784,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 2,
+                "offset": 26816,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 3,
+                "offset": 33248,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 4,
+                "offset": 37728,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 5,
+                "offset": 38208,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 6,
+                "offset": 39376,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 7,
+                "offset": 40544,
+                "version": 973,
+                "magic": "mot "
+              }
+            ]
+          }
+        }
+      },
+      {
+        "bank": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motbank.4",
+        "bank_size": 174,
+        "bank_sha256": "5578e95b71e688c59bc328744c6b4df919f9bc7bbd92b2966abc792db5ad7198",
+        "references": [
+          {
+            "offset": 72,
+            "raw": "Motion/Gimmick/it000/0230/10/it000_0230_10.motlist",
+            "identity": 10000,
+            "attributes": 0
+          }
+        ],
+        "dependency": "natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motlist.1036",
+        "dependency_hash": "80d9a12f4d4ec37e",
+        "local_exact_exists": false,
+        "local_same_basename_any_directory_or_version": [],
+        "local_directory_files": [
+          "it000_0230_10.motbank.4",
+          "it000_0230_10_mcb.user.3",
+          "it000_0230_10_mct.user.3",
+          "it000_0230_10_meb.user.3",
+          "it000_0230_10_mex.user.3"
+        ],
+        "batch_item": {
+          "key": "ONIMUSHA|ONIMUSHA|motion/gimmick/it000/0230/10/it000_0230_10.motbank||",
+          "outcome": "<REItemOutcome.FAILED: 4>",
+          "issues": [
+            {
+              "code": "MissingSource",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motlist.1036",
+              "message": "The specified file version is missing; other versions will not be used automatically"
+            },
+            {
+              "code": "MotbankRuntimeSemantics",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motbank.4",
+              "message": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
+            },
+            {
+              "code": "NoAnimationClips",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motbank.4",
+              "message": "This motion list contains no supported skeletal animation clips to import."
+            }
+          ]
+        },
+        "bank_hits": [
+          {
+            "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+            "priority": 9,
+            "resource": "natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motbank.4",
+            "version": 4,
+            "hash": "c05244e642fb3ff9",
+            "encoding": {
+              "offset": 37956698,
+              "compressed": 92,
+              "size": 174,
+              "compression": 2,
+              "encryption": 0,
+              "chunk_mode": 0
+            },
+            "decoded_bytes": 174,
+            "decoded_sha256": "5578e95b71e688c59bc328744c6b4df919f9bc7bbd92b2966abc792db5ad7198",
+            "first_48_bytes": "040000006d626e6b00000000000000003000000000000000000000000000000000000000000000000100000000000000",
+            "exactly_equals_local": true
+          }
+        ],
+        "dependency_hits": [
+          {
+            "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+            "priority": 9,
+            "resource": "natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motlist.1036",
+            "version": 1036,
+            "hash": "80d9a12f4d4ec37e",
+            "encoding": {
+              "offset": 37951386,
+              "compressed": 5312,
+              "size": 28000,
+              "compression": 2,
+              "encryption": 0,
+              "chunk_mode": 0
+            },
+            "decoded_bytes": 28000,
+            "decoded_sha256": "145fc8b0b192045d1fd691abc61a1d721beeec5edc865361344404acbb8206c8",
+            "first_48_bytes": "0c0400006d6c737400000000000000006000000000000000006a0000000000003e000000000000000000000000000000",
+            "independent_header": {
+              "version": 1036,
+              "magic": "mlst",
+              "slot_count": 12,
+              "null_pointers": 0,
+              "pointer_table": 96,
+              "id_table": 27136,
+              "nonnull_actions": [
+                {
+                  "slot": 0,
+                  "offset": 192,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 1,
+                  "offset": 7248,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 2,
+                  "offset": 8784,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 3,
+                  "offset": 10576,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 4,
+                  "offset": 12368,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 5,
+                  "offset": 14192,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 6,
+                  "offset": 16016,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 7,
+                  "offset": 17840,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 8,
+                  "offset": 19616,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 9,
+                  "offset": 21440,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 10,
+                  "offset": 23328,
+                  "version": 973,
+                  "magic": "mot "
+                },
+                {
+                  "slot": 11,
+                  "offset": 25312,
+                  "version": 973,
+                  "magic": "mot "
+                }
+              ]
+            }
+          }
+        ],
+        "other_version_hits": [],
+        "bank_winner": {
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+          "priority": 9,
+          "resource": "natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motbank.4",
+          "version": 4,
+          "hash": "c05244e642fb3ff9",
+          "encoding": {
+            "offset": 37956698,
+            "compressed": 92,
+            "size": 174,
+            "compression": 2,
+            "encryption": 0,
+            "chunk_mode": 0
+          },
+          "decoded_bytes": 174,
+          "decoded_sha256": "5578e95b71e688c59bc328744c6b4df919f9bc7bbd92b2966abc792db5ad7198",
+          "first_48_bytes": "040000006d626e6b00000000000000003000000000000000000000000000000000000000000000000100000000000000",
+          "exactly_equals_local": true
+        },
+        "dependency_winner": {
+          "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+          "priority": 9,
+          "resource": "natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motlist.1036",
+          "version": 1036,
+          "hash": "80d9a12f4d4ec37e",
+          "encoding": {
+            "offset": 37951386,
+            "compressed": 5312,
+            "size": 28000,
+            "compression": 2,
+            "encryption": 0,
+            "chunk_mode": 0
+          },
+          "decoded_bytes": 28000,
+          "decoded_sha256": "145fc8b0b192045d1fd691abc61a1d721beeec5edc865361344404acbb8206c8",
+          "first_48_bytes": "0c0400006d6c737400000000000000006000000000000000006a0000000000003e000000000000000000000000000000",
+          "independent_header": {
+            "version": 1036,
+            "magic": "mlst",
+            "slot_count": 12,
+            "null_pointers": 0,
+            "pointer_table": 96,
+            "id_table": 27136,
+            "nonnull_actions": [
+              {
+                "slot": 0,
+                "offset": 192,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 1,
+                "offset": 7248,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 2,
+                "offset": 8784,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 3,
+                "offset": 10576,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 4,
+                "offset": 12368,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 5,
+                "offset": 14192,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 6,
+                "offset": 16016,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 7,
+                "offset": 17840,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 8,
+                "offset": 19616,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 9,
+                "offset": 21440,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 10,
+                "offset": 23328,
+                "version": 973,
+                "magic": "mot "
+              },
+              {
+                "slot": 11,
+                "offset": 25312,
+                "version": 973,
+                "magic": "mot "
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "published": {
+    "policy": "Exact native extraction output matched independent PAK decode; exclusive creation, no replacement.",
+    "files": [
+      {
+        "source": "F:\\UEProject\\G004\\Saved\\RE2UE\\Tests\\RealPakWorkflow\\A2F8736545DD746934CA368D89CA7449\\OnimushaBatch32\\Extracted\\natives\\stm\\motion\\gimmick\\ch001\\32\\60\\ch001_32_60.motlist.1036",
+        "destination": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\motion\\gimmick\\ch001\\32\\60\\ch001_32_60.motlist.1036",
+        "sha256": "07964154baad8b988dc3e83670d652c7c89c2aa5ed72eb11582bc95f2eae943d",
+        "bytes": 41568,
+        "status": "created"
+      },
+      {
+        "source": "F:\\UEProject\\G004\\Saved\\RE2UE\\Tests\\RealPakWorkflow\\A2F8736545DD746934CA368D89CA7449\\OnimushaBatch32\\Extracted\\natives\\stm\\motion\\gimmick\\it000\\0230\\10\\it000_0230_10.motlist.1036",
+        "destination": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\motion\\gimmick\\it000\\0230\\10\\it000_0230_10.motlist.1036",
+        "sha256": "145fc8b0b192045d1fd691abc61a1d721beeec5edc865361344404acbb8206c8",
+        "bytes": 28000,
+        "status": "created"
+      }
+    ]
+  },
+  "recheck": {
+    "pid": 130064,
+    "result": {
+      "id": "2CF95C604E97CBB248F6F3AD7F71A81C",
+      "state": "<RETaskState.COMPLETED: 2>",
+      "message": "Imported 0 · Validated 2 · Skipped 0 · Failed 0 · Cancelled 0",
+      "items": [
+        {
+          "key": "ONIMUSHA|ONIMUSHA|motion/gimmick/ch001/32/60/ch001_32_60.motbank||",
+          "outcome": "<REItemOutcome.VALIDATED: 1>",
+          "main_asset": "",
+          "assets": [],
+          "issues": [
+            {
+              "code": "MotbankRuntimeSemantics",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motbank.4",
+              "message": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
+            }
+          ]
+        },
+        {
+          "key": "ONIMUSHA|ONIMUSHA|motion/gimmick/it000/0230/10/it000_0230_10.motbank||",
+          "outcome": "<REItemOutcome.VALIDATED: 1>",
+          "main_asset": "",
+          "assets": [],
+          "issues": [
+            {
+              "code": "MotbankRuntimeSemantics",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motbank.4",
+              "message": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "nativeRegression": {
+    "test": "RE2UE.Pak.RealGameWorkflow",
+    "state": "Success",
+    "report": "build18-extract-regression-retry.json",
+    "initialFailure": "Harness winner-path used backslashes; native output bytes already matched. Corrected the manifest to forward slashes and reran successfully."
+  },
+  "historicalCounts": "Original batch32 failures retained; successful focused recheck does not rewrite batch statistics."
+}

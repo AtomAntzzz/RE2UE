@@ -68,3 +68,7 @@ R11 B06：一个真实PL_Face的中性图集、RGB法线、RCTO、MicroSkin和�
 ## B01/B02/B13 界面增量（2026-11-18）
 
 三游戏小库的实际创建、单行编辑导出、绑定、界面Validate/Import及独立进程重载已通过。PRAGMATA另完成MPLY缩略图修复、实际生成和重启可见检查；不继承为其他游戏缩略图验收。完整UI仍有未验项目，范围见[界面报告](../acceptance/2026-11-18-three-game-library-ui.md)。本轮修复既有工作流，标准保持R12。
+
+## B04/B08 两份动作依赖补提（2026-11-18）
+
+第32批两项MissingSource已按当前25PAK核对并经原生选择性提取补齐，两个原bank重检2 Validated/0 Failed/0 Imported。原失败统计保留，不能自动当作动作实导通过。见[来源与重检报告](../acceptance/2026-11-18-onimusha-motion-dependencies.md)。
