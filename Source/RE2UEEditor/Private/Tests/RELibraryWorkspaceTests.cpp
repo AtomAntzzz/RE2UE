@@ -78,7 +78,7 @@ bool FRELibraryWorkspaceRoundTripTest::RunTest(const FString&)
 		TestTrue(TEXT("Read diff"), Reader.TryReadFile(Reader.GetFileNames()[0], Data));
 		FString Text;
 		FFileHelper::BufferToString(Text, Data.GetData(), Data.Num());
-		TestTrue(TEXT("Diff contains edited metadata"), Text.Contains(TEXT("a.mesh\tRenamed 中文\tCharacters/Heroes\thero,edited\t\t\n")));
+		TestTrue(TEXT("Diff contains edited metadata"), Text.Contains(TEXT("a.mesh\tRenamed 中文\tCharacters/Heroes\thero,edited\t\t\t\n")));
 		TestFalse(TEXT("Diff excludes hidden unchanged rows"), Text.Contains(TEXT("a.tex")));
 		TestFalse(TEXT("Diff excludes unchanged variant"), Text.Contains(TEXT("English")));
 	}

@@ -165,10 +165,10 @@ bool FRELibraryCreationBoundaryTest::RunTest(const FString&)
 	FString Error;
 	FRELibraryCreationPreview Preview;
 	FFileHelper::SaveStringToFile(TEXT("natives/stm/z.mesh.2\nnatives/stm/a.mesh.9\nnatives/stm/z.mesh.1\n"), *Request.SourcePath);
-	if (TestTrue(TEXT("Mixed versions follow the reference sorted-record overwrite"), RE2UE::PreviewLibraryCreation(Request, Preview, Error)))
+	if (TestTrue(TEXT("Mixed versions preserve their exact source records"), RE2UE::PreviewLibraryCreation(Request, Preview, Error)))
 	{
 		TestEqual(TEXT("Later sorted record wins, not greatest version or last input line"), Preview.Library.Versions.FindChecked(TEXT("MESH_VERSION")), FString(TEXT("2")));
-		TestEqual(TEXT("Version variants retain one catalog identity"), Preview.Library.Entries.Num(), 2);
+		TestEqual(TEXT("Version variants retain separate catalog identities"), Preview.Library.Entries.Num(), 3);
 	}
 	FFileHelper::SaveStringToFile(TEXT("natives/stm/../a.mesh.1\n"), *Request.SourcePath);
 	TestFalse(TEXT("Reject path traversal"), RE2UE::PreviewLibraryCreation(Request, Preview, Error));

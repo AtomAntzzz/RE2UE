@@ -49,10 +49,10 @@ namespace
 
 	FString CatalogText(const FREAssetLibrary& Library)
 	{
-		FString Text = TEXT("File Path\tDisplay Name\tCategory (Forward Slash Separated)\tTags (Comma Separated)\tPlatform Extension\tLanguage Extension\n");
+		FString Text = TEXT("File Path\tDisplay Name\tCategory (Forward Slash Separated)\tTags (Comma Separated)\tPlatform Extension\tLanguage Extension\tVersion\n");
 		for (const TSharedPtr<FREAssetEntry>& Entry : Library.Entries)
 		{
-			Text += Entry->Path + TEXT("\t") + Entry->DisplayName + TEXT("\t") + Entry->Category + TEXT("\t") + Entry->Tags + TEXT("\t") + Entry->Platform + TEXT("\t") + Entry->Language + TEXT("\n");
+			Text += Entry->Path + TEXT("\t") + Entry->DisplayName + TEXT("\t") + Entry->Category + TEXT("\t") + Entry->Tags + TEXT("\t") + Entry->Platform + TEXT("\t") + Entry->Language + TEXT("\t") + Entry->Version + TEXT("\n");
 		}
 		return Text;
 	}
@@ -224,7 +224,7 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 			continue;
 		}
 		const FString& Type = Suffixes[VersionIndex - 1];
-		const FString& Version = Suffixes[VersionIndex];
+		const FString Version = Suffixes[VersionIndex];
 		FString Platform, Language;
 		const int32 ExtraCount = Suffixes.Num() - VersionIndex - 1;
 		if (ExtraCount == 1)
@@ -265,7 +265,7 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 		Parts.Last() = FString::Join(Suffixes, TEXT("."));
 		Parts.RemoveAt(0, 2);
 		const FString Path = FString::Join(Parts, TEXT("/"));
-		const FString Key = Path + TEXT("|") + Platform + TEXT("|") + Language;
+		const FString Key = Path + TEXT("|") + Platform + TEXT("|") + Language + TEXT("|") + Version;
 		if (Seen.Contains(Key))
 		{
 			++Candidate.DuplicateFiles;
@@ -274,6 +274,7 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 		Seen.Add(Key);
 		auto Entry = MakeShared<FREAssetEntry>();
 		Entry->Path = Path;
+		Entry->Version = Version;
 		Entry->DisplayName = FPaths::GetCleanFilename(Path);
 		Entry->Tags = Entry->DisplayName;
 		if (!Platform.IsEmpty())

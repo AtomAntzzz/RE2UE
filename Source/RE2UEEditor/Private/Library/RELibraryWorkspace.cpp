@@ -15,7 +15,7 @@
 
 namespace
 {
-	const TCHAR* CatalogHeader = TEXT("File Path\tDisplay Name\tCategory (Forward Slash Separated)\tTags (Comma Separated)\tPlatform Extension\tLanguage Extension\n");
+	const TCHAR* CatalogHeader = TEXT("File Path\tDisplay Name\tCategory (Forward Slash Separated)\tTags (Comma Separated)\tPlatform Extension\tLanguage Extension\tVersion\n");
 
 	FString SourceCatalogDirectory(const FString& PackagePath)
 	{
@@ -26,7 +26,7 @@ namespace
 
 	FString CatalogRow(const FREAssetEntry& Entry)
 	{
-		return Entry.Path + TEXT("\t") + Entry.DisplayName + TEXT("\t") + Entry.Category + TEXT("\t") + Entry.Tags + TEXT("\t") + Entry.Platform + TEXT("\t") + Entry.Language + TEXT("\n");
+		return Entry.Path + TEXT("\t") + Entry.DisplayName + TEXT("\t") + Entry.Category + TEXT("\t") + Entry.Tags + TEXT("\t") + Entry.Platform + TEXT("\t") + Entry.Language + TEXT("\t") + Entry.Version + TEXT("\n");
 	}
 
 	bool SerializeCatalog(const FREAssetLibrary& Library, FString& Text, FString& Error)
@@ -34,7 +34,7 @@ namespace
 		Text = CatalogHeader;
 		for (const TSharedPtr<FREAssetEntry>& Entry : Library.Entries)
 		{
-			for (const FString* Field : {&Entry->Path, &Entry->DisplayName, &Entry->Category, &Entry->Tags, &Entry->Platform, &Entry->Language})
+			for (const FString* Field : {&Entry->Path, &Entry->DisplayName, &Entry->Category, &Entry->Tags, &Entry->Platform, &Entry->Language, &Entry->Version})
 			{
 				if (Field->Contains(TEXT("\t")) || Field->Contains(TEXT("\r")) || Field->Contains(TEXT("\n")))
 				{
@@ -245,6 +245,7 @@ bool FRELibraryWorkspace::Save(FString& Error)
 	FREAssetLibrary Validated;
 	Validated.Id = Library.Id;
 	Validated.Game = Library.Game;
+	Validated.Versions = Library.Versions;
 	Validated.FileTypeWhiteList = Library.FileTypeWhiteList;
 	if (!Validated.ParseCatalog(Text, Error) || !WriteText(CatalogPath(), Text, Error))
 	{
@@ -270,6 +271,7 @@ bool FRELibraryWorkspace::ExportDiff(const FString& Destination, int32& ChangedC
 	FREAssetLibrary Previous;
 	Previous.Id = Library.Id;
 	Previous.Game = Library.Game;
+	Previous.Versions = Library.Versions;
 	if (!Previous.ParseCatalog(Baseline, Error))
 	{
 		return false;

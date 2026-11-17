@@ -4,6 +4,8 @@
 struct FREAssetEntry
 {
 	FString Key, Path, DisplayName, Category, Tags, Platform, Language, Type;
+	// Empty in legacy catalogs: use the library-level declaration.
+	FString Version;
 };
 
 struct FRELibraryQuery
@@ -67,6 +69,7 @@ public:
 	bool Load(const FString& Path, const FString& LibraryId, FString& Error, FRELibraryWork* Work = nullptr);
 	bool ParseCatalog(const FString& Text, FString& Error, FRELibraryWork* Work = nullptr);
 	TArray<TSharedPtr<FREAssetEntry>> Query(const FRELibraryQuery& Query) const;
+	bool ResolveVersion(const FREAssetEntry& Entry, FString& OutVersion, FString& Error) const;
 	bool SourcePath(
 	    const FREAssetEntry& Entry, const FString& Root, const FString& Platform, FString& Out, FString& Error) const;
 	FString ThumbnailMember(const FREAssetEntry& Entry) const;
@@ -77,4 +80,7 @@ public:
 	    const FString& Destination,
 	    FString& Error,
 	    FRELibraryWork* Work = nullptr);
+
+private:
+	TMap<FString, TArray<TSharedPtr<FREAssetEntry>>> EntriesBySource;
 };

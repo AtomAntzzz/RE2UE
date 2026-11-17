@@ -10,11 +10,20 @@
 #include "Serialization/BufferArchive.h"
 #include "Serialization/MemoryReader.h"
 #include "HAL/FileManager.h"
+#include "Algo/AllOf.h"
+
+namespace
+{
+	FString SourceIdentity(const FREAssetEntry& Entry)
+	{
+		return Entry.Path.ToLower() + TEXT("|") + Entry.Platform.ToLower() + TEXT("|") + Entry.Language.ToLower();
+	}
+}
 
 bool FREAssetLibrary::SaveCache(const FString& CachePath) const
 {
 	FBufferArchive Data;
-	uint32 Magic = 0x32455249, Schema = 2;
+	uint32 Magic = 0x32455249, Schema = 3;
 	FString Source = PackagePath, LibraryId = Id, GameName = Game, Rev = Revision;
 	int64 Size = IFileManager::Get().FileSize(*PackagePath);
 	int64 Time = IFileManager::Get().GetTimeStamp(*PackagePath).GetTicks();
@@ -28,7 +37,7 @@ bool FREAssetLibrary::SaveCache(const FString& CachePath) const
 	for (const auto& Entry : Entries)
 	{
 		FREAssetEntry E = *Entry;
-		Data << E.Path << E.DisplayName << E.Category << E.Tags << E.Platform << E.Language;
+		Data << E.Path << E.DisplayName << E.Category << E.Tags << E.Platform << E.Language << E.Version;
 	}
 	IFileManager::Get().MakeDirectory(*FPaths::GetPath(CachePath), true);
 	return FFileHelper::SaveArrayToFile(Data, *CachePath);
@@ -55,7 +64,7 @@ bool FREAssetLibrary::ReadCache(const FString& CachePath, FRELibraryWork* Work)
 	{
 		return false;
 	}
-	if (Schema != 2)
+	if (Schema != 3)
 	{
 		CacheMissReason = NSLOCTEXT("RE2UE", "CacheVersionMismatch", "Cache version mismatch").ToString();
 		return false;
@@ -103,11 +112,11 @@ bool FREAssetLibrary::ReadCache(const FString& CachePath, FRELibraryWork* Work)
 	}
 	int32 Count = 0;
 	Ar << Count;
-	if (Ar.IsError() || Count < 0 || Count > (Bytes.Num() - Ar.Tell()) / 24)
+	if (Ar.IsError() || Count < 0 || Count > (Bytes.Num() - Ar.Tell()) / 28)
 	{
 		return false;
 	}
-	FString Catalog = TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\n");
+	FString Catalog = TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\tVersion\n");
 	Catalog.Reserve(Bytes.Num() / 2);
 	for (int32 I = 0; I < Count && !Ar.IsError(); ++I)
 	{
@@ -115,15 +124,15 @@ bool FREAssetLibrary::ReadCache(const FString& CachePath, FRELibraryWork* Work)
 		{
 			return false;
 		}
-		FString Fields[6];
+		FString Fields[7];
 		for (FString& Field : Fields)
 		{
 			Ar << Field;
 		}
-		for (int32 J = 0; J < 6; ++J)
+		for (int32 J = 0; J < 7; ++J)
 		{
 			Catalog += Fields[J];
-			Catalog += J == 5 ? TEXT("\n") : TEXT("\t");
+			Catalog += J == 6 ? TEXT("\n") : TEXT("\t");
 		}
 	}
 	if (Ar.IsError() || Ar.Tell() != Bytes.Num())
@@ -369,12 +378,21 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 	Entries.Reset();
 	BrowseEntries.Reset();
 	ByKey.Reset();
+	EntriesBySource.Reset();
 	Directories.Reset();
 	TArray<FString> Lines;
 	Text.ParseIntoArrayLines(Lines, true);
 	if (Lines.IsEmpty() || !Lines[0].StartsWith(TEXT("File Path\tDisplay Name\t")))
 	{
 		Error = TEXT("Missing TSV header");
+		return false;
+	}
+	TArray<FString> Header;
+	Lines[0].ParseIntoArray(Header, TEXT("\t"), false);
+	const bool bHasVersion = Header.Num() == 7 && Header[6] == TEXT("Version");
+	if (Header.Num() != 6 && !bHasVersion)
+	{
+		Error = TEXT("Expected six catalog columns and an optional final Version column");
 		return false;
 	}
 	Entries.Reserve(Lines.Num() - 1);
@@ -397,9 +415,9 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 		Lines[I].ReplaceInline(TEXT("\r"), TEXT(""));
 		TArray<FString> Columns;
 		Lines[I].ParseIntoArray(Columns, TEXT("\t"), false);
-		if (Columns.Num() != 6)
+		if (Columns.Num() != Header.Num())
 		{
-			Error = FString::Printf(TEXT("TSV line %d: expected 6 columns"), I + 1);
+			Error = FString::Printf(TEXT("TSV line %d: expected %d columns"), I + 1, Header.Num());
 			return false;
 		}
 		auto Entry = MakeShared<FREAssetEntry>();
@@ -415,6 +433,12 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 		Entry->Category.TrimStartAndEndInline();
 		Entry->Platform = Columns[4].ToLower();
 		Entry->Language = Columns[5].ToLower();
+		Entry->Version = bHasVersion ? Columns[6] : FString();
+		if (!Algo::AllOf(Entry->Version, [](TCHAR C) { return C >= TEXT('0') && C <= TEXT('9'); }))
+		{
+			Error = TEXT("Invalid catalog file version: ") + Entry->Version;
+			return false;
+		}
 		for (const FString* Variant : {&Entry->Platform, &Entry->Language})
 		{
 			if (!Variant->IsEmpty() && (!SafeRelative(*Variant) || Variant->Contains(TEXT("/"))))
@@ -423,8 +447,8 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 				return false;
 			}
 		}
-		Entry->Key = Id + TEXT("|") + Game + TEXT("|") + Entry->Path.ToLower() + TEXT("|") + Entry->Platform +
-		             TEXT("|") + Entry->Language;
+		const FString Identity = SourceIdentity(*Entry);
+		Entry->Key = Id + TEXT("|") + Game + TEXT("|") + Identity + TEXT("|") + Entry->Version;
 		if (const auto* Existing = ByKey.Find(Entry->Key))
 		{
 			// Published catalogs can repeat the same row (including visible chain2 assets in MHWILDS).
@@ -452,11 +476,31 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 			}
 		}
 		ByKey.Add(Entry->Key, Entry);
+		EntriesBySource.FindOrAdd(Identity).Add(Entry);
 		Entries.Add(MoveTemp(Entry));
 	}
 	if (Work)
 	{
 		Work->Completed = Work->Total.Load();
+	}
+	// Adding an explicit version to a unique old row must not change its saved key.
+	// If multiple versions coexist, the declared version keeps the old identity.
+	ByKey.Reset();
+	for (const auto& Entry : Entries)
+	{
+		const FString Identity = SourceIdentity(*Entry);
+		Entry->Key = Id + TEXT("|") + Game + TEXT("|") + Identity;
+		const FString* Declared = Versions.Find(Entry->Type.ToUpper() + TEXT("_VERSION"));
+		if (EntriesBySource.FindChecked(Identity).Num() > 1 && !Entry->Version.IsEmpty() && (!Declared || *Declared != Entry->Version))
+		{
+			Entry->Key += TEXT("|") + Entry->Version;
+		}
+		if (ByKey.Contains(Entry->Key))
+		{
+			Error = TEXT("Duplicate effective source version: ") + Entry->Path;
+			return false;
+		}
+		ByKey.Add(Entry->Key, Entry);
 	}
 	return true;
 }
@@ -516,22 +560,56 @@ TArray<TSharedPtr<FREAssetEntry>> FREAssetLibrary::Query(const FRELibraryQuery& 
 	return Result;
 }
 
+
+bool FREAssetLibrary::ResolveVersion(const FREAssetEntry& Entry, FString& OutVersion, FString& Error) const
+{
+	if (!Entry.Version.IsEmpty())
+	{
+		OutVersion = Entry.Version;
+		return true;
+	}
+	const FString* Declared = Versions.Find(Entry.Type.ToUpper() + TEXT("_VERSION"));
+	if (const auto* Candidates = EntriesBySource.Find(SourceIdentity(Entry)))
+	{
+		OutVersion.Reset();
+		for (const auto& Candidate : *Candidates)
+		{
+			const FString* Version = Candidate->Version.IsEmpty() ? Declared : &Candidate->Version;
+			if (!Version)
+			{
+				Error = TEXT("No declared version for ") + Entry.Type;
+				return false;
+			}
+			if (!OutVersion.IsEmpty() && OutVersion != *Version)
+			{
+				Error = TEXT("Ambiguous source versions for ") + Entry.Path;
+				return false;
+			}
+			OutVersion = *Version;
+		}
+		return true;
+	}
+	if (!Declared)
+	{
+		Error = TEXT("No declared version for ") + Entry.Type;
+		return false;
+	}
+	OutVersion = *Declared;
+	return true;
+}
+
 bool FREAssetLibrary::SourcePath(
     const FREAssetEntry& E, const FString& Root, const FString& Platform, FString& Out, FString& Error) const
 {
-	const FString* Version = Versions.Find(E.Type.ToUpper() + TEXT("_VERSION"));
-	if (!Version)
-	{
-		Error = TEXT("No declared version for ") + E.Type;
-		return false;
-	}
+	FString Version;
+	if (!ResolveVersion(E, Version, Error)) return false;
 	if (Root.IsEmpty() || !SafeRelative(Platform) || Platform.Contains(TEXT("/")))
 	{
 		Error = TEXT("Invalid source binding");
 		return false;
 	}
 	Out = Root / TEXT("natives") / Platform / E.Path.ToLower();
-	Out += TEXT(".") + *Version;
+	Out += TEXT(".") + Version;
 	if (!E.Platform.IsEmpty())
 	{
 		Out += TEXT(".") + (E.Platform == TEXT("stm") ? Platform : E.Platform);
