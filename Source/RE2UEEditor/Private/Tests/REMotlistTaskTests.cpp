@@ -6,6 +6,7 @@
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "Editor.h"
 #include "HAL/PlatformMisc.h"
+#include "HAL/PlatformProcess.h"
 #include "Interfaces/IPluginManager.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
@@ -21,19 +22,68 @@
 
 namespace
 {
+	// Shared with the latent command so every exit cleans only this test's section.
+	class FRETaskBindingFixture
+	{
+		FAutomationTestBase* Test;
+		FString BindingId;
+		TMap<FString, FConfigFile> Before;
+
+	public:
+		FRETaskBindingFixture(FAutomationTestBase* InTest, const FString& InBindingId)
+		    : Test(InTest), BindingId(InBindingId)
+		{
+			for (const FString& Path : {FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Bindings.ini"), FPaths::ProjectSavedDir() / TEXT("RE2UE/Settings.ini")})
+			{
+				const FConfigFile& File = *GConfig->FindConfigFile(Path);
+				Before.Add(Path, File);
+			}
+		}
+
+		~FRETaskBindingFixture()
+		{
+			const auto SectionValues = [](const FConfigSection& Section)
+			{
+				TArray<TPair<FName, FString>> Values;
+				for (const auto& Entry : Section)
+					Values.Emplace(Entry.Key, Entry.Value.GetSavedValue());
+				return Values;
+			};
+			for (const auto& Snapshot : Before)
+			{
+				GConfig->EmptySection(*BindingId, Snapshot.Key);
+				FConfigFile& Current = *GConfig->FindConfigFile(Snapshot.Key);
+				Test->TestTrue(TEXT("Remove only the task binding fixture"), Current.Write(Snapshot.Key));
+				Test->TestFalse(TEXT("Task binding fixture removed from memory"), Current.Contains(BindingId));
+				FConfigFile Saved;
+				Saved.Read(Snapshot.Key);
+				Test->TestFalse(TEXT("Task binding fixture removed from disk"), Saved.Contains(BindingId));
+				for (const auto& Section : Snapshot.Value)
+				{
+					const FConfigSection* MemorySection = Current.FindSection(Section.Key);
+					const FConfigSection* DiskSection = Saved.FindSection(Section.Key);
+					const auto Expected = SectionValues(Section.Value);
+					Test->TestTrue(TEXT("Existing configuration preserved in memory: ") + Section.Key, MemorySection && SectionValues(*MemorySection) == Expected);
+					Test->TestTrue(TEXT("Existing configuration preserved on disk: ") + Section.Key, DiskSection && SectionValues(*DiskSection) == Expected);
+				}
+			}
+		}
+	};
+
 	class FREMotlistTaskCommand : public IAutomationLatentCommand
 	{
 		FAutomationTestBase* Test;
 		URE2UESubsystem* Service;
 		FREOperationRequest Request;
+		TSharedRef<FRETaskBindingFixture> BindingFixture;
 		FString Id, DeletedTarget, SurvivingTarget, KeptSourceJson, SourceTarget;
 		int32 ExpectedOutputs;
 		int32 Phase = 0;
 		double Deadline = FPlatformTime::Seconds() + 240;
 
 	public:
-		FREMotlistTaskCommand(FAutomationTestBase* InTest, URE2UESubsystem* InService, const FREOperationRequest& InRequest, bool bBank)
-		    : Test(InTest), Service(InService), Request(InRequest), Id(Service->StartImport(Request)), ExpectedOutputs(bBank ? 3 : 2)
+		FREMotlistTaskCommand(FAutomationTestBase* InTest, URE2UESubsystem* InService, const FREOperationRequest& InRequest, bool bBank, TSharedRef<FRETaskBindingFixture> InBindingFixture)
+		    : Test(InTest), Service(InService), Request(InRequest), BindingFixture(MoveTemp(InBindingFixture)), Id(Service->StartImport(Request)), ExpectedOutputs(bBank ? 3 : 2)
 		{
 		}
 
@@ -346,12 +396,13 @@ bool FREMotlistTaskImportTest::RunTest(const FString& Parameters)
 	}
 	auto* Service = GEditor->GetEditorSubsystem<URE2UESubsystem>();
 	Service->RegisterLibrary(Library);
+	const auto BindingFixture = MakeShared<FRETaskBindingFixture>(this, Binding.Id);
 	FString Error;
 	if (!TestTrue(TEXT("Register real source binding"), Service->SetBinding(Binding, Error)))
 	{
 		AddError(Error);
 		return false;
 	}
-	FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared<FREMotlistTaskCommand>(this, Service, Request, bBank));
+	FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared<FREMotlistTaskCommand>(this, Service, Request, bBank, BindingFixture));
 	return true;
 }
