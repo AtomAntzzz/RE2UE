@@ -60,3 +60,7 @@ R9 模型更新方式：读取器更新不会补写已有模型 UV；已确认�
 默认及 `.ja` 两份 `wakeuplogoflow_fsm.fsmv2.42` 已补齐确证 type/CRC。独立解码 22 个 RSZ 段、42 实例、67 字段；Build14 新进程原生逐值及 6 个拒绝负例通过，真实服务重检 2/2 Validated、0 Imported。各项仍保留 `MotionFsmReferenceMissing`（ui1220_70 贴图）与 `MotionFsmGameLogic` 诊断。这两份源的实导、保存重载和源游戏流程执行未验；不能继承表中角色实导结果。见[独立报告与原始证据](../acceptance/2026-11-18-pragmata-wakeup-schema.md)。本项属于既有 R2/R8 精确 schema 要求的补齐，没有新增能力类别，无需提升标准修订。更新 JSON 后需新进程加载；已有 UE 资产不会自动刷新。
 
 R10 B06：Extra03 一个真实 EyeShell 已采用源 UV0 四边遮蔽的透明近似；3024数值对照、精确MDF服务实导、仅index5重绑并保留两个原眼球、3MI/2MR真实RHI、三张有效可见虹膜/瞳孔截图与PID82224→131716独立重载通过。仍不还原HDR背景模糊、源深度门控/灯光列表/FakeSpecular；不称完整角色或游戏shader还原。须包含新EyeShell母图并对旧MDF/mesh显式Override重导或明确重绑，Reload不会自动迁移旧材质。见[EyeShell验收](../acceptance/2026-11-17-pragmata-eyeshell.md)。
+
+## B05 失败证据补充：八个模型（2026-11-18）
+
+四个零权重与四个非有限UV模型的现有字节已和当前10个PAK核对，14个存在的本体/streaming文件一致；异常记录均被真实三角引用，仍明确拒绝，未用root骨或零UV替代。见[根因报告与精简证据](../acceptance/2026-11-18-pragmata-mesh-refusals.md)。此项仅深化已有失败证据，没有支持能力变化，无需提升标准修订。审计时168个已写batch仍是未完成快照（21,115 Validated、10历史Failed）；其中2个Wakeup已另行修正并重检成功，原批次保留。不得把该快照当最终全库成功率或将八模型计为实导/重载通过。

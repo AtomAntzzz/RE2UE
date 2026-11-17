@@ -1,0 +1,1393 @@
+{
+  "scope": "Eight PRAGMATA mesh failures observed in an incomplete full-Validate run; read-only source/PAK/triangle evidence, not expanded product support.",
+  "snapshot": {
+    "snapshotUtc": "2026-11-17T18:00:42.959012+00:00",
+    "completedBatchFiles": 168,
+    "outcomes": {
+      "<REItemOutcome.VALIDATED: 1>": 21115,
+      "<REItemOutcome.FAILED: 4>": 10
+    },
+    "uniqueCompletedItemKeys": 21125,
+    "duplicateKeys": 0
+  },
+  "snapshot_note": "10 historical Failed items include these eight meshes and two Wakeup FSM items separately rechecked as Validated. Original batch evidence is unchanged. Run was incomplete; no final validation rate.",
+  "schema_recheck_report": "../2026-11-18-pragmata-wakeup-schema.md",
+  "standard_change": "None; evidence deepening only. No supported capability or revision increase.",
+  "archives": [
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+      "bytes": 19863027807,
+      "mtime_ns": 1776423504119945300,
+      "entries": 81661,
+      "boundary_errors": []
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak",
+      "bytes": 16085379792,
+      "mtime_ns": 1776423468649849900,
+      "entries": 22430,
+      "boundary_errors": []
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.patch_001.pak",
+      "bytes": 27812445,
+      "mtime_ns": 1781931873123641800,
+      "entries": 1274,
+      "boundary_errors": []
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak.patch_001.pak",
+      "bytes": 5453696,
+      "mtime_ns": 1781931873124705800,
+      "entries": 7,
+      "boundary_errors": []
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.patch_002.pak",
+      "bytes": 14824504,
+      "mtime_ns": 1789653941154581500,
+      "entries": 1194,
+      "boundary_errors": []
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak.sub_000.pak.patch_002.pak",
+      "bytes": 287776,
+      "mtime_ns": 1789653941154581500,
+      "entries": 1,
+      "boundary_errors": []
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/dlc/re_dlc_stm_3859920.pak",
+      "bytes": 20877792,
+      "mtime_ns": 1776423468034068800,
+      "entries": 38,
+      "boundary_errors": []
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/dlc/re_dlc_stm_3859920.pak.sub_000.pak",
+      "bytes": 69180476,
+      "mtime_ns": 1776423468066769600,
+      "entries": 52,
+      "boundary_errors": []
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/dlc/re_dlc_stm_3859930.pak",
+      "bytes": 75846001,
+      "mtime_ns": 1776423721790948900,
+      "entries": 283,
+      "boundary_errors": []
+    },
+    {
+      "path": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/dlc/re_dlc_stm_3859930.pak.sub_000.pak",
+      "bytes": 223011948,
+      "mtime_ns": 1776423721791984700,
+      "entries": 252,
+      "boundary_errors": []
+    }
+  ],
+  "current_archive_set_verified": true,
+  "files": [
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0150/40/ch0150_40.mesh.251121828",
+      "category": "unweighted",
+      "reader_error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0150/40/ch0150_40.mesh.251121828: weights at offset 0x4a69ec: unweighted skeletal vertex",
+      "matches_prior_remaining16_source_and_error": true,
+      "resources": [
+        {
+          "kind": "base",
+          "resource": "natives/stm/character/ch/ch01/ch0150/40/ch0150_40.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 7825696,
+          "local_sha256": "d6fc7ba00a27c102d544aef830bf78f5e11db7ec7b7accc1ccd490061808131a",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 7825696,
+              "decoded_sha256": "d6fc7ba00a27c102d544aef830bf78f5e11db7ec7b7accc1ccd490061808131a",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        },
+        {
+          "kind": "streaming",
+          "resource": "natives/stm/streaming/character/ch/ch01/ch0150/40/ch0150_40.mesh.251121828",
+          "local_exists": false,
+          "local_bytes": null,
+          "local_sha256": null,
+          "classification": "no_local_file_and_no_exact_hash_in_current_configured_paks",
+          "hits": []
+        }
+      ],
+      "bone_count": 185,
+      "palette_count": 179,
+      "main_shape_key_weight_offset": 0,
+      "buffers": [
+        {
+          "slot": 0,
+          "vertex_count": 109695,
+          "zero_weight_count": 48,
+          "referenced_zero_weight_count": 48,
+          "all_zero_vertices_primary_indices_equal_palette_end": true,
+          "all_zero_vertices_extra_indices_equal_palette_end": true,
+          "all_zero_vertices_entire_primary_and_extra_weight_records_zero": true,
+          "affected_submeshes": [
+            {
+              "lod": 0,
+              "group": 0,
+              "submesh": 3,
+              "count": 24,
+              "total_vertices": 24,
+              "material": "ch0105_00_NeoJacket1",
+              "all_submesh_vertices_zero": true,
+              "bounds_min": [
+                -0.004999999888241291,
+                -0.004999999888241291,
+                -0.004999999888241291
+              ],
+              "bounds_max": [
+                0.004999999888241291,
+                0.004999999888241291,
+                0.004999999888241291
+              ],
+              "submesh_header_hex": "020000000000000024000000e0c005004fac0100000000000000000000000000"
+            },
+            {
+              "lod": 0,
+              "group": 0,
+              "submesh": 4,
+              "count": 24,
+              "total_vertices": 24,
+              "material": "ch0105_00_NeoJacket2",
+              "all_submesh_vertices_zero": true,
+              "bounds_min": [
+                0.01712140440940857,
+                -0.004999999888241291,
+                -0.004999999888241291
+              ],
+              "bounds_max": [
+                0.02712140418589115,
+                0.004999999888241291,
+                0.004999999888241291
+              ],
+              "submesh_header_hex": "03000000000000002400000004c1050067ac0100000000000000000000000000"
+            }
+          ],
+          "failure_vertices": [
+            {
+              "vertex": 109647,
+              "primary_offset": "0x4a69e4",
+              "primary_hex": "b3cc32cbb3cc32cb0000000000000000",
+              "primary_indices": [
+                179,
+                179,
+                179,
+                179,
+                179,
+                179
+              ],
+              "primary_weight_bytes": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "extra_offset": "0x6be3d0",
+              "extra_hex": "b3cc320bb3cc320b0000000000000000",
+              "extra_indices": [
+                179,
+                179,
+                179,
+                179,
+                179,
+                179
+              ],
+              "extra_weight_bytes": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "actual_used_weight_bytes": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "all_primary_indices_equal_palette_count": true,
+              "failure_vertex": true,
+              "usages": [
+                {
+                  "lod": 0,
+                  "group": 0,
+                  "submesh": 3,
+                  "material": 2,
+                  "submesh_vertex": 0,
+                  "reference_count": 2,
+                  "triangle_ids": [
+                    0,
+                    1
+                  ],
+                  "triangles_local_indices": [
+                    [
+                      0,
+                      1,
+                      2
+                    ],
+                    [
+                      0,
+                      2,
+                      3
+                    ]
+                  ],
+                  "triangle_index_bytes": [
+                    "000001000200",
+                    "000002000300"
+                  ]
+                }
+              ],
+              "position": [
+                0.004999999888241291,
+                0.004999999888241291,
+                0.004999999888241291
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch05/ch0545/01/ch0545_01.mesh.251121828",
+      "category": "unweighted",
+      "reader_error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch05/ch0545/01/ch0545_01.mesh.251121828: weights at offset 0x1cb20c: unweighted skeletal vertex",
+      "matches_prior_remaining16_source_and_error": true,
+      "resources": [
+        {
+          "kind": "base",
+          "resource": "natives/stm/character/ch/ch05/ch0545/01/ch0545_01.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 4948144,
+          "local_sha256": "144c6b28e8bc9df930bdc2980d162982cd462721f1bb63e8b741d96875182bae",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 4948144,
+              "decoded_sha256": "144c6b28e8bc9df930bdc2980d162982cd462721f1bb63e8b741d96875182bae",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        },
+        {
+          "kind": "streaming",
+          "resource": "natives/stm/streaming/character/ch/ch05/ch0545/01/ch0545_01.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 4673760,
+          "local_sha256": "c4ad7062574dbbc25b9d17e2a116bd38e789e9cafd0ad49cb4f1146cb77642f2",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 4673760,
+              "decoded_sha256": "c4ad7062574dbbc25b9d17e2a116bd38e789e9cafd0ad49cb4f1146cb77642f2",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        }
+      ],
+      "bone_count": 85,
+      "palette_count": 76,
+      "main_shape_key_weight_offset": 0,
+      "buffers": [
+        {
+          "slot": 0,
+          "vertex_count": 69566,
+          "zero_weight_count": 547,
+          "referenced_zero_weight_count": 547,
+          "all_zero_vertices_primary_indices_equal_palette_end": true,
+          "all_zero_vertices_extra_indices_equal_palette_end": true,
+          "all_zero_vertices_entire_primary_and_extra_weight_records_zero": true,
+          "affected_submeshes": [
+            {
+              "lod": 1,
+              "group": 0,
+              "submesh": 7,
+              "count": 541,
+              "total_vertices": 541,
+              "material": "ch0545_01_Eyebrows",
+              "all_submesh_vertices_zero": true,
+              "bounds_min": [
+                -0.053060684353113174,
+                1.6049160957336426,
+                0.05523747205734253
+              ],
+              "bounds_max": [
+                0.05199714004993439,
+                1.618569254875183,
+                0.08668384701013565
+              ],
+              "submesh_header_hex": "0100000000000000f903000034910100a2730000000000000000000000000000"
+            },
+            {
+              "lod": 2,
+              "group": 0,
+              "submesh": 7,
+              "count": 6,
+              "total_vertices": 6,
+              "material": "ch0545_01_Eyebrows",
+              "all_submesh_vertices_zero": true,
+              "bounds_min": [
+                -0.05168040096759796,
+                1.607336401939392,
+                0.060281943529844284
+              ],
+              "bounds_max": [
+                -0.01812843605875969,
+                1.6126185655593872,
+                0.08403024822473526
+              ],
+              "submesh_header_hex": "010000000000000006000000aac4020011ce0000000000000000000000000000"
+            }
+          ],
+          "failure_vertices": []
+        },
+        {
+          "slot": 1,
+          "vertex_count": 64615,
+          "zero_weight_count": 802,
+          "referenced_zero_weight_count": 802,
+          "all_zero_vertices_primary_indices_equal_palette_end": true,
+          "all_zero_vertices_extra_indices_equal_palette_end": true,
+          "all_zero_vertices_entire_primary_and_extra_weight_records_zero": true,
+          "affected_submeshes": [
+            {
+              "lod": 0,
+              "group": 0,
+              "submesh": 1,
+              "count": 802,
+              "total_vertices": 802,
+              "material": "ch0545_01_Eyebrows",
+              "all_submesh_vertices_zero": true,
+              "bounds_min": [
+                -0.053388647735118866,
+                1.6049160957336426,
+                0.05523747205734253
+              ],
+              "bounds_max": [
+                0.052193064242601395,
+                1.618569254875183,
+                0.08668384701013565
+              ],
+              "submesh_header_hex": "010001000000000008070000a85700006c110000000000000000000000000000"
+            }
+          ],
+          "failure_vertices": [
+            {
+              "vertex": 4460,
+              "primary_offset": "0x1cb204",
+              "primary_hex": "4c30c1c44c30c1c40000000000000000",
+              "primary_indices": [
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "primary_weight_bytes": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "extra_offset": "0x306a10",
+              "extra_hex": "4c30c1044c30c1040000000000000000",
+              "extra_indices": [
+                76,
+                76,
+                76,
+                76,
+                76,
+                76
+              ],
+              "extra_weight_bytes": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "actual_used_weight_bytes": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "all_primary_indices_equal_palette_count": true,
+              "failure_vertex": true,
+              "usages": [
+                {
+                  "lod": 0,
+                  "group": 0,
+                  "submesh": 1,
+                  "material": 1,
+                  "submesh_vertex": 0,
+                  "reference_count": 2,
+                  "triangle_ids": [
+                    0,
+                    1
+                  ],
+                  "triangles_local_indices": [
+                    [
+                      0,
+                      1,
+                      2
+                    ],
+                    [
+                      1,
+                      0,
+                      3
+                    ]
+                  ],
+                  "triangle_index_bytes": [
+                    "000001000200",
+                    "010000000300"
+                  ]
+                }
+              ],
+              "position": [
+                0.050602275878190994,
+                1.6080487966537476,
+                0.059015996754169464
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch62/ch6200/00/ch6200_00.mesh.251121828",
+      "category": "unweighted",
+      "reader_error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch62/ch6200/00/ch6200_00.mesh.251121828: weights at offset 0xda8ee8: unweighted skeletal vertex",
+      "matches_prior_remaining16_source_and_error": true,
+      "resources": [
+        {
+          "kind": "base",
+          "resource": "natives/stm/character/ch/ch62/ch6200/00/ch6200_00.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 17335456,
+          "local_sha256": "2f050f9f8eae0abf4041bd91a8eb990bb5b322d1bae4f588bb12ad2d04ac4d7c",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 17335456,
+              "decoded_sha256": "2f050f9f8eae0abf4041bd91a8eb990bb5b322d1bae4f588bb12ad2d04ac4d7c",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        },
+        {
+          "kind": "streaming",
+          "resource": "natives/stm/streaming/character/ch/ch62/ch6200/00/ch6200_00.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 15723648,
+          "local_sha256": "96452baa5b90a066ecbee7388b1dc5b9dfe6b508ff6e206ba7abea46f50755de",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 15723648,
+              "decoded_sha256": "96452baa5b90a066ecbee7388b1dc5b9dfe6b508ff6e206ba7abea46f50755de",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        }
+      ],
+      "bone_count": 265,
+      "palette_count": 234,
+      "main_shape_key_weight_offset": 0,
+      "buffers": [
+        {
+          "slot": 0,
+          "vertex_count": 327360,
+          "zero_weight_count": 656,
+          "referenced_zero_weight_count": 656,
+          "all_zero_vertices_primary_indices_equal_palette_end": true,
+          "all_zero_vertices_extra_indices_equal_palette_end": true,
+          "all_zero_vertices_entire_primary_and_extra_weight_records_zero": true,
+          "affected_submeshes": [
+            {
+              "lod": 3,
+              "group": 4,
+              "submesh": 3,
+              "count": 656,
+              "total_vertices": 656,
+              "material": "ch6200_00_AntennaEmissive_NoStamp",
+              "all_submesh_vertices_zero": true,
+              "bounds_min": [
+                -0.19950847327709198,
+                4.891716957092285,
+                1.0381444692611694
+              ],
+              "bounds_max": [
+                0.19969715178012848,
+                5.352003574371338,
+                1.0955150127410889
+              ],
+              "submesh_header_hex": "1200000000000000f804000026710b00a6d80400000000000000000000000000"
+            }
+          ],
+          "failure_vertices": [
+            {
+              "vertex": 317606,
+              "primary_offset": "0xda8ee0",
+              "primary_hex": "eaa8a3ceeaa8a3ce0000000000000000",
+              "primary_indices": [
+                234,
+                234,
+                234,
+                234,
+                234,
+                234
+              ],
+              "primary_weight_bytes": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "extra_offset": null,
+              "extra_hex": "",
+              "extra_indices": [],
+              "extra_weight_bytes": [],
+              "actual_used_weight_bytes": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "all_primary_indices_equal_palette_count": true,
+              "failure_vertex": true,
+              "usages": [
+                {
+                  "lod": 3,
+                  "group": 4,
+                  "submesh": 3,
+                  "material": 18,
+                  "submesh_vertex": 0,
+                  "reference_count": 2,
+                  "triangle_ids": [
+                    0,
+                    1
+                  ],
+                  "triangles_local_indices": [
+                    [
+                      0,
+                      1,
+                      2
+                    ],
+                    [
+                      1,
+                      0,
+                      3
+                    ]
+                  ],
+                  "triangle_index_bytes": [
+                    "000001000200",
+                    "010000000300"
+                  ]
+                }
+              ],
+              "position": [
+                -0.05107943341135979,
+                5.138204097747803,
+                1.05840265750885
+              ]
+            }
+          ]
+        },
+        {
+          "slot": 1,
+          "vertex_count": 285760,
+          "zero_weight_count": 0,
+          "referenced_zero_weight_count": 0,
+          "all_zero_vertices_primary_indices_equal_palette_end": true,
+          "all_zero_vertices_extra_indices_equal_palette_end": true,
+          "all_zero_vertices_entire_primary_and_extra_weight_records_zero": true,
+          "affected_submeshes": [],
+          "failure_vertices": []
+        }
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch81/ch8100/10/ch8100_10.mesh.251121828",
+      "category": "unweighted",
+      "reader_error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch81/ch8100/10/ch8100_10.mesh.251121828: weights at offset 0x5c011c: unweighted skeletal vertex",
+      "matches_prior_remaining16_source_and_error": true,
+      "resources": [
+        {
+          "kind": "base",
+          "resource": "natives/stm/character/ch/ch81/ch8100/10/ch8100_10.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 10451376,
+          "local_sha256": "a12fc6bb4483eebcd00dd3b9c71b0022697d8edd5d2e458e948c408ecd5c97da",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 10451376,
+              "decoded_sha256": "a12fc6bb4483eebcd00dd3b9c71b0022697d8edd5d2e458e948c408ecd5c97da",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        },
+        {
+          "kind": "streaming",
+          "resource": "natives/stm/streaming/character/ch/ch81/ch8100/10/ch8100_10.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 9609904,
+          "local_sha256": "3d138ea94ffb3b5c21f1eee21df1e78656c285620d584470df313a48dc17bc23",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 9609904,
+              "decoded_sha256": "3d138ea94ffb3b5c21f1eee21df1e78656c285620d584470df313a48dc17bc23",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        }
+      ],
+      "bone_count": 16,
+      "palette_count": 7,
+      "main_shape_key_weight_offset": 0,
+      "buffers": [
+        {
+          "slot": 0,
+          "vertex_count": 193134,
+          "zero_weight_count": 2009,
+          "referenced_zero_weight_count": 2009,
+          "all_zero_vertices_primary_indices_equal_palette_end": true,
+          "all_zero_vertices_extra_indices_equal_palette_end": true,
+          "all_zero_vertices_entire_primary_and_extra_weight_records_zero": true,
+          "affected_submeshes": [
+            {
+              "lod": 1,
+              "group": 0,
+              "submesh": 1,
+              "count": 1481,
+              "total_vertices": 37694,
+              "material": "ch8100_10_HandNano",
+              "all_submesh_vertices_zero": false,
+              "bounds_min": [
+                -5.578901290893555,
+                -2.6338768005371094,
+                435.6056213378906
+              ],
+              "bounds_max": [
+                13.363142013549805,
+                10.040388107299805,
+                445.5525817871094
+              ],
+              "submesh_header_hex": "010000000000000034b2010062b20100d79f0000000000000000000000000000"
+            },
+            {
+              "lod": 2,
+              "group": 0,
+              "submesh": 1,
+              "count": 418,
+              "total_vertices": 17832,
+              "material": "ch8100_10_HandNano",
+              "all_submesh_vertices_zero": false,
+              "bounds_min": [
+                -5.578901290893555,
+                -2.462651252746582,
+                435.60675048828125
+              ],
+              "bounds_max": [
+                13.29192066192627,
+                10.040388107299805,
+                445.45648193359375
+              ],
+              "submesh_header_hex": "0100000000000000d4a30000a00e060060f20100000000000000000000000000"
+            },
+            {
+              "lod": 3,
+              "group": 0,
+              "submesh": 1,
+              "count": 110,
+              "total_vertices": 7765,
+              "material": "ch8100_10_HandNano",
+              "all_submesh_vertices_zero": false,
+              "bounds_min": [
+                -5.495722770690918,
+                -1.913784146308899,
+                435.8162536621094
+              ],
+              "bounds_max": [
+                13.28449821472168,
+                9.891220092773438,
+                445.45648193359375
+              ],
+              "submesh_header_hex": "0100000000000000323a00001e2708005ba80200000000000000000000000000"
+            }
+          ],
+          "failure_vertices": []
+        },
+        {
+          "slot": 1,
+          "vertex_count": 172311,
+          "zero_weight_count": 1916,
+          "referenced_zero_weight_count": 1916,
+          "all_zero_vertices_primary_indices_equal_palette_end": true,
+          "all_zero_vertices_extra_indices_equal_palette_end": true,
+          "all_zero_vertices_entire_primary_and_extra_weight_records_zero": true,
+          "affected_submeshes": [
+            {
+              "lod": 0,
+              "group": 0,
+              "submesh": 1,
+              "count": 1916,
+              "total_vertices": 65534,
+              "material": "ch8100_10_HandNano",
+              "all_submesh_vertices_zero": false,
+              "bounds_min": [
+                -5.578901290893555,
+                -2.807607412338257,
+                435.56658935546875
+              ],
+              "bounds_max": [
+                13.537393569946289,
+                10.040388107299805,
+                445.5597229003906
+              ],
+              "submesh_header_hex": "01000100000000000f1d0400a2790200cbce0000000000000000000000000000"
+            }
+          ],
+          "failure_vertices": [
+            {
+              "vertex": 75305,
+              "primary_offset": "0x5c0114",
+              "primary_hex": "071c70c0071c70c00000000000000000",
+              "primary_indices": [
+                7,
+                7,
+                7,
+                7,
+                7,
+                7
+              ],
+              "primary_weight_bytes": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "extra_offset": null,
+              "extra_hex": "",
+              "extra_indices": [],
+              "extra_weight_bytes": [],
+              "actual_used_weight_bytes": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "all_primary_indices_equal_palette_count": true,
+              "failure_vertex": true,
+              "usages": [
+                {
+                  "lod": 0,
+                  "group": 0,
+                  "submesh": 1,
+                  "material": 1,
+                  "submesh_vertex": 22366,
+                  "reference_count": 5,
+                  "triangle_ids": [
+                    31268,
+                    31269,
+                    31270,
+                    31271,
+                    31272
+                  ],
+                  "triangles_local_indices": [
+                    [
+                      22366,
+                      22367,
+                      22368
+                    ],
+                    [
+                      22366,
+                      22368,
+                      22369
+                    ],
+                    [
+                      22366,
+                      22369,
+                      22370
+                    ],
+                    [
+                      22371,
+                      22366,
+                      22370
+                    ],
+                    [
+                      22366,
+                      22371,
+                      22367
+                    ]
+                  ],
+                  "triangle_index_bytes": [
+                    "5e575f576057",
+                    "5e5760576157",
+                    "5e5761576257",
+                    "63575e576257",
+                    "5e5763575f57"
+                  ]
+                }
+              ],
+              "position": [
+                -3.5613622665405273,
+                -0.505566418170929,
+                437.908203125
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm32/sm32_041/sm32_041_00.mesh.251121828",
+      "category": "nonfinite_uv",
+      "reader_error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm32/sm32_041/sm32_041_00.mesh.251121828: UV at offset 0x1e9cac: non-finite UV",
+      "matches_prior_remaining16_source_and_error": true,
+      "resources": [
+        {
+          "kind": "base",
+          "resource": "natives/stm/environment/sm/sm3x/sm32/sm32_041/sm32_041_00.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 2023556,
+          "local_sha256": "4324121f8e2b70190095c2990cf3bc219625a930b4bc320a698a3d3051e4c02f",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 2023556,
+              "decoded_sha256": "4324121f8e2b70190095c2990cf3bc219625a930b4bc320a698a3d3051e4c02f",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        },
+        {
+          "kind": "streaming",
+          "resource": "natives/stm/streaming/environment/sm/sm3x/sm32/sm32_041/sm32_041_00.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 513888,
+          "local_sha256": "3a14373343da6afafed4afddaa419b795fcededb85d60a0401ce2cd7cc72b03d",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 513888,
+              "decoded_sha256": "3a14373343da6afafed4afddaa419b795fcededb85d60a0401ce2cd7cc72b03d",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        }
+      ],
+      "magic": "MPLY",
+      "first_failure": [
+        {
+          "lod": 0,
+          "cluster": 337,
+          "material": "sm32_015_B_Mat__Env_Emissive_Billboard",
+          "flags": "0x7f808310",
+          "channel": 1,
+          "vertex": 1,
+          "offset": "0x1e9cac",
+          "half_words": [
+            "0x7e00",
+            "0x7e00"
+          ],
+          "values": [
+            "nan",
+            "nan"
+          ],
+          "raw_hex": "007e007e",
+          "uniform": false,
+          "reference_count": 1,
+          "triangle_ids": [
+            0
+          ],
+          "triangle_indices": [
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "bad_uv_record_count": 73,
+      "referenced_bad_uv_record_count": 73,
+      "counts_by_lod_uv": [
+        {
+          "lod": 0,
+          "uv_channel": 1,
+          "records": 73
+        }
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh.251121828",
+      "category": "nonfinite_uv",
+      "reader_error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh.251121828: UV at offset 0x41e06c: non-finite UV",
+      "matches_prior_remaining16_source_and_error": true,
+      "resources": [
+        {
+          "kind": "base",
+          "resource": "natives/stm/environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 5114364,
+          "local_sha256": "e724c682ddfa68b48512cc5e7e7e3f58777a650c4267b2cfc8dec2781b0acae5",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 5114364,
+              "decoded_sha256": "e724c682ddfa68b48512cc5e7e7e3f58777a650c4267b2cfc8dec2781b0acae5",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        },
+        {
+          "kind": "streaming",
+          "resource": "natives/stm/streaming/environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 837702,
+          "local_sha256": "1276e182341331670860ea908c4f252f0cec510c43eff803d00ddf185962b8c3",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 837702,
+              "decoded_sha256": "1276e182341331670860ea908c4f252f0cec510c43eff803d00ddf185962b8c3",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        }
+      ],
+      "magic": "MPLY",
+      "first_failure": [
+        {
+          "lod": 0,
+          "cluster": 224,
+          "material": "sm33_029_A_Mat__Env_Default",
+          "flags": "0x81818110",
+          "channel": 0,
+          "vertex": 91,
+          "offset": "0x41e06c",
+          "half_words": [
+            "0x7e00",
+            "0x7e00"
+          ],
+          "values": [
+            "nan",
+            "nan"
+          ],
+          "raw_hex": "007e007e",
+          "uniform": false,
+          "reference_count": 1,
+          "triangle_ids": [
+            105
+          ],
+          "triangle_indices": [
+            [
+              91,
+              92,
+              93
+            ]
+          ]
+        }
+      ],
+      "bad_uv_record_count": 138454,
+      "referenced_bad_uv_record_count": 138454,
+      "counts_by_lod_uv": [
+        {
+          "lod": 0,
+          "uv_channel": 0,
+          "records": 11761
+        },
+        {
+          "lod": 1,
+          "uv_channel": 0,
+          "records": 99014
+        },
+        {
+          "lod": 2,
+          "uv_channel": 0,
+          "records": 24358
+        },
+        {
+          "lod": 3,
+          "uv_channel": 0,
+          "records": 3321
+        }
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_057/sm33_057_00.mesh.251121828",
+      "category": "nonfinite_uv",
+      "reader_error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_057/sm33_057_00.mesh.251121828: UV at offset 0x129f60: non-finite UV",
+      "matches_prior_remaining16_source_and_error": true,
+      "resources": [
+        {
+          "kind": "base",
+          "resource": "natives/stm/environment/sm/sm3x/sm33/sm33_057/sm33_057_00.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 1891984,
+          "local_sha256": "8e28551e0499e3034af2daeeea2248310369deea99d2bb895303c757e669ae33",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 1891984,
+              "decoded_sha256": "8e28551e0499e3034af2daeeea2248310369deea99d2bb895303c757e669ae33",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        },
+        {
+          "kind": "streaming",
+          "resource": "natives/stm/streaming/environment/sm/sm3x/sm33/sm33_057/sm33_057_00.mesh.251121828",
+          "local_exists": false,
+          "local_bytes": null,
+          "local_sha256": null,
+          "classification": "no_local_file_and_no_exact_hash_in_current_configured_paks",
+          "hits": []
+        }
+      ],
+      "magic": "MESH",
+      "first_failure": [
+        {
+          "lod": 0,
+          "group": 0,
+          "submesh": 2,
+          "material": "sm33_029_A_Mat__Env_Default",
+          "buffer": 0,
+          "buffer_vertex": 31749,
+          "channel": 0,
+          "vertex": 29929,
+          "offset": "0x129f60",
+          "half_words": [
+            "0x7e00",
+            "0x7e00"
+          ],
+          "values": [
+            "nan",
+            "nan"
+          ],
+          "raw_hex": "007e007e",
+          "uniform": false,
+          "reference_count": 1,
+          "triangle_ids": [
+            41712
+          ],
+          "triangle_indices": [
+            [
+              29929,
+              29930,
+              29931
+            ]
+          ]
+        }
+      ],
+      "bad_uv_record_count": 11761,
+      "referenced_bad_uv_record_count": 11761,
+      "counts_by_lod_uv": [
+        {
+          "lod": 0,
+          "uv_channel": 0,
+          "records": 11761
+        }
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm36/sm36_040/sm36_040_00.mesh.251121828",
+      "category": "nonfinite_uv",
+      "reader_error": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm36/sm36_040/sm36_040_00.mesh.251121828: UV at offset 0xd33c0: non-finite UV",
+      "matches_prior_remaining16_source_and_error": true,
+      "resources": [
+        {
+          "kind": "base",
+          "resource": "natives/stm/environment/sm/sm3x/sm36/sm36_040/sm36_040_00.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 1817144,
+          "local_sha256": "e9035b3c992cbef81baabb3187b63cbc78763d5c6bbf4a7c7445ad03020047e4",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 1817144,
+              "decoded_sha256": "e9035b3c992cbef81baabb3187b63cbc78763d5c6bbf4a7c7445ad03020047e4",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        },
+        {
+          "kind": "streaming",
+          "resource": "natives/stm/streaming/environment/sm/sm3x/sm36/sm36_040/sm36_040_00.mesh.251121828",
+          "local_exists": true,
+          "local_bytes": 305316,
+          "local_sha256": "8a3cf26820ddffe643169de6ab84aeb466b78d93c37e2aa0d79d0c6de251e829",
+          "classification": "local_exactly_matches_current_winning_pak",
+          "hits": [
+            {
+              "pak": "F:/Program Files (x86)/Steam/steamapps/common/PRAGMATA/re_chunk_000.pak",
+              "priority": 0,
+              "decoded_bytes": 305316,
+              "decoded_sha256": "8a3cf26820ddffe643169de6ab84aeb466b78d93c37e2aa0d79d0c6de251e829",
+              "exact_bytes_equal_local": true
+            }
+          ]
+        }
+      ],
+      "magic": "MPLY",
+      "first_failure": [
+        {
+          "lod": 1,
+          "cluster": 162,
+          "material": "sm30_003_A_Mat__Env_Emissive",
+          "flags": "0x83838314",
+          "channel": 0,
+          "vertex": 29,
+          "offset": "0xd33c0",
+          "half_words": [
+            "0x7e00",
+            "0x7e00"
+          ],
+          "values": [
+            "nan",
+            "nan"
+          ],
+          "raw_hex": "007e007e",
+          "uniform": false,
+          "reference_count": 1,
+          "triangle_ids": [
+            26
+          ],
+          "triangle_indices": [
+            [
+              29,
+              30,
+              31
+            ]
+          ]
+        }
+      ],
+      "bad_uv_record_count": 157,
+      "referenced_bad_uv_record_count": 157,
+      "counts_by_lod_uv": [
+        {
+          "lod": 1,
+          "uv_channel": 0,
+          "records": 90
+        },
+        {
+          "lod": 2,
+          "uv_channel": 0,
+          "records": 67
+        }
+      ]
+    }
+  ],
+  "total_existing_source_files_equal_current_pak": 14,
+  "unweighted_counts": {
+    "buffer_vertices": 5978,
+    "triangle_referenced": 5978
+  },
+  "uv_counts": {
+    "serialized_records": 150445,
+    "triangle_referenced": 150445,
+    "definition": "Per LOD/cluster/submesh UV record, not unique welded model vertices."
+  },
+  "reference_implementations": [
+    {
+      "path": "F:/Reverse/REEngine/AtomAntzzz/RE2UE/.superpowers/reference/REE-Content-Editor/RE-Engine-Lib/REE-Lib/OtherFiles/MeshFile.cs",
+      "commit": "9fe1901968d6b2aff91c6ef34ac2a3b7af714cff",
+      "lines": [
+        301,
+        304,
+        369,
+        606,
+        776,
+        919,
+        926,
+        1000,
+        1024
+      ],
+      "finding": "Pragmata uses six packed 10-bit indices; ordinary/type7/shape-key weights are separate. Shape-key read requires nonzero shapekeyWeightBufferOffset; all four actual main headers contain 0. No palette-count sentinel bone assignment or LOD transfer rule is implemented in the inspected reader.",
+      "sha256": "6e6527f7ae2540570e1c82ce7d7b6d01d44163f3cecc4b9aa67085f1e7aae3fc"
+    },
+    {
+      "path": "F:/Reverse/REEngine/AtomAntzzz/RE2UE/.superpowers/reference/REE-Content-Editor/ContentEditor.App/CustomizedFileLoaders/MeshConversion/GltfExport.cs",
+      "lines": [
+        338,
+        385,
+        395,
+        454,
+        510
+      ],
+      "finding": "Exporter enumerates real remap indices, exports weights, indexes the joint map directly; no established sentinel handling. Extra-weight export is not evidence for inventing a bone for all-zero primary+extra records.",
+      "sha256": "63e32875081f19184eed8289e8c3ab2b379541384e10dccee1c65d81cb83508a"
+    },
+    {
+      "path": "F:/Reverse/REEngine/alphazolam/fmt_RE_MESH-onimusha-wots/re_engine_mesh_profiles.py",
+      "commit": "4c003f66486ddf5e774a5c01a3ff7d865985702f",
+      "lines": [
+        171,
+        185,
+        195,
+        204
+      ],
+      "finding": "Local Noesis profile combines primary eight weight bytes with first four extra weight bytes for 12 influences; all bytes at observed zero vertices are zero, so neither this interpretation nor six+six can supply a missing influence.",
+      "sha256": "897dd7d2bdeab7b9a0e4dee12f7ceb658d042edf5bf87ff1d287ca85a1bd8f90"
+    },
+    {
+      "path": "F:/Reverse/REEngine/alphazolam/fmt_RE_MESH-onimusha-wots/re_engine_math.py",
+      "commit": "4c003f66486ddf5e774a5c01a3ff7d865985702f",
+      "lines": [
+        140,
+        154,
+        155
+      ],
+      "finding": "decode_six_u10 rejects index >= palette count, including the observed one-past-end value. Actual full parse of all four files independently returns bone-index-out-of-range. This is refusal evidence, not a proven source-game interpretation.",
+      "sha256": "195c3a49b6437c03aa52840c19280949ffbb76adb7397264dedc6fae5f597ee6"
+    }
+  ],
+  "noesis_real_source_results": [
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0150/40/ch0150_40.mesh.251121828",
+      "result": {
+        "ok": false,
+        "error": "bone-index-out-of-range"
+      }
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch05/ch0545/01/ch0545_01.mesh.251121828",
+      "result": {
+        "ok": false,
+        "error": "bone-index-out-of-range"
+      }
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch62/ch6200/00/ch6200_00.mesh.251121828",
+      "result": {
+        "ok": false,
+        "error": "bone-index-out-of-range"
+      }
+    },
+    {
+      "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch81/ch8100/10/ch8100_10.mesh.251121828",
+      "result": {
+        "ok": false,
+        "error": "bone-index-out-of-range"
+      }
+    }
+  ],
+  "boundaries": [
+    "No established runtime meaning for one-past-palette zero-weight vertices; not proof of original game corruption.",
+    "No confirmed source UV reconstruction or shader NaN rule; current archive bytes do not repair it.",
+    "No root-bone fill, vertex/triangle deletion, channel removal or zero-UV substitution applied.",
+    "No UE/UI operations, source/PAK/product writes, batch evidence rewrite or asset creation."
+  ],
+  "work_evidence": [
+    {
+      "path": "work\\prag-unweighted-root-cause.json",
+      "bytes": 27570,
+      "sha256": "c9525cf966bc00fe38f3a87d14f50f1e59f10c06da274b0dfb9be17e69af6096"
+    },
+    {
+      "path": "work\\prag-unweighted-pak-audit.json",
+      "bytes": 21572,
+      "sha256": "0338c4807a1e163d25739658bd45edabca7a1494eba7fd202263a33508094785"
+    },
+    {
+      "path": "work\\prag-unweighted-vertex-audit.json",
+      "bytes": 13474604,
+      "sha256": "10c604683c46b15555cc644ef2d17165c4794102e6a21ded71283bfcae92e3b2"
+    },
+    {
+      "path": "work\\prag-validate-new4-uv-root-cause.json",
+      "bytes": 13098,
+      "sha256": "4d964fa202691a22a43a281ffe76714ec2d03095acfb28c878cc73829576a78f"
+    },
+    {
+      "path": "work\\prag-nonfinite-uv-pak-audit.json",
+      "bytes": 21673,
+      "sha256": "60cb611ead82dac705c849386f90d81206726a07bc1260ce46e3b4d9542c8572"
+    },
+    {
+      "path": "work\\prag-nonfinite-uv-vertex-audit.json",
+      "bytes": 100146276,
+      "sha256": "65700d2bf36ecc32b99f98fdeda2ca62d563b0f9ae32a207c77be8ac36f7243b"
+    }
+  ]
+}
