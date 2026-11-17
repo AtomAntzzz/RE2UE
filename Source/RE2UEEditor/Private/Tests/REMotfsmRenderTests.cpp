@@ -1,4 +1,5 @@
 #include "Animation/AnimInstance.h"
+#include "Animation/AnimNode_StateMachine.h"
 #include "AssetCompilingManager.h"
 #include "Components/LightComponent.h"
 #include "Components/SceneCaptureComponent2D.h"
@@ -196,6 +197,21 @@ bool FREMotfsmRenderTest::RunTest(const FString&)
 	{
 		return false;
 	}
+	// Finish the actual source Start clip before capturing Move. Its duration differs by game.
+	Advance(FVector(150, 0, 0), MOVE_Walking, false, 12);
+	if (!TestEqual(TEXT("Render playback enters source Start"), Instance->GetCurrentStateName(Machine), FName(TEXT("Start")))) return false;
+	const int32 StartIndex = Instance->GetStateMachineInstance(Machine)->GetStateIndex(TEXT("Start"));
+	const float StartLength = Instance->GetRelevantAnimLength(Machine, StartIndex);
+	const float StartRemaining = Instance->GetRelevantAnimTimeRemaining(Machine, StartIndex);
+	if (!TestTrue(TEXT("Render Start exposes its actual source duration"), FMath::IsFinite(StartLength) && StartLength > 0 &&
+	    FMath::IsFinite(StartRemaining) && StartRemaining > .12f && StartRemaining <= StartLength)) return false;
+	const int32 BeforeThresholdFrames = FMath::Max(0, FMath::FloorToInt((StartRemaining - .12f) * 60.f) - 1);
+	Advance(FVector(150, 0, 0), MOVE_Walking, false, BeforeThresholdFrames);
+	if (!TestEqual(TEXT("Render Start remains active before its ending threshold"), Instance->GetCurrentStateName(Machine), FName(TEXT("Start"))) ||
+	    !TestTrue(TEXT("Render source Start has not reached the threshold"), Instance->GetRelevantAnimTimeRemaining(Machine, StartIndex) > .12f)) return false;
+	Advance(FVector(150, 0, 0), MOVE_Walking, false, 4);
+	if (!TestEqual(TEXT("Render reaches Move after the source ending threshold"), Instance->GetCurrentStateName(Machine), FName(TEXT("Move")))) return false;
+	AddInfo(FString::Printf(TEXT("Rendered Start duration %.6f seconds; transition threshold 0.12 seconds remaining"), StartLength));
 	struct FFrame
 	{
 		const TCHAR* Name;
@@ -205,7 +221,7 @@ bool FREMotfsmRenderTest::RunTest(const FString&)
 		int32 Steps;
 		FName ExpectedState;
 	};
-	const TArray<FFrame> Frames{{TEXT("normal_move"), FVector(150, 0, 0), MOVE_Walking, false, 180, TEXT("Move")},
+	const TArray<FFrame> Frames{{TEXT("normal_move"), FVector(150, 0, 0), MOVE_Walking, false, 45, TEXT("Move")},
 	    {TEXT("weapon_move"), FVector(150, 0, 0), MOVE_Walking, true, 45, TEXT("Move")},
 	    {TEXT("jump"), FVector(150, 0, 300), MOVE_Falling, false, 20, TEXT("Jump")},
 	    {TEXT("fall"), FVector(150, 0, -300), MOVE_Falling, false, 20, TEXT("Fall")}};
@@ -272,6 +288,9 @@ bool FREMotfsmRenderTest::RunTest(const FString&)
 	Report->SetStringField(TEXT("camera_location"), CameraLocation.ToString());
 	Report->SetStringField(TEXT("camera_rotation"), CameraRotation.ToString());
 	Report->SetNumberField(TEXT("orthographic_width_cm"), Capture->OrthoWidth);
+	Report->SetNumberField(TEXT("source_start_length_seconds"), StartLength);
+	Report->SetNumberField(TEXT("source_start_transition_remaining_seconds"), .12);
+	Report->SetNumberField(TEXT("source_start_advance_frames"), 12 + BeforeThresholdFrames + 4);
 	Report->SetArrayField(TEXT("frames"), Captures);
 	FJsonSerializer::Serialize(Report, TJsonWriterFactory<>::Create(&Json));
 	TestTrue(TEXT("Save four-frame render provenance"), FFileHelper::SaveStringToFile(Json, *(Directory / TEXT("render-manifest.json"))));

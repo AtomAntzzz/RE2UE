@@ -4,6 +4,7 @@
 #include "Misc/SecureHash.h"
 #include "Animation/AnimBlueprint.h"
 #include "Animation/AnimInstance.h"
+#include "Animation/AnimNode_StateMachine.h"
 #include "Animation/AnimSequence.h"
 #include "Animation/AnimData/IAnimationDataModel.h"
 #include "Animation/BlendSpace.h"
@@ -529,7 +530,21 @@ bool FREMotfsmRuntimeTest::RunTest(const FString&)
 	};
 	Step(FVector::ZeroVector, MOVE_Walking, 30);
 	TestEqual(TEXT("Grounded stationary character plays Idle"), Instance->GetCurrentStateName(NormalMachine), FName(TEXT("Idle")));
-	Step(FVector(150, 0, 0), MOVE_Walking, 180);
+	Step(FVector(150, 0, 0), MOVE_Walking, 12);
+	if (!TestEqual(TEXT("Moving input enters the source Start state"), Instance->GetCurrentStateName(NormalMachine), FName(TEXT("Start")))) return false;
+	const auto* Machine = Instance->GetStateMachineInstance(NormalMachine);
+	const int32 StartIndex = Machine->GetStateIndex(TEXT("Start"));
+	const float StartLength = Instance->GetRelevantAnimLength(NormalMachine, StartIndex);
+	const float StartRemaining = Instance->GetRelevantAnimTimeRemaining(NormalMachine, StartIndex);
+	if (!TestTrue(TEXT("Start exposes its actual finite source duration"), FMath::IsFinite(StartLength) && StartLength > 0 &&
+	    FMath::IsFinite(StartRemaining) && StartRemaining > .12f && StartRemaining <= StartLength)) return false;
+	AddInfo(FString::Printf(TEXT("Actual Start duration %.6f seconds; transition threshold 0.12 seconds remaining"), StartLength));
+	// The three games have different real start lengths (MHW is 229/60 seconds).
+	// Check both sides of the generated rule instead of inheriting DD2's 3-second wait.
+	Step(FVector(150, 0, 0), MOVE_Walking, FMath::Max(0, FMath::FloorToInt((StartRemaining - .12f) * 60.f) - 1));
+	TestEqual(TEXT("Start remains active before its source ending threshold"), Instance->GetCurrentStateName(NormalMachine), FName(TEXT("Start")));
+	TestTrue(TEXT("Source Start has not yet reached the transition threshold"), Instance->GetRelevantAnimTimeRemaining(NormalMachine, StartIndex) > .12f);
+	Step(FVector(150, 0, 0), MOVE_Walking, 4);
 	TestEqual(TEXT("Walking reaches Move after Start"), Instance->GetCurrentStateName(NormalMachine), FName(TEXT("Move")));
 	TestEqual(TEXT("ABP derives speed from CharacterMovement"), Speed->GetPropertyValue_InContainer(Instance), 150.);
 	TestFalse(TEXT("Grounded movement clears falling input"), Falling->GetPropertyValue_InContainer(Instance));

@@ -48,6 +48,8 @@ struct FREMotionClip
 	uint16 SourceBoneCount = 0;
 	TArray<FREMotionBone> Bones;
 	TArray<FREMotionTrack> Tracks;
+	// Optional UE import sampling interval. Original source timing and keys stay intact.
+	TOptional<FVector2f> ImportFrameRange;
 	// Explicit source MOTLIST/slot identities used to resolve missing bone identities.
 	TArray<FString> SourceRigCarriers;
 };

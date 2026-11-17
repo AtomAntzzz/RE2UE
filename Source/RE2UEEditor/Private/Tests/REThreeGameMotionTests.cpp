@@ -9,6 +9,72 @@
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Operations/RELocomotionPreparation.h"
+#include "Import/REAnimationBuilder.h"
+#include "Animation/AnimSequence.h"
+#include "Animation/AnimData/IAnimationDataModel.h"
+#include "Engine/SkeletalMesh.h"
+#include "UObject/StrongObjectPtr.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREHeroPlayerProfileTest, "RE2UE.ThreeGameMotion.HeroProfiles", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREHeroPlayerProfileTest::RunTest(const FString&)
+{
+	const FString ManifestPath = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_HERO_PROFILES"));
+	FString Json;
+	TSharedPtr<FJsonObject> Manifest;
+	if (!TestTrue(TEXT("Read explicit hero profile manifest"), FFileHelper::LoadFileToString(Json, *ManifestPath)) ||
+	    !TestTrue(TEXT("Parse explicit hero profile manifest"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Manifest))) return false;
+	for (const auto& Value : Manifest->GetArrayField(TEXT("profiles")))
+	{
+		const auto Row = Value->AsObject();
+		FREAssetLibrary Library;
+		Library.Game = Row->GetStringField(TEXT("game"));
+		Library.Versions.Add(TEXT("MOTLIST_VERSION"), Row->GetStringField(TEXT("version")));
+		FRESourceBinding Binding;
+		Binding.Root = Row->GetStringField(TEXT("root"));
+		Binding.Platform = TEXT("stm");
+		FREPreparedAsset Prepared;
+		Prepared.Type = TEXT("motbank");
+		Prepared.LogicalPath = TEXT("motion/player/common/common.motbank");
+		RE2UE::PreparePlayerLocomotion(Prepared, Library, Binding);
+		if (!Prepared.PlayerLocomotionError.IsEmpty()) { AddError(Prepared.PlayerLocomotionError); return false; }
+		TestEqual(TEXT("All expected movement roles prepared"), Prepared.LocomotionRoles.Num(), int32(Row->GetNumberField(TEXT("roles"))));
+		TestEqual(TEXT("Every explicit source dependency stamped"), Prepared.Files.Num(), int32(Row->GetNumberField(TEXT("files"))));
+		TStrongObjectPtr<USkeletalMesh> Mesh(LoadObject<USkeletalMesh>(nullptr, *Row->GetStringField(TEXT("mesh"))));
+		if (!TestNotNull(TEXT("Load imported hero target"), Mesh.Get())) return false;
+		for (const auto& Clip : Prepared.PlayerLocomotionClips)
+		{
+			FString Error;
+			TArray<FString> Warnings;
+			if (!RE2UE::CheckAnimationSkeleton(Clip, Mesh->GetSkeleton(), Error, Warnings)) { AddError(Error); return false; }
+			if (!Clip.ImportFrameRange.IsSet()) continue;
+			const FVector2f Range = Clip.ImportFrameRange.GetValue();
+			FREMotionClip Full = Clip;
+			Full.ImportFrameRange.Reset();
+			TStrongObjectPtr<UAnimSequence> Whole(NewObject<UAnimSequence>()), Section(NewObject<UAnimSequence>());
+			if (!RE2UE::BuildAnimation(Whole.Get(), Mesh->GetSkeleton(), Full, Full.MotlistSource, Error) ||
+			    !RE2UE::BuildAnimation(Section.Get(), Mesh->GetSkeleton(), Clip, Clip.MotlistSource, Error)) { AddError(Error); return false; }
+			TestEqual(TEXT("Selected interval has exact frame count"), Section->GetDataModel()->GetNumberOfKeys(), int32(Range.Y - Range.X) + 1);
+			TArray<FName> Names;
+			Section->GetDataModel()->GetBoneTrackNames(Names);
+			bool bAllMatch = true;
+			for (FName Name : Names)
+			{
+				for (int32 Frame = 0; Frame <= int32(Range.Y - Range.X); ++Frame)
+				{
+					const FTransform Expected = Whole->GetDataModel()->GetBoneTrackTransform(Name, FFrameNumber(int32(Range.X) + Frame));
+					const FTransform Actual = Section->GetDataModel()->GetBoneTrackTransform(Name, FFrameNumber(Frame));
+					bAllMatch &= Actual.Equals(Expected, 0.00001);
+				}
+			}
+			TestTrue(TEXT("Every sampled target key equals the same frame of the complete source import"), bAllMatch);
+			TestEqual(TEXT("Source duration remains unchanged"), Clip.EndFrame, Full.EndFrame);
+			FREMotionClip Invalid = Clip;
+			Invalid.ImportFrameRange = FVector2f(0, Clip.EndFrame + 1);
+			TestFalse(TEXT("Out-of-source sampling interval is rejected"), RE2UE::BuildAnimation(Section.Get(), Mesh->GetSkeleton(), Invalid, Invalid.MotlistSource, Error));
+		}
+	}
+	return !HasAnyErrors();
+}
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREThreeGamePlayerProfileTest, "RE2UE.ThreeGameMotion.PlayerProfile", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREThreeGamePlayerProfileTest::RunTest(const FString&)

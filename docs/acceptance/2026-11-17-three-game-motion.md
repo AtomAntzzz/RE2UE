@@ -46,7 +46,7 @@ PRAGMATA 有 74 份 MOTFSM2.45。所有真实 RSZ 实例中 62 种 type+CRC 均�
 
 完整目录盘点还找到 MHW 3,512 份 `fsmv2.41` 和 109 份 `tmlfsm2`，Onimusha 1,539 份 `fsmv2.42` 和 67 份 `tmlfsm2`。FSMV2 以原始 `BHVT` 起始，版本 41 的节表从 `+8` 开始，42 从 `+12` 开始；并非有 MOTFSM 外壳。已新增显式版本读取入口 `ReadFsmv2`，复用 BHVT 字段解码并保留实际格式/version；为 MHW 1,151 种、Onimusha 252 种真实 type+CRC 打包精确 schema，来源历史与 SHA 见配套 provenance。Operations、资产生成、浏览器图标与库默认白名单均纳入 FSMV2，原图仅保存源数据。首轮 C++ Onimusha 为 1,539/1,539 可读，MHW 216/3,512；其余 3,296 都是历史 dump 把 action ID 叫 `v1_ID`。独立遍历确认 34,935 action 对象使用 `v0_Enabled/v1_ID`，另 3 个使用 `Enabled/ID`。已在 FSMV2.41 图身份索引处支持该明确字段名，保留原 JSON 名称，2026-11-17 03:47:21 UTC 新进程全量复验 MHW 3,512/3,512、Onimusha 1,539/1,539 均可读，0 error；这仅证明源状态图结构/实例读取。不能将“没有 motfsm2 后缀”写成 B09 不适用，也不能把 NPC/事件状态图当成玩家移动图。
 
-已定位真实主角动作候选：MHW `motion/player/common/plc_basemove/plc_basemove.motlist.992`；Onimusha `motion/player/.../plc_basemove.motlist.1036`；PRAGMATA `character/animation/ch/ch00/ch0000/motlist/ch0000_general.motlist.1057` 及 `general2`。名称仅是定位线索，动作 ID、骨架父链和移动用途须进一步核对。PRAGMATA 的近似 UE 角色产物已实际生成，实际输入运动、Runtime/Render 自动化及独立进程重载已执行，近似和具体范围见后文；另两款仍在动作与骨架核对。三游戏 B09 尚未完成。
+已定位真实主角动作候选：MHW `motion/player/common/plc_basemove/plc_basemove.motlist.992`；Onimusha `motion/player/.../plc_basemove.motlist.1036`；PRAGMATA `character/animation/ch/ch00/ch0000/motlist/ch0000_general.motlist.1057` 及 `general2`。名称仅是定位线索，动作 ID、骨架父链和移动用途须进一步核对。PRAGMATA 的近似 UE 角色产物已实际生成，实际输入运动、Runtime/Render 自动化及独立进程重载已执行，近似和具体范围见后文；另两款随后也已完成真实角色导入与运动验证，最新结果见末节；各项仍待验证的阶段分别记录，三游戏 B09 不在此合并宣称完成。
 
 ## 显式源骨载体与主角动作
 
@@ -70,9 +70,10 @@ PRAGMATA 主角 profile 已实现准备和导入路由。03:40:56 UTC 专用 `Pl
 - `RE2UE.ThreeGameMotion.Metadata`：`RE2UE_TEST_MOTION_METADATA_ORACLE` 指向独立 UVAR/JMAP JSON，支持显式嵌入头偏移。
 - `RE2UE.ThreeGameMotion.Carriers`：`RE2UE_TEST_MOTION_CARRIERS` 指向显式源载体独立 oracle。
 - `RE2UE.ThreeGameMotion.PlayerProfile`：`RE2UE_TEST_PLAYER_ROOT` 为明确 PRAGMATA 源根，检查角色表和依赖 stamp。
+- `RE2UE.ThreeGameMotion.HeroProfiles`：`RE2UE_TEST_HERO_PROFILES` 指向真实两游戏源根、目标 mesh 与期望角色数，逐骨逐帧核对显式采样区间。
 - `RE2UE.ThreeGameMotion.External`：`RE2UE_TEST_EXTERNAL_MOTION` 指向真实 `.mot.932`。
 
-机器证据在本次 Codex 工作目录 `work/motion-*.json`；仅本地证据，不作为项目已提交产物。主代理集中编译、Editor、实际导入与提交，子任务未操作 Editor、未独立构建或提交。旧资产需 Override 或新目录重建才能取得新增源数据；Reload 不能更新已生成 UE 资产。
+机器证据在本次 Codex 工作目录 `work/motion-*.json`；仅本地证据，不作为项目已提交产物。主代理集中编译、Editor 和实际导入，子任务未操作 Editor 或独立构建。已验证动画格式、schema、源骨载体、PRAGMATA profile 与测试的独占文件按协调提交为 `a7298c6`；后续两游戏 profile 与采样区间仍按本节实际验证阶段记录。旧资产需 Override 或新目录重建才能取得新增源数据；Reload 不能更新已生成 UE 资产。
 
 ## 本轮实际角色验证准备
 
@@ -82,7 +83,7 @@ PRAGMATA 主角 profile 已实现准备和导入路由。03:40:56 UTC 专用 `Pl
 
 鬼武者已得到真实 USER SetID 到 basemove 6/16/26 的起步对应，独立根位移分别支持 Walk5、Run15、Dash25 约 1.52/4.50/5.73 m/s。Jump/Fall/Land 的数字 ID 尚无明确源语义映射；分析姿态中有悬挂和攀爬动作，不能因为带上下位移就标作通用跳跃。
 
-MHW 新候选 `art/model/character/ch02/002/200/1/ch02_002_2001.mesh.241111606` 的有界源骨表含 120 骨，匹配 basemove 默认源表 197 骨中的 106，共有骨父链差异为 0；缺失 91 主要为 HJ 修正、眼、武器与 IK 分支。比 face 候选覆盖更多身体骨，已实际导入 `/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Surfaces/Sample2/SK_ch02_002_2001`；06:24:35 UTC 实际候选 RHI 显示它只有双手几何，不能据此检查全身动作；120 骨也不代表完整身体。已改查有躯干、手臂、双腿和鞋的真实角色身体，尚待实导。
+MHW 新候选 `art/model/character/ch02/002/200/1/ch02_002_2001.mesh.241111606` 的有界源骨表含 120 骨，匹配 basemove 默认源表 197 骨中的 106，共有骨父链差异为 0；缺失 91 主要为 HJ 修正、眼、武器与 IK 分支。比 face 候选覆盖更多身体骨，已实际导入 `/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Surfaces/Sample2/SK_ch02_002_2001`；06:24:35 UTC 实际候选 RHI 显示它只有双手几何，不能据此检查全身动作；120 骨也不代表完整身体。随后已改用有躯干、手臂、双腿和鞋的 `ch04_001_0000` 实导并复验，见末节；本段保留旧候选失败事实。
 
 
 ## 鬼武者与 MHW 方向动作及候选画面验证
@@ -91,11 +92,37 @@ MHW 新候选 `art/model/character/ch02/002/200/1/ch02_002_2001.mesh.241111606` 
 
 MHW `motion/player/weapon/wp00/wp00_00/wp00_00.motlist.992` 的 33/35 根平移为零、根旋转末值为 ±90°，独立源骨姿态显示站立转向；440/441/442/443 根位移分别为前/右/左/后约 2.7 m/68 帧，401 前移约 5.54 m/63 帧。以上是源数据与离线姿态证据，尚不等于 UE 实际可播放验收。
 
-新增 `RE2UE.ThreeGameMotion.HeroCandidates` 接受 `RE2UE_TEST_HERO_CANDIDATES` 显式清单：严格使用真实源骨表和指定载体，验证目标骨架，保存实际 AnimSequence，并在 RHI 中逐动作抓取 0/25/50/75/100% 五帧。首轮 14 个空中/落地候选与第二轮 17 个转向/方向/持械候选均保留源文件、slot、motion ID、载体、缺失目标分支及输出路径。06:24:35 UTC 首轮 14 动作成功保存、绑定并输出 70 张实际 RHI 图。鬼武者主体显示出连贯关节姿态；MHW 当前所选目标只有双手，视觉验证不成立，须换身体重测。17 个地面候选于 06:28:17 UTC 自动化通过，图像仍需逐项判读。不根据测试代码或非空像素宣称画面通过。候选最终用途将区分源语义与根据姿态作出的 UE 近似；攀爬、悬挂动作须排除。
+新增 `RE2UE.ThreeGameMotion.HeroCandidates` 接受 `RE2UE_TEST_HERO_CANDIDATES` 显式清单：严格使用真实源骨表和指定载体，验证目标骨架，保存实际 AnimSequence，并在 RHI 中逐动作抓取 0/25/50/75/100% 五帧。首轮 14 个空中/落地候选与第二轮 17 个转向/方向/持械候选均保留源文件、slot、motion ID、载体、缺失目标分支及输出路径。06:24:35 UTC 首轮 14 动作成功保存、绑定并输出 70 张实际 RHI 图。鬼武者主体显示出连贯关节姿态；MHW 当前所选目标只有双手，视觉验证不成立，须换身体重测。17 个地面候选于 06:28:17 UTC 自动化通过，随后完成逐项判读；最终采用及排除项见末节。不根据测试代码或非空像素宣称画面通过。候选最终用途将区分源语义与根据姿态作出的 UE 近似；攀爬、悬挂动作须排除。
 
 现有 Steam 安装检查：鬼武者已有 REFramework，但当前未运行；MHW 未发现 REFramework，当前亦未运行。已准备只读的 `via.Motion` layer0/node0 帧采样 Lua，尚未安装或执行；因此没有原游戏实时 Motion ID 或输入行为采集结论，也未据此把通用跳跃标为不适用。
 
 
-06:24 的鬼武者实际多帧观察：235 从抬腿空中姿态经过吸收动作恢复直立，可作为 UE 落地近似；222/226 有举手攀附姿态，排除通用跳跃候选。238/239/240 前段站立到蹲伏、后段双臂展开和屈腿，适合进一步选取实际起跳/空中时间区间，不能把完整片段无条件作为持续下落循环。区间配置须保留原始源曲线和可编辑追溯身份；尚未完成产品采样区间实现和实际角色运行。
+06:24 的鬼武者实际多帧观察：235 从抬腿空中姿态经过吸收动作恢复直立，可作为 UE 落地近似；222/226 有举手攀附姿态，排除通用跳跃候选。238/239/240 前段站立到蹲伏、后段双臂展开和屈腿，适合进一步选取实际起跳/空中时间区间，不能把完整片段无条件作为持续下落循环。此轮候选阶段尚未实现采样区间；随后已保留原始源曲线与可编辑追溯身份完成区间实现及实际角色运行，见末节。
 
 MHW 新增实际源方向走跑候选 `wp03/wp03_00/wp03_00.motlist.992`：275/276/277/278 为前/右/左/后约 1.1–1.2 m/s，430/431/432/433 为同方向约 3.3–4.0 m/s。九个候选（含 Idle0）独立解码无错误，224 骨覆盖当前双手目标全部 120 骨且父链差异 0；实际全身效果待新目标验证。不是把慢走动作按跑速平移。普通 basemove416/418 为零根平移的左右 90° 转身，亦已提交真实 RHI 候选。
+
+
+## 完整角色配置的第二轮实施与分层验收
+
+06:54:07 UTC，MHW 改用实际 `ch04_001_0000` 身体后，25 个候选完成严格绑定、保存和 125 张实际 RHI 图。该目标有躯干、双臂/手、双腿/鞋，头为独立部件；它是角色身体作为等价可控人形目标，不冒称自建猎人完整外观。实际图确认 69 中段有屈腿空中姿态、100 有弯膝缓冲至直立恢复；最终分别使用 69 的 34..69/69..103 帧作为 UE Jump/Fall，100 全段作为 Land。原根轨迹在下落，所用是观察到的空中姿态近似，不声称 69 是游戏 Jump ID。90 有短时升高后保持的越障/登高特征，63 持续升高，均未作为通用跳跃。
+
+鬼的 23 角色、4 源文件和 MHW 的 25 角色、3 源文件配置已完成 fullbuild5，07:29:56 UTC `HeroProfiles` 在正常 Editor 进程通过全部目标绑定、采样区间与越界拒绝检查。鬼随后已实导，MHW 随后也完成真实服务导入，分层结果见后文。`ImportFrameRange` 是显式的 UE 采样提示，原始 `Tracks` 与 `EndFrame` 不变；源资产记录区间和 root lock。截取空中段时，第一帧 root 已沿源悬崖下降数米，沿用 AnimFirstFrame 会把角色放到胶囊下方，因此仅这类序列用 Zero root lock，使 CharacterMovement 管理根位置；非截段动画仍保留源首帧方向。新增真实目标测试逐骨逐帧比较截段与完整源序列的同一帧，并拒绝源区间之外的采样。
+
+
+MHW 最终地面选择按新身体实际画面修正：wp00 401 显示趴低移动，排除持械跑；basemove416/418 显示蹲身转向，排除站立转向。WeaponIdle/Walk/Run 改用已观察的 wp03 0/275/430，普通和持械 TurnLeft/Right 均采用已观察的 wp00 33/35 站立姿态。普通转向因此也带持械姿态，明确是 UE 近似；没有把被排除片段记为适合该角色。
+
+
+07:53 实际服务任务 `161D0C724D47F395644EFAB5FE0A7056` 完成鬼武者角色导入：23 个去重动作和共 28 资产；角色 `/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Player/LOC_common/BP_LocomotionCharacter`。已保存 `/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Player/L_PlayerDemo`，包含可控制角色（AutoPossess Player0）、BlockAll 实体地面和灯光。07:54:47 Snapshot 通过，07:56 的实际运动清单记录前移 492.122 cm、跳高 127.531 cm、速度 150/350/600 cm/s、左右后方向 -90/90/180°；1169 个变化姿态帧、全部有限，观察到 Idle/Start/Move/Stop/Jump/Fall/Land。来源区间只在 UE 资产采样时使用；原始 source 曲线未改。保存关卡与此原生运动测试不代替该关卡的 viewport 键盘/PIE 观察，独立进程重载仍待后续。
+
+
+鬼武者后续 Runtime 07:57:56、Render 07:59:20 UTC 均通过。已逐张查看普通移动、持械移动、Jump、Fall 四张实际 RHI 图：普通/持械姿态有差别，空中状态呈屈腿伸臂，采样段没有沿原悬崖 root 沉到画外。使用 WorldGrid 诊断材质，且头是独立部件，不能称源材质或完整装扮验收。
+
+MHW 实际任务 `7BDF95C743E696DC6C91C594DA616273` 完成 20 个去重动作、共 25 资产，保存 `/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Player/L_PlayerDemo`（Player0 自动控制、实体地面）。Snapshot 08:02:44、Movement 08:06:29 UTC 通过：前移 492.122249 cm、跳高 127.530555 cm，观察到全部七种移动/空中状态，973 个变化姿态帧且全部有限。08:08:49 的 Runtime 在固定 3 秒断言 Move 时失败；独立源数据确认起步 006 为 229 帧/60 Hz=3.816667 秒，产品转移规则要求剩余时间 <=0.12 秒，因此 3 秒仍处于 Start 符合产品规则。已将测试改为按原生状态机报告的真实片段时长检查转移阈值两侧；fullbuild7 后正常新 Editor PID105096 于 08:46:09.615 UTC Runtime 通过，日志确认实际 3.816667 秒。08:46:08.638 UTC MHW 独立进程 Reload 同样通过。没有为通过测试修改源动作或放宽状态断言。Render 同轮暴露同一固定 3 秒等待，已改为实际 Start 阈值前后验证，再采集 Move 图并把真实时长写入图像来源记录；build9 后正常用户 Editor PID104140 于 09:39:24.311 UTC 通过。其余测试中的 180 帧仅用于落地或物理跳跃观察，不用于等待 Start，且本轮 MHW 对应用例已通过；鬼武者独立进程重载仍待后续。
+
+本轮已回顾并更新本机 `onboard-re2ue-game/references/animation.md`：补充真实几何确认、显式跨源骨载体、空中采样区间与根锁定的验证边界。该个人 skill 位于仓库外，不属于本仓库 Git 提交；本报告保留独立完整证据。主交付标准和三游戏支持表由主任务统一更新。
+
+08:46:10.712 UTC `RE2UE.Pak.DependencyPlayerProfiles` 通过三游戏各两个 PAK 配置：仅精确主角 bank 补提显式额外动作列表，普通 bank 不扩充角色依赖；同路径错误版本不被选中，每个来源只提取一次。此测试检查依赖规划，角色本身的真实源绑定和采样由 `HeroProfiles` 验证。
+
+09:39 的 MHW 四张实际 RHI 图已分别查看：`normal_move` 和 `weapon_move` 均确认为 Move，身体和四肢完整入画，普通与持械姿态不同；Jump 收膝，Fall 下肢展开，没有沿原悬崖 root 沉到画外。图像来源记录实际 Start 长度 3.8166666 秒、阈值 0.12 秒及进入 Move 前推进 224 帧。此处证明指定等价人形身体上的动作姿态，不证明源材质、头部/武器等独立部件组装或原游戏动作语义；使用 WorldGrid 诊断材质。
+
+截至上述验证，PRAGMATA 和 MHW 的实际导入、源快照、原生输入运动、受控图运行、诊断 RHI 与独立进程 Reload 已通过；鬼武者相同层次中独立进程 Reload 尚未在本报告取得结果。三者的桌面键盘/viewport PIE 观察和游戏行为等价对照没有由本动画子任务执行。已保存的演示关卡、自动输入运动与诊断画面各自按实际范围记录，不合并称为整个 B01–B13 完整交付。

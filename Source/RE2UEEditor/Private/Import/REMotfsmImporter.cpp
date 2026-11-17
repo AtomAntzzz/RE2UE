@@ -276,7 +276,9 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 				return Fail(TEXT("LocomotionClipBuild"), Package, Error);
 			}
 			Sequence->bForceRootLock = true;
-			Sequence->RootMotionRootLock = ERootMotionRootLock::AnimFirstFrame;
+			// A sampled airborne interval may begin metres down the original cliff path.
+			// Keep its source keys, but let CharacterMovement own the actor's root origin.
+			Sequence->RootMotionRootLock = Clip.ImportFrameRange.IsSet() ? ERootMotionRootLock::Zero : ERootMotionRootLock::AnimFirstFrame;
 			ToSave.Add(Sequence);
 			Sequences.Add(Sequence);
 		}

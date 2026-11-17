@@ -156,6 +156,12 @@ bool RE2UE::CheckAnimationSkeleton(const FREMotionClip& Clip, const USkeleton* S
 bool RE2UE::BuildAnimation(UAnimSequence* Asset, USkeleton* Skeleton, const FREMotionClip& Clip,
     const FString& Source, FString& Error)
 {
+	const FVector2f Range = Clip.ImportFrameRange.IsSet() ? Clip.ImportFrameRange.GetValue() : FVector2f(0, Clip.EndFrame);
+	if (!FMath::IsFinite(Range.X) || !FMath::IsFinite(Range.Y) || Range.X < 0 || Range.Y < Range.X || Range.Y > Clip.EndFrame)
+	{
+		Error = TEXT("Animation import sampling interval lies outside the source motion");
+		return false;
+	}
 	TArray<int32> TargetBones;
 	TArray<FString> Warnings;
 	if (!MapSkeleton(Clip, Skeleton, TargetBones, Error, Warnings))
@@ -168,7 +174,7 @@ bool RE2UE::BuildAnimation(UAnimSequence* Asset, USkeleton* Skeleton, const FREM
 	// Use at least the one interval used by UE's own AnimSequence factory.
 	// Zero-duration source poses are duplicated; fractional endings reach the last pose
 	// at the next integer frame, with the duration difference reported during preflight.
-	const int32 NumFrames = FMath::Max(1, FMath::CeilToInt(Clip.EndFrame));
+	const int32 NumFrames = FMath::Max(1, FMath::CeilToInt(Range.Y - Range.X));
 	TArray<const FREMotionTrack*> TracksByBone;
 	TracksByBone.Init(nullptr, Clip.Bones.Num());
 	for (const FREMotionTrack& Track : Clip.Tracks)
@@ -198,7 +204,7 @@ bool RE2UE::BuildAnimation(UAnimSequence* Asset, USkeleton* Skeleton, const FREM
 			int32 PositionCursor = 0, RotationCursor = 0, ScaleCursor = 0;
 			for (int32 Key = 0; Key <= NumFrames; ++Key)
 			{
-				const float Frame = FMath::Min(static_cast<float>(Key), Clip.EndFrame);
+				const float Frame = FMath::Min(Range.X + static_cast<float>(Key), Range.Y);
 				const FTransform Local = ConvertLocal(
 				    Sample(Track.Translations, Frame, PositionCursor, Bone.Translation),
 				    Sample(Track.Rotations, Frame, RotationCursor, Bone.Rotation),
