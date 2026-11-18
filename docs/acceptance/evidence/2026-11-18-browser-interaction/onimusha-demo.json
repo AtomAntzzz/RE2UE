@@ -1,0 +1,68 @@
+{
+  "world": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Player/UEDPIE_0_L_PlayerDemo.L_PlayerDemo",
+  "character": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Player/LOC_common/BP_LocomotionCharacter.BP_LocomotionCharacter_C",
+  "mesh": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Meshes/player_candidate/SK_ch001_00_00.SK_ch001_00_00",
+  "maxHorizontalSpeed": 600.0000000000016,
+  "maxHeight": 219.69887003773908,
+  "minHeight": 90.47834113685282,
+  "characterStance": [
+    false,
+    true
+  ],
+  "animationStance": [
+    false,
+    true
+  ],
+  "observedKeys": [
+    "RightHeld",
+    "ForwardHeld",
+    "SprintHeld",
+    "WalkHeld",
+    "LeftHeld",
+    "BackwardHeld"
+  ],
+  "observedSpeedCaps": [
+    350.0,
+    600.0,
+    150.0
+  ],
+  "yawMin": 0.0,
+  "yawMax": 346.8763122558594,
+  "xRange": [
+    -14.14904262021842,
+    379.6358861888608
+  ],
+  "yRange": [
+    0.0,
+    436.982588220788
+  ],
+  "beforeEngineHeldKeys": {
+    "maxHorizontalSpeed": 21.445426940917965,
+    "maxHeight": 92.1500015258789,
+    "minHeight": 92.1500015258789,
+    "characterStance": [
+      false,
+      true
+    ],
+    "animationStance": [
+      false,
+      true
+    ],
+    "observedKeys": [
+      "RightHeld"
+    ],
+    "observedSpeedCaps": [
+      350.0
+    ],
+    "yawMin": 0.0,
+    "yawMax": 346.8763122558594,
+    "xRange": [
+      -0.14768427205715745,
+      0.0
+    ],
+    "yRange": [
+      0.0,
+      0.16916910068461735
+    ]
+  }
+}
