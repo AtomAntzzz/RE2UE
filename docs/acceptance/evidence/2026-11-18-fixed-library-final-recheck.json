@@ -1,0 +1,590 @@
+{
+  "prior_validated": 155547,
+  "fixed_population": 155590,
+  "new_validated": 155549,
+  "new_failed": 41,
+  "original_failed_rechecked": {
+    "pid": 78320,
+    "rows": [
+      {
+        "key": "MHWILDS_Local|MHWILDS|art/model/character/ch01/000/0/016/ch01_000_0016.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/000/0/016/ch01_000_0016.chain2.13",
+            "message": "Wind settings retained in source metadata; native wind solver equivalence is unsupported."
+          },
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/000/0/016/ch01_000_0016.chain2.13",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|art/model/character/ch01/900/0/004/ch01_900_0004.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/900/0/004/ch01_900_0004.chain2.13",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|art/model/character/ch01/900/0/005/ch01_900_0005.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/900/0/005/ch01_900_0005.chain2.13",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|art/model/character/ch03/069/001/4/ch03_069_0014.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch03/069/001/4/ch03_069_0014.chain2.13",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|art/model/character/ch05/026/2000/ch05_026_2000.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch05/026/2000/ch05_026_2000.chain2.13",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|art/model/character/ch05/036/1000/ch05_036_1000.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch05/036/1000/ch05_036_1000.chain2.13",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|art/model/item/it06/00/0000/it0600_0000_1.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it06/00/0000/it0600_0000_1.chain2.13",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|art/model/item/it55/10/0023/it5510_0023_0.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it55/10/0023/it5510_0023_0.chain2.13",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|art/model/character/ch03/061/000/4/ch03_061_0004.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch03/061/000/4/ch03_061_0004.mesh.241111606",
+            "message": "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/character/ch03/061/000/4/ch03_061_0004.mesh.241111606: weights at offset 0x316a20: unweighted skeletal vertex"
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|art/model/item/it83/17/0000/it8317_0000_1.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it83/17/0000/it8317_0000_1.mesh.241111606",
+            "message": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it83/17/0000/it8317_0000_1.mesh.241111606: UV at offset 0x8940e4: non-finite UV"
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|art/model/item/it85/76/0000/it8576_0000_0.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it85/76/0000/it8576_0000_0.mesh.241111606",
+            "message": "F:/Reverse/REEngine/MHW/natives/stm/streaming/art/model/item/it85/76/0000/it8576_0000_0.mesh.241111606: weights at offset 0x86458: unweighted skeletal vertex"
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|art/model/stagemodel/sm45/sm45_062/sm45_062_00.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm45/sm45_062/sm45_062_00.mesh.241111606",
+            "message": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm45/sm45_062/sm45_062_00.mesh.241111606: UV at offset 0x1442cc: non-finite UV"
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh.221108797",
+            "message": "F:/Reverse/REEngine/MHW/natives/stm/re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh.221108797: UV at offset 0xf5a94: non-finite UV"
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|systems/develop/colorchecker_sphere.mesh|||221108797",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "SourcePath",
+            "path": "systems/develop/colorchecker_sphere.mdf2",
+            "message": "Ambiguous source versions for systems/develop/colorchecker_sphere.mdf2"
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|systems/develop/colorchecker_sphere.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "SourcePath",
+            "path": "systems/develop/colorchecker_sphere.mdf2",
+            "message": "Ambiguous source versions for systems/develop/colorchecker_sphere.mdf2"
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|systems/effect/vfx_default_axis.mesh|||221108797",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "SourcePath",
+            "path": "systems/effect/vfx_default_axis.mdf2",
+            "message": "Ambiguous source versions for systems/effect/vfx_default_axis.mdf2"
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|systems/effect/vfx_default_axis.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "SourcePath",
+            "path": "systems/effect/vfx_default_axis.mdf2",
+            "message": "Ambiguous source versions for systems/effect/vfx_default_axis.mdf2"
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mesh|||221108797",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "SourcePath",
+            "path": "systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mdf2",
+            "message": "Ambiguous source versions for systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mdf2"
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "SourcePath",
+            "path": "systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mdf2",
+            "message": "Ambiguous source versions for systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mdf2"
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "MHWILDS_Local|MHWILDS|systems/develop/ground/debugsplatindex.tex||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidTexture",
+            "path": "F:/Reverse/REEngine/MHW/natives/stm/systems/develop/ground/debugsplatindex.tex.143221013",
+            "message": "F:/Reverse/REEngine/MHW/natives/stm/systems/develop/ground/debugsplatindex.tex.143221013: dimensions at offset 0x8: empty or unsupported texture shape"
+          }
+        ],
+        "task": "CA1EE12D4EB9E97CE1E83CAB6D62DA0D"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch010_00/20/ch010_00_20.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch010_00/20/ch010_00_20.chain2.17",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch031_00/01/ch031_00_01.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/01/ch031_00_01.chain2.17",
+            "message": "Collision 0 shape 4 has no exact native sphere/capsule equivalent."
+          },
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/01/ch031_00_01.chain2.17",
+            "message": "Link 0 retained; cross-group solver equivalence is unsupported."
+          },
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/01/ch031_00_01.chain2.17",
+            "message": "Link 1 retained; cross-group solver equivalence is unsupported."
+          },
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/01/ch031_00_01.chain2.17",
+            "message": "Link 2 retained; cross-group solver equivalence is unsupported."
+          },
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/01/ch031_00_01.chain2.17",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch031_00/02/ch031_00_02.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/02/ch031_00_02.chain2.17",
+            "message": "Collision 0 shape 4 has no exact native sphere/capsule equivalent."
+          },
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/02/ch031_00_02.chain2.17",
+            "message": "Link 0 retained; cross-group solver equivalence is unsupported."
+          },
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/02/ch031_00_02.chain2.17",
+            "message": "Link 1 retained; cross-group solver equivalence is unsupported."
+          },
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/02/ch031_00_02.chain2.17",
+            "message": "Link 2 retained; cross-group solver equivalence is unsupported."
+          },
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/02/ch031_00_02.chain2.17",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch033_00/40/ch033_00_40_event_00.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch033_00/40/ch033_00_40_event_00.chain2.17",
+            "message": "Wind settings retained in source metadata; native wind solver equivalence is unsupported."
+          },
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch033_00/40/ch033_00_40_event_00.chain2.17",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch033_50/40/ch033_50_40.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch033_50/40/ch033_50_40.chain2.17",
+            "message": "Wind settings retained in source metadata; native wind solver equivalence is unsupported."
+          },
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch033_50/40/ch033_50_40.chain2.17",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch040_00/00/ch040_00_00.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch040_00/00/ch040_00_00.chain2.17",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch040_50/00/ch040_50_00.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch040_50/00/ch040_50_00.chain2.17",
+            "message": "Wind settings retained in source metadata; native wind solver equivalence is unsupported."
+          },
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch040_50/00/ch040_50_00.chain2.17",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch1/ch106/10/41/ch106_10_41.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch1/ch106/10/41/ch106_10_41.chain2.17",
+            "message": "Wind settings retained in source metadata; native wind solver equivalence is unsupported."
+          },
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch1/ch106/10/41/ch106_10_41.chain2.17",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch2/ch210/14/30/ch210_14_30.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch2/ch210/14/30/ch210_14_30.chain2.17",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|art/vfx/resources/_mesh/_category/enemy/em504/19_em504_700_chain2.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em504/19_em504_700_chain2.chain2.17",
+            "message": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em504/19_em504_700_chain2.chain2.17: group at offset 0x150: empty node chain"
+          },
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em504/19_em504_700_chain2.chain2.17",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|art/vfx/resources/_mesh/_category/enemy/em510/19_em510_010_chain2.chain2||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "ChainDiagnostic",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em510/19_em510_010_chain2.chain2.17",
+            "message": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em510/19_em510_010_chain2.chain2.17: group at offset 0x150: empty node chain"
+          },
+          {
+            "code": "NoChainGroups",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em510/19_em510_010_chain2.chain2.17",
+            "message": "This file contains no supported bone chains to import."
+          }
+        ],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh.260209350",
+            "message": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh.260209350: UV at offset 0x174b10: non-finite UV"
+          }
+        ],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|motion/enemy/em501/00/em501_00_tail/em501_00_tail_4footmove/em501_00_tail_4footmove.motlist||",
+        "outcome": "<REItemOutcome.VALIDATED: 1>",
+        "issues": [],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "ONIMUSHA|ONIMUSHA|motion/enemy/em501/00/em501_00_tail/em501_00_tail_issenem/em501_00_tail_issenem.motlist||",
+        "outcome": "<REItemOutcome.VALIDATED: 1>",
+        "issues": [],
+        "task": "FEF666AF4878948308B812A2452712AB"
+      },
+      {
+        "key": "PRAGMATA|PRAGMATA|character/ch/ch01/ch0150/40/ch0150_40.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0150/40/ch0150_40.mesh.251121828",
+            "message": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0150/40/ch0150_40.mesh.251121828: weights at offset 0x4a69ec: unweighted skeletal vertex"
+          }
+        ],
+        "task": "B1D7B0604E4CC01576C29BB14C715FC4"
+      },
+      {
+        "key": "PRAGMATA|PRAGMATA|character/ch/ch05/ch0545/01/ch0545_01.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch05/ch0545/01/ch0545_01.mesh.251121828",
+            "message": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch05/ch0545/01/ch0545_01.mesh.251121828: weights at offset 0x1cb20c: unweighted skeletal vertex"
+          }
+        ],
+        "task": "B1D7B0604E4CC01576C29BB14C715FC4"
+      },
+      {
+        "key": "PRAGMATA|PRAGMATA|character/ch/ch62/ch6200/00/ch6200_00.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch62/ch6200/00/ch6200_00.mesh.251121828",
+            "message": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch62/ch6200/00/ch6200_00.mesh.251121828: weights at offset 0xda8ee8: unweighted skeletal vertex"
+          }
+        ],
+        "task": "B1D7B0604E4CC01576C29BB14C715FC4"
+      },
+      {
+        "key": "PRAGMATA|PRAGMATA|character/ch/ch81/ch8100/10/ch8100_10.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch81/ch8100/10/ch8100_10.mesh.251121828",
+            "message": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/character/ch/ch81/ch8100/10/ch8100_10.mesh.251121828: weights at offset 0x5c011c: unweighted skeletal vertex"
+          }
+        ],
+        "task": "B1D7B0604E4CC01576C29BB14C715FC4"
+      },
+      {
+        "key": "PRAGMATA|PRAGMATA|environment/sm/sm3x/sm32/sm32_041/sm32_041_00.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm32/sm32_041/sm32_041_00.mesh.251121828",
+            "message": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm32/sm32_041/sm32_041_00.mesh.251121828: UV at offset 0x1e9cac: non-finite UV"
+          }
+        ],
+        "task": "B1D7B0604E4CC01576C29BB14C715FC4"
+      },
+      {
+        "key": "PRAGMATA|PRAGMATA|environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh.251121828",
+            "message": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh.251121828: UV at offset 0x41e06c: non-finite UV"
+          }
+        ],
+        "task": "B1D7B0604E4CC01576C29BB14C715FC4"
+      },
+      {
+        "key": "PRAGMATA|PRAGMATA|environment/sm/sm3x/sm33/sm33_057/sm33_057_00.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_057/sm33_057_00.mesh.251121828",
+            "message": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm33/sm33_057/sm33_057_00.mesh.251121828: UV at offset 0x129f60: non-finite UV"
+          }
+        ],
+        "task": "B1D7B0604E4CC01576C29BB14C715FC4"
+      },
+      {
+        "key": "PRAGMATA|PRAGMATA|environment/sm/sm3x/sm36/sm36_040/sm36_040_00.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm36/sm36_040/sm36_040_00.mesh.251121828",
+            "message": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm36/sm36_040/sm36_040_00.mesh.251121828: UV at offset 0xd33c0: non-finite UV"
+          }
+        ],
+        "task": "B1D7B0604E4CC01576C29BB14C715FC4"
+      },
+      {
+        "key": "PRAGMATA|PRAGMATA|item/model/it02500/wp2700/00/wp2700_00.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "path": "F:/Reverse/REEngine/PRAGMATA/natives/stm/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828",
+            "message": "F:/Reverse/REEngine/PRAGMATA/natives/stm/streaming/item/model/it02500/wp2700/00/wp2700_00.mesh.251121828: weights at offset 0xb7a60: unweighted skeletal vertex"
+          }
+        ],
+        "task": "B1D7B0604E4CC01576C29BB14C715FC4"
+      }
+    ]
+  }
+}

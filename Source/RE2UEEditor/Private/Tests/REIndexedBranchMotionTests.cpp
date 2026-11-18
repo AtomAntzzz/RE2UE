@@ -68,7 +68,7 @@ bool FREWildsFaceSourceSkeletonTest::RunTest(const FString&)
 	{
 		return false;
 	}
-	const FString PackageName = TEXT("/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Source/WildsFace/SKEL_evc2012_90_npc102_13_014_00_face");
+	const FString PackageName = TEXT("/Game/RE2UEAcceptance/SourceRigTests/SKEL_WildsFace");
 	auto* Package = CreatePackage(*PackageName);
 	auto* Skeleton = NewObject<USkeleton>(Package, *FPackageName::GetShortName(PackageName), RF_Public | RF_Standalone);
 	auto* ReferenceMesh = NewObject<USkeletalMesh>();

@@ -1,0 +1,2712 @@
+{
+  "map": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/RiverReview/L_a08",
+  "before": {
+    "outputs": 100,
+    "issues": {
+      "SurfaceApproximation": 4,
+      "ApproximateMaterial": 30,
+      "MissingSource": 115,
+      "DefaultMaterialSlot": 61,
+      "UnsupportedSceneComponent": 3
+    }
+  },
+  "after": {
+    "outputs": 191,
+    "issues": {
+      "SurfaceApproximation": 4,
+      "ApproximateMaterial": 30,
+      "UnsupportedSceneComponent": 3
+    }
+  },
+  "dependencies": {
+    "missing": 92,
+    "resolved_base": 92,
+    "not_in_archives": [],
+    "files": [
+      {
+        "path": "natives/stm/art/model/stagemodel/sm13/sm13_008/textures/sm13_008_trunk_1_albd.tex.241106027",
+        "sha": "affc99b062edca5d7d1d564844c9eb5add9ccd3cfb5bec19f1e5c5ed7ff50d1d",
+        "bytes": 1776,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm13/sm13_008/textures/sm13_008_trunk_1_nrro.tex.241106027",
+        "sha": "1d80e5bc3bfc4fa2fe03664d0f997baef82b004e86bcfc1cb4929f7ee6198657",
+        "bytes": 3068,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm13/sm13_010/textures/sm13_010_trunk_1_albd.tex.241106027",
+        "sha": "a82b2792dc5e21a001cc7e72900d982b42ce3fdd78bef45dbc2ce0834b741e8d",
+        "bytes": 1756,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm13/sm13_010/textures/sm13_010_trunk_1_nrro.tex.241106027",
+        "sha": "ac4e2e61f25f0c13ff5380073ba7bd84dd444e2f5513ec567ae08e1859745795",
+        "bytes": 3108,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm13/sm13_010/textures/sm13_010_trunk_3_albd.tex.241106027",
+        "sha": "cc476eb710970640f3a57a8d26c86568fbb1c67f8bc5431c4d7072b49ede56bb",
+        "bytes": 5648,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm13/sm13_010/textures/sm13_010_trunk_3_nrro.tex.241106027",
+        "sha": "7febb41d9bad7b59dc7fb8b9207890e1b49505ce153be4d3feda05292f3c4613",
+        "bytes": 11276,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm13/sm13_037/textures/sm13_037_mesh_albd.tex.241106027",
+        "sha": "8640d6090fa89fa117a2fa651d0802c4caac268630732b47680d65ef58ebdc0e",
+        "bytes": 1512,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm13/sm13_037/textures/sm13_037_mesh_nrro.tex.241106027",
+        "sha": "3b0348acbbdb2bf6f882c23e2783a97c7221bafa7bb025ddc298de0648734fa7",
+        "bytes": 3424,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm13/sm13_037/textures/sm13_037_stitch_albd.tex.241106027",
+        "sha": "251ae6ff11ac945c4196712e93e0a4f2a2998312eae0c27222f0c2788cf2d467",
+        "bytes": 1952,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm13/sm13_037/textures/sm13_037_stitch_nrro.tex.241106027",
+        "sha": "41c06173608e1dd37a84103af65da6d160d9818731aae03586a96d2ca06cfbfa",
+        "bytes": 2300,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm13/sm13_037/textures/sm13_037_trunk_albd.tex.241106027",
+        "sha": "0ad13b16b5f1d3c4fede052159e1df0590cb9655ebfa9c0d6ccca70de17a8fe9",
+        "bytes": 1308,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm13/sm13_037/textures/sm13_037_trunk_nrro.tex.241106027",
+        "sha": "8690e0a2baabdf18b80c57211ea21b9e1d62786af823b47bf191d0d5685f5b87",
+        "bytes": 3336,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm14/sm14_000/textures/sm14_000_00_albd.tex.241106027",
+        "sha": "672b394516ac0fa81f7df735b4c6d35ace31e8b251a5d33027216c5cfefab097",
+        "bytes": 3300,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm14/sm14_000/textures/sm14_000_00_nrro.tex.241106027",
+        "sha": "35582eec37db3aa04f2d5e2ef02e5f3dbf12c2ab834278d179fef33965da4b16",
+        "bytes": 3516,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm14/sm14_001/textures/sm14_001_00_albd.tex.241106027",
+        "sha": "adedbefc7599c901862d0ff715695f289ed83613108a37d3a77532c16619beea",
+        "bytes": 1904,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm14/sm14_001/textures/sm14_001_00_nrro.tex.241106027",
+        "sha": "ce0a08e8596821eacb4d81112cb551ecb2690d05b5dca359ded946e6179c5cdf",
+        "bytes": 3552,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm14/sm14_002/textures/sm14_002_00_albd.tex.241106027",
+        "sha": "7f6dbd3cf84fbe7c2210b6b458b6c6fee291c755b87e0f0478752ffd78e7ab61",
+        "bytes": 2108,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm14/sm14_002/textures/sm14_002_00_nrro.tex.241106027",
+        "sha": "e7952bb43343372846e76e81b8475c393cdcf4f51de56d3b377d7db05dd1bb6c",
+        "bytes": 3544,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm23/sm23_070/textures/sm23_070_a_00_albd.tex.241106027",
+        "sha": "231673b439973cfe03713e4854db3e6e846322edb44f4d21944032ede36ae5e2",
+        "bytes": 1828,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm23/sm23_070/textures/sm23_070_a_00_nrro.tex.241106027",
+        "sha": "b9702e65e5bfd893d1d392bfbc7b36a4ce1546ecd9af8305eadf7fb2ab696aba",
+        "bytes": 3496,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm23/sm23_071/textures/sm23_071_a_00_albd.tex.241106027",
+        "sha": "a38f8d99643c240ce67e54657a0157cbbb75c55d04946689f2c9da6fb20224da",
+        "bytes": 1944,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm23/sm23_071/textures/sm23_071_a_00_nrro.tex.241106027",
+        "sha": "e3b5326d45429d26727b4fcecbbb8de2d68e83dbfabb4882397e417c39a8d5fe",
+        "bytes": 3504,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm23/sm23_072/textures/sm23_072_a_00_albd.tex.241106027",
+        "sha": "c452dc9f1e30cf1fcc985cfca1b173c06f72965b2b2b54c628d656659f3d92f4",
+        "bytes": 1924,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm23/sm23_072/textures/sm23_072_a_00_nrro.tex.241106027",
+        "sha": "84ec441cc6cce97f9088ed0e307765f06a2c04a75347f0ab2761e45f4158132b",
+        "bytes": 3444,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm23/sm23_114/textures/sm23_114_a_01_albd.tex.241106027",
+        "sha": "0f3e18397a4dc8665a31b75cbc94d02bd1d6ae7c2ae2c1c06d20303612fad532",
+        "bytes": 1952,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm23/sm23_114/textures/sm23_114_a_01_nrro.tex.241106027",
+        "sha": "3d0772cc17e8103e0d7a141735df86279b46594fecfa04dbcfd19e8afd94137d",
+        "bytes": 3516,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_012/textures/sm24_012_a_00_albd.tex.241106027",
+        "sha": "10307e5793db541997d1e9de51ac2f3e1847dce1b8a44ea5afe1cb44e0edbd56",
+        "bytes": 260,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_012/textures/sm24_012_a_00_nrro.tex.241106027",
+        "sha": "d023cee36026821574ecbb14eb836574b95723c9fa3e4c81d92775d3111d18d7",
+        "bytes": 3504,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_012/textures/sm24_012_a_01_albd.tex.241106027",
+        "sha": "10307e5793db541997d1e9de51ac2f3e1847dce1b8a44ea5afe1cb44e0edbd56",
+        "bytes": 260,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_012/textures/sm24_012_a_01_nrro.tex.241106027",
+        "sha": "4b9763e5bc39d161eb5f5df7cffc314534c618e60ab941fdb8f052b250b69ea8",
+        "bytes": 3404,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_012/textures/sm24_012_a_02_nrro.tex.241106027",
+        "sha": "5eb425c5a0bb0ac23bd6b63658cb6356411c1a814fbd25589cd63bb852001bd5",
+        "bytes": 3376,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_018/textures/sm24_018_a_00_albd.tex.241106027",
+        "sha": "0261b3a2dc5ff28ab086b1df300a8fb6c9e09cbff19d889474d3af0edcc61f9f",
+        "bytes": 1936,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_018/textures/sm24_018_a_00_nrro.tex.241106027",
+        "sha": "03a940e837ff8f7eaf8a85e178dab0a26d4301946ded31a3409b93c926511502",
+        "bytes": 3424,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_020/textures/sm24_020_a_00_albd.tex.241106027",
+        "sha": "5f8de0653e8a8e00c8aaba160608f879679ce43bac08391970225164a93698bc",
+        "bytes": 2052,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_020/textures/sm24_020_a_00_nrro.tex.241106027",
+        "sha": "17cfa5e20e4dd31d3a3473c74489b7a7f93bdd2d49519daa4356d6c73cd8df1c",
+        "bytes": 3464,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_022/textures/sm24_022_a_00_albd.tex.241106027",
+        "sha": "51f3795f9c9f5bf6de7ea4b04933e8e1f9e0adcc01a55e93646b7ed64b05510d",
+        "bytes": 1684,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_022/textures/sm24_022_a_00_nrro.tex.241106027",
+        "sha": "3ac53fc8dc89ba384f58fa207da55514342560b004865cc0e3cb00303972611b",
+        "bytes": 3416,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_025/textures/sm24_025_a_00_albd.tex.241106027",
+        "sha": "f40756c6f14fe891873c232752036f4cc455ae1c562dc8e8354193b420f222b1",
+        "bytes": 2100,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_025/textures/sm24_025_a_00_nrro.tex.241106027",
+        "sha": "80ddea0c34ed1a48698e6c879d50e8fddbfe391d12e1cfcdb52df56612f53e13",
+        "bytes": 3500,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_025/textures/sm24_025_a_01_albd.tex.241106027",
+        "sha": "c378552c2dd2b95fdc89dc8c55e3fb158bf29c072d56a276c3ff5f7f8dc1fe53",
+        "bytes": 2116,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_025/textures/sm24_025_a_01_nrro.tex.241106027",
+        "sha": "055e86ab526e8d5b54aa06fc7a69003d9448c230751d7101428551a558b8fd56",
+        "bytes": 3524,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_026/textures/sm24_026_a_00_albd.tex.241106027",
+        "sha": "06f2f04092b92889252945137dc9dced80cc6bd45c02da1e130bc705880714fb",
+        "bytes": 2116,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_026/textures/sm24_026_a_00_nrro.tex.241106027",
+        "sha": "34ed4ef9445c8876c8f5215a0d0c963d74ebcb7369f79b876fff91cd03c44865",
+        "bytes": 3548,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_026/textures/sm24_026_a_01_albd.tex.241106027",
+        "sha": "f8df47f086c74fef7922815ba2c83f958a49ca9c986894492cde8db0050aeacb",
+        "bytes": 2100,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_026/textures/sm24_026_a_01_nrro.tex.241106027",
+        "sha": "ddf4343bd51a76afa93b1d3f6b83f5a8227b7c1c3a6deb337b8213b311309b2e",
+        "bytes": 3528,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_027/textures/sm24_027_a_00_albd.tex.241106027",
+        "sha": "8a1113c952a5fa5d14bddc98dc0baac12c3520136332c496373877635c0d383b",
+        "bytes": 2024,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_027/textures/sm24_027_a_00_nrro.tex.241106027",
+        "sha": "aad2666e75b1220d2f0a03b5c8e1ca562c1cf28abe3cc02015ef995f55e0e2f6",
+        "bytes": 3612,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_027/textures/sm24_027_a_01_albd.tex.241106027",
+        "sha": "c653b1524b5b5f7dbcf6bb81bd5f11fd4feb379760a54524748bdf7afd885073",
+        "bytes": 2084,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_027/textures/sm24_027_a_01_nrro.tex.241106027",
+        "sha": "d63d2b890a69952a0e5bbaf1df587d7c19b6955b4bd4a4a6fad5a7fd7fba26a4",
+        "bytes": 3588,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_030/textures/sm24_030_a_00_albd.tex.241106027",
+        "sha": "7efe52e18bb9550c685880ba07349a2032aa819b03292de0b96e5feba468298c",
+        "bytes": 2076,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_030/textures/sm24_030_a_00_nrro.tex.241106027",
+        "sha": "7f73afad60367c6e012c9c0b362581a8dbb61b300c59eee8cdc1a2bab83927d8",
+        "bytes": 3576,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_030/textures/sm24_030_a_01_albd.tex.241106027",
+        "sha": "9d1d1c6aaf6bb49d2993a56ac14842eb0bb961ea2d52634386d4144b23e08457",
+        "bytes": 2092,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_030/textures/sm24_030_a_01_nrro.tex.241106027",
+        "sha": "00a4ac208de7e01270ef8eaeba259fba6ee3046b9066904b1d67c982c7f95289",
+        "bytes": 3576,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_031/textures/sm24_031_a_00_albd.tex.241106027",
+        "sha": "1a8e50460201a05e69a0d705e06a9cf8d727d969eece26df32edb8a9b4932354",
+        "bytes": 2080,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_031/textures/sm24_031_a_00_nrro.tex.241106027",
+        "sha": "2e7d676978d9460a515661612cb43ef7d64b80a5a06b8256aa82407194d8ad40",
+        "bytes": 3408,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_031/textures/sm24_031_a_01_albd.tex.241106027",
+        "sha": "7ab72975135e23ef8a4740cabbff9858e9ce21d9da64c50a1b79010b20b4bfa9",
+        "bytes": 2032,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_031/textures/sm24_031_a_01_nrro.tex.241106027",
+        "sha": "44dc5b95ba3d746650f283a34e85e24446e6ba743e64dc1c3a09297bf68358be",
+        "bytes": 3396,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_032/textures/sm24_032_a_00_albd.tex.241106027",
+        "sha": "340b4eca4a61cced5541504c8c62ae0520935a0af94ce1827a1e0f1430f57f1c",
+        "bytes": 2016,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_032/textures/sm24_032_a_00_nrro.tex.241106027",
+        "sha": "db2a1a12ca645168e6d1af77840797e6075e320e0e328e6d18d5d3cd7a2fadae",
+        "bytes": 3288,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_032/textures/sm24_032_a_01_albd.tex.241106027",
+        "sha": "774c66acb5db475a727732ff48830485618182a7c69553181f037f576c7938d4",
+        "bytes": 2084,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_032/textures/sm24_032_a_01_nrro.tex.241106027",
+        "sha": "804f39481b0efb7fbaca3bc41f0e424fe836184c04f21a6b90a8f77adae780b8",
+        "bytes": 3356,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_033/textures/sm24_033_a_00_albd.tex.241106027",
+        "sha": "2987af5aa6bcafd3287e5af105eae46de12cc284989b3948d60b78e30e3f9654",
+        "bytes": 2116,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_033/textures/sm24_033_a_00_nrro.tex.241106027",
+        "sha": "d0f47123c2915c1b2d42f813d03ff0238093b83b88369a06e9e607adda786270",
+        "bytes": 3460,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_033/textures/sm24_033_a_01_albd.tex.241106027",
+        "sha": "60a89fb73c164a7bee61281e94a4d3defac127841322db6a79da3b2b049a0732",
+        "bytes": 2064,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_033/textures/sm24_033_a_01_nrro.tex.241106027",
+        "sha": "4f0d529f2e6f44e6b3a540f34626f19c9c2e3482b05105cfa175ad081a97ee83",
+        "bytes": 3428,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_033/textures/sm24_033_a_02_albd.tex.241106027",
+        "sha": "a41873142963566fc01cf974c83fffabe25cf0da68db1308ada9c30a7a0e6415",
+        "bytes": 2128,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_033/textures/sm24_033_a_02_nrro.tex.241106027",
+        "sha": "ba83b8d1f07428adcbf266da88ce923ec6f20cb1d0799f87e74a370d030a1783",
+        "bytes": 3500,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_034/textures/sm24_034_a_00_albd.tex.241106027",
+        "sha": "c314a15cd0403cb07ac5c137fe92a99aaec1c993b4cb40a1a316bf53ff674234",
+        "bytes": 2008,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_034/textures/sm24_034_a_00_nrro.tex.241106027",
+        "sha": "58fc8703123918349268cfb29bc556f6f833b52781ab0ad16ddad73d2c0e63e6",
+        "bytes": 3564,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_034/textures/sm24_034_a_01_albd.tex.241106027",
+        "sha": "bb1b804dc2ce914d4183bc65278d5bdfbe686960e4dd7f9827d99a7de567e164",
+        "bytes": 2048,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_034/textures/sm24_034_a_01_nrro.tex.241106027",
+        "sha": "b6301ba5fe0f161fd56b28faef438fc1ff6a828c9b058d949baa7bd2c9b9c70d",
+        "bytes": 3584,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_034/textures/sm24_034_a_02_albd.tex.241106027",
+        "sha": "0cce17231990750716ca5a382d95852e61f497eee8df150aacdcff35869259d2",
+        "bytes": 2076,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_034/textures/sm24_034_a_02_nrro.tex.241106027",
+        "sha": "1f6116d87b5591bc9a688d59414cf90865c3d787157f36cc456aa2a957b9f095",
+        "bytes": 3608,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_035/textures/sm24_035_a_00_albd.tex.241106027",
+        "sha": "71efdfc99a7184beb59a16723d97a02f597cea3643c08f534038d0fcdae58103",
+        "bytes": 2140,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_035/textures/sm24_035_a_00_nrro.tex.241106027",
+        "sha": "ee6cbe9793427583a573c117ad00027c814c944ce84c0a5d797454bdcf6bed94",
+        "bytes": 3576,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_035/textures/sm24_035_a_01_albd.tex.241106027",
+        "sha": "dc66a1b0b1effd8711cbcd01a485fbb73f7016b27c34e13a8c076eb2d8a8eba7",
+        "bytes": 2124,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_035/textures/sm24_035_a_01_nrro.tex.241106027",
+        "sha": "f488c5c774949b18521911bde8cc8c49f08f44ea8668608c2221a3661f5a2f0e",
+        "bytes": 3568,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_036/textures/sm24_036_a_00_albd.tex.241106027",
+        "sha": "a6a840e76e0ef8134f1bd4e583d42925b4c43efa46e275c6444e8c8dd5d8b2dc",
+        "bytes": 2072,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_036/textures/sm24_036_a_00_nrro.tex.241106027",
+        "sha": "590841c4f092f25d334f6bdd7dd38298c49e00abebf2632d3af41f3c89396f26",
+        "bytes": 3580,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_036/textures/sm24_036_a_01_albd.tex.241106027",
+        "sha": "6ad28f0cacce7489f0f2731cab8bf1a1a03e73e610e25bc47516f7e64ac66a63",
+        "bytes": 2120,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm24/sm24_036/textures/sm24_036_a_01_nrro.tex.241106027",
+        "sha": "316ba946606f9da333765da5a5ba2b857f2973bc510a4e465d121f32b0aea0f6",
+        "bytes": 3572,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_00_nrro.tex.241106027",
+        "sha": "e8326db2b87de84c5e19651a80854ca83ee280e20adc29fb6d68a3e554ebf7a8",
+        "bytes": 3604,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_01_nrro.tex.241106027",
+        "sha": "d47c5f264fb5b2d12cd4fc077e38847cea1f2cd5c40ec84f146906bd39cbbc4e",
+        "bytes": 3604,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_02_nrro.tex.241106027",
+        "sha": "79f9eb6719141b7bebe7e54840cb9b2f5650598dc3471694ff61a60cd5e80691",
+        "bytes": 3596,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_03_nrro.tex.241106027",
+        "sha": "9b306f8a00a4053c4268bcc20960bc6db96b4f171be12668a955b1f4eaa1aee0",
+        "bytes": 3580,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_04_albd.tex.241106027",
+        "sha": "62d31f76edba9c796d429c02e743af90b144568c71214c8f8727d2c958c11f1e",
+        "bytes": 1884,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_04_nrro.tex.241106027",
+        "sha": "ec847d3c94a607e987c4590cbad87cdfce76c5e43d37bc470dcb4aeb19ba21b1",
+        "bytes": 3604,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_05_albd.tex.241106027",
+        "sha": "a3dcb456cd87cad3c56f8bf5d7bbeb1b576f1a760d3da0be127c7b195df67e3d",
+        "bytes": 1896,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_05_nrro.tex.241106027",
+        "sha": "72e9e30dd19005fe053559e816ecc551a86baf47402bda7592473db5d331e8c0",
+        "bytes": 3352,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm43/sm43_154/textures/sm43_154_a_00_nrro.tex.241106027",
+        "sha": "96e09eb7162d718cf80c4c3ed93c90fc2dfb4252f1e57f535314ab2619d0c60f",
+        "bytes": 3604,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm43/sm43_156/textures/sm43_156_a_00_nrro.tex.241106027",
+        "sha": "a05e8d5d63327bb5448f6f2205c86688027a345ac505d8acce9d35a4a463af2c",
+        "bytes": 3560,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/art/model/stagemodel/sm43/sm43_156/textures/sm43_156_a_01_nrro.tex.241106027",
+        "sha": "feb6e69dbb1519e4e3ca43ee431c5d00237af4cf1a9c7ccc8a4f234b06b9b274",
+        "bytes": 3292,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm13/sm13_008/textures/sm13_008_trunk_1_albd.tex.241106027",
+        "sha": "56d111329e8861db4e46e57671f93ad702cf2a6d45a2337c2692c3dfb0d7f212",
+        "bytes": 271216,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm13/sm13_008/textures/sm13_008_trunk_1_nrro.tex.241106027",
+        "sha": "0e4e3be23687a8ad6ea035f9f731c64434377cc24b884efb59195cbed13fb7b2",
+        "bytes": 613392,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm13/sm13_010/textures/sm13_010_trunk_1_albd.tex.241106027",
+        "sha": "15b788f1ea9ed182af86c2e09220a8523def6d4eb445130bda523c9eea6b3c59",
+        "bytes": 232196,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm13/sm13_010/textures/sm13_010_trunk_1_nrro.tex.241106027",
+        "sha": "cf41ddc59a1c53940a33f83df05e9ae76cae520fd89b6a99287bbd06919d2f12",
+        "bytes": 586868,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm13/sm13_010/textures/sm13_010_trunk_3_albd.tex.241106027",
+        "sha": "a071bc57812ca32b78e64223f4a5c3b697b9e009a051d7a6e988fb767f445105",
+        "bytes": 281532,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm13/sm13_010/textures/sm13_010_trunk_3_nrro.tex.241106027",
+        "sha": "0cb6aa247139b0c77ee1721e41e0146e1243335c8a24ed65d39d717f13a21957",
+        "bytes": 659252,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm13/sm13_037/textures/sm13_037_mesh_albd.tex.241106027",
+        "sha": "6af51fa4c978090d2c25371f2eff567475a82e93a487147e61be1bd2e78d5d1a",
+        "bytes": 721096,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm13/sm13_037/textures/sm13_037_mesh_nrro.tex.241106027",
+        "sha": "de44ac2ee88b6fd83800cb2aaaca15ee255a0fe62377fea568d2fe1435659656",
+        "bytes": 2370936,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm13/sm13_037/textures/sm13_037_stitch_albd.tex.241106027",
+        "sha": "411bb69eb4db5c2f04a085fdf427b5d0bf6ad5221b756b1d17631c2f0dbc0be5",
+        "bytes": 826408,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm13/sm13_037/textures/sm13_037_stitch_nrro.tex.241106027",
+        "sha": "c504fead05b865275892b5c21f3b4274b62253d973137b7e92700f56477aa7b5",
+        "bytes": 1193964,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm13/sm13_037/textures/sm13_037_trunk_albd.tex.241106027",
+        "sha": "df6c963b65a66e6707e5c0282fb55921edcd8fe3357c0772d50b08317a35fe8c",
+        "bytes": 763044,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm13/sm13_037/textures/sm13_037_trunk_nrro.tex.241106027",
+        "sha": "4a56e0680c7007ce1d07a926161dd6fede47d81364f8ead7404cd054eaf39b6a",
+        "bytes": 2415616,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm14/sm14_000/textures/sm14_000_00_albd.tex.241106027",
+        "sha": "ee58e35410c2090afd6ee468d099a823c3b037ec863b98967d4b03bb3e0e26d2",
+        "bytes": 141592,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm14/sm14_000/textures/sm14_000_00_nrro.tex.241106027",
+        "sha": "8f5bcc5e5445d13ad41a3144c583529a5786336fafee2cc35754e4f98548f566",
+        "bytes": 167220,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm14/sm14_001/textures/sm14_001_00_albd.tex.241106027",
+        "sha": "a72d537cbcf60bd9abef26ce777153321dbf96945197d25351edf46bdc880ec7",
+        "bytes": 65464,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm14/sm14_001/textures/sm14_001_00_nrro.tex.241106027",
+        "sha": "bad2a0f929465090965af00a2672ed51f68d5fdeed98ecbc2d5aa0ecf8df4574",
+        "bytes": 169544,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm14/sm14_002/textures/sm14_002_00_albd.tex.241106027",
+        "sha": "bbb18775c98b750dff77c4e7cd8af9bcef95f26ba6010a01e546689a8689dd10",
+        "bytes": 70428,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm14/sm14_002/textures/sm14_002_00_nrro.tex.241106027",
+        "sha": "faa76a8fab77cb7e5ca78b1972601a424fdde727c6e68d02fcd52894c8d6a3cf",
+        "bytes": 166832,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm23/sm23_070/textures/sm23_070_a_00_albd.tex.241106027",
+        "sha": "64503d81f4faa5ec9b260bb36bdaf1d628b1e43a51078773ae96169de38578f2",
+        "bytes": 768352,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm23/sm23_070/textures/sm23_070_a_00_nrro.tex.241106027",
+        "sha": "957a5935c5868ec73367d4c2f2ac057c5fcf38b6e108a3f8c466009ac5754166",
+        "bytes": 2427604,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm23/sm23_071/textures/sm23_071_a_00_albd.tex.241106027",
+        "sha": "51a8c6161eae83d903596ba98343e9b2a76c8aacbdde837d7259f6b1177e25d0",
+        "bytes": 721388,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm23/sm23_071/textures/sm23_071_a_00_nrro.tex.241106027",
+        "sha": "ee9667be25115a50d51cbd16f79ff2c8adae8478047f91738ad3f71239879bed",
+        "bytes": 1975368,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm23/sm23_072/textures/sm23_072_a_00_albd.tex.241106027",
+        "sha": "0951d9e9a074aa89be28f3cd157e9852d08aa528b2cfc0079bbc7d286fc096c0",
+        "bytes": 769968,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm23/sm23_072/textures/sm23_072_a_00_nrro.tex.241106027",
+        "sha": "6abdcb87c69af81853ec42c6601054445273f4fc5e712f5b3ed0fa3483bb33a9",
+        "bytes": 2146532,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm23/sm23_114/textures/sm23_114_a_01_albd.tex.241106027",
+        "sha": "b651c09cb6c13ee095be133ccfad619f40ab234f8a8c53dc50aa7885422c4bd0",
+        "bytes": 783032,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm23/sm23_114/textures/sm23_114_a_01_nrro.tex.241106027",
+        "sha": "a9738834aaeb1a98f2bb1c84025389fdd6815496c86f0ed984493b1c5f79f387",
+        "bytes": 2349864,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_012/textures/sm24_012_a_00_nrro.tex.241106027",
+        "sha": "f74e0218a6b94c036fa8013f5bec35d4901b185440dd9af9c66836c3f86c1ff9",
+        "bytes": 1601512,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_012/textures/sm24_012_a_01_nrro.tex.241106027",
+        "sha": "a247b00e65ca898646f132eced1b542ce48e3881b28230c8ff623895c60e2fce",
+        "bytes": 1485960,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_012/textures/sm24_012_a_02_nrro.tex.241106027",
+        "sha": "43a0db720246c95a1eddae5932a92ae248649f5c3616e1c9c42f77c4de43b0fb",
+        "bytes": 1326312,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_018/textures/sm24_018_a_00_albd.tex.241106027",
+        "sha": "f757b086975eebb74306c02fb3ad417cef70da613a4a0ea41792abaf06813dea",
+        "bytes": 833540,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_018/textures/sm24_018_a_00_nrro.tex.241106027",
+        "sha": "13d936082d15b7948415ffe2e3b7007901204c18fc2ff76324edbef163722486",
+        "bytes": 2377796,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_020/textures/sm24_020_a_00_albd.tex.241106027",
+        "sha": "b264e83ffda7b49e8f2ada83da812f7c7b902ec22fe9fb948e2221104ecdd8a2",
+        "bytes": 853372,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_020/textures/sm24_020_a_00_nrro.tex.241106027",
+        "sha": "4cc7d211de572532638f41cf372e3a99ae041bb91eb9c383c7707632aa1d0697",
+        "bytes": 2205524,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_022/textures/sm24_022_a_00_albd.tex.241106027",
+        "sha": "94bb0eeda02dcbb3e4eaad274eaea80cb6de5dbc90b8dbcde9be95ec9cf9f0ca",
+        "bytes": 724344,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_022/textures/sm24_022_a_00_nrro.tex.241106027",
+        "sha": "61ddab03ae2f298730a93f69911622cde31c174c1eb126d7949acaa98cf078aa",
+        "bytes": 2248380,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_025/textures/sm24_025_a_00_albd.tex.241106027",
+        "sha": "358fcc19611a745dfb46d1105ea16266f4716d18b69cc7df1e4a763f13d2386f",
+        "bytes": 982236,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_025/textures/sm24_025_a_00_nrro.tex.241106027",
+        "sha": "dc0567b88d4e50381ad6b2ffe569865af5a414df39297d9b435ec52ce14cb8a9",
+        "bytes": 2522644,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_025/textures/sm24_025_a_01_albd.tex.241106027",
+        "sha": "a6aa2a2a0f7a7c2b225b445a6464d1ee70ef0420b73994bbb9c1231d96f586c4",
+        "bytes": 887956,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_025/textures/sm24_025_a_01_nrro.tex.241106027",
+        "sha": "3671d377177717f0e3236e901a33e179d413bc45566540331f2f62a2eee02f37",
+        "bytes": 2377324,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_026/textures/sm24_026_a_00_albd.tex.241106027",
+        "sha": "f31166e1f8065e613a659a804b2a3249c94c505d091bb0744103f62f0f020dd6",
+        "bytes": 878116,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_026/textures/sm24_026_a_00_nrro.tex.241106027",
+        "sha": "0b0f44b1fd83fcb7ca19913ba1d64d03166b727f708f5af2c1592d26a795dd6b",
+        "bytes": 2304996,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_026/textures/sm24_026_a_01_albd.tex.241106027",
+        "sha": "3de8215c1ae8fcc9387494b9c4a0021e95486d71ca75f09d94f00806a42f7b94",
+        "bytes": 904036,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_026/textures/sm24_026_a_01_nrro.tex.241106027",
+        "sha": "b3de7fe66164d88c513439d097203d1e588840aa44076e37f2332390869cef2e",
+        "bytes": 2363740,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_027/textures/sm24_027_a_00_albd.tex.241106027",
+        "sha": "dda4f187b7f5c521c2d2def154a3252dffb1d59507fe42488ca3499b821f874c",
+        "bytes": 948396,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_027/textures/sm24_027_a_00_nrro.tex.241106027",
+        "sha": "04f62bce8b7076e4d7e000db7fab3addd59ebf0d23b1291f252d67625dfed356",
+        "bytes": 2522668,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_027/textures/sm24_027_a_01_albd.tex.241106027",
+        "sha": "3e8b559f840f29a86de6947571797bb70799dcd9a91663556cc3cb9eac5bb5de",
+        "bytes": 897896,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_027/textures/sm24_027_a_01_nrro.tex.241106027",
+        "sha": "0481ae442fd143be19df274dc066975f615d30c4739c3c9b00aaa70f02e2300b",
+        "bytes": 2494692,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_030/textures/sm24_030_a_00_albd.tex.241106027",
+        "sha": "cd08dfeea688169cbedc392f8a17e3e01dc988dd446b47b02dd936a9287be788",
+        "bytes": 896128,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_030/textures/sm24_030_a_00_nrro.tex.241106027",
+        "sha": "90f764dd87f8b8b7e775032bffb58dbd9d92d1ddee76c876892d0136a7b2aedc",
+        "bytes": 2524052,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_030/textures/sm24_030_a_01_albd.tex.241106027",
+        "sha": "5f0906cfb708323f4946069b3c41bf777479e51a9497e7a84df207abc1813f67",
+        "bytes": 862148,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_030/textures/sm24_030_a_01_nrro.tex.241106027",
+        "sha": "411e4bf50fd5f5e4896cf9bfafb266f7ad3418623bb99d03f735cb5ae1a1b495",
+        "bytes": 2568376,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_031/textures/sm24_031_a_00_albd.tex.241106027",
+        "sha": "474f45868660d118a01950b3788baad6db9df065b54a030be510ea3d70f16d1f",
+        "bytes": 987736,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_031/textures/sm24_031_a_00_nrro.tex.241106027",
+        "sha": "5f55bc9eb3ce2c4af9abfe59dfe2bef628199148660aaba14057045869dc61e1",
+        "bytes": 2390376,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_031/textures/sm24_031_a_01_albd.tex.241106027",
+        "sha": "bc4a80d03ceb4835df1c8e5aa4c7d7e7a56a2d7ffb83d5480aac3e4428507a87",
+        "bytes": 993376,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_031/textures/sm24_031_a_01_nrro.tex.241106027",
+        "sha": "168efbf031ac37874e0ce1b1ff30636ec8242c2ba792752dfdc44c9257414510",
+        "bytes": 2405132,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_032/textures/sm24_032_a_00_albd.tex.241106027",
+        "sha": "9f44d38e67c09bde01bd47d1ea91e11f27a641d8e2333af3f06dbf2dfd762124",
+        "bytes": 1040736,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_032/textures/sm24_032_a_00_nrro.tex.241106027",
+        "sha": "25e57f6f4bd7d12f6205937293e7449a208c5fb0c4980986f19337ecc5b2e595",
+        "bytes": 2463736,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_032/textures/sm24_032_a_01_albd.tex.241106027",
+        "sha": "3ac552058d5b59318d218f5fbb1ea672fb424140d52bb365d078eb92093f138a",
+        "bytes": 1037964,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_032/textures/sm24_032_a_01_nrro.tex.241106027",
+        "sha": "8c7e71a64cb642979fc63a8ea9ddc9f1f8b7a27b3753d3f8af53ede913fb96a1",
+        "bytes": 2459404,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_033/textures/sm24_033_a_00_albd.tex.241106027",
+        "sha": "837b699ab16679222c7a934f84bfea9b0a0f138d3b1664211b991ea71545a3f0",
+        "bytes": 814408,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_033/textures/sm24_033_a_00_nrro.tex.241106027",
+        "sha": "220d8519935986f86cd72c5374dcb21cb8c39b3ed645c4d98045014b3c16f439",
+        "bytes": 2452396,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_033/textures/sm24_033_a_01_albd.tex.241106027",
+        "sha": "80cc1b192c7474d84eaed894aa601a1c5c32db53e63fd677c68a1088a6d9f092",
+        "bytes": 850208,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_033/textures/sm24_033_a_01_nrro.tex.241106027",
+        "sha": "4d088426bc7999f38bf851f4629a742cae254e5dae28595a014baf69644b59dd",
+        "bytes": 2532204,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_033/textures/sm24_033_a_02_albd.tex.241106027",
+        "sha": "d786968d62a329dbc46bf1b94201ab12d6427824af5ab0e42bc2e92cb5cbcb3e",
+        "bytes": 779344,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_033/textures/sm24_033_a_02_nrro.tex.241106027",
+        "sha": "fc0257ff5a42d5e08af750111a92531aab9af3d80ce56aa29a6a65683965f749",
+        "bytes": 2356784,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_034/textures/sm24_034_a_00_albd.tex.241106027",
+        "sha": "364b9ffd0fcf43a2fb73ff4f6af930dbef157400d017788850a9096697a72e18",
+        "bytes": 599908,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_034/textures/sm24_034_a_00_nrro.tex.241106027",
+        "sha": "3b280dbcf9e34dd511b9294bde8551c1014ca615640fbc8e1d57b286c9a9451c",
+        "bytes": 2575204,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_034/textures/sm24_034_a_01_albd.tex.241106027",
+        "sha": "a49dc43693b8adb2d1355fac9cb9d9ef0cb39e62c6888db01eeffe9d1d7cedb8",
+        "bytes": 711700,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_034/textures/sm24_034_a_01_nrro.tex.241106027",
+        "sha": "05105dacab6bc258e7243b7b3d191fed9d48e3211e2de6dfced2fc0df2bd165b",
+        "bytes": 2492424,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_034/textures/sm24_034_a_02_albd.tex.241106027",
+        "sha": "5d3891ef941e1ec18e213a5fd65526ddec5c2cbe67ac1b37a72695f01e06992a",
+        "bytes": 849256,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_034/textures/sm24_034_a_02_nrro.tex.241106027",
+        "sha": "8a176d2524e55f753d61811ad526e4bb9946ac0f51d70bed93086ab0f541bcfb",
+        "bytes": 2524968,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_035/textures/sm24_035_a_00_albd.tex.241106027",
+        "sha": "b10898c89685986ddca542becbaca64b679d60ff2af474c34c94f190163095e7",
+        "bytes": 946020,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_035/textures/sm24_035_a_00_nrro.tex.241106027",
+        "sha": "373e09600e5f34c9e80d48e7043ea515b7405456b7465e3114621209a28af40a",
+        "bytes": 2388840,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_035/textures/sm24_035_a_01_albd.tex.241106027",
+        "sha": "a5278512588bb1a1716d3204b05fffa353bb09910f1bc3bb78a36617568b15de",
+        "bytes": 1030976,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_035/textures/sm24_035_a_01_nrro.tex.241106027",
+        "sha": "7d6f1797e802c3a4b6dfd9c2d8cef4e7a71f975b92c664dc5d9fad268125155a",
+        "bytes": 2521080,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_036/textures/sm24_036_a_00_albd.tex.241106027",
+        "sha": "a437d9e2d0eb13c834c141931cf3ff66d1b0915d5f954931ba0c5b7ef6752338",
+        "bytes": 914440,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_036/textures/sm24_036_a_00_nrro.tex.241106027",
+        "sha": "4355ab79ed663600025e28245da3d32b2ceb35260d082d72f593c06d7a7bba9e",
+        "bytes": 2421668,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_036/textures/sm24_036_a_01_albd.tex.241106027",
+        "sha": "48ed446b48dd6652d77a1650acb547a7fca934ffbcbddf3bd508434188bfcff9",
+        "bytes": 881388,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm24/sm24_036/textures/sm24_036_a_01_nrro.tex.241106027",
+        "sha": "56696d895d306687d100917b39b036dac5bbc60dc9c0bc56003f6179bb17ab14",
+        "bytes": 2282960,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_00_nrro.tex.241106027",
+        "sha": "2e69a2f58993f165545e4b2ee179b4b273ef580685afae9116f9429832d880f2",
+        "bytes": 2351128,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_01_nrro.tex.241106027",
+        "sha": "9e10fb4005972766fc688dbe84e917b48794f4eca553fa7c2ccc8ca87a1547ba",
+        "bytes": 2389792,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_02_nrro.tex.241106027",
+        "sha": "46555669ffa03f4a52caa4f3838177766073bddb81a179a3a45e9cb5406a2aee",
+        "bytes": 2414652,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_03_nrro.tex.241106027",
+        "sha": "472a7f6c96b333d61f078fcd51ee70695ac9230e0c104cc0518304facffe39fc",
+        "bytes": 2319400,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_04_albd.tex.241106027",
+        "sha": "52d78339e1daeb232d89541eed6e88649828bf785eadb94ebf4172f070c2296f",
+        "bytes": 706624,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_04_nrro.tex.241106027",
+        "sha": "1010364153ad56d7921607d2d1bbeacf2056bbf090f81f2f1f94ad7639252d4a",
+        "bytes": 2068076,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_05_albd.tex.241106027",
+        "sha": "c404b3fdb7d055444d3afb5e27cf48f0e729a5d0bf3b40b48dee31359e3a85a1",
+        "bytes": 1013488,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_153/textures/sm43_153_a_05_nrro.tex.241106027",
+        "sha": "79529b2f413087e80e1cdbfa0744805d133e32a6f592fcf79b8deb6813999595",
+        "bytes": 2326556,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_154/textures/sm43_154_a_00_nrro.tex.241106027",
+        "sha": "2c4abaa08abb160ed697df2905b46129b9709af3606af2b5bf7ccdb7f399bfd2",
+        "bytes": 2403836,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_156/textures/sm43_156_a_00_nrro.tex.241106027",
+        "sha": "bbde6191dcb8c213244f0d493a5bcee4df19ba57c5ad8a5df09017db3ea3eb2d",
+        "bytes": 2093660,
+        "action": "restored"
+      },
+      {
+        "path": "natives/stm/streaming/art/model/stagemodel/sm43/sm43_156/textures/sm43_156_a_01_nrro.tex.241106027",
+        "sha": "68f129a1ccf48244a8aa730e903c3cc1287db438fb0c27d610353d2aba65e416",
+        "bytes": 1688540,
+        "action": "restored"
+      }
+    ]
+  },
+  "shot": {
+    "pid": 83912,
+    "map": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/RiverReview/L_a08",
+    "components": 181,
+    "rivers": 1,
+    "radius": 32336.134765625
+  },
+  "temporaryColorPreview": {
+    "base_parameter": "ShallowWaterColor",
+    "current": [
+      0.749,
+      0.749,
+      0.749
+    ],
+    "temporary": "ColorParam",
+    "temporaryRGB": [
+      0.271,
+      0.176,
+      0.118
+    ],
+    "source": "VFX_River_RoughTransparent",
+    "pixels_with_channel_difference_over_8": 149878
+  },
+  "modelRefresh": {
+    "exact_sources": [
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/item/it80/19/0000/it8019_0000_0.mdf2.45",
+        "models": [
+          "MHWILDS_static"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/item/it80/19/0000/textures/dither_p000_mat_it8019_albd.tex.241106027",
+        "models": [
+          "MHWILDS_static"
+        ],
+        "in_pak": true,
+        "sha": "73391182ed5d6874db911282d24b7dbf751395a2c3b32d9b9981948313c978d1",
+        "bytes": 18524,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/item/it80/19/0000/textures/dither_p000_mat_it8019_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_static"
+        ],
+        "in_pak": true,
+        "sha": "0a47c9d73324e7d215b9c11e3b9d5659daad721db00e3b2fbfb4af7c3a7090ab",
+        "bytes": 41144,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/item/it80/19/0000/textures/it8019_0000_a_00_albd.tex.241106027",
+        "models": [
+          "MHWILDS_static"
+        ],
+        "in_pak": true,
+        "sha": "b66eea436523759cdeaf3146fe8d4fd5fd8080c50cac471076f8a6420f206871",
+        "bytes": 2084,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/item/it80/19/0000/textures/it8019_0000_a_00_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_static"
+        ],
+        "in_pak": true,
+        "sha": "8c68dc95517ee2f47cba1a78e956ad263b1f72b3a13a635fe538d5bed98ee6e9",
+        "bytes": 3568,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/item/it82/01/0000/it8201_0000_1.mdf2.45",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/item/it82/01/0000/textures/it8201_0000_a_00_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "7cfdbac95b1bb7f946b77c5ac2464e173124f96ad57e2ebaabd467ac1f67d9dd",
+        "bytes": 36648,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/item/it82/01/0000/textures/it8201_0000_a_01_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "207369482de1bb1c06925729f2f5d25c275c5b347b2f2f1f5fca01737ad0a337",
+        "bytes": 37440,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/item/it82/01/0000/textures/it8201_0000_a_02_albd.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "0ad2a9d50a70b7fb948ea6a1dae1de672004be117ced2dd96cbedbbbf5b91289",
+        "bytes": 20308,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/item/it82/01/0000/textures/it8201_0000_a_02_atos.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "81288ef55bf832723cbb36c2e963a332877bd5964f683064cb7fb6fd85568f09",
+        "bytes": 4536,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/item/it82/01/0000/textures/it8201_0000_a_02_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "b69f5b03b7af1979983aec0a84a20e1c8942426c17f1ce581140e15465fb7069",
+        "bytes": 42940,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/stagemodel/sm23/sm23_083/textures/sm23_083_a_00_albd.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "82171071265b033b62386a44f93ae4bfbf2b2c23846cf69e9bebb11406efbeb6",
+        "bytes": 2204,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/stagemodel/sm23/sm23_083/textures/sm23_083_a_00_atos.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "b9f439902d49179f3070f84791904a286fc6f3ee5990e93ce58dcb343fe62d17",
+        "bytes": 848,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/stagemodel/sm23/sm23_083/textures/sm23_083_a_00_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "0c8ea3ba1edef1d0a1274c16479dd162709a02065ad65a01b650d10200598e61",
+        "bytes": 3600,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/stagemodel/sm41/sm41_183/sm41_183_00.mdf2.45",
+        "models": [
+          "MHWILDS_mply"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/stagemodel/sm41/sm41_183/textures/sm41_183_a_00_albd.tex.241106027",
+        "models": [
+          "MHWILDS_mply"
+        ],
+        "in_pak": true,
+        "sha": "b5581ee2495b841a246efaac8bf581e67be92ba7da26f746a44d61cd35654aa6",
+        "bytes": 2140,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/stagemodel/sm41/sm41_183/textures/sm41_183_a_00_atos.tex.241106027",
+        "models": [
+          "MHWILDS_mply"
+        ],
+        "in_pak": true,
+        "sha": "01141f5bcf72687707a987962a7af08558e97f5c3c458b1aedaa106bb1dd78fd",
+        "bytes": 1348,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/art/model/stagemodel/sm41/sm41_183/textures/sm41_183_a_00_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_mply"
+        ],
+        "in_pak": true,
+        "sha": "5cae893c51b6fa22729462d89fecf64c6216533b69f2d01561f2ae88dc3ad510",
+        "bytes": 3460,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/re_engine_library/vfx_library/mesh/mesh_creature/moth00/mesh_capcom_creature_moth00_00.mdf2.45",
+        "models": [
+          "MHWILDS_legacy"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/item/it80/19/0000/textures/dither_p000_mat_it8019_albd.tex.241106027",
+        "models": [
+          "MHWILDS_static"
+        ],
+        "in_pak": true,
+        "sha": "6afafdda2f2921f3e918ccaf3698158c493fd38be98fe3c5e0433d86ead7c522",
+        "bytes": 225816,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/item/it80/19/0000/textures/dither_p000_mat_it8019_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_static"
+        ],
+        "in_pak": true,
+        "sha": "bba58bdd60d7bd397982c31dbf3e31a727a34f73d292e3b7f4ac9289ec9f88d3",
+        "bytes": 612060,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/item/it80/19/0000/textures/it8019_0000_a_00_albd.tex.241106027",
+        "models": [
+          "MHWILDS_static"
+        ],
+        "in_pak": true,
+        "sha": "5e134783085d1346fcc903841be142e1728654e0e199d85923cef29bd272e46d",
+        "bytes": 250956,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/item/it80/19/0000/textures/it8019_0000_a_00_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_static"
+        ],
+        "in_pak": true,
+        "sha": "e9efea9be430d028f6dc57dff48683b885d1162da46e46bcf592cc320ee88084",
+        "bytes": 653260,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/item/it82/01/0000/textures/it8201_0000_a_00_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "ee7ef3049cfdd321fdbc498f90b7db67ba6f1aacc1bc0220da15be8b90d20aa1",
+        "bytes": 1762788,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/item/it82/01/0000/textures/it8201_0000_a_01_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "8d2c82b376fd15bb7c7d9697e7da3490a7dace656d281f8657fba5093fa5526c",
+        "bytes": 1745520,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/item/it82/01/0000/textures/it8201_0000_a_02_albd.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "0996780f7861d22f8a73dd1806c80ca5fe3de90feb3acc7301613e18e39a7a12",
+        "bytes": 865452,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/item/it82/01/0000/textures/it8201_0000_a_02_atos.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "31a77ac1f28ad09ecfe1421fc1ce8c1ae286ceae8d633083dad59ff1bf69be27",
+        "bytes": 144756,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/item/it82/01/0000/textures/it8201_0000_a_02_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "3b025fd1ed1adebe5184d562fd61d815af428a40e2b8a2667bd75b43a74b0b16",
+        "bytes": 2263604,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/stagemodel/sm23/sm23_083/textures/sm23_083_a_00_albd.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "29f520289d172ade3a067f2753eba93a402e7914c000a9394a9ebff4dc8cfd1a",
+        "bytes": 258660,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/stagemodel/sm23/sm23_083/textures/sm23_083_a_00_atos.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "e38633f1217af848c95f475a9648d9450581190bc858521b6e05cd347f064bf4",
+        "bytes": 48992,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/stagemodel/sm23/sm23_083/textures/sm23_083_a_00_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_wide_rigid"
+        ],
+        "in_pak": true,
+        "sha": "22330daa2c53a4911f99d430cfb51f3a2c06d45d04b7a80c95ecea8407c1857f",
+        "bytes": 598328,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/stagemodel/sm41/sm41_183/textures/sm41_183_a_00_albd.tex.241106027",
+        "models": [
+          "MHWILDS_mply"
+        ],
+        "in_pak": true,
+        "sha": "b133d4a4e0effbe82a0296003e4fca4337925d617ac6d34041ce5afeb3bf1d03",
+        "bytes": 562740,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/stagemodel/sm41/sm41_183/textures/sm41_183_a_00_atos.tex.241106027",
+        "models": [
+          "MHWILDS_mply"
+        ],
+        "in_pak": true,
+        "sha": "ffaa222864ca47cfa90733dac49c0a8d873f99e0ff54671372764b57e32600ec",
+        "bytes": 21028,
+        "state": "restored"
+      },
+      {
+        "game": "MHW",
+        "path": "natives/stm/streaming/art/model/stagemodel/sm41/sm41_183/textures/sm41_183_a_00_nrro.tex.241106027",
+        "models": [
+          "MHWILDS_mply"
+        ],
+        "in_pak": true,
+        "sha": "56de5992dbdc38330e9fa142bd71954d1c128939eb39d8ffe63771ecbb4cdfec",
+        "bytes": 1856288,
+        "state": "restored"
+      },
+      {
+        "game": "OnimushaWOTS",
+        "path": "natives/stm/art/model/stagemodel/sm25/sm25_0120/sm25_0120_02.mdf2.51",
+        "models": [
+          "ONIMUSHA_mply"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "OnimushaWOTS",
+        "path": "natives/stm/art/stage/st100/st100_000/st100_000_110_river01.mdf2.51",
+        "models": [
+          "ONIMUSHA_static"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "PRAGMATA",
+        "path": "natives/stm/character/ch/ch00/ch0000/00/ch0000_00_playergame.mdf2.51",
+        "models": [
+          "PRAGMATA_player_candidate"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "PRAGMATA",
+        "path": "natives/stm/character/ch/ch01/ch0163/40/ch0163_40.mdf2.51",
+        "models": [
+          "PRAGMATA_skin12"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "PRAGMATA",
+        "path": "natives/stm/environment/sm/sm1x/sm11/sm11_023/sm11_023_11.mdf2.51",
+        "models": [
+          "PRAGMATA_mply"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "PRAGMATA",
+        "path": "natives/stm/environment/sm/sm1x/sm12/sm12_020/sm12_020_00.mdf2.51",
+        "models": [
+          "PRAGMATA_static"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "PRAGMATA",
+        "path": "natives/stm/environment/sm/sm3x/sm31/sm31_217/sm31_217_00.mdf2.51",
+        "models": [
+          "PRAGMATA_bone_mply_sm31_217_00"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "PRAGMATA",
+        "path": "natives/stm/environment/sm/sm4x/sm43/sm43_047/sm43_047_01.mdf2.51",
+        "models": [
+          "PRAGMATA_bone_mply_sm43_047_01"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "PRAGMATA",
+        "path": "natives/stm/environment/sm/sm6x/sm61/sm61_001/sm61_001_00.mdf2.51",
+        "models": [
+          "PRAGMATA_bone_mply_sm61_001_00"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "PRAGMATA",
+        "path": "natives/stm/environment/sm/sm6x/sm61/sm61_039/sm61_039_00.mdf2.51",
+        "models": [
+          "PRAGMATA_bone_mply_sm61_039_00"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "PRAGMATA",
+        "path": "natives/stm/environment/sm/sm7x/sm75/sm75_011/sm75_011_00.mdf2.51",
+        "models": [
+          "PRAGMATA_bone_mply_sm75_011_00"
+        ],
+        "in_pak": false
+      },
+      {
+        "game": "PRAGMATA",
+        "path": "natives/stm/environment/st/st12/st12_105/st12_105_occ.mdf2.51",
+        "models": [
+          "PRAGMATA_occlusion"
+        ],
+        "in_pak": false
+      }
+    ],
+    "overrides": [
+      {
+        "id": "MHWILDS_static",
+        "result": {
+          "pid": 78520,
+          "stages": [
+            {
+              "task": "E75FBB2541D9551BDA4830BA4CB3E835",
+              "state": "<RETaskState.COMPLETED: 2>",
+              "items": [
+                {
+                  "key": "MHWILDS_Local|MHWILDS|art/model/item/it80/19/0000/it8019_0000_0.mesh||",
+                  "outcome": "IMPORTED",
+                  "mesh": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/SM_it8019_0000_0",
+                  "outputs": [
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/T_dither_p000_mat_it8019_albd",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/T_Linear_dither_p000_mat_it8019_nrro",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/T_it8019_0000_a_00_albd",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/T_Linear_it8019_0000_a_00_nrro",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/MI_dither_p000_Mat_it8019",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/MI_it8019_0000_A_00",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/MI_dither_p002_Mat_it8019",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/MI_it8019_0003_A_00",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/SM_it8019_0000_0"
+                  ],
+                  "issues": [
+                    {
+                      "code": "MissingSource",
+                      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/19/0000/it8019_0000_0.mdf2.45",
+                      "message": "The specified file version is missing; other versions will not be used automatically"
+                    },
+                    {
+                      "code": "SharedMaterialFile",
+                      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/19/0000/it8019_0000_0_a.mdf2.45",
+                      "message": "A material file in the same folder was matched by material name."
+                    },
+                    {
+                      "code": "ApproximateMaterial",
+                      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/19/0000/it8019_0000_0_a.mdf2.45",
+                      "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "reload": {
+          "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/SM_it8019_0000_0",
+          "key": "MHWILDS_Local|MHWILDS|art/model/item/it80/19/0000/it8019_0000_0.mesh||",
+          "importPid": 78520,
+          "reloadPid": 83312,
+          "outputCount": 10,
+          "lods": [
+            {
+              "vertices": 125354,
+              "sections": 4,
+              "triangles": 165128
+            },
+            {
+              "vertices": 71324,
+              "sections": 4,
+              "triangles": 77388
+            },
+            {
+              "vertices": 44515,
+              "sections": 4,
+              "triangles": 39951
+            },
+            {
+              "vertices": 3531,
+              "sections": 4,
+              "triangles": 1912
+            }
+          ],
+          "materials": [
+            {
+              "slot": "dither_p000_Mat_it8019",
+              "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/MI_dither_p000_Mat_it8019.MI_dither_p000_Mat_it8019"
+            },
+            {
+              "slot": "it8019_0000_A_00",
+              "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/MI_it8019_0000_A_00.MI_it8019_0000_A_00"
+            },
+            {
+              "slot": "dither_p002_Mat_it8019",
+              "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/MI_dither_p002_Mat_it8019.MI_dither_p002_Mat_it8019"
+            },
+            {
+              "slot": "it8019_0003_A_00",
+              "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/MI_it8019_0003_A_00.MI_it8019_0003_A_00"
+            }
+          ],
+          "bones": 0,
+          "extent": [
+            167.65525817871094,
+            315.2679138183594,
+            79.07296705245972
+          ]
+        }
+      },
+      {
+        "id": "MHWILDS_mply",
+        "result": {
+          "pid": 78520,
+          "stages": [
+            {
+              "task": "0B2198A74681E924F4D8108A0669E860",
+              "state": "<RETaskState.COMPLETED: 2>",
+              "items": [
+                {
+                  "key": "MHWILDS_Local|MHWILDS|art/model/stagemodel/sm41/sm41_183/sm41_183_00.mesh||",
+                  "outcome": "IMPORTED",
+                  "mesh": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_mply/SM_sm41_183_00",
+                  "outputs": [
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_mply/T_sm41_183_a_00_albd",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_mply/T_Linear_sm41_183_a_00_nrro",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_mply/T_Linear_sm41_183_a_00_atos",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_mply/MI_P_Env_BaseSimple",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_mply/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_e5831c2daa03bff324213c9a041d6e67",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_mply/SM_sm41_183_00"
+                  ],
+                  "issues": [
+                    {
+                      "code": "MissingSource",
+                      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm41/sm41_183/sm41_183_00.mdf2.45",
+                      "message": "The specified file version is missing; other versions will not be used automatically"
+                    },
+                    {
+                      "code": "SharedMaterialFile",
+                      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm41/sm41_183/sm41_183_00_a.mdf2.45",
+                      "message": "A material file in the same folder was matched by material name."
+                    },
+                    {
+                      "code": "ApproximateMaterial",
+                      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm41/sm41_183/sm41_183_00_a.mdf2.45",
+                      "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "reload": {
+          "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_mply/SM_sm41_183_00",
+          "key": "MHWILDS_Local|MHWILDS|art/model/stagemodel/sm41/sm41_183/sm41_183_00.mesh||",
+          "importPid": 78520,
+          "reloadPid": 83312,
+          "outputCount": 6,
+          "lods": [
+            {
+              "vertices": 1843,
+              "sections": 1,
+              "triangles": 2870
+            },
+            {
+              "vertices": 1191,
+              "sections": 1,
+              "triangles": 1434
+            },
+            {
+              "vertices": 769,
+              "sections": 1,
+              "triangles": 717
+            },
+            {
+              "vertices": 460,
+              "sections": 1,
+              "triangles": 358
+            },
+            {
+              "vertices": 19,
+              "sections": 1,
+              "triangles": 22
+            }
+          ],
+          "materials": [
+            {
+              "slot": "P_Env_BaseSimple",
+              "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_mply/MI_P_Env_BaseSimple.MI_P_Env_BaseSimple"
+            }
+          ],
+          "bones": 0,
+          "extent": [
+            457.6852111816406,
+            246.6102066040039,
+            208.096435546875
+          ]
+        }
+      },
+      {
+        "id": "MHWILDS_wide_rigid",
+        "result": {
+          "pid": 78520,
+          "stages": [
+            {
+              "task": "6FF8740945EE411836AE63AA5C93F8A8",
+              "state": "<RETaskState.COMPLETED: 2>",
+              "items": [
+                {
+                  "key": "MHWILDS_Local|MHWILDS|art/model/item/it82/01/0000/it8201_0000_1.mesh||",
+                  "outcome": "IMPORTED",
+                  "mesh": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/SK_it8201_0000_1",
+                  "outputs": [
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/T_sm23_083_a_00_albd",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/T_Linear_sm23_083_a_00_nrro",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/T_Linear_sm23_083_a_00_atos",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/T_Linear_it8201_0000_a_00_nrro",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/T_it8201_0000_a_02_albd",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/T_Linear_it8201_0000_a_02_nrro",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/T_Linear_it8201_0000_a_02_atos",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/T_Linear_it8201_0000_a_01_nrro",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_dither_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Masked_OneSided_27ff85253b89ecde5a70ee88be1ed05f",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_dither_it8201_0000_A_00_Mat__P_Detail_Triplanar",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_8eb869c8958d85cc2b1d8f79996742ba",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_dither_it8201_0000_A_02_Mat__P_Detail_Triplanar",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_dither_it8201_0000_A_01_Mat__P_Detail_Triplanar",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_it8201_0000_A_00_Mat__P_Detail_Triplanar",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_5cc05a11df43fcaa5a75615ae9edeae3",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_it8201_0000_A_02_Mat__P_Detail_Triplanar",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_it8201_0000_A_01_Mat__P_Detail_Triplanar",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/SKEL_it8201_0000_1",
+                    "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/SK_it8201_0000_1"
+                  ],
+                  "issues": [
+                    {
+                      "code": "MissingSource",
+                      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/01/0000/it8201_0000_1.mdf2.45",
+                      "message": "The specified file version is missing; other versions will not be used automatically"
+                    },
+                    {
+                      "code": "SharedMaterialFile",
+                      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/01/0000/it8201_0000_1_a.mdf2.45",
+                      "message": "A material file in the same folder was matched by material name."
+                    },
+                    {
+                      "code": "SurfaceApproximation",
+                      "path": "dither_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+                      "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+                    },
+                    {
+                      "code": "SurfaceApproximation",
+                      "path": "dither_it8201_0000_A_00_Mat__P_Detail_Triplanar",
+                      "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+                    },
+                    {
+                      "code": "SourcePath",
+                      "path": "systems/rendering/NullATOS.tex",
+                      "message": "Ambiguous source versions for systems/rendering/NullATOS.tex"
+                    },
+                    {
+                      "code": "SourcePath",
+                      "path": "systems/rendering/NullBlack.tex",
+                      "message": "Ambiguous source versions for systems/rendering/NullBlack.tex"
+                    },
+                    {
+                      "code": "DefaultMaterialSlot",
+                      "path": "dither_it8201_0000_A_00_Mat__P_Detail_Triplanar",
+                      "message": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+                    },
+                    {
+                      "code": "DefaultOpacity",
+                      "path": "dither_it8201_0000_A_00_Mat__P_Detail_Triplanar",
+                      "message": "No supported opacity mask is available. The material will be imported as opaque."
+                    },
+                    {
+                      "code": "SurfaceApproximation",
+                      "path": "dither_it8201_0000_A_02_Mat__P_Detail_Triplanar",
+                      "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+                    },
+                    {
+                      "code": "SourcePath",
+                      "path": "systems/rendering/NullBlack.tex",
+                      "message": "Ambiguous source versions for systems/rendering/NullBlack.tex"
+                    },
+                    {
+                      "code": "SurfaceApproximation",
+                      "path": "dither_it8201_0000_A_01_Mat__P_Detail_Triplanar",
+                      "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+                    },
+                    {
+                      "code": "SourcePath",
+                      "path": "systems/rendering/NullATOS.tex",
+                      "message": "Ambiguous source versions for systems/rendering/NullATOS.tex"
+                    },
+                    {
+                      "code": "SourcePath",
+                      "path": "systems/rendering/NullBlack.tex",
+                      "message": "Ambiguous source versions for systems/rendering/NullBlack.tex"
+                    },
+                    {
+                      "code": "DefaultMaterialSlot",
+                      "path": "dither_it8201_0000_A_01_Mat__P_Detail_Triplanar",
+                      "message": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+                    },
+                    {
+                      "code": "DefaultOpacity",
+                      "path": "dither_it8201_0000_A_01_Mat__P_Detail_Triplanar",
+                      "message": "No supported opacity mask is available. The material will be imported as opaque."
+                    },
+                    {
+                      "code": "SurfaceApproximation",
+                      "path": "it8201_0000_A_00_Mat__P_Detail_Triplanar",
+                      "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+                    },
+                    {
+                      "code": "SourcePath",
+                      "path": "systems/rendering/NullATOS.tex",
+                      "message": "Ambiguous source versions for systems/rendering/NullATOS.tex"
+                    },
+                    {
+                      "code": "SourcePath",
+                      "path": "systems/rendering/NullBlack.tex",
+                      "message": "Ambiguous source versions for systems/rendering/NullBlack.tex"
+                    },
+                    {
+                      "code": "DefaultMaterialSlot",
+                      "path": "it8201_0000_A_00_Mat__P_Detail_Triplanar",
+                      "message": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+                    },
+                    {
+                      "code": "SurfaceApproximation",
+                      "path": "it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+                      "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+                    },
+                    {
+                      "code": "SurfaceApproximation",
+                      "path": "it8201_0000_A_02_Mat__P_Detail_Triplanar",
+                      "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+                    },
+                    {
+                      "code": "SourcePath",
+                      "path": "systems/rendering/NullBlack.tex",
+                      "message": "Ambiguous source versions for systems/rendering/NullBlack.tex"
+                    },
+                    {
+                      "code": "SurfaceApproximation",
+                      "path": "it8201_0000_A_01_Mat__P_Detail_Triplanar",
+                      "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+                    },
+                    {
+                      "code": "SourcePath",
+                      "path": "systems/rendering/NullATOS.tex",
+                      "message": "Ambiguous source versions for systems/rendering/NullATOS.tex"
+                    },
+                    {
+                      "code": "SourcePath",
+                      "path": "systems/rendering/NullBlack.tex",
+                      "message": "Ambiguous source versions for systems/rendering/NullBlack.tex"
+                    },
+                    {
+                      "code": "DefaultMaterialSlot",
+                      "path": "it8201_0000_A_01_Mat__P_Detail_Triplanar",
+                      "message": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+                    },
+                    {
+                      "code": "ApproximateMaterial",
+                      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/01/0000/it8201_0000_1_a.mdf2.45",
+                      "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "reload": {
+          "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/SK_it8201_0000_1",
+          "key": "MHWILDS_Local|MHWILDS|art/model/item/it82/01/0000/it8201_0000_1.mesh||",
+          "importPid": 78520,
+          "reloadPid": 83312,
+          "outputCount": 21,
+          "lods": [
+            {
+              "vertices": 179769,
+              "sections": 8
+            }
+          ],
+          "materials": [
+            {
+              "slot": "dither_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+              "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_dither_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX.MI_dither_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX"
+            },
+            {
+              "slot": "dither_it8201_0000_A_00_Mat__P_Detail_Triplanar",
+              "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_dither_it8201_0000_A_00_Mat__P_Detail_Triplanar.MI_dither_it8201_0000_A_00_Mat__P_Detail_Triplanar"
+            },
+            {
+              "slot": "dither_it8201_0000_A_02_Mat__P_Detail_Triplanar",
+              "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_dither_it8201_0000_A_02_Mat__P_Detail_Triplanar.MI_dither_it8201_0000_A_02_Mat__P_Detail_Triplanar"
+            },
+            {
+              "slot": "dither_it8201_0000_A_01_Mat__P_Detail_Triplanar",
+              "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_dither_it8201_0000_A_01_Mat__P_Detail_Triplanar.MI_dither_it8201_0000_A_01_Mat__P_Detail_Triplanar"
+            },
+            {
+              "slot": "it8201_0000_A_00_Mat__P_Detail_Triplanar",
+              "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_it8201_0000_A_00_Mat__P_Detail_Triplanar.MI_it8201_0000_A_00_Mat__P_Detail_Triplanar"
+            },
+            {
+              "slot": "it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+              "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX.MI_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX"
+            },
+            {
+              "slot": "it8201_0000_A_02_Mat__P_Detail_Triplanar",
+              "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_it8201_0000_A_02_Mat__P_Detail_Triplanar.MI_it8201_0000_A_02_Mat__P_Detail_Triplanar"
+            },
+            {
+              "slot": "it8201_0000_A_01_Mat__P_Detail_Triplanar",
+              "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_it8201_0000_A_01_Mat__P_Detail_Triplanar.MI_it8201_0000_A_01_Mat__P_Detail_Triplanar"
+            }
+          ],
+          "bones": 1551,
+          "extent": [
+            1266.26416015625,
+            670.0501556396484,
+            1802.0052490234375
+          ]
+        }
+      }
+    ],
+    "source_scene_mesh_bindings": [
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage202/area/area202_001/grid/global/global.scn.21",
+        "idx": 3013,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_005/grid/drawgrid/x32z20/subscene/sub_02.scn.21",
+        "idx": 118,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_004/grid/drawgrid/x31z17/subscene/sub_00.scn.21",
+        "idx": 229,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_003/grid/drawgrid/x31z15/subscene/sub_01.scn.21",
+        "idx": 162,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_003/grid/drawgrid/x30z15/subscene/sub_01.scn.21",
+        "idx": 146,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_B.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_003/grid/drawgrid/x30z14/subscene/sub_03.scn.21",
+        "idx": 128,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_003/grid/drawgrid/x28z14/subscene/sub_01.scn.21",
+        "idx": 206,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_002/grid/drawgrid/x23z13/subscene/sub_00.scn.21",
+        "idx": 776,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_B.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_002/grid/drawgrid/x23z13/subscene/sub_00.scn.21",
+        "idx": 854,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_000/grid/drawgrid/x26z9/subscene/sub_00.scn.21",
+        "idx": 66,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_B.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_000/grid/drawgrid/x25z9/subscene/sub_00.scn.21",
+        "idx": 90,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_B.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_000/grid/drawgrid/x25z7/subscene/sub_00.scn.21",
+        "idx": 206,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_000/grid/drawgrid/x24z8/subscene/sub_04.scn.21",
+        "idx": 82,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_001/grid/drawgrid/x25z11/subscene/sub_00.scn.21",
+        "idx": 185,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_000/grid/drawgrid/x24z7/subscene/sub_00.scn.21",
+        "idx": 280,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_B.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_001/grid/drawgrid/x24z11/subscene/sub_05.scn.21",
+        "idx": 67,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_000/grid/drawgrid/x22z7/subscene/sub_00.scn.21",
+        "idx": 225,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage100/area/area100_003/grid/drawgrid/x16z25/subscene/sub_00.scn.21",
+        "idx": 152,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_001/grid/drawgrid/x23z10/subscene/sub_03.scn.21",
+        "idx": 60,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_B.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_001/grid/drawgrid/x22z11/subscene/sub_00.scn.21",
+        "idx": 104,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_B.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_000/grid/drawgrid/x23z8/subscene/sub_01.scn.21",
+        "idx": 310,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage213/area/area213_000/grid/drawgrid/x23z6/subscene/sub_02.scn.21",
+        "idx": 142,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage100/area/area100_204/grid/drawgrid/x9z25/subscene/sub_00.scn.21",
+        "idx": 63,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage100/area/area100_204/grid/drawgrid/x9z24/subscene/sub_01.scn.21",
+        "idx": 60,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage100/area/area100_204/grid/drawgrid/x10z23/subscene/sub_00.scn.21",
+        "idx": 155,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage100/area/area100_204/grid/drawgrid/x10z22/subscene/sub_01.scn.21",
+        "idx": 200,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage100/area/area100_203/grid/drawgrid/x9z27/subscene/sub_00.scn.21",
+        "idx": 91,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage100/area/area100_102/grid/drawgrid/x13z29/subscene/sub_01.scn.21",
+        "idx": 7,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_B.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage100/area/area100_102/grid/drawgrid/x13z29/subscene/sub_00.scn.21",
+        "idx": 280,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_A.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage100/area/area100_202/grid/drawgrid/x14z33/subscene/sub_00.scn.21",
+        "idx": 87,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_B.mdf2"
+        }
+      },
+      {
+        "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/system/environment/stage/stage209/area/area209_010/grid/drawgrid/x14z18/subscene/sub_00.scn.21",
+        "idx": 31,
+        "bindings": {
+          "v2": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02.mesh",
+          "v3": "Art/Model/StageModel/sm25/sm25_0120/sm25_0120_02_B.mdf2"
+        }
+      }
+    ],
+    "cases": {
+      "OniA": {
+        "result": {
+          "pid": 83788,
+          "task": "97472A0D447140D67BBFBD9F56CC86DC",
+          "asset": "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/L_sub_01",
+          "outputs": [
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/textures/T_sm43_0390_00_a_01_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/textures/T_Linear_sm43_0390_00_a_01_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/textures/T_Linear_sm43_0390_00_a_01_alp",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0391/textures/T_sm43_0391_00_a_04_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0391/textures/T_Linear_sm43_0391_00_a_04_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/systems/rendering/T_Linear_nullwhite",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0391/textures/T_sm43_0391_00_a_02_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0391/textures/T_Linear_sm43_0391_00_a_02_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/textures/T_sm43_0390_00_a_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/textures/T_Linear_sm43_0390_00_a_00_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/textures/T_Linear_sm43_0390_00_a_00_alp",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/textures/T_sm43_0390_00_a_02_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/textures/T_Linear_sm43_0390_00_a_02_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/Bindings/73427cce7415c51fd3d65b842509d3c4/MI_sm43_0390_00_A_01_Mat__P_Env_Base_ALP",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_6a1083f1c6ec6d28ee426f73f0acb22d",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/Bindings/73427cce7415c51fd3d65b842509d3c4/MI_sm43_0391_00_A_04_Mat__P_Env_Base_Basic",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_47e5084710be3e9837f8495fff73f9e0",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/Bindings/73427cce7415c51fd3d65b842509d3c4/MI_sm43_0391_00_A_02_Mat__P_Env_Base_Basic",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/Bindings/73427cce7415c51fd3d65b842509d3c4/MI_sm43_0390_00_A_00_Mat__P_Env_Base_ALP",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/Bindings/73427cce7415c51fd3d65b842509d3c4/MI_sm43_0390_00_A_02_Mat__P_Env_Base_Basic",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_920adcb45bb935bec294c38876fa8985",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0390/Bindings/73427cce7415c51fd3d65b842509d3c4/SM_sm43_0390_00",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/library/ground/002/textures/capcom/surface/tx45/tx45_018_00/T_tx45_018_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/library/ground/002/textures/capcom/surface/tx45/tx45_018_00/T_Linear_tx45_018_00_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0012/textures/T_sm43_0012_07_a_02_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0012/textures/T_Linear_sm43_0012_07_a_02_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0012/textures/T_Linear_sm43_0012_07_a_02_alp",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/library/ground/002/textures/capcom/surface/tx05/tx05_053_00/T_tx05_053_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/library/ground/002/textures/capcom/surface/tx05/tx05_053_00/T_Linear_tx05_053_00_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0012/Bindings/60411faf983c9e16a802acd2c7cd4dc9/MI_sm43_0012_07_A_00_Mat__P_Env_Base_Basic",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0012/Bindings/60411faf983c9e16a802acd2c7cd4dc9/MI_sm43_0012_07_A_02_Mat__P_Env_Base_ALP",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0012/Bindings/60411faf983c9e16a802acd2c7cd4dc9/MI_sm43_0012_07_A_01_Mat__P_Env_Base_WaterFlow",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0012/Bindings/60411faf983c9e16a802acd2c7cd4dc9/SM_sm43_0012_07",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm15/sm15_0030/textures/T_sm15_0030_00_a_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm15/sm15_0030/textures/T_Linear_sm15_0030_00_a_00_nrrt",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm15/sm15_0030/textures/T_Linear_sm15_0030_00_a_00_msdf",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm15/sm15_0030/textures/T_sm15_0030_00_a_01_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm15/sm15_0030/textures/T_Linear_sm15_0030_00_a_01_nrrt",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm15/sm15_0030/textures/T_Linear_sm15_0030_00_a_01_msdf",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm15/sm15_0030/Bindings/c695493bb0bceba39e4e08031fb44cf3/MI_sm15_0030_00_A_00_Mat__P_Env_Base_NRRT_ALP",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_57ebda99f8bbfded5fd3fe3d434f97df",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm15/sm15_0030/Bindings/c695493bb0bceba39e4e08031fb44cf3/MI_sm15_0030_00_A_01_Mat__P_Env_Base_NRRT_ALP",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm15/sm15_0030/Bindings/c695493bb0bceba39e4e08031fb44cf3/SM_sm15_0030_01",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0671/textures/T_sm43_0671_00_a_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0671/textures/T_Linear_sm43_0671_00_a_00_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0671/Bindings/7ec0d78cd695cada36d4b9ef6e43dd95/MI_sm43_0671_00_A_00_Mat__P_Env_GB_Basic",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0671/Bindings/7ec0d78cd695cada36d4b9ef6e43dd95/SM_sm43_0671_07",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm42/sm42_0380/textures/T_sm42_0380_00_a_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm42/sm42_0380/textures/T_Linear_sm42_0380_00_a_00_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm42/sm42_0380/textures/T_sm42_0380_00_a_01_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm42/sm42_0380/textures/T_Linear_sm42_0380_00_a_01_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm42/sm42_0380/textures/T_Linear_sm42_0380_00_a_01_alp",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm42/sm42_0380/Bindings/3d4ab8903921cc086201bac9ef3b9c36/MI_sm42_0380_00_A_00_Mat__P_Env_Base_Basic",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm42/sm42_0380/Bindings/3d4ab8903921cc086201bac9ef3b9c36/MI_sm42_0380_00_A_01_Mat__P_Env_Base_ALP",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm42/sm42_0380/Bindings/3d4ab8903921cc086201bac9ef3b9c36/SM_sm42_0380_00",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm25/sm25_0120/textures/T_sm25_0120_00_a_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm25/sm25_0120/textures/T_Linear_sm25_0120_00_a_00_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm25/sm25_0120/Bindings/4fedf7b8370702afeca5b934564d677e/MI_sm25_0120_00_A_00_Mat__P_Env_GB_Detail2Layer",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm25/sm25_0120/Bindings/4fedf7b8370702afeca5b934564d677e/SM_sm25_0120_02",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0071/textures/T_sm43_0071_00_a_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0071/textures/T_Linear_sm43_0071_00_a_00_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/library/ground/002/textures/capcom/surface/tx45/tx45_010_00/T_tx45_010_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/library/ground/002/textures/capcom/surface/tx45/tx45_010_00/T_Linear_tx45_010_00_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0071/Bindings/2a51d14a36d040962fe9d0e70191ec59/MI_sm43_0071_00_A_00_Mat__P_Env_Base_Basic",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0071/Bindings/2a51d14a36d040962fe9d0e70191ec59/MI_sm43_0071_00_A_01_Mat__P_Env_Base_Basic",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0071/Bindings/2a51d14a36d040962fe9d0e70191ec59/SM_sm43_0071_05",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0071/Bindings/5ecec8e422b31bf3b1352af55d6423b9/MI_sm43_0071_00_A_01_Mat__P_Env_Base_Basic",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0071/Bindings/5ecec8e422b31bf3b1352af55d6423b9/MI_sm43_0071_00_A_00_Mat__P_Env_Base_Basic",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0071/Bindings/5ecec8e422b31bf3b1352af55d6423b9/SM_sm43_0071_12",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0103/textures/T_sm43_0103_00_a_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0103/textures/T_Linear_sm43_0103_00_a_00_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0103/Bindings/2dc0a084fbce2cdb757df9639b2842c0/MI_sm43_0103_00_A_00_Mat__P_Env_Base_Basic",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm43/sm43_0103/Bindings/2dc0a084fbce2cdb757df9639b2842c0/SM_sm43_0103_00",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/L_sub_01"
+          ],
+          "issues": [
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_0390/sm43_0390_00_a.mdf2.51",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            },
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_0012/sm43_0012_07_a.mdf2.51",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            },
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm15/sm15_0030/sm15_0030_01_a.mdf2.51",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            },
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_0671/sm43_0671_07_a.mdf2.51",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            },
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm42/sm42_0380/sm42_0380_00_a.mdf2.51",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            },
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm25/sm25_0120/sm25_0120_02_a.mdf2.51",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            },
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_0071/sm43_0071_04_a.mdf2.51",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            },
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_0071/sm43_0071_12_a.mdf2.51",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            },
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm43/sm43_0103/sm43_0103_00_a.mdf2.51",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "app.EnvironmentEffectCullingController",
+              "message": "app.EnvironmentEffectCullingController: 2 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "app.FoliageSetting",
+              "message": "app.FoliageSetting: 1 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "app.MeshSetting",
+              "message": "app.MeshSetting: 10 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "app.SoundCullingController",
+              "message": "app.SoundCullingController: 3 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "app.SoundGenerator",
+              "message": "app.SoundGenerator: 3 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "app.SoundSMZoneGeneratorCollider",
+              "message": "app.SoundSMZoneGeneratorCollider: 3 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "soundlib.SoundContainer",
+              "message": "soundlib.SoundContainer: 3 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "via.effect.script.EPVStandard",
+              "message": "via.effect.script.EPVStandard: 2 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "via.effect.script.ObjectEffectManager2",
+              "message": "via.effect.script.ObjectEffectManager2: 2 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "via.landscape.Foliage",
+              "message": "via.landscape.Foliage: 1 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "via.physics.CompositeColliderSet",
+              "message": "via.physics.CompositeColliderSet: 1 source components are not recreated. Their scene nodes are retained."
+            }
+          ],
+          "outcome": "<REItemOutcome.IMPORTED: 2>"
+        },
+        "reload": {
+          "pid": 83152,
+          "slots": [
+            [
+              "sm25_0120_00_A_00_Mat__P_Env_GB_Detail2Layer",
+              "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniA/SceneAssets/art/model/stagemodel/sm25/sm25_0120/Bindings/4fedf7b8370702afeca5b934564d677e/MI_sm25_0120_00_A_00_Mat__P_Env_GB_Detail2Layer.MI_sm25_0120_00_A_00_Mat__P_Env_GB_Detail2Layer"
+            ]
+          ]
+        }
+      },
+      "OniB": {
+        "result": {
+          "pid": 83788,
+          "task": "9A970451462FD43BCBFD39883681B0C9",
+          "asset": "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniB/L_sub_01",
+          "outputs": [
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniB/SceneAssets/art/model/stagemodel/sm25/sm25_0120/textures/T_sm25_0120_00_a_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniB/SceneAssets/art/model/stagemodel/sm25/sm25_0120/textures/T_Linear_sm25_0120_00_a_00_nrmr",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniB/SceneAssets/art/model/stagemodel/sm25/sm25_0120/Bindings/fdfd854f24deba8b9506b46ecb350a34/MI_sm25_0120_00_A_00_Mat__P_Env_GB_Detail2Layer",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniB/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniB/SceneAssets/art/model/stagemodel/sm25/sm25_0120/Bindings/fdfd854f24deba8b9506b46ecb350a34/SM_sm25_0120_02",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniB/SceneAssets/art/model/stagemodel/sm25/sm25_0120/Bindings/11e5a19763569e812bc468fd37c2fc60/MI_sm25_0120_00_A_00_Mat__P_Env_GB_Detail2Layer",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniB/SceneAssets/art/model/stagemodel/sm25/sm25_0120/Bindings/11e5a19763569e812bc468fd37c2fc60/SM_sm25_0120_01",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniB/L_sub_01"
+          ],
+          "issues": [
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm25/sm25_0120/sm25_0120_02_b.mdf2.51",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            },
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm25/sm25_0120/sm25_0120_01_b.mdf2.51",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "app.MeshSetting",
+              "message": "app.MeshSetting: 2 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "app.SoundCullingControllerForColliders",
+              "message": "app.SoundCullingControllerForColliders: 8 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "app.SoundGenerator",
+              "message": "app.SoundGenerator: 6 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "app.SoundSensorZoneGeneratorColliders",
+              "message": "app.SoundSensorZoneGeneratorColliders: 2 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "app.SoundSpeedSensorGenerator",
+              "message": "app.SoundSpeedSensorGenerator: 2 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "soundlib.SoundContainer",
+              "message": "soundlib.SoundContainer: 8 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "soundlib.SoundSphere",
+              "message": "soundlib.SoundSphere: 1 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "soundlib.SoundZoneGeneratorColliders",
+              "message": "soundlib.SoundZoneGeneratorColliders: 6 source components are not recreated. Their scene nodes are retained."
+            },
+            {
+              "code": "UnsupportedSceneComponent",
+              "path": "via.physics.Colliders",
+              "message": "via.physics.Colliders: 8 source components are not recreated. Their scene nodes are retained."
+            }
+          ],
+          "outcome": "<REItemOutcome.IMPORTED: 2>"
+        },
+        "reload": {
+          "pid": 83152,
+          "slots": [
+            [
+              "sm25_0120_00_A_00_Mat__P_Env_GB_Detail2Layer",
+              "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/OniB/SceneAssets/art/model/stagemodel/sm25/sm25_0120/Bindings/fdfd854f24deba8b9506b46ecb350a34/MI_sm25_0120_00_A_00_Mat__P_Env_GB_Detail2Layer.MI_sm25_0120_00_A_00_Mat__P_Env_GB_Detail2Layer"
+            ]
+          ]
+        }
+      },
+      "WildsCurrent": {
+        "result": {
+          "pid": 83788,
+          "task": "F6BBEA064DA97487A379A0A82FA03BD4",
+          "asset": "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/SK_it8201_0000_1",
+          "outputs": [
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/T_sm23_083_a_00_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/T_Linear_sm23_083_a_00_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/T_Linear_sm23_083_a_00_atos",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/T_Linear_it8201_0000_a_00_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/T_Linear_nullatos",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/T_nullblack",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/T_it8201_0000_a_02_albd",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/T_Linear_it8201_0000_a_02_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/T_Linear_it8201_0000_a_02_atos",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/T_Linear_it8201_0000_a_01_nrro",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_dither_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Masked_OneSided_27ff85253b89ecde5a70ee88be1ed05f",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_dither_it8201_0000_A_00_Mat__P_Detail_Triplanar",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Masked_OneSided_bdaf21f849f283620ee0014d70cd3b2e",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_dither_it8201_0000_A_02_Mat__P_Detail_Triplanar",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Masked_OneSided_e74b8911df6c6d0e3af29b2bf8477744",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_dither_it8201_0000_A_01_Mat__P_Detail_Triplanar",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_it8201_0000_A_00_Mat__P_Detail_Triplanar",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_2b0d752dd0794fab3058e370d1033df7",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_5cc05a11df43fcaa5a75615ae9edeae3",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_it8201_0000_A_02_Mat__P_Detail_Triplanar",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_bb3cfb440049c13a000e383ec2e5c091",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_it8201_0000_A_01_Mat__P_Detail_Triplanar",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/SKEL_it8201_0000_1",
+            "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/SK_it8201_0000_1"
+          ],
+          "issues": [
+            {
+              "code": "MissingSource",
+              "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/01/0000/it8201_0000_1.mdf2.45",
+              "message": "The specified file version is missing; other versions will not be used automatically"
+            },
+            {
+              "code": "SharedMaterialFile",
+              "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/01/0000/it8201_0000_1_a.mdf2.45",
+              "message": "A material file in the same folder was matched by material name."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "dither_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+              "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "dither_it8201_0000_A_00_Mat__P_Detail_Triplanar",
+              "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+            },
+            {
+              "code": "DefaultMaterialSlot",
+              "path": "dither_it8201_0000_A_00_Mat__P_Detail_Triplanar",
+              "message": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "dither_it8201_0000_A_02_Mat__P_Detail_Triplanar",
+              "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "dither_it8201_0000_A_01_Mat__P_Detail_Triplanar",
+              "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+            },
+            {
+              "code": "DefaultMaterialSlot",
+              "path": "dither_it8201_0000_A_01_Mat__P_Detail_Triplanar",
+              "message": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "it8201_0000_A_00_Mat__P_Detail_Triplanar",
+              "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+            },
+            {
+              "code": "DefaultMaterialSlot",
+              "path": "it8201_0000_A_00_Mat__P_Detail_Triplanar",
+              "message": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+              "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "it8201_0000_A_02_Mat__P_Detail_Triplanar",
+              "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+            },
+            {
+              "code": "SurfaceApproximation",
+              "path": "it8201_0000_A_01_Mat__P_Detail_Triplanar",
+              "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+            },
+            {
+              "code": "DefaultMaterialSlot",
+              "path": "it8201_0000_A_01_Mat__P_Detail_Triplanar",
+              "message": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+            },
+            {
+              "code": "ApproximateMaterial",
+              "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/01/0000/it8201_0000_1_a.mdf2.45",
+              "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+            }
+          ],
+          "outcome": "<REItemOutcome.IMPORTED: 2>"
+        },
+        "reload": {
+          "pid": 83152,
+          "slots": [
+            [
+              "dither_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+              "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_dither_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX.MI_dither_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX"
+            ],
+            [
+              "dither_it8201_0000_A_00_Mat__P_Detail_Triplanar",
+              "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_dither_it8201_0000_A_00_Mat__P_Detail_Triplanar.MI_dither_it8201_0000_A_00_Mat__P_Detail_Triplanar"
+            ],
+            [
+              "dither_it8201_0000_A_02_Mat__P_Detail_Triplanar",
+              "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_dither_it8201_0000_A_02_Mat__P_Detail_Triplanar.MI_dither_it8201_0000_A_02_Mat__P_Detail_Triplanar"
+            ],
+            [
+              "dither_it8201_0000_A_01_Mat__P_Detail_Triplanar",
+              "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_dither_it8201_0000_A_01_Mat__P_Detail_Triplanar.MI_dither_it8201_0000_A_01_Mat__P_Detail_Triplanar"
+            ],
+            [
+              "it8201_0000_A_00_Mat__P_Detail_Triplanar",
+              "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_it8201_0000_A_00_Mat__P_Detail_Triplanar.MI_it8201_0000_A_00_Mat__P_Detail_Triplanar"
+            ],
+            [
+              "it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+              "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX.MI_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX"
+            ],
+            [
+              "it8201_0000_A_02_Mat__P_Detail_Triplanar",
+              "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_it8201_0000_A_02_Mat__P_Detail_Triplanar.MI_it8201_0000_A_02_Mat__P_Detail_Triplanar"
+            ],
+            [
+              "it8201_0000_A_01_Mat__P_Detail_Triplanar",
+              "/Game/RE2UE/ThreeGameAcceptance/ModelDependencies/WildsCurrent/MI_it8201_0000_A_01_Mat__P_Detail_Triplanar.MI_it8201_0000_A_01_Mat__P_Detail_Triplanar"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

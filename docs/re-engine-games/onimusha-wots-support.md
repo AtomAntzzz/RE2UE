@@ -1,6 +1,6 @@
 # 鬼武者：Way of the Sword：RE2UE 接入状态
 
-**状态：接入进行中，未达到完整交付。** 当前对照 R18（2026-11-18），起始标准为 R2。
+**当前按 R20 交付实测范围，画面待用户确认，已知失败项保留。** 本游戏固定集合合并最新结果为 49,696 / 49,708 项通过、12 项失败。此前记录保留当时的结果。本轮复验了原失败的全部 43 项。[用户确认单](../acceptance/三款游戏待确认.md) · [复验结果](../acceptance/evidence/2026-11-18-fixed-library-final-recheck.json)。
 
 - 游戏/build：24769601，25层提取来源见既有 Onimusha 提取记录。
 - UE：5.8 / Win64；代码起点 b9dc784。
@@ -29,11 +29,11 @@
 | B01 | 库安装与维护 | 已建库并逐条验证源路径，真实用户Editor安装/绑定已使用；[版本证据](../acceptance/2026-11-17-library-source-versions.md) | 三作小库完成建库、编辑导出、绑定、升级与模型缩略图重开。升级保留旧编辑及原图。[界面](../acceptance/2026-11-18-browser-interaction.md)、[升级与重开](../acceptance/2026-11-18-three-game-library-upgrade-and-category-filters.md)。 |
 | B02 | 原生浏览与交互 | 新增格式已接原生类型与导入入口，用户正常Editor已使用绑定服务 | 实际界面已验证三游戏模型卡片拖入内容浏览器及放置。三库均有映射定位及收藏、集合跨进程读取证据；鬼武者和 PRAGMATA 另测路径检索和正式库菜单重载，荒野另测 MESH/TEX 多选。其它组合按[实测清单](../acceptance/2026-11-18-browser-interaction.md)判断。 |
 | B03 | PAK选择性提取 | 真实Slate流程已执行三游戏177文件、预览/提取/已有跳过/运行取消，独立字节一致；[PAK证据](../acceptance/2026-11-17-three-game-pak.md) | 对三作 67 个当前 PAK 完成 40 次预览，每作逐项核对 12 种用途。PRAGMATA 原固定库缺少视频，补入实际路径后能定位普通及流式文件。[逐用途结果](../acceptance/2026-11-18-three-game-library-upgrade-and-category-filters.md)。 |
-| B04 | 主动补提依赖 | MDF、贴图/streaming、SCN/PFB和动作引用递归与版本歧义已接；两份动作依赖按当前25PAK补提并重检通过 | 固定全库已完成，最新汇总见下方R17；两份动作依赖补提不代表全部依赖已闭合；见下方B04/B08，其他依赖分别核对 |
-| B05 | MESH/MPLY/STMESH模型 | MESH两轮合并可读5,469/5,470，STMESH全187份独立全部LOD数值通过并已代表实导；[证据](../acceptance/2026-11-17-three-game-mesh.md)  R12真实头部默认部件、同材质分段、6LOD实导与正常RHI独立重载通过；[证据](../acceptance/2026-11-18-onimusha-modelparts.md)。| 固定全库最新结果见下方R17；模型全部主要结构的独立重载/覆盖及画面仍待；异常源数据逐文件保留  R9 第三 UV 的本游戏真实代表尚未专测；Wilds type-6 准入不扩至本游戏，不继承其数值/实导范围。 单部件、场景实例条件与运行时部件切换未接。|
-| B06 | MDF/TEX与材质 | MDF代表全部字段、48 TEX代表、41材质配置样本已过；九张更新母图已保存，源shader数学5,030组独立核对；非空MDF独立导入、多输出补建/保留/Override回归及无模型UV引用回归已过；[独立MDF](../acceptance/2026-11-17-standalone-mdf.md)，39组/41槽指定MDF实导绑定与41MI/40MR当前SM6检查已过；[材质证据](../acceptance/2026-11-17-three-game-materials.md)；R17 本游戏5个当前PAK非二维代表已服务实导/无源保留/覆盖、正常RHI重载与全部层面采样；[证据](../acceptance/2026-11-18-three-game-texture-shapes.md) | 选定的 41 个槽已独立重载，36 个模型的两个视角与三个贴花开关已实拍。按用户本轮画面标准，六处仍待判定。九类用途的具体近似和未覆盖的着色语义按专项保留。[重载](../acceptance/2026-11-18-material-stmesh-reload.md)、[图号与观察](../acceptance/2026-11-18-three-game-visual-review.md)。 |
-| B07 | MOTLIST/MOT动画 | 9,987个MOTLIST结构与149,046槽分类已对账，136文件修正复扫完成；独立数值与显式源骨补齐通过，真实角色已实导运行；[动画证据](../acceptance/2026-11-17-three-game-motion.md) | 已补验真实零槽、混合源及兼容动作；22 个跨游戏源/目标组合的输出与拒绝均逐项记录。旧固定库的 2 个骨身份冲突已按原始索引修复，两个正式 key 重新 Validate 均无警告。[两份重检](../acceptance/2026-11-18-indexed-motion-branches.md)。[动作源及重载](../acceptance/2026-11-18-motion-source-reloads.md)。 |
-| B08 | MOTBANK动作库 | 动作身份、UVAR/JMAP源数据和外部MOT引用已接；208份独立元数据代表通过；[证据](../acceptance/2026-11-17-three-game-motion.md) | 已实导零条目、全空引用及带 @ 的 bank。两个 DLC 原先漏掉的装备运动已在配套骨架上实导、采样并独立重载。[装备来源](../acceptance/2026-11-18-onimusha-dlc-motion-owners.md)。 [动作库证据](../acceptance/2026-11-18-motion-source-reloads.md)。 |
+| B04 | 主动补提依赖 | MDF、贴图/streaming、SCN/PFB和动作引用递归与版本歧义已接；两份动作依赖按当前25PAK补提并重检通过 | 两份 DLC 动作已补齐并配对到手甲和剑鞘。场景中的鬼武者道具按实际组件明确选择 A 或 B 材质。 [实际场景及依赖](../acceptance/2026-11-18-model-structure-reload.md)、[语言贴图](../acceptance/2026-11-18-pragmata-localized-textures.md)。 |
+| B05 | MESH/MPLY/STMESH模型 | MESH两轮合并可读5,469/5,470，STMESH全187份独立全部LOD数值通过并已代表实导；[证据](../acceptance/2026-11-17-three-game-mesh.md)  R12真实头部默认部件、同材质分段、6LOD实导与正常RHI独立重载通过；[证据](../acceptance/2026-11-18-onimusha-modelparts.md)。| 5 件、21 级。抽查主文件未见荒野已观察的第三组贴图坐标。主要结构代表已实际覆盖、独立重载并拍照。12 骨权重受 G004 项目设置影响。[结构与差异](../acceptance/2026-11-18-model-structure-reload.md)。 |
+| B06 | MDF/TEX与材质 | MDF代表全部字段、48 TEX代表、41材质配置样本已过；九张更新母图已保存，源shader数学5,030组独立核对；非空MDF独立导入、多输出补建/保留/Override回归及无模型UV引用回归已过；[独立MDF](../acceptance/2026-11-17-standalone-mdf.md)，39组/41槽指定MDF实导绑定与41MI/40MR当前SM6检查已过；[材质证据](../acceptance/2026-11-17-three-game-materials.md)；R17 本游戏5个当前PAK非二维代表已服务实导/无源保留/覆盖、正常RHI重载与全部层面采样；[证据](../acceptance/2026-11-18-three-game-texture-shapes.md) | 39 组、41 个材质槽已独立重载，36 个模型与三份贴花已实拍。04 已按实际过场装配查清，剩余 01、02、03、05、06 五处在同一确认单。特效、动态水面等近似见专项。[材质重载](../acceptance/2026-11-18-material-stmesh-reload.md)、[画面确认](../acceptance/三款游戏待确认.md)。 |
+| B07 | MOTLIST/MOT动画 | 9,987个MOTLIST结构与149,046槽分类已对账，136文件修正复扫完成；独立数值与显式源骨补齐通过，真实角色已实导运行；[动画证据](../acceptance/2026-11-17-three-game-motion.md) | 两份尾部列表已按索引及父链拆开同名骨，正式来源复验通过。真实模型分别接收 51/51 和 50/55 组轨道。 [所属角色与装备](../acceptance/2026-11-18-owner-motion-rigs.md)、[源索引和独立重载](../acceptance/2026-11-18-indexed-motion-branches.md)。 |
+| B08 | MOTBANK动作库 | 动作身份、UVAR/JMAP源数据和外部MOT引用已接；208份独立元数据代表通过；[证据](../acceptance/2026-11-17-three-game-motion.md) | 两份尾部列表已按索引及父链拆开同名骨，正式来源复验通过。真实模型分别接收 51/51 和 50/55 组轨道。 [所属角色与装备](../acceptance/2026-11-18-owner-motion-rigs.md)、[源索引和独立重载](../acceptance/2026-11-18-indexed-motion-branches.md)。 |
 | B09 | 状态图与可控角色 | FSM结构1,539/1,539；23角色用途/23动作已组成可控BP、ABP与混合空间，保存L_PlayerDemo；Snapshot、Movement、Runtime、四状态RHI与新进程Reload已过 | 可见关卡中实测键鼠移动、转向和姿态切换，另测四向持续按键、三档速度和跳跃。[实拍与逐帧记录](../acceptance/2026-11-18-three-game-demo-input.md)。已补演示头部并验证跑动随动，演示使用动态灯光。方向和持械规则采用 UE 近似。 |
 | B10 | CHAIN物理 | 真实PA与后处理ABP已保存；三游戏分别实测基础摆动、锚点/有限性/骨段稳定性，新进程重载均通过；鬼武者源重力为零，使用受控移动测试响应；[证据](../acceptance/2026-11-17-three-game-scene-chain.md) | 保留逐组缺setting、空源链与骨映射诊断；仅基础UE物理近似，不执行原RE求解器 |
 | B11 | SCN场景 | 14,251/14,251原生读取；小/复杂场景已保存且独立进程逐字段重载一致，节点/模型/灯分别9/1/1、3,837/1,899/76；[证据](../acceptance/2026-11-17-three-game-scene-chain.md) | 小/复杂关卡的整体画面、复杂关卡导入峰值和独立嵌套样本均已实测。[六图对照](../acceptance/2026-11-18-six-map-views.md)、[内存与嵌套](../acceptance/2026-11-18-three-game-scene-memory-nested.md)。本轮按 UE 实拍判断整体观感。 |
@@ -105,7 +105,7 @@ B07/B08 和 B13 已补验真实源与目标配对、动作输出重载，以及�
 
 鬼武者两份 DLC 装备已按预制体组件绑定配套骨架，20 个动作完成独立重载及源关键帧采样。[小库与动作对照](../acceptance/2026-11-18-onimusha-dlc-motion-owners.md)。
 
-本轮用户指定以 UE 实拍是否看起来自然作为画面判断依据。36 个模型的双视角实拍和 3 份贴花的开关结果已整理，六处待反馈位置见[实拍复核](../acceptance/2026-11-18-three-game-visual-review.md)。
+本轮用户指定以 UE 实拍是否看起来自然作为画面判断依据。36 个模型的双视角实拍和 3 份贴花的开关结果已整理，原始六处位置见[实拍复核](../acceptance/2026-11-18-three-game-visual-review.md)。其中 04 已查清，最新五处画面和一项工程设置见[用户确认单](../acceptance/三款游戏待确认.md)。
 
 ## 尾部动作骨身份（2026-11-18）
 
