@@ -1,0 +1,2413 @@
+{
+  "models": [
+    {
+      "id": "MHWILDS-stmesh_SM",
+      "key": "MHWILDS_PakVerifiedNulls|MHWILDS|art/model/stagemodel/sm12/sm12_457/sm12_457_00.stmesh||",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm12/sm12_457/sm12_457_00.stmesh.241111606",
+      "sha256": "eb937475c7618cfed190a904dc99439261ca826f11fc87c73822197b9095720e",
+      "asset": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_stmesh_SM/Batch/SM_sm12_457_00",
+      "importPid": 66640,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "rerun": "9EDD69AF43C2CDE7AF6530B3F11A89B6",
+        "override": "475C68D14ADBA8773621B58206096F56"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 1380,
+          "ueMeshDescriptionViaDynamicMesh": 1380,
+          "vertices": 1367,
+          "sections": 2,
+          "triangles": 1380
+        },
+        {
+          "sourceTriangles": 1120,
+          "ueMeshDescriptionViaDynamicMesh": 1120,
+          "vertices": 1127,
+          "sections": 2,
+          "triangles": 1120
+        },
+        {
+          "sourceTriangles": 696,
+          "ueMeshDescriptionViaDynamicMesh": 696,
+          "vertices": 806,
+          "sections": 2,
+          "triangles": 696
+        },
+        {
+          "sourceTriangles": 607,
+          "ueMeshDescriptionViaDynamicMesh": 607,
+          "vertices": 722,
+          "sections": 2,
+          "triangles": 607
+        },
+        {
+          "sourceTriangles": 471,
+          "ueMeshDescriptionViaDynamicMesh": 471,
+          "vertices": 593,
+          "sections": 2,
+          "triangles": 471
+        },
+        {
+          "sourceTriangles": 36,
+          "ueMeshDescriptionViaDynamicMesh": 36,
+          "vertices": 54,
+          "sections": 2,
+          "triangles": 36
+        }
+      ],
+      "materials": [
+        {
+          "slot": "sm12_457_00_Cluster_0000_Mat",
+          "material": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_stmesh_SM/Batch/MI_sm12_457_00_Cluster_0000_Mat.MI_sm12_457_00_Cluster_0000_Mat"
+        },
+        {
+          "slot": "sm12_457_00_Billboard_Mat",
+          "material": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_stmesh_SM/Batch/MI_sm12_457_00_Billboard_Mat.MI_sm12_457_00_Billboard_Mat"
+        }
+      ],
+      "bones": 0,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "SurfaceApproximation": 4,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "554b61010ef74aa04f621c71dbea499da5e98dd4cc642609ac89639730c47c0e",
+        "frames_back": "db8205e8ab4129398628937ba6f5d4fb24171304a68f9c8020f5fd9506aa6244",
+        "geometry_front": "a38da549f6dbf96484796415b0560c4529230266fdcad517802f5ecadcce54e5",
+        "geometry_back": "9199474382161a8bb02be90e7b515b45ddc93d2e03ef705b18b072c3040f2387"
+      }
+    },
+    {
+      "id": "MHWILDS_legacy",
+      "key": "MHWILDS_Local|MHWILDS|re_engine_library/vfx_library/mesh/mesh_creature/moth00/mesh_capcom_creature_moth00_00.mesh||",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/re_engine_library/vfx_library/mesh/mesh_creature/moth00/mesh_capcom_creature_moth00_00.mesh.221108797",
+      "sha256": "9efe442a42d3521209927da7e25d9c5dc10f9b895cb28eca37519be26f2eb143",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_legacy/SM_mesh_capcom_creature_moth00_00",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "AC64BA4D45B262ECCE4B4EA9696B3DB2",
+        "override": "3370B77C42FF524C7F12E0B7573C29CD"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 780,
+          "ueMeshDescriptionViaDynamicMesh": 780,
+          "vertices": 924,
+          "sections": 1,
+          "triangles": 780
+        }
+      ],
+      "materials": [
+        {
+          "slot": "lambert1",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_legacy/MI_lambert1.MI_lambert1"
+        }
+      ],
+      "bones": 0,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "MaterialAssociationRead": 3,
+        "MissingMaterial": 1,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "620aaff2c5cdb0fb3708d6ce8dd29cfcdaa95c6dbf002f8ce1cb1c1e97610c1e",
+        "frames_back": "fd93bec49af9e152b34ae9725d6dfe3d900e7e5425f6ab497b0d1c9600d79595",
+        "geometry_front": "ed6885d18a3f7f002a81aa6b18f62e5bad4d4d6bb041d3624aaf182d4d09c8ee",
+        "geometry_back": "71ed27838b29a1ab9a9b601ee47a29ac884bba809b1ed23a3f95483f6281e405"
+      }
+    },
+    {
+      "id": "MHWILDS_mply",
+      "key": "MHWILDS_Local|MHWILDS|art/model/stagemodel/sm41/sm41_183/sm41_183_00.mesh||",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm41/sm41_183/sm41_183_00.mesh.241111606",
+      "sha256": "a737f090502d506306c406c2597b1aa3f622db75b5cf65270274174459478288",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_mply/SM_sm41_183_00",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "55833FAF44423E59C5E068A42207C41C",
+        "override": "7784D6394E5214E3C4040F9467CC35CC"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 2870,
+          "ueMeshDescriptionViaDynamicMesh": 2870,
+          "vertices": 1843,
+          "sections": 1,
+          "triangles": 2870
+        },
+        {
+          "sourceTriangles": 1434,
+          "ueMeshDescriptionViaDynamicMesh": 1434,
+          "vertices": 1191,
+          "sections": 1,
+          "triangles": 1434
+        },
+        {
+          "sourceTriangles": 717,
+          "ueMeshDescriptionViaDynamicMesh": 717,
+          "vertices": 769,
+          "sections": 1,
+          "triangles": 717
+        },
+        {
+          "sourceTriangles": 358,
+          "ueMeshDescriptionViaDynamicMesh": 358,
+          "vertices": 460,
+          "sections": 1,
+          "triangles": 358
+        },
+        {
+          "sourceTriangles": 22,
+          "ueMeshDescriptionViaDynamicMesh": 22,
+          "vertices": 19,
+          "sections": 1,
+          "triangles": 22
+        }
+      ],
+      "materials": [
+        {
+          "slot": "P_Env_BaseSimple",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_mply/MI_P_Env_BaseSimple.MI_P_Env_BaseSimple"
+        }
+      ],
+      "bones": 0,
+      "normalizedIssues": {
+        "MissingSource": 4,
+        "SharedMaterialFile": 1,
+        "DefaultMaterialSlot": 1,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "c3b27872a6ceacb1a522ff618822d452edb26adc3a332cab921a5d864962f76d",
+        "frames_back": "527594d97392eadf5dddbf7aa0b2cfdb4390ec9e4734bc7b43876cee0f4dec2d",
+        "geometry_front": "f0844e8b74107dcf915c69d79ea2b1fa43e9ed883b0089e021a0ac9bb4bafd78",
+        "geometry_back": "0304b52d9d0fb8d828ec221adca43da184ac0fb39634913367912eae348b0bc7"
+      }
+    },
+    {
+      "id": "MHWILDS_player_candidate",
+      "key": "MHWILDS_Local|MHWILDS|art/model/character/ch00/000/0000/ch00_000_0000.mesh||",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch00/000/0000/ch00_000_0000.mesh.241111606",
+      "sha256": "b59b7a6550451d536c2230ae1be855a9a6b3b1656745c2fcd725888b1c74f48a",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_player_candidate/SK_ch00_000_0000",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "ABD8D9A74029B5C27CD35C9CEC6AC75F",
+        "override": "DF9ACED4431403E76EC9D7876F8DC389"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 35354,
+          "ueMeshDescriptionViaDynamicMesh": 35354,
+          "vertices": 20084,
+          "sections": 8,
+          "ueNativeImportedTriangles": 35354,
+          "sourceMaxInfluences": 8,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 28283,
+          "ueMeshDescriptionViaDynamicMesh": 28283,
+          "vertices": 16336,
+          "sections": 8,
+          "ueNativeImportedTriangles": 28283,
+          "sourceMaxInfluences": 8,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 19798,
+          "ueMeshDescriptionViaDynamicMesh": 19798,
+          "vertices": 11738,
+          "sections": 8,
+          "ueNativeImportedTriangles": 19798,
+          "sourceMaxInfluences": 8,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 100,
+          "ueMeshDescriptionViaDynamicMesh": 100,
+          "vertices": 93,
+          "sections": 2,
+          "ueNativeImportedTriangles": 100,
+          "sourceMaxInfluences": 8,
+          "ueNativeMaxInfluences": 8
+        }
+      ],
+      "materials": [
+        {
+          "slot": "face",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_player_candidate/MI_face.MI_face"
+        },
+        {
+          "slot": "mouth",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_player_candidate/MI_mouth.MI_mouth"
+        },
+        {
+          "slot": "eyelashes",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_player_candidate/MI_eyelashes.MI_eyelashes"
+        },
+        {
+          "slot": "eye_L",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_player_candidate/MI_eye_L.MI_eye_L"
+        },
+        {
+          "slot": "eye_R",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_player_candidate/MI_eye_R.MI_eye_R"
+        },
+        {
+          "slot": "eyelens",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_player_candidate/MI_eyelens.MI_eyelens"
+        },
+        {
+          "slot": "eyeline",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_player_candidate/MI_eyeline.MI_eyeline"
+        },
+        {
+          "slot": "eyeshadow",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_player_candidate/MI_eyeshadow.MI_eyeshadow"
+        }
+      ],
+      "bones": 393,
+      "normalizedIssues": {
+        "SurfaceApproximation": 4,
+        "DefaultOpacity": 1,
+        "SourcePath": 2,
+        "DefaultMaterialSlot": 1,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "50e43a337f18d6ab01f0672d7e53b9238f556a59f1089f701904decaf862abb2",
+        "frames_back": "623135371d3f32f8e631a1a0527ea55608de59fc42333ac957fa47b361755c89",
+        "geometry_front": "4765310cd17c3e0448572cade70cce28a9a845b181cd5f55352ac9afc8ec3dd9",
+        "geometry_back": "2e9a1b0dfd04141170bae34af0b68ae976f52464035b63b4ad8f8e59805e7130"
+      }
+    },
+    {
+      "id": "MHWILDS_skin12",
+      "key": "MHWILDS_Local|MHWILDS|art/model/character/ch00/516/0000/ch00_516_0000.mesh||",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch00/516/0000/ch00_516_0000.mesh.241111606",
+      "sha256": "cf9781cbaa0fc56a335f01c634740e1df0c235ae14366a2ed57733046b748f19",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_skin12/SK_ch00_516_0000",
+      "importPid": 72364,
+      "reloadPid": 75136,
+      "neutralReloadPid": 79072,
+      "tasks": {
+        "import": "C66E3FAF4075D8D72A6004A7E686CAD6",
+        "override": "2EE88944414AEB41A0B8AB8411FAC5F1"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 35452,
+          "ueMeshDescriptionViaDynamicMesh": 35452,
+          "vertices": 20236,
+          "sections": 8,
+          "ueNativeImportedTriangles": 35452,
+          "sourceMaxInfluences": 12,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 28363,
+          "ueMeshDescriptionViaDynamicMesh": 28363,
+          "vertices": 16430,
+          "sections": 8,
+          "ueNativeImportedTriangles": 28363,
+          "sourceMaxInfluences": 12,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 19853,
+          "ueMeshDescriptionViaDynamicMesh": 19853,
+          "vertices": 11769,
+          "sections": 8,
+          "ueNativeImportedTriangles": 19853,
+          "sourceMaxInfluences": 12,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 100,
+          "ueMeshDescriptionViaDynamicMesh": 100,
+          "vertices": 95,
+          "sections": 2,
+          "ueNativeImportedTriangles": 100,
+          "sourceMaxInfluences": 8,
+          "ueNativeMaxInfluences": 8
+        }
+      ],
+      "materials": [
+        {
+          "slot": "face",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_skin12/MI_face.MI_face"
+        },
+        {
+          "slot": "mouth",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_skin12/MI_mouth.MI_mouth"
+        },
+        {
+          "slot": "eyelashes",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_skin12/MI_eyelashes.MI_eyelashes"
+        },
+        {
+          "slot": "eye_L",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_skin12/MI_eye_L.MI_eye_L"
+        },
+        {
+          "slot": "eye_R",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_skin12/MI_eye_R.MI_eye_R"
+        },
+        {
+          "slot": "eyelens",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_skin12/MI_eyelens.MI_eyelens"
+        },
+        {
+          "slot": "eyeshadow",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_skin12/MI_eyeshadow.MI_eyeshadow"
+        },
+        {
+          "slot": "eyeline",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_skin12/MI_eyeline.MI_eyeline"
+        }
+      ],
+      "bones": 371,
+      "normalizedIssues": {
+        "SurfaceApproximation": 4,
+        "DefaultOpacity": 1,
+        "SourcePath": 2,
+        "DefaultMaterialSlot": 1,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "98f65fad5a355718b99e1eebb76cbaf5d13a3da7b2ad3b3b7c1988bed04e38ca",
+        "frames_back": "db78824b27c9c15042256d27e479a814bc7bb9143859546b0ef5c64836020688",
+        "geometry_front": "fe480286ed9974c5a55d18b6736b224d357b7a2eba4f3978d6c88e2e1d1ac3b7",
+        "geometry_back": "0dd2fcb306a8ec5c27a036ee214605fe9b141042829152270ca2472d5f8d2e8b"
+      }
+    },
+    {
+      "id": "MHWILDS_static",
+      "key": "MHWILDS_Local|MHWILDS|art/model/item/it80/19/0000/it8019_0000_0.mesh||",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/19/0000/it8019_0000_0.mesh.241111606",
+      "sha256": "586aa38d0f0168caee368e128db0684b49ecc381c565737c648973fa0c54d48e",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/SM_it8019_0000_0",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "2901B96F461004F7CBC593B6E76CDE7A",
+        "override": "A035F08446A77558CB5B889A41321331"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 165128,
+          "ueMeshDescriptionViaDynamicMesh": 165128,
+          "vertices": 125354,
+          "sections": 4,
+          "triangles": 165128
+        },
+        {
+          "sourceTriangles": 77388,
+          "ueMeshDescriptionViaDynamicMesh": 77388,
+          "vertices": 71324,
+          "sections": 4,
+          "triangles": 77388
+        },
+        {
+          "sourceTriangles": 39951,
+          "ueMeshDescriptionViaDynamicMesh": 39951,
+          "vertices": 44515,
+          "sections": 4,
+          "triangles": 39951
+        },
+        {
+          "sourceTriangles": 1912,
+          "ueMeshDescriptionViaDynamicMesh": 1912,
+          "vertices": 3531,
+          "sections": 4,
+          "triangles": 1912
+        }
+      ],
+      "materials": [
+        {
+          "slot": "dither_p000_Mat_it8019",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/MI_dither_p000_Mat_it8019.MI_dither_p000_Mat_it8019"
+        },
+        {
+          "slot": "it8019_0000_A_00",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/MI_it8019_0000_A_00.MI_it8019_0000_A_00"
+        },
+        {
+          "slot": "dither_p002_Mat_it8019",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/MI_dither_p002_Mat_it8019.MI_dither_p002_Mat_it8019"
+        },
+        {
+          "slot": "it8019_0003_A_00",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_static/MI_it8019_0003_A_00.MI_it8019_0003_A_00"
+        }
+      ],
+      "bones": 0,
+      "normalizedIssues": {
+        "MissingSource": 9,
+        "SharedMaterialFile": 1,
+        "DefaultMaterialSlot": 4,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "2de2e149a71230b9be57d08754e8f9f1baca18c75f7209bc24001259c64744cb",
+        "frames_back": "b746f2b69d3f1fb34ea01087db3c3f007d2ae7cd69122518f06fc3110725bda4",
+        "geometry_front": "369310461d0eea744510678b36f370203500b8bb31fbbe5d81f75eb648fd3cdd",
+        "geometry_back": "dfaf654c3c14959c50bf5317c1affa2a02f975152e85ca5ea47feb12cbb5459d"
+      }
+    },
+    {
+      "id": "MHWILDS_wide_rigid",
+      "key": "MHWILDS_Local|MHWILDS|art/model/item/it82/01/0000/it8201_0000_1.mesh||",
+      "source": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it82/01/0000/it8201_0000_1.mesh.241111606",
+      "sha256": "5a5d171cbfe622f8e285cc54d940a7732f0bd623302ca17cab6648025455ac20",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/SK_it8201_0000_1",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "3302CEA3411C389C8823668AC85FA6E6",
+        "override": "0CA86E4142AEFA84ECB73B936644DCE9"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 104893,
+          "ueMeshDescriptionViaDynamicMesh": 104893,
+          "vertices": 179769,
+          "sections": 8,
+          "ueNativeImportedTriangles": 104893,
+          "sourceMaxInfluences": 1,
+          "ueNativeMaxInfluences": 1
+        }
+      ],
+      "materials": [
+        {
+          "slot": "dither_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_dither_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX.MI_dither_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX"
+        },
+        {
+          "slot": "dither_it8201_0000_A_00_Mat__P_Detail_Triplanar",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_dither_it8201_0000_A_00_Mat__P_Detail_Triplanar.MI_dither_it8201_0000_A_00_Mat__P_Detail_Triplanar"
+        },
+        {
+          "slot": "dither_it8201_0000_A_02_Mat__P_Detail_Triplanar",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_dither_it8201_0000_A_02_Mat__P_Detail_Triplanar.MI_dither_it8201_0000_A_02_Mat__P_Detail_Triplanar"
+        },
+        {
+          "slot": "dither_it8201_0000_A_01_Mat__P_Detail_Triplanar",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_dither_it8201_0000_A_01_Mat__P_Detail_Triplanar.MI_dither_it8201_0000_A_01_Mat__P_Detail_Triplanar"
+        },
+        {
+          "slot": "it8201_0000_A_00_Mat__P_Detail_Triplanar",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_it8201_0000_A_00_Mat__P_Detail_Triplanar.MI_it8201_0000_A_00_Mat__P_Detail_Triplanar"
+        },
+        {
+          "slot": "it8201_0000_A_03_Mat__P_Env_BaseATOS_FX",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX.MI_it8201_0000_A_03_Mat__P_Env_BaseATOS_FX"
+        },
+        {
+          "slot": "it8201_0000_A_02_Mat__P_Detail_Triplanar",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_it8201_0000_A_02_Mat__P_Detail_Triplanar.MI_it8201_0000_A_02_Mat__P_Detail_Triplanar"
+        },
+        {
+          "slot": "it8201_0000_A_01_Mat__P_Detail_Triplanar",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/MHWILDS_wide_rigid/MI_it8201_0000_A_01_Mat__P_Detail_Triplanar.MI_it8201_0000_A_01_Mat__P_Detail_Triplanar"
+        }
+      ],
+      "bones": 1551,
+      "normalizedIssues": {
+        "MissingSource": 17,
+        "SharedMaterialFile": 1,
+        "SurfaceApproximation": 8,
+        "DefaultMaterialSlot": 8,
+        "DefaultOpacity": 4,
+        "SourcePath": 10,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "c74f082cdaf5e0b35a6ecc43541fc85570d230d920e7775806ac0f5e109e19f1",
+        "frames_back": "52fbaae2d8e4fe368c397ba786aaf93baf724648d7ca5acf3e99ba22dcf0c92d",
+        "geometry_front": "d82d706eee71d8be82ccd713ba2572087c886fa86c1eea62cbfafe4da4713002",
+        "geometry_back": "d913d3b30a13e22c4dfa129a5e1d106e1256b78ded8357ea0df810cc7d27fd4d"
+      }
+    },
+    {
+      "id": "ONIMUSHA-stmesh_SM",
+      "key": "ONIMUSHA|ONIMUSHA|art/model/stagemodel/sm11/sm11_0080/sm11_0080_01.stmesh||",
+      "source": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0080/sm11_0080_01.stmesh.260209350",
+      "sha256": "baca1ea0a1296107cf17db218509b046b478ae8872d98f11ed23557f40c41ed8",
+      "asset": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_stmesh_SM/Batch/SM_sm11_0080_01",
+      "importPid": 62180,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "rerun": "6475E6B04DCFF7978340CF8953F6FC04",
+        "override": "F9FE9EF54A8CEFF45756B998C1D45AA0"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 2521,
+          "ueMeshDescriptionViaDynamicMesh": 2521,
+          "vertices": 2948,
+          "sections": 1,
+          "triangles": 2521
+        },
+        {
+          "sourceTriangles": 1988,
+          "ueMeshDescriptionViaDynamicMesh": 1988,
+          "vertices": 2330,
+          "sections": 1,
+          "triangles": 1988
+        },
+        {
+          "sourceTriangles": 677,
+          "ueMeshDescriptionViaDynamicMesh": 677,
+          "vertices": 929,
+          "sections": 1,
+          "triangles": 677
+        },
+        {
+          "sourceTriangles": 427,
+          "ueMeshDescriptionViaDynamicMesh": 427,
+          "vertices": 587,
+          "sections": 1,
+          "triangles": 427
+        },
+        {
+          "sourceTriangles": 80,
+          "ueMeshDescriptionViaDynamicMesh": 80,
+          "vertices": 142,
+          "sections": 1,
+          "triangles": 80
+        }
+      ],
+      "materials": [
+        {
+          "slot": "sm11_0080_01_Atlas_0000_Mat",
+          "material": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_stmesh_SM/Batch/MI_sm11_0080_01_Atlas_0000_Mat.MI_sm11_0080_01_Atlas_0000_Mat"
+        }
+      ],
+      "bones": 0,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "AmbiguousMaterial": 1,
+        "MissingMaterial": 1,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "7682925153a83f1ed9a11af7d067b816d3c271d92529ce3ce895bcfe0c4d8326",
+        "frames_back": "75815c863494c1a1976728e53fc0fe62a14b938e3f965b1fd22ee4844c026ac6",
+        "geometry_front": "3829d40f804779498d99a4bff8573bc755b6dd4c6baf9c6100b75e2b98990237",
+        "geometry_back": "5e5da145c36d54e62c204f23fd1442423185100e28a5d6c95c10349fec00015c"
+      }
+    },
+    {
+      "id": "ONIMUSHA_mply",
+      "key": "ONIMUSHA|ONIMUSHA|art/model/stagemodel/sm25/sm25_0120/sm25_0120_02.mesh||",
+      "source": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm25/sm25_0120/sm25_0120_02.mesh.260209350",
+      "sha256": "7c2101b47f8001cd785e979888b5468791232961e0e0c051599ee89ddbb530c7",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_mply/SM_sm25_0120_02",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "E768ED774660C4535CA3E28B8EE61ACA",
+        "override": "68C6C4A74E3B62545612FD81487ABB78"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 3666,
+          "ueMeshDescriptionViaDynamicMesh": 3666,
+          "vertices": 2671,
+          "sections": 1,
+          "triangles": 3666
+        },
+        {
+          "sourceTriangles": 1829,
+          "ueMeshDescriptionViaDynamicMesh": 1829,
+          "vertices": 1479,
+          "sections": 1,
+          "triangles": 1829
+        },
+        {
+          "sourceTriangles": 916,
+          "ueMeshDescriptionViaDynamicMesh": 916,
+          "vertices": 859,
+          "sections": 1,
+          "triangles": 916
+        }
+      ],
+      "materials": [
+        {
+          "slot": "sm25_0120_00_A_00_Mat__P_Env_GB_Detail2Layer",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_mply/MI_sm25_0120_00_A_00_Mat__P_Env_GB_Detail2Layer.MI_sm25_0120_00_A_00_Mat__P_Env_GB_Detail2Layer"
+        }
+      ],
+      "bones": 0,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "AmbiguousMaterial": 1,
+        "MissingMaterial": 1,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "df46ec142df866a8020078a4457bbdd744e6fda0114c46910b7e817999970559",
+        "frames_back": "943d986af116ae21b2dd3994ef5768f76c36d38db942d7eb96b4519e993228ce",
+        "geometry_front": "41c2ae5e02e725aac4097cbce58db5baf84217335e6019f67d4648161ada6a80",
+        "geometry_back": "c12a1305c4d595b345cd4988029169a241a100acfe6a34d7d2f8f94058bbd4f3"
+      }
+    },
+    {
+      "id": "ONIMUSHA_player_candidate",
+      "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch001_00/00/ch001_00_00.mesh||",
+      "source": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/00/ch001_00_00.mesh.260209350",
+      "sha256": "3d7b7166be377bc58414f1436d00ff7b66cb70a7c0234a0d6b7978df301bda3b",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/SK_ch001_00_00",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "74795C3F4D0A10A3C32907A5275FD392",
+        "override": "486599BB450CAC9C04D2AE9CE50B8CE5"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 63145,
+          "ueMeshDescriptionViaDynamicMesh": 63145,
+          "vertices": 45484,
+          "sections": 14,
+          "ueNativeImportedTriangles": 63145,
+          "sourceMaxInfluences": 6,
+          "ueNativeMaxInfluences": 6
+        },
+        {
+          "sourceTriangles": 31572,
+          "ueMeshDescriptionViaDynamicMesh": 31572,
+          "vertices": 25106,
+          "sections": 14,
+          "ueNativeImportedTriangles": 31572,
+          "sourceMaxInfluences": 6,
+          "ueNativeMaxInfluences": 6
+        },
+        {
+          "sourceTriangles": 15785,
+          "ueMeshDescriptionViaDynamicMesh": 15785,
+          "vertices": 15123,
+          "sections": 14,
+          "ueNativeImportedTriangles": 15785,
+          "sourceMaxInfluences": 6,
+          "ueNativeMaxInfluences": 6
+        },
+        {
+          "sourceTriangles": 7891,
+          "ueMeshDescriptionViaDynamicMesh": 7891,
+          "vertices": 9351,
+          "sections": 13,
+          "ueNativeImportedTriangles": 7891,
+          "sourceMaxInfluences": 6,
+          "ueNativeMaxInfluences": 6
+        },
+        {
+          "sourceTriangles": 3943,
+          "ueMeshDescriptionViaDynamicMesh": 3943,
+          "vertices": 5573,
+          "sections": 13,
+          "ueNativeImportedTriangles": 3943,
+          "sourceMaxInfluences": 6,
+          "ueNativeMaxInfluences": 6
+        },
+        {
+          "sourceTriangles": 1969,
+          "ueMeshDescriptionViaDynamicMesh": 1969,
+          "vertices": 3181,
+          "sections": 13,
+          "ueNativeImportedTriangles": 1969,
+          "sourceMaxInfluences": 6,
+          "ueNativeMaxInfluences": 6
+        }
+      ],
+      "materials": [
+        {
+          "slot": "ch001_00_00_Cloth_Top_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_Cloth_Top_Mat.MI_ch001_00_00_Cloth_Top_Mat"
+        },
+        {
+          "slot": "ch001_00_00_Parts_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_Parts_Mat.MI_ch001_00_00_Parts_Mat"
+        },
+        {
+          "slot": "ch001_00_00_thread_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_thread_Mat.MI_ch001_00_00_thread_Mat"
+        },
+        {
+          "slot": "ch001_00_00_Cloth_Top_ALP_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_Cloth_Top_ALP_Mat.MI_ch001_00_00_Cloth_Top_ALP_Mat"
+        },
+        {
+          "slot": "ch001_00_00_Body_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_Body_Mat.MI_ch001_00_00_Body_Mat"
+        },
+        {
+          "slot": "ch001_00_00_Parts_ALP_02_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_Parts_ALP_02_Mat.MI_ch001_00_00_Parts_ALP_02_Mat"
+        },
+        {
+          "slot": "ch001_00_00_Cloth_Top_Twoside_ALP_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_Cloth_Top_Twoside_ALP_Mat.MI_ch001_00_00_Cloth_Top_Twoside_ALP_Mat"
+        },
+        {
+          "slot": "ch001_00_00_Hand_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_Hand_Mat.MI_ch001_00_00_Hand_Mat"
+        },
+        {
+          "slot": "ch001_00_00_Cloth_R_Hakama_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_Cloth_R_Hakama_Mat.MI_ch001_00_00_Cloth_R_Hakama_Mat"
+        },
+        {
+          "slot": "ch001_00_00_Cloth_L_Hakama_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_Cloth_L_Hakama_Mat.MI_ch001_00_00_Cloth_L_Hakama_Mat"
+        },
+        {
+          "slot": "ch001_00_00_Cloth_Bottom_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_Cloth_Bottom_Mat.MI_ch001_00_00_Cloth_Bottom_Mat"
+        },
+        {
+          "slot": "ch001_00_00_Parts_ALP_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_Parts_ALP_Mat.MI_ch001_00_00_Parts_ALP_Mat"
+        },
+        {
+          "slot": "ch001_00_00_waraji_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_waraji_Mat.MI_ch001_00_00_waraji_Mat"
+        },
+        {
+          "slot": "ch001_00_00_tabi_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_player_candidate/MI_ch001_00_00_tabi_Mat.MI_ch001_00_00_tabi_Mat"
+        }
+      ],
+      "bones": 317,
+      "normalizedIssues": {
+        "ModelPartsContextChecked": 1,
+        "ModelPartsInvalid": 1,
+        "SurfaceApproximation": 4,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "f4085d6bfa78aaa140057ef6418d9e956264751bdc2351b81a616a416451f7d9",
+        "frames_back": "2909497ade63a12ffb404023c04ad13aec6123e14a186071333ebaa2550dcdf1",
+        "geometry_front": "3b26483995888817973c2b3f868247d95e21193cb6ed5ce894dc5553f926f100",
+        "geometry_back": "ba15c872fe133f855541c0d8536470e9d4befd1ef4ded238d8ae030291db0239"
+      }
+    },
+    {
+      "id": "ONIMUSHA_skin12",
+      "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch001_00/10/ch001_00_10.mesh||",
+      "source": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_00/10/ch001_00_10.mesh.260209350",
+      "sha256": "344a22efc0bdca2f104f2fde5f49cca62ac87e1ad1dd282f6063a9e4aeec32c5",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_skin12/SK_ch001_00_10",
+      "importPid": 72364,
+      "reloadPid": 75136,
+      "neutralReloadPid": 79072,
+      "tasks": {
+        "import": "0219ED3643B194EBAB5072A70306298F",
+        "override": "F85FA7A24C8782622052AB836C8F924E"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 40348,
+          "ueMeshDescriptionViaDynamicMesh": 40348,
+          "vertices": 29780,
+          "sections": 10,
+          "ueNativeImportedTriangles": 40348,
+          "sourceMaxInfluences": 12,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 20173,
+          "ueMeshDescriptionViaDynamicMesh": 20173,
+          "vertices": 14320,
+          "sections": 10,
+          "ueNativeImportedTriangles": 20173,
+          "sourceMaxInfluences": 12,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 10085,
+          "ueMeshDescriptionViaDynamicMesh": 10085,
+          "vertices": 8781,
+          "sections": 10,
+          "ueNativeImportedTriangles": 10085,
+          "sourceMaxInfluences": 12,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 5042,
+          "ueMeshDescriptionViaDynamicMesh": 5042,
+          "vertices": 5182,
+          "sections": 9,
+          "ueNativeImportedTriangles": 5042,
+          "sourceMaxInfluences": 12,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 2521,
+          "ueMeshDescriptionViaDynamicMesh": 2521,
+          "vertices": 2911,
+          "sections": 8,
+          "ueNativeImportedTriangles": 2521,
+          "sourceMaxInfluences": 12,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 885,
+          "ueMeshDescriptionViaDynamicMesh": 885,
+          "vertices": 785,
+          "sections": 6,
+          "ueNativeImportedTriangles": 885,
+          "sourceMaxInfluences": 12,
+          "ueNativeMaxInfluences": 8
+        }
+      ],
+      "materials": [
+        {
+          "slot": "human_eyelash_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_skin12/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+        },
+        {
+          "slot": "ch001_00_10_teeth_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_skin12/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat"
+        },
+        {
+          "slot": "human_eyeball_01_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_skin12/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat"
+        },
+        {
+          "slot": "human_cornea_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_skin12/MI_human_cornea_Mat.MI_human_cornea_Mat"
+        },
+        {
+          "slot": "human_eye_shadow_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_skin12/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat"
+        },
+        {
+          "slot": "human_tear_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_skin12/MI_human_tear_Mat.MI_human_tear_Mat"
+        },
+        {
+          "slot": "human_eyebrow_00_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_skin12/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat"
+        },
+        {
+          "slot": "ch001_00_10_beard_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_skin12/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat"
+        },
+        {
+          "slot": "ch001_00_10_skin_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_skin12/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat"
+        },
+        {
+          "slot": "human_eyelash_Mat__REPart_250",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_skin12/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+        }
+      ],
+      "bones": 423,
+      "normalizedIssues": {
+        "ModelPartsContextChecked": 1,
+        "SurfaceApproximation": 5,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "705ef8edf9fc959e512e703acff758497239040484712335112f14154e301ce9",
+        "frames_back": "b3a82f686183b562efdb54af795ad19b6c84f56a82196f38e5e5301bbd7fa4bc",
+        "geometry_front": "fd21e5c844af568458a69b800860964fa01edeeff579da9f8547fef20b0aea29",
+        "geometry_back": "a4e5570d40f606e7656ee29ee14a4c885f11b532d2df9b4793eeaf5806787e66"
+      }
+    },
+    {
+      "id": "ONIMUSHA_static",
+      "key": "ONIMUSHA|ONIMUSHA|art/stage/st100/st100_000/st100_000_110_river01.mesh||",
+      "source": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/stage/st100/st100_000/st100_000_110_river01.mesh.260209350",
+      "sha256": "3800c06995bf781f48a6eb1c8f8e2e932c486b5b5d433b92d5640809cf02dd0a",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_static/SM_st100_000_110_river01",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "802B937B4B622063D5AA98BADB3A6974",
+        "override": "F3D0EDBF4B4B2E562AF61FA3962D97E6"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 3388,
+          "ueMeshDescriptionViaDynamicMesh": 3388,
+          "vertices": 2016,
+          "sections": 1,
+          "triangles": 3388
+        }
+      ],
+      "materials": [
+        {
+          "slot": "WaterSurface_Mat",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/ONIMUSHA_static/MI_WaterSurface_Mat.MI_WaterSurface_Mat"
+        }
+      ],
+      "bones": 0,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "SurfaceApproximation": 2,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "3c61a39b2bd27a2ff9ce0515d10aadad528853248cfb25d25f117ae24c549e25",
+        "frames_back": "4895664fc2f4fbb8b0bcab7bbd1ceede2a7606663caf8e668ac4e1c330cf481d",
+        "geometry_front": "233896962bb36ba0ec594d3df77c0caf1ea12e49eca1067b0e768fac12ed7907",
+        "geometry_back": "48e952086091867a276ed77a61cf3cffe1d51437416c40a477634e610f24f05c"
+      }
+    },
+    {
+      "id": "PRAGMATA-stmesh_SM",
+      "key": "PRAGMATA|PRAGMATA|environment/sm/sm1x/sm16/sm16_010/sm16_010_00.stmesh||",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm16/sm16_010/sm16_010_00.stmesh.251008524",
+      "sha256": "17723889e895ad6e88ab2f96c53bf7ddf54a8c71eca304b45c051fe9487a5080",
+      "asset": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_stmesh_SM/Batch/SM_sm16_010_00",
+      "importPid": 67156,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "rerun": "ABF7CBC94627EFD337CD33B1D4FCDB0B",
+        "override": "D517ACC74145BD356C415780F1F98753"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 107,
+          "ueMeshDescriptionViaDynamicMesh": 107,
+          "vertices": 147,
+          "sections": 1,
+          "triangles": 107
+        },
+        {
+          "sourceTriangles": 11,
+          "ueMeshDescriptionViaDynamicMesh": 11,
+          "vertices": 21,
+          "sections": 1,
+          "triangles": 11
+        }
+      ],
+      "materials": [
+        {
+          "slot": "tx_013_Mat",
+          "material": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_stmesh_SM/Batch/MI_tx_013_Mat.MI_tx_013_Mat"
+        }
+      ],
+      "bones": 0,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "SurfaceApproximation": 2,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "820296dde7b0595445f12c0423f3b9fb69120a01aefb2ad8784f9c7bd9f6a8a4",
+        "frames_back": "21607fb64fd812eaffb7b61918727b49ce8ed96731570b6678204d16ca117e3e",
+        "geometry_front": "c462c02fee006a044eebfe65bec0baa5c1071f2cb5ea4b7a89b4901018c5a0b0",
+        "geometry_back": "abe783e9c0fda4dd1b868665a9be3cc050703b8ba32a977ee35f2cc7b147c08a"
+      }
+    },
+    {
+      "id": "PRAGMATA_bone_mply_sm31_217_00",
+      "key": "PRAGMATA|PRAGMATA|environment/sm/sm3x/sm31/sm31_217/sm31_217_00.mesh||",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm3x/sm31/sm31_217/sm31_217_00.mesh.251121828",
+      "sha256": "c6264e0a1b33b79389e78c98a936883053ebac7b2ba554458549c1ccfe1c29e3",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/SK_sm31_217_00",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "CBFEB68547BFD5DC83CB7C81E64E5902",
+        "override": "A554E36A434559501E294CA43F419F9B"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 377546,
+          "ueMeshDescriptionViaDynamicMesh": 377546,
+          "vertices": 304678,
+          "sections": 44,
+          "ueNativeImportedTriangles": 377326,
+          "sourceMaxInfluences": 3,
+          "ueNativeMaxInfluences": 3,
+          "positionTriangleMultisetComparison": {
+            "source": 377546,
+            "native": 377326,
+            "added": 0,
+            "missing": 220,
+            "missingWithTwoCoincidentCorners": 220
+          }
+        },
+        {
+          "sourceTriangles": 113035,
+          "ueMeshDescriptionViaDynamicMesh": 113010,
+          "vertices": 111432,
+          "sections": 44,
+          "ueNativeImportedTriangles": 113035,
+          "sourceMaxInfluences": 3,
+          "ueNativeMaxInfluences": 3
+        },
+        {
+          "sourceTriangles": 63138,
+          "ueMeshDescriptionViaDynamicMesh": 63138,
+          "vertices": 68462,
+          "sections": 43,
+          "ueNativeImportedTriangles": 63138,
+          "sourceMaxInfluences": 3,
+          "ueNativeMaxInfluences": 3
+        }
+      ],
+      "materials": [
+        {
+          "slot": "sm30_092_K_Mat__Env_1Layer_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm30_092_K_Mat__Env_1Layer_Dirt.MI_sm30_092_K_Mat__Env_1Layer_Dirt"
+        },
+        {
+          "slot": "sm30_092_W_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm30_092_W_Mat__Env_Default.MI_sm30_092_W_Mat__Env_Default"
+        },
+        {
+          "slot": "sm28_014_A_Mat__Env_Decal",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm28_014_A_Mat__Env_Decal.MI_sm28_014_A_Mat__Env_Decal"
+        },
+        {
+          "slot": "sm28_018_B_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm28_018_B_Mat__Env_Default.MI_sm28_018_B_Mat__Env_Default"
+        },
+        {
+          "slot": "sm30_092_V_Mat__Env_2Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm30_092_V_Mat__Env_2Layer_Common_Dirt.MI_sm30_092_V_Mat__Env_2Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm28_010_A_Mat__Env_Decal",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm28_010_A_Mat__Env_Decal.MI_sm28_010_A_Mat__Env_Decal"
+        },
+        {
+          "slot": "sm28_017_A_Mat__Env_AlphaTest",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm28_017_A_Mat__Env_AlphaTest.MI_sm28_017_A_Mat__Env_AlphaTest"
+        },
+        {
+          "slot": "sm30_092_X_Mat__Env_AlphaTest",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm30_092_X_Mat__Env_AlphaTest.MI_sm30_092_X_Mat__Env_AlphaTest"
+        },
+        {
+          "slot": "sm23_034_F_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_034_F_Mat__Env_Default.MI_sm23_034_F_Mat__Env_Default"
+        },
+        {
+          "slot": "sm31_217_D_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm31_217_D_Mat__Env_Default.MI_sm31_217_D_Mat__Env_Default"
+        },
+        {
+          "slot": "sm39_020_C_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm39_020_C_Mat__Env_Default.MI_sm39_020_C_Mat__Env_Default"
+        },
+        {
+          "slot": "sm39_020_E_Mat__Env_AlphaTest",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm39_020_E_Mat__Env_AlphaTest.MI_sm39_020_E_Mat__Env_AlphaTest"
+        },
+        {
+          "slot": "sm28_018_C_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm28_018_C_Mat__Env_Default.MI_sm28_018_C_Mat__Env_Default"
+        },
+        {
+          "slot": "sm39_020_D_Mat__Env_AlphaTest",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm39_020_D_Mat__Env_AlphaTest.MI_sm39_020_D_Mat__Env_AlphaTest"
+        },
+        {
+          "slot": "sm39_020_A_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm39_020_A_Mat__Env_Default.MI_sm39_020_A_Mat__Env_Default"
+        },
+        {
+          "slot": "sm39_020_B_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm39_020_B_Mat__Env_Default.MI_sm39_020_B_Mat__Env_Default"
+        },
+        {
+          "slot": "sm39_020_F_Mat__Env_2Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm39_020_F_Mat__Env_2Layer_Common_Dirt.MI_sm39_020_F_Mat__Env_2Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm39_020_G_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm39_020_G_Mat__Env_1Layer_Common_Dirt.MI_sm39_020_G_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm31_217_A_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm31_217_A_Mat__Env_Default.MI_sm31_217_A_Mat__Env_Default"
+        },
+        {
+          "slot": "sm28_010_B_Mat__Env_Decal",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm28_010_B_Mat__Env_Decal.MI_sm28_010_B_Mat__Env_Decal"
+        },
+        {
+          "slot": "sm34_019_A_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm34_019_A_Mat__Env_Default.MI_sm34_019_A_Mat__Env_Default"
+        },
+        {
+          "slot": "sm31_217_B_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm31_217_B_Mat__Env_Default.MI_sm31_217_B_Mat__Env_Default"
+        },
+        {
+          "slot": "entranceholo_Mat__Env_DigitalDecal",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_entranceholo_Mat__Env_DigitalDecal.MI_entranceholo_Mat__Env_DigitalDecal"
+        },
+        {
+          "slot": "sm23_017_H_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_017_H_Mat__Env_1Layer_Common_Dirt.MI_sm23_017_H_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm23_017_I_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_017_I_Mat__Env_1Layer_Common_Dirt.MI_sm23_017_I_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm23_017_E_Mat__Env_2Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_017_E_Mat__Env_2Layer_Common_Dirt.MI_sm23_017_E_Mat__Env_2Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm23_017_B_Mat__Env_Emissive",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_017_B_Mat__Env_Emissive.MI_sm23_017_B_Mat__Env_Emissive"
+        },
+        {
+          "slot": "sm23_017_F_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_017_F_Mat__Env_Default.MI_sm23_017_F_Mat__Env_Default"
+        },
+        {
+          "slot": "sm23_017_L_Mat__Env_2Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_017_L_Mat__Env_2Layer_Common_Dirt.MI_sm23_017_L_Mat__Env_2Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm23_017_K_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_017_K_Mat__Env_1Layer_Common_Dirt.MI_sm23_017_K_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm23_017_B_Mat__Env_2Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_017_B_Mat__Env_2Layer_Common_Dirt.MI_sm23_017_B_Mat__Env_2Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm23_017_J_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_017_J_Mat__Env_Default.MI_sm23_017_J_Mat__Env_Default"
+        },
+        {
+          "slot": "sm23_017_A_Mat__Env_2Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_017_A_Mat__Env_2Layer_Common_Dirt.MI_sm23_017_A_Mat__Env_2Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm23_017_G_Mat__Env_AlphaTest",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_017_G_Mat__Env_AlphaTest.MI_sm23_017_G_Mat__Env_AlphaTest"
+        },
+        {
+          "slot": "sm23_017_M_Mat__Env_AlphaTest",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_017_M_Mat__Env_AlphaTest.MI_sm23_017_M_Mat__Env_AlphaTest"
+        },
+        {
+          "slot": "sm30_007_C_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm30_007_C_Mat__Env_Default.MI_sm30_007_C_Mat__Env_Default"
+        },
+        {
+          "slot": "sm30_007_A_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm30_007_A_Mat__Env_Default.MI_sm30_007_A_Mat__Env_Default"
+        },
+        {
+          "slot": "sm31_217_C_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm31_217_C_Mat__Env_Default.MI_sm31_217_C_Mat__Env_Default"
+        },
+        {
+          "slot": "sm31_217_C_Mat__Env_Decal",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm31_217_C_Mat__Env_Decal.MI_sm31_217_C_Mat__Env_Decal"
+        },
+        {
+          "slot": "sm23_034_A_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_034_A_Mat__Env_Default.MI_sm23_034_A_Mat__Env_Default"
+        },
+        {
+          "slot": "sm23_034_B_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_034_B_Mat__Env_Default.MI_sm23_034_B_Mat__Env_Default"
+        },
+        {
+          "slot": "sm23_034_C_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_034_C_Mat__Env_Default.MI_sm23_034_C_Mat__Env_Default"
+        },
+        {
+          "slot": "sm23_034_D_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm23_034_D_Mat__Env_Default.MI_sm23_034_D_Mat__Env_Default"
+        },
+        {
+          "slot": "sm30_097_A_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm31_217_00/MI_sm30_097_A_Mat__Env_Default.MI_sm30_097_A_Mat__Env_Default"
+        }
+      ],
+      "bones": 3,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "SurfaceApproximation": 11,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "f1e4d62375826eb2341482f97d8dcc582466428aaf2f8c20103903997fb96c35",
+        "frames_back": "9f03c2b6016ab7cadc7c71f9cf0bf3ffc4c72ae3f5fec24270f1d65fa2105a36",
+        "geometry_front": "c3138baede45792b8f0fe58189f68585d25d54a47a4d4bda97b8ff93f3e3d21f",
+        "geometry_back": "d5b53e08a6c627cae9ebc1f24f2155c33c3e97c8636f288e95315c139ec74a40"
+      }
+    },
+    {
+      "id": "PRAGMATA_bone_mply_sm43_047_01",
+      "key": "PRAGMATA|PRAGMATA|environment/sm/sm4x/sm43/sm43_047/sm43_047_01.mesh||",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm4x/sm43/sm43_047/sm43_047_01.mesh.251121828",
+      "sha256": "77c3d173af002dfa542b6877c1a2ee6eac812ebd81439979e9fe2b8e1d18bd23",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm43_047_01/SK_sm43_047_01",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "EB2A4FE145F4E1EAB12AD4ABC6BEA698",
+        "override": "66EBB40D4630213CFB05EAB816E34A8D"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 3294,
+          "ueMeshDescriptionViaDynamicMesh": 3294,
+          "vertices": 2747,
+          "sections": 2,
+          "ueNativeImportedTriangles": 3294,
+          "sourceMaxInfluences": 2,
+          "ueNativeMaxInfluences": 2
+        },
+        {
+          "sourceTriangles": 1976,
+          "ueMeshDescriptionViaDynamicMesh": 1976,
+          "vertices": 2177,
+          "sections": 2,
+          "ueNativeImportedTriangles": 1976,
+          "sourceMaxInfluences": 2,
+          "ueNativeMaxInfluences": 2
+        },
+        {
+          "sourceTriangles": 986,
+          "ueMeshDescriptionViaDynamicMesh": 986,
+          "vertices": 1261,
+          "sections": 2,
+          "ueNativeImportedTriangles": 986,
+          "sourceMaxInfluences": 2,
+          "ueNativeMaxInfluences": 2
+        },
+        {
+          "sourceTriangles": 395,
+          "ueMeshDescriptionViaDynamicMesh": 395,
+          "vertices": 580,
+          "sections": 2,
+          "ueNativeImportedTriangles": 395,
+          "sourceMaxInfluences": 2,
+          "ueNativeMaxInfluences": 2
+        }
+      ],
+      "materials": [
+        {
+          "slot": "sm43_047_A_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm43_047_01/MI_sm43_047_A_Mat__Env_Default.MI_sm43_047_A_Mat__Env_Default"
+        },
+        {
+          "slot": "sm43_047_A_Mat__Env_Emissive",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm43_047_01/MI_sm43_047_A_Mat__Env_Emissive.MI_sm43_047_A_Mat__Env_Emissive"
+        }
+      ],
+      "bones": 3,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "bd037638cba9f9ab72fbbb90bbf0c5b3e73d55ca1923bdb55566725fb4cf9674",
+        "frames_back": "34bb8b04f300d538ba3388bea48d0584a60631c45c7171b745ff3573f5762e61",
+        "geometry_front": "233591239f896b5c4e2507819329b03b87e96900505c023dd8ba37cad5772dc2",
+        "geometry_back": "53636d1ba881b7f146645efe40c5f972b98eb2ca85cae5ba0573a503540770d5"
+      }
+    },
+    {
+      "id": "PRAGMATA_bone_mply_sm61_001_00",
+      "key": "PRAGMATA|PRAGMATA|environment/sm/sm6x/sm61/sm61_001/sm61_001_00.mesh||",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm6x/sm61/sm61_001/sm61_001_00.mesh.251121828",
+      "sha256": "5fb5100ebcab79c911739fa4d16c51b8f8061e6f80c8fdff462cb0a7246e29db",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm61_001_00/SM_sm61_001_00",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "729F94844AAA2626CF791D89803573B6",
+        "override": "5A62549D4330098C5DB84FA8B6B937A0"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 80064,
+          "ueMeshDescriptionViaDynamicMesh": 80064,
+          "vertices": 72743,
+          "sections": 9,
+          "triangles": 80063,
+          "sourceRepeatedPositionTriangles": 1
+        },
+        {
+          "sourceTriangles": 39932,
+          "ueMeshDescriptionViaDynamicMesh": 39932,
+          "vertices": 39720,
+          "sections": 9,
+          "triangles": 39932
+        },
+        {
+          "sourceTriangles": 18362,
+          "ueMeshDescriptionViaDynamicMesh": 18362,
+          "vertices": 21988,
+          "sections": 9,
+          "triangles": 18362
+        }
+      ],
+      "materials": [
+        {
+          "slot": "sm61_001_G_Mat__Env_2Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm61_001_00/MI_sm61_001_G_Mat__Env_2Layer_Common_Dirt.MI_sm61_001_G_Mat__Env_2Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm09_029_E_Mat__Env_2Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm61_001_00/MI_sm09_029_E_Mat__Env_2Layer_Common_Dirt.MI_sm09_029_E_Mat__Env_2Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm09_029_F_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm61_001_00/MI_sm09_029_F_Mat__Env_1Layer_Common_Dirt.MI_sm09_029_F_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm61_001_I",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm61_001_00/MI_sm61_001_I.MI_sm61_001_I"
+        },
+        {
+          "slot": "sm09_029_D_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm61_001_00/MI_sm09_029_D_Mat__Env_1Layer_Common_Dirt.MI_sm09_029_D_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm61_001_H__Env_Glass",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm61_001_00/MI_sm61_001_H__Env_Glass.MI_sm61_001_H__Env_Glass"
+        },
+        {
+          "slot": "sm09_029_B_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm61_001_00/MI_sm09_029_B_Mat__Env_Default.MI_sm09_029_B_Mat__Env_Default"
+        },
+        {
+          "slot": "sm09_029_A_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm61_001_00/MI_sm09_029_A_Mat__Env_1Layer_Common_Dirt.MI_sm09_029_A_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm09_029_C_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm61_001_00/MI_sm09_029_C_Mat__Env_1Layer_Common_Dirt.MI_sm09_029_C_Mat__Env_1Layer_Common_Dirt"
+        }
+      ],
+      "bones": 0,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "SurfaceApproximation": 6,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "6495489a053c09a0ebaa49b5e00e51eccb2fe1615fc76c08c30f3ea72266fcbb",
+        "frames_back": "092c76a06bbec404f450c0d534b1e5762f527e0fbc850e5d0a901328100fd20b",
+        "geometry_front": "414a68820d12e33355095f98e2693aa69092f80869f54cee0cf7393a495fe9f6",
+        "geometry_back": "9f104c96ee09a62fc98406295772a006145c335845e4c3d1bb01cc76e3f7c386"
+      }
+    },
+    {
+      "id": "PRAGMATA_bone_mply_sm61_039_00",
+      "key": "PRAGMATA|PRAGMATA|environment/sm/sm6x/sm61/sm61_039/sm61_039_00.mesh||",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm6x/sm61/sm61_039/sm61_039_00.mesh.251121828",
+      "sha256": "17e3b526939940df5143feeeb8961eec925169edba298137638cf2af18ee415d",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm61_039_00/SK_sm61_039_00",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "C16A03D6415A56505034AEA692242FD7",
+        "override": "DBBFA30B43B31E1241DD8FA3D3099790"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 4796,
+          "ueMeshDescriptionViaDynamicMesh": 4796,
+          "vertices": 4939,
+          "sections": 1,
+          "ueNativeImportedTriangles": 4796,
+          "sourceMaxInfluences": 1,
+          "ueNativeMaxInfluences": 1
+        },
+        {
+          "sourceTriangles": 2876,
+          "ueMeshDescriptionViaDynamicMesh": 2876,
+          "vertices": 3592,
+          "sections": 1,
+          "ueNativeImportedTriangles": 2876,
+          "sourceMaxInfluences": 1,
+          "ueNativeMaxInfluences": 1
+        },
+        {
+          "sourceTriangles": 1437,
+          "ueMeshDescriptionViaDynamicMesh": 1437,
+          "vertices": 2193,
+          "sections": 1,
+          "ueNativeImportedTriangles": 1437,
+          "sourceMaxInfluences": 1,
+          "ueNativeMaxInfluences": 1
+        },
+        {
+          "sourceTriangles": 572,
+          "ueMeshDescriptionViaDynamicMesh": 572,
+          "vertices": 1028,
+          "sections": 1,
+          "ueNativeImportedTriangles": 572,
+          "sourceMaxInfluences": 1,
+          "ueNativeMaxInfluences": 1
+        }
+      ],
+      "materials": [
+        {
+          "slot": "sm61_039_B_Mat__EnvDefault",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm61_039_00/MI_sm61_039_B_Mat__EnvDefault.MI_sm61_039_B_Mat__EnvDefault"
+        }
+      ],
+      "bones": 3,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "13a1dc98e566c9e1a83fc7310b3d3c5c64f0bd0debcc892062a0127ea76ae05f",
+        "frames_back": "303094fd7249f30b149053bc6b27009a327425dbdd834f20a9d1968adbb1712e",
+        "geometry_front": "1a8d2d87f2eba03949a706bb7629d8863698718a8942ee950c189b184238008f",
+        "geometry_back": "4f53134abc93328b55deb6d471f96075fc1f7cdeda470f5046379ea4ce45da1b"
+      }
+    },
+    {
+      "id": "PRAGMATA_bone_mply_sm75_011_00",
+      "key": "PRAGMATA|PRAGMATA|environment/sm/sm7x/sm75/sm75_011/sm75_011_00.mesh||",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm7x/sm75/sm75_011/sm75_011_00.mesh.251121828",
+      "sha256": "f2895e32b594720a6eccd3cb1b63c91613200439f52be1d4129b6b9782caf700",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/SM_sm75_011_00",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "9FC8E72941706E85685A378A66E7DF48",
+        "override": "D16F96444AA03275C04BB7A5B04A74BE"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 89464,
+          "ueMeshDescriptionViaDynamicMesh": 89464,
+          "vertices": 97520,
+          "sections": 33,
+          "triangles": 89460,
+          "sourceRepeatedPositionTriangles": 4
+        },
+        {
+          "sourceTriangles": 67019,
+          "ueMeshDescriptionViaDynamicMesh": 67019,
+          "vertices": 81220,
+          "sections": 33,
+          "triangles": 67017,
+          "sourceRepeatedPositionTriangles": 2
+        },
+        {
+          "sourceTriangles": 49692,
+          "ueMeshDescriptionViaDynamicMesh": 49692,
+          "vertices": 65270,
+          "sections": 33,
+          "triangles": 49690,
+          "sourceRepeatedPositionTriangles": 2
+        },
+        {
+          "sourceTriangles": 34204,
+          "ueMeshDescriptionViaDynamicMesh": 34204,
+          "vertices": 48883,
+          "sections": 33,
+          "triangles": 34202,
+          "sourceRepeatedPositionTriangles": 2
+        },
+        {
+          "sourceTriangles": 19362,
+          "ueMeshDescriptionViaDynamicMesh": 19362,
+          "vertices": 29089,
+          "sections": 33,
+          "triangles": 19362
+        },
+        {
+          "sourceTriangles": 9819,
+          "ueMeshDescriptionViaDynamicMesh": 9819,
+          "vertices": 15370,
+          "sections": 33,
+          "triangles": 9819
+        }
+      ],
+      "materials": [
+        {
+          "slot": "sm28_018_B_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm28_018_B_Mat__Env_Default.MI_sm28_018_B_Mat__Env_Default"
+        },
+        {
+          "slot": "sm75_011_A_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm75_011_A_Mat__Env_Default.MI_sm75_011_A_Mat__Env_Default"
+        },
+        {
+          "slot": "sm75_011_C_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm75_011_C_Mat__Env_1Layer_Common_Dirt.MI_sm75_011_C_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm75_011_B_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm75_011_B_Mat__Env_Default.MI_sm75_011_B_Mat__Env_Default"
+        },
+        {
+          "slot": "sm75_011_D_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm75_011_D_Mat__Env_1Layer_Common_Dirt.MI_sm75_011_D_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm28_024_A_Mat__Env_AlphaTest",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm28_024_A_Mat__Env_AlphaTest.MI_sm28_024_A_Mat__Env_AlphaTest"
+        },
+        {
+          "slot": "sm28_014_A_Mat__Env_Decal",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm28_014_A_Mat__Env_Decal.MI_sm28_014_A_Mat__Env_Decal"
+        },
+        {
+          "slot": "sm28_017_A_Mat__Env_AlphaTest",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm28_017_A_Mat__Env_AlphaTest.MI_sm28_017_A_Mat__Env_AlphaTest"
+        },
+        {
+          "slot": "sm23_025_C_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm23_025_C_Mat__Env_1Layer_Common_Dirt.MI_sm23_025_C_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm23_025_D_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm23_025_D_Mat__Env_1Layer_Common_Dirt.MI_sm23_025_D_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm23_025_E_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm23_025_E_Mat__Env_1Layer_Common_Dirt.MI_sm23_025_E_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm23_025_G_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm23_025_G_Mat__Env_Default.MI_sm23_025_G_Mat__Env_Default"
+        },
+        {
+          "slot": "sm23_025_H_Mat__Env_AlphaTest",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm23_025_H_Mat__Env_AlphaTest.MI_sm23_025_H_Mat__Env_AlphaTest"
+        },
+        {
+          "slot": "sm23_025_I_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm23_025_I_Mat__Env_Default.MI_sm23_025_I_Mat__Env_Default"
+        },
+        {
+          "slot": "sm23_025_J_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm23_025_J_Mat__Env_Default.MI_sm23_025_J_Mat__Env_Default"
+        },
+        {
+          "slot": "sm23_025_K_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm23_025_K_Mat__Env_1Layer_Common_Dirt.MI_sm23_025_K_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm23_025_L_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm23_025_L_Mat__Env_1Layer_Common_Dirt.MI_sm23_025_L_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm23_025_M_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm23_025_M_Mat__Env_Default.MI_sm23_025_M_Mat__Env_Default"
+        },
+        {
+          "slot": "sm23_025_N_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm23_025_N_Mat__Env_1Layer_Common_Dirt.MI_sm23_025_N_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm28_018_C_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm28_018_C_Mat__Env_Default.MI_sm28_018_C_Mat__Env_Default"
+        },
+        {
+          "slot": "sm28_016_A_Mat__Env_Decal",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm28_016_A_Mat__Env_Decal.MI_sm28_016_A_Mat__Env_Decal"
+        },
+        {
+          "slot": "sm28_018_A_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm28_018_A_Mat__Env_Default.MI_sm28_018_A_Mat__Env_Default"
+        },
+        {
+          "slot": "sm28_010_A_Mat__Env_Decal",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm28_010_A_Mat__Env_Decal.MI_sm28_010_A_Mat__Env_Decal"
+        },
+        {
+          "slot": "sm75_011_E_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm75_011_E_Mat__Env_1Layer_Common_Dirt.MI_sm75_011_E_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm28_015_A_Mat__Env_AlphaTest",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm28_015_A_Mat__Env_AlphaTest.MI_sm28_015_A_Mat__Env_AlphaTest"
+        },
+        {
+          "slot": "sm75_011_I_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm75_011_I_Mat__Env_1Layer_Common_Dirt.MI_sm75_011_I_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm28_022_A_Mat__Env_Decal",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm28_022_A_Mat__Env_Decal.MI_sm28_022_A_Mat__Env_Decal"
+        },
+        {
+          "slot": "sm28_022_B_Mat__Env_Decal",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm28_022_B_Mat__Env_Decal.MI_sm28_022_B_Mat__Env_Decal"
+        },
+        {
+          "slot": "sm75_011_C02_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm75_011_C02_Mat__Env_1Layer_Common_Dirt.MI_sm75_011_C02_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm75_011_F_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm75_011_F_Mat__Env_1Layer_Common_Dirt.MI_sm75_011_F_Mat__Env_1Layer_Common_Dirt"
+        },
+        {
+          "slot": "sm75_011_G_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm75_011_G_Mat__Env_Default.MI_sm75_011_G_Mat__Env_Default"
+        },
+        {
+          "slot": "sm75_011_G_Mat__Env_Emissive",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm75_011_G_Mat__Env_Emissive.MI_sm75_011_G_Mat__Env_Emissive"
+        },
+        {
+          "slot": "sm75_011_H_Mat__Env_1Layer_Common_Dirt",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_bone_mply_sm75_011_00/MI_sm75_011_H_Mat__Env_1Layer_Common_Dirt.MI_sm75_011_H_Mat__Env_1Layer_Common_Dirt"
+        }
+      ],
+      "bones": 0,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "SurfaceApproximation": 13,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "f4101ca5e13607f9a79d65758504917de7ae371fa98ad3b241a5571a53987833",
+        "frames_back": "72a7ec0e8f34c7acf8032bd1d687ec5971031e7da13a733559dafbb50aa3e0d9",
+        "geometry_front": "2cad21c3aa25f79abc6b9de945aa58da55d67ec843714a0ec3d436dab2dd7fda",
+        "geometry_back": "ea11be189ca0e6ccf57e2461581f6ee07ff9b35d91a6122199bb28502ecaeaf0"
+      }
+    },
+    {
+      "id": "PRAGMATA_mply",
+      "key": "PRAGMATA|PRAGMATA|environment/sm/sm1x/sm11/sm11_023/sm11_023_11.mesh||",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm11/sm11_023/sm11_023_11.mesh.251121828",
+      "sha256": "2e3faf12826309a2516bfe77dc60ebd7aa32f09b1078b77feecdc41cf41a6596",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_mply/SM_sm11_023_11",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "32084DB940E1DCF10F8D35A5C5F1A6D2",
+        "override": "306CBBF5444CDF103490E996AF80E6CB"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 2954,
+          "ueMeshDescriptionViaDynamicMesh": 2954,
+          "vertices": 1844,
+          "sections": 1,
+          "triangles": 2954
+        },
+        {
+          "sourceTriangles": 1772,
+          "ueMeshDescriptionViaDynamicMesh": 1772,
+          "vertices": 1211,
+          "sections": 1,
+          "triangles": 1772
+        },
+        {
+          "sourceTriangles": 886,
+          "ueMeshDescriptionViaDynamicMesh": 886,
+          "vertices": 694,
+          "sections": 1,
+          "triangles": 886
+        },
+        {
+          "sourceTriangles": 294,
+          "ueMeshDescriptionViaDynamicMesh": 294,
+          "vertices": 308,
+          "sections": 1,
+          "triangles": 294
+        }
+      ],
+      "materials": [
+        {
+          "slot": "sm11_023_A_Mat__Env_Default",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_mply/MI_sm11_023_A_Mat__Env_Default.MI_sm11_023_A_Mat__Env_Default"
+        }
+      ],
+      "bones": 0,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "DefaultMaterialSlot": 1,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "99c4b5a8fe07da043c9b28c407e6b8fb4ce60c6379105ce0898426fe65e84c7d",
+        "frames_back": "a9ea2519f3b168dc3d7dec6b4530c29950b53aca70d55f0070e5a809c2139e40",
+        "geometry_front": "730a83f699a6cab1453c8c04c3dfca26d00a4cd77a93391cac25d42802b29f7f",
+        "geometry_back": "5d068e6e90308a284a8fdfe5e0fbaa3d74b7b478ecb8b51576fdc3612e5570ca"
+      }
+    },
+    {
+      "id": "PRAGMATA_occlusion",
+      "key": "PRAGMATA|PRAGMATA|environment/st/st12/st12_105/st12_105_occ.mesh||",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/st/st12/st12_105/st12_105_occ.mesh.251121828",
+      "sha256": "513e8d3c9ee098195bdf9d93536862b9c966150b948fe073daffdd80c3ecf365",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_occlusion/SM_st12_105_occ",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "3FF06F914AD4E81D5767DC97AB07900C",
+        "override": "46F732CE42DC46461D2381915ABBB7E3"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 12,
+          "ueMeshDescriptionViaDynamicMesh": 12,
+          "vertices": 20,
+          "sections": 1,
+          "triangles": 12
+        }
+      ],
+      "materials": [
+        {
+          "slot": "Occlusion",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_occlusion/MI_Occlusion.MI_Occlusion"
+        }
+      ],
+      "bones": 0,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "MissingMaterial": 1,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "dfc3d15231a094e160f8e024fcecb77d6b908deff716cbe81f9a2d069ba4987e",
+        "frames_back": "922067e1d5ec94fff78b44867445a5f95782d1b0ab452118eeccd599a44a6013",
+        "geometry_front": "72367de5d97794c2210144cff2d32e9acf16cc9bba1ac89ea17a9f79d49ece80",
+        "geometry_back": "6ee53fe246aebd4aa38fbff67e2ca268abc4c8d723e7712d8e7a6cb4219e32bd"
+      }
+    },
+    {
+      "id": "PRAGMATA_player_candidate",
+      "key": "PRAGMATA|PRAGMATA|character/ch/ch00/ch0000/00/ch0000_00_playergame.mesh||",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/00/ch0000_00_playergame.mesh.251121828",
+      "sha256": "50321fa792c5396ccfdd6d1dae65a7e6277dd699ef6e836822b1bb55374f5bff",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/SK_ch0000_00_playergame",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "B80A15784DBBF13D817EF4809533F3C0",
+        "override": "202094E54B9CF6AC24FAE7BA07594DCD"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 353516,
+          "ueMeshDescriptionViaDynamicMesh": 353516,
+          "vertices": 255338,
+          "sections": 14,
+          "ueNativeImportedTriangles": 353516,
+          "sourceMaxInfluences": 8,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 202001,
+          "ueMeshDescriptionViaDynamicMesh": 202001,
+          "vertices": 165017,
+          "sections": 14,
+          "ueNativeImportedTriangles": 202001,
+          "sourceMaxInfluences": 8,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 103613,
+          "ueMeshDescriptionViaDynamicMesh": 103613,
+          "vertices": 101638,
+          "sections": 14,
+          "ueNativeImportedTriangles": 103613,
+          "sourceMaxInfluences": 8,
+          "ueNativeMaxInfluences": 8
+        },
+        {
+          "sourceTriangles": 48577,
+          "ueMeshDescriptionViaDynamicMesh": 48577,
+          "vertices": 57915,
+          "sections": 13,
+          "ueNativeImportedTriangles": 48577,
+          "sourceMaxInfluences": 8,
+          "ueNativeMaxInfluences": 8
+        }
+      ],
+      "materials": [
+        {
+          "slot": "ch0000_00_NThruster",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_ch0000_00_NThruster.MI_ch0000_00_NThruster"
+        },
+        {
+          "slot": "ch0000_00_Fabric",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_ch0000_00_Fabric.MI_ch0000_00_Fabric"
+        },
+        {
+          "slot": "ch0000_00_NMechParts",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_ch0000_00_NMechParts.MI_ch0000_00_NMechParts"
+        },
+        {
+          "slot": "ch0000_00_NMechParts_Emissive",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_ch0000_00_NMechParts_Emissive.MI_ch0000_00_NMechParts_Emissive"
+        },
+        {
+          "slot": "ch0000_00_NRegArmor",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_ch0000_00_NRegArmor.MI_ch0000_00_NRegArmor"
+        },
+        {
+          "slot": "ch0000_00_NMechParts_Toe_Emissive",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_ch0000_00_NMechParts_Toe_Emissive.MI_ch0000_00_NMechParts_Toe_Emissive"
+        },
+        {
+          "slot": "ch0000_00_Hand",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_ch0000_00_Hand.MI_ch0000_00_Hand"
+        },
+        {
+          "slot": "ch0000_00_HeadGimic",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_ch0000_00_HeadGimic.MI_ch0000_00_HeadGimic"
+        },
+        {
+          "slot": "wp7200_00_Body",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_wp7200_00_Body.MI_wp7200_00_Body"
+        },
+        {
+          "slot": "ch0000_00_NBackPack",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_ch0000_00_NBackPack.MI_ch0000_00_NBackPack"
+        },
+        {
+          "slot": "ch0000_00_NRobotArm",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_ch0000_00_NRobotArm.MI_ch0000_00_NRobotArm"
+        },
+        {
+          "slot": "ch0000_00_Head",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_ch0000_00_Head.MI_ch0000_00_Head"
+        },
+        {
+          "slot": "ch0000_00_DetailDecal",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_ch0000_00_DetailDecal.MI_ch0000_00_DetailDecal"
+        },
+        {
+          "slot": "wp9104_Body",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_player_candidate/MI_wp9104_Body.MI_wp9104_Body"
+        }
+      ],
+      "bones": 229,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "230798165de7583dbf9fe4f26096cfee15ea6734e0a19deedf07dcc19f7e3e59",
+        "frames_back": "ae96ac24c907e151452c475215e883a1a5a6b59d35d2eaacf20d9b0f42d4ccd5",
+        "geometry_front": "4743e0c169d8b63cfa088863189b15bff1656a82d4083f97e2dc7a21050c2621",
+        "geometry_back": "ad639b663f97b17ac54d0ffbbf4914b249bf15f1eee0770bbf22084bdba53341"
+      }
+    },
+    {
+      "id": "PRAGMATA_skin12",
+      "key": "PRAGMATA|PRAGMATA|character/ch/ch01/ch0163/40/ch0163_40.mesh||",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch01/ch0163/40/ch0163_40.mesh.251121828",
+      "sha256": "64eac779986c208ced9ed691cbe5b900b5950acd57df48d28e61b2624f6ff8d0",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_skin12/SK_ch0163_40",
+      "importPid": 72364,
+      "reloadPid": 75136,
+      "neutralReloadPid": 79072,
+      "tasks": {
+        "import": "4C8675CF46A741E6776E8AA536398F77",
+        "override": "341C3CF544B44E2A84FD09A3DB243EAA"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 17876,
+          "ueMeshDescriptionViaDynamicMesh": 17876,
+          "vertices": 12328,
+          "sections": 7,
+          "ueNativeImportedTriangles": 17876,
+          "sourceMaxInfluences": 12,
+          "ueNativeMaxInfluences": 8
+        }
+      ],
+      "materials": [
+        {
+          "slot": "ch0100_40_NeoJacket1",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_skin12/MI_ch0100_40_NeoJacket1.MI_ch0100_40_NeoJacket1"
+        },
+        {
+          "slot": "ch0100_40_R_Arm_NeoJacket2",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_skin12/MI_ch0100_40_R_Arm_NeoJacket2.MI_ch0100_40_R_Arm_NeoJacket2"
+        },
+        {
+          "slot": "ch0100_40_NeoJacket2",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_skin12/MI_ch0100_40_NeoJacket2.MI_ch0100_40_NeoJacket2"
+        },
+        {
+          "slot": "ch0100_45_DF",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_skin12/MI_ch0100_45_DF.MI_ch0100_45_DF"
+        },
+        {
+          "slot": "ch0100_40_R_Arm_NeoJacket2_00",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_skin12/MI_ch0100_40_R_Arm_NeoJacket2_00.MI_ch0100_40_R_Arm_NeoJacket2_00"
+        },
+        {
+          "slot": "ch0100_40_R_Arm_NeoJacket2_01",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_skin12/MI_ch0100_40_R_Arm_NeoJacket2_01.MI_ch0100_40_R_Arm_NeoJacket2_01"
+        },
+        {
+          "slot": "ch0100_40_R_Arm_NeoJacket2_02",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_skin12/MI_ch0100_40_R_Arm_NeoJacket2_02.MI_ch0100_40_R_Arm_NeoJacket2_02"
+        }
+      ],
+      "bones": 191,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "DefaultOpacity": 1,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "50d55822eff248bda11b89c2c5a3ec5ceb6339d1304f4a61b260f607178e12a8",
+        "frames_back": "5e883ff55a40817a1fb0db5b8b054e17fee2e20b29dc0fe571b1fecd5d69d23a",
+        "geometry_front": "5f67afd58ded4e923a75c22d42f9f492613ab7bdfda0f779150722c7a4a9ce5a",
+        "geometry_back": "75da63e7b52eb0f5f58aaca5562feb937e85de7919357c2465209174b702d3a3"
+      }
+    },
+    {
+      "id": "PRAGMATA_static",
+      "key": "PRAGMATA|PRAGMATA|environment/sm/sm1x/sm12/sm12_020/sm12_020_00.mesh||",
+      "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm12/sm12_020/sm12_020_00.mesh.251121828",
+      "sha256": "d3a0cbad215a7de9e226f358319866237e653331bc7f0c6344dac2b671922f11",
+      "asset": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_static/SM_sm12_020_00",
+      "importPid": 58864,
+      "reloadPid": 55224,
+      "neutralReloadPid": 56152,
+      "tasks": {
+        "import": "CA291D074B4A8DF7A181E5824702A476",
+        "override": "89050DBE46610D61204363901D59C726"
+      },
+      "lods": [
+        {
+          "sourceTriangles": 2442,
+          "ueMeshDescriptionViaDynamicMesh": 2442,
+          "vertices": 1391,
+          "sections": 1,
+          "triangles": 2442
+        },
+        {
+          "sourceTriangles": 1199,
+          "ueMeshDescriptionViaDynamicMesh": 1199,
+          "vertices": 715,
+          "sections": 1,
+          "triangles": 1199
+        },
+        {
+          "sourceTriangles": 600,
+          "ueMeshDescriptionViaDynamicMesh": 600,
+          "vertices": 379,
+          "sections": 1,
+          "triangles": 600
+        },
+        {
+          "sourceTriangles": 293,
+          "ueMeshDescriptionViaDynamicMesh": 293,
+          "vertices": 205,
+          "sections": 1,
+          "triangles": 293
+        }
+      ],
+      "materials": [
+        {
+          "slot": "sm12_020_A",
+          "material": "/Game/RE2UEAcceptance/ModelCoverage20261118/PRAGMATA_static/MI_sm12_020_A.MI_sm12_020_A"
+        }
+      ],
+      "bones": 0,
+      "normalizedIssues": {
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "ApproximateMaterial": 1
+      },
+      "imagesSHA256": {
+        "frames_front": "194f1623a7fbd425cc3b224b905384e362df000847477cc42f038cab3bae3bfd",
+        "frames_back": "cd1d67b50dbe41f6f17c9e2bf5fbb6013065d2aac35d0c2a3a2631c8b06bb4b1",
+        "geometry_front": "5ca156bef1ba408707eb6ebcedbd36ea015e688b9db22f8a642f3cd109ceea2a",
+        "geometry_back": "dc4d13b51e4322b2fe203532657f79d9a31d8b567077671aae21f34387a09bd3"
+      }
+    }
+  ],
+  "skinWeightsBeforeBuild": {
+    "pid": 79924,
+    "settings": 0,
+    "models": {
+      "MHWILDS_skin12": [
+        {
+          "lod": 0,
+          "sourceMax": 12,
+          "savedMeshDescriptionMax": 12,
+          "scannedThrough": 7535
+        },
+        {
+          "lod": 1,
+          "sourceMax": 12,
+          "savedMeshDescriptionMax": 12,
+          "scannedThrough": 2225
+        },
+        {
+          "lod": 2,
+          "sourceMax": 12,
+          "savedMeshDescriptionMax": 12,
+          "scannedThrough": 505
+        },
+        {
+          "lod": 3,
+          "sourceMax": 8,
+          "savedMeshDescriptionMax": 8,
+          "scannedThrough": 5
+        }
+      ],
+      "ONIMUSHA_skin12": [
+        {
+          "lod": 0,
+          "sourceMax": 12,
+          "savedMeshDescriptionMax": 12,
+          "scannedThrough": 14968
+        },
+        {
+          "lod": 1,
+          "sourceMax": 12,
+          "savedMeshDescriptionMax": 12,
+          "scannedThrough": 6398
+        },
+        {
+          "lod": 2,
+          "sourceMax": 12,
+          "savedMeshDescriptionMax": 12,
+          "scannedThrough": 4955
+        },
+        {
+          "lod": 3,
+          "sourceMax": 12,
+          "savedMeshDescriptionMax": 12,
+          "scannedThrough": 3169
+        },
+        {
+          "lod": 4,
+          "sourceMax": 12,
+          "savedMeshDescriptionMax": 12,
+          "scannedThrough": 1683
+        },
+        {
+          "lod": 5,
+          "sourceMax": 12,
+          "savedMeshDescriptionMax": 12,
+          "scannedThrough": 91
+        }
+      ],
+      "PRAGMATA_skin12": [
+        {
+          "lod": 0,
+          "sourceMax": 12,
+          "savedMeshDescriptionMax": 12,
+          "scannedThrough": 0
+        }
+      ]
+    }
+  },
+  "isolatedRendererSettings": {
+    "unlimited": 1,
+    "threshold": 8
+  },
+  "alternateNativeSkinMeshes": {
+    "MHWILDS_skin12": [
+      {
+        "name": "SK_ch00_516_0000_LOD0",
+        "triangles": 35452,
+        "maxInfluences": 12
+      },
+      {
+        "name": "SK_ch00_516_0000_LOD1",
+        "triangles": 28363,
+        "maxInfluences": 12
+      },
+      {
+        "name": "SK_ch00_516_0000_LOD2",
+        "triangles": 19853,
+        "maxInfluences": 12
+      },
+      {
+        "name": "SK_ch00_516_0000_LOD3",
+        "triangles": 100,
+        "maxInfluences": 8
+      }
+    ],
+    "ONIMUSHA_skin12": [
+      {
+        "name": "SK_ch001_00_10_LOD0",
+        "triangles": 40348,
+        "maxInfluences": 12
+      },
+      {
+        "name": "SK_ch001_00_10_LOD1",
+        "triangles": 20173,
+        "maxInfluences": 12
+      },
+      {
+        "name": "SK_ch001_00_10_LOD2",
+        "triangles": 10085,
+        "maxInfluences": 12
+      },
+      {
+        "name": "SK_ch001_00_10_LOD3",
+        "triangles": 5042,
+        "maxInfluences": 12
+      },
+      {
+        "name": "SK_ch001_00_10_LOD4",
+        "triangles": 2521,
+        "maxInfluences": 12
+      },
+      {
+        "name": "SK_ch001_00_10_LOD5",
+        "triangles": 885,
+        "maxInfluences": 12
+      }
+    ],
+    "PRAGMATA_skin12": [
+      {
+        "name": "SK_ch0163_40",
+        "triangles": 17876,
+        "maxInfluences": 12
+      }
+    ]
+  },
+  "alternateRHI": {
+    "MHWILDS_skin12": {
+      "asset": "/Game/RE2UEAcceptance/ModelCoverageUnlimited20261118/MHWILDS_skin12/SK_ch00_516_0000",
+      "importPid": 68280,
+      "reloadPid": 82732,
+      "lodCount": 4
+    },
+    "ONIMUSHA_skin12": {
+      "asset": "/Game/RE2UEAcceptance/ModelCoverageUnlimited20261118/ONIMUSHA_skin12/SK_ch001_00_10",
+      "importPid": 68280,
+      "reloadPid": 82732,
+      "lodCount": 6
+    },
+    "PRAGMATA_skin12": {
+      "asset": "/Game/RE2UEAcceptance/ModelCoverageUnlimited20261118/PRAGMATA_skin12/SK_ch0163_40",
+      "importPid": 68280,
+      "reloadPid": 82732,
+      "lodCount": 1
+    }
+  },
+  "rawRoot": "F:\\Reverse\\model-coverage-20261118",
+  "staticDifferencesByLOD": {
+    "PRAGMATA_bone_mply_sm61_001_00": {
+      "0": {
+        "source": 80064,
+        "native": 80063,
+        "added": 0,
+        "missing": 1,
+        "missingWithTwoCoincidentCorners": 1
+      }
+    },
+    "PRAGMATA_bone_mply_sm75_011_00": {
+      "0": {
+        "source": 89464,
+        "native": 89460,
+        "added": 0,
+        "missing": 4,
+        "missingWithTwoCoincidentCorners": 4
+      },
+      "1": {
+        "source": 67019,
+        "native": 67017,
+        "added": 0,
+        "missing": 2,
+        "missingWithTwoCoincidentCorners": 2
+      },
+      "2": {
+        "source": 49692,
+        "native": 49690,
+        "added": 0,
+        "missing": 2,
+        "missingWithTwoCoincidentCorners": 2
+      },
+      "3": {
+        "source": 34204,
+        "native": 34202,
+        "added": 0,
+        "missing": 2,
+        "missingWithTwoCoincidentCorners": 2
+      }
+    }
+  },
+  "crossReloadWithoutImport": {
+    "open8enabled": {
+      "renderer": {
+        "unlimited": 1
+      },
+      "fbxNativeLODs": {
+        "MHWILDS_skin12": [
+          {
+            "name": "SK_ch00_516_0000_LOD0",
+            "triangles": 35452,
+            "maxInfluences": 12
+          },
+          {
+            "name": "SK_ch00_516_0000_LOD1",
+            "triangles": 28363,
+            "maxInfluences": 12
+          },
+          {
+            "name": "SK_ch00_516_0000_LOD2",
+            "triangles": 19853,
+            "maxInfluences": 12
+          },
+          {
+            "name": "SK_ch00_516_0000_LOD3",
+            "triangles": 100,
+            "maxInfluences": 8
+          }
+        ],
+        "ONIMUSHA_skin12": [
+          {
+            "name": "SK_ch001_00_10_LOD0",
+            "triangles": 40348,
+            "maxInfluences": 12
+          },
+          {
+            "name": "SK_ch001_00_10_LOD1",
+            "triangles": 20173,
+            "maxInfluences": 12
+          },
+          {
+            "name": "SK_ch001_00_10_LOD2",
+            "triangles": 10085,
+            "maxInfluences": 12
+          },
+          {
+            "name": "SK_ch001_00_10_LOD3",
+            "triangles": 5042,
+            "maxInfluences": 12
+          },
+          {
+            "name": "SK_ch001_00_10_LOD4",
+            "triangles": 2521,
+            "maxInfluences": 12
+          },
+          {
+            "name": "SK_ch001_00_10_LOD5",
+            "triangles": 885,
+            "maxInfluences": 12
+          }
+        ],
+        "PRAGMATA_skin12": [
+          {
+            "name": "SK_ch0163_40",
+            "triangles": 17876,
+            "maxInfluences": 12
+          }
+        ]
+      }
+    },
+    "open12default": {
+      "renderer": {
+        "unlimited": 0
+      },
+      "fbxNativeLODs": {
+        "MHWILDS_skin12": [
+          {
+            "name": "SK_ch00_516_0000_LOD0",
+            "triangles": 35452,
+            "maxInfluences": 8
+          },
+          {
+            "name": "SK_ch00_516_0000_LOD1",
+            "triangles": 28363,
+            "maxInfluences": 8
+          },
+          {
+            "name": "SK_ch00_516_0000_LOD2",
+            "triangles": 19853,
+            "maxInfluences": 8
+          },
+          {
+            "name": "SK_ch00_516_0000_LOD3",
+            "triangles": 100,
+            "maxInfluences": 8
+          }
+        ],
+        "ONIMUSHA_skin12": [
+          {
+            "name": "SK_ch001_00_10_LOD0",
+            "triangles": 40348,
+            "maxInfluences": 8
+          },
+          {
+            "name": "SK_ch001_00_10_LOD1",
+            "triangles": 20173,
+            "maxInfluences": 8
+          },
+          {
+            "name": "SK_ch001_00_10_LOD2",
+            "triangles": 10085,
+            "maxInfluences": 8
+          },
+          {
+            "name": "SK_ch001_00_10_LOD3",
+            "triangles": 5042,
+            "maxInfluences": 8
+          },
+          {
+            "name": "SK_ch001_00_10_LOD4",
+            "triangles": 2521,
+            "maxInfluences": 8
+          },
+          {
+            "name": "SK_ch001_00_10_LOD5",
+            "triangles": 885,
+            "maxInfluences": 8
+          }
+        ],
+        "PRAGMATA_skin12": [
+          {
+            "name": "SK_ch0163_40",
+            "triangles": 17876,
+            "maxInfluences": 8
+          }
+        ]
+      }
+    }
+  }
+}
