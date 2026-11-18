@@ -1,0 +1,630 @@
+{
+  "process": {
+    "pid": 61352,
+    "count": 72
+  },
+  "size": [
+    900,
+    900
+  ],
+  "instances": 142,
+  "routes": 87,
+  "models": [
+    {
+      "game": "MHW",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial00/Mesh/SK_it8014_0000_1.SK_it8014_0000_1",
+      "slots": [
+        "dither_p000_Mat__P_Env_BaseSimple"
+      ],
+      "views": [
+        {
+          "file": "00-0.png",
+          "sha256": "0daf21f85bd6419b27ea90a6cf2642cef1d81c51f2c7dcdb1fae9daa386d522a"
+        },
+        {
+          "file": "00-1.png",
+          "sha256": "7faa27920eb43e74aa77b32075961a342068e908f03ba75944d1bd95a64249e5"
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial01/Mesh/SK_it5610_0000_2.SK_it5610_0000_2",
+      "slots": [
+        "it5610_0000_M1"
+      ],
+      "views": [
+        {
+          "file": "01-0.png",
+          "sha256": "a8d7368d22b324031e60c23a3402d6e74f75fe790e6a938475a5b1e01427c200"
+        },
+        {
+          "file": "01-1.png",
+          "sha256": "ca1c316ce34d620ebd09bdb57bae46ce165506bb15b67a148bf1c71487ef631e"
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial02/Mesh/SK_ch02_002_2001.SK_ch02_002_2001",
+      "slots": [
+        "skin"
+      ],
+      "views": [
+        {
+          "file": "02-0.png",
+          "sha256": "b1119a5159acc695434d7672c26cba2df6b0dd827ab29e2ae76d9402a097b1c5"
+        },
+        {
+          "file": "02-1.png",
+          "sha256": "8f1eb20979edd1bfa0f50fb5604cce6520b0e3f6d8fee53826a00795982feb81"
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial03/Mesh/SK_ch01_523_0000.SK_ch01_523_0000",
+      "slots": [
+        "hair"
+      ],
+      "views": [
+        {
+          "file": "03-0.png",
+          "sha256": "3627ae67e9d32aeca9ad6a43698ec4a9826d41810dae680828127a08b679bbed"
+        },
+        {
+          "file": "03-1.png",
+          "sha256": "d7dcb4687941d7fd3cc6050d7a4003813d9ca640e0bc0a3b7b7b06b7d5446f65"
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial04/Mesh/SK_ch00_000_0000.SK_ch00_000_0000",
+      "slots": [
+        "eye_L"
+      ],
+      "views": [
+        {
+          "file": "04-0.png",
+          "sha256": "5d315058572f5b35b20f321bd82001a0be36b3b793409e3f0f5a2efcc76ccbd4"
+        },
+        {
+          "file": "04-1.png",
+          "sha256": "24a2b9a7561700197af44e9e46af029309a7d644f1847370b8857db63c312bff"
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial05/Mesh/SM_st101_a08_01.SM_st101_a08_01",
+      "slots": [
+        "River_Mat__P_Env_Base_RoughTransparent"
+      ],
+      "views": [
+        {
+          "file": "05-0.png",
+          "sha256": "ff799bd1a8ecade00b5e05d8cdf268dc7fd622569f669d40d29d1ad3b0c1e44e"
+        },
+        {
+          "file": "05-1.png",
+          "sha256": "8d23979c7d45d2c4a3b69b0db19010c66cb3db55af943d412341a220963877e8"
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial07/Mesh/SM_st001_a27_screen_00.SM_st001_a27_screen_00",
+      "slots": [
+        "lambert2_Mat__P_Env_BaseSimple"
+      ],
+      "views": [
+        {
+          "file": "06-0.png",
+          "sha256": "e5aae79e4647b6615e51b94994ad365b6cc0177cfb7a6fc05f952463d4e20242"
+        },
+        {
+          "file": "06-1.png",
+          "sha256": "e5aae79e4647b6615e51b94994ad365b6cc0177cfb7a6fc05f952463d4e20242"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial08/Mesh/SK_it143_0010_00.SK_it143_0010_00",
+      "slots": [
+        "it143_0010_00_A_00_Mat__P_Env_Base_Basic"
+      ],
+      "views": [
+        {
+          "file": "07-0.png",
+          "sha256": "4431e826014a2592f4e16be72cfe91300fff62d3202166c5a7ef62b89fcb7f09"
+        },
+        {
+          "file": "07-1.png",
+          "sha256": "3e636b06cefedcd56ae7c3056562cf088c3340f232b259b33e6f68caae690c99"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial09/Mesh/SK_ch001_00_00.SK_ch001_00_00",
+      "slots": [
+        "ch001_00_00_Body_Mat"
+      ],
+      "views": [
+        {
+          "file": "08-0.png",
+          "sha256": "d5652855f9e447b01f8c21c488f27094c29228f2bc2afcb41cefd6869e34954b"
+        },
+        {
+          "file": "08-1.png",
+          "sha256": "69fedb37e706bf2c2f028d8ccef141a9635a63a380867843d3863acdf83bde36"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial10/Mesh/SK_ch003_00_20.SK_ch003_00_20",
+      "slots": [
+        "ch003_00_20_Hair_Mat"
+      ],
+      "views": [
+        {
+          "file": "09-0.png",
+          "sha256": "3ba94a28e31b6d7190a90503c72d011e1b37d4b9974f07558bab80a1b60dd65f"
+        },
+        {
+          "file": "09-1.png",
+          "sha256": "0c02e9e534b63840321dcd8c0f4fd8205c52072296448972ddadc06411b87468"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial11/Mesh/SK_ch031_00_70_b.SK_ch031_00_70_b",
+      "slots": [
+        "ch031_00_70_Ghost_Eye_Mat"
+      ],
+      "views": [
+        {
+          "file": "10-0.png",
+          "sha256": "fcaa929635df2bc332ecd3da45a7a7e971354ac2db29cbaf2fcfe53515ab4459"
+        },
+        {
+          "file": "10-1.png",
+          "sha256": "4fc1b39ec00fc0745c5b685594ebe2acfa589323500442b4a2bfde086d1fc0cd"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial12/Mesh/SM_st100_000_109_river00.SM_st100_000_109_river00",
+      "slots": [
+        "lambert1"
+      ],
+      "views": [
+        {
+          "file": "11-0.png",
+          "sha256": "f2b436d2d75fa92544533f7fac5f67f52be00795a820f0c5f23938d3784f726d"
+        },
+        {
+          "file": "11-1.png",
+          "sha256": "25a534a4e6300ae6d49fd829021587939d3b8f8c00b434fdf4f4d27df71b7243"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial14/Mesh/SM_sm11_0080_01.SM_sm11_0080_01",
+      "slots": [
+        "sm11_0080_01_Atlas_0000_Mat"
+      ],
+      "views": [
+        {
+          "file": "12-0.png",
+          "sha256": "814590f7074024eca05b4bb6dee7e53da3e17a400dbae19e59bbccc276969d78"
+        },
+        {
+          "file": "12-1.png",
+          "sha256": "4e75a3ca696db5e2454416b3cafce83b96bec76e8d22505d261be5fba8931b7c"
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial15/Mesh/SM_sm23_016_01.SM_sm23_016_01",
+      "slots": [
+        "sm23_020_F_Mat__Env_Default",
+        "sm23_021_A_Mat__Env_2Layer_Common_Dirt"
+      ],
+      "views": [
+        {
+          "file": "13-0.png",
+          "sha256": "0503ef0dcdf5e26233220cd81c331fbe2c193ad1831b013ec36763115d9a6241"
+        },
+        {
+          "file": "13-1.png",
+          "sha256": "9d4b875f00eca5cf5439302ea82f4ba1633b964a6477500e25324137f5e51b4c"
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial17/Mesh/SM_sm26_008_09.SM_sm26_008_09",
+      "slots": [
+        "sm26_008_Q_Mat__Env_1Layer_Common_Dirt"
+      ],
+      "views": [
+        {
+          "file": "14-0.png",
+          "sha256": "4de2d6445fd4aa75bda422ffb6e23e4f052c6b9e52e5f216f43b68259823973e"
+        },
+        {
+          "file": "14-1.png",
+          "sha256": "4ce42ac99d5a463cd86be2ae4d73d749cf9c44aa6e201df12ad28c2c803db2d3"
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial18/Mesh/SK_ch0101_00.SK_ch0101_00",
+      "slots": [
+        "ch0101_30_Body"
+      ],
+      "views": [
+        {
+          "file": "15-0.png",
+          "sha256": "4e2abbaf523c57a707d122e74ed796c8c84426b074c84e25a3e20f1f83813f10"
+        },
+        {
+          "file": "15-1.png",
+          "sha256": "fc6b7be6ca950325dc67e612ae58730febd4bce8dc07acd37448086c78eed2af"
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial19/Mesh/SK_ch0000_13.SK_ch0000_13",
+      "slots": [
+        "ch0000_13_Fur"
+      ],
+      "views": [
+        {
+          "file": "16-0.png",
+          "sha256": "d16be36f95e98548f3c839107f6b94f42a00c7a4430491886e5948ed10f5918c"
+        },
+        {
+          "file": "16-1.png",
+          "sha256": "5c7e8034ea0dd167b5b86c58f722c9328786e0c38e5cf544b580ac5fc6dad995"
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial20/Mesh/SM_sm15_003_00.SM_sm15_003_00",
+      "slots": [
+        "st30_500_sea_Mat__Env_Default"
+      ],
+      "views": [
+        {
+          "file": "17-0.png",
+          "sha256": "4d6b8418112b16de345eb315eb9f0341e68766ff85a791160eaa6322d1f6fde5"
+        },
+        {
+          "file": "17-1.png",
+          "sha256": "9a7c1f7558dfa93de763accdfada9908dcbd8c0198c1d542f655d258b64fc2c9"
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial22/Mesh/SM_sm12_457_00.SM_sm12_457_00",
+      "slots": [
+        "sm12_457_00_Billboard_Mat"
+      ],
+      "views": [
+        {
+          "file": "18-0.png",
+          "sha256": "11a2e0482abee1bfa7e03ef9a25a15526f95e948a3a23bd4016dc0b9b241d83e"
+        },
+        {
+          "file": "18-1.png",
+          "sha256": "0be9afc3359b1b2bff7297767b2edd6261fadbd2965be1e2d1f42a6c9bb2fab0"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial23/Mesh/SM_sm11_0070_02.SM_sm11_0070_02",
+      "slots": [
+        "sm11_0070_00_Atlas_0000_Mat"
+      ],
+      "views": [
+        {
+          "file": "19-0.png",
+          "sha256": "5ad311a6a35a606ce897c7c1640c259f81ef779cdc8fd203a2fda785b7d01377"
+        },
+        {
+          "file": "19-1.png",
+          "sha256": "3e80a7b153444894afdd7365ef8bca857a2d8fd3caf2d48e4d7565e1c8d8b580"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial24/Mesh/SM_sm11_0051_00.SM_sm11_0051_00",
+      "slots": [
+        "sm11_0051_00_Atlas_0000_Mat"
+      ],
+      "views": [
+        {
+          "file": "20-0.png",
+          "sha256": "59331efa8b2bc91566120324d546b145047383b8a7f3967b6b00510ad588000c"
+        },
+        {
+          "file": "20-1.png",
+          "sha256": "777fcb5839a8203a9dad2d16168382f9bc38582d2953ef455a6110f4abb917ff"
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial25/Mesh/SM_sm16_010_00.SM_sm16_010_00",
+      "slots": [
+        "tx_013_Mat"
+      ],
+      "views": [
+        {
+          "file": "21-0.png",
+          "sha256": "e63a85ae7f01525a07d12dab515e241bbaddd56ee3996fef641148afca7e6d79"
+        },
+        {
+          "file": "21-1.png",
+          "sha256": "7d1457e08f976a3ec42e574d8629b999804b52c8401988d6a963c68f1495e954"
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial26/Mesh/SM_st101_a08_03.SM_st101_a08_03",
+      "slots": [
+        "River_Mat__P_Env_Base_RoughTransparent"
+      ],
+      "views": [
+        {
+          "file": "22-0.png",
+          "sha256": "49fc2ea0ad98312404cdf3ee410f1f3bfed2e54d8bab54ff363474f923be855b"
+        },
+        {
+          "file": "22-1.png",
+          "sha256": "faf97317e1c25778895ff6479126dee7ea5393db1580f6fd7526de9f84ef2abb"
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial27/Mesh/SM_sm26_023_0005.SM_sm26_023_0005",
+      "slots": [
+        "sm23_016_N_Mat__Env_1Layer_Dirt"
+      ],
+      "views": [
+        {
+          "file": "23-0.png",
+          "sha256": "7821092139cfe61f013efaca8d459a803436d47e0f5be26d9b9082c4d8cff925"
+        },
+        {
+          "file": "23-1.png",
+          "sha256": "d92a988eb19b65c97453be632cb904668f9d55c876ff2bc1c0b911c2e45d139f"
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Initial28/Mesh/SM_sm29_089_8104.SM_sm29_089_8104",
+      "slots": [
+        "sm31_200_B_Mat__Env_2Layer_Dirt"
+      ],
+      "views": [
+        {
+          "file": "24-0.png",
+          "sha256": "7242f2de789777b22a607665fb6927301e7355d34f615a6c0d6f03c5f29060b7"
+        },
+        {
+          "file": "24-1.png",
+          "sha256": "1de2809d330a50c5ef686b6ed845b3393150e71038bed3493b4ae11063000783"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SK_ch001_00_10.SK_ch001_00_10",
+      "slots": [
+        "human_eyeball_01_Mat"
+      ],
+      "views": [
+        {
+          "file": "25-0.png",
+          "sha256": "57c0f13f998ed19d37703a8194dd766739efd91e4592341007f3af218539d799"
+        },
+        {
+          "file": "25-1.png",
+          "sha256": "5d43727b167df209b88a471acac77c37ba4228ba7965562787373d7ad944c2d5"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial30/Mesh/SK_ch102_01_00.SK_ch102_01_00",
+      "slots": [
+        "ch102_01_00_eye_Mat"
+      ],
+      "views": [
+        {
+          "file": "26-0.png",
+          "sha256": "0f556806b4d0ffcc0e5d31e6e4e5a90fa4dcc86e85bae8945ddea2bbde7b92c1"
+        },
+        {
+          "file": "26-1.png",
+          "sha256": "92606e2117ede3499edd1030206f1e21f6b83bc2f4e85e2d2ca9775de73be6f2"
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial31/Mesh/SM_it8261_0000_0.SM_it8261_0000_0",
+      "slots": [
+        "it8261_0000_0_Mat"
+      ],
+      "views": [
+        {
+          "file": "27-0.png",
+          "sha256": "7dafc49f22d8af1a13ea6dfc80fcd3d5795e8d4abf286e2d53ad37a3077ff05e"
+        },
+        {
+          "file": "27-1.png",
+          "sha256": "4b59b7192b363c1258c6f0beffe4ceda847d2d478a32870efac25b7c1cb37559"
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Extra00/Mesh/SK_it9107_0080_0.SK_it9107_0080_0",
+      "slots": [
+        "lambert1_Mat__P_Env_BaseSimple"
+      ],
+      "views": [
+        {
+          "file": "28-0.png",
+          "sha256": "b33dbed37409c66ec47e8b46c4c3cf2d78d8f5de72ac7fd9e10ed7db2c6f83ae"
+        },
+        {
+          "file": "28-1.png",
+          "sha256": "8eab212369fc74dfa1bba935940d3c5f6f13c84e89292ff43917e56b96b4735a"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra01/Mesh/SK_it623_0011_00.SK_it623_0011_00",
+      "slots": [
+        "it623_0011_00_A_00_Mat__P_Env_Base_Detail2Layer"
+      ],
+      "views": [
+        {
+          "file": "29-0.png",
+          "sha256": "930eb30f644f18104e0da49797f406863d0695168d15500493f11da48be88f8f"
+        },
+        {
+          "file": "29-1.png",
+          "sha256": "548759774e25e7f2307d41cff8e16135acc8ea14296d802261a6686870c2bcd7"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra02/Mesh/SM_sm15_0101_00.SM_sm15_0101_00",
+      "slots": [
+        "sm15_0101_00_A_00_Mat__P_Env_GB_Detail3Layer"
+      ],
+      "views": [
+        {
+          "file": "30-0.png",
+          "sha256": "e5ec9b02f6bf0a41b0efe56638738ed110bfa6a5a104a7da4358b0d30da476b3"
+        },
+        {
+          "file": "30-1.png",
+          "sha256": "1bd3aaad081e686b439a2f9e4a74ffc25169d0ad5f7342eb5ea75eea7c0e4538"
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra03/Mesh/SK_ch0000_10.SK_ch0000_10",
+      "slots": [
+        "EyeBall_L_Mat",
+        "EyeBall_R_Mat"
+      ],
+      "views": [
+        {
+          "file": "31-0.png",
+          "sha256": "83d37d2047600cfca1f31d0d825695f8f8b24110a3303168f2318afd6e9ca0e0"
+        },
+        {
+          "file": "31-1.png",
+          "sha256": "1a7830d089545f7ffe981a6e7359f845bb878f308d4f15d6645807c758e3163d"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra05/Mesh/SM_emilight_cylinder_00.SM_emilight_cylinder_00",
+      "slots": [
+        "mt_Emi_omote"
+      ],
+      "views": [
+        {
+          "file": "32-0.png",
+          "sha256": "9889bf857de4d794d1ecabe1e43b98d9bb8074f328667c36a3e8e0d485b26eb0"
+        },
+        {
+          "file": "32-1.png",
+          "sha256": "9889bf857de4d794d1ecabe1e43b98d9bb8074f328667c36a3e8e0d485b26eb0"
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Extra06/Mesh/SM_vfx_default_axis.SM_vfx_default_axis",
+      "slots": [
+        "lambert1"
+      ],
+      "views": [
+        {
+          "file": "33-0.png",
+          "sha256": "886eb3c40d2a353495da44d04509193abeb2ad7f1937b7871bd962db39c795a4"
+        },
+        {
+          "file": "33-1.png",
+          "sha256": "bf890b7ad86d303a7eb2318aeabb62e99ef9260f102b61e7192bd3751131be2e"
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra07/Mesh/SM_vfx_default_axis.SM_vfx_default_axis",
+      "slots": [
+        "lambert1"
+      ],
+      "views": [
+        {
+          "file": "34-0.png",
+          "sha256": "9ee87f3862b6daad7375b62f7d97bb56a0c7b08c81575806721bf9e78ef39b2f"
+        },
+        {
+          "file": "34-1.png",
+          "sha256": "4bf8d963f58759bc4dfa517dbdff8412814408d3356ef3b92bc72f751aa9d0d4"
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "mesh": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/PRAGMATA/Extra08/Mesh/SK_ch5800_00.SK_ch5800_00",
+      "slots": [
+        "ch5800_00_RedWeak_NoStamp"
+      ],
+      "views": [
+        {
+          "file": "35-0.png",
+          "sha256": "d9d3c38d62cf2a403e7cf6d9d8205053771dbce9da78ee1f578ddc9b0fbafa40"
+        },
+        {
+          "file": "35-1.png",
+          "sha256": "4933dc863925faacf53e6f4eef69c4e2c35fd19060243f21bbfcc19258ac64d9"
+        }
+      ]
+    }
+  ],
+  "archiveLocation": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\outputs\\三游戏画面复核\\三游戏实拍.html",
+  "shots": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\three-game-review"
+}
