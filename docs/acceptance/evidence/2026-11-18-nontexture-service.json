@@ -1,0 +1,2862 @@
+{
+  "cases": [
+    {
+      "game": "MHWILDS",
+      "kind": "mesh_SM",
+      "source_key": "MHWILDS_Local|MHWILDS|art/light/light_assets/mesh/st001_a27/st001_a27_screen_00.mesh||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_mesh_SM/Batch/SM_st001_a27_screen_00",
+      "output_count": 4,
+      "stages": {
+        "cancel": {
+          "id": "D176A522403184B8434A7993EA9F569F",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3
+            },
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "E569A626445C97E2BB3534A5302EE46F",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3,
+              "KeptExisting": 1
+            },
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "EF32ACAA4F2F03F947188B8A24AC7848",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "991C62004718D8FF2F8FAFA43D51210D",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "DD1630D24B01C3396BEE149281260729",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_mesh_SM/Conflict/SM_st001_a27_screen_00",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "Texture2D": 1,
+        "MaterialInstanceConstant": 2,
+        "StaticMesh": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/MHW/natives/stm/art/light/light_assets/mesh/st001_a27/st001_a27_screen_00.mesh.241111606"
+      ],
+      "reload_pid": 66796
+    },
+    {
+      "game": "MHWILDS",
+      "kind": "scn_L",
+      "source_key": "MHWILDS_PakVerifiedNulls|MHWILDS|gamedesign/stage/st401/vfx/vfx.scn||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_scn_L/Batch/L_vfx",
+      "output_count": 1,
+      "stages": {
+        "cancel": {
+          "id": "2F5D75DB4B786926800E13882F16FD88",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            },
+            {
+              "UnsupportedSceneComponent": 3
+            }
+          ]
+        },
+        "rerun": {
+          "id": "39D54464421F45EC690E7EB0235BB27F",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "KeptExisting": 1
+            },
+            {
+              "UnsupportedSceneComponent": 3
+            }
+          ]
+        },
+        "override": {
+          "id": "8B6D1C6248BAEF5C823FC0BCF00563DC",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3
+            }
+          ]
+        },
+        "conflict": {
+          "id": "1F18524E4643ABBDD4E067AC1580FC8A",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "7139D83E441D19160E064093B1DB60E6",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3,
+              "SceneSaveFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_scn_L/Conflict/L_vfx",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "World": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/MHW/natives/stm/gamedesign/stage/st401/vfx/vfx.scn.21"
+      ],
+      "reload_pid": 66796
+    },
+    {
+      "game": "MHWILDS",
+      "kind": "mdf2_MI",
+      "source_key": "MHWILDS_PakVerifiedNulls|MHWILDS|art/stage/st101/st101_a08/st101_a08_03.mdf2||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_mdf2_MI/Batch/MI_River_Mat__P_Env_Base_RoughTransparent",
+      "output_count": 3,
+      "stages": {
+        "cancel": {
+          "id": "74EB32D94EC2A8F450AF01B64D553C29",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3
+            },
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "793F85084FE2D0A9BAA2C5BBA965EE81",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3,
+              "KeptExisting": 1
+            },
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "410C2CAB455A908CD2655A953AAA57EB",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "AAD651FD450D49C2E875D7A43D42824F",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "343EE2D44BCD0EA6E54FF29B947E69DC",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_mdf2_MI/Conflict/MI_River_Mat__P_Env_Base_RoughTransparent",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "Texture2D": 1,
+        "MaterialInstanceConstant": 2
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a08/st101_a08_03.mdf2.45"
+      ],
+      "reload_pid": 66796
+    },
+    {
+      "game": "MHWILDS",
+      "kind": "motbank_ML",
+      "source_key": "MHWILDS_Local|MHWILDS|motion/player/weapongimmick/wp00_04/wp00_04gimmick.motbank||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_motbank_ML/Batch/ML_wp00_04gimmick",
+      "output_count": 1,
+      "stages": {
+        "cancel": {
+          "id": "ABD9A80A4B3C56BB68F91CAC96B19183",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3
+            },
+            {
+              "MotbankRuntimeSemantics": 1,
+              "MotionSourceDataOnly": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "9BF6E65D45D9341819495FB95ADE7E62",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3,
+              "KeptExisting": 1
+            },
+            {
+              "MotbankRuntimeSemantics": 1,
+              "MotionSourceDataOnly": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "EC2E9844453822C44EF5BA93325CC724",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "MotbankRuntimeSemantics": 1,
+              "MotionSourceDataOnly": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "D0B7CA7C45D97E73BB1E439C87DEB389",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotbankRuntimeSemantics": 1,
+              "MotionSourceDataOnly": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "2BF82F0C40D120DAE43A2E866D72D68F",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotbankRuntimeSemantics": 1,
+              "MotionSourceDataOnly": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_motbank_ML/Conflict/ML_wp00_04gimmick",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "REMotionLibrarySource": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/MHW/natives/stm/motion/player/weapongimmick/wp00_04/wp00_04gimmick.motbank.4"
+      ],
+      "reload_pid": 66796
+    },
+    {
+      "game": "MHWILDS",
+      "kind": "mesh_SK",
+      "source_key": "MHWILDS_Local|MHWILDS|art/model/item/it80/14/0000/it8014_0000_1.mesh||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_mesh_SK/Batch/SK_it8014_0000_1",
+      "output_count": 6,
+      "stages": {
+        "cancel": {
+          "id": "5CFF9D9647E9C30B1C27CFB82E8D1016",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3
+            },
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "6D4AE36B42F781827183E7A9E78041E6",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3,
+              "KeptExisting": 1
+            },
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "9ADF2EF04F2E2151036C31A743E924AB",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "C4F7FB5B469F2C62C8E815BC76CBAD70",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "ApproximateMaterial": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "0FEE385043AE7D2A94D318BAD4994AB4",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "ApproximateMaterial": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_mesh_SK/Conflict/SK_it8014_0000_1",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "Texture2D": 2,
+        "MaterialInstanceConstant": 2,
+        "Skeleton": 1,
+        "SkeletalMesh": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it80/14/0000/it8014_0000_1.mesh.241111606"
+      ],
+      "reload_pid": 66796
+    },
+    {
+      "game": "MHWILDS",
+      "kind": "motlist_ML",
+      "source_key": "MHWILDS_Local|MHWILDS|gamedesign/event/evc/evc0006/evc0006_50/chara/pl_00/face_4/evc0006_50_pl_00_face_4.motlist||en",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_motlist_ML/Batch/ML_evc0006_50_pl_00_face_4",
+      "output_count": 1,
+      "stages": {
+        "cancel": {
+          "id": "A9FF0ED5425A3184437DBC8394769FB3",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3
+            },
+            {
+              "MotionSourceDataOnly": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "0919672948CA1F8BEFC60DA4BBDB9570",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3,
+              "KeptExisting": 1
+            },
+            {
+              "MotionSourceDataOnly": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "1A146AFF40B0C5CB11E6A98E2EB3B45E",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "MotionSourceDataOnly": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "25AA91A44E851865FB9A56A082BB512F",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotionSourceDataOnly": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "837CC6D249809D7FB70A4B86FB45DD4C",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotionSourceDataOnly": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_motlist_ML/Conflict/ML_evc0006_50_pl_00_face_4",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "REMotionLibrarySource": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/MHW/natives/stm/gamedesign/event/evc/evc0006/evc0006_50/chara/pl_00/face_4/evc0006_50_pl_00_face_4.motlist.992.en"
+      ],
+      "reload_pid": 66796
+    },
+    {
+      "game": "MHWILDS",
+      "kind": "chain2_ABP",
+      "source_key": "MHWILDS_Local|MHWILDS|art/model/character/ch04/0/00/00/50/ch04_000_0050.chain2||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_chain2_ABP/Batch/ABP_ch04_000_0050",
+      "output_count": 2,
+      "stages": {
+        "cancel": {
+          "id": "DC1BE3604FDB8FB9349556AA644F96B9",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3
+            },
+            {
+              "ChainDiagnostic": 8,
+              "ChainNativeApproximation": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "4710BC12408C8FDF314058826686D298",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3,
+              "KeptExisting": 1
+            },
+            {
+              "ChainDiagnostic": 8,
+              "ChainNativeApproximation": 1,
+              "ChainBindingWarning": 9,
+              "ChainSetup": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "19EB1CEB453B41F89B5318AB872E6C21",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "ChainDiagnostic": 8,
+              "ChainNativeApproximation": 1,
+              "ChainBindingWarning": 9,
+              "ChainSetup": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "4A1B2536460F6B7055ED618123B8258F",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "ChainDiagnostic": 8,
+              "ChainNativeApproximation": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "7C34B35945B85F3789724B8B8093EEDA",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "ChainDiagnostic": 8,
+              "ChainNativeApproximation": 1,
+              "ChainBindingWarning": 9,
+              "ChainSetup": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_chain2_ABP/Conflict/ABP_ch04_000_0050",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "PhysicsAsset": 1,
+        "AnimBlueprint": 1
+      },
+      "mapped_count": 2,
+      "source_paths": [
+        "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch04/0/00/00/50/ch04_000_0050.chain2.13"
+      ],
+      "reload_pid": 66796
+    },
+    {
+      "game": "MHWILDS",
+      "kind": "stmesh_SM",
+      "source_key": "MHWILDS_PakVerifiedNulls|MHWILDS|art/model/stagemodel/sm12/sm12_457/sm12_457_00.stmesh||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_stmesh_SM/Batch/SM_sm12_457_00",
+      "output_count": 8,
+      "stages": {
+        "cancel": {
+          "id": "AC518F8B4C5E10AB52F8C28F93332AC9",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3
+            },
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 4,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "9EDD69AF43C2CDE7AF6530B3F11A89B6",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3,
+              "KeptExisting": 1
+            },
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 4,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "475C68D14ADBA8773621B58206096F56",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 4,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "F9B7B8274B5FF42B1F9744BD08C1F86F",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 4,
+              "ApproximateMaterial": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "BDA505B144A8435A47DF2F8D2C9799C5",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 4,
+              "ApproximateMaterial": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_stmesh_SM/Conflict/SM_sm12_457_00",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "Texture2D": 4,
+        "MaterialInstanceConstant": 3,
+        "StaticMesh": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/MHW/natives/stm/art/model/stagemodel/sm12/sm12_457/sm12_457_00.stmesh.241111606"
+      ],
+      "reload_pid": 66796
+    },
+    {
+      "game": "MHWILDS",
+      "kind": "motbank_BP",
+      "source_key": "MHWILDS_Local|MHWILDS|motion/player/common/common.motbank||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_motbank_BP/Batch/LOC_common/BP_LocomotionCharacter",
+      "output_count": 25,
+      "stages": {
+        "cancel": {
+          "id": "11BBC5E541574584BA5D8C8D3F1B12EC",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3
+            },
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 327
+            }
+          ]
+        },
+        "rerun": {
+          "id": "F4D3E978412EB2FE7E3453BE50A9C760",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3,
+              "KeptExisting": 1
+            },
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 327,
+              "LocomotionSkeletonApproximation": 20,
+              "LocomotionApproximation": 7
+            }
+          ]
+        },
+        "override": {
+          "id": "2EE49BAF4BF849AB91E1EFB8803529C8",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 327,
+              "LocomotionSkeletonApproximation": 20,
+              "LocomotionGraphExists": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "A3A01E6244F585947C0B60A30764E83B",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 327,
+              "LocomotionSkeletonApproximation": 20,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "0E4DC4204E4A8637A40FE88E9D7BF706",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 327,
+              "LocomotionSkeletonApproximation": 20,
+              "LocomotionApproximation": 7,
+              "SaveFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_motbank_BP/Conflict/LOC_common/BP_LocomotionCharacter",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "REMotionLibrarySource": 1,
+        "AnimSequence": 20,
+        "BlendSpace": 1,
+        "BlendSpace1D": 1,
+        "AnimBlueprint": 1,
+        "Blueprint": 1
+      },
+      "mapped_count": 25,
+      "source_paths": [
+        "F:/Reverse/REEngine/MHW/natives/stm/motion/player/common/common.motbank.4"
+      ],
+      "reload_pid": 66796
+    },
+    {
+      "game": "ONIMUSHA",
+      "kind": "scn_L",
+      "source_key": "ONIMUSHA|ONIMUSHA|gamedesign/environment/stage/stage204/light/stage204_group004_term007_light/stage204_group004_term007_light.scn||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_scn_L/Batch/L_stage204_group004_term007_light",
+      "output_count": 1,
+      "stages": {
+        "cancel": {
+          "id": "F58615E846150373A1360C8A3CD18368",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            },
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5
+            }
+          ]
+        },
+        "rerun": {
+          "id": "29F804964C5A52E9032875B6991668A0",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "KeptExisting": 1
+            },
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5
+            }
+          ]
+        },
+        "override": {
+          "id": "F9FDF815487C130B9E0DADAAC8C1D6C7",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5
+            }
+          ]
+        },
+        "conflict": {
+          "id": "BAD7D7A74C13CF454D4AA0B7A9BBEED0",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "7C5E52034ED70BAA0AA1BE8ECBAA005E",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5,
+              "SceneSaveFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_scn_L/Conflict/L_stage204_group004_term007_light",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "World": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/environment/stage/stage204/light/stage204_group004_term007_light/stage204_group004_term007_light.scn.21"
+      ],
+      "reload_pid": 19804
+    },
+    {
+      "game": "ONIMUSHA",
+      "kind": "mesh_SK",
+      "source_key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch003_00/20/ch003_00_20.mesh||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_mesh_SK/Batch/SK_ch003_00_20",
+      "output_count": 7,
+      "stages": {
+        "cancel": {
+          "id": "E9339B74445C340FDDC31C8B3C6DD4FB",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5
+            },
+            {
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "E2F6953E42DBC41652371987F01A1656",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5,
+              "KeptExisting": 1
+            },
+            {
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "BFF682494E25F845E900B98C229D48AF",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "534CDA9A4BB389BCBA3A978D8A2200CD",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "DB048DC6406D7C387AE486B6E48E6727",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_mesh_SK/Conflict/SK_ch003_00_20",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "Texture2D": 3,
+        "MaterialInstanceConstant": 2,
+        "Skeleton": 1,
+        "SkeletalMesh": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch003_00/20/ch003_00_20.mesh.260209350"
+      ],
+      "reload_pid": 19804
+    },
+    {
+      "game": "ONIMUSHA",
+      "kind": "mdf2_MI",
+      "source_key": "ONIMUSHA|ONIMUSHA|art/stage/st100/st100_000/st100_000_109_river00_a.mdf2||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_mdf2_MI/Batch/MI_lambert1",
+      "output_count": 3,
+      "stages": {
+        "cancel": {
+          "id": "528AD5A2498B3097544D188DD348AA65",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5
+            },
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "7FA9979F4A4D1A0C5AD4E7BF2CCCAFE9",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5,
+              "KeptExisting": 1
+            },
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "B7157D8B415C34F3B6458E92082145E9",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "93247A3D4C858836E6E568B8CA7CA4F7",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "B0ECA8EB43FC213B713913814186754C",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_mdf2_MI/Conflict/MI_lambert1",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "Texture2D": 1,
+        "MaterialInstanceConstant": 2
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/stage/st100/st100_000/st100_000_109_river00_a.mdf2.51"
+      ],
+      "reload_pid": 19804
+    },
+    {
+      "game": "ONIMUSHA",
+      "kind": "motbank_BP",
+      "source_key": "ONIMUSHA|ONIMUSHA|motion/player/common/common.motbank||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_motbank_BP/Batch/LOC_common/BP_LocomotionCharacter",
+      "output_count": 28,
+      "stages": {
+        "cancel": {
+          "id": "7FC0C84541D34F4243C4499239F7963F",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5
+            },
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 278
+            }
+          ]
+        },
+        "rerun": {
+          "id": "3B52302E4EA8782598F54DB953C0E73A",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5,
+              "KeptExisting": 1
+            },
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 278,
+              "LocomotionSkeletonApproximation": 23,
+              "LocomotionApproximation": 9
+            }
+          ]
+        },
+        "override": {
+          "id": "F2B8A4BB4DA5ACABCEA58B9018F359D1",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 278,
+              "LocomotionSkeletonApproximation": 23,
+              "LocomotionGraphExists": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "930CB8E647B1DDC242A5EFA3B9D4FDD2",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 278,
+              "LocomotionSkeletonApproximation": 23,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "4C82477A4CD298711507B6A396D68341",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 278,
+              "LocomotionSkeletonApproximation": 23,
+              "LocomotionApproximation": 9,
+              "SaveFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_motbank_BP/Conflict/LOC_common/BP_LocomotionCharacter",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "REMotionLibrarySource": 1,
+        "AnimSequence": 23,
+        "BlendSpace": 1,
+        "BlendSpace1D": 1,
+        "AnimBlueprint": 1,
+        "Blueprint": 1
+      },
+      "mapped_count": 28,
+      "source_paths": [
+        "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/player/common/common.motbank.4"
+      ],
+      "reload_pid": 19804
+    },
+    {
+      "game": "ONIMUSHA",
+      "kind": "stmesh_SM",
+      "source_key": "ONIMUSHA|ONIMUSHA|art/model/stagemodel/sm11/sm11_0080/sm11_0080_01.stmesh||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_stmesh_SM/Batch/SM_sm11_0080_01",
+      "output_count": 3,
+      "stages": {
+        "cancel": {
+          "id": "F63757BC4CCB690C099E10A8CD1C41AA",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5
+            },
+            {
+              "MissingSource": 1,
+              "AmbiguousMaterial": 1,
+              "MissingMaterial": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "6475E6B04DCFF7978340CF8953F6FC04",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5,
+              "KeptExisting": 1
+            },
+            {
+              "MissingSource": 1,
+              "AmbiguousMaterial": 1,
+              "MissingMaterial": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "F9FE9EF54A8CEFF45756B998C1D45AA0",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "AmbiguousMaterial": 1,
+              "MissingMaterial": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "A23FAD8E4A7921506AB99EB9C9D20DF5",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "AmbiguousMaterial": 1,
+              "MissingMaterial": 1,
+              "ApproximateMaterial": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "C7A2E088406F4C171E69399237968E64",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "AmbiguousMaterial": 1,
+              "MissingMaterial": 1,
+              "ApproximateMaterial": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_stmesh_SM/Conflict/SM_sm11_0080_01",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "MaterialInstanceConstant": 2,
+        "StaticMesh": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/stagemodel/sm11/sm11_0080/sm11_0080_01.stmesh.260209350"
+      ],
+      "reload_pid": 19804
+    },
+    {
+      "game": "ONIMUSHA",
+      "kind": "mesh_SM",
+      "source_key": "ONIMUSHA|ONIMUSHA|systems/effect/vfx_default_axis.mesh||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_mesh_SM/Batch/SM_vfx_default_axis",
+      "output_count": 4,
+      "stages": {
+        "cancel": {
+          "id": "26FD3D784281A6096DB9D98E1DF112DA",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5
+            },
+            {
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "92F07E8544A910ED0A4862A8A8AF1158",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5,
+              "KeptExisting": 1
+            },
+            {
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "2D9BD5B84D399658830785A3185E3D43",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "FFDC93E843A6B4E0237A1AA84B51FD11",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "138C672741286E49034EF0846D2DB2C5",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_mesh_SM/Conflict/SM_vfx_default_axis",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "Texture2D": 1,
+        "MaterialInstanceConstant": 2,
+        "StaticMesh": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/systems/effect/vfx_default_axis.mesh.260209350"
+      ],
+      "reload_pid": 19804
+    },
+    {
+      "game": "ONIMUSHA",
+      "kind": "chain2_ABP",
+      "source_key": "ONIMUSHA|ONIMUSHA|art/model/character/ch1/ch115_00/05/ch115_00_05.chain2||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_chain2_ABP/Batch/ABP_ch115_00_05",
+      "output_count": 2,
+      "stages": {
+        "cancel": {
+          "id": "FF12BE13410C1BB07484A58B095FE27B",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5
+            },
+            {
+              "ChainDiagnostic": 2,
+              "ChainNativeApproximation": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "72A260B94FAD843534C26BA1187E4CBC",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5,
+              "KeptExisting": 1
+            },
+            {
+              "ChainDiagnostic": 2,
+              "ChainNativeApproximation": 1,
+              "ChainBindingWarning": 2,
+              "ChainSetup": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "E9FB118E491220BC388FF0BD04F2BDA4",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "ChainDiagnostic": 2,
+              "ChainNativeApproximation": 1,
+              "ChainBindingWarning": 2,
+              "ChainSetup": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "75F56ADC48C5AC2EA75978BD1CF17387",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "ChainDiagnostic": 2,
+              "ChainNativeApproximation": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "9EC7CCB346FA06AA11C702BD43539530",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "ChainDiagnostic": 2,
+              "ChainNativeApproximation": 1,
+              "ChainBindingWarning": 2,
+              "ChainSetup": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_chain2_ABP/Conflict/ABP_ch115_00_05",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "PhysicsAsset": 1,
+        "AnimBlueprint": 1
+      },
+      "mapped_count": 2,
+      "source_paths": [
+        "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch1/ch115_00/05/ch115_00_05.chain2.17"
+      ],
+      "reload_pid": 19804
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "scn_L",
+      "source_key": "PRAGMATA|PRAGMATA|light/scene/stage/st70/st70_broad/st70_broad_light_edit.scn||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_scn_L/Batch/L_st70_broad_light_edit",
+      "output_count": 1,
+      "stages": {
+        "cancel": {
+          "id": "71B8C6154442202615E9C5A147AD90CF",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            },
+            {
+              "SceneApproximation": 2
+            }
+          ]
+        },
+        "rerun": {
+          "id": "5B2570A74A0B85E28D17C790EBD3F841",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "KeptExisting": 1
+            },
+            {
+              "SceneApproximation": 2
+            }
+          ]
+        },
+        "override": {
+          "id": "D3BA72C9465F3AC1CF5F4489CEF5FCD5",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2
+            }
+          ]
+        },
+        "conflict": {
+          "id": "D2A7401745624082365FCF911A32B388",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "E8F729714E29D597627069A0BA00A479",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2,
+              "SceneSaveFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_scn_L/Conflict/L_st70_broad_light_edit",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "World": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/PRAGMATA/natives/stm/light/scene/stage/st70/st70_broad/st70_broad_light_edit.scn.21"
+      ],
+      "reload_pid": 54132
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "mesh_SK",
+      "source_key": "PRAGMATA|PRAGMATA|character/ch/ch00/ch0000/13/ch0000_13.mesh||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_mesh_SK/Batch/SK_ch0000_13",
+      "output_count": 5,
+      "stages": {
+        "cancel": {
+          "id": "3F37FDF34D0AE654A749D7A82640E496",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2
+            },
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "609A0F1B4B994280715F6C815F8CAB90",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2,
+              "KeptExisting": 1
+            },
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "CFC62ECD45FF035B28D0FD8B25BDE3BC",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "57BE42FB46A6EDEBD9527EBCB4D7831B",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "2DC0CB4E43779328A4B58E9F4FE19BBE",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 1,
+              "ApproximateMaterial": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_mesh_SK/Conflict/SK_ch0000_13",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "Texture2D": 1,
+        "MaterialInstanceConstant": 2,
+        "Skeleton": 1,
+        "SkeletalMesh": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch00/ch0000/13/ch0000_13.mesh.251121828"
+      ],
+      "reload_pid": 54132
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "stmesh_SM",
+      "source_key": "PRAGMATA|PRAGMATA|environment/sm/sm1x/sm16/sm16_010/sm16_010_00.stmesh||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_stmesh_SM/Batch/SM_sm16_010_00",
+      "output_count": 5,
+      "stages": {
+        "cancel": {
+          "id": "7B71FD5F458D91DD9CBEC98EAD721D40",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2
+            },
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "ABF7CBC94627EFD337CD33B1D4FCDB0B",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2,
+              "KeptExisting": 1
+            },
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "D517ACC74145BD356C415780F1F98753",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "F2714775429104788C0E1DB3FB8CD7CC",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "6A22A1FE4E5EFC9BFE3F6F8F6B28152D",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_stmesh_SM/Conflict/SM_sm16_010_00",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "Texture2D": 2,
+        "MaterialInstanceConstant": 2,
+        "StaticMesh": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm16/sm16_010/sm16_010_00.stmesh.251008524"
+      ],
+      "reload_pid": 54132
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "mdf2_MI",
+      "source_key": "PRAGMATA|PRAGMATA|environment/sm/sm1x/sm15/sm15_003/sm15_003_00_mat.mdf2||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_mdf2_MI/Batch/MI_st30_500_sea_Mat__Env_Default",
+      "output_count": 2,
+      "stages": {
+        "cancel": {
+          "id": "419867A549EA0B534A3EAFBBDFF6A6C6",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2
+            },
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "85621AC444DF60CF57BDC5974A7C82AC",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2,
+              "KeptExisting": 1
+            },
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "898FD39643F8EBD4B45EBCA6DE3D1854",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "A4E27A494E0D8E63733C5D86FF63156C",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "8E3CC7B5474814665D9C0B9C4E9D276E",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_mdf2_MI/Conflict/MI_st30_500_sea_Mat__Env_Default",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "MaterialInstanceConstant": 2
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm15/sm15_003/sm15_003_00_mat.mdf2.51"
+      ],
+      "reload_pid": 54132
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "mesh_SM",
+      "source_key": "PRAGMATA|PRAGMATA|environment/sm/sm1x/sm15/sm15_003/sm15_003_00.mesh||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_mesh_SM/Batch/SM_sm15_003_00",
+      "output_count": 3,
+      "stages": {
+        "cancel": {
+          "id": "4CDE5BFF4439F454B0B24B8D76E7456A",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2
+            },
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "869E21F04E21BA7986A4EBA77F3280E8",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2,
+              "KeptExisting": 1
+            },
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "DF41DC4A441DC34717ADAAAD076E4E20",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "D857B58145B02D43787AD8B270C8434C",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "174654824F3D8F9D3383AB8449B8F8DA",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MissingSource": 1,
+              "SharedMaterialFile": 1,
+              "SurfaceApproximation": 2,
+              "ApproximateMaterial": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_mesh_SM/Conflict/SM_sm15_003_00",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "MaterialInstanceConstant": 2,
+        "StaticMesh": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/PRAGMATA/natives/stm/environment/sm/sm1x/sm15/sm15_003/sm15_003_00.mesh.251121828"
+      ],
+      "reload_pid": 54132
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "chain2_ABP",
+      "source_key": "PRAGMATA|PRAGMATA|character/ch/ch09/ch0900/00/ch0900_00.chain2||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_chain2_ABP/Batch/ABP_ch0900_00",
+      "output_count": 2,
+      "stages": {
+        "cancel": {
+          "id": "1B2F319A46E539DBE5B49BA01BDED46B",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2
+            },
+            {
+              "ChainNativeApproximation": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "ACDF06184DC71C251998598943196D16",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2,
+              "KeptExisting": 1
+            },
+            {
+              "ChainNativeApproximation": 1,
+              "ChainBindingWarning": 3,
+              "ChainSetup": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "2B2C2525453CA67BC5E6D0812275EDFC",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "ChainNativeApproximation": 1,
+              "ChainBindingWarning": 3,
+              "ChainSetup": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "A0B3121349B4C71FE12A2CA028A8C6A4",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "ChainNativeApproximation": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "A702BA6E4DBC8FCDD31C679E0B30CA42",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "ChainNativeApproximation": 1,
+              "ChainBindingWarning": 3,
+              "ChainSetup": 1,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_chain2_ABP/Conflict/ABP_ch0900_00",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "PhysicsAsset": 1,
+        "AnimBlueprint": 1
+      },
+      "mapped_count": 2,
+      "source_paths": [
+        "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/ch/ch09/ch0900/00/ch0900_00.chain2.15"
+      ],
+      "reload_pid": 54132
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "fsmv2_FSM",
+      "source_key": "PRAGMATA|PRAGMATA|leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2||ja",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_fsmv2_FSM/Batch/FSM_wakeuplogoflow_fsm",
+      "output_count": 1,
+      "stages": {
+        "cancel": {
+          "id": "D5EDDED24B76260D0E4257858E321554",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2
+            },
+            {
+              "MotionFsmReferenceMissing": 1,
+              "MotionFsmGameLogic": 1
+            }
+          ]
+        },
+        "rerun": {
+          "id": "12C8C82840C1FCA1155AB682CFEC9FAB",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2,
+              "KeptExisting": 1
+            },
+            {
+              "MotionFsmReferenceMissing": 1,
+              "MotionFsmGameLogic": 1
+            }
+          ]
+        },
+        "override": {
+          "id": "644E3BF742EC7C54DFB27489C43C62F6",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "MotionFsmReferenceMissing": 1,
+              "MotionFsmGameLogic": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "3F9FF6684CDE0256C84A83B2064243F2",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotionFsmReferenceMissing": 1,
+              "MotionFsmGameLogic": 1,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "07DE393049D2476F8866F2917B5FC297",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotionFsmReferenceMissing": 1,
+              "MotionFsmGameLogic": 1,
+              "SaveFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_fsmv2_FSM/Conflict/FSM_wakeuplogoflow_fsm",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "REMotionFsmSource": 1
+      },
+      "mapped_count": 1,
+      "source_paths": [
+        "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42.ja"
+      ],
+      "reload_pid": 54132
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "motbank_BP",
+      "source_key": "PRAGMATA|PRAGMATA|character/animation/ch/ch00/ch0000/motbank/ch0000_emp.motbank||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_motbank_BP/Batch/LOC_ch0000_emp/BP_LocomotionCharacter",
+      "output_count": 27,
+      "stages": {
+        "cancel": {
+          "id": "0C574BFE44ED325C7C53C3918F7D538C",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2
+            },
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 257
+            }
+          ]
+        },
+        "rerun": {
+          "id": "CFD1785A491E96461DB12E9B18E4FE9E",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2,
+              "KeptExisting": 1
+            },
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 257,
+              "LocomotionSkeletonApproximation": 22,
+              "LocomotionApproximation": 7
+            }
+          ]
+        },
+        "override": {
+          "id": "6F5C8F8E4E10FB78F8B6E68C8A7B53FC",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 257,
+              "LocomotionSkeletonApproximation": 22,
+              "LocomotionGraphExists": 1
+            }
+          ]
+        },
+        "conflict": {
+          "id": "8F21505844576E1A09B42CA07F614CC1",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 257,
+              "LocomotionSkeletonApproximation": 22,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "A22FA4F74CD3B75310549C8AC504E3CA",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "MotbankRuntimeSemantics": 1,
+              "SkippedMotion": 257,
+              "LocomotionSkeletonApproximation": 22,
+              "LocomotionApproximation": 7,
+              "SaveFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_motbank_BP/Conflict/LOC_ch0000_emp/BP_LocomotionCharacter",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "REMotionLibrarySource": 1,
+        "AnimSequence": 22,
+        "BlendSpace": 1,
+        "BlendSpace1D": 1,
+        "AnimBlueprint": 1,
+        "Blueprint": 1
+      },
+      "mapped_count": 27,
+      "source_paths": [
+        "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/animation/ch/ch00/ch0000/motbank/ch0000_emp.motbank.4"
+      ],
+      "reload_pid": 54132
+    },
+    {
+      "game": "MHWILDS",
+      "kind": "motlist_bound",
+      "source_key": "MHWILDS_Local|MHWILDS|motion/player/common/plc_basemove_mir/plc_basemove_mir.motlist||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_motlist_bound/Batch/A_plc_basemove_mir_169_217_plc_BaseMove_217",
+      "output_count": 3,
+      "stages": {
+        "cancel": {
+          "id": "2D34844C4AA08B51D278A0BFDB796745",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3
+            },
+            {}
+          ]
+        },
+        "rerun": {
+          "id": "376F65E7414B55813DB76980806A27A6",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "UnsupportedSceneComponent": 3,
+              "KeptExisting": 1
+            },
+            {
+              "AnimationBindingWarning": 2
+            }
+          ]
+        },
+        "override": {
+          "id": "5618C8054DB93CDB143204A417A953B7",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "AnimationBindingWarning": 2
+            }
+          ]
+        },
+        "conflict": {
+          "id": "935C9A3E41CA345D3A9E798BCE3F4EBA",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "AnimationBindingWarning": 2,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "1165B734481C95E52550BE9D01233C75",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "AnimationBindingWarning": 2,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/MHWILDS_motlist_bound/Conflict/A_plc_basemove_mir_169_217_plc_BaseMove_217",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "REMotionLibrarySource": 1,
+        "AnimSequence": 2
+      },
+      "mapped_count": 3,
+      "source_paths": [
+        "F:/Reverse/REEngine/MHW/natives/stm/motion/player/common/plc_basemove_mir/plc_basemove_mir.motlist.992"
+      ],
+      "reload_pid": 66796
+    },
+    {
+      "game": "PRAGMATA",
+      "kind": "motlist_bound",
+      "source_key": "PRAGMATA|PRAGMATA|character/animation/ch/ch00/ch0000/motlist/ch0000_develop.motlist||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_motlist_bound/Batch/A_ch0000_develop_2_100_md08001_ch0000_Watch_Together_Start",
+      "output_count": 3,
+      "stages": {
+        "cancel": {
+          "id": "0D7B41B446D8E428EE9D7B9429AE1A1F",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2
+            },
+            {}
+          ]
+        },
+        "rerun": {
+          "id": "C1DD5A8E422C9AED7599269AA3633556",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 2,
+              "KeptExisting": 1
+            },
+            {
+              "AnimationBindingWarning": 3
+            }
+          ]
+        },
+        "override": {
+          "id": "E2DFD2EE4EFD857D600A9583659ABAC7",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "AnimationBindingWarning": 3
+            }
+          ]
+        },
+        "conflict": {
+          "id": "779465674DB143F1536334A59DB96EAD",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "AnimationBindingWarning": 3,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "3F10B277453C726808C49B9F7A25D60C",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "AnimationBindingWarning": 3,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/PRAGMATA_motlist_bound/Conflict/A_ch0000_develop_2_100_md08001_ch0000_Watch_Together_Start",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "AnimSequence": 3
+      },
+      "mapped_count": 3,
+      "source_paths": [
+        "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/animation/ch/ch00/ch0000/motlist/ch0000_develop.motlist.1057"
+      ],
+      "reload_pid": 54132
+    },
+    {
+      "game": "ONIMUSHA",
+      "kind": "motlist_body",
+      "source_key": "ONIMUSHA|ONIMUSHA|motion/player/common/plc_basemove/plc_basemove.motlist||",
+      "main": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_motlist_body/Batch/A_plc_basemove_164_642_plc_BaseMove_642",
+      "output_count": 24,
+      "stages": {
+        "cancel": {
+          "id": "DFE1255D46665BA50AC76FA3D0C64E0D",
+          "state": "CANCELLED",
+          "outcomes": [
+            "IMPORTED",
+            "CANCELLED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5
+            },
+            {
+              "SkippedMotion": 168
+            }
+          ]
+        },
+        "rerun": {
+          "id": "975C52124EDBF7A4C8576CACC889A3BF",
+          "state": "COMPLETED",
+          "outcomes": [
+            "SKIPPED",
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SceneApproximation": 3,
+              "UnsupportedSceneComponent": 5,
+              "KeptExisting": 1
+            },
+            {
+              "SkippedMotion": 168,
+              "AnimationBindingWarning": 23
+            }
+          ]
+        },
+        "override": {
+          "id": "1B8B7FED4E274858CF8BB58D38D01399",
+          "state": "COMPLETED",
+          "outcomes": [
+            "IMPORTED"
+          ],
+          "issue_codes": [
+            {
+              "SkippedMotion": 168,
+              "AnimationBindingWarning": 23
+            }
+          ]
+        },
+        "conflict": {
+          "id": "D2DE0AEA430F9FE7AF43DDAD3139C981",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SkippedMotion": 168,
+              "AnimationBindingWarning": 23,
+              "TypeConflict": 1
+            }
+          ]
+        },
+        "save_failure": {
+          "id": "97DC79414B189DFA64A528A5CB856E73",
+          "state": "COMPLETED",
+          "outcomes": [
+            "FAILED"
+          ],
+          "issue_codes": [
+            {
+              "SkippedMotion": 168,
+              "AnimationBindingWarning": 23,
+              "ImportFailed": 1
+            }
+          ]
+        }
+      },
+      "conflict_sentinel": "/Game/RE2UEAcceptance/ServiceEdgesB13Final/ONIMUSHA_motlist_body/Conflict/A_plc_basemove_164_642_plc_BaseMove_642",
+      "failure_registry_count": 0,
+      "failure_mapping_count": 0,
+      "reloaded_classes": {
+        "REMotionLibrarySource": 1,
+        "AnimSequence": 23
+      },
+      "mapped_count": 24,
+      "source_paths": [
+        "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/player/common/plc_basemove/plc_basemove.motlist.1036"
+      ],
+      "reload_pid": 19804
+    }
+  ],
+  "scene_failures": {
+    "MHWILDS": {
+      "fresh_level_failed": {
+        "ApproximateMaterial": 1,
+        "SceneApproximation": 3,
+        "SceneSaveFailed": 1
+      },
+      "removed_outputs": 6,
+      "failure_task": "E8AD7EE0490D7E29043C068D9CCD94DB",
+      "retry_task": "CDD240D842DD2DC71EA4BFB491014922",
+      "original_world_locked": {
+        "ApproximateMaterial": 1,
+        "SceneApproximation": 3,
+        "SceneSaveFailed": 1,
+        "ModifiedNotRolledBack": 5
+      },
+      "original_world_file_preserved": true,
+      "override_repair_task": "7B8C79A34BE7639C50793CA734EF66A6",
+      "modified_world_new_dependencies": {
+        "ApproximateMaterial": 1,
+        "SceneApproximation": 3,
+        "SceneSaveFailed": 1,
+        "RetainedDependency": 5,
+        "ModifiedNotRolledBack": 1
+      },
+      "retained_files": [
+        "L_drawmesh.umap",
+        "SceneAssets\\art\\library\\ground\\001\\textures\\megascans\\surface\\sand_fine_sj0jahwa_00\\T_Linear_ms_sj0jahwa_00_nrrc.uasset",
+        "SceneAssets\\art\\stage\\st102\\st102_a00\\textures\\T_morihako_enkei01.uasset",
+        "SceneAssets\\art\\stage\\st604\\st604_a00\\Bindings\\9834aafd22adda5edcbba0c1831899de\\MI_lambert1_Mat__P_Env_BaseSimple83.uasset",
+        "SceneAssets\\art\\stage\\st604\\st604_a00\\Bindings\\9834aafd22adda5edcbba0c1831899de\\SM_st604_a00_00.uasset",
+        "SceneAssets\\MaterialRoutes\\MR_DD2SurfaceV3_Opaque_OneSided_29217049553c4457a06ba0e990a76c2e.uasset"
+      ],
+      "retained_task": "487A10954F369FA67602A893DE704668",
+      "pids": [
+        52152,
+        66796,
+        62956
+      ]
+    },
+    "ONIMUSHA": {
+      "fresh_level_failed": {
+        "ApproximateMaterial": 1,
+        "SceneApproximation": 2,
+        "UnsupportedSceneComponent": 11,
+        "SceneSaveFailed": 1
+      },
+      "removed_outputs": 13,
+      "failure_task": "ABBCBDCF4A1BB63134953F904CE603DA",
+      "retry_task": "4098C0D647BF63B05A80D79D6F74F252",
+      "original_world_locked": {
+        "ApproximateMaterial": 1,
+        "SceneApproximation": 2,
+        "UnsupportedSceneComponent": 11,
+        "SceneSaveFailed": 1,
+        "ModifiedNotRolledBack": 12
+      },
+      "original_world_file_preserved": true,
+      "override_repair_task": "2BE33E4E45762700176AAE8D0D2AFF75",
+      "modified_world_new_dependencies": {
+        "ApproximateMaterial": 1,
+        "SceneApproximation": 2,
+        "UnsupportedSceneComponent": 11,
+        "SceneSaveFailed": 1,
+        "RetainedDependency": 12,
+        "ModifiedNotRolledBack": 1
+      },
+      "retained_files": [
+        "L_sub_00.umap",
+        "SceneAssets\\art\\library\\ground\\002\\textures\\capcom\\surface\\tx45\\tx45_045_00\\T_Linear_tx45_045_00_nrmr.uasset",
+        "SceneAssets\\art\\library\\ground\\002\\textures\\capcom\\surface\\tx45\\tx45_045_00\\T_tx45_045_00_albd.uasset",
+        "SceneAssets\\art\\model\\stagemodel\\sm46\\sm46_0040\\Bindings\\ee0bb3a739f6833a1652b7daa5121e2d\\MI_sm46_0040_00_A_00_Mat__P_Env_Base_Basic.uasset",
+        "SceneAssets\\art\\model\\stagemodel\\sm46\\sm46_0040\\Bindings\\ee0bb3a739f6833a1652b7daa5121e2d\\MI_sm46_0040_00_A_01_Mat__P_Env_Base_Basic.uasset",
+        "SceneAssets\\art\\model\\stagemodel\\sm46\\sm46_0040\\Bindings\\ee0bb3a739f6833a1652b7daa5121e2d\\MI_sm46_0040_00_A_02_Mat__P_Env_Base_Basic.uasset",
+        "SceneAssets\\art\\model\\stagemodel\\sm46\\sm46_0040\\Bindings\\ee0bb3a739f6833a1652b7daa5121e2d\\SM_sm46_0040_02.uasset",
+        "SceneAssets\\art\\model\\stagemodel\\sm46\\sm46_0040\\textures\\T_Linear_sm46_0040_00_a_00_nrmr.uasset",
+        "SceneAssets\\art\\model\\stagemodel\\sm46\\sm46_0040\\textures\\T_Linear_sm46_0040_00_a_01_nrmr.uasset",
+        "SceneAssets\\art\\model\\stagemodel\\sm46\\sm46_0040\\textures\\T_sm46_0040_00_a_00_albd.uasset",
+        "SceneAssets\\art\\model\\stagemodel\\sm46\\sm46_0040\\textures\\T_sm46_0040_00_a_01_albd.uasset",
+        "SceneAssets\\MaterialRoutes\\MR_DD2SurfaceV3_Opaque_OneSided_47e5084710be3e9837f8495fff73f9e0.uasset",
+        "SceneAssets\\systems\\rendering\\T_Linear_nullwhite.uasset"
+      ],
+      "retained_task": "AF1A67C0439D23B4563354A6FCEDBC27",
+      "pids": [
+        60068,
+        19804,
+        23856
+      ]
+    },
+    "PRAGMATA": {
+      "fresh_level_failed": {
+        "ApproximateMaterial": 1,
+        "SceneApproximation": 2,
+        "UnsupportedSceneComponent": 3,
+        "SceneSaveFailed": 1
+      },
+      "removed_outputs": 6,
+      "failure_task": "2E5E1F7547C58BE484A7948704474151",
+      "retry_task": "F82910E94ADE97F37176B987BC117D05",
+      "original_world_locked": {
+        "ApproximateMaterial": 1,
+        "SceneApproximation": 2,
+        "UnsupportedSceneComponent": 3,
+        "SceneSaveFailed": 1,
+        "ModifiedNotRolledBack": 5
+      },
+      "original_world_file_preserved": true,
+      "override_repair_task": "924673EB4C6FF2E48B4250ACC71B990B",
+      "modified_world_new_dependencies": {
+        "ApproximateMaterial": 1,
+        "SceneApproximation": 2,
+        "UnsupportedSceneComponent": 3,
+        "SceneSaveFailed": 1,
+        "RetainedDependency": 5,
+        "ModifiedNotRolledBack": 1
+      },
+      "retained_files": [
+        "L_st40_300_light_probes.umap",
+        "SceneAssets\\light\\shadowcube\\Bindings\\3dca63f034d1017d9c8fecfbd8260fa5\\MI_lambert1.uasset",
+        "SceneAssets\\light\\shadowcube\\Bindings\\3dca63f034d1017d9c8fecfbd8260fa5\\SM_shadowcube.uasset",
+        "SceneAssets\\mastermaterial\\textures\\T_18gray.uasset",
+        "SceneAssets\\mastermaterial\\textures\\T_Linear_nullnormalroughnesscavity.uasset",
+        "SceneAssets\\MaterialRoutes\\MR_DD2SurfaceV3_Opaque_OneSided_9e567b9bef6ed4367dd1725e1f6bf8fe.uasset"
+      ],
+      "retained_task": "9B414CC34C7F40EDBAF113981F3144F9",
+      "pids": [
+        28592,
+        54132,
+        65980
+      ]
+    }
+  },
+  "native_regression": {
+    "test": "RE2UE.Scene.FailedSaveCleansNewWorld",
+    "state": "Success",
+    "warnings": 13,
+    "errors": 0
+  }
+}

@@ -7,6 +7,12 @@ struct FREAssetTarget
 	UClass* Class = nullptr;
 };
 
+struct FREImportChanges
+{
+	TArray<UObject*> Created, Modified;
+	void Cleanup(FREItemResult& Result) const;
+};
+
 namespace RE2UE
 {
 	UClass* TextureClass(ERETextureShape Shape);
@@ -15,5 +21,6 @@ namespace RE2UE
 	bool ImportPrepared(FREPreparedAsset& Prepared,
 	    const FREOperationRequest& Request,
 	    TSet<FString>& CompletedDependencies,
-	    FREItemResult& Result);
+	    FREItemResult& Result,
+	    FREImportChanges* SceneChanges = nullptr);
 } // namespace RE2UE

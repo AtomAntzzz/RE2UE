@@ -413,3 +413,34 @@ bool FRESceneTextureFailureTest::RunTest(const FString&)
 	TestEqual(TEXT("Geometry retained despite texture failure"), Components, 1);
 	return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRESceneSaveFailureTest, "RE2UE.Scene.FailedSaveCleansNewWorld", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRESceneSaveFailureTest::RunTest(const FString&)
+{
+	FREPreparedAsset Prepared;
+	Prepared.Type = TEXT("scn");
+	Prepared.LogicalPath = TEXT("save_failure.scn");
+	Prepared.Scene.Nodes.AddDefaulted();
+
+	FREOperationRequest Request;
+	Request.Mode = EREImportMode::Flat;
+	Request.FlatTarget = FString(TEXT("/Game/RE2UEAcceptance/SceneFailure")) / FGuid::NewGuid().ToString();
+	const FString Blocker = FPackageName::LongPackageNameToFilename(Request.FlatTarget);
+	IFileManager::Get().MakeDirectory(*FPaths::GetPath(Blocker), true);
+	if (!TestTrue(TEXT("Create a file at the requested output directory"), FFileHelper::SaveStringToFile(TEXT("test"), *Blocker)))
+	{
+		return false;
+	}
+
+	AddExpectedError(TEXT("Error (moving|deleting) file"), EAutomationExpectedErrorFlags::Contains, 0);
+	TSet<FString> Completed;
+	FREItemResult Result;
+	const bool bImported = RE2UE::ImportPrepared(Prepared, Request, Completed, Result);
+	IFileManager::Get().Delete(*Blocker);
+	TestFalse(TEXT("Saving the new map fails"), bImported);
+	TestTrue(TEXT("Failed save is reported"), Result.Issues.ContainsByPredicate([](const FREIssue& I) { return I.Code == TEXT("SceneSaveFailed"); }));
+	const FString Target = RE2UE::Targets(Prepared, Request).Last().Package;
+	TestNull(TEXT("Failed world cannot be mistaken for a kept map on retry"), RE2UE::ExistingAsset(Target));
+	TestFalse(TEXT("Failed map was not completed"), Completed.Contains(Target));
+	return true;
+}

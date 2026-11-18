@@ -142,7 +142,83 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 	return Out;
 }
 
-bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& Completed, FREItemResult& Result)
+void FREImportChanges::Cleanup(FREItemResult& Result) const
+{
+	// Walk only the graph touched by this import. Existing objects are never
+	// rolled back; keep the new dependencies they actually reference.
+	TArray<UObject*> Referencers = Modified;
+	TSet<UObject*> Retained;
+	for (int32 Index = 0; Index < Referencers.Num(); ++Index)
+	{
+		TArray<UObject*> References;
+		FReferenceFinder Finder(References, nullptr, false, true, false, true);
+		UObject* Owner = Referencers[Index];
+		Finder.FindReferences(Owner);
+		// A level owns its actors and components; their mesh references are not direct references of the UWorld.
+		ForEachObjectWithOuter(Owner, [&](UObject* Inner) { Finder.FindReferences(Inner); }, true);
+		for (UObject* Reference : References)
+		{
+			if (Created.Contains(Reference) && !Retained.Contains(Reference))
+			{
+				Retained.Add(Reference);
+				Referencers.Add(Reference);
+			}
+		}
+	}
+	TArray<UObject*> Discard;
+	TArray<FString> DiscardPackages;
+	for (UObject* Object : Created)
+	{
+		if (Retained.Contains(Object))
+		{
+			RE2UE::Issue(Result,
+			    TEXT("RetainedDependency"),
+			    TEXT("Cleanup"),
+			    Object->GetPathName(),
+			    NSLOCTEXT("RE2UE", "KeepNewDependenciesReferencedByModifiedObjects", "Keep new dependencies referenced by modified objects").ToString(),
+			    NSLOCTEXT("RE2UE", "ReviewTogetherWithTheAffectedAssets", "Review together with the affected assets").ToString(),
+			    false);
+		}
+		else
+		{
+			Discard.Add(Object);
+			DiscardPackages.Add(Object->GetOutermost()->GetName());
+		}
+	}
+	for (UObject* Object : Modified)
+	{
+		RE2UE::Issue(Result,
+		    TEXT("ModifiedNotRolledBack"),
+		    TEXT("Cleanup"),
+		    Object->GetPathName(),
+		    NSLOCTEXT("RE2UE", "ExistingObjectsWereModifiedAndMayBeUnsavedOr", "Existing objects were modified and may be unsaved or partially saved; changes were not rolled back").ToString(),
+		    NSLOCTEXT("RE2UE", "ReviewTheChangesAndRetryTheImport", "Review the changes and retry the import").ToString(),
+		    false);
+	}
+	if (!Discard.IsEmpty())
+	{
+		ObjectTools::ForceDeleteObjects(Discard, false);
+	}
+	for (const auto& Package : DiscardPackages)
+	{
+		if (FPackageName::DoesPackageExist(Package) || RE2UE::ExistingAsset(Package))
+		{
+			RE2UE::Issue(Result,
+			    TEXT("CleanupResidual"),
+			    TEXT("Cleanup"),
+			    Package,
+			    NSLOCTEXT("RE2UE", "NewAssetsCouldNotBeCleanedUp", "New assets could not be cleaned up").ToString(),
+			    NSLOCTEXT("RE2UE", "CheckForLeftoverAssets", "Check for leftover assets").ToString(),
+			    false);
+		}
+		else
+		{
+			Result.Assets.Remove(Package);
+		}
+	}
+}
+
+bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& Completed, FREItemResult& Result, FREImportChanges* SceneChanges)
 {
 	if (Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || (IsPlayerLocomotionBank(Prepared.LogicalPath) && !Request.LocomotionTargetMesh.IsEmpty()))
 	{
@@ -478,7 +554,8 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		}
 		Parents.Add(Material.Parent, Parent);
 	}
-	TArray<UObject*> Created, Modified, ToSave;
+	FREImportChanges Changes;
+	TArray<UObject*> ToSave;
 	auto Acquire = [&](const FString& Package, UClass* Class, bool& bWrite, bool bShared = false) -> UObject*
 	{
 		UObject* Object = ExistingAsset(Package);
@@ -493,13 +570,13 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			                   UAnimBlueprint::StaticClass(),
 			                   UAnimBlueprintGeneratedClass::StaticClass())
 			             : NewObject<UObject>(CreatePackage(*Package), Class, FName(FPackageName::GetShortName(Package)), RF_Public | RF_Standalone | RF_Transactional);
-			Created.Add(Object);
+			Changes.Created.Add(Object);
 			FAssetRegistryModule::AssetCreated(Object);
 		}
 		else if (bWrite)
 		{
 			Object->Modify();
-			Modified.Add(Object);
+			Changes.Modified.Add(Object);
 		}
 		// A failed earlier import can retain a new route through a modified MI.
 		// Reuse its configuration, but still save it if no package exists on disk.
@@ -518,71 +595,12 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		    Path,
 		    Message,
 		    NSLOCTEXT("RE2UE", "FixTheIssuesAndReimportSeeTheAffectedObject", "Fix the issues and reimport; see the affected object list").ToString());
-		// Walk only the graph touched by this import. Existing objects are never
-		// rolled back; keep the new dependencies they actually reference.
-		TArray<UObject*> Referencers = Modified;
-		TSet<UObject*> Retained;
-		for (int32 Index = 0; Index < Referencers.Num(); ++Index)
+		// Old objects modified by a failed child may still reference an earlier scene dependency.
+		if (SceneChanges)
 		{
-			TArray<UObject*> References;
-			FReferenceFinder Finder(References, nullptr, false, true, false, true);
-			Finder.FindReferences(Referencers[Index]);
-			for (UObject* Reference : References)
-			{
-				if (Created.Contains(Reference) && !Retained.Contains(Reference))
-				{
-					Retained.Add(Reference);
-					Referencers.Add(Reference);
-				}
-			}
+			SceneChanges->Modified.Append(Changes.Modified);
 		}
-		TArray<UObject*> Discard;
-		TArray<FString> DiscardPackages;
-		for (UObject* Object : Created)
-		{
-			if (Retained.Contains(Object))
-			{
-				Issue(Result,
-				    TEXT("RetainedDependency"),
-				    TEXT("Cleanup"),
-				    Object->GetPathName(),
-				    NSLOCTEXT("RE2UE", "KeepNewDependenciesReferencedByModifiedObjects", "Keep new dependencies referenced by modified objects").ToString(),
-				    NSLOCTEXT("RE2UE", "ReviewTogetherWithTheAffectedAssets", "Review together with the affected assets").ToString(),
-				    false);
-			}
-			else
-			{
-				Discard.Add(Object);
-				DiscardPackages.Add(Object->GetOutermost()->GetName());
-			}
-		}
-		for (UObject* Object : Modified)
-		{
-			Issue(Result,
-			    TEXT("ModifiedNotRolledBack"),
-			    TEXT("Cleanup"),
-			    Object->GetPathName(),
-			    NSLOCTEXT("RE2UE", "ExistingObjectsWereModifiedAndMayBeUnsavedOr", "Existing objects were modified and may be unsaved or partially saved; changes were not rolled back").ToString(),
-			    NSLOCTEXT("RE2UE", "ReviewTheChangesAndRetryTheImport", "Review the changes and retry the import").ToString(),
-			    false);
-		}
-		if (!Discard.IsEmpty())
-		{
-			ObjectTools::ForceDeleteObjects(Discard, false);
-		}
-		for (const auto& Package : DiscardPackages)
-		{
-			if (FPackageName::DoesPackageExist(Package) || ExistingAsset(Package))
-			{
-				Issue(Result,
-				    TEXT("CleanupResidual"),
-				    TEXT("Cleanup"),
-				    Package,
-				    NSLOCTEXT("RE2UE", "NewAssetsCouldNotBeCleanedUp", "New assets could not be cleaned up").ToString(),
-				    NSLOCTEXT("RE2UE", "CheckForLeftoverAssets", "Check for leftover assets").ToString(),
-				    false);
-			}
-		}
+		Changes.Cleanup(Result);
 		return false;
 	};
 	TMap<FString, UTexture*> Textures;
@@ -697,7 +715,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			// Deleting a Physics Asset can clear the surviving graph's reference.
 			// Restore only that reference; do not replace a kept user's graph.
 			Blueprint->Modify();
-			Modified.AddUnique(Blueprint);
+			Changes.Modified.AddUnique(Blueprint);
 			if (!RepairChainAnimationPhysics(Blueprint, Physics, Error))
 			{
 				return Fail(Plan[1].Package, Error);
@@ -819,6 +837,11 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	for (const auto& Target : Plan)
 	{
 		Completed.Add(Target.Package);
+	}
+	if (SceneChanges)
+	{
+		SceneChanges->Created.Append(Changes.Created);
+		SceneChanges->Modified.Append(Changes.Modified);
 	}
 	Result.MainAsset = MainPackage;
 	Result.Outcome = EREItemOutcome::Imported;

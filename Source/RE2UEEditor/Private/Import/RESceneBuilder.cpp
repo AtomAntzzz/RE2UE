@@ -161,6 +161,7 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 		return false;
 	}
 	const auto ChildRequest = SceneDependencyRequest(Request);
+	FREImportChanges Changes;
 	TMap<FString, UObject*> Meshes;
 	for (const auto& Pair : Prepared.SceneMeshes)
 	{
@@ -178,7 +179,7 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 		auto ChildResult = Child.Result;
 		FString Error;
 		const bool bReady = (!Request.bReplaceExisting && ExistingAsset(Package)) || LoadSceneMeshPayload(Child, ChildRequest, Completed, Result, Error);
-		if (bReady && ImportPrepared(Child, ChildRequest, Completed, ChildResult))
+		if (bReady && ImportPrepared(Child, ChildRequest, Completed, ChildResult, &Changes))
 		{
 			Meshes.Add(Pair.Key, ExistingAsset(ChildResult.MainAsset));
 		}
@@ -218,10 +219,12 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 		World.Reset(CastChecked<UWorld>(Factory->FactoryCreateNew(
 		    UWorld::StaticClass(), CreatePackage(*MainPackage), FName(FPackageName::GetShortName(MainPackage)), RF_Public | RF_Standalone | RF_Transactional, nullptr, GWarn)));
 		FAssetRegistryModule::AssetCreated(World.Get());
+		Changes.Created.Add(World.Get());
 	}
 	else
 	{
 		World->Modify();
+		Changes.Modified.Add(World.Get());
 		if (!World->IsInitialized())
 		{
 			World->InitWorld(UWorld::InitializationValues().ShouldSimulatePhysics(false).CreateNavigation(false).CreateAISystem(false));
@@ -368,7 +371,13 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 	Args.SaveFlags = SAVE_NoError;
 	if (!UPackage::SavePackage(Package, World.Get(), *Filename, Args))
 	{
-		Problem(TEXT("SceneSaveFailed"), Filename, NSLOCTEXT("RE2UE", "SceneSaveFailed", "Unreal Engine could not save the level. The generated level remains in memory for inspection.").ToString());
+		Problem(TEXT("SceneSaveFailed"), Filename, NSLOCTEXT("RE2UE", "UEFailedToSaveTheAsset", "UE failed to save the asset").ToString());
+		for (const UObject* Asset : Changes.Created)
+		{
+			Completed.Remove(Asset->GetOutermost()->GetName());
+		}
+		World.Reset();
+		Changes.Cleanup(Result);
 		return false;
 	}
 	Completed.Add(MainPackage);
