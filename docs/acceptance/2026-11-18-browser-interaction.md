@@ -34,3 +34,17 @@
 | PRAGMATA | SM_sm26_008_09 | StaticMeshActor | [拖入](evidence/2026-11-18-browser-interaction/prag-drop-result.jpg) · [放置](evidence/2026-11-18-browser-interaction/prag-place-result.jpg) |
 
 六个任务各报告导入 1、警告 1、失败 0。PRAGMATA 的日志显示按材质名找到同目录的共享 MDF，还列出了表面近似处理。三次放置后，场景大纲中出现三个模型，读取其坐标均为 (0, 0, 0)。又从内容浏览器目标目录逐个加载对应模型，三项均成功。临时关卡未保存。[PRAGMATA 日志](evidence/2026-11-18-browser-interaction/prag-place-log.jpg) · [场景截图](evidence/2026-11-18-browser-interaction/placed-actors.jpg) · [实例与资产路径](evidence/2026-11-18-browser-interaction/placed-actors.json)
+
+## 正式库的检索、收藏、集合、定位与重载
+
+在正常渲染的 G004 编辑器 PID 78756 中打开三份正式库，各检查一个已经导入的资源。鬼武者先选 Scene Files，再按路径末尾检索；PRAGMATA 先选 MOTBANK Files，再按文件名检索。各剩一个结果。将这两个分类分别加入收藏，并从结果卡片创建同名验收集合 `B02_20261118`。收藏分类和集合各归所属库。此前荒野的收藏、集合与类型多选见本页首节。[鬼武者检索](evidence/2026-11-18-formal-browser/oni-filter.jpg) · [PRAGMATA 检索和集合](evidence/2026-11-18-formal-browser/prag-collection.jpg)
+
+| 正式库 | 来源与依赖窗口 | 从“Find in Content Browser”定位后选中的资产 |
+| --- | --- | --- |
+| MHWILDS_Local（40,885 项） | drawmesh.scn 的悬停提示列出本地 `drawmesh.scn.21`、8 条已记录依赖、导入时来源和有效的平铺映射。[提示](evidence/2026-11-18-formal-browser/wilds-source.jpg) | [L_drawmesh](evidence/2026-11-18-formal-browser/wilds-located.jpg) |
+| ONIMUSHA（49,708 项） | area217_000/sm/sm.scn 的提示列出 880 条已记录依赖。实际打开详情后能看到已找到的模型、MDF 和贴图，以及未检查的可选材质输入。[来源](evidence/2026-11-18-formal-browser/oni-source.jpg) · [依赖](evidence/2026-11-18-formal-browser/oni-deps.jpg) | [L_sm](evidence/2026-11-18-formal-browser/oni-located.jpg) |
+| PRAGMATA（45,356 项） | ch0000_emp.motbank 详情显示源键、引用的 ch0000_general.motlist.1057 和逐动作诊断；右键菜单列出生成的动作库、动作、混合空间与蓝图。[详情](evidence/2026-11-18-formal-browser/prag-deps.jpg) · [映射菜单](evidence/2026-11-18-formal-browser/prag-locate-menu.jpg) | [ML_ch0000_emp](evidence/2026-11-18-formal-browser/prag-located.jpg) |
+
+关闭并重启编辑器到 PID 78532。点击收藏栏的 Scene Files 和 MOTBANK Files 分别回到鬼武者和 PRAGMATA 的正确分类。在搜索框为空时从各库左下角打开集合，鬼武者只显示 sm.scn，PRAGMATA 只显示 ch0000_emp.motbank。再分别点击“Reload Catalog and Thumbnails”，两次都从对应正式包重新加载，条数与重启前一致。两个测试集合和原有收藏均保留在本机。[鬼武者重开](evidence/2026-11-18-formal-browser/oni-reopened.jpg) · [PRAGMATA 重开](evidence/2026-11-18-formal-browser/prag-reopened.jpg) · [集合成员](evidence/2026-11-18-formal-browser/collection-members.json) · [两进程日志](evidence/2026-11-18-formal-browser/reload-log.txt)
+
+三次资源定位、两次收藏与集合独立重开、两次菜单重载均通过。依赖页允许查看当时的验证结果与警告，覆盖范围为表中样本。PRAGMATA 的动作库有多条映射，悬停提示在当前屏幕显示不全，逐个定位目标可在右键菜单查看。本次补验既有浏览器功能，旧资产和交付标准无需更新。

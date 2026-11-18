@@ -27,7 +27,7 @@
 | 编号 | 能力 | 当前实现与证据层级 | 距离交付标准 |
 | --- | --- | --- | --- |
 | B01 | 库安装与维护 | 已建库并逐条验证源路径，真实用户Editor安装/绑定已使用；[版本证据](../acceptance/2026-11-17-library-source-versions.md) | 三作小库完成建库、编辑导出、绑定、升级与模型缩略图重开。升级保留旧编辑及原图。[界面](../acceptance/2026-11-18-browser-interaction.md)、[升级与重开](../acceptance/2026-11-18-three-game-library-upgrade-and-category-filters.md)。 |
-| B02 | 原生浏览与交互 | 新增格式已接原生类型与导入入口，用户正常Editor已使用绑定服务 | 实际界面已验证三游戏模型卡片拖入内容浏览器及放置。荒野额外完成收藏和集合跨进程读取及 MESH/TEX 多选；其它组合按[实测清单](../acceptance/2026-11-18-browser-interaction.md)判断。 |
+| B02 | 原生浏览与交互 | 新增格式已接原生类型与导入入口，用户正常Editor已使用绑定服务 | 实际界面已验证三游戏模型卡片拖入内容浏览器及放置。三库均有映射定位及收藏、集合跨进程读取证据；鬼武者和 PRAGMATA 另测路径检索和正式库菜单重载，荒野另测 MESH/TEX 多选。其它组合按[实测清单](../acceptance/2026-11-18-browser-interaction.md)判断。 |
 | B03 | PAK选择性提取 | 真实Slate流程已执行三游戏177文件、预览/提取/已有跳过/运行取消，独立字节一致；[PAK证据](../acceptance/2026-11-17-three-game-pak.md) | 对三作 67 个当前 PAK 完成 40 次预览，每作逐项核对 12 种用途。PRAGMATA 原固定库缺少视频，补入实际路径后能定位普通及流式文件。[逐用途结果](../acceptance/2026-11-18-three-game-library-upgrade-and-category-filters.md)。 |
 | B04 | 主动补提依赖 | MDF、贴图/streaming、SCN/PFB和动作引用递归与版本歧义已接；两份动作依赖按当前25PAK补提并重检通过 | 固定全库已完成，最新汇总见下方R17；两份动作依赖补提不代表全部依赖已闭合；见下方B04/B08，其他依赖分别核对 |
 | B05 | MESH/MPLY/STMESH模型 | MESH两轮合并可读5,469/5,470，STMESH全187份独立全部LOD数值通过并已代表实导；[证据](../acceptance/2026-11-17-three-game-mesh.md)  R12真实头部默认部件、同材质分段、6LOD实导与正常RHI独立重载通过；[证据](../acceptance/2026-11-18-onimusha-modelparts.md)。| 固定全库最新结果见下方R17；模型全部主要结构的独立重载/覆盖及画面仍待；异常源数据逐文件保留  R9 第三 UV 的本游戏真实代表尚未专测；Wilds type-6 准入不扩至本游戏，不继承其数值/实导范围。 单部件、场景实例条件与运行时部件切换未接。|
