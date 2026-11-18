@@ -1,4 +1,5 @@
 #include "RETextureDecoder.h"
+#include "Formats/REFormats.h"
 #include "TextureFormatManager.h"
 #include "Interfaces/ITextureFormat.h"
 #include "Memory/SharedBuffer.h"
@@ -30,18 +31,19 @@ bool RE2UE::DecodeBC(TConstArrayView<uint8> Bytes,
 		FMemory::Memcpy(Image.RawData.GetData(), Bytes.GetData(), Bytes.Num());
 		return true;
 	}
-	if (PixelFormat == PF_R8G8B8A8)
+	if (PixelFormat == PF_R8G8B8A8 || PixelFormat == PF_R8G8)
 	{
-		if (Width <= 0 || Height <= 0 || Bytes.Num() % 4 != 0 || int64(Width) * Height != Bytes.Num() / 4)
+		const int32 Channels = PixelFormat == PF_R8G8 ? 2 : 4;
+		if (Width <= 0 || Height <= 0 || int64(Width) * Height * Channels != Bytes.Num())
 		{
-			Error = TEXT("Invalid RGBA8 dimensions or pixel length");
+			Error = TEXT("Invalid RG8/RGBA8 dimensions or pixel length");
 			return false;
 		}
 		Image.Init(Width, Height, ERawImageFormat::BGRA8, bSRGB ? EGammaSpace::sRGB : EGammaSpace::Linear);
 		auto Pixels = Image.AsBGRA8();
-		for (int32 I = 0; I < Bytes.Num() / 4; ++I)
+		for (int32 I = 0; I < Bytes.Num() / Channels; ++I)
 		{
-			Pixels[I] = FColor(Bytes[I * 4], Bytes[I * 4 + 1], Bytes[I * 4 + 2], Bytes[I * 4 + 3]);
+			Pixels[I] = FColor(Bytes[I * Channels], Bytes[I * Channels + 1], Channels == 4 ? Bytes[I * Channels + 2] : 0, Channels == 4 ? Bytes[I * Channels + 3] : 255);
 		}
 		return true;
 	}
@@ -127,5 +129,30 @@ bool RE2UE::DecodeBC(TConstArrayView<uint8> Bytes,
 	}
 	// Decoded values retain their original encoding; metadata controls later interpretation.
 	Image.GammaSpace = bSRGB && PixelFormat != PF_BC6H ? EGammaSpace::sRGB : EGammaSpace::Linear;
+	return true;
+}
+
+bool RE2UE::DecodeTexture(const FRETexture& Texture, bool bSRGB, FImage& Image, FString& Error)
+{
+	const int32 Slices = Texture.Depth * Texture.Images;
+	const int32 SliceBytes = Texture.Blocks.Num() / Slices;
+	for (int32 S = 0; S < Slices; ++S)
+	{
+		FImage Slice;
+		if (!DecodeBC(MakeArrayView(Texture.Blocks).Slice(S * SliceBytes, SliceBytes), Texture.Width, Texture.Height, Texture.Format, bSRGB, Slice, Error, Texture.bSignedBC6))
+		{
+			return false;
+		}
+		if (Slices == 1)
+		{
+			Image = MoveTemp(Slice);
+			return true;
+		}
+		if (S == 0)
+		{
+			Image.Init(Texture.Width, Texture.Height, Slices, Slice.Format, Slice.GammaSpace);
+		}
+		FMemory::Memcpy(Image.RawData.GetData() + S * Slice.RawData.Num(), Slice.RawData.GetData(), Slice.RawData.Num());
+	}
 	return true;
 }

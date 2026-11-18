@@ -48,6 +48,7 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 		RGBA16Float = 10,
 		RGBA8Unorm = 28,
 		RGBA8UnormSRGB = 29,
+		RG8Unorm = 49,
 		R8Unorm = 61,
 		BC1Unorm = 71,
 		BC1UnormSRGB = 72,
@@ -77,12 +78,19 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	FRETexture Texture;
 	Texture.Width = R.Read<uint16>(8, TEXT("width"));
 	Texture.Height = R.Read<uint16>(10, TEXT("height"));
-	const uint8 Images = R.Read<uint8>(14, TEXT("images")), TableBytes = R.Read<uint8>(15, TEXT("mip table size"));
-	if (!Texture.Width || !Texture.Height || R.Read<uint16>(12, TEXT("depth")) != 1 || Images != 1 || !TableBytes ||
-	    TableBytes % 16)
+	Texture.Depth = R.Read<uint16>(12, TEXT("depth"));
+	Texture.Images = R.Read<uint8>(14, TEXT("images"));
+	const uint8 TableBytes = R.Read<uint8>(15, TEXT("mip table size"));
+	const uint32 Marker = R.Read<uint32>(24, TEXT("cube marker"));
+	if (!Texture.Width || !Texture.Height || !Texture.Depth || !Texture.Images || !TableBytes || TableBytes % 16 || (Texture.Depth > 1 && Texture.Images > 1) || (Marker != 0 && Marker != 4))
 	{
-		return R.Fail(TEXT("dimensions"), 8, TEXT("only nonempty 2D single-image textures are supported"));
+		return R.Fail(TEXT("dimensions"), 8, TEXT("empty or unsupported texture shape"));
 	}
+	if (Marker == 4 && (Texture.Images != 6 || Texture.Depth != 1 || Texture.Width != Texture.Height))
+	{
+		return R.Fail(TEXT("cube marker"), 24, TEXT("a cube requires six square faces and depth one"));
+	}
+	Texture.Shape = Marker == 4 ? ERETextureShape::Cube : Texture.Depth > 1 ? ERETextureShape::Volume : Texture.Images > 1 ? ERETextureShape::Texture2DArray : ERETextureShape::Texture2D;
 	const EDxgiFormat Format = static_cast<EDxgiFormat>(R.Read<uint32>(16, TEXT("DXGI format")));
 	int32 BlockSize = 16, BlockWidth = 4;
 	switch (Format)
@@ -95,6 +103,11 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	case EDxgiFormat::R8Unorm:
 		Texture.Format = PF_G8;
 		BlockSize = 1;
+		BlockWidth = 1;
+		break;
+	case EDxgiFormat::RG8Unorm:
+		Texture.Format = PF_R8G8;
+		BlockSize = 2;
 		BlockWidth = 1;
 		break;
 	case EDxgiFormat::RGBA8Unorm:
@@ -135,26 +148,28 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	default:
 		return R.Fail(TEXT("DXGI format"), 16, TEXT("unsupported texture encoding"));
 	}
-	if (!R.Range(40, TableBytes, 1, TEXT("mip table")))
+	if (!R.Range(40, TableBytes, Texture.Images, TEXT("mip table")))
 	{
 		return false;
 	}
-	const uint64 TableEnd = 40 + TableBytes;
+	const uint64 TableEnd = 40 + uint64(TableBytes) * Texture.Images;
 	const uint32 MipCount = TableBytes / 16;
-	const uint64 Payload = TableEnd + MipCount * 8;
+	const uint32 RecordCount = MipCount * Texture.Images;
+	const uint64 Payload = TableEnd + RecordCount * 8;
 	bool bChunked = bChunkVersion && Payload <= uint64(Bytes.Num());
 	uint64 PhysicalEnd = Payload, LogicalEnd = TableEnd;
-	for (uint32 Mip = 0; bChunkVersion && Mip < MipCount; ++Mip)
+	for (uint32 Record = 0; bChunkVersion && Record < RecordCount; ++Record)
 	{
-		const uint64 H = 40 + Mip * 16;
+		const uint32 Mip = Record % MipCount;
+		const uint64 H = 40 + Record * 16;
 		const uint64 Offset = R.Read<uint64>(H, TEXT("logical mip offset"));
 		const uint32 Size = R.Read<uint32>(H + 12, TEXT("logical mip size"));
 		if (Offset != LogicalEnd) return R.Fail(TEXT("logical mip offset"), H, TEXT("noncontiguous mip layout"));
-		LogicalEnd += Size;
+		LogicalEnd += uint64(Size) * FMath::Max(Texture.Depth >> Mip, 1);
 		if (bChunked)
 		{
-			const uint32 Stored = R.Read<uint32>(TableEnd + Mip * 8, TEXT("stored mip size"));
-			const uint32 Relative = R.Read<uint32>(TableEnd + Mip * 8 + 4, TEXT("stored mip offset"));
+			const uint32 Stored = R.Read<uint32>(TableEnd + Record * 8, TEXT("stored mip size"));
+			const uint32 Relative = R.Read<uint32>(TableEnd + Record * 8 + 4, TEXT("stored mip offset"));
 			bChunked = Stored > 0 && Payload + Relative == PhysicalEnd && PhysicalEnd + Stored <= uint64(Bytes.Num());
 			PhysicalEnd += Stored;
 		}
@@ -163,39 +178,74 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	// PRAGMATA/Onimusha samples also contain the exact contiguous raw layout.
 	if (bChunkVersion && !bChunked && !(Version == 251111100 && LogicalEnd == uint64(Bytes.Num())))
 		return R.Fail(TEXT("physical mip layout"), TableEnd, TEXT("neither a complete chunk table nor the observed raw layout"));
-	for (int32 Mip = 0; Mip < TableBytes / 16; ++Mip)
+	TArray<TPair<uint64, uint64>> RawRanges;
+	for (uint32 Record = 0; Record < RecordCount; ++Record)
 	{
-		const uint64 Header = 40 + Mip * 16;
+		const uint32 Mip = Record % MipCount, Image = Record / MipCount;
+		const uint64 Header = 40 + Record * 16;
 		const uint64 Offset = R.Read<uint64>(Header, TEXT("mip offset"));
 		const uint32 Pitch = R.Read<uint32>(Header + 8, TEXT("mip row pitch")),
 		             Size = R.Read<uint32>(Header + 12, TEXT("mip size"));
 		const int32 Width = FMath::Max(1, Texture.Width >> Mip), Height = FMath::Max(1, Texture.Height >> Mip);
+		const int32 Depth = FMath::Max(1, Texture.Depth >> Mip);
+		const uint64 TotalSize = uint64(Size) * Depth;
 		const int32 Row = ((Width + BlockWidth - 1) / BlockWidth) * BlockSize,
 		            Rows = (Height + BlockWidth - 1) / BlockWidth;
-		const uint32 StoredSize = bChunked ? R.Read<uint32>(TableEnd + Mip * 8, TEXT("stored mip size")) : Size;
-		const uint64 PhysicalOffset = bChunked ? Payload + R.Read<uint32>(TableEnd + Mip * 8 + 4, TEXT("stored mip offset")) : Offset;
+		if (Offset < TableEnd || TotalSize > MAX_int32)
+		{
+			return R.Fail(TEXT("mip data"), Header, TEXT("mip overlaps the header or exceeds supported storage size"));
+		}
+		const uint32 StoredSize = bChunked ? R.Read<uint32>(TableEnd + Record * 8, TEXT("stored mip size")) : uint32(TotalSize);
+		const uint64 PhysicalOffset = bChunked ? Payload + R.Read<uint32>(TableEnd + Record * 8 + 4, TEXT("stored mip offset")) : Offset;
 		if (!R.Range(PhysicalOffset, StoredSize, 1, TEXT("mip data")))
 		{
 			return false;
+		}
+		if (!bChunked)
+		{
+			RawRanges.Emplace(PhysicalOffset, PhysicalOffset + StoredSize);
 		}
 		if (Pitch < uint32(Row) || uint64(Pitch) * Rows > Size)
 		{
 			return R.Fail(TEXT("mip pitch/size"), Header, TEXT("incomplete texture rows"));
 		}
+		TArray<uint8> Decoded;
+		const uint8* Pixels = Bytes.GetData() + PhysicalOffset;
+		if (bChunked && StoredSize != TotalSize)
+		{
+			if (!DecodeGDeflate(Bytes.Slice(PhysicalOffset, StoredSize), uint32(TotalSize), Decoded, Source, Error))
+			{
+				return false;
+			}
+			Pixels = Decoded.GetData();
+		}
 		if (Mip == 0)
 		{
-			TArray<uint8> Decoded;
-			const uint8* Pixels = Bytes.GetData() + PhysicalOffset;
-			if (bChunked && StoredSize != Size)
+			const int64 SliceBytes = int64(Row) * Rows;
+			const int64 TopBytes = SliceBytes * Depth * Texture.Images;
+			if (TopBytes > MAX_int32)
 			{
-				if (!DecodeGDeflate(Bytes.Slice(PhysicalOffset, StoredSize), Size, Decoded, Source, Error)) return false;
-				Pixels = Decoded.GetData();
+				return R.Fail(TEXT("top mip"), Header, TEXT("combined slices exceed supported storage size"));
 			}
-			Texture.Blocks.SetNumUninitialized(Row * Rows);
-			for (int32 Y = 0; Y < Rows; ++Y)
+			if (Image == 0)
 			{
-				FMemory::Memcpy(Texture.Blocks.GetData() + Y * Row, Pixels + uint64(Y) * Pitch, Row);
+				Texture.Blocks.SetNumUninitialized(int32(TopBytes));
 			}
+			for (int32 Z = 0; Z < Depth; ++Z)
+			{
+				for (int32 Y = 0; Y < Rows; ++Y)
+				{
+					FMemory::Memcpy(Texture.Blocks.GetData() + (Image * Depth + Z) * SliceBytes + Y * Row, Pixels + uint64(Z) * Size + uint64(Y) * Pitch, Row);
+				}
+			}
+		}
+	}
+	RawRanges.Sort([](const auto& A, const auto& B) { return A.Key < B.Key; });
+	for (int32 I = 1; I < RawRanges.Num(); ++I)
+	{
+		if (RawRanges[I].Key < RawRanges[I - 1].Value)
+		{
+			return R.Fail(TEXT("mip data"), RawRanges[I].Key, TEXT("raw mip/layer ranges overlap"));
 		}
 	}
 	Out = MoveTemp(Texture);

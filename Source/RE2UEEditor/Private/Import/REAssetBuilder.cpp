@@ -21,6 +21,9 @@
 #include "UObject/MetaData.h"
 #include "Animation/AnimSequence.h"
 #include "Engine/Texture2D.h"
+#include "Engine/Texture2DArray.h"
+#include "Engine/TextureCube.h"
+#include "Engine/VolumeTexture.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/SkeletalMesh.h"
 #include "Animation/Skeleton.h"
@@ -34,6 +37,23 @@
 #include "HAL/FileManager.h"
 #include "UObject/SavePackage.h"
 #include "ObjectTools.h"
+
+UClass* RE2UE::TextureClass(ERETextureShape Shape)
+{
+	switch (Shape)
+	{
+	case ERETextureShape::Texture2D:
+		return UTexture2D::StaticClass();
+	case ERETextureShape::Texture2DArray:
+		return UTexture2DArray::StaticClass();
+	case ERETextureShape::Cube:
+		return UTextureCube::StaticClass();
+	case ERETextureShape::Volume:
+		return UVolumeTexture::StaticClass();
+	}
+	checkNoEntry();
+	return nullptr;
+}
 
 UObject* RE2UE::ExistingAsset(const FString& Package)
 {
@@ -94,7 +114,7 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 	}
 	for (const auto& T : Prepared.Textures)
 	{
-		Out.Add({TextureTargetPackage(Request, T.LogicalPath, T.bSRGB), T.Identity, UTexture2D::StaticClass()});
+		Out.Add({TextureTargetPackage(Request, T.LogicalPath, T.bSRGB), T.Identity, TextureClass(T.Shape)});
 	}
 	for (const auto& M : Prepared.Materials)
 	{
@@ -565,12 +585,12 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		}
 		return false;
 	};
-	TMap<FString, UTexture2D*> Textures;
+	TMap<FString, UTexture*> Textures;
 	for (const auto& T : Prepared.Textures)
 	{
 		const FString Package = TextureTargetPackage(Request, T.LogicalPath, T.bSRGB);
 		bool bWrite;
-		auto* Texture = CastChecked<UTexture2D>(Acquire(Package, UTexture2D::StaticClass(), bWrite));
+		auto* Texture = CastChecked<UTexture>(Acquire(Package, TextureClass(T.Shape), bWrite));
 		Textures.Add(Package, Texture);
 		if (!bWrite)
 		{
@@ -580,6 +600,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		Texture->Source.Init(T.Image);
 		Texture->SRGB = T.bSRGB;
 		Texture->CompressionSettings = T.Image.Format == ERawImageFormat::RGBA16F ? TC_HDR : TC_BC7;
+		Texture->CompressionNone = T.bUncompressed;
 		Texture->MipGenSettings = TMGS_FromTextureGroup;
 		Texture->CompressionNoAlpha = false;
 		if (!Texture->AssetImportData)

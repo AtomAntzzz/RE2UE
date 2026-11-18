@@ -507,6 +507,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Prepared.bSRGB = bColor;
 		if (Reuse && Reuse->Textures.Contains(TextureTargetPackage(Reuse->Request, Logical, bColor)))
 		{
+			Prepared.Shape = Reuse->Textures.FindChecked(TextureTargetPackage(Reuse->Request, Logical, bColor));
 			FREDependencyInfo Dependency;
 			Dependency.Path = Logical;
 			Dependency.Reason = NSLOCTEXT("RE2UE", "ReusedAnExistingTextureWithoutValidatingItsSource", "Reused an existing texture without validating its source").ToString();
@@ -551,7 +552,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				{
 					Block(TEXT("InvalidStreamingTexture"), Streaming, Error);
 				}
-				else if (High.Width < Selected.Width || High.Height < Selected.Height || High.Format != Selected.Format || High.bSRGB != Selected.bSRGB || High.bSignedBC6 != Selected.bSignedBC6)
+				else if (High.Width < Selected.Width || High.Height < Selected.Height || High.Depth < Selected.Depth || High.Shape != Selected.Shape || High.Images != Selected.Images ||
+				         High.Format != Selected.Format || High.bSRGB != Selected.bSRGB || High.bSignedBC6 != Selected.bSignedBC6)
 				{
 					Warn(TEXT("StreamingMismatch"), Streaming, NSLOCTEXT("RE2UE", "StreamingMismatchUseBase", "The streaming texture does not match the base texture. The base texture will be used."));
 				}
@@ -575,7 +577,10 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			Out.Result.Dependencies.Add(MoveTemp(Dependency));
 		}
 		bOptionalDependency = bWasOptional;
-		if (bDecode && !DecodeBC(Selected.Blocks, Selected.Width, Selected.Height, Selected.Format, bColor, Prepared.Image, Error, Selected.bSignedBC6))
+		Prepared.Shape = Selected.Shape;
+		// Raw vector fields and noise arrays lose data when re-encoded as BC7.
+		Prepared.bUncompressed = Selected.Shape != ERETextureShape::Texture2D && (Selected.Format == PF_R8G8 || Selected.Format == PF_G8 || Selected.Format == PF_R8G8B8A8);
+		if (bDecode && !DecodeTexture(Selected, bColor, Prepared.Image, Error))
 		{
 			Block(TEXT("DecodeFailed"), Prepared.UsedSource, Error);
 			return false;
@@ -830,7 +835,19 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				const FString& Path = Found->Textures.FindChecked(Slot);
 				if (Texture(Path, bColor, FString(), FString()))
 				{
-					Destination = Path.ToLower();
+					const FString Logical = Path.ToLower();
+					const auto& Input = *Out.Textures.FindByPredicate([&](const FREPreparedTexture& T) { return T.LogicalPath == Logical && T.bSRGB == bColor; });
+					if (Input.Shape == ERETextureShape::Texture2D)
+					{
+						Destination = Logical;
+					}
+					else
+					{
+						Warn(TEXT("IncompatibleTextureShape"),
+						    Path,
+						    NSLOCTEXT(
+						        "RE2UE", "Non2DMaterialInputDisabled", "This material input requires a 2D texture. The array, cube or volume texture is imported separately; this input is disabled."));
+					}
 				}
 			};
 			BindTexture(Material.BaseSlot, Material.BaseTexture, true);

@@ -101,8 +101,7 @@ bool FRETextureRGBA8InvalidTest::RunTest(const FString&)
 	    RE2UE::ReadTex(Invalid, TEXT("size.tex"), Texture, Error));
 	Invalid = Valid;
 	Invalid[14] = 2;
-	TestFalse(TEXT("Texture arrays remain unsupported"),
-	    RE2UE::ReadTex(Invalid, TEXT("array.tex"), Texture, Error));
+	TestFalse(TEXT("Array declaration without a complete second image table is rejected"), RE2UE::ReadTex(Invalid, TEXT("array.tex"), Texture, Error));
 	FImage Image;
 	const uint8 Pixels[] = {1, 2, 3, 4, 5};
 	TestFalse(TEXT("Short RGBA pixel is rejected"),

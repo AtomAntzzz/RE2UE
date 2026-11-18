@@ -23,6 +23,8 @@ struct FREPreparedTexture
 	FString LogicalPath, Identity, BaseSource, UsedSource;
 	bool bSRGB = false;
 	bool bReuseExisting = false;
+	bool bUncompressed = false;
+	ERETextureShape Shape = ERETextureShape::Texture2D;
 	FImage Image;
 };
 
@@ -72,7 +74,8 @@ namespace RE2UE
 	struct FREPrepareReuse
 	{
 		FREOperationRequest Request;
-		TSet<FString> Textures, Materials;
+		TMap<FString, ERETextureShape> Textures;
+		TSet<FString> Materials;
 	};
 
 	FREPreparedAsset Prepare(const FREAssetLibrary& Library,

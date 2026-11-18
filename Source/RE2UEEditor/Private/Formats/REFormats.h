@@ -53,9 +53,19 @@ struct FREMaterial
 	TMap<FString, TArray<float>> Parameters;
 };
 
+enum class ERETextureShape : uint8
+{
+	Texture2D,
+	Texture2DArray,
+	Cube,
+	Volume
+};
+
 struct FRETexture
 {
 	int32 Width = 0, Height = 0;
+	int32 Depth = 1, Images = 1;
+	ERETextureShape Shape = ERETextureShape::Texture2D;
 	EPixelFormat Format = PF_Unknown;
 	bool bSRGB = false;
 	bool bSignedBC6 = false;

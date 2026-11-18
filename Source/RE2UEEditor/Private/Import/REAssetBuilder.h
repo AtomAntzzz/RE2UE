@@ -9,6 +9,7 @@ struct FREAssetTarget
 
 namespace RE2UE
 {
+	UClass* TextureClass(ERETextureShape Shape);
 	UObject* ExistingAsset(const FString& Package);
 	TArray<FREAssetTarget> Targets(const FREPreparedAsset& Prepared, const FREOperationRequest& Request);
 	bool ImportPrepared(FREPreparedAsset& Prepared,

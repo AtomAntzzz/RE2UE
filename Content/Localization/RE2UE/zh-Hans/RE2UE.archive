@@ -5299,6 +5299,15 @@
 				},
 				{
 					"Source": {
+						"Text": "This material input requires a 2D texture. The array, cube or volume texture is imported separately; this input is disabled."
+					},
+					"Translation": {
+						"Text": "此材质输入需要二维纹理。数组、立方体或体积纹理会单独导入，此输入已关闭。"
+					},
+					"Key": "Non2DMaterialInputDisabled"
+				},
+				{
+					"Source": {
 						"Text": "This material requests a second UV channel, but the mesh has only one. The first UV channel will be used."
 					},
 					"Translation": {

@@ -616,9 +616,12 @@ bool URE2UESubsystem::Tick(float)
 			Registry.GetAssetsByPath(FName(Job->Request.Mode == EREImportMode::Flat ? Job->Request.FlatTarget : Job->Request.ImportRoot), Assets, true);
 			for (const auto& Asset : Assets)
 			{
-				if (Asset.AssetClassPath == UTexture2D::StaticClass()->GetClassPathName())
+				for (ERETextureShape Shape : {ERETextureShape::Texture2D, ERETextureShape::Texture2DArray, ERETextureShape::Cube, ERETextureShape::Volume})
 				{
-					Reuse.Textures.Add(Asset.PackageName.ToString());
+					if (Asset.AssetClassPath == RE2UE::TextureClass(Shape)->GetClassPathName())
+					{
+						Reuse.Textures.Add(Asset.PackageName.ToString(), Shape);
+					}
 				}
 				if (Asset.AssetClassPath == UMaterialInstanceConstant::StaticClass()->GetClassPathName())
 				{
@@ -653,7 +656,7 @@ bool URE2UESubsystem::Tick(float)
 				// Preserve the existing keep-without-reading-source contract when there
 				// is one texture. With both usages present, Prepare reads the header.
 				UObject* OnlyTexture = Color && !Linear ? Color : (Linear && !Color ? Linear : nullptr);
-				if (OnlyTexture && OnlyTexture->GetClass() == UTexture2D::StaticClass())
+				if (OnlyTexture && Reuse.Textures.Contains(Color ? ColorTarget : LinearTarget))
 				{
 					Seed.Result.MainAsset = Color ? ColorTarget : LinearTarget;
 					Seed.Result.Outcome = EREItemOutcome::Skipped;
