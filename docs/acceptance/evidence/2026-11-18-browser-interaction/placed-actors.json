@@ -1,0 +1,42 @@
+{
+  "world": "/Temp/Untitled_1.Untitled",
+  "editorPid": 33540,
+  "placementsAndDrops": [
+    {
+      "actor": "SM_st101_a08_01",
+      "actorClass": "StaticMeshActor",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "placedMesh": "/Game/MHWILDS/art/stage/st101/st101_a08/SM_st101_a08_01.SM_st101_a08_01",
+      "contentBrowserDropMesh": "/Game/RE2UE/ThreeGameAcceptance/UI_Drop_20261118/SM_st101_a08_01.SM_st101_a08_01",
+      "meshClass": "StaticMesh"
+    },
+    {
+      "actor": "SK_it143_0010_00",
+      "actorClass": "SkeletalMeshActor",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "placedMesh": "/Game/ONIMUSHA/art/model/item/it1/it143_0010/SK_it143_0010_00.SK_it143_0010_00",
+      "contentBrowserDropMesh": "/Game/RE2UE/ThreeGameAcceptance/UI_Drop_20261118/SK_it143_0010_00.SK_it143_0010_00",
+      "meshClass": "SkeletalMesh"
+    },
+    {
+      "actor": "SM_sm26_008_09",
+      "actorClass": "StaticMeshActor",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "placedMesh": "/Game/PRAGMATA/environment/sm/sm2x/sm26/sm26_008/SM_sm26_008_09.SM_sm26_008_09",
+      "contentBrowserDropMesh": "/Game/RE2UE/ThreeGameAcceptance/UI_Drop_20261118/SM_sm26_008_09.SM_sm26_008_09",
+      "meshClass": "StaticMesh"
+    }
+  ]
+}
