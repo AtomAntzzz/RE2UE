@@ -46,6 +46,8 @@ struct FREMotionClip
 	float FrameRate = 0;
 	float EndFrame = 0;
 	uint16 SourceBoneCount = 0;
+	// An owned MOT table with repeated names on distinct branches needs its original indexed data.
+	TArray<uint8> IndexedBranchSource;
 	TArray<FREMotionBone> Bones;
 	TArray<FREMotionTrack> Tracks;
 	// Optional UE import sampling interval. Original source timing and keys stay intact.
@@ -101,6 +103,7 @@ struct FREMotionList
 	FString Name;
 	int32 SlotCount = 0;
 	int32 EmptySlotCount = 0;
+	bool bHasIndexedBranchSources = false;
 	TArray<FREMotionNullSlot> NullSlots;
 	TArray<FREMotionClip> Clips;
 	// Curves with source bone identities but no known hierarchy/default pose.

@@ -1,10 +1,11 @@
 #include "REMotionSourceData.h"
 #include "Operations/REValidation.h"
 #include "Dom/JsonObject.h"
+#include "Misc/Base64.h"
 
 bool RE2UE::HasMotionSourceData(const FREPreparedAsset& P)
 {
-	return P.Type == TEXT("motbank") || !P.Motions.NullSlots.IsEmpty() ||
+	return P.Type == TEXT("motbank") || P.Motions.bHasIndexedBranchSources || !P.Motions.NullSlots.IsEmpty() ||
 	    (P.Type == TEXT("motlist") && P.Motions.SlotCount == P.Motions.EmptySlotCount && P.Motions.Diagnostics.IsEmpty()) || !P.Motions.Trees.IsEmpty() || !P.Motions.EmptyActions.IsEmpty() || !P.Motions.UnboundActions.IsEmpty() || !P.Motions.ExternalActions.IsEmpty();
 }
 
@@ -136,7 +137,12 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 	}
 	for (const auto& Clip : P.Motions.Clips)
 	{
-		Clips.Add(MakeShared<FJsonValueObject>(Identity(Clip)));
+		auto Row = Identity(Clip);
+		if (!Clip.IndexedBranchSource.IsEmpty())
+		{
+			Row->SetStringField(TEXT("indexedBranchMotBase64"), FBase64::Encode(Clip.IndexedBranchSource));
+		}
+		Clips.Add(MakeShared<FJsonValueObject>(Row));
 	}
 	for (const auto& Clip : P.Motions.UnboundActions)
 	{

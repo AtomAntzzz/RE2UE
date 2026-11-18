@@ -26,6 +26,54 @@ bool IsUnanimatedIdentityRoot(const FREMotionClip& Clip, int32 BoneIndex)
 	    && !Clip.Tracks.ContainsByPredicate([BoneIndex](const FREMotionTrack& Track) { return Track.BoneIndex == BoneIndex; });
 }
 
+bool SelectIndexedBranches(const FREMotionClip& Clip, const FReferenceSkeleton& Ref, TArray<int32>& TargetBones, int32& OmittedBones, FString& Error)
+{
+	TMap<int32, TArray<int32>> Candidates;
+	for (int32 I = 0; I < TargetBones.Num(); ++I)
+	{
+		if (TargetBones[I] != INDEX_NONE)
+		{
+			Candidates.FindOrAdd(TargetBones[I]).Add(I);
+		}
+	}
+	for (const auto& Pair : Candidates)
+	{
+		if (Pair.Value.Num() == 1)
+		{
+			continue;
+		}
+		auto MatchesHierarchy = [&](int32 Source)
+		{
+			int32 Target = Pair.Key;
+			while (Target != INDEX_NONE)
+			{
+				if (Source == INDEX_NONE || TargetBones[Source] != Target)
+				{
+					return false;
+				}
+				Source = Clip.Bones[Source].ParentIndex;
+				Target = Ref.GetRawParentIndex(Target);
+			}
+			return Source == INDEX_NONE || (TargetBones[Source] == INDEX_NONE && IsUnanimatedIdentityRoot(Clip, Source));
+		};
+		const TArray<int32> Matches = Pair.Value.FilterByPredicate(MatchesHierarchy);
+		if (Matches.Num() != 1)
+		{
+			Error = FString::Printf(TEXT("Indexed source branches have %d matching hierarchies for target bone '%s'"), Matches.Num(), *Ref.GetBoneName(Pair.Key).ToString());
+			return false;
+		}
+		for (const int32 Source : Pair.Value)
+		{
+			if (Source != Matches[0])
+			{
+				TargetBones[Source] = INDEX_NONE;
+				++OmittedBones;
+			}
+		}
+	}
+	return true;
+}
+
 bool MapSkeleton(const FREMotionClip& Clip, const USkeleton* Skeleton,
     TArray<int32>& TargetBones, FString& Error, TArray<FString>& Warnings)
 {
@@ -59,6 +107,11 @@ bool MapSkeleton(const FREMotionClip& Clip, const USkeleton* Skeleton,
 			++OmittedBones;
 		}
 	}
+	if (!Clip.IndexedBranchSource.IsEmpty() && !SelectIndexedBranches(Clip, Ref, TargetBones, OmittedBones, Error))
+	{
+		return false;
+	}
+
 	for (int32 I = 0; I < Clip.Bones.Num(); ++I)
 	{
 		const int32 Target = TargetBones[I];

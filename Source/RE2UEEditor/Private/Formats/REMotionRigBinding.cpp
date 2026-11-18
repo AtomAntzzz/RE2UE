@@ -7,6 +7,11 @@ bool RE2UE::BindMotionSourceRig(FREMotionClip& Clip, const FREMotionClip& Defaul
 		Error = TEXT("Source rig binding requires unbound curves and a default pose from the same MOTLIST");
 		return false;
 	}
+	if (!DefaultPose.IndexedBranchSource.IsEmpty() || Carriers.ContainsByPredicate([](const FREMotionClip& Carrier) { return !Carrier.IndexedBranchSource.IsEmpty(); }))
+	{
+		Error = TEXT("An indexed branch table cannot supply source identities by hash alone");
+		return false;
+	}
 	FREMotionClip Bound = Clip;
 	Bound.Bones = DefaultPose.Bones;
 	Bound.SourceRigCarriers.Add(DefaultPose.MotlistSource + FString::Printf(TEXT("|slot:%d"), DefaultPose.SlotIndex));

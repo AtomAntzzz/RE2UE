@@ -32,7 +32,7 @@
 | B04 | 主动补提依赖 | MDF、贴图/streaming、SCN/PFB和动作引用递归与版本歧义已接；两份动作依赖按当前25PAK补提并重检通过 | 固定全库已完成，最新汇总见下方R17；两份动作依赖补提不代表全部依赖已闭合；见下方B04/B08，其他依赖分别核对 |
 | B05 | MESH/MPLY/STMESH模型 | MESH两轮合并可读5,469/5,470，STMESH全187份独立全部LOD数值通过并已代表实导；[证据](../acceptance/2026-11-17-three-game-mesh.md)  R12真实头部默认部件、同材质分段、6LOD实导与正常RHI独立重载通过；[证据](../acceptance/2026-11-18-onimusha-modelparts.md)。| 固定全库最新结果见下方R17；模型全部主要结构的独立重载/覆盖及画面仍待；异常源数据逐文件保留  R9 第三 UV 的本游戏真实代表尚未专测；Wilds type-6 准入不扩至本游戏，不继承其数值/实导范围。 单部件、场景实例条件与运行时部件切换未接。|
 | B06 | MDF/TEX与材质 | MDF代表全部字段、48 TEX代表、41材质配置样本已过；九张更新母图已保存，源shader数学5,030组独立核对；非空MDF独立导入、多输出补建/保留/Override回归及无模型UV引用回归已过；[独立MDF](../acceptance/2026-11-17-standalone-mdf.md)，39组/41槽指定MDF实导绑定与41MI/40MR当前SM6检查已过；[材质证据](../acceptance/2026-11-17-three-game-materials.md)；R17 本游戏5个当前PAK非二维代表已服务实导/无源保留/覆盖、正常RHI重载与全部层面采样；[证据](../acceptance/2026-11-18-three-game-texture-shapes.md) | 选定的 41 个槽已独立重载，36 个模型的两个视角与三个贴花开关已实拍。按用户本轮画面标准，六处仍待判定。九类用途的具体近似和未覆盖的着色语义按专项保留。[重载](../acceptance/2026-11-18-material-stmesh-reload.md)、[图号与观察](../acceptance/2026-11-18-three-game-visual-review.md)。 |
-| B07 | MOTLIST/MOT动画 | 9,987个MOTLIST结构与149,046槽分类已对账，136文件修正复扫完成；独立数值与显式源骨补齐通过，真实角色已实导运行；[动画证据](../acceptance/2026-11-17-three-game-motion.md) | 已补验真实零槽、混合源及兼容动作；22 个跨游戏源/目标组合的输出与拒绝均逐项记录。最新固定库结果保留鬼武者 2 个冲突骨身份动作。[动作源及重载](../acceptance/2026-11-18-motion-source-reloads.md)。 |
+| B07 | MOTLIST/MOT动画 | 9,987个MOTLIST结构与149,046槽分类已对账，136文件修正复扫完成；独立数值与显式源骨补齐通过，真实角色已实导运行；[动画证据](../acceptance/2026-11-17-three-game-motion.md) | 已补验真实零槽、混合源及兼容动作；22 个跨游戏源/目标组合的输出与拒绝均逐项记录。旧固定库的 2 个骨身份冲突已按原始索引修复，两个正式 key 重新 Validate 均无警告。[两份重检](../acceptance/2026-11-18-indexed-motion-branches.md)。[动作源及重载](../acceptance/2026-11-18-motion-source-reloads.md)。 |
 | B08 | MOTBANK动作库 | 动作身份、UVAR/JMAP源数据和外部MOT引用已接；208份独立元数据代表通过；[证据](../acceptance/2026-11-17-three-game-motion.md) | 已实导零条目、全空引用及带 @ 的 bank。两个 DLC 原先漏掉的装备运动已在配套骨架上实导、采样并独立重载。[装备来源](../acceptance/2026-11-18-onimusha-dlc-motion-owners.md)。 [动作库证据](../acceptance/2026-11-18-motion-source-reloads.md)。 |
 | B09 | 状态图与可控角色 | FSM结构1,539/1,539；23角色用途/23动作已组成可控BP、ABP与混合空间，保存L_PlayerDemo；Snapshot、Movement、Runtime、四状态RHI与新进程Reload已过 | 可见关卡中实测键鼠移动、转向和姿态切换，另测四向持续按键、三档速度和跳跃。[实拍与逐帧记录](../acceptance/2026-11-18-three-game-demo-input.md)。已补演示头部并验证跑动随动，演示使用动态灯光。方向和持械规则采用 UE 近似。 |
 | B10 | CHAIN物理 | 真实PA与后处理ABP已保存；三游戏分别实测基础摆动、锚点/有限性/骨段稳定性，新进程重载均通过；鬼武者源重力为零，使用受控移动测试响应；[证据](../acceptance/2026-11-17-three-game-scene-chain.md) | 保留逐组缺setting、空源链与骨映射诊断；仅基础UE物理近似，不执行原RE求解器 |
@@ -109,4 +109,4 @@ B07/B08 和 B13 已补验真实源与目标配对、动作输出重载，以及�
 
 ## 尾部动作骨身份（2026-11-18）
 
-两份 em501 尾部列表的两条不同父链各有四个同名、同 hash 骨。已核对当前 PAK、源骨索引和局部轨道，保留冲突诊断。[角色骨架验收](../acceptance/2026-11-18-owner-motion-rigs.md)
+两份 em501 尾部列表的两条不同父链各有四个同名、同 hash 骨。新版按原索引核对 hash，ML 保存完整源 MOT。配套尾部骨架实导 4footmove 的 50/55 组和 issenem 的 51/51 组，并完成逐帧重载对照。[动画与正式重检](../acceptance/2026-11-18-indexed-motion-branches.md)

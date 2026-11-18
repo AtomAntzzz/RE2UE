@@ -362,7 +362,7 @@ namespace
 		return R.Ok();
 	}
 
-	bool ReadBones(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FREMotionBone>& Bones, FString& Error)
+	bool ReadBones(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FREMotionBone>& Bones, bool& bIndexedBranches, FString& Error)
 	{
 		FREBinaryReader R(Bytes, Source, Error);
 		if (!R.Range(0, 0x7a, 1, TEXT("MOT header")))
@@ -425,20 +425,28 @@ namespace
 				{
 					return R.Fail(TEXT("bone identity"), At, TEXT("conflicting name/hash"));
 				}
-				const FREMotionBone& Existing = Bones[*ExistingHash];
-				if (B.ParentIndex != Existing.ParentIndex || B.Translation != Existing.Translation || B.Rotation != Existing.Rotation)
+				const int32 SameParent = Bones.IndexOfByPredicate([&](const FREMotionBone& Other)
+				{ return Other.Hash == B.Hash && Other.ParentIndex == B.ParentIndex; });
+				if (SameParent != INDEX_NONE)
 				{
-					return R.Fail(TEXT("bone identity"), At, TEXT("duplicate name/hash has different hierarchy or bind transform"));
+					const FREMotionBone& Existing = Bones[SameParent];
+					if (B.Translation != Existing.Translation || B.Rotation != Existing.Rotation)
+					{
+						return R.Fail(TEXT("bone identity"), At, TEXT("duplicate name/hash has different bind transform on the same branch"));
+					}
+					SourceToCanonical.Add(SameParent);
+					continue;
 				}
-				// DD2 feather MOT993 repeats four identical IK bones. Keep one
-				// canonical bone while retaining source indices for child pointers.
-				SourceToCanonical.Add(*ExistingHash);
-				continue;
+				bIndexedBranches = true;
 			}
 			Hashes.Add(B.Hash, Bones.Num());
 			Names.Add(B.Name, Bones.Num());
 			SourceToCanonical.Add(Bones.Num());
 			Bones.Add(MoveTemp(B));
+		}
+		if (bIndexedBranches && Bones.Num() != Count)
+		{
+			return R.Fail(TEXT("bone identity"), Table, TEXT("indexed branches mixed with canonical bone aliases"));
 		}
 		return R.Ok();
 	}
@@ -470,9 +478,14 @@ namespace
 			return false;
 		}
 		TArray<FREMotionBone> OwnBones;
-		if (!ReadBones(Bytes, Source, OwnBones, Error))
+		bool bIndexedBranches = false;
+		if (!ReadBones(Bytes, Source, OwnBones, bIndexedBranches, Error))
 		{
 			return false;
+		}
+		if (bIndexedBranches)
+		{
+			Clip.IndexedBranchSource.Append(Bytes.GetData(), Bytes.Num());
 		}
 		if (!GroupCount)
 		{
@@ -526,7 +539,7 @@ namespace
 		{
 			HashToBone.Add(Clip.Bones[I].Hash, I);
 		}
-		TSet<uint32> AnimatedHashes;
+		TSet<uint32> AnimatedIdentities;
 		for (uint16 I = 0; I < GroupCount; ++I)
 		{
 			const uint64 At = Groups + I * 12;
@@ -535,13 +548,15 @@ namespace
 			const uint32 Hash = R.Read<uint32>(At + 4, TEXT("bone clip hash"));
 			uint32 Descriptor = R.Read<uint32>(At + 8, TEXT("track descriptor"));
 			const int32* Mapped = HashToBone.Find(Hash);
-			if (Bone >= BoneCount || (Selected && !Mapped) || AnimatedHashes.Contains(Hash) || (Mask & ~7) != 0xff00 || !(Mask & 7))
+			const uint32 Identity = bIndexedBranches ? Bone : Hash;
+			if ((bIndexedBranches && (!Clip.Bones.IsValidIndex(Bone) || Clip.Bones[Bone].Hash != Hash)) ||
+			    Bone >= BoneCount || (Selected && !Mapped) || AnimatedIdentities.Contains(Identity) || (Mask & ~7) != 0xff00 || !(Mask & 7))
 			{
 				return R.Fail(TEXT("bone clip"), At, TEXT("invalid identity or component mask"));
 			}
-			AnimatedHashes.Add(Hash);
+			AnimatedIdentities.Add(Identity);
 			FREMotionTrack Track;
-			Track.BoneIndex = Mapped ? *Mapped : INDEX_NONE;
+			Track.BoneIndex = bIndexedBranches ? int32(Bone) : (Mapped ? *Mapped : INDEX_NONE);
 			Track.SourceBoneIndex = Bone;
 			Track.BoneHash = Hash;
 			for (int32 Kind = 0; Kind < 3; ++Kind)
@@ -636,7 +651,8 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 			continue;
 		}
 		TArray<FREMotionBone> Bones;
-		if (ReadBones(Action, Source, Bones, BoneError) && !Bones.IsEmpty())
+		bool bIndexedBranches = false;
+		if (ReadBones(Action, Source, Bones, bIndexedBranches, BoneError) && !Bones.IsEmpty() && !bIndexedBranches)
 		{
 			Skeletons.Add(MoveTemp(Bones));
 		}
@@ -733,6 +749,7 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 				}
 				else
 				{
+					List.bHasIndexedBranchSources |= !Clip.IndexedBranchSource.IsEmpty();
 					List.Clips.Add(MoveTemp(Clip));
 				}
 			}

@@ -759,6 +759,7 @@ bool URE2UESubsystem::Tick(float)
 						{
 							Clip.Bones.Empty();
 							Clip.Tracks.Empty();
+							Clip.IndexedBranchSource.Empty();
 						}
 						for (auto& Clip : Seeds[I].Motions.UnboundActions)
 						{

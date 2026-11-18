@@ -1,0 +1,2056 @@
+{
+  "currentOwnerPaks": {
+    "OnimushaWOTS": {
+      "paks": 25,
+      "entries": {
+        "natives/stm/art/model/character/ch0/ch037_00/40/ch037_00_40.mesh.260209350": {
+          "local": "b097a00b838509a238343c6550ebc7fa2da9bd97b224da697706c7df658ca0f9",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "b097a00b838509a238343c6550ebc7fa2da9bd97b224da697706c7df658ca0f9"
+            }
+          ]
+        },
+        "natives/stm/gamedesign/action/enemy/_prefab/character/em501_00.pfb.18": {
+          "local": "02535f4a83401826a0cc26b27b292297baa0f6c7399ed5a89cfc6dd88677f0ff",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "1b038534b76ad7d14282f5259b0b42aeba0ee14d660357c8e1245c76ef0e21f1"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_001.pak",
+              "sha": "02535f4a83401826a0cc26b27b292297baa0f6c7399ed5a89cfc6dd88677f0ff"
+            }
+          ]
+        },
+        "natives/stm/gamedesign/action/enemy/_prefab/subunit/em501/em501_tailsubunit.pfb.18": {
+          "local": "a7918bcbbd1f1e938ea783e9e03b79037235281ce648efd40cb73d55655ac275",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "ab14a7108215a181cb8189c30b984134f4f59cf941822fcbeb53cff2ad8cb4f5"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_001.pak",
+              "sha": "a7918bcbbd1f1e938ea783e9e03b79037235281ce648efd40cb73d55655ac275"
+            }
+          ]
+        },
+        "natives/stm/motion/enemy/em501/00/em501_00_tail.motbank.4": {
+          "local": "97ccc2418271fe12bea10ed700f8c66f9b2205494a68b66c2f143328cc2293db",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "97ccc2418271fe12bea10ed700f8c66f9b2205494a68b66c2f143328cc2293db"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sourceDigests": {
+    "em501_00_tail_4footmove.motlist.1036": {
+      "motSHA256": "ecd0a9e8ec6366d85ee31ddb90580e9c7565f72018f60f4fb50fe4eeed07f189",
+      "frames": 181.0,
+      "bones": 133,
+      "groups": 55,
+      "channels": 111,
+      "variableChannels": 91,
+      "keys": 4418
+    },
+    "em501_00_tail_issenem.motlist.1036": {
+      "motSHA256": "7a4c09b04d1a4409995ff29700db17b202db9ee19be606c9ffdf591007007fdb",
+      "frames": 446.0,
+      "bones": 133,
+      "groups": 51,
+      "channels": 98,
+      "variableChannels": 92,
+      "keys": 17008
+    },
+    "evc2012_90_npc102_13_014_00_face.motlist.992": {
+      "motSHA256": "d5819e0318d3b3ab13b6a0183107db511f364d7a8d1124b3ad90ac0c406e51d4",
+      "frames": 240.0,
+      "bones": 372,
+      "groups": 168,
+      "channels": 335,
+      "variableChannels": 0,
+      "keys": 335
+    }
+  },
+  "nativeTests": [
+    {
+      "testDisplayName": "CompressedPose",
+      "fullTestPath": "RE2UE.Animation.Builder.CompressedPose",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "testDisplayName": "DefaultPose",
+      "fullTestPath": "RE2UE.Animation.Builder.DefaultPose",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "testDisplayName": "IdentityParent",
+      "fullTestPath": "RE2UE.Animation.Builder.IdentityParent",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "testDisplayName": "Sampling",
+      "fullTestPath": "RE2UE.Animation.Builder.Sampling",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "testDisplayName": "SkeletonBinding",
+      "fullTestPath": "RE2UE.Animation.Builder.SkeletonBinding",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "testDisplayName": "Timing",
+      "fullTestPath": "RE2UE.Animation.Builder.Timing",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "testDisplayName": "RealTail",
+      "fullTestPath": "RE2UE.Animation.IndexedBranches.RealTail",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "testDisplayName": "RealWildsFace",
+      "fullTestPath": "RE2UE.Animation.SourceRig.RealWildsFace",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "testDisplayName": "MotlistEmptyActionsAndBoneAliases",
+      "fullTestPath": "RE2UE.Formats.MotlistEmptyActionsAndBoneAliases",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "meshImport": {
+    "role": "OniTail",
+    "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch037_00/40/ch037_00_40.mesh||",
+    "task": "0368E2ED442EB642D35AA48F634B012F",
+    "outcome": "<REItemOutcome.IMPORTED: 2>",
+    "issues": [
+      {
+        "code": "ModelPartsContextChecked",
+        "msg": "Source default visibility was checked for this multi-part model. Owner associations are checked again on validation."
+      },
+      {
+        "code": "ModelPartsInvalid",
+        "msg": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/action/enemy/_prefab/archive/em501_00_archive.pfb.18: exact schema at offset 0x1764: unsupported model-parts type 645fdb44 / CRC 7af11387"
+      },
+      {
+        "code": "ApproximateMaterial",
+        "msg": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      }
+    ],
+    "outputs": [
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/T_ch037_00_00_acc_albd",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/T_Linear_ch037_00_00_acc_nrro",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/T_Linear_nullwhite",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/T_ch037_00_00_cloth_albd",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/T_Linear_ch037_00_00_cloth_nrro",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/T_nullblack",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/T_ch037_00_40_tail_armor_albd",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/T_Linear_ch037_00_40_tail_armor_nrro",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/T_ch037_00_40_tail_albd",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/T_Linear_ch037_00_40_tail_nrro",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/MI_ch037_00_40_acc_metal_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0f13c69025e1e7ff4e3ab2f1bef8a732",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/MI_ch037_00_40_cloth_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_ce3c9834b51e160c10fb5c55ff396a39",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/MI_ch037_00_40_cloth_add_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/MI_ch037_00_40_tail_armor_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/MI_ch037_00_40_tailmeet_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_76c0a36c6302553bbb1ca88206fa4e08",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40",
+        "kind": "Skeleton"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SK_ch037_00_40",
+        "kind": "SkeletalMesh"
+      }
+    ]
+  },
+  "service": {
+    "pid": 84996,
+    "results": [
+      {
+        "role": "OniTail",
+        "key": "ONIMUSHA|ONIMUSHA|motion/enemy/em501/00/em501_00_tail/em501_00_tail_4footmove/em501_00_tail_4footmove.motlist||",
+        "task": "B0BBEF914B39F20D83B86B9C70137DC9",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 5 source bones in complete branches; skipped 5 animation tracks"
+          }
+        ],
+        "outputs": [
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/ML_em501_00_tail_4footmove",
+            "kind": "REMotionLibrarySource",
+            "jsonSHA256": "f9ab5e76c2b002084d784bd9548e848e75dc6e2178a205cb89ccfa37c0a27b5c",
+            "bound": 1,
+            "archivedActions": [
+              {
+                "slot": 0,
+                "bank": -1,
+                "bytes": 40512,
+                "sha": "ecd0a9e8ec6366d85ee31ddb90580e9c7565f72018f60f4fb50fe4eeed07f189"
+              }
+            ]
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_4footmove_0_310_Em501_00_Tail_4FootMove_310",
+            "kind": "AnimSequence",
+            "length": 3.0,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          }
+        ]
+      },
+      {
+        "role": "OniTail",
+        "key": "ONIMUSHA|ONIMUSHA|motion/enemy/em501/00/em501_00_tail/em501_00_tail_issenem/em501_00_tail_issenem.motlist||",
+        "task": "C5276C054046FF491E25DFA2E168A084",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 5 source bones in complete branches; skipped 0 animation tracks"
+          }
+        ],
+        "outputs": [
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/ML_em501_00_tail_issenem",
+            "kind": "REMotionLibrarySource",
+            "jsonSHA256": "409c896a71d4afa03ba1cd1ffc55fa5c3fea4bd75a9f94bb358afb7c005ee9dc",
+            "bound": 1,
+            "archivedActions": [
+              {
+                "slot": 0,
+                "bank": -1,
+                "bytes": 144176,
+                "sha": "7a4c09b04d1a4409995ff29700db17b202db9ee19be606c9ffdf591007007fdb"
+              }
+            ]
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_issenem_0_412_Em501_00_Tail_IssenEm_412",
+            "kind": "AnimSequence",
+            "length": 7.416666507720947,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          }
+        ]
+      },
+      {
+        "role": "OniTail",
+        "key": "ONIMUSHA|ONIMUSHA|motion/enemy/em501/00/em501_00_tail.motbank||",
+        "task": "072AD06C42423BDE8E3ABEB127BDE16B",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          {
+            "code": "MotbankRuntimeSemantics",
+            "msg": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 19: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 19: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 21: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 21: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 64: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 64: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 75: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 75: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 76: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 76: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 77: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 77: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 79: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 79: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 82: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 82: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 84: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 84: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 97: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 97: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 98: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 98: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 99: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 99: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 100: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 100: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 101: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 101: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 112: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 112: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 113: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 113: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 114: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 114: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 115: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 115: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "SkippedMotion",
+            "msg": "Motion slot 116: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036: F:/Reverse/REEngine/OnimushaWOTS/natives/stm/motion/enemy/em501/00/01/em501_00_01_attack/em501_00_01_attack.motlist.1036 slot 116: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 5 source bones in complete branches; skipped 5 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 808 source bones in complete branches; skipped 125 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 5 source bones in complete branches; skipped 0 animation tracks"
+          }
+        ],
+        "outputs": [
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/ML_em501_00_tail",
+            "kind": "REMotionLibrarySource",
+            "jsonSHA256": "2078369ff7264812e719a1e1d547d75fb52de35e6f7fec3a2400a79043680b96",
+            "bound": 103,
+            "archivedActions": [
+              {
+                "slot": 0,
+                "bank": 0,
+                "bytes": 40512,
+                "sha": "ecd0a9e8ec6366d85ee31ddb90580e9c7565f72018f60f4fb50fe4eeed07f189"
+              },
+              {
+                "slot": 0,
+                "bank": 3,
+                "bytes": 144176,
+                "sha": "7a4c09b04d1a4409995ff29700db17b202db9ee19be606c9ffdf591007007fdb"
+              }
+            ]
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank0_0_310_Em501_00_Tail_4FootMove_310",
+            "kind": "AnimSequence",
+            "length": 3.0,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_0_0_Em501_00_01_Attack_000",
+            "kind": "AnimSequence",
+            "length": 0.5666666626930237,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_1_1_Em501_00_01_Attack_001",
+            "kind": "AnimSequence",
+            "length": 0.5666666626930237,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_2_4_Em501_00_01_Attack_004",
+            "kind": "AnimSequence",
+            "length": 0.5666666626930237,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_3_6_Em501_00_01_Attack_006",
+            "kind": "AnimSequence",
+            "length": 0.5666666626930237,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_4_9_Em501_00_01_Attack_009",
+            "kind": "AnimSequence",
+            "length": 2.0833332538604736,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_5_10_Em501_00_01_Attack_010",
+            "kind": "AnimSequence",
+            "length": 0.5666666626930237,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_6_12_Em501_00_01_Attack_012",
+            "kind": "AnimSequence",
+            "length": 0.5666666626930237,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_7_14_Em501_00_01_Attack_014",
+            "kind": "AnimSequence",
+            "length": 0.5666666626930237,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_8_15_Em501_00_01_Attack_015",
+            "kind": "AnimSequence",
+            "length": 0.5666666626930237,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_9_19_Em501_00_01_Attack_019",
+            "kind": "AnimSequence",
+            "length": 2.0833332538604736,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_10_20_Em501_00_01_Attack_020",
+            "kind": "AnimSequence",
+            "length": 0.9166666865348816,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_11_22_Em501_00_01_Attack_022",
+            "kind": "AnimSequence",
+            "length": 0.9166666865348816,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_12_23_Em501_00_01_Attack_023",
+            "kind": "AnimSequence",
+            "length": 0.9166666865348816,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_13_25_Em501_00_01_Attack_025",
+            "kind": "AnimSequence",
+            "length": 0.9166666865348816,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_14_26_Em501_00_01_Attack_026",
+            "kind": "AnimSequence",
+            "length": 1.9666666984558105,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_15_27_Em501_00_01_Attack_027",
+            "kind": "AnimSequence",
+            "length": 1.9666666984558105,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_16_30_Em501_00_01_Attack_030",
+            "kind": "AnimSequence",
+            "length": 0.8999999761581421,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_17_32_Em501_00_01_Attack_032",
+            "kind": "AnimSequence",
+            "length": 0.8999999761581421,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_18_33_Em501_00_01_Attack_033",
+            "kind": "AnimSequence",
+            "length": 2.933333396911621,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_20_36_Em501_00_01_Attack_036",
+            "kind": "AnimSequence",
+            "length": 0.8999999761581421,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_22_40_Em501_00_01_Attack_040",
+            "kind": "AnimSequence",
+            "length": 1.1833332777023315,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_23_41_Em501_00_01_Attack_041_Loop",
+            "kind": "AnimSequence",
+            "length": 1.1833332777023315,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_24_42_Em501_00_01_Attack_042",
+            "kind": "AnimSequence",
+            "length": 2.1666667461395264,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_25_43_Em501_00_01_Attack_043",
+            "kind": "AnimSequence",
+            "length": 2.1666667461395264,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_26_44_Em501_00_01_Attack_044",
+            "kind": "AnimSequence",
+            "length": 1.1833332777023315,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_27_45_Em501_00_01_Attack_045",
+            "kind": "AnimSequence",
+            "length": 1.1833332777023315,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_28_50_Em501_00_01_Attack_050",
+            "kind": "AnimSequence",
+            "length": 0.6666666865348816,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_29_52_Em501_00_01_Attack_052",
+            "kind": "AnimSequence",
+            "length": 0.6666666865348816,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_30_53_Em501_00_01_Attack_053",
+            "kind": "AnimSequence",
+            "length": 2.200000047683716,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_31_54_Em501_00_01_Attack_054",
+            "kind": "AnimSequence",
+            "length": 0.6666666865348816,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_32_56_Em501_00_01_Attack_056",
+            "kind": "AnimSequence",
+            "length": 0.6666666865348816,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_33_57_Em501_00_01_Attack_057",
+            "kind": "AnimSequence",
+            "length": 2.200000047683716,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_34_60_Em501_00_01_Attack_060",
+            "kind": "AnimSequence",
+            "length": 2.383333444595337,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_35_70_Em501_00_01_Attack_070",
+            "kind": "AnimSequence",
+            "length": 2.383333444595337,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_36_80_Em501_00_01_Attack_080",
+            "kind": "AnimSequence",
+            "length": 0.7166666388511658,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_37_82_Em501_00_01_Attack_082",
+            "kind": "AnimSequence",
+            "length": 0.7166666388511658,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_38_84_Em501_00_01_Attack_080",
+            "kind": "AnimSequence",
+            "length": 0.7166666388511658,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_39_86_Em501_00_01_Attack_082",
+            "kind": "AnimSequence",
+            "length": 0.7166666388511658,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_40_88_Em501_00_01_Attack_088",
+            "kind": "AnimSequence",
+            "length": 4.133333206176758,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_41_89_Em501_00_01_Attack_088",
+            "kind": "AnimSequence",
+            "length": 4.133333206176758,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_42_90_Em501_00_01_Attack_090",
+            "kind": "AnimSequence",
+            "length": 0.75,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_43_92_Em501_00_01_Attack_092",
+            "kind": "AnimSequence",
+            "length": 0.75,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_44_94_Em501_00_01_Attack_094",
+            "kind": "AnimSequence",
+            "length": 0.75,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_45_96_Em501_00_01_Attack_096",
+            "kind": "AnimSequence",
+            "length": 0.75,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_46_100_Em501_00_01_Attack_100",
+            "kind": "AnimSequence",
+            "length": 3.4666666984558105,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_47_101_Em501_00_01_Attack_101",
+            "kind": "AnimSequence",
+            "length": 1.0,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_48_102_Em501_00_01_Attack_102",
+            "kind": "AnimSequence",
+            "length": 1.0,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_49_103_Em501_00_01_Attack_103",
+            "kind": "AnimSequence",
+            "length": 1.0,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_50_109_Em501_00_01_Attack_109",
+            "kind": "AnimSequence",
+            "length": 0.5,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_51_110_Em501_00_01_Attack_110",
+            "kind": "AnimSequence",
+            "length": 0.5,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_52_111_Em501_00_01_Attack_111",
+            "kind": "AnimSequence",
+            "length": 1.1166666746139526,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_53_112_Em501_00_01_Attack_112_Loop",
+            "kind": "AnimSequence",
+            "length": 0.6666666865348816,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_54_113_Em501_00_01_Attack_113",
+            "kind": "AnimSequence",
+            "length": 3.0166666507720947,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_55_114_Em501_00_01_Attack_114",
+            "kind": "AnimSequence",
+            "length": 3.6666667461395264,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_56_116_Em501_00_01_Attack_116",
+            "kind": "AnimSequence",
+            "length": 0.5,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_57_118_Em501_00_01_Attack_118",
+            "kind": "AnimSequence",
+            "length": 0.5,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_58_130_Em501_00_01_Attack_130",
+            "kind": "AnimSequence",
+            "length": 0.5833333134651184,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_59_132_Em501_00_01_Attack_132",
+            "kind": "AnimSequence",
+            "length": 0.5833333134651184,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_60_133_Em501_00_01_Attack_133",
+            "kind": "AnimSequence",
+            "length": 0.5833333134651184,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_61_135_Em501_00_01_Attack_135",
+            "kind": "AnimSequence",
+            "length": 0.5833333134651184,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_62_136_Em501_00_01_Attack_136",
+            "kind": "AnimSequence",
+            "length": 1.9500000476837158,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_63_137_Em501_00_01_Attack_137",
+            "kind": "AnimSequence",
+            "length": 1.9500000476837158,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_65_152_Em501_00_01_Attack_155",
+            "kind": "AnimSequence",
+            "length": 1.6166666746139526,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_66_153_Em501_00_01_Attack_156",
+            "kind": "AnimSequence",
+            "length": 1.6166666746139526,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_67_154_Em501_00_01_Attack_157",
+            "kind": "AnimSequence",
+            "length": 1.6166666746139526,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_68_155_Em501_00_01_Attack_155",
+            "kind": "AnimSequence",
+            "length": 1.6166666746139526,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_69_156_Em501_00_01_Attack_156",
+            "kind": "AnimSequence",
+            "length": 1.6166666746139526,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_70_157_Em501_00_01_Attack_157",
+            "kind": "AnimSequence",
+            "length": 1.6166666746139526,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_71_158_Em501_00_01_Attack_160_Loop",
+            "kind": "AnimSequence",
+            "length": 1.1666666269302368,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_72_159_Em501_00_01_Attack_161_Loop",
+            "kind": "AnimSequence",
+            "length": 1.1666666269302368,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_73_160_Em501_00_01_Attack_160_Loop",
+            "kind": "AnimSequence",
+            "length": 1.1666666269302368,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_74_161_Em501_00_01_Attack_161_Loop",
+            "kind": "AnimSequence",
+            "length": 1.1666666269302368,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_78_201_Em501_00_01_Attack_201",
+            "kind": "AnimSequence",
+            "length": 0.5833333134651184,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_80_205_Em501_00_01_Attack_205",
+            "kind": "AnimSequence",
+            "length": 0.5833333134651184,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_81_207_Em501_00_01_Attack_207",
+            "kind": "AnimSequence",
+            "length": 1.4166666269302368,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_83_212_Em501_00_01_Attack_212",
+            "kind": "AnimSequence",
+            "length": 0.5833333134651184,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_85_214_Em501_00_01_Attack_214",
+            "kind": "AnimSequence",
+            "length": 0.5833333134651184,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_86_217_Em501_00_01_Attack_217",
+            "kind": "AnimSequence",
+            "length": 1.4166666269302368,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_87_220_Em501_00_01_Attack_220",
+            "kind": "AnimSequence",
+            "length": 1.3833333253860474,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_88_222_Em501_00_01_Attack_222",
+            "kind": "AnimSequence",
+            "length": 1.3833333253860474,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_89_223_Em501_00_01_Attack_220",
+            "kind": "AnimSequence",
+            "length": 1.3833333253860474,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_90_225_Em501_00_01_Attack_225",
+            "kind": "AnimSequence",
+            "length": 1.3833333253860474,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_91_227_Em501_00_01_Attack_227",
+            "kind": "AnimSequence",
+            "length": 3.616666555404663,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_92_230_Em501_00_01_Attack_230",
+            "kind": "AnimSequence",
+            "length": 1.3833333253860474,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_93_232_Em501_00_01_Attack_232",
+            "kind": "AnimSequence",
+            "length": 1.3833333253860474,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_94_233_Em501_00_01_Attack_230",
+            "kind": "AnimSequence",
+            "length": 1.3833333253860474,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_95_235_Em501_00_01_Attack_235",
+            "kind": "AnimSequence",
+            "length": 1.3833333253860474,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_96_237_Em501_00_01_Attack_237",
+            "kind": "AnimSequence",
+            "length": 3.616666555404663,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_102_270_Em501_00_01_Attack_270",
+            "kind": "AnimSequence",
+            "length": 1.350000023841858,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_103_272_Em501_00_01_Attack_272",
+            "kind": "AnimSequence",
+            "length": 1.350000023841858,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_104_273_Em501_00_01_Attack_273",
+            "kind": "AnimSequence",
+            "length": 1.350000023841858,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_105_275_Em501_00_01_Attack_275",
+            "kind": "AnimSequence",
+            "length": 1.350000023841858,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_106_277_Em501_00_01_Attack_277",
+            "kind": "AnimSequence",
+            "length": 3.133333444595337,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_107_280_Em501_00_01_Attack_280",
+            "kind": "AnimSequence",
+            "length": 1.5833333730697632,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_108_282_Em501_00_01_Attack_282",
+            "kind": "AnimSequence",
+            "length": 1.5833333730697632,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_109_283_Em501_00_01_Attack_283",
+            "kind": "AnimSequence",
+            "length": 1.5833333730697632,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_110_285_Em501_00_01_Attack_285",
+            "kind": "AnimSequence",
+            "length": 1.5833333730697632,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_111_287_Em501_00_01_Attack_287",
+            "kind": "AnimSequence",
+            "length": 0.8500000238418579,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_117_310_Em501_00_01_Attack_310",
+            "kind": "AnimSequence",
+            "length": 0.9833333492279053,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_118_311_Em501_00_01_Attack_311",
+            "kind": "AnimSequence",
+            "length": 0.9833333492279053,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_119_312_Em501_00_01_Attack_312",
+            "kind": "AnimSequence",
+            "length": 0.9833333492279053,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank3_0_412_Em501_00_Tail_IssenEm_412",
+            "kind": "AnimSequence",
+            "length": 7.416666507720947,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Indexed/OniTail/SKEL_ch037_00_40.SKEL_ch037_00_40"
+          }
+        ]
+      },
+      {
+        "role": "Validate",
+        "key": "ONIMUSHA|ONIMUSHA|motion/enemy/em501/00/em501_00_tail/em501_00_tail_4footmove/em501_00_tail_4footmove.motlist||",
+        "task": "1D376C234469530F6EBEA59B8A51EC10",
+        "outcome": "<REItemOutcome.VALIDATED: 1>",
+        "issues": [],
+        "outputs": []
+      },
+      {
+        "role": "Validate",
+        "key": "ONIMUSHA|ONIMUSHA|motion/enemy/em501/00/em501_00_tail/em501_00_tail_issenem/em501_00_tail_issenem.motlist||",
+        "task": "F362DFDE4D0047C7BD5DB0B69B03F6E2",
+        "outcome": "<REItemOutcome.VALIDATED: 1>",
+        "issues": [],
+        "outputs": []
+      },
+      {
+        "role": "WildsSourceFace",
+        "key": "MHWILDS_Local|MHWILDS|gamedesign/event/evc/evc2012/evc2012_90/chara/npc102_13_014_00/evc2012_90_npc102_13_014_00.motbank||",
+        "task": "7F1DB7BF48FEC87E52E159A34C556D32",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          {
+            "code": "MotbankRuntimeSemantics",
+            "msg": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
+          },
+          {
+            "code": "IncompatibleMotion",
+            "msg": "Bone 'Head' has a different or missing parent in the target Skeleton"
+          }
+        ],
+        "outputs": [
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/WildsSourceFace/ML_evc2012_90_npc102_13_014_00",
+            "kind": "REMotionLibrarySource",
+            "jsonSHA256": "61ac76ee42f0e253bee077bfb2d48267cfd0e49d9ace11e4e912da8a52d5788e",
+            "bound": 2,
+            "archivedActions": []
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/WildsSourceFace/A_evc2012_90_npc102_13_014_00_bank0_0_0_evc2012_90_npc102_13_014_00_face_c000",
+            "kind": "AnimSequence",
+            "length": 3.9833333492279053,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Source/WildsFace/SKEL_evc2012_90_npc102_13_014_00_face.SKEL_evc2012_90_npc102_13_014_00_face"
+          }
+        ]
+      }
+    ]
+  },
+  "reload": {
+    "pid": 85572,
+    "importPid": 84996,
+    "assets": [
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/ML_em501_00_tail_4footmove",
+        "sha": "f9ab5e76c2b002084d784bd9548e848e75dc6e2178a205cb89ccfa37c0a27b5c",
+        "motHashes": [
+          "ecd0a9e8ec6366d85ee31ddb90580e9c7565f72018f60f4fb50fe4eeed07f189"
+        ]
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_4footmove_0_310_Em501_00_Tail_4FootMove_310",
+        "source": "4footmove.motlist",
+        "samples": {
+          "RAW": {
+            "bones": 127,
+            "frames": 181,
+            "maxTranslationCm": 2.3466168045160885e-05,
+            "maxRotationDegrees": 3.482726785942526e-05,
+            "maxScale": 5.503058397859917e-08,
+            "rootTranslationCm": 5.6843417590258594e-14
+          },
+          "COMPRESSED": {
+            "bones": 127,
+            "frames": 181,
+            "maxTranslationCm": 0.006921655991497744,
+            "maxRotationDegrees": 0.07110053796097662,
+            "maxScale": 2.3471055696038662e-05,
+            "rootTranslationCm": 5.6843417590258594e-14
+          }
+        }
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/ML_em501_00_tail_issenem",
+        "sha": "409c896a71d4afa03ba1cd1ffc55fa5c3fea4bd75a9f94bb358afb7c005ee9dc",
+        "motHashes": [
+          "7a4c09b04d1a4409995ff29700db17b202db9ee19be606c9ffdf591007007fdb"
+        ]
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_issenem_0_412_Em501_00_Tail_IssenEm_412",
+        "source": "issenem.motlist",
+        "samples": {
+          "RAW": {
+            "bones": 127,
+            "frames": 446,
+            "maxTranslationCm": 0.0001064804150701093,
+            "maxRotationDegrees": 0.00011861002560219128,
+            "maxScale": 3.403121096035022e-08,
+            "rootTranslationCm": 7.37368075078848e-05
+          },
+          "COMPRESSED": {
+            "bones": 127,
+            "frames": 446,
+            "maxTranslationCm": 0.01286180634558985,
+            "maxRotationDegrees": 0.03353225444472726,
+            "maxScale": 3.403121096035022e-08,
+            "rootTranslationCm": 0.0014474945309075338
+          }
+        }
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/ML_em501_00_tail",
+        "sha": "2078369ff7264812e719a1e1d547d75fb52de35e6f7fec3a2400a79043680b96",
+        "motHashes": [
+          "ecd0a9e8ec6366d85ee31ddb90580e9c7565f72018f60f4fb50fe4eeed07f189",
+          "7a4c09b04d1a4409995ff29700db17b202db9ee19be606c9ffdf591007007fdb"
+        ]
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank0_0_310_Em501_00_Tail_4FootMove_310",
+        "source": "4footmove.motlist",
+        "samples": {
+          "RAW": {
+            "bones": 127,
+            "frames": 181,
+            "maxTranslationCm": 2.3466168045160885e-05,
+            "maxRotationDegrees": 3.482726785942526e-05,
+            "maxScale": 5.503058397859917e-08,
+            "rootTranslationCm": 5.6843417590258594e-14
+          },
+          "COMPRESSED": {
+            "bones": 127,
+            "frames": 181,
+            "maxTranslationCm": 0.006921655991497744,
+            "maxRotationDegrees": 0.07110053796097662,
+            "maxScale": 2.3471055696038662e-05,
+            "rootTranslationCm": 5.6843417590258594e-14
+          }
+        }
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_0_0_Em501_00_01_Attack_000",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_1_1_Em501_00_01_Attack_001",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_2_4_Em501_00_01_Attack_004",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_3_6_Em501_00_01_Attack_006",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_4_9_Em501_00_01_Attack_009",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_5_10_Em501_00_01_Attack_010",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_6_12_Em501_00_01_Attack_012",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_7_14_Em501_00_01_Attack_014",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_8_15_Em501_00_01_Attack_015",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_9_19_Em501_00_01_Attack_019",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_10_20_Em501_00_01_Attack_020",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_11_22_Em501_00_01_Attack_022",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_12_23_Em501_00_01_Attack_023",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_13_25_Em501_00_01_Attack_025",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_14_26_Em501_00_01_Attack_026",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_15_27_Em501_00_01_Attack_027",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_16_30_Em501_00_01_Attack_030",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_17_32_Em501_00_01_Attack_032",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_18_33_Em501_00_01_Attack_033",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_20_36_Em501_00_01_Attack_036",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_22_40_Em501_00_01_Attack_040",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_23_41_Em501_00_01_Attack_041_Loop",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_24_42_Em501_00_01_Attack_042",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_25_43_Em501_00_01_Attack_043",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_26_44_Em501_00_01_Attack_044",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_27_45_Em501_00_01_Attack_045",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_28_50_Em501_00_01_Attack_050",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_29_52_Em501_00_01_Attack_052",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_30_53_Em501_00_01_Attack_053",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_31_54_Em501_00_01_Attack_054",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_32_56_Em501_00_01_Attack_056",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_33_57_Em501_00_01_Attack_057",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_34_60_Em501_00_01_Attack_060",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_35_70_Em501_00_01_Attack_070",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_36_80_Em501_00_01_Attack_080",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_37_82_Em501_00_01_Attack_082",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_38_84_Em501_00_01_Attack_080",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_39_86_Em501_00_01_Attack_082",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_40_88_Em501_00_01_Attack_088",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_41_89_Em501_00_01_Attack_088",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_42_90_Em501_00_01_Attack_090",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_43_92_Em501_00_01_Attack_092",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_44_94_Em501_00_01_Attack_094",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_45_96_Em501_00_01_Attack_096",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_46_100_Em501_00_01_Attack_100",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_47_101_Em501_00_01_Attack_101",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_48_102_Em501_00_01_Attack_102",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_49_103_Em501_00_01_Attack_103",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_50_109_Em501_00_01_Attack_109",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_51_110_Em501_00_01_Attack_110",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_52_111_Em501_00_01_Attack_111",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_53_112_Em501_00_01_Attack_112_Loop",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_54_113_Em501_00_01_Attack_113",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_55_114_Em501_00_01_Attack_114",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_56_116_Em501_00_01_Attack_116",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_57_118_Em501_00_01_Attack_118",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_58_130_Em501_00_01_Attack_130",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_59_132_Em501_00_01_Attack_132",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_60_133_Em501_00_01_Attack_133",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_61_135_Em501_00_01_Attack_135",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_62_136_Em501_00_01_Attack_136",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_63_137_Em501_00_01_Attack_137",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_65_152_Em501_00_01_Attack_155",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_66_153_Em501_00_01_Attack_156",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_67_154_Em501_00_01_Attack_157",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_68_155_Em501_00_01_Attack_155",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_69_156_Em501_00_01_Attack_156",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_70_157_Em501_00_01_Attack_157",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_71_158_Em501_00_01_Attack_160_Loop",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_72_159_Em501_00_01_Attack_161_Loop",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_73_160_Em501_00_01_Attack_160_Loop",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_74_161_Em501_00_01_Attack_161_Loop",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_78_201_Em501_00_01_Attack_201",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_80_205_Em501_00_01_Attack_205",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_81_207_Em501_00_01_Attack_207",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_83_212_Em501_00_01_Attack_212",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_85_214_Em501_00_01_Attack_214",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_86_217_Em501_00_01_Attack_217",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_87_220_Em501_00_01_Attack_220",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_88_222_Em501_00_01_Attack_222",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_89_223_Em501_00_01_Attack_220",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_90_225_Em501_00_01_Attack_225",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_91_227_Em501_00_01_Attack_227",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_92_230_Em501_00_01_Attack_230",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_93_232_Em501_00_01_Attack_232",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_94_233_Em501_00_01_Attack_230",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_95_235_Em501_00_01_Attack_235",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_96_237_Em501_00_01_Attack_237",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_102_270_Em501_00_01_Attack_270",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_103_272_Em501_00_01_Attack_272",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_104_273_Em501_00_01_Attack_273",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_105_275_Em501_00_01_Attack_275",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_106_277_Em501_00_01_Attack_277",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_107_280_Em501_00_01_Attack_280",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_108_282_Em501_00_01_Attack_282",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_109_283_Em501_00_01_Attack_283",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_110_285_Em501_00_01_Attack_285",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_111_287_Em501_00_01_Attack_287",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_117_310_Em501_00_01_Attack_310",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_118_311_Em501_00_01_Attack_311",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank1_119_312_Em501_00_01_Attack_312",
+        "midpointBones": 127
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/OniTail/A_em501_00_tail_bank3_0_412_Em501_00_Tail_IssenEm_412",
+        "source": "issenem.motlist",
+        "samples": {
+          "RAW": {
+            "bones": 127,
+            "frames": 446,
+            "maxTranslationCm": 0.0001064804150701093,
+            "maxRotationDegrees": 0.00011861002560219128,
+            "maxScale": 3.403121096035022e-08,
+            "rootTranslationCm": 7.37368075078848e-05
+          },
+          "COMPRESSED": {
+            "bones": 127,
+            "frames": 446,
+            "maxTranslationCm": 0.01286180634558985,
+            "maxRotationDegrees": 0.03353225444472726,
+            "maxScale": 3.403121096035022e-08,
+            "rootTranslationCm": 0.0014474945309075338
+          }
+        }
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/WildsSourceFace/ML_evc2012_90_npc102_13_014_00",
+        "sha": "61ac76ee42f0e253bee077bfb2d48267cfd0e49d9ace11e4e912da8a52d5788e",
+        "motHashes": []
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118IndexedFinal/WildsSourceFace/A_evc2012_90_npc102_13_014_00_bank0_0_0_evc2012_90_npc102_13_014_00_face_c000",
+        "source": "face.motlist",
+        "samples": {
+          "RAW": {
+            "bones": 372,
+            "frames": 240,
+            "maxTranslationCm": 0,
+            "maxRotationDegrees": 0,
+            "maxScale": 0,
+            "rootTranslationCm": 0
+          },
+          "COMPRESSED": {
+            "bones": 372,
+            "frames": 240,
+            "maxTranslationCm": 1.4901161193847656e-08,
+            "maxRotationDegrees": 0,
+            "maxScale": 0,
+            "rootTranslationCm": 0
+          }
+        }
+      }
+    ]
+  }
+}
