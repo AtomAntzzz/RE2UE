@@ -1,0 +1,695 @@
+{
+  "build": 25921695,
+  "archive": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/outputs/MHWILDS_SystemModels_20261118.reassetlib",
+  "size": 2123170,
+  "catalog": {
+    "original": "dc19329d36eb22791b0ee9a17f7514841ed9781c1aeca6ac4d44de1d564528b4",
+    "before": "336cd41381fffde7ecd1ec1491df0721753b14892787aeffb54a7d9afea9a859",
+    "after": "2bbf65d3660dfb46593ca9f6b50c479f94866f421819d3660f1c301c94279e0f",
+    "removed": "systems/rendering/nullnormal.tex\tnullnormal.tex\tTEX Files\tnullnormal.tex\t\t\t143221013",
+    "before_count": 192833,
+    "after_count": 192832
+  },
+  "fixed_recheck": {
+    "pid": 59276,
+    "exact_outcomes_and_diagnostics_match": true,
+    "games": [
+      {
+        "task": "CAB9FCEE47A7968258CDDB955B25ACC8",
+        "failed": [
+          {
+            "key": "MHWILDS_Local|MHWILDS|art/model/character/ch01/000/0/016/ch01_000_0016.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|art/model/character/ch01/900/0/004/ch01_900_0004.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|art/model/character/ch01/900/0/005/ch01_900_0005.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|art/model/character/ch03/069/001/4/ch03_069_0014.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|art/model/character/ch05/026/2000/ch05_026_2000.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|art/model/character/ch05/036/1000/ch05_036_1000.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|art/model/item/it06/00/0000/it0600_0000_1.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|art/model/item/it55/10/0023/it5510_0023_0.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|art/model/character/ch03/061/000/4/ch03_061_0004.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|art/model/item/it83/17/0000/it8317_0000_1.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|art/model/item/it85/76/0000/it8576_0000_0.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|art/model/stagemodel/sm45/sm45_062/sm45_062_00.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|systems/develop/colorchecker_sphere.mesh|||221108797",
+            "primary": "SourcePath"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|systems/develop/colorchecker_sphere.mesh||",
+            "primary": "SourcePath"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|systems/effect/vfx_default_axis.mesh|||221108797",
+            "primary": "SourcePath"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|systems/effect/vfx_default_axis.mesh||",
+            "primary": "SourcePath"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mesh|||221108797",
+            "primary": "SourcePath"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mesh||",
+            "primary": "SourcePath"
+          },
+          {
+            "key": "MHWILDS_Local|MHWILDS|systems/develop/ground/debugsplatindex.tex||",
+            "primary": "InvalidTexture"
+          }
+        ]
+      },
+      {
+        "task": "A103CFEE43F77E31612E41BE632511C6",
+        "failed": [
+          {
+            "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch010_00/20/ch010_00_20.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch031_00/01/ch031_00_01.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch031_00/02/ch031_00_02.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch033_00/40/ch033_00_40_event_00.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch033_50/40/ch033_50_40.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch040_00/00/ch040_00_00.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch040_50/00/ch040_50_00.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch1/ch106/10/41/ch106_10_41.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch2/ch210/14/30/ch210_14_30.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "ONIMUSHA|ONIMUSHA|art/vfx/resources/_mesh/_category/enemy/em504/19_em504_700_chain2.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "ONIMUSHA|ONIMUSHA|art/vfx/resources/_mesh/_category/enemy/em510/19_em510_010_chain2.chain2||",
+            "primary": "NoChainGroups"
+          },
+          {
+            "key": "ONIMUSHA|ONIMUSHA|art/vfx/resources/_mesh/_category/enemy/em500/19_em500_701.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "ONIMUSHA|ONIMUSHA|motion/enemy/em501/00/em501_00_tail/em501_00_tail_4footmove/em501_00_tail_4footmove.motlist||",
+            "primary": "NoAnimationClips"
+          },
+          {
+            "key": "ONIMUSHA|ONIMUSHA|motion/enemy/em501/00/em501_00_tail/em501_00_tail_issenem/em501_00_tail_issenem.motlist||",
+            "primary": "NoAnimationClips"
+          }
+        ]
+      },
+      {
+        "task": "82A38B374FFA7DA032C45F8011965A71",
+        "failed": [
+          {
+            "key": "PRAGMATA|PRAGMATA|character/ch/ch01/ch0150/40/ch0150_40.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "PRAGMATA|PRAGMATA|character/ch/ch05/ch0545/01/ch0545_01.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "PRAGMATA|PRAGMATA|character/ch/ch62/ch6200/00/ch6200_00.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "PRAGMATA|PRAGMATA|character/ch/ch81/ch8100/10/ch8100_10.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "PRAGMATA|PRAGMATA|environment/sm/sm3x/sm32/sm32_041/sm32_041_00.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "PRAGMATA|PRAGMATA|environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "PRAGMATA|PRAGMATA|environment/sm/sm3x/sm33/sm33_057/sm33_057_00.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "PRAGMATA|PRAGMATA|environment/sm/sm3x/sm36/sm36_040/sm36_040_00.mesh||",
+            "primary": "InvalidMesh"
+          },
+          {
+            "key": "PRAGMATA|PRAGMATA|item/model/it02500/wp2700/00/wp2700_00.mesh||",
+            "primary": "InvalidMesh"
+          }
+        ]
+      }
+    ]
+  },
+  "pak_queries": {
+    "versions": {
+      "tex": [
+        "143221013",
+        "241106027"
+      ],
+      "mesh": [
+        "221108797",
+        "241111606"
+      ]
+    },
+    "archives": 32,
+    "records": [
+      {
+        "resource": "natives/stm/systems/rendering/nullnormal.tex.143221013",
+        "local_sha256": "aa1e920991f0b66ea4161b030899bd9223d4d7a0a41700f609712852dff7841a",
+        "hits": []
+      },
+      {
+        "resource": "natives/stm/streaming/systems/rendering/nullnormal.tex.143221013",
+        "local_sha256": null,
+        "hits": []
+      },
+      {
+        "resource": "natives/stm/systems/rendering/nullnormal.tex.241106027",
+        "local_sha256": "33bcfe489d02057380d85939d76b488a646fb0f55a303e2ec3c5e7accbc89a4b",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak.sub_000.pak",
+            "sha256": "33bcfe489d02057380d85939d76b488a646fb0f55a303e2ec3c5e7accbc89a4b",
+            "size": 248
+          }
+        ]
+      },
+      {
+        "resource": "natives/stm/streaming/systems/rendering/nullnormal.tex.241106027",
+        "local_sha256": null,
+        "hits": []
+      },
+      {
+        "resource": "natives/stm/systems/develop/ground/debugsplatindex.tex.143221013",
+        "local_sha256": "22a7eee7e5311a34cf3a8259516de0dbeb8033c34d0e79dbac1a234552fec88c",
+        "hits": []
+      },
+      {
+        "resource": "natives/stm/streaming/systems/develop/ground/debugsplatindex.tex.143221013",
+        "local_sha256": null,
+        "hits": []
+      },
+      {
+        "resource": "natives/stm/systems/develop/ground/debugsplatindex.tex.241106027",
+        "local_sha256": null,
+        "hits": []
+      },
+      {
+        "resource": "natives/stm/streaming/systems/develop/ground/debugsplatindex.tex.241106027",
+        "local_sha256": null,
+        "hits": []
+      },
+      {
+        "resource": "natives/stm/re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh.221108797",
+        "local_sha256": "87496a85de68a8bb003b60575d5ff7ab6087e2bade6917f13e402e789cc5f8f3",
+        "hits": []
+      },
+      {
+        "resource": "natives/stm/streaming/re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh.221108797",
+        "local_sha256": null,
+        "hits": []
+      },
+      {
+        "resource": "natives/stm/re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh.241111606",
+        "local_sha256": null,
+        "hits": []
+      },
+      {
+        "resource": "natives/stm/streaming/re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh.241111606",
+        "local_sha256": null,
+        "hits": []
+      }
+    ]
+  },
+  "first_import": [
+    {
+      "key": "MHWILDS_PakVerifiedNulls|MHWILDS|systems/develop/colorchecker_sphere.mesh||",
+      "issues": [
+        {
+          "code": "SourcePath",
+          "path": "systems/rendering/NullNormal.tex",
+          "message": "Ambiguous source versions for systems/rendering/NullNormal.tex"
+        },
+        {
+          "code": "DefaultMaterialSlot",
+          "path": "colorchecker",
+          "message": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+        },
+        {
+          "code": "SourcePath",
+          "path": "systems/rendering/NullNormal.tex",
+          "message": "Ambiguous source versions for systems/rendering/NullNormal.tex"
+        },
+        {
+          "code": "DefaultMaterialSlot",
+          "path": "chrome",
+          "message": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+        },
+        {
+          "code": "ApproximateMaterial",
+          "path": "F:/Reverse/REEngine/MHW/natives/stm/systems/develop/colorchecker_sphere.mdf2.45",
+          "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        }
+      ]
+    },
+    {
+      "key": "MHWILDS_PakVerifiedNulls|MHWILDS|systems/effect/vfx_default_axis.mesh||",
+      "issues": [
+        {
+          "code": "SurfaceApproximation",
+          "path": "lambert1",
+          "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+        },
+        {
+          "code": "ApproximateMaterial",
+          "path": "F:/Reverse/REEngine/MHW/natives/stm/systems/effect/vfx_default_axis.mdf2.45",
+          "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        }
+      ]
+    },
+    {
+      "key": "MHWILDS_PakVerifiedNulls|MHWILDS|systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mesh||",
+      "issues": [
+        {
+          "code": "SourcePath",
+          "path": "systems/rendering/NullNormal.tex",
+          "message": "Ambiguous source versions for systems/rendering/NullNormal.tex"
+        },
+        {
+          "code": "DefaultMaterialSlot",
+          "path": "sm00024_VfxLookTable__ASTS_C_Mat",
+          "message": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+        },
+        {
+          "code": "SourcePath",
+          "path": "systems/rendering/NullNormal.tex",
+          "message": "Ambiguous source versions for systems/rendering/NullNormal.tex"
+        },
+        {
+          "code": "DefaultMaterialSlot",
+          "path": "sm00024_VfxLookTable__ASTS_A_Mat",
+          "message": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+        },
+        {
+          "code": "SourcePath",
+          "path": "systems/rendering/NullNormal.tex",
+          "message": "Ambiguous source versions for systems/rendering/NullNormal.tex"
+        },
+        {
+          "code": "DefaultMaterialSlot",
+          "path": "sm00024_VfxLookTable__ASTS_B_Mat",
+          "message": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+        },
+        {
+          "code": "ApproximateMaterial",
+          "path": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mdf2.45",
+          "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        }
+      ]
+    }
+  ],
+  "portable_tasks": {
+    "pid": 62652,
+    "results": [
+      {
+        "task": "AD6496E14510A36EC63899819DD92059",
+        "state": "<RETaskState.COMPLETED: 2>",
+        "message": "Imported 0 · Validated 6 · Skipped 0 · Failed 0 · Cancelled 0",
+        "items": [
+          {
+            "key": "MHWILDS_SystemModels_20261118|MHWILDS|systems/develop/colorchecker_sphere.mdf2||",
+            "outcome": "<REItemOutcome.VALIDATED: 1>",
+            "main": "",
+            "assets": [],
+            "issues": [
+              {
+                "code": "ApproximateMaterial",
+                "path": "F:/Reverse/REEngine/MHW/natives/stm/systems/develop/colorchecker_sphere.mdf2.45",
+                "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+              }
+            ]
+          },
+          {
+            "key": "MHWILDS_SystemModels_20261118|MHWILDS|systems/develop/colorchecker_sphere.mesh||",
+            "outcome": "<REItemOutcome.VALIDATED: 1>",
+            "main": "",
+            "assets": [],
+            "issues": [
+              {
+                "code": "ApproximateMaterial",
+                "path": "F:/Reverse/REEngine/MHW/natives/stm/systems/develop/colorchecker_sphere.mdf2.45",
+                "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+              }
+            ]
+          },
+          {
+            "key": "MHWILDS_SystemModels_20261118|MHWILDS|systems/effect/vfx_default_axis.mdf2||",
+            "outcome": "<REItemOutcome.VALIDATED: 1>",
+            "main": "",
+            "assets": [],
+            "issues": [
+              {
+                "code": "SurfaceApproximation",
+                "path": "lambert1",
+                "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+              },
+              {
+                "code": "ApproximateMaterial",
+                "path": "F:/Reverse/REEngine/MHW/natives/stm/systems/effect/vfx_default_axis.mdf2.45",
+                "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+              }
+            ]
+          },
+          {
+            "key": "MHWILDS_SystemModels_20261118|MHWILDS|systems/effect/vfx_default_axis.mesh||",
+            "outcome": "<REItemOutcome.VALIDATED: 1>",
+            "main": "",
+            "assets": [],
+            "issues": [
+              {
+                "code": "SurfaceApproximation",
+                "path": "lambert1",
+                "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+              },
+              {
+                "code": "ApproximateMaterial",
+                "path": "F:/Reverse/REEngine/MHW/natives/stm/systems/effect/vfx_default_axis.mdf2.45",
+                "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+              }
+            ]
+          },
+          {
+            "key": "MHWILDS_SystemModels_20261118|MHWILDS|systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mdf2||",
+            "outcome": "<REItemOutcome.VALIDATED: 1>",
+            "main": "",
+            "assets": [],
+            "issues": [
+              {
+                "code": "ApproximateMaterial",
+                "path": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mdf2.45",
+                "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+              }
+            ]
+          },
+          {
+            "key": "MHWILDS_SystemModels_20261118|MHWILDS|systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mesh||",
+            "outcome": "<REItemOutcome.VALIDATED: 1>",
+            "main": "",
+            "assets": [],
+            "issues": [
+              {
+                "code": "ApproximateMaterial",
+                "path": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mdf2.45",
+                "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "task": "332AFF054BE2AD2CD9EB94B0B4ECC365",
+        "state": "<RETaskState.COMPLETED: 2>",
+        "message": "Imported 3 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 0",
+        "items": [
+          {
+            "key": "MHWILDS_SystemModels_20261118|MHWILDS|systems/develop/colorchecker_sphere.mesh||",
+            "outcome": "<REItemOutcome.IMPORTED: 2>",
+            "main": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/SM_colorchecker_sphere",
+            "assets": [
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_colorchecker_before_nov2014",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_Linear_nullnormal",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_nullwhite",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MI_colorchecker",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MI_chrome",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/SM_colorchecker_sphere"
+            ],
+            "issues": [
+              {
+                "code": "ApproximateMaterial",
+                "path": "F:/Reverse/REEngine/MHW/natives/stm/systems/develop/colorchecker_sphere.mdf2.45",
+                "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+              }
+            ]
+          },
+          {
+            "key": "MHWILDS_SystemModels_20261118|MHWILDS|systems/effect/vfx_default_axis.mesh||",
+            "outcome": "<REItemOutcome.IMPORTED: 2>",
+            "main": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/SM_vfx_default_axis",
+            "assets": [
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_vfx_default_axis_alb",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MI_lambert1",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/SM_vfx_default_axis"
+            ],
+            "issues": [
+              {
+                "code": "SurfaceApproximation",
+                "path": "lambert1",
+                "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+              },
+              {
+                "code": "ApproximateMaterial",
+                "path": "F:/Reverse/REEngine/MHW/natives/stm/systems/effect/vfx_default_axis.mdf2.45",
+                "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+              }
+            ]
+          },
+          {
+            "key": "MHWILDS_SystemModels_20261118|MHWILDS|systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mesh||",
+            "outcome": "<REItemOutcome.IMPORTED: 2>",
+            "main": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/SM_sm00024_vfxlooktable_00",
+            "assets": [
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_nullwhite",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_Linear_nullnormal",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_sm00024_vfxlooktable_alb",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MI_sm00024_VfxLookTable__ASTS_C_Mat",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MI_sm00024_VfxLookTable__ASTS_A_Mat",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MI_sm00024_VfxLookTable__ASTS_B_Mat",
+              "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/SM_sm00024_vfxlooktable_00"
+            ],
+            "issues": [
+              {
+                "code": "ApproximateMaterial",
+                "path": "F:/Reverse/REEngine/MHW/natives/stm/systems/rendering/materialeditor/st0000/sm00024_vfxlooktable_00.mdf2.45",
+                "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "independent_reload": {
+    "pid": 30556,
+    "models": [
+      {
+        "mesh": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/SM_colorchecker_sphere.SM_colorchecker_sphere",
+        "lods": 1,
+        "slots": [
+          {
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MI_colorchecker.MI_colorchecker",
+            "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532.MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532",
+            "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+            "textures": {
+              "BaseMap": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_colorchecker_before_nov2014.T_colorchecker_before_nov2014",
+              "PackedMap": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_Linear_nullnormal.T_Linear_nullnormal"
+            }
+          },
+          {
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MI_chrome.MI_chrome",
+            "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532.MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532",
+            "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+            "textures": {
+              "BaseMap": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_nullwhite.T_nullwhite",
+              "PackedMap": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_Linear_nullnormal.T_Linear_nullnormal"
+            }
+          }
+        ],
+        "outputs": [
+          "Texture2D",
+          "Texture2D",
+          "Texture2D",
+          "MaterialInstanceConstant",
+          "MaterialInstanceConstant",
+          "MaterialInstanceConstant",
+          "StaticMesh"
+        ]
+      },
+      {
+        "mesh": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/SM_vfx_default_axis.SM_vfx_default_axis",
+        "lods": 1,
+        "slots": [
+          {
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MI_lambert1.MI_lambert1",
+            "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d.MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d",
+            "parent": "/RE2UE/Materials/M_DD2SurfaceV3_Unlit.M_DD2SurfaceV3_Unlit",
+            "textures": {
+              "EmissiveMap": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_vfx_default_axis_alb.T_vfx_default_axis_alb"
+            }
+          }
+        ],
+        "outputs": [
+          "Texture2D",
+          "MaterialInstanceConstant",
+          "MaterialInstanceConstant",
+          "StaticMesh"
+        ]
+      },
+      {
+        "mesh": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/SM_sm00024_vfxlooktable_00.SM_sm00024_vfxlooktable_00",
+        "lods": 1,
+        "slots": [
+          {
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MI_sm00024_VfxLookTable__ASTS_C_Mat.MI_sm00024_VfxLookTable__ASTS_C_Mat",
+            "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532.MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532",
+            "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+            "textures": {
+              "BaseMap": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_nullwhite.T_nullwhite",
+              "PackedMap": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_Linear_nullnormal.T_Linear_nullnormal"
+            }
+          },
+          {
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MI_sm00024_VfxLookTable__ASTS_A_Mat.MI_sm00024_VfxLookTable__ASTS_A_Mat",
+            "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532.MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532",
+            "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+            "textures": {
+              "BaseMap": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_sm00024_vfxlooktable_alb.T_sm00024_vfxlooktable_alb",
+              "PackedMap": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_Linear_nullnormal.T_Linear_nullnormal"
+            }
+          },
+          {
+            "mi": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MI_sm00024_VfxLookTable__ASTS_B_Mat.MI_sm00024_VfxLookTable__ASTS_B_Mat",
+            "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532.MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532",
+            "parent": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+            "textures": {
+              "BaseMap": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_nullwhite.T_nullwhite",
+              "PackedMap": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/T_Linear_nullnormal.T_Linear_nullnormal"
+            }
+          }
+        ],
+        "outputs": [
+          "Texture2D",
+          "Texture2D",
+          "Texture2D",
+          "MaterialInstanceConstant",
+          "MaterialInstanceConstant",
+          "MaterialInstanceConstant",
+          "MaterialInstanceConstant",
+          "StaticMesh"
+        ]
+      }
+    ]
+  },
+  "actual_shader": {
+    "instances": 6,
+    "routes": 2,
+    "results": [
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532.MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532.MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d.MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d",
+        "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/SystemModelsVerified20261118/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d.MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 24,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      }
+    ]
+  },
+  "automation": {
+    "succeeded": 1,
+    "succeededWithWarnings": 0,
+    "failed": 0,
+    "inProcess": 0,
+    "notRun": 0
+  },
+  "raw_sha256": {
+    "texture-shapes-recheck-results.json": "56186aa63bf26f38f8e77d1a5c005886bc226d1ab366500a65a693cebf4e50f0",
+    "mhw-system-mdf-pak-audit.json": "187b2efa62055236ba46265136085201016ac4d43b86edc99413543fdf1910f4",
+    "system-release-recheck-20261118.json": "443af74c6dfd304c04a26ab230e4ee4b1e4792c8207e50a46c2d7ad09eefe2b6",
+    "system-release-final-package.json": "985078c3e5bccfce8faf48b8bee7bd32802e9e7a992059e32b1d41bb80f53bda",
+    "system-release-pak-with-nullnormal.json": "9953714b01ad8a808d438c842a849e5084ea65eb0c6f49894a69a209265eed11",
+    "system-release-portable-import.json": "c4c630d49cfde5b1a4a9ceccdb664c4d39e96a0f51f84de8f69098b1aa4bb288",
+    "system-release-portable-bound-import.json": "94782a483916ae819617c08290016074a439cb6d46960899252c29438e49d6f6",
+    "system-release-portable-reload.json": "5d9adc4b081338dbf8e8fab898c74d1ede9981ef47347441ccf395fef71b8803",
+    "system-release-portable-reload.json.shaders.json": "983e273302a08904bbcc0daadfdf51f960ff2f323f0bf375f5a4157b500cfb83",
+    "system-release-shader-automation/index.json": "404f068606da1b17e767fb682a16c534110299745b89c6efb55607cef8530688"
+  }
+}
