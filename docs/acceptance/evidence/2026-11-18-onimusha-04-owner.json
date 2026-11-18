@@ -1,0 +1,505 @@
+{
+  "game": "OnimushaWOTS",
+  "scene": "gamedesign/event/cutscene/evc/evc0406/evc0406_chara.scn.21",
+  "sceneSHA256": "51163ca651bdce12c8a4efd57d2c4b197f1fa3873dd75a7ef0dbf1bce17a1278",
+  "owner": "ConstraintUniversalPositionRoot/NPC031_00_00",
+  "components": [
+    {
+      "object": "00",
+      "sourceMesh": "@Art/Model/Character/ch0/ch031_00/00/ch031_00_00.mesh",
+      "sourceMdf": "Art/Model/Character/ch0/ch031_00/00/ch031_00_00_B.mdf2",
+      "sourceMdfSHA256": "7ac1be4daf8120e2b34b86529fe12dd2f878e88f5f234cacbe4cf63a347efd04",
+      "drawSelf": 1,
+      "drawDefault": 1,
+      "meshEnabled": 1,
+      "disabledPartIndices": [
+        2,
+        250
+      ],
+      "materialMasters": {
+        "ch031_00_00_Stomach_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr"
+      },
+      "ue": {
+        "ueActor": "RE_Node_2",
+        "mesh": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/00/Bindings/216a2ab54d67e2976af1d00554a4aad7/SK_ch031_00_00.SK_ch031_00_00",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "slots": [
+          {
+            "slot": "ch031_00_00_Stomach_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/00/Bindings/216a2ab54d67e2976af1d00554a4aad7/MI_ch031_00_00_Stomach_Mat.MI_ch031_00_00_Stomach_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          }
+        ]
+      }
+    },
+    {
+      "object": "01",
+      "sourceMesh": "@Art/Model/Character/ch0/ch031_00/01/ch031_00_01.mesh",
+      "sourceMdf": "Art/Model/Character/ch0/ch031_00/01/ch031_00_01_B.mdf2",
+      "sourceMdfSHA256": "0a02d5ba465c3dbb94afab2da48ce4a50de25c00ee6f5063d7417a7c152dff3e",
+      "drawSelf": 1,
+      "drawDefault": 1,
+      "meshEnabled": 1,
+      "disabledPartIndices": [
+        250
+      ],
+      "materialMasters": {
+        "ch031_00_01_Body_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031_Detail.mmtr",
+        "ch031_00_01_Head_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031_Detail.mmtr",
+        "ch031_00_01_Stomach_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031_Detail.mmtr"
+      },
+      "ue": {
+        "ueActor": "RE_Node_3",
+        "mesh": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/01/Bindings/9d3475601b0c672eb30f3948081dd418/SK_ch031_00_01.SK_ch031_00_01",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "slots": [
+          {
+            "slot": "ch031_00_01_Head_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/01/Bindings/9d3475601b0c672eb30f3948081dd418/MI_ch031_00_01_Head_Mat.MI_ch031_00_01_Head_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3.MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3"
+          },
+          {
+            "slot": "ch031_00_01_Stomach_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/01/Bindings/9d3475601b0c672eb30f3948081dd418/MI_ch031_00_01_Stomach_Mat.MI_ch031_00_01_Stomach_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_01_Body_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/01/Bindings/9d3475601b0c672eb30f3948081dd418/MI_ch031_00_01_Body_Mat.MI_ch031_00_01_Body_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3.MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3"
+          }
+        ]
+      }
+    },
+    {
+      "object": "02",
+      "sourceMesh": "Art/Model/Character/ch0/ch031_00/02/ch031_00_02.mesh",
+      "sourceMdf": "Art/Model/Character/ch0/ch031_00/02/ch031_00_02_B.mdf2",
+      "sourceMdfSHA256": "6c474ab85a2d4955833d731bef86922e459d5510234503320ec67d1f085e413f",
+      "drawSelf": 1,
+      "drawDefault": 1,
+      "meshEnabled": 1,
+      "disabledPartIndices": [
+        250
+      ],
+      "materialMasters": {
+        "ch031_00_02_Body_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031_Detail.mmtr",
+        "ch031_00_02_Head_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031_Detail.mmtr"
+      },
+      "ue": {
+        "ueActor": "RE_Node_4",
+        "mesh": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/02/Bindings/536b08eb5633bb694587f587b3944541/SK_ch031_00_02.SK_ch031_00_02",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "slots": [
+          {
+            "slot": "ch031_00_02_Head_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/02/Bindings/536b08eb5633bb694587f587b3944541/MI_ch031_00_02_Head_Mat.MI_ch031_00_02_Head_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3.MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3"
+          },
+          {
+            "slot": "ch031_00_02_Body_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/02/Bindings/536b08eb5633bb694587f587b3944541/MI_ch031_00_02_Body_Mat.MI_ch031_00_02_Body_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3.MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3"
+          }
+        ]
+      }
+    },
+    {
+      "object": "31",
+      "sourceMesh": "Art/Model/Character/ch0/ch031_00/31/ch031_00_31.mesh",
+      "sourceMdf": "Art/Model/Character/ch0/ch031_00/31/ch031_00_31_B.mdf2",
+      "sourceMdfSHA256": "79a0f3fe49ca831830f0d082888f75738353b9fb1f335e65a9c85486ade9d4cd",
+      "drawSelf": 1,
+      "drawDefault": 1,
+      "meshEnabled": 1,
+      "disabledPartIndices": [
+        203
+      ],
+      "materialMasters": {
+        "ch031_00_31_Helmet_Break_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_31_Helmet_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_31_L_ArmArmor_Sub_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr"
+      },
+      "ue": {
+        "ueActor": "RE_Node_5",
+        "mesh": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/31/Bindings/320edc5185d1e9ea4167477f0a63e79d/SK_ch031_00_31.SK_ch031_00_31",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "slots": [
+          {
+            "slot": "ch031_00_31_L_ArmArmor_Sub_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/31/Bindings/320edc5185d1e9ea4167477f0a63e79d/MI_ch031_00_31_L_ArmArmor_Sub_Mat.MI_ch031_00_31_L_ArmArmor_Sub_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_31_Helmet_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/31/Bindings/320edc5185d1e9ea4167477f0a63e79d/MI_ch031_00_31_Helmet_Mat.MI_ch031_00_31_Helmet_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_31_Helmet_Break_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/31/Bindings/320edc5185d1e9ea4167477f0a63e79d/MI_ch031_00_31_Helmet_Break_Mat.MI_ch031_00_31_Helmet_Break_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          }
+        ]
+      }
+    },
+    {
+      "object": "32",
+      "sourceMesh": "Art/Model/Character/ch0/ch031_00/32/ch031_00_32.mesh",
+      "sourceMdf": "Art/Model/Character/ch0/ch031_00/32/ch031_00_32_B.mdf2",
+      "sourceMdfSHA256": "fb2f9ec484acfba0684d5007af76840b01935bae336090658c1bf8c31906687a",
+      "drawSelf": 1,
+      "drawDefault": 1,
+      "meshEnabled": 1,
+      "disabledPartIndices": [
+        203
+      ],
+      "materialMasters": {
+        "ch031_00_32_HipArmor_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_32_HipCloth_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_32_L_ArmArmor_Break_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_32_L_ArmArmor_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_32_L_ArmArmor_Sub_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr"
+      },
+      "ue": {
+        "ueActor": "RE_Node_6",
+        "mesh": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/32/Bindings/48af49128c4c7e8c3109ddfc787de289/SK_ch031_00_32.SK_ch031_00_32",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "slots": [
+          {
+            "slot": "ch031_00_32_L_ArmArmor_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/32/Bindings/48af49128c4c7e8c3109ddfc787de289/MI_ch031_00_32_L_ArmArmor_Mat.MI_ch031_00_32_L_ArmArmor_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_32_HipArmor_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/32/Bindings/48af49128c4c7e8c3109ddfc787de289/MI_ch031_00_32_HipArmor_Mat.MI_ch031_00_32_HipArmor_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_32_HipCloth_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/32/Bindings/48af49128c4c7e8c3109ddfc787de289/MI_ch031_00_32_HipCloth_Mat.MI_ch031_00_32_HipCloth_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_32_L_ArmArmor_Sub_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/32/Bindings/48af49128c4c7e8c3109ddfc787de289/MI_ch031_00_32_L_ArmArmor_Sub_Mat.MI_ch031_00_32_L_ArmArmor_Sub_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_32_L_ArmArmor_Break_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/32/Bindings/48af49128c4c7e8c3109ddfc787de289/MI_ch031_00_32_L_ArmArmor_Break_Mat.MI_ch031_00_32_L_ArmArmor_Break_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          }
+        ]
+      }
+    },
+    {
+      "object": "33",
+      "sourceMesh": "Art/Model/Character/ch0/ch031_00/33/ch031_00_33.mesh",
+      "sourceMdf": "Art/Model/Character/ch0/ch031_00/33/ch031_00_33_B.mdf2",
+      "sourceMdfSHA256": "276a3412a76a462a5ef71ba91c68775f245cceaea5ab24f00a62a3d2350e681e",
+      "drawSelf": 1,
+      "drawDefault": 1,
+      "meshEnabled": 1,
+      "disabledPartIndices": [
+        208
+      ],
+      "materialMasters": {
+        "ch031_00_33_L_ArmArmor_Sub_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_33_L_LegArmor_Break_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_33_L_LegArmor_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr"
+      },
+      "ue": {
+        "ueActor": "RE_Node_7",
+        "mesh": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/33/Bindings/7e35b29b86a825510af6f3399d4cd707/SK_ch031_00_33.SK_ch031_00_33",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "slots": [
+          {
+            "slot": "ch031_00_33_L_ArmArmor_Sub_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/33/Bindings/7e35b29b86a825510af6f3399d4cd707/MI_ch031_00_33_L_ArmArmor_Sub_Mat.MI_ch031_00_33_L_ArmArmor_Sub_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_33_L_LegArmor_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/33/Bindings/7e35b29b86a825510af6f3399d4cd707/MI_ch031_00_33_L_LegArmor_Mat.MI_ch031_00_33_L_LegArmor_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_33_L_LegArmor_Break_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/33/Bindings/7e35b29b86a825510af6f3399d4cd707/MI_ch031_00_33_L_LegArmor_Break_Mat.MI_ch031_00_33_L_LegArmor_Break_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          }
+        ]
+      }
+    },
+    {
+      "object": "34",
+      "sourceMesh": "Art/Model/Character/ch0/ch031_00/34/ch031_00_34.mesh",
+      "sourceMdf": "Art/Model/Character/ch0/ch031_00/34/ch031_00_34_B.mdf2",
+      "sourceMdfSHA256": "7a0fafd8094fd0a2f346c3126e0c3c13244a2c2a60330391f33d0c6c1d5c2837",
+      "drawSelf": 1,
+      "drawDefault": 1,
+      "meshEnabled": 1,
+      "disabledPartIndices": [
+        207
+      ],
+      "materialMasters": {
+        "ch031_00_34_L_ArmArmor_Sub_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_34_R_LegArmor_Break_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_34_R_LegArmor_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr"
+      },
+      "ue": {
+        "ueActor": "RE_Node_8",
+        "mesh": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/34/Bindings/76baac130e1a5d0faeb8a2ae0bcb7f84/SK_ch031_00_34.SK_ch031_00_34",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "slots": [
+          {
+            "slot": "ch031_00_34_L_ArmArmor_Sub_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/34/Bindings/76baac130e1a5d0faeb8a2ae0bcb7f84/MI_ch031_00_34_L_ArmArmor_Sub_Mat.MI_ch031_00_34_L_ArmArmor_Sub_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_34_R_LegArmor_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/34/Bindings/76baac130e1a5d0faeb8a2ae0bcb7f84/MI_ch031_00_34_R_LegArmor_Mat.MI_ch031_00_34_R_LegArmor_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_34_R_LegArmor_Break_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/34/Bindings/76baac130e1a5d0faeb8a2ae0bcb7f84/MI_ch031_00_34_R_LegArmor_Break_Mat.MI_ch031_00_34_R_LegArmor_Break_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          }
+        ]
+      }
+    },
+    {
+      "object": "39",
+      "sourceMesh": "Art/Model/Character/ch0/ch031_00/39/ch031_00_39.mesh",
+      "sourceMdf": "Art/Model/Character/ch0/ch031_00/39/ch031_00_39_B.mdf2",
+      "sourceMdfSHA256": "cff5aa81b11f7aa94a2ae2ddd746a897c6a69266ef1bc1eb28a48c917b0574b3",
+      "drawSelf": 1,
+      "drawDefault": 1,
+      "meshEnabled": 1,
+      "disabledPartIndices": [
+        2,
+        250
+      ],
+      "materialMasters": {
+        "ch031_00_39_ArmChain_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_39_BodyFur_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Hair_Ghost.mmtr",
+        "ch031_00_39_ChestAcc_Cloth_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_39_ChestAcc_Leather_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_39_ChestAcc_Metal_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_39_Eye_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_39_Eyelens_Mat": "MaterialShader/Master/Character/Variation/V_Chara_Cornea.mmtr",
+        "ch031_00_39_Fur_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Hair_Ghost.mmtr",
+        "ch031_00_39_HipAcc_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_39_HipAcc_Metal_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_39_HipArmor_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_39_HipCloth_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_39_HipRope_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_39_L_ArmArmor_Sub_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_39_ShoulderArmor_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_39_Teeth_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031.mmtr",
+        "ch031_00_39_Tounge_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_ch031_Detail.mmtr"
+      },
+      "ue": {
+        "ueActor": "RE_Node_9",
+        "mesh": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/SK_ch031_00_39.SK_ch031_00_39",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "slots": [
+          {
+            "slot": "ch031_00_39_Teeth_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_Teeth_Mat.MI_ch031_00_39_Teeth_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_39_Eyelens_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_Eyelens_Mat.MI_ch031_00_39_Eyelens_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_728007344495900c73781c34dd97f919.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_728007344495900c73781c34dd97f919"
+          },
+          {
+            "slot": "ch031_00_39_Tounge_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_Tounge_Mat.MI_ch031_00_39_Tounge_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3.MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3"
+          },
+          {
+            "slot": "ch031_00_39_Eye_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_Eye_Mat.MI_ch031_00_39_Eye_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_39_BodyFur_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_BodyFur_Mat.MI_ch031_00_39_BodyFur_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_248fa0778691fbab1b5051b96a5879e3.MR_DD2SurfaceV3_Hair_Masked_TwoSided_248fa0778691fbab1b5051b96a5879e3"
+          },
+          {
+            "slot": "ch031_00_39_L_ArmArmor_Sub_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_L_ArmArmor_Sub_Mat.MI_ch031_00_39_L_ArmArmor_Sub_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_39_ShoulderArmor_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_ShoulderArmor_Mat.MI_ch031_00_39_ShoulderArmor_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_39_ChestAcc_Leather_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_ChestAcc_Leather_Mat.MI_ch031_00_39_ChestAcc_Leather_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_39_ChestAcc_Cloth_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_ChestAcc_Cloth_Mat.MI_ch031_00_39_ChestAcc_Cloth_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_39_Fur_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_Fur_Mat.MI_ch031_00_39_Fur_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d00a37573f847d01d967c6fb68657208.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d00a37573f847d01d967c6fb68657208"
+          },
+          {
+            "slot": "ch031_00_39_HipRope_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_HipRope_Mat.MI_ch031_00_39_HipRope_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_39_HipAcc_Metal_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_HipAcc_Metal_Mat.MI_ch031_00_39_HipAcc_Metal_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_39_HipAcc_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_HipAcc_Mat.MI_ch031_00_39_HipAcc_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6.MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6"
+          },
+          {
+            "slot": "ch031_00_39_HipCloth_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_HipCloth_Mat.MI_ch031_00_39_HipCloth_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6.MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6"
+          },
+          {
+            "slot": "ch031_00_39_HipArmor_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_HipArmor_Mat.MI_ch031_00_39_HipArmor_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_39_ArmChain_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_ArmChain_Mat.MI_ch031_00_39_ArmChain_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          },
+          {
+            "slot": "ch031_00_39_ChestAcc_Metal_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/39/Bindings/e73760e92c133f523e778288c74c1394/MI_ch031_00_39_ChestAcc_Metal_Mat.MI_ch031_00_39_ChestAcc_Metal_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004.MR_DD2SurfaceV3_Opaque_OneSided_425ca11798362b9beeb3401ab2a85004"
+          }
+        ]
+      }
+    },
+    {
+      "object": "70",
+      "sourceMesh": "Art/Model/Character/ch0/ch031_00/70/ch031_00_70_B.mesh",
+      "sourceMdf": "Art/Model/Character/ch0/ch031_00/70/ch031_00_70_B.mdf2",
+      "sourceMdfSHA256": "e48f9ed952de6f77dd0c2246a2896fa6545e90a64935a7741b8e760e34b96cd2",
+      "drawSelf": 1,
+      "drawDefault": 1,
+      "meshEnabled": 1,
+      "disabledPartIndices": [],
+      "materialMasters": {
+        "ch031_00_70_Ghost_Body_Mat": "MaterialShader/Master/Character/Variation/Specs/V_Chara_Specs_Ghost_Inside.mmtr",
+        "ch031_00_70_Ghost_Eye_Mat": "MaterialShader/Master/Character/Variation/V_Chara_Eye.mmtr"
+      },
+      "ue": {
+        "ueActor": "RE_Node_10",
+        "mesh": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/70/Bindings/9dfe96cc38b88fb68879ae5e954cd4bc/SK_ch031_00_70_b.SK_ch031_00_70_b",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "slots": [
+          {
+            "slot": "ch031_00_70_Ghost_Body_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/70/Bindings/9dfe96cc38b88fb68879ae5e954cd4bc/MI_ch031_00_70_Ghost_Body_Mat.MI_ch031_00_70_Ghost_Body_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9.MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9"
+          },
+          {
+            "slot": "ch031_00_70_Ghost_Eye_Mat",
+            "mi": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/art/model/character/ch0/ch031_00/70/Bindings/9dfe96cc38b88fb68879ae5e954cd4bc/MI_ch031_00_70_Ghost_Eye_Mat.MI_ch031_00_70_Ghost_Eye_Mat",
+            "parent": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_3df802e9010bd2f3a3ad328d2b2a595b.MR_DD2SurfaceV3_Eye_Opaque_OneSided_3df802e9010bd2f3a3ad328d2b2a595b"
+          }
+        ]
+      }
+    }
+  ],
+  "sourceLookup": "case-insensitive UTF16-LE search for exact stem in extracted PFB, SCN, USER; one SCN hit, confirmed via sequential CRC-matched RSZ field decode to EOF and object/component records",
+  "map": "/Game/RE2UEAcceptance/OniGhost04Review/evc0406_chara/L_evc0406_chara",
+  "importPid": 74560,
+  "capturePid": 80116,
+  "task": "0287E9BF4795A9126DB6A095302AA8C1",
+  "outputCount": 233,
+  "diagnostics": {
+    "ModelPartsContextChecked": 30,
+    "ModelPartsSceneContext": 30,
+    "ApproximateMaterial": 16,
+    "SurfaceApproximation": 16,
+    "DefaultOpacity": 1,
+    "UnsupportedSceneComponent": 45
+  },
+  "images": {
+    "only_70-front.png": "8845d803c41b05c08482634e9312ba09c729cb5119b0a927074dbec3e2891343",
+    "only_70-rear.png": "cd8e4d9df37862f42537960813c23c070740062e9cd6e6ed1788b778ac0e4046",
+    "whole-front.png": "04227720ebd793ba1955c8fc239d87a73a50b08318b6d35097729c1cbfb9f3a5",
+    "whole-rear.png": "421edbfcf2f5dd29ffaf61fb9461d32829f8ffabbeae69c97a0993d6109ddcac",
+    "without_70-front.png": "45b177607ed59debc8b959709a37e36711b852694a87cb34f8768199cbb0b937",
+    "without_70-rear.png": "e9c4e9447ee84b8aa2fc3f43caa94cbd3281dd6660a46c30d072c5093d7bc519"
+  },
+  "metrics": {
+    "front": {
+      "pixels": 560000,
+      "wholeForeground": 125128,
+      "over12": 17,
+      "over30": 13,
+      "foregroundOver12": 17
+    },
+    "rear": {
+      "pixels": 560000,
+      "wholeForeground": 114734,
+      "over12": 2,
+      "over30": 0,
+      "foregroundOver12": 2
+    }
+  }
+}
