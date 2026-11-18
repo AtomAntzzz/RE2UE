@@ -1,0 +1,381 @@
+{
+  "MHW": {
+    "complex": {
+      "game": "MHW",
+      "logical": "gamedesign/stage/st105/_export/scene/drawgrid_00_64_p00_n01_p00.scn",
+      "library": "MHWILDS_PakVerifiedNulls",
+      "destination": "/Game/RE2UEAcceptance/SceneMemory20261118/MHWILDS",
+      "pid": 59236,
+      "before": {
+        "working_set_bytes": 3552804864,
+        "process_peak_working_set_bytes": 3560550400
+      },
+      "task": "E66B04564F51D33F494616960E2BD2BA",
+      "state": "<RETaskState.COMPLETED: 2>",
+      "outcomes": [
+        "<REItemOutcome.IMPORTED: 2>"
+      ],
+      "maps": [
+        "/Game/RE2UEAcceptance/SceneMemory20261118/MHWILDS/L_drawgrid_00_64_p00_n01_p00"
+      ],
+      "assets": [
+        637
+      ],
+      "after": {
+        "working_set_bytes": 8378408960,
+        "process_peak_working_set_bytes": 8627355648
+      },
+      "after_gc": {
+        "working_set_bytes": 8379789312,
+        "process_peak_working_set_bytes": 8627355648
+      },
+      "issue_counts": {
+        "SurfaceApproximation": 20,
+        "ApproximateMaterial": 107,
+        "DefaultOpacity": 9,
+        "DefaultMaterialSlot": 3,
+        "SceneApproximation": 2,
+        "UnsupportedSceneComponent": 26
+      },
+      "task_file_sha256": "0c7effde3b7255b05aae5b8094efc66cda5113078788110128a7fb0cb466c186"
+    },
+    "nested": {
+      "parent": {
+        "objects": 0,
+        "folders": 1,
+        "nodes": 1,
+        "refs": [
+          {
+            "folder": 0,
+            "child": "gamedesign/stage/st401/vfx/vfx_bg.scn"
+          }
+        ]
+      },
+      "logical": "gamedesign/stage/st401/vfx/vfx.scn",
+      "child": {
+        "objects": 4,
+        "folders": 3,
+        "nodes": 7,
+        "refs": []
+      },
+      "expected": 8,
+      "expected_parents": [
+        null,
+        5,
+        6,
+        7,
+        7,
+        0,
+        0,
+        0
+      ],
+      "actual_parents": [
+        null,
+        5,
+        6,
+        7,
+        7,
+        0,
+        0,
+        0
+      ],
+      "pid": 18748,
+      "task": "4DF37CD4485C802C607A1CB723135C36",
+      "level": "/Game/RE2UEAcceptance/SceneNest20261118/MHWILDS/L_vfx",
+      "issues": [
+        "UnsupportedSceneComponent",
+        "UnsupportedSceneComponent",
+        "UnsupportedSceneComponent"
+      ],
+      "issue_counts": {
+        "UnsupportedSceneComponent": 3
+      },
+      "task_file_sha256": "7b9cda3b8a5682fec6fd9b6473a147722d46f1b8154e1e1d5a2f667f4121641b"
+    },
+    "reload": {
+      "counts": {
+        "nodes": [
+          2059,
+          2059
+        ],
+        "meshes": [
+          1256,
+          1256
+        ],
+        "lights": [
+          72,
+          72
+        ]
+      },
+      "node_field_differences": {
+        "name": 0,
+        "label": 0,
+        "parent": 0,
+        "hidden_in_game": 0,
+        "location": 0,
+        "rotation": 0,
+        "scale": 0
+      },
+      "actors_with_different_mesh_asset_keys": 0,
+      "actors_with_different_lights": 0,
+      "reload_pid": 20624,
+      "save_pid": 59236,
+      "reloaded_nested_parents": [
+        null,
+        5,
+        6,
+        7,
+        7,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "OnimushaWOTS": {
+    "complex": {
+      "game": "OnimushaWOTS",
+      "logical": "gamedesign/environment/stage/stage217/area/area217_000/sm/sm.scn",
+      "library": "ONIMUSHA",
+      "destination": "/Game/RE2UEAcceptance/SceneMemory20261118/ONIMUSHA",
+      "pid": 61824,
+      "before": {
+        "working_set_bytes": 3978911744,
+        "process_peak_working_set_bytes": 4097372160
+      },
+      "task": "C512B10541986B29A5DECB8BBF46F6F6",
+      "state": "<RETaskState.COMPLETED: 2>",
+      "outcomes": [
+        "<REItemOutcome.IMPORTED: 2>"
+      ],
+      "maps": [
+        "/Game/RE2UEAcceptance/SceneMemory20261118/ONIMUSHA/L_sm"
+      ],
+      "assets": [
+        219
+      ],
+      "after": {
+        "working_set_bytes": 10964893696,
+        "process_peak_working_set_bytes": 17370365952
+      },
+      "after_gc": {
+        "working_set_bytes": 10966089728,
+        "process_peak_working_set_bytes": 17370365952
+      },
+      "issue_counts": {
+        "ApproximateMaterial": 39,
+        "SceneApproximation": 2,
+        "UnsupportedSceneComponent": 13
+      },
+      "task_file_sha256": "01b6e9216f9477562bbcfccf2ebf3bc7a36b79c66268e0ed7aa79a98786c8c3e"
+    },
+    "nested": {
+      "parent": {
+        "objects": 1,
+        "folders": 2,
+        "nodes": 3,
+        "refs": [
+          {
+            "folder": 2,
+            "child": "gamedesign/environment/stage/stage213/vfx/stage213_group000_term000_vfx/stage213_group000_term000_vfx.scn"
+          }
+        ]
+      },
+      "logical": "gamedesign/environment/stage/stage213/vfx/vfx.scn",
+      "child": {
+        "objects": 4,
+        "folders": 0,
+        "nodes": 4,
+        "refs": []
+      },
+      "expected": 7,
+      "expected_parents": [
+        1,
+        null,
+        1,
+        2,
+        3,
+        3,
+        3
+      ],
+      "actual_parents": [
+        1,
+        null,
+        1,
+        2,
+        3,
+        3,
+        3
+      ],
+      "pid": 18748,
+      "task": "6936D06E41432BD388997896527AC37B",
+      "level": "/Game/RE2UEAcceptance/SceneNest20261118/ONIMUSHA/L_vfx",
+      "issues": [
+        "UnsupportedSceneComponent",
+        "UnsupportedSceneComponent",
+        "UnsupportedSceneComponent",
+        "UnsupportedSceneComponent"
+      ],
+      "issue_counts": {
+        "UnsupportedSceneComponent": 4
+      },
+      "task_file_sha256": "e74ba2d6e8148784418d7019f878fe947b0d198fb2c4318fe74cd8a47cdba8ec"
+    },
+    "reload": {
+      "counts": {
+        "nodes": [
+          3837,
+          3837
+        ],
+        "meshes": [
+          1899,
+          1899
+        ],
+        "lights": [
+          76,
+          76
+        ]
+      },
+      "node_field_differences": {
+        "name": 0,
+        "label": 0,
+        "parent": 0,
+        "hidden_in_game": 0,
+        "location": 0,
+        "rotation": 0,
+        "scale": 0
+      },
+      "actors_with_different_mesh_asset_keys": 0,
+      "actors_with_different_lights": 0,
+      "reload_pid": 20624,
+      "save_pid": 61824,
+      "reloaded_nested_parents": [
+        1,
+        null,
+        1,
+        2,
+        3,
+        3,
+        3
+      ]
+    }
+  },
+  "PRAGMATA": {
+    "complex": {
+      "game": "PRAGMATA",
+      "logical": "environment/scene/stage/st12/st12_900/st12_900_static_edit.scn",
+      "library": "PRAGMATA",
+      "destination": "/Game/RE2UEAcceptance/SceneMemory20261118/PRAGMATA",
+      "pid": 55980,
+      "before": {
+        "working_set_bytes": 3542286336,
+        "process_peak_working_set_bytes": 3547938816
+      },
+      "task": "39373BC044F367879568E299F0E32C73",
+      "state": "<RETaskState.COMPLETED: 2>",
+      "outcomes": [
+        "<REItemOutcome.IMPORTED: 2>"
+      ],
+      "maps": [
+        "/Game/RE2UEAcceptance/SceneMemory20261118/PRAGMATA/L_st12_900_static_edit"
+      ],
+      "assets": [
+        941
+      ],
+      "after": {
+        "working_set_bytes": 9085612032,
+        "process_peak_working_set_bytes": 11866140672
+      },
+      "after_gc": {
+        "working_set_bytes": 9167466496,
+        "process_peak_working_set_bytes": 11866140672
+      },
+      "issue_counts": {
+        "SurfaceApproximation": 59,
+        "ApproximateMaterial": 92,
+        "DefaultMaterialSlot": 1,
+        "DefaultOpacity": 6,
+        "UnsupportedSceneComponent": 7
+      },
+      "task_file_sha256": "c5469a3c5089c2579ea8990bb7d4972179d1d85a7b55e0af7eb95bd751561168"
+    },
+    "nested": {
+      "parent": {
+        "objects": 0,
+        "folders": 1,
+        "nodes": 1,
+        "refs": [
+          {
+            "folder": 0,
+            "child": "environment/scene/stage/st12/st12_105/st12_105_prop_edit_level.scn"
+          }
+        ]
+      },
+      "logical": "environment/scene/stage/st12/st12_105/st12_105_prop.scn",
+      "child": {
+        "objects": 3,
+        "folders": 0,
+        "nodes": 3,
+        "refs": []
+      },
+      "expected": 4,
+      "expected_parents": [
+        null,
+        0,
+        0,
+        0
+      ],
+      "actual_parents": [
+        null,
+        0,
+        0,
+        0
+      ],
+      "pid": 18748,
+      "task": "852AB0204ED85E979F4CEAA6C885FF71",
+      "level": "/Game/RE2UEAcceptance/SceneNest20261118/PRAGMATA/L_st12_105_prop",
+      "issues": [
+        "UnsupportedSceneComponent"
+      ],
+      "issue_counts": {
+        "UnsupportedSceneComponent": 1
+      },
+      "task_file_sha256": "29627f7be65ae51a50e80d17049c1bf0b15d764fd0c9025773813a8bbfd9dbde"
+    },
+    "reload": {
+      "counts": {
+        "nodes": [
+          4800,
+          4800
+        ],
+        "meshes": [
+          4474,
+          4474
+        ],
+        "lights": [
+          0,
+          0
+        ]
+      },
+      "node_field_differences": {
+        "name": 0,
+        "label": 0,
+        "parent": 0,
+        "hidden_in_game": 0,
+        "location": 0,
+        "rotation": 0,
+        "scale": 0
+      },
+      "actors_with_different_mesh_asset_keys": 0,
+      "actors_with_different_lights": 0,
+      "reload_pid": 20624,
+      "save_pid": 55980,
+      "reloaded_nested_parents": [
+        null,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
