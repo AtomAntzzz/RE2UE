@@ -1,0 +1,795 @@
+{
+  "reports": [
+    {
+      "game": "MHW",
+      "archives": [
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_001.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_001.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_002.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_002.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_003.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_003.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_004.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_004.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_005.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_005.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_006.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_006.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_007.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_007.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_008.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_008.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_009.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_009.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_010.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_010.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_011.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_011.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_012.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_012.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_013.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_013.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_014.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_014.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_015.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.sub_000.pak.patch_015.pak"
+      ],
+      "resources": {
+        "natives/stm/art/model/character/ch01/000/0/016/ch01_000_0016.chain2.13": {
+          "key": "MHWILDS_Local|MHWILDS|art/model/character/ch01/000/0/016/ch01_000_0016.chain2||",
+          "path": "F:\\Reverse\\REEngine\\MHW\\natives\\stm\\art\\model\\character\\ch01\\000\\0\\016\\ch01_000_0016.chain2.13",
+          "bytes": 648,
+          "version": 13,
+          "source_sha256": "8c728b83b03fa286bf4a88a5e6720b25916a0bcef6ca9996976bbe3727382387",
+          "counts": {
+            "groups": 0,
+            "settings": 1,
+            "collisions": 0,
+            "wind": 1,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 464,
+            "settings": 128,
+            "collisions": 464,
+            "links": 0,
+            "wind": 464
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/000/0/016/ch01_000_0016.chain2.13",
+              "message": "Wind settings retained in source metadata; native wind solver equivalence is unsupported."
+            },
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/000/0/016/ch01_000_0016.chain2.13",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak",
+          "pak_sha256": "8c728b83b03fa286bf4a88a5e6720b25916a0bcef6ca9996976bbe3727382387",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/character/ch01/900/0/004/ch01_900_0004.chain2.13": {
+          "key": "MHWILDS_Local|MHWILDS|art/model/character/ch01/900/0/004/ch01_900_0004.chain2||",
+          "path": "F:\\Reverse\\REEngine\\MHW\\natives\\stm\\art\\model\\character\\ch01\\900\\0\\004\\ch01_900_0004.chain2.13",
+          "bytes": 464,
+          "version": 13,
+          "source_sha256": "f425b3fb8b5a1e7296d145ff1c296f48c133aea71e93f7c5edf36f73fee97385",
+          "counts": {
+            "groups": 0,
+            "settings": 1,
+            "collisions": 0,
+            "wind": 0,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 464,
+            "settings": 128,
+            "collisions": 464,
+            "links": 0,
+            "wind": 464
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/900/0/004/ch01_900_0004.chain2.13",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak",
+          "pak_sha256": "f425b3fb8b5a1e7296d145ff1c296f48c133aea71e93f7c5edf36f73fee97385",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/character/ch01/900/0/005/ch01_900_0005.chain2.13": {
+          "key": "MHWILDS_Local|MHWILDS|art/model/character/ch01/900/0/005/ch01_900_0005.chain2||",
+          "path": "F:\\Reverse\\REEngine\\MHW\\natives\\stm\\art\\model\\character\\ch01\\900\\0\\005\\ch01_900_0005.chain2.13",
+          "bytes": 464,
+          "version": 13,
+          "source_sha256": "f425b3fb8b5a1e7296d145ff1c296f48c133aea71e93f7c5edf36f73fee97385",
+          "counts": {
+            "groups": 0,
+            "settings": 1,
+            "collisions": 0,
+            "wind": 0,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 464,
+            "settings": 128,
+            "collisions": 464,
+            "links": 0,
+            "wind": 464
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch01/900/0/005/ch01_900_0005.chain2.13",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak",
+          "pak_sha256": "f425b3fb8b5a1e7296d145ff1c296f48c133aea71e93f7c5edf36f73fee97385",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/character/ch03/069/001/4/ch03_069_0014.chain2.13": {
+          "key": "MHWILDS_Local|MHWILDS|art/model/character/ch03/069/001/4/ch03_069_0014.chain2||",
+          "path": "F:\\Reverse\\REEngine\\MHW\\natives\\stm\\art\\model\\character\\ch03\\069\\001\\4\\ch03_069_0014.chain2.13",
+          "bytes": 15136,
+          "version": 13,
+          "source_sha256": "d4229c793d7b2965274f268eb7c5b98b8737712049b198ed2a4ee9fcfa5566cf",
+          "counts": {
+            "groups": 0,
+            "settings": 3,
+            "collisions": 0,
+            "wind": 0,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 1120,
+            "settings": 128,
+            "collisions": 1120,
+            "links": 0,
+            "wind": 15136
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch03/069/001/4/ch03_069_0014.chain2.13",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak.patch_002.pak",
+          "pak_sha256": "d4229c793d7b2965274f268eb7c5b98b8737712049b198ed2a4ee9fcfa5566cf",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/character/ch05/026/2000/ch05_026_2000.chain2.13": {
+          "key": "MHWILDS_Local|MHWILDS|art/model/character/ch05/026/2000/ch05_026_2000.chain2||",
+          "path": "F:\\Reverse\\REEngine\\MHW\\natives\\stm\\art\\model\\character\\ch05\\026\\2000\\ch05_026_2000.chain2.13",
+          "bytes": 464,
+          "version": 13,
+          "source_sha256": "f425b3fb8b5a1e7296d145ff1c296f48c133aea71e93f7c5edf36f73fee97385",
+          "counts": {
+            "groups": 0,
+            "settings": 1,
+            "collisions": 0,
+            "wind": 0,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 464,
+            "settings": 128,
+            "collisions": 464,
+            "links": 0,
+            "wind": 464
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch05/026/2000/ch05_026_2000.chain2.13",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak",
+          "pak_sha256": "f425b3fb8b5a1e7296d145ff1c296f48c133aea71e93f7c5edf36f73fee97385",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/character/ch05/036/1000/ch05_036_1000.chain2.13": {
+          "key": "MHWILDS_Local|MHWILDS|art/model/character/ch05/036/1000/ch05_036_1000.chain2||",
+          "path": "F:\\Reverse\\REEngine\\MHW\\natives\\stm\\art\\model\\character\\ch05\\036\\1000\\ch05_036_1000.chain2.13",
+          "bytes": 464,
+          "version": 13,
+          "source_sha256": "f425b3fb8b5a1e7296d145ff1c296f48c133aea71e93f7c5edf36f73fee97385",
+          "counts": {
+            "groups": 0,
+            "settings": 1,
+            "collisions": 0,
+            "wind": 0,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 464,
+            "settings": 128,
+            "collisions": 464,
+            "links": 0,
+            "wind": 464
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/character/ch05/036/1000/ch05_036_1000.chain2.13",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak",
+          "pak_sha256": "f425b3fb8b5a1e7296d145ff1c296f48c133aea71e93f7c5edf36f73fee97385",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/item/it06/00/0000/it0600_0000_1.chain2.13": {
+          "key": "MHWILDS_Local|MHWILDS|art/model/item/it06/00/0000/it0600_0000_1.chain2||",
+          "path": "F:\\Reverse\\REEngine\\MHW\\natives\\stm\\art\\model\\item\\it06\\00\\0000\\it0600_0000_1.chain2.13",
+          "bytes": 352,
+          "version": 13,
+          "source_sha256": "33e0091f7b3b9069fa6c8a48d31ee4fcf60e192abd0fef984293c264d682667d",
+          "counts": {
+            "groups": 0,
+            "settings": 1,
+            "collisions": 0,
+            "wind": 0,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 352,
+            "settings": 128,
+            "collisions": 352,
+            "links": 0,
+            "wind": 352
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it06/00/0000/it0600_0000_1.chain2.13",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak",
+          "pak_sha256": "33e0091f7b3b9069fa6c8a48d31ee4fcf60e192abd0fef984293c264d682667d",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/item/it55/10/0023/it5510_0023_0.chain2.13": {
+          "key": "MHWILDS_Local|MHWILDS|art/model/item/it55/10/0023/it5510_0023_0.chain2||",
+          "path": "F:\\Reverse\\REEngine\\MHW\\natives\\stm\\art\\model\\item\\it55\\10\\0023\\it5510_0023_0.chain2.13",
+          "bytes": 352,
+          "version": 13,
+          "source_sha256": "4702ee0928b1387e9fcde5853aa22119f912f53cd22995aa932afe45403b97ee",
+          "counts": {
+            "groups": 0,
+            "settings": 1,
+            "collisions": 0,
+            "wind": 0,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 352,
+            "settings": 128,
+            "collisions": 352,
+            "links": 0,
+            "wind": 352
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/MHW/natives/stm/art/model/item/it55/10/0023/it5510_0023_0.chain2.13",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/MonsterHunterWilds/re_chunk_000.pak",
+          "pak_sha256": "4702ee0928b1387e9fcde5853aa22119f912f53cd22995aa932afe45403b97ee",
+          "current_pak_match": true
+        }
+      }
+    },
+    {
+      "game": "OnimushaWOTS",
+      "archives": [
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak.patch_001.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3932690.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935590.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935610.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935620.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935630.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935640.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935650.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935670.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935680.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935710.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935720.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935730.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935740.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935770.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935780.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935790.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935820.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935830.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935840.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3936020.pak",
+        "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_4053020.pak"
+      ],
+      "resources": {
+        "natives/stm/art/model/character/ch0/ch010_00/20/ch010_00_20.chain2.17": {
+          "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch010_00/20/ch010_00_20.chain2||",
+          "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch0\\ch010_00\\20\\ch010_00_20.chain2.17",
+          "bytes": 480,
+          "version": 17,
+          "source_sha256": "0db4e88747ec6c9592df0fb06af8c68442fc9dbc841b647e7b306c488556d685",
+          "counts": {
+            "groups": 0,
+            "settings": 1,
+            "collisions": 0,
+            "wind": 0,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 480,
+            "settings": 112,
+            "collisions": 480,
+            "links": 0,
+            "wind": 480
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch010_00/20/ch010_00_20.chain2.17",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "pak_sha256": "0db4e88747ec6c9592df0fb06af8c68442fc9dbc841b647e7b306c488556d685",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/character/ch0/ch031_00/01/ch031_00_01.chain2.17": {
+          "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch031_00/01/ch031_00_01.chain2||",
+          "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch0\\ch031_00\\01\\ch031_00_01.chain2.17",
+          "bytes": 760,
+          "version": 17,
+          "source_sha256": "a8bf873d67663b797bbb04917cf3b9b922c17054150a71cd4913f48ba95e7b23",
+          "counts": {
+            "groups": 0,
+            "settings": 1,
+            "collisions": 2,
+            "wind": 0,
+            "links": 3
+          },
+          "pointers": {
+            "groups": 640,
+            "settings": 112,
+            "collisions": 480,
+            "links": 640,
+            "wind": 640
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/01/ch031_00_01.chain2.17",
+              "message": "Collision 0 shape 4 has no exact native sphere/capsule equivalent."
+            },
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/01/ch031_00_01.chain2.17",
+              "message": "Link 0 retained; cross-group solver equivalence is unsupported."
+            },
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/01/ch031_00_01.chain2.17",
+              "message": "Link 1 retained; cross-group solver equivalence is unsupported."
+            },
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/01/ch031_00_01.chain2.17",
+              "message": "Link 2 retained; cross-group solver equivalence is unsupported."
+            },
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/01/ch031_00_01.chain2.17",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "pak_sha256": "a8bf873d67663b797bbb04917cf3b9b922c17054150a71cd4913f48ba95e7b23",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/character/ch0/ch031_00/02/ch031_00_02.chain2.17": {
+          "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch031_00/02/ch031_00_02.chain2||",
+          "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch0\\ch031_00\\02\\ch031_00_02.chain2.17",
+          "bytes": 760,
+          "version": 17,
+          "source_sha256": "a8bf873d67663b797bbb04917cf3b9b922c17054150a71cd4913f48ba95e7b23",
+          "counts": {
+            "groups": 0,
+            "settings": 1,
+            "collisions": 2,
+            "wind": 0,
+            "links": 3
+          },
+          "pointers": {
+            "groups": 640,
+            "settings": 112,
+            "collisions": 480,
+            "links": 640,
+            "wind": 640
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/02/ch031_00_02.chain2.17",
+              "message": "Collision 0 shape 4 has no exact native sphere/capsule equivalent."
+            },
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/02/ch031_00_02.chain2.17",
+              "message": "Link 0 retained; cross-group solver equivalence is unsupported."
+            },
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/02/ch031_00_02.chain2.17",
+              "message": "Link 1 retained; cross-group solver equivalence is unsupported."
+            },
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/02/ch031_00_02.chain2.17",
+              "message": "Link 2 retained; cross-group solver equivalence is unsupported."
+            },
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch031_00/02/ch031_00_02.chain2.17",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "pak_sha256": "a8bf873d67663b797bbb04917cf3b9b922c17054150a71cd4913f48ba95e7b23",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/character/ch0/ch033_00/40/ch033_00_40_event_00.chain2.17": {
+          "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch033_00/40/ch033_00_40_event_00.chain2||",
+          "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch0\\ch033_00\\40\\ch033_00_40_event_00.chain2.17",
+          "bytes": 25480,
+          "version": 17,
+          "source_sha256": "806eb7d27d02dfd8e320d006171a2b3105ebb7932bddb9762551c75e6d8b6f28",
+          "counts": {
+            "groups": 0,
+            "settings": 2,
+            "collisions": 13,
+            "wind": 1,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 1872,
+            "settings": 112,
+            "collisions": 832,
+            "links": 0,
+            "wind": 25296
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch033_00/40/ch033_00_40_event_00.chain2.17",
+              "message": "Wind settings retained in source metadata; native wind solver equivalence is unsupported."
+            },
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch033_00/40/ch033_00_40_event_00.chain2.17",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "pak_sha256": "806eb7d27d02dfd8e320d006171a2b3105ebb7932bddb9762551c75e6d8b6f28",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/character/ch0/ch033_50/40/ch033_50_40.chain2.17": {
+          "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch033_50/40/ch033_50_40.chain2||",
+          "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch0\\ch033_50\\40\\ch033_50_40.chain2.17",
+          "bytes": 8392,
+          "version": 17,
+          "source_sha256": "616d712d0bd84f3eefdfabc51b2071cc8c1e6a38d9023b44c48f9e7c80deb3dc",
+          "counts": {
+            "groups": 0,
+            "settings": 1,
+            "collisions": 0,
+            "wind": 1,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 480,
+            "settings": 112,
+            "collisions": 480,
+            "links": 0,
+            "wind": 8208
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch033_50/40/ch033_50_40.chain2.17",
+              "message": "Wind settings retained in source metadata; native wind solver equivalence is unsupported."
+            },
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch033_50/40/ch033_50_40.chain2.17",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "pak_sha256": "616d712d0bd84f3eefdfabc51b2071cc8c1e6a38d9023b44c48f9e7c80deb3dc",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/character/ch0/ch040_00/00/ch040_00_00.chain2.17": {
+          "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch040_00/00/ch040_00_00.chain2||",
+          "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch0\\ch040_00\\00\\ch040_00_00.chain2.17",
+          "bytes": 480,
+          "version": 17,
+          "source_sha256": "f0bfca63336948b1403835eb91e193d0e3fe947e42bdd823d80ac276d826ebe3",
+          "counts": {
+            "groups": 0,
+            "settings": 1,
+            "collisions": 0,
+            "wind": 0,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 480,
+            "settings": 112,
+            "collisions": 480,
+            "links": 0,
+            "wind": 480
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch040_00/00/ch040_00_00.chain2.17",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "pak_sha256": "f0bfca63336948b1403835eb91e193d0e3fe947e42bdd823d80ac276d826ebe3",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/character/ch0/ch040_50/00/ch040_50_00.chain2.17": {
+          "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch0/ch040_50/00/ch040_50_00.chain2||",
+          "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch0\\ch040_50\\00\\ch040_50_00.chain2.17",
+          "bytes": 1016,
+          "version": 17,
+          "source_sha256": "07be880272856ec34fcb1c12d651872fa526761141afdc9de5f9739c31307dd2",
+          "counts": {
+            "groups": 0,
+            "settings": 2,
+            "collisions": 0,
+            "wind": 1,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 832,
+            "settings": 112,
+            "collisions": 832,
+            "links": 0,
+            "wind": 832
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch040_50/00/ch040_50_00.chain2.17",
+              "message": "Wind settings retained in source metadata; native wind solver equivalence is unsupported."
+            },
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch0/ch040_50/00/ch040_50_00.chain2.17",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "pak_sha256": "07be880272856ec34fcb1c12d651872fa526761141afdc9de5f9739c31307dd2",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/character/ch1/ch106/10/41/ch106_10_41.chain2.17": {
+          "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch1/ch106/10/41/ch106_10_41.chain2||",
+          "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch1\\ch106\\10\\41\\ch106_10_41.chain2.17",
+          "bytes": 1376,
+          "version": 17,
+          "source_sha256": "a57c9672fe94044196a0dade7cb54368df6b60a8045df7207119375ead8fe657",
+          "counts": {
+            "groups": 0,
+            "settings": 2,
+            "collisions": 2,
+            "wind": 2,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 1008,
+            "settings": 112,
+            "collisions": 848,
+            "links": 0,
+            "wind": 1008
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch1/ch106/10/41/ch106_10_41.chain2.17",
+              "message": "Wind settings retained in source metadata; native wind solver equivalence is unsupported."
+            },
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch1/ch106/10/41/ch106_10_41.chain2.17",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "pak_sha256": "a57c9672fe94044196a0dade7cb54368df6b60a8045df7207119375ead8fe657",
+          "current_pak_match": true
+        },
+        "natives/stm/art/model/character/ch2/ch210/14/30/ch210_14_30.chain2.17": {
+          "key": "ONIMUSHA|ONIMUSHA|art/model/character/ch2/ch210/14/30/ch210_14_30.chain2||",
+          "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch2\\ch210\\14\\30\\ch210_14_30.chain2.17",
+          "bytes": 480,
+          "version": 17,
+          "source_sha256": "5157a073b9c48ccb8570ff8508a30c90e213186b8cd3981e178378dc2bcf212e",
+          "counts": {
+            "groups": 0,
+            "settings": 1,
+            "collisions": 0,
+            "wind": 0,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 480,
+            "settings": 112,
+            "collisions": 480,
+            "links": 0,
+            "wind": 480
+          },
+          "groups": [],
+          "reason": "zero_group_container",
+          "existing_issues": [
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/model/character/ch2/ch210/14/30/ch210_14_30.chain2.17",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "pak_sha256": "5157a073b9c48ccb8570ff8508a30c90e213186b8cd3981e178378dc2bcf212e",
+          "current_pak_match": true
+        },
+        "natives/stm/art/vfx/resources/_mesh/_category/enemy/em504/19_em504_700_chain2.chain2.17": {
+          "key": "ONIMUSHA|ONIMUSHA|art/vfx/resources/_mesh/_category/enemy/em504/19_em504_700_chain2.chain2||",
+          "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\vfx\\resources\\_mesh\\_category\\enemy\\em504\\19_em504_700_chain2.chain2.17",
+          "bytes": 448,
+          "version": 17,
+          "source_sha256": "3262e953e3ceab821edac4a969d703e5c204a52f729df2fab65a1e0524b2fea4",
+          "counts": {
+            "groups": 1,
+            "settings": 1,
+            "collisions": 0,
+            "wind": 0,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 336,
+            "settings": 112,
+            "collisions": 336,
+            "links": 0,
+            "wind": 448
+          },
+          "groups": [
+            {
+              "index": 0,
+              "offset": 336,
+              "setting_id": 0,
+              "node_count": 0,
+              "nodes_offset": 448,
+              "terminal_hash": 2180083513
+            }
+          ],
+          "reason": "groups_without_nodes",
+          "existing_issues": [
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em504/19_em504_700_chain2.chain2.17",
+              "message": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em504/19_em504_700_chain2.chain2.17: group at offset 0x150: empty node chain"
+            },
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em504/19_em504_700_chain2.chain2.17",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "pak_sha256": "3262e953e3ceab821edac4a969d703e5c204a52f729df2fab65a1e0524b2fea4",
+          "current_pak_match": true
+        },
+        "natives/stm/art/vfx/resources/_mesh/_category/enemy/em510/19_em510_010_chain2.chain2.17": {
+          "key": "ONIMUSHA|ONIMUSHA|art/vfx/resources/_mesh/_category/enemy/em510/19_em510_010_chain2.chain2||",
+          "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\vfx\\resources\\_mesh\\_category\\enemy\\em510\\19_em510_010_chain2.chain2.17",
+          "bytes": 448,
+          "version": 17,
+          "source_sha256": "3262e953e3ceab821edac4a969d703e5c204a52f729df2fab65a1e0524b2fea4",
+          "counts": {
+            "groups": 1,
+            "settings": 1,
+            "collisions": 0,
+            "wind": 0,
+            "links": 0
+          },
+          "pointers": {
+            "groups": 336,
+            "settings": 112,
+            "collisions": 336,
+            "links": 0,
+            "wind": 448
+          },
+          "groups": [
+            {
+              "index": 0,
+              "offset": 336,
+              "setting_id": 0,
+              "node_count": 0,
+              "nodes_offset": 448,
+              "terminal_hash": 2180083513
+            }
+          ],
+          "reason": "groups_without_nodes",
+          "existing_issues": [
+            {
+              "code": "ChainDiagnostic",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em510/19_em510_010_chain2.chain2.17",
+              "message": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em510/19_em510_010_chain2.chain2.17: group at offset 0x150: empty node chain"
+            },
+            {
+              "code": "NoChainGroups",
+              "path": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/art/vfx/resources/_mesh/_category/enemy/em510/19_em510_010_chain2.chain2.17",
+              "message": "This file contains no supported bone chains to import."
+            }
+          ],
+          "winning_pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+          "pak_sha256": "3262e953e3ceab821edac4a969d703e5c204a52f729df2fab65a1e0524b2fea4",
+          "current_pak_match": true
+        }
+      }
+    }
+  ]
+}

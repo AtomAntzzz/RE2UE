@@ -94,3 +94,5 @@ R16后续诊断：LOD0眼球964三角形/2,892角点的源→UE RenderData UV0�
 本游戏5个当前PAK代表覆盖数组、cube、volume；独立原生纹理资产、正常RHI重载和全部面/层采样通过。原始RG8/RGBA8保留数值精度；BC重压缩仍为近似。现有二维材质输入遇到非二维依赖会关闭该输入并报告，不称相应游戏shader已还原；旧纹理须显式Override更新。
 
 固定全库原批次保留，对全部原Failed/Cancelled重验后，本游戏最新为 **49,694 Validated / 14 Failed（49,708项）**。Validated可含降级，不能当作无警告完整或画面通过；旧段落里的进行中快照只保留历史事实，以此处最新集合为准。三游戏合计155,547 Validated / 43 Failed / 0 Cancelled，全部剩余key与原因见[验收报告和证据](../acceptance/2026-11-18-three-game-texture-shapes.md)。其他B01–B13欠项继续保留，整体未交付。
+
+2026-11-18 B10失败来源复核：本游戏11个NoChainGroups源与当前PAK完整字节一致；零主链组与零节点组按源计数区分，碰撞/风/link仍有内容的文件不称空文件。没有生成虚假PA/ABP或把来源核对改计为导入通过；失败数不变。见[19项证据与边界](../acceptance/2026-11-17-three-game-scene-chain.md#2026-11-18-无可模拟主链的-19-项来源核对)。能力无变化，标准仍为R17。
