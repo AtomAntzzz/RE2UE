@@ -1,0 +1,1885 @@
+{
+  "scope": "B13 existing service verification, textures only, not complete UI or all asset kinds",
+  "tasks": {
+    "pid": 146764,
+    "stages": {
+      "cancel": {
+        "tasks": [
+          {
+            "game": "MHW",
+            "task": "260B26994C906E1B5703E0A1141E2BA0"
+          },
+          {
+            "game": "OnimushaWOTS",
+            "task": "D2E9015B41EF045208ED53A2D6737A09"
+          },
+          {
+            "game": "PRAGMATA",
+            "task": "E157AE93459EE956344AB4836E7FE10C"
+          }
+        ],
+        "reports": [
+          {
+            "game": "MHW",
+            "state": "<RETaskState.CANCELLED: 3>",
+            "items": [
+              {
+                "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/volumenoise_lin.tex||",
+                "outcome": "<REItemOutcome.IMPORTED: 2>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_volumenoise_lin",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_volumenoise_lin"
+                ],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/bluenoise16x16.tex||",
+                "outcome": "<REItemOutcome.CANCELLED: 5>",
+                "asset": "",
+                "assets": [],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/beach_cross_cm.tex||",
+                "outcome": "<REItemOutcome.CANCELLED: 5>",
+                "asset": "",
+                "assets": [],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/materialeditor/st0000/st0000_00_00.tex||",
+                "outcome": "<REItemOutcome.CANCELLED: 5>",
+                "asset": "",
+                "assets": [],
+                "issues": []
+              }
+            ]
+          },
+          {
+            "game": "OnimushaWOTS",
+            "state": "<RETaskState.CANCELLED: 3>",
+            "items": [
+              {
+                "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/light/light_assets/cloud/system/perlingradient3d_16.tex||",
+                "outcome": "<REItemOutcome.IMPORTED: 2>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_perlingradient3d_16",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_perlingradient3d_16"
+                ],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/library/light/lightpostlibrary/colorgradingconfig/deflut/commonhdr.tex||",
+                "outcome": "<REItemOutcome.CANCELLED: 5>",
+                "asset": "",
+                "assets": [],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/model/character/ch0/ch001_50/00/textures/ch001_50_00_detail.tex||",
+                "outcome": "<REItemOutcome.CANCELLED: 5>",
+                "asset": "",
+                "assets": [],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/light/light_assets/texture/projectiontexture/gm009_001_00_lightmask_00.tex||",
+                "outcome": "<REItemOutcome.CANCELLED: 5>",
+                "asset": "",
+                "assets": [],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/light/light_assets/localcubemap/menu000/menu000_cubemap_00.tex||",
+                "outcome": "<REItemOutcome.CANCELLED: 5>",
+                "asset": "",
+                "assets": [],
+                "issues": []
+              }
+            ]
+          },
+          {
+            "game": "PRAGMATA",
+            "state": "<RETaskState.CANCELLED: 3>",
+            "items": [
+              {
+                "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|systems/rendering/cloud_base_rd_mip2_msk2.tex||",
+                "outcome": "<REItemOutcome.IMPORTED: 2>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2"
+                ],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|systems/rendering/bluenoise16x16.tex||",
+                "outcome": "<REItemOutcome.CANCELLED: 5>",
+                "asset": "",
+                "assets": [],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|systems/rendering/beach_cross_cm.tex||",
+                "outcome": "<REItemOutcome.CANCELLED: 5>",
+                "asset": "",
+                "assets": [],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|environment/textures/sm69_027_01_lcm.tex||",
+                "outcome": "<REItemOutcome.CANCELLED: 5>",
+                "asset": "",
+                "assets": [],
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "rerun": {
+        "tasks": [
+          {
+            "game": "MHW",
+            "task": "5D046F164B130A7C99BCBA8CB3F81573"
+          },
+          {
+            "game": "OnimushaWOTS",
+            "task": "2CC3D16941D6FC24735CBAA4C155585E"
+          },
+          {
+            "game": "PRAGMATA",
+            "task": "B71E83E944FF148D89778CAD1CD9FFAE"
+          }
+        ],
+        "reports": [
+          {
+            "game": "MHW",
+            "state": "<RETaskState.COMPLETED: 2>",
+            "items": [
+              {
+                "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/volumenoise_lin.tex||",
+                "outcome": "<REItemOutcome.SKIPPED: 3>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_volumenoise_lin",
+                "assets": [],
+                "issues": [
+                  {
+                    "code": "KeptExisting",
+                    "path": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_volumenoise_lin",
+                    "message": "Kept the existing main asset without reading sources or dependencies"
+                  }
+                ]
+              },
+              {
+                "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/bluenoise16x16.tex||",
+                "outcome": "<REItemOutcome.IMPORTED: 2>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_bluenoise16x16",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_bluenoise16x16"
+                ],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/beach_cross_cm.tex||",
+                "outcome": "<REItemOutcome.IMPORTED: 2>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_beach_cross_cm",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_beach_cross_cm"
+                ],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/materialeditor/st0000/st0000_00_00.tex||",
+                "outcome": "<REItemOutcome.IMPORTED: 2>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_st0000_00_00",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_st0000_00_00"
+                ],
+                "issues": []
+              }
+            ]
+          },
+          {
+            "game": "OnimushaWOTS",
+            "state": "<RETaskState.COMPLETED: 2>",
+            "items": [
+              {
+                "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/light/light_assets/cloud/system/perlingradient3d_16.tex||",
+                "outcome": "<REItemOutcome.SKIPPED: 3>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_perlingradient3d_16",
+                "assets": [],
+                "issues": [
+                  {
+                    "code": "KeptExisting",
+                    "path": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_perlingradient3d_16",
+                    "message": "Kept the existing main asset without reading sources or dependencies"
+                  }
+                ]
+              },
+              {
+                "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/library/light/lightpostlibrary/colorgradingconfig/deflut/commonhdr.tex||",
+                "outcome": "<REItemOutcome.IMPORTED: 2>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_commonhdr",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_commonhdr"
+                ],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/model/character/ch0/ch001_50/00/textures/ch001_50_00_detail.tex||",
+                "outcome": "<REItemOutcome.IMPORTED: 2>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_ch001_50_00_detail",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_ch001_50_00_detail"
+                ],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/light/light_assets/texture/projectiontexture/gm009_001_00_lightmask_00.tex||",
+                "outcome": "<REItemOutcome.IMPORTED: 2>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_gm009_001_00_lightmask_00",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_gm009_001_00_lightmask_00"
+                ],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/light/light_assets/localcubemap/menu000/menu000_cubemap_00.tex||",
+                "outcome": "<REItemOutcome.IMPORTED: 2>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_menu000_cubemap_00",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_menu000_cubemap_00"
+                ],
+                "issues": []
+              }
+            ]
+          },
+          {
+            "game": "PRAGMATA",
+            "state": "<RETaskState.COMPLETED: 2>",
+            "items": [
+              {
+                "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|systems/rendering/cloud_base_rd_mip2_msk2.tex||",
+                "outcome": "<REItemOutcome.SKIPPED: 3>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2",
+                "assets": [],
+                "issues": [
+                  {
+                    "code": "KeptExisting",
+                    "path": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2",
+                    "message": "Kept the existing main asset without reading sources or dependencies"
+                  }
+                ]
+              },
+              {
+                "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|systems/rendering/bluenoise16x16.tex||",
+                "outcome": "<REItemOutcome.IMPORTED: 2>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_bluenoise16x16",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_bluenoise16x16"
+                ],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|systems/rendering/beach_cross_cm.tex||",
+                "outcome": "<REItemOutcome.IMPORTED: 2>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_beach_cross_cm",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_beach_cross_cm"
+                ],
+                "issues": []
+              },
+              {
+                "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|environment/textures/sm69_027_01_lcm.tex||",
+                "outcome": "<REItemOutcome.IMPORTED: 2>",
+                "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_sm69_027_01_lcm",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_sm69_027_01_lcm"
+                ],
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "conflict": {
+        "tasks": [
+          {
+            "game": "MHW",
+            "sentinel": "/Game/RE2UE/TextureServiceAcceptance/20261118/Conflict/MHWILDS/T_Linear_volumenoise_lin.T_Linear_volumenoise_lin",
+            "task": "1979FFD84C9FE5DC96F10AA6C62F6369"
+          },
+          {
+            "game": "OnimushaWOTS",
+            "sentinel": "/Game/RE2UE/TextureServiceAcceptance/20261118/Conflict/ONIMUSHA/T_Linear_perlingradient3d_16.T_Linear_perlingradient3d_16",
+            "task": "D927002D4914A07021488E84EA8ED8CA"
+          },
+          {
+            "game": "PRAGMATA",
+            "sentinel": "/Game/RE2UE/TextureServiceAcceptance/20261118/Conflict/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2.T_Linear_cloud_base_rd_mip2_msk2",
+            "task": "090D290D47ABE0E99991BC97BA77E91B"
+          }
+        ],
+        "reports": [
+          {
+            "game": "MHW",
+            "state": "<RETaskState.COMPLETED: 2>",
+            "items": [
+              {
+                "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/volumenoise_lin.tex||",
+                "outcome": "<REItemOutcome.FAILED: 4>",
+                "asset": "",
+                "assets": [],
+                "issues": [
+                  {
+                    "code": "TypeConflict",
+                    "path": "/Game/RE2UE/TextureServiceAcceptance/20261118/Conflict/MHWILDS/T_Linear_volumenoise_lin",
+                    "message": "A different asset type already exists at the target"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "game": "OnimushaWOTS",
+            "state": "<RETaskState.COMPLETED: 2>",
+            "items": [
+              {
+                "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/light/light_assets/cloud/system/perlingradient3d_16.tex||",
+                "outcome": "<REItemOutcome.FAILED: 4>",
+                "asset": "",
+                "assets": [],
+                "issues": [
+                  {
+                    "code": "TypeConflict",
+                    "path": "/Game/RE2UE/TextureServiceAcceptance/20261118/Conflict/ONIMUSHA/T_Linear_perlingradient3d_16",
+                    "message": "A different asset type already exists at the target"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "game": "PRAGMATA",
+            "state": "<RETaskState.COMPLETED: 2>",
+            "items": [
+              {
+                "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|systems/rendering/cloud_base_rd_mip2_msk2.tex||",
+                "outcome": "<REItemOutcome.FAILED: 4>",
+                "asset": "",
+                "assets": [],
+                "issues": [
+                  {
+                    "code": "TypeConflict",
+                    "path": "/Game/RE2UE/TextureServiceAcceptance/20261118/Conflict/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2",
+                    "message": "A different asset type already exists at the target"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "save_failure": {
+        "tasks": [
+          {
+            "game": "MHW",
+            "blocker": "..\\..\\..\\..\\..\\..\\UEProject\\G004\\Content\\RE2UE\\TextureServiceAcceptance\\20261118\\SaveFailure\\MHWILDS",
+            "expected_asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/SaveFailure/MHWILDS/T_Linear_volumenoise_lin",
+            "task": "7486C3774CC0AF269655D7B85EE79239"
+          },
+          {
+            "game": "OnimushaWOTS",
+            "blocker": "..\\..\\..\\..\\..\\..\\UEProject\\G004\\Content\\RE2UE\\TextureServiceAcceptance\\20261118\\SaveFailure\\ONIMUSHA",
+            "expected_asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/SaveFailure/ONIMUSHA/T_Linear_perlingradient3d_16",
+            "task": "27492FF147A8ED24A43EC6A595D6FF25"
+          },
+          {
+            "game": "PRAGMATA",
+            "blocker": "..\\..\\..\\..\\..\\..\\UEProject\\G004\\Content\\RE2UE\\TextureServiceAcceptance\\20261118\\SaveFailure\\PRAGMATA",
+            "expected_asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/SaveFailure/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2",
+            "task": "1DBC99604EA2AB020C0BCB990607920C"
+          }
+        ],
+        "reports": [
+          {
+            "game": "MHW",
+            "state": "<RETaskState.COMPLETED: 2>",
+            "items": [
+              {
+                "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/volumenoise_lin.tex||",
+                "outcome": "<REItemOutcome.FAILED: 4>",
+                "asset": "",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/SaveFailure/MHWILDS/T_Linear_volumenoise_lin"
+                ],
+                "issues": [
+                  {
+                    "code": "ImportFailed",
+                    "path": "/Game/RE2UE/TextureServiceAcceptance/20261118/SaveFailure/MHWILDS/T_Linear_volumenoise_lin",
+                    "message": "UE failed to save the asset"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "game": "OnimushaWOTS",
+            "state": "<RETaskState.COMPLETED: 2>",
+            "items": [
+              {
+                "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/light/light_assets/cloud/system/perlingradient3d_16.tex||",
+                "outcome": "<REItemOutcome.FAILED: 4>",
+                "asset": "",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/SaveFailure/ONIMUSHA/T_Linear_perlingradient3d_16"
+                ],
+                "issues": [
+                  {
+                    "code": "ImportFailed",
+                    "path": "/Game/RE2UE/TextureServiceAcceptance/20261118/SaveFailure/ONIMUSHA/T_Linear_perlingradient3d_16",
+                    "message": "UE failed to save the asset"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "game": "PRAGMATA",
+            "state": "<RETaskState.COMPLETED: 2>",
+            "items": [
+              {
+                "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|systems/rendering/cloud_base_rd_mip2_msk2.tex||",
+                "outcome": "<REItemOutcome.FAILED: 4>",
+                "asset": "",
+                "assets": [
+                  "/Game/RE2UE/TextureServiceAcceptance/20261118/SaveFailure/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2"
+                ],
+                "issues": [
+                  {
+                    "code": "ImportFailed",
+                    "path": "/Game/RE2UE/TextureServiceAcceptance/20261118/SaveFailure/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2",
+                    "message": "UE failed to save the asset"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "flat_samples": [
+      {
+        "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\current-mhw-shapes\\natives\\stm\\systems\\rendering\\volumenoise_lin.tex.241106027",
+        "game": "MHW",
+        "shape": "Volume",
+        "width": 32,
+        "height": 32,
+        "depth": 32,
+        "images": 1,
+        "dxgi": 80,
+        "source_sha256": "39286025d9029fb7f5df22a074d9456608930c8ffd9ed2175f739b0bb93c5ee2",
+        "codecs": {
+          "gdeflate": 1
+        },
+        "blocks_sha1": "bce25e6f1f92b64e24a9f20a81e6938384a5da52",
+        "pixels_sha1": "52df65bec86e07a1aa0d742ba42deb6e11ec93fd",
+        "slice_pixels_sha1": [
+          "a3403fe02898adacee4012134d189eac55e9ccc1",
+          "582de21b17e85af6fa8e58a7517bc8576423a93e",
+          "f6c417826f2bf01287759af5e8c6123d04e70367",
+          "03964fcf8e17020f40b08baafcf90aef5cb67086",
+          "b9fb5b47d4392a0f2d325a0a0fcb818146019edd",
+          "8715bd8d285eea43178b02ce272c7d443ae44090",
+          "9562e6eea489f750ea8686cfbed2bddc893b1aa4",
+          "74ee0f4b0720eb21f7851980c3eff4095a9a4b0f",
+          "0860f3e26ed27f2e2de576970ac43a515dc7f662",
+          "27c494f0c2ffbfb459d2feaec8134a4ec9967ad9",
+          "ab62d0057db2316c4343005f1618d7cc5fc4928e",
+          "e29fa6abf94bd9df748cf2255a52383b14cbb479",
+          "98577b9917e62bc1ad45e084e531b1236dad1813",
+          "d1d287765e8f416082470e696544925c9fef0eb3",
+          "70c2fa8732f8957004698f4f1664e8c5fe13c17c",
+          "12168ddf35281ad67b622225baa6edd5b68a3e29",
+          "1a7db7a55fa2f4c6aedc8a2f700d80a8eeeb1018",
+          "bd8ca78af31bd89d13f3825c6686063ea94195d6",
+          "b00a3610ae507eff955888b3468b175e3117f9bf",
+          "1b0d8d33cffdbd497fd26fffdc0d211471948e46",
+          "8e19be2acd5959a2b13f91a4a0c20dc976cef494",
+          "941dcc3d55edaff054be6af3575a3ad4814cd6c2",
+          "15ef514fb413457869cd88392e97b823d25f1bde",
+          "f879b8a6fd79c377065cc99ef63e41dd5a5eeac7",
+          "d0c01c1efeb15631884f8757dba698c98d2bba96",
+          "84fa4ed329e96384f8378434e5eea3d687b14ed9",
+          "683fbab7bbb59ceaebabbbbc6c5e86cf3e51fb5e",
+          "e0174260c63042ef347319948d6676e424e85309",
+          "defb04571d07e6c01503f0bc9d10174e3c22d2dd",
+          "8f7efcfe06c3fa34054e63c5a314259eaaef1b1a",
+          "cbbc476559599dbb9bdc15f490d96253f2d6ce5f",
+          "323b4024ad5edc48f06f67cd45666be04a151a78"
+        ],
+        "source_copy": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\MHW\\natives\\stm\\systems\\rendering\\volumenoise_lin.tex.241106027",
+        "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/volumenoise_lin.tex||",
+        "library": "Acceptance_TextureShapes_MHWILDS_20261118",
+        "binding": "Acceptance_TextureShapes_MHWILDS_20261118",
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_volumenoise_lin",
+        "class": "VolumeTexture"
+      },
+      {
+        "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\current-mhw-shapes\\natives\\stm\\systems\\rendering\\bluenoise16x16.tex.241106027",
+        "game": "MHW",
+        "shape": "Texture2DArray",
+        "width": 16,
+        "height": 16,
+        "depth": 1,
+        "images": 64,
+        "dxgi": 49,
+        "source_sha256": "cbe6c6f5f1c13c9f9f5a571a91acc767d3738ac5ded9a028cbf150a73d7d626d",
+        "codecs": {
+          "gdeflate": 128
+        },
+        "blocks_sha1": "691b3c9fbf8a2fae82d4c61d571485fa1fec3a89",
+        "pixels_sha1": "8a268de07075ffe0e1f5b0d554199ecd9fef1454",
+        "slice_pixels_sha1": [
+          "fdc7bf6c91b67f6a5182475df05e043b08f26828",
+          "8e1ba272fc9ba161906dd1e1644d64a9914ad06b",
+          "2b28de59b2e2d720891f00a746dc9cc171f0c9e4",
+          "cab3a543361168db514d49419d37811bc794543c",
+          "a6623fde80f84d3f58d65f587d92e6c1bc20c160",
+          "c591997ddd384a9a4fe3aa6e09c3ad0a332b118d",
+          "0873c2ea2bbc3ab537535a7c30957f1ecc85efb3",
+          "bb2d7a086570c7dd8c20b6c51cbeb10d7c77c37c",
+          "c0925e422da67101180b3e022f41f57936a9e8d3",
+          "84a059d6128d89ac3f5bf8c5fb9f09fe6fefc0aa",
+          "1d978646e53153c2db501b2de6ef0da3cb80b1c1",
+          "651f7e45868256dde9f0d06e97cf4416799b1875",
+          "1664dea7be81f7048a5d756341d9b044973bf56a",
+          "5344b46f38f63c1eba06768b089499ee3a9c47df",
+          "0272424fbbae44fe21c25c718f7a684444abead1",
+          "58322db9f485a0b41a5c5204b78e6ed44b908d92",
+          "36060b64fc83c21c670b3a9df98c01af7814585f",
+          "0090ff4690996867a2f336ec5c74e35119b54b14",
+          "b7ea6cf6d63607c947c773e120f05d87b8be7442",
+          "42319a031bf0e9093a64c47d1ee4bdf3e01be1ba",
+          "7f12e8e6567eb9998233d3f94bc4341aa32fd18f",
+          "6baba13b983ac04d3172196f6a0367aa4185964e",
+          "d3eec5c30a52291baa0d77d9ac28e3a7d3df2eba",
+          "80e0fbf6ab39ef51c2f4e0305947e329524ef221",
+          "a1b705752cc5c6500c3b7dbf88df00eb4b433d82",
+          "7270f512e0a8c33c6c804fa9ebd9a8f2938d397d",
+          "c0fdca86e0254a0b78a73a9f8064342eba8fba0f",
+          "c270cd611cede6245ac20536dab734a8ddf4019f",
+          "df198bbd8cf4a25df2644100dcb9d9efc28bc05a",
+          "1f70023cb80bf6d1319ed02a03ca9e9d0fd2750a",
+          "0b683a5c2e4916fe3560aeeeaebf7aa08d9c89c8",
+          "cd6b4a0ad0474789b7a1226fb90f5ee72c69f918",
+          "054d1e9f58daa8a2485b5ced6174f743af0b9546",
+          "4742e0220862b5da04125c9417b20a5dcb34d94f",
+          "737c266bea2eefcfa59262ae1e9cc5b5c72691b8",
+          "831d9c42f961f719254e5d237c884708c1028350",
+          "d05c0f96cdd059baaa30f64e1373da58fbc94190",
+          "5e1f1b9eae4ccc230689defc6e4c1b985b3c5045",
+          "daa456ed10615916ebbe76b86cbd5a2d199d50f1",
+          "d8f3a6ddaa737549b9a5a44668a99183089338d4",
+          "2940847b45012951d4ce5c9652f461bc8e250653",
+          "e6dca6a24df26152e91e05a69d997d5bdf420e43",
+          "c620cb9d015be0aaf3a6d8be20ce09c467a9ca17",
+          "7916aff1224c64077d5d882e40e32cc7ed4183b4",
+          "5e682b7e80f2d9cf7f9998b2b3a4574cc6758f65",
+          "ef4922165f85ae56a6098609e28cbbc6e2cf7de5",
+          "98176429de88b31407a55f73cc1f36395be55f5d",
+          "b08e82bafb375bb7f7b0e06407b533eb8c8d2b28",
+          "dc691aaf6385a4859824d1de03d7d50a08d9c0f1",
+          "58e4436d1aa0d1a629c6c9e8ba57318a9a64daa0",
+          "c36fc1213b982d6c0cd3c7171b9f7a8588de34f3",
+          "18408d957aa9ba8abcb597bdd0f0f945eeb1f9a4",
+          "457dbea7fcdb208293a4ec1139b1917df3649b65",
+          "8821af746d29c89ef12c9a5732ed44a7b951904a",
+          "8fded68cccba7e5206d68eab1d45d7293f5e291b",
+          "2b3c5df3987685fbd3a58fc239b349455bab6929",
+          "d62c85af0df33f3be3b04b3c5ec614c3963a8e9b",
+          "fc85786e0ac21bb583c658f09f544503e6b93b34",
+          "f795f3cd6fe6253e9fbb003263164cc1aca79300",
+          "41496273e1858fa0a8b3948c240a22810451b623",
+          "8c7f6264bc322333fd84a854864d333a27713faa",
+          "311fa126952190a45b4702ea3981d63bff99aaca",
+          "0d952dac88ccb5bfb0ceb8b8768adad03195f577",
+          "173f72b72fc25c3b0fd9ff8ea3fba7c98f7f3b55"
+        ],
+        "source_copy": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\MHW\\natives\\stm\\systems\\rendering\\bluenoise16x16.tex.241106027",
+        "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/bluenoise16x16.tex||",
+        "library": "Acceptance_TextureShapes_MHWILDS_20261118",
+        "binding": "Acceptance_TextureShapes_MHWILDS_20261118",
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_bluenoise16x16",
+        "class": "Texture2DArray"
+      },
+      {
+        "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\current-mhw-shapes\\natives\\stm\\systems\\rendering\\beach_cross_cm.tex.241106027",
+        "game": "MHW",
+        "shape": "Cube",
+        "width": 2,
+        "height": 2,
+        "depth": 1,
+        "images": 6,
+        "dxgi": 10,
+        "source_sha256": "0f292607e0b81bd1d35df2d9a45ca2240ddfb9f3f1d8b1994c085003ff0d8e62",
+        "codecs": {
+          "raw_chunk": 6
+        },
+        "blocks_sha1": "61b9676374ae586e491a0ae3bed00e74bbb633bf",
+        "pixels_sha1": "61b9676374ae586e491a0ae3bed00e74bbb633bf",
+        "slice_pixels_sha1": [
+          "52ae411038df5b92ea8cafd9fa29dc58e0f18f4a",
+          "c04461fa0e55601150204476a4183bf543b1a83d",
+          "5d95d8b9514728215bbcc3974b0514ffb4019af4",
+          "6f1a9f7e96d71c2accf39a867d2be1ebcecc00d7",
+          "39e2ddd44a2800dfba54d6b17c06c7cc291388f8",
+          "973108cc27fa57c0644d399612e672dca7faa4b4"
+        ],
+        "source_copy": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\MHW\\natives\\stm\\systems\\rendering\\beach_cross_cm.tex.241106027",
+        "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/beach_cross_cm.tex||",
+        "library": "Acceptance_TextureShapes_MHWILDS_20261118",
+        "binding": "Acceptance_TextureShapes_MHWILDS_20261118",
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_beach_cross_cm",
+        "class": "TextureCube"
+      },
+      {
+        "path": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\current-mhw-shapes\\natives\\stm\\systems\\rendering\\materialeditor\\st0000\\st0000_00_00.tex.241106027",
+        "game": "MHW",
+        "shape": "Cube",
+        "width": 256,
+        "height": 256,
+        "depth": 1,
+        "images": 6,
+        "dxgi": 95,
+        "source_sha256": "02fcfaacc38d7fafd37f5d43df6d0c65a0945a8d759e980db188d5542db873c5",
+        "codecs": {
+          "gdeflate": 30
+        },
+        "blocks_sha1": "11b3b8de8e207ff5c3f55fedd405296be71c2455",
+        "pixels_sha1": "0d196934c40f4f9daff03836bbe39cdaceb16d21",
+        "slice_pixels_sha1": [
+          "837607b03bc84894aac37da8f653e9356cb2624c",
+          "6c2d0312fd35f36aa7d9b299da8671d98f551854",
+          "8d87003fd5070420dafece842b3df5f23c389a74",
+          "1de94df8e9b2fb78f465795dddd115078b8e7b7e",
+          "b74fe5470a309ffc390e718f40e9251c5a655e8b",
+          "3e40aa6d9d5f0750f62d7e8b0aea42a1ae7a3cc8"
+        ],
+        "source_copy": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\MHW\\natives\\stm\\systems\\rendering\\materialeditor\\st0000\\st0000_00_00.tex.241106027",
+        "key": "Acceptance_TextureShapes_MHWILDS_20261118|MHWILDS|systems/rendering/materialeditor/st0000/st0000_00_00.tex||",
+        "library": "Acceptance_TextureShapes_MHWILDS_20261118",
+        "binding": "Acceptance_TextureShapes_MHWILDS_20261118",
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_st0000_00_00",
+        "class": "TextureCube"
+      },
+      {
+        "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\light\\light_assets\\cloud\\system\\perlingradient3d_16.tex.251111100",
+        "game": "OnimushaWOTS",
+        "shape": "Volume",
+        "width": 16,
+        "height": 16,
+        "depth": 16,
+        "images": 1,
+        "dxgi": 28,
+        "source_sha256": "72dba8ef3e22859bffb931a7acd5d956ea24435ce85487310ec5773805cced80",
+        "codecs": {
+          "raw": 1
+        },
+        "blocks_sha1": "d76473ec510e8558e019e99b657ef3eee5db76a6",
+        "pixels_sha1": "a462a803b007646f4565eff809dc4a5bd681707c",
+        "slice_pixels_sha1": [
+          "0cf453b5d4a4d3e29ab8e0cd809d764aa3f45be4",
+          "25f9aabb4e7917c08bd26f715ac89b981ae194b1",
+          "4ed1faaa20b69969d278f0dc8ba6883028a79b33",
+          "7fb0235a8d1d69dccc8511c3644ea1795f508ce0",
+          "dd77d1312d86ece611f1ccf898db3438ed7e67da",
+          "3e143ecdc1d3a174480465f03f738c295f71c5ae",
+          "b680728f4606c2c881054daffd7963a9dfb57c1d",
+          "fe3573d8fec724f50256dc72975339a65ca48e38",
+          "91dcdeb13829ab6267c87f27954188af4d2eeb42",
+          "39450a5008da60a95dd75004ad16243d32220f52",
+          "cc91c0cbbbe12afdf00da97a12f2bfb6d47c82b6",
+          "7191ee500945570313170195d67dde989d53c434",
+          "155d9248d8f628fb443cc4e842a8073ba7fbed2c",
+          "46853e911260a54b37b29fc3bd0d7ea0dd79d4ce",
+          "e4811a9d1fde4f10678fae18af7515883357696d",
+          "f27432ce882ecbf8a099ea13b2a2d4f4bb7e91ba"
+        ],
+        "source_copy": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS\\natives\\stm\\art\\light\\light_assets\\cloud\\system\\perlingradient3d_16.tex.251111100",
+        "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/light/light_assets/cloud/system/perlingradient3d_16.tex||",
+        "library": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+        "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_perlingradient3d_16",
+        "class": "VolumeTexture"
+      },
+      {
+        "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\library\\light\\lightpostlibrary\\colorgradingconfig\\deflut\\commonhdr.tex.251111100",
+        "game": "OnimushaWOTS",
+        "shape": "Volume",
+        "width": 33,
+        "height": 33,
+        "depth": 33,
+        "images": 1,
+        "dxgi": 10,
+        "source_sha256": "3c7e2faa7ffbc32117a729dcebfb5be771f290243253c3cbb49cadabf920dff8",
+        "codecs": {
+          "raw": 1
+        },
+        "blocks_sha1": "578fc8ed9a0b1ddc14d72286037c33a6ec27c7f4",
+        "pixels_sha1": "578fc8ed9a0b1ddc14d72286037c33a6ec27c7f4",
+        "slice_pixels_sha1": [
+          "46a91460b9a617a8b109621f7fc5c401e9208f6e",
+          "574b937f28b60f0ae2aabbf3366d6afd85796750",
+          "f3042c890ce4568d5f21db1b119f0c0ec57fe1c0",
+          "6d395a200760c8e38c6a53e8cbf9e6fc23c201ac",
+          "52f5f3f883f98c6cf5b169dc27dc7d2fb03ec385",
+          "b9492bc854677cf262468d0399177bb5d2fb1a2b",
+          "13f04a662ff2eaeb01b6ea6c61ebe3a4b22d28fa",
+          "514ab5fadd63bb01d4fe2dea18bdd088af23a103",
+          "de325a4385b06782a2e896c04f99c981fb68e18a",
+          "e87d96ccc9b28bc3ce99678835cb2db0229bf709",
+          "e13b4e46cd7413907e83d79119d179a219fc3d9c",
+          "e63ad8b4a233e5e076a0f94271c1bb58448d8697",
+          "48322b9504bedd573a0a23988c43d8ef50253f2c",
+          "7da2893659540ff1084ff2b3b590b79cad1551bd",
+          "6bb62ebf4aa0753a6815fb9d0817ee9b7c99776b",
+          "bc846fa054ea2477f58d2da77966856b3f8ed2b9",
+          "66e1ea890f1b29fa8423df0deaf0c5e0e04cb48f",
+          "93ed45a6be02ab0a98b9550d7519c4f373221f9d",
+          "5218005d41b986997ec59220b51cdccac0664338",
+          "0e60cafad5fd12cfcde252fe593af76190767006",
+          "dd057a524cae826374b911e2f6beccc554701cd3",
+          "3aa87b74dd7d4e65fa081536462ade0f82fbe599",
+          "a0431a07f6178e4319a151d633660732d792229f",
+          "906cdbf518654536cf6987d565c4a395b22f7747",
+          "bd131d630c25a2397e50f8cfc8496202f17de774",
+          "0b358263ef7fa71ec8e7a5e5fc7716fa4618b7aa",
+          "2376eddb5f5d4748f76d49c2f918bda597677337",
+          "c26e3f25477f11dae9520f7f9115ce3a2180ca75",
+          "99e8aa6cbf0721b3f687f666a21f4dbe8e0edc6b",
+          "58dce12023050a203ad906439d5869bc5103af03",
+          "c7714bcf50f854f94200688eb7f14b32750b7453",
+          "b79987c9d7e252c18b46c55f50fc0fb787bb1366",
+          "3698d38263e85c357525be2c1ed468fb93e736f0"
+        ],
+        "source_copy": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS\\natives\\stm\\art\\library\\light\\lightpostlibrary\\colorgradingconfig\\deflut\\commonhdr.tex.251111100",
+        "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/library/light/lightpostlibrary/colorgradingconfig/deflut/commonhdr.tex||",
+        "library": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+        "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_commonhdr",
+        "class": "VolumeTexture"
+      },
+      {
+        "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch0\\ch001_50\\00\\textures\\ch001_50_00_detail.tex.251111100",
+        "game": "OnimushaWOTS",
+        "shape": "Texture2DArray",
+        "width": 128,
+        "height": 128,
+        "depth": 1,
+        "images": 4,
+        "dxgi": 98,
+        "source_sha256": "8a62833ff85c84ae9a834c548e40dbd86e0acb682a107b03befd5e3f17c621dd",
+        "codecs": {
+          "raw": 20
+        },
+        "blocks_sha1": "e953e0186107ab1e040fcddddc7c2f52eed952ff",
+        "pixels_sha1": "4ec3de8318c9c9de4652699d88a10ec80219c34d",
+        "slice_pixels_sha1": [
+          "53ab0a61f50f2a314a6d8a6bf2b0f806dc776071",
+          "0f830b6b63bd88fe944c8863b03bacc3e8325846",
+          "5abb5415d03a0a4f528c24b38ba141136939cbab",
+          "76553420b17259b51f08aab54420a50b39f5847f"
+        ],
+        "source_copy": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS\\natives\\stm\\art\\model\\character\\ch0\\ch001_50\\00\\textures\\ch001_50_00_detail.tex.251111100",
+        "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/model/character/ch0/ch001_50/00/textures/ch001_50_00_detail.tex||",
+        "library": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+        "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_ch001_50_00_detail",
+        "class": "Texture2DArray"
+      },
+      {
+        "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\light\\light_assets\\texture\\projectiontexture\\gm009_001_00_lightmask_00.tex.251111100",
+        "game": "OnimushaWOTS",
+        "shape": "Cube",
+        "width": 256,
+        "height": 256,
+        "depth": 1,
+        "images": 6,
+        "dxgi": 28,
+        "source_sha256": "9e4a3dc02a19af5be866541c96d39712c8fa35171b13518cb5fcdf757b2dcc0a",
+        "codecs": {
+          "raw": 54
+        },
+        "blocks_sha1": "770141543391d1e53154e8cc20cfb83db5b5ec7b",
+        "pixels_sha1": "29c4e50206d93e1bd93df1da69303f76e52170b5",
+        "slice_pixels_sha1": [
+          "05de47c9789fb4c5baa70f7ddffe634619bdee00",
+          "43bee02fbee0caff08c4596bcf98f106f8c96848",
+          "069b6e498cb5b1b426a362f15c43f58b8dd9e4e9",
+          "f48af9a260c0cf272b73b851b566a4a7742f5ed7",
+          "e54c9df9d0f1062ea0b6054b88e579cf14073719",
+          "b282426541c83efe2c5711d9d471dbef1166893f"
+        ],
+        "source_copy": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS\\natives\\stm\\art\\light\\light_assets\\texture\\projectiontexture\\gm009_001_00_lightmask_00.tex.251111100",
+        "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/light/light_assets/texture/projectiontexture/gm009_001_00_lightmask_00.tex||",
+        "library": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+        "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_gm009_001_00_lightmask_00",
+        "class": "TextureCube"
+      },
+      {
+        "path": "F:\\Reverse\\REEngine\\OnimushaWOTS\\natives\\stm\\art\\light\\light_assets\\localcubemap\\menu000\\menu000_cubemap_00.tex.251111100",
+        "game": "OnimushaWOTS",
+        "shape": "Cube",
+        "width": 256,
+        "height": 256,
+        "depth": 1,
+        "images": 6,
+        "dxgi": 95,
+        "source_sha256": "6d16322d70755eb8d31ea82032058ab14e1c5bbfa41eea9ed3e16b51b361a652",
+        "codecs": {
+          "raw": 30
+        },
+        "blocks_sha1": "6a6020cb169ce5cce60843226a792a67d4ebc18f",
+        "pixels_sha1": "d55b29c7f04a68fa5ca95c5c7233dcf30e9d8b48",
+        "slice_pixels_sha1": [
+          "61f9829dba0086ac5300baf06084760f64edc310",
+          "006bc7981885f3a79226242ac6e4a37e39de8d6a",
+          "277f248d9f1b3f651738ee9188288c82402e8a67",
+          "df93e5fad8b2ed19e40d3a748a65f1605f55ae13",
+          "30411c189474076bdb35ac0045c75f22242e69c2",
+          "f056b45693c3a755e36696010c6365279aec0740"
+        ],
+        "source_copy": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS\\natives\\stm\\art\\light\\light_assets\\localcubemap\\menu000\\menu000_cubemap_00.tex.251111100",
+        "key": "Acceptance_TextureShapes_ONIMUSHA_20261118|ONIMUSHA|art/light/light_assets/localcubemap/menu000/menu000_cubemap_00.tex||",
+        "library": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+        "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_menu000_cubemap_00",
+        "class": "TextureCube"
+      },
+      {
+        "path": "F:\\Reverse\\REEngine\\PRAGMATA\\natives\\stm\\systems\\rendering\\cloud_base_rd_mip2_msk2.tex.251111100",
+        "game": "PRAGMATA",
+        "shape": "Volume",
+        "width": 32,
+        "height": 8,
+        "depth": 32,
+        "images": 1,
+        "dxgi": 83,
+        "source_sha256": "10ec69fd4fe2de1cc74ec57a2d32a87223b8b0b556db6f7fd8d1f025122670ec",
+        "codecs": {
+          "gdeflate": 1
+        },
+        "blocks_sha1": "0d5033cb7e838f80677cf05ebcace1509e8335e3",
+        "pixels_sha1": "9a884d198dbffce42e4cff95ecb018e19fb44359",
+        "slice_pixels_sha1": [
+          "9153d9274491b2cd3947d41cb018dcfba8953a9d",
+          "be21753d0c386dd146df3f272082315a77151fe8",
+          "8497610d4a152cda4b4989f7fb236b90f34aca9d",
+          "1051d1c04e36a53fd212f3917bd8edf9e9139fa1",
+          "395369355f156f1ff806be33d4c3a05df7f39601",
+          "c8ad87babe7686757ec2f27816a65d2e4a5c7b0d",
+          "bfddee27fb81f01ea36e4094446a2040c160d14e",
+          "044307d9b145970ae0ebe45bc6d87c4f9ace5005",
+          "b631915718708d2d2aaaf018a0ec67b94394c0fd",
+          "d913ff1fb33ef44fc0108ee744eec147a2a616b5",
+          "7e0412f044ba577dfe1186e7efa2adb5ee2202e6",
+          "5ea2d973afbd7345e73f4ecd1f15f551aab39c28",
+          "50627874482c147db3e41cd9b885000f6e229b2c",
+          "fee17f72c17bc3dc868ab6d2d0bc35b4b58a4867",
+          "dd6dfa7d66685dcb3f8afc288e6da77fd7a018f7",
+          "1ac940a8212c33cba6fe08527ca491407d2cb37d",
+          "a6f2be5d138e01b97e9598ff59a6f26c60b421ca",
+          "b1b215281e93ccff996161f76ccc97b372f68561",
+          "9d7115b17d2c4b5fdbcba116735f70eef22886c0",
+          "ad8d0c50e61f67d512170930da6193013f60e2fd",
+          "f24ef90df1b8243ade6626652e0b8de6a6c9744e",
+          "8fa096f61776fc64c4c9ba27facfd641346855e8",
+          "272aa56ee8421c1e659d73a39701ad8636ac5e7b",
+          "51fd9c792518d67dda5904668be00c39cda1fef8",
+          "07724d4be5e933bb2b2810db0afed327e14412aa",
+          "6f5c6920644dc947a6947120a7b95f33c509dcc7",
+          "7bab814472f4cb72beb3ce8f72a366723f8fa779",
+          "0019a609b268ee142783eaaf84a0f88184b0d20e",
+          "36b8485d39c625c8758165c16443c3af75ce1045",
+          "0c7c696c6af39e66e95deb879ef507adfe06dd8a",
+          "ee99410d425cd4144b0ede23627dee3e5b0d325e",
+          "484dd0ecee5020e272fa34347bdfd095d9bee262"
+        ],
+        "source_copy": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\PRAGMATA\\natives\\stm\\systems\\rendering\\cloud_base_rd_mip2_msk2.tex.251111100",
+        "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|systems/rendering/cloud_base_rd_mip2_msk2.tex||",
+        "library": "Acceptance_TextureShapes_PRAGMATA_20261118",
+        "binding": "Acceptance_TextureShapes_PRAGMATA_20261118",
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2",
+        "class": "VolumeTexture"
+      },
+      {
+        "path": "F:\\Reverse\\REEngine\\PRAGMATA\\natives\\stm\\systems\\rendering\\bluenoise16x16.tex.251111100",
+        "game": "PRAGMATA",
+        "shape": "Texture2DArray",
+        "width": 16,
+        "height": 16,
+        "depth": 1,
+        "images": 64,
+        "dxgi": 49,
+        "source_sha256": "af4aa7218aea2ec9a1d912f098056803cf876e4bdf57750fad167d2c7dbe1347",
+        "codecs": {
+          "gdeflate": 128
+        },
+        "blocks_sha1": "62a4d0bfd3e936b8fb9dc7852ffc2800fd31e2ed",
+        "pixels_sha1": "5e7dd50ff5537bec4f22acc18d504644323ef430",
+        "slice_pixels_sha1": [
+          "6e75097c37e5366c8f6c4a84c454db9fb066a143",
+          "a0520a6d9584d3390c1ee6f6eb497dc35c0dfc3a",
+          "c7017d37fa166e1966b43b650c9a238491385de9",
+          "e87da662d5822b428477e7278fc9a49cb94ee855",
+          "2de5bd9dccec880cee6359a2f4d41171a8646b7d",
+          "37eb046b07a9d7fa543b3efd4ebf30d7d6689686",
+          "17d1ebb17148f7e8bf452768dfa45edaccb68c1a",
+          "944f0fdbf461cc10395cd1f7b788eb9dfa5a53d0",
+          "88f4fda311aed220e8e7133bbb646dab70725b8c",
+          "ec88e356c2f6003f3c2c179cb25a163796f3d986",
+          "69575cc52187c27c5d25cfcd9bd6b1e5ad7dbfcc",
+          "0cee5dda0b18885f8eb264ab0675ec1aebb6c7a3",
+          "7aefae858b2e36beda4659ff11f0266d4dbea068",
+          "4afe8f06ca769a746c3f935c25fba6e8608c5fdc",
+          "08141fb25b7172e081f03e3b4729378746f6c863",
+          "8f9104a222fc468fc105d2e59b65966612763c14",
+          "b5c6dad532a9977d7d17c7967e7f456ddd4d08a7",
+          "852a1e2b2d79f1f8386c2968d43d0beb7441df23",
+          "1cbcc9da9ba9191c7dc137706f0655f4a39b100f",
+          "cb71a63a70f5197c9b18004f65bed9d5162b327f",
+          "caa1ed8157bdb5151d580cabebadb61ffe77b7bc",
+          "c61cd0fdcc94bf956ef0f1c2373d0a14281560e9",
+          "24ecb01d46cfed1a65b677072e17b085dccbc5a9",
+          "c6fdbebf9dce6db59054ad5f54ab47112ee9a43b",
+          "a04a2099b34eb0df695f213c269390e284097aa3",
+          "5f54a6449699a66764ea92b45aefdfd10fa3e3a3",
+          "8be9340290277585eb580d47f72cfad2865e2b55",
+          "9da7377e1b50f9df4ea2aa91697e588fc044a3ce",
+          "d147fa358d35f3f482182aa932809d9b3bfced33",
+          "dea26fc26dbf2a6d399a88b918356dbb1d5438a1",
+          "30ea760ab76fd5976d2fc47f375471236a137f4b",
+          "925b6c637631cd820c0653fa1871b9857d2eac91",
+          "8306a7b8a831faca6d3dce3cd777161fbb188bd5",
+          "8c69fc0a2e29da5b79eb5f8df4293d3a55bbb376",
+          "eb1b2757329c7c1322f2c37c393a96b4a8b647b2",
+          "97add55f68832d63c2f1a54255ff1d8aeddaf82e",
+          "60358a48e708ae558bfbd7665b31f19f3a600488",
+          "e9460011cdc185716736c7b191ea829c818f15d5",
+          "fd6b0f0698a5db6066f5cf4e5b7f5ca06f58755e",
+          "9d180a9c097f15685eb9f83922caefe1d3b38d74",
+          "89fe7d5f870a054b9001130ba54befa76cd2ca89",
+          "fa0faa1fc42b8a743e31bfea83f9e122818cc7a1",
+          "a49c5ea66b3762ea4d5c2fec63459eb7512e47b3",
+          "b3ca7b6f5ad95e097819856f49f97f15ff7a0ee8",
+          "c5e7b6e004317f73911418fbe7ec12d54260b64a",
+          "4fb5bc89fcb4c89b37a752875aec8591dd8ad7ee",
+          "55998e781868cb41b14303dd8ab6e882af5672c2",
+          "02bc353ff20e80c7524e255227c340958d8abb76",
+          "f47c7cc3af126114ebe5cff381a327328133e67b",
+          "2bd9ea60192076bef53f59d3af0e2a2e2acb9779",
+          "00fc2507c5ecd9586f3d7a1cd6af9e27d4e4fb15",
+          "87e0d1726c84e056472eddc8443eb4c4f37700c6",
+          "feade6faa7b72c457d911e540fcf35bce96dc3e4",
+          "6cb8874fa55264be442290431f56c9b5a45f7a5d",
+          "181031b74ba3697f1e9937c58998e72c87b7fe2f",
+          "c80fe8493a7a067ee63cf1af43f33a760e92416e",
+          "519ff94bbf194bd197d14006ebf9df22a1f4f788",
+          "a5a96d17436e75b9215329299bc47b56af7cdef7",
+          "736269492b5cb5ce8c22e718fe3906e3991dc957",
+          "dedddfd8fcb91be05b60087bb6f3b9c4d89cbef3",
+          "73098a78a47bf9efdb6d2bca29dcc7dc8ff8596e",
+          "4464ceb2ab85604c5b8771b6ee66ddc74693251d",
+          "46d90af32e52ce400b4ab7d9d5bbc34f3315ebec",
+          "0c23564708be1a40c4ec99df56f88dcae4ad8306"
+        ],
+        "source_copy": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\PRAGMATA\\natives\\stm\\systems\\rendering\\bluenoise16x16.tex.251111100",
+        "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|systems/rendering/bluenoise16x16.tex||",
+        "library": "Acceptance_TextureShapes_PRAGMATA_20261118",
+        "binding": "Acceptance_TextureShapes_PRAGMATA_20261118",
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_bluenoise16x16",
+        "class": "Texture2DArray"
+      },
+      {
+        "path": "F:\\Reverse\\REEngine\\PRAGMATA\\natives\\stm\\systems\\rendering\\beach_cross_cm.tex.251111100",
+        "game": "PRAGMATA",
+        "shape": "Cube",
+        "width": 2,
+        "height": 2,
+        "depth": 1,
+        "images": 6,
+        "dxgi": 10,
+        "source_sha256": "6180b052d54f6123d739726f49ba86d347accdfbbb0e62ef186183ed7fc64a28",
+        "codecs": {
+          "raw_chunk": 6
+        },
+        "blocks_sha1": "61b9676374ae586e491a0ae3bed00e74bbb633bf",
+        "pixels_sha1": "61b9676374ae586e491a0ae3bed00e74bbb633bf",
+        "slice_pixels_sha1": [
+          "52ae411038df5b92ea8cafd9fa29dc58e0f18f4a",
+          "c04461fa0e55601150204476a4183bf543b1a83d",
+          "5d95d8b9514728215bbcc3974b0514ffb4019af4",
+          "6f1a9f7e96d71c2accf39a867d2be1ebcecc00d7",
+          "39e2ddd44a2800dfba54d6b17c06c7cc291388f8",
+          "973108cc27fa57c0644d399612e672dca7faa4b4"
+        ],
+        "source_copy": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\PRAGMATA\\natives\\stm\\systems\\rendering\\beach_cross_cm.tex.251111100",
+        "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|systems/rendering/beach_cross_cm.tex||",
+        "library": "Acceptance_TextureShapes_PRAGMATA_20261118",
+        "binding": "Acceptance_TextureShapes_PRAGMATA_20261118",
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_beach_cross_cm",
+        "class": "TextureCube"
+      },
+      {
+        "path": "F:\\Reverse\\REEngine\\PRAGMATA\\natives\\stm\\environment\\textures\\sm69_027_01_lcm.tex.251111100",
+        "game": "PRAGMATA",
+        "shape": "Cube",
+        "width": 256,
+        "height": 256,
+        "depth": 1,
+        "images": 6,
+        "dxgi": 95,
+        "source_sha256": "303f5492ea5804bd89d38fc2e4480201413471a04fc28ac404a5116063025763",
+        "codecs": {
+          "gdeflate": 29,
+          "raw_chunk": 1
+        },
+        "blocks_sha1": "7275679a6690de70cdbb40bcf6cdb7ba1d4051d8",
+        "pixels_sha1": "630441f2b15ac994f6f977fe5018fbfc262d976d",
+        "slice_pixels_sha1": [
+          "e01e0d7a8db3cd63e51c1c51f73e9c2d5ebe5ce9",
+          "d5529d63d64c02030d88f88a5c17a6515a3c5b51",
+          "6b10bde704a5a2de8271b7abc5042a923f6c63b3",
+          "0d09106b6d344a290a5305e1224f12e6aeb7940c",
+          "4112e300a59bfd297137a48b831f4a5366c46ef7",
+          "f624d99f966320d6d56c9ce9c7a8753283b93716"
+        ],
+        "source_copy": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\PRAGMATA\\natives\\stm\\environment\\textures\\sm69_027_01_lcm.tex.251111100",
+        "key": "Acceptance_TextureShapes_PRAGMATA_20261118|PRAGMATA|environment/textures/sm69_027_01_lcm.tex||",
+        "library": "Acceptance_TextureShapes_PRAGMATA_20261118",
+        "binding": "Acceptance_TextureShapes_PRAGMATA_20261118",
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_sm69_027_01_lcm",
+        "class": "TextureCube"
+      }
+    ],
+    "checks": [
+      {
+        "game": "MHW",
+        "case": "type_conflict",
+        "sentinel_class": "Material"
+      },
+      {
+        "game": "OnimushaWOTS",
+        "case": "type_conflict",
+        "sentinel_class": "Material"
+      },
+      {
+        "game": "PRAGMATA",
+        "case": "type_conflict",
+        "sentinel_class": "Material"
+      },
+      {
+        "game": "MHW",
+        "case": "save_failure",
+        "asset_absent": true,
+        "mapping_absent": true,
+        "obstruction_removed": true
+      },
+      {
+        "game": "OnimushaWOTS",
+        "case": "save_failure",
+        "asset_absent": true,
+        "mapping_absent": true,
+        "obstruction_removed": true
+      },
+      {
+        "game": "PRAGMATA",
+        "case": "save_failure",
+        "asset_absent": true,
+        "mapping_absent": true,
+        "obstruction_removed": true
+      }
+    ]
+  },
+  "before_reload": {
+    "pid": 146764,
+    "assets": [
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_volumenoise_lin",
+        "class_name": "VolumeTexture",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "MHWILDS",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/MHW/natives/stm/systems/rendering/volumenoise_lin.tex.241106027",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\MHW",
+          "binding": "Acceptance_TextureShapes_MHWILDS_20261118",
+          "versions": {
+            "TEX_VERSION": "241106027"
+          }
+        },
+        "expected_class": "/Script/Engine.VolumeTexture"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_bluenoise16x16",
+        "class_name": "Texture2DArray",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "MHWILDS",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/MHW/natives/stm/systems/rendering/bluenoise16x16.tex.241106027",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\MHW",
+          "binding": "Acceptance_TextureShapes_MHWILDS_20261118",
+          "versions": {
+            "TEX_VERSION": "241106027"
+          }
+        },
+        "expected_class": "/Script/Engine.Texture2DArray"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_beach_cross_cm",
+        "class_name": "TextureCube",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "MHWILDS",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/MHW/natives/stm/systems/rendering/beach_cross_cm.tex.241106027",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\MHW",
+          "binding": "Acceptance_TextureShapes_MHWILDS_20261118",
+          "versions": {
+            "TEX_VERSION": "241106027"
+          }
+        },
+        "expected_class": "/Script/Engine.TextureCube"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_st0000_00_00",
+        "class_name": "TextureCube",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "MHWILDS",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/MHW/natives/stm/systems/rendering/materialeditor/st0000/st0000_00_00.tex.241106027",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\MHW",
+          "binding": "Acceptance_TextureShapes_MHWILDS_20261118",
+          "versions": {
+            "TEX_VERSION": "241106027"
+          }
+        },
+        "expected_class": "/Script/Engine.TextureCube"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_perlingradient3d_16",
+        "class_name": "VolumeTexture",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "ONIMUSHA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/OnimushaWOTS/natives/stm/art/light/light_assets/cloud/system/perlingradient3d_16.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS",
+          "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.VolumeTexture"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_commonhdr",
+        "class_name": "VolumeTexture",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "ONIMUSHA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/OnimushaWOTS/natives/stm/art/library/light/lightpostlibrary/colorgradingconfig/deflut/commonhdr.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS",
+          "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.VolumeTexture"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_ch001_50_00_detail",
+        "class_name": "Texture2DArray",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "ONIMUSHA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_50/00/textures/ch001_50_00_detail.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS",
+          "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.Texture2DArray"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_gm009_001_00_lightmask_00",
+        "class_name": "TextureCube",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "ONIMUSHA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/OnimushaWOTS/natives/stm/art/light/light_assets/texture/projectiontexture/gm009_001_00_lightmask_00.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS",
+          "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.TextureCube"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_menu000_cubemap_00",
+        "class_name": "TextureCube",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "ONIMUSHA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/OnimushaWOTS/natives/stm/art/light/light_assets/localcubemap/menu000/menu000_cubemap_00.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS",
+          "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.TextureCube"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2",
+        "class_name": "VolumeTexture",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "PRAGMATA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/PRAGMATA/natives/stm/systems/rendering/cloud_base_rd_mip2_msk2.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\PRAGMATA",
+          "binding": "Acceptance_TextureShapes_PRAGMATA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.VolumeTexture"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_bluenoise16x16",
+        "class_name": "Texture2DArray",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "PRAGMATA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/PRAGMATA/natives/stm/systems/rendering/bluenoise16x16.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\PRAGMATA",
+          "binding": "Acceptance_TextureShapes_PRAGMATA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.Texture2DArray"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_beach_cross_cm",
+        "class_name": "TextureCube",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "PRAGMATA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/PRAGMATA/natives/stm/systems/rendering/beach_cross_cm.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\PRAGMATA",
+          "binding": "Acceptance_TextureShapes_PRAGMATA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.TextureCube"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_sm69_027_01_lcm",
+        "class_name": "TextureCube",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "PRAGMATA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/PRAGMATA/natives/stm/environment/textures/sm69_027_01_lcm.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\PRAGMATA",
+          "binding": "Acceptance_TextureShapes_PRAGMATA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.TextureCube"
+      }
+    ],
+    "conflict_materials_preserved": 3,
+    "failed_assets_absent": 3
+  },
+  "after_reload": {
+    "pid": 141900,
+    "assets": [
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_volumenoise_lin",
+        "class_name": "VolumeTexture",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "MHWILDS",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/MHW/natives/stm/systems/rendering/volumenoise_lin.tex.241106027",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\MHW",
+          "binding": "Acceptance_TextureShapes_MHWILDS_20261118",
+          "versions": {
+            "TEX_VERSION": "241106027"
+          }
+        },
+        "expected_class": "/Script/Engine.VolumeTexture"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_bluenoise16x16",
+        "class_name": "Texture2DArray",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "MHWILDS",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/MHW/natives/stm/systems/rendering/bluenoise16x16.tex.241106027",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\MHW",
+          "binding": "Acceptance_TextureShapes_MHWILDS_20261118",
+          "versions": {
+            "TEX_VERSION": "241106027"
+          }
+        },
+        "expected_class": "/Script/Engine.Texture2DArray"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_beach_cross_cm",
+        "class_name": "TextureCube",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "MHWILDS",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/MHW/natives/stm/systems/rendering/beach_cross_cm.tex.241106027",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\MHW",
+          "binding": "Acceptance_TextureShapes_MHWILDS_20261118",
+          "versions": {
+            "TEX_VERSION": "241106027"
+          }
+        },
+        "expected_class": "/Script/Engine.TextureCube"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_st0000_00_00",
+        "class_name": "TextureCube",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "MHWILDS",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/MHW/natives/stm/systems/rendering/materialeditor/st0000/st0000_00_00.tex.241106027",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\MHW",
+          "binding": "Acceptance_TextureShapes_MHWILDS_20261118",
+          "versions": {
+            "TEX_VERSION": "241106027"
+          }
+        },
+        "expected_class": "/Script/Engine.TextureCube"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_perlingradient3d_16",
+        "class_name": "VolumeTexture",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "ONIMUSHA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/OnimushaWOTS/natives/stm/art/light/light_assets/cloud/system/perlingradient3d_16.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS",
+          "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.VolumeTexture"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_commonhdr",
+        "class_name": "VolumeTexture",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "ONIMUSHA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/OnimushaWOTS/natives/stm/art/library/light/lightpostlibrary/colorgradingconfig/deflut/commonhdr.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS",
+          "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.VolumeTexture"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_ch001_50_00_detail",
+        "class_name": "Texture2DArray",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "ONIMUSHA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/OnimushaWOTS/natives/stm/art/model/character/ch0/ch001_50/00/textures/ch001_50_00_detail.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS",
+          "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.Texture2DArray"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_gm009_001_00_lightmask_00",
+        "class_name": "TextureCube",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "ONIMUSHA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/OnimushaWOTS/natives/stm/art/light/light_assets/texture/projectiontexture/gm009_001_00_lightmask_00.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS",
+          "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.TextureCube"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_menu000_cubemap_00",
+        "class_name": "TextureCube",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "ONIMUSHA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/OnimushaWOTS/natives/stm/art/light/light_assets/localcubemap/menu000/menu000_cubemap_00.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\OnimushaWOTS",
+          "binding": "Acceptance_TextureShapes_ONIMUSHA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.TextureCube"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2",
+        "class_name": "VolumeTexture",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "PRAGMATA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/PRAGMATA/natives/stm/systems/rendering/cloud_base_rd_mip2_msk2.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\PRAGMATA",
+          "binding": "Acceptance_TextureShapes_PRAGMATA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.VolumeTexture"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_bluenoise16x16",
+        "class_name": "Texture2DArray",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "PRAGMATA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/PRAGMATA/natives/stm/systems/rendering/bluenoise16x16.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\PRAGMATA",
+          "binding": "Acceptance_TextureShapes_PRAGMATA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.Texture2DArray"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_beach_cross_cm",
+        "class_name": "TextureCube",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "PRAGMATA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/PRAGMATA/natives/stm/systems/rendering/beach_cross_cm.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\PRAGMATA",
+          "binding": "Acceptance_TextureShapes_PRAGMATA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.TextureCube"
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_sm69_027_01_lcm",
+        "class_name": "TextureCube",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needs_recheck": false,
+        "source": {
+          "game": "PRAGMATA",
+          "source_path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/texture-shapes-sources/PRAGMATA/natives/stm/environment/textures/sm69_027_01_lcm.tex.251111100",
+          "root": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\texture-shapes-sources\\PRAGMATA",
+          "binding": "Acceptance_TextureShapes_PRAGMATA_20261118",
+          "versions": {
+            "TEX_VERSION": "251111100"
+          }
+        },
+        "expected_class": "/Script/Engine.TextureCube"
+      }
+    ],
+    "conflict_materials_preserved": 3,
+    "failed_assets_absent": 3
+  },
+  "native_before_reload": {
+    "pid": 146764,
+    "assets": [
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_volumenoise_lin",
+        "class": "VolumeTexture",
+        "compression_none": false,
+        "pixels_sha1": "52df65bec86e07a1aa0d742ba42deb6e11ec93fd",
+        "slices": 32,
+        "rhi_width": 32,
+        "rhi_height": 32,
+        "rhi_depth": 32,
+        "rhi_array_size": 1,
+        "rhi_dimension": 2
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_bluenoise16x16",
+        "class": "Texture2DArray",
+        "compression_none": true,
+        "pixels_sha1": "8a268de07075ffe0e1f5b0d554199ecd9fef1454",
+        "slices": 64,
+        "rhi_width": 16,
+        "rhi_height": 16,
+        "rhi_depth": 1,
+        "rhi_array_size": 64,
+        "rhi_dimension": 1
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_beach_cross_cm",
+        "class": "TextureCube",
+        "compression_none": false,
+        "pixels_sha1": "61b9676374ae586e491a0ae3bed00e74bbb633bf",
+        "slices": 6,
+        "rhi_width": 2,
+        "rhi_height": 2,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_st0000_00_00",
+        "class": "TextureCube",
+        "compression_none": false,
+        "pixels_sha1": "0d196934c40f4f9daff03836bbe39cdaceb16d21",
+        "slices": 6,
+        "rhi_width": 256,
+        "rhi_height": 256,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_perlingradient3d_16",
+        "class": "VolumeTexture",
+        "compression_none": true,
+        "pixels_sha1": "a462a803b007646f4565eff809dc4a5bd681707c",
+        "slices": 16,
+        "rhi_width": 16,
+        "rhi_height": 16,
+        "rhi_depth": 16,
+        "rhi_array_size": 1,
+        "rhi_dimension": 2
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_commonhdr",
+        "class": "VolumeTexture",
+        "compression_none": false,
+        "pixels_sha1": "578fc8ed9a0b1ddc14d72286037c33a6ec27c7f4",
+        "slices": 33,
+        "rhi_width": 33,
+        "rhi_height": 33,
+        "rhi_depth": 33,
+        "rhi_array_size": 1,
+        "rhi_dimension": 2
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_ch001_50_00_detail",
+        "class": "Texture2DArray",
+        "compression_none": false,
+        "pixels_sha1": "4ec3de8318c9c9de4652699d88a10ec80219c34d",
+        "slices": 4,
+        "rhi_width": 128,
+        "rhi_height": 128,
+        "rhi_depth": 1,
+        "rhi_array_size": 4,
+        "rhi_dimension": 1
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_gm009_001_00_lightmask_00",
+        "class": "TextureCube",
+        "compression_none": true,
+        "pixels_sha1": "29c4e50206d93e1bd93df1da69303f76e52170b5",
+        "slices": 6,
+        "rhi_width": 256,
+        "rhi_height": 256,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_menu000_cubemap_00",
+        "class": "TextureCube",
+        "compression_none": false,
+        "pixels_sha1": "d55b29c7f04a68fa5ca95c5c7233dcf30e9d8b48",
+        "slices": 6,
+        "rhi_width": 256,
+        "rhi_height": 256,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2",
+        "class": "VolumeTexture",
+        "compression_none": false,
+        "pixels_sha1": "9a884d198dbffce42e4cff95ecb018e19fb44359",
+        "slices": 32,
+        "rhi_width": 32,
+        "rhi_height": 8,
+        "rhi_depth": 32,
+        "rhi_array_size": 1,
+        "rhi_dimension": 2
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_bluenoise16x16",
+        "class": "Texture2DArray",
+        "compression_none": true,
+        "pixels_sha1": "5e7dd50ff5537bec4f22acc18d504644323ef430",
+        "slices": 64,
+        "rhi_width": 16,
+        "rhi_height": 16,
+        "rhi_depth": 1,
+        "rhi_array_size": 64,
+        "rhi_dimension": 1
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_beach_cross_cm",
+        "class": "TextureCube",
+        "compression_none": false,
+        "pixels_sha1": "61b9676374ae586e491a0ae3bed00e74bbb633bf",
+        "slices": 6,
+        "rhi_width": 2,
+        "rhi_height": 2,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_sm69_027_01_lcm",
+        "class": "TextureCube",
+        "compression_none": false,
+        "pixels_sha1": "630441f2b15ac994f6f977fe5018fbfc262d976d",
+        "slices": 6,
+        "rhi_width": 256,
+        "rhi_height": 256,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      }
+    ]
+  },
+  "native_after_reload": {
+    "pid": 141900,
+    "assets": [
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_volumenoise_lin",
+        "class": "VolumeTexture",
+        "compression_none": false,
+        "pixels_sha1": "52df65bec86e07a1aa0d742ba42deb6e11ec93fd",
+        "slices": 32,
+        "rhi_width": 32,
+        "rhi_height": 32,
+        "rhi_depth": 32,
+        "rhi_array_size": 1,
+        "rhi_dimension": 2
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_bluenoise16x16",
+        "class": "Texture2DArray",
+        "compression_none": true,
+        "pixels_sha1": "8a268de07075ffe0e1f5b0d554199ecd9fef1454",
+        "slices": 64,
+        "rhi_width": 16,
+        "rhi_height": 16,
+        "rhi_depth": 1,
+        "rhi_array_size": 64,
+        "rhi_dimension": 1
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_beach_cross_cm",
+        "class": "TextureCube",
+        "compression_none": false,
+        "pixels_sha1": "61b9676374ae586e491a0ae3bed00e74bbb633bf",
+        "slices": 6,
+        "rhi_width": 2,
+        "rhi_height": 2,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/MHWILDS/T_Linear_st0000_00_00",
+        "class": "TextureCube",
+        "compression_none": false,
+        "pixels_sha1": "0d196934c40f4f9daff03836bbe39cdaceb16d21",
+        "slices": 6,
+        "rhi_width": 256,
+        "rhi_height": 256,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_perlingradient3d_16",
+        "class": "VolumeTexture",
+        "compression_none": true,
+        "pixels_sha1": "a462a803b007646f4565eff809dc4a5bd681707c",
+        "slices": 16,
+        "rhi_width": 16,
+        "rhi_height": 16,
+        "rhi_depth": 16,
+        "rhi_array_size": 1,
+        "rhi_dimension": 2
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_commonhdr",
+        "class": "VolumeTexture",
+        "compression_none": false,
+        "pixels_sha1": "578fc8ed9a0b1ddc14d72286037c33a6ec27c7f4",
+        "slices": 33,
+        "rhi_width": 33,
+        "rhi_height": 33,
+        "rhi_depth": 33,
+        "rhi_array_size": 1,
+        "rhi_dimension": 2
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_ch001_50_00_detail",
+        "class": "Texture2DArray",
+        "compression_none": false,
+        "pixels_sha1": "4ec3de8318c9c9de4652699d88a10ec80219c34d",
+        "slices": 4,
+        "rhi_width": 128,
+        "rhi_height": 128,
+        "rhi_depth": 1,
+        "rhi_array_size": 4,
+        "rhi_dimension": 1
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_gm009_001_00_lightmask_00",
+        "class": "TextureCube",
+        "compression_none": true,
+        "pixels_sha1": "29c4e50206d93e1bd93df1da69303f76e52170b5",
+        "slices": 6,
+        "rhi_width": 256,
+        "rhi_height": 256,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/ONIMUSHA/T_Linear_menu000_cubemap_00",
+        "class": "TextureCube",
+        "compression_none": false,
+        "pixels_sha1": "d55b29c7f04a68fa5ca95c5c7233dcf30e9d8b48",
+        "slices": 6,
+        "rhi_width": 256,
+        "rhi_height": 256,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_cloud_base_rd_mip2_msk2",
+        "class": "VolumeTexture",
+        "compression_none": false,
+        "pixels_sha1": "9a884d198dbffce42e4cff95ecb018e19fb44359",
+        "slices": 32,
+        "rhi_width": 32,
+        "rhi_height": 8,
+        "rhi_depth": 32,
+        "rhi_array_size": 1,
+        "rhi_dimension": 2
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_bluenoise16x16",
+        "class": "Texture2DArray",
+        "compression_none": true,
+        "pixels_sha1": "5e7dd50ff5537bec4f22acc18d504644323ef430",
+        "slices": 64,
+        "rhi_width": 16,
+        "rhi_height": 16,
+        "rhi_depth": 1,
+        "rhi_array_size": 64,
+        "rhi_dimension": 1
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_beach_cross_cm",
+        "class": "TextureCube",
+        "compression_none": false,
+        "pixels_sha1": "61b9676374ae586e491a0ae3bed00e74bbb633bf",
+        "slices": 6,
+        "rhi_width": 2,
+        "rhi_height": 2,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      },
+      {
+        "asset": "/Game/RE2UE/TextureServiceAcceptance/20261118/Flat/PRAGMATA/T_Linear_sm69_027_01_lcm",
+        "class": "TextureCube",
+        "compression_none": false,
+        "pixels_sha1": "630441f2b15ac994f6f977fe5018fbfc262d976d",
+        "slices": 6,
+        "rhi_width": 256,
+        "rhi_height": 256,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      }
+    ]
+  },
+  "native_test_log": "[2026.11.18-02.19.36:152][681]LogAutomationController: Display: Test Completed. Result={Success} Name={StoredAssets} Path={RE2UE.Acceptance.TextureShapes.StoredAssets}",
+  "script_sha256": "1e3196b517c65a13e1e916c5362dc0036d09060632870e2e6846748139288827"
+}
