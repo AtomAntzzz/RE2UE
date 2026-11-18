@@ -11,7 +11,7 @@ from pathlib import Path
 
 FOLDER = '/RE2UE/Materials'
 FUNCTION_FOLDER = FOLDER + '/FunctionsV3'
-FAMILIES = ('Surface', 'Layered', 'Foliage', 'Skin', 'Hair', 'Eye', 'EyeShell', 'Water', 'Decal', 'Unlit')
+FAMILIES = ('Surface', 'Layered', 'Foliage', 'Skin', 'Hair', 'Eye', 'EyeShell', 'Water', 'Decal', 'DecalNormalRoughness', 'Unlit')
 
 
 class Graph:
@@ -478,8 +478,8 @@ def create_surface(family, functions, textures, scratch):
     mat.set_editor_property('two_sided', family in ('Foliage', 'Hair'))
     mat.set_editor_property('used_with_skeletal_mesh', True)
     mat.set_editor_property('material_domain', unreal.MaterialDomain.MD_DEFERRED_DECAL
-                            if family == 'Decal' else unreal.MaterialDomain.MD_SURFACE)
-    blend = ('BLEND_TRANSLUCENT' if family in ('Water', 'Decal', 'EyeShell') else
+                            if family in ('Decal', 'DecalNormalRoughness') else unreal.MaterialDomain.MD_SURFACE)
+    blend = ('BLEND_TRANSLUCENT' if family in ('Water', 'Decal', 'DecalNormalRoughness', 'EyeShell') else
              'BLEND_MASKED' if family in ('Foliage', 'Hair') else 'BLEND_OPAQUE')
     mat.set_editor_property('blend_mode', getattr(unreal.BlendMode, blend))
     model = {'Foliage': 'MSM_TWO_SIDED_FOLIAGE', 'Skin': 'MSM_SUBSURFACE',
@@ -711,7 +711,10 @@ def create_surface(family, functions, textures, scratch):
             limitations.append('Source UV0 outline/fill attenuation with native surface highlights; no RE HDR blur, depth gate, fake specular, source light list or debug views.')
             limitations.append('Exact V_Chara_Eye_AO static UV0/UV1 alpha uses native translucent attenuation; RE GBuffer-decal blending and runtime dissolve/morph/one-eye masks are not executed.')
             limitations.append('Exact V_Chara_Cornea primary UV0 alpha and octahedral normal inputs use native forward translucency; source secondary-alpha dithering, fake highlights, SSRO and runtime VFX are not executed.')
-        if family == 'Decal':
+        if family == 'DecalNormalRoughness':
+            roots = {key: roots[key] for key in ('Opacity', 'Normal', 'Roughness')}
+            limitations.append('Neutral source multiplication preserves receiver color. Source volume-edge and height masks are approximations.')
+        elif family == 'Decal':
             roots.pop('OpacityMask')
             limitations.append('Native deferred decal domain; project decal rendering settings still determine visible outputs.')
 

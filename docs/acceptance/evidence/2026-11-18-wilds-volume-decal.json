@@ -1,0 +1,4372 @@
+{
+  "source": {
+    "layers": 32,
+    "resources": {
+      "natives/stm/art/library/light/lightpostlibrary/lp_assets/texture/check/lp_nullwhite.tex.241106027": {
+        "localSha256": "0c4015477507cb9f453e84bb06675c15d433761441e7d4f2a843fc4a6e353829",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak.sub_000.pak",
+            "sha256": "0c4015477507cb9f453e84bb06675c15d433761441e7d4f2a843fc4a6e353829"
+          }
+        ],
+        "match": true
+      },
+      "natives/stm/art/stage/common/decal/dacal_roughnesswhite_nrrh.tex.241106027": {
+        "localSha256": "a16abd6fe83b91a2d8e90e1e7617092b7dcc02471aab1a0453005307735cdb34",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak.sub_000.pak",
+            "sha256": "a16abd6fe83b91a2d8e90e1e7617092b7dcc02471aab1a0453005307735cdb34"
+          }
+        ],
+        "match": true
+      },
+      "natives/stm/art/stage/common/decal/dacal_roughnesswhite.mdf2.45": {
+        "localSha256": "ab79011cc310b106eb0659843fb8809a02e11db679a244c2350140c74139132d",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "sha256": "ab79011cc310b106eb0659843fb8809a02e11db679a244c2350140c74139132d"
+          },
+          {
+            "pak": "re_chunk_000.pak.patch_004.pak",
+            "sha256": "240a5a8bdba5747cde737388a65bec5fe0ec31a6d8ebb443b322012f74455a67"
+          },
+          {
+            "pak": "re_chunk_000.pak.patch_012.pak",
+            "sha256": "7e50c97dcf8f364c1e83dd6653aa938651d41c6894f27c40543daaf0d20f937c"
+          }
+        ],
+        "match": false
+      },
+      "natives/stm/materialshader/variation/volumedecal_base.mmtr.240906211": {
+        "localSha256": "489ca15863ca4640baf49ebe43e7af6f03af9c52c82cea2716e7b0211edbf11c",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "sha256": "489ca15863ca4640baf49ebe43e7af6f03af9c52c82cea2716e7b0211edbf11c"
+          },
+          {
+            "pak": "re_chunk_000.pak.patch_012.pak",
+            "sha256": "0fe866c7d3bf7be50e6a5986c2572860e3a6915ef4d67d94c9bcca63151d93c6"
+          },
+          {
+            "pak": "re_chunk_000.pak.patch_014.pak",
+            "sha256": "e97de7b6a85799ad38e08f400c3b7cbfc41b1579c3cb01b9330bc5bc4f39ca8a"
+          },
+          {
+            "pak": "re_chunk_000.pak.patch_015.pak",
+            "sha256": "8f0d3dbe408eeb0a499b593814690c2094973e449a780a80cbf7be174f1db1f1"
+          }
+        ],
+        "match": false
+      }
+    }
+  },
+  "mip0": [
+    {
+      "parameter": "BaseMap",
+      "sourceSha256": "0c4015477507cb9f453e84bb06675c15d433761441e7d4f2a843fc4a6e353829",
+      "dxgi": 72,
+      "size": [
+        4,
+        4
+      ],
+      "decodedRGBA": [
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "parameter": "PackedMap",
+      "sourceSha256": "a16abd6fe83b91a2d8e90e1e7617092b7dcc02471aab1a0453005307735cdb34",
+      "dxgi": 98,
+      "size": [
+        8,
+        16
+      ],
+      "decodedRGBA": [
+        [
+          252,
+          116,
+          255,
+          127
+        ]
+      ]
+    }
+  ],
+  "currentMDF": [
+    {
+      "path": "decal-current-pak/natives/stm/art/stage/common/decal/dacal_roughnesswhite.mdf2.45",
+      "material": "lambert1",
+      "neutral": true,
+      "base": "Art/Library/Light/LightPostLibrary/LP_Assets/Texture/Check/LP_NullWhite.tex",
+      "nrrh": "Art/Stage/Common/Decal/Dacal_RoughnessWhite_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    }
+  ],
+  "matched": [
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/common/decal/dacal_roughnesswhite.mdf2.45",
+      "material": "lambert1",
+      "neutral": true,
+      "base": "Art/Library/Light/LightPostLibrary/LP_Assets/Texture/Check/LP_NullWhite.tex",
+      "nrrh": "Art/Stage/Common/Decal/Dacal_RoughnessWhite_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a01/decal/dacal_fur01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_fur_00_D/CC_fur_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_fur_00_D/CC_fur_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a01/decal/dacal_fur02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_fur_01_D/CC_fur_01_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_fur_01_D/CC_fur_01_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a01/decal/dacal_sand01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/surface_sand_phlvtip0_01/MS_phlvtip0_01_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/surface_sand_phlvtip0_01/MS_phlvtip0_01_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a01/decal/dacal_sand02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "systems/rendering/NullWhite.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/soil_mud_pkbkM0_00/MS_pkbkM0_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a01/decal/dacal_straw.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Model/StageModel/sm42/sm42_033/textures/sm42_033_A_00_ALBD.tex",
+      "nrrh": "Art/Model/StageModel/sm42/sm42_033/textures/sm42_033_A_00_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a01/decal/dacal_wallart01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_painting_00_D/CC_painting_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_painting_00_D/CC_painting_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a01/decal/dacal_wallart02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_painting_01_D/CC_painting_01_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_painting_01_D/CC_painting_01_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a01/decal/dacal_wallart03.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_painting_02_D/CC_painting_02_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_painting_02_D/CC_painting_02_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a01/decal/dacal_wallinside.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_coarse_sfilcmh_01/MS_sfilcmh_01_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_coarse_sfilcmh_01/MS_sfilcmh_01_NRRH.tex",
+      "color": [
+        0.5882353186607361,
+        0.5882353186607361,
+        0.5882353186607361,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a01/decal/dacal_wet01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_blood_sgekfhvp_00_D/MS_sgekfhvp_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/decals_blood_sgekfhvp_00_D/MS_sgekfhvp_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a01/decal/dacal_wet02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a01/decal/dacal_wet03.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_NRRH.tex",
+      "color": [
+        0.6274510025978088,
+        0.3764705955982208,
+        0.3764705955982208,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a01/decal/dacal_wet04.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_blood_sgekfhvp_00_D/MS_sgekfhvp_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/decals_blood_sgekfhvp_00_D/MS_sgekfhvp_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        0.7411764860153198,
+        0.5764706134796143,
+        0.9098039269447327
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a02/decal/decal_cat01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_painting_03_D/CC_painting_03_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_painting_03_D/CC_painting_03_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a02/decal/decal_paint01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a02/decal/decal_paint02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_painting_05_D/CC_painting_05_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_painting_05_D/CC_painting_05_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a03/decal/dacal_blue_sand.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a03/textures/phlvmjp_4K_ALBA.tex",
+      "nrrh": "Art/Stage/st101/st101_a03/textures/phlvmjp_4K_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a03/decal/dacal_doyamuchi_sunanose_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a03/textures/smvi3hh_2K_cut_ALBA.tex",
+      "nrrh": "Art/Stage/st101/st101_a03/textures/smvi3hh_2K_cut_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a03/decal/dacal_fulug_sunanose_01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a03/textures/smvi3hh_2K_cut_ALBA.tex",
+      "nrrh": "Art/Stage/st101/st101_a03/textures/smvi3hh_2K_cut_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a03/decal/dacal_gorund_debris_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a03/textures/skphbg3c_4K_ALBA.tex",
+      "nrrh": "Art/Stage/st101/st101_a03/textures/skphbg3c_4K_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a03/decal/dacal_gorund_debris_01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a03/decal/dacal_gorund_debris_02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_dirt_00_D/CC_dirt_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_dirt_00_D/CC_dirt_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a03/decal/dacal_ground_fulug00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st001/st001_a13/Textures/decal/sbcjq1p_4K_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/Sand_Fine_sj0jahwa_01/MS_sj0jahwa_01_NRRH.tex",
+      "color": [
+        0.658823549747467,
+        0.658823549747467,
+        0.658823549747467,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a03/decal/dacal_kouseki01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_ukiqabefw_02/MS_ukiqabefw_02_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_ukiqabefw_02/MS_ukiqabefw_02_NRRH.tex",
+      "color": [
+        0.4156862795352936,
+        0.43529412150382996,
+        0.6235294342041016,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a03/decal/dacal_tori_tare00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a03/textures/skiubhzc_4K_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a03/decal/dacal_wall_stain_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a03/textures/skiubhzc_4K_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a03/decal/dacal_wall_stain_02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a03/textures/smvi3hh_2K_cut_ALBA.tex",
+      "nrrh": "Art/Stage/st101/st101_a03/textures/smvi3hh_2K_cut_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a03/decal/dacal_wall_torihun_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_leakage_skiubhzc_00_D/MS_skiubhzc_00_D_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.8156862854957581,
+        0.7411764860153198,
+        0.5960784554481506,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a06/decal/dacal_gorund_debris_03.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a06/decal/dacal_gorund_debris_04.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a06/decal/dacal_wall_torihun_01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_leakage_skiubhzc_00_D/MS_skiubhzc_00_D_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.8156862854957581,
+        0.7411764860153198,
+        0.5960784554481506,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a06/decal/dacal_wall_torihun_02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_leakage_skiubhzc_00_D/MS_skiubhzc_00_D_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.8156862854957581,
+        0.7411764860153198,
+        0.5960784554481506,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a06/decal/dacal_wet02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        0.8549019694328308,
+        0.6313725709915161,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a08/decal/dacal_savannasoil00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/soil_dirt_pjutM0_00/MS_pjutM0_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/soil_dirt_pjutM0_00/MS_pjutM0_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a13/decal/dacal_stain.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a03/textures/smvi3hh_2K_cut_ALBA.tex",
+      "nrrh": "Art/Stage/st101/st101_a03/textures/smvi3hh_2K_cut_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a13/decal/dacal_stain_2.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a03/textures/smvi3hh_2K_cut_ALBA.tex",
+      "nrrh": "Art/Stage/st101/st101_a03/textures/smvi3hh_2K_cut_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a16/decal/dacal_fulg00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_ukiqabefw_01/MS_ukiqabefw_01_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_ukiqabefw_01/MS_ukiqabefw_01_NRRC.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a16/decal/dacal_sand00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_coarse_sfilcmh_00/MS_sfilcmh_00_ALB.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_coarse_sfilcmh_00/MS_sfilcmh_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a17/decal/decal_kouseki.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Library/Detail/001/Textures/Megascans/Surface/ground_other_ukiqabefw_01_L/MS_ukiqabefw_01_L_ALBD.tex",
+      "nrrh": "Art/Library/Detail/001/Textures/Megascans/Surface/ground_other_ukiqabefw_01_L/MS_ukiqabefw_01_L_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a17/decal/decal_kouseki1.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_ukiqabefw_02/MS_ukiqabefw_02_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_ukiqabefw_02/MS_ukiqabefw_02_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a17/decal/decal_suna.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/debris_manmade_tl2mfaedy_00/MS_tl2mfaedy_00_ALBD.tex",
+      "nrrh": "Art/Library/MaterialLibrary/Textures/Megascans/Surface/02_Detail/ground_snow_sfdsbdba/MS_sfdsbdba_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a20/decal/decal_ryuunyuu01.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a20/textures/CC_ryuunyuu_D_01_ALBD.tex",
+      "nrrh": "Art/Library/Detail/001/Textures/Capcom/Surface/CC_rock_00_L/CC_rock_00_L_NRRH.tex",
+      "color": [
+        1.0,
+        0.9843137264251709,
+        0.9607843160629272,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a20/decal/decal_ryuunyuu01_mat.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a20/textures/CC_ryuunyuu_D_01_ALBD.tex",
+      "nrrh": "Art/Stage/st101/st101_a20/textures/CC_rock_99_NRRH.tex",
+      "color": [
+        1.0,
+        0.9843137264251709,
+        0.9607843160629272,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a20/decal/decal_sliding00.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/soil_mud_tkkncg0o_00/MS_tkkncg0omj_00_ALBD.tex",
+      "nrrh": "Art/Library/Detail/001/Textures/Megascans/Surface/ground_other_ukiqabefw_01_L/MS_ukiqabefw_01_L_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a20/decal/decal_suna00.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_coarse_sfilcmh/MS_sfilcmh_00_ALBD.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/snow_pure_uhpjdeyn_00_D/MS_uhpjdeyn_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st101/st101_a21/decal/dacal_fulg00_2.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a03/textures/smvi3hh_2K_cut_ALBA.tex",
+      "nrrh": "Art/Stage/st101/st101_a03/textures/smvi3hh_2K_cut_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a05/decal/decal_sbnkbyp0_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_forest_sbnkbyp0_00/MS_sbnkbyp0_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_forest_sbnkbyp0_00/MS_sbnkbyp0_00_NRRH.tex",
+      "color": [
+        0.5686274766921997,
+        0.5686274766921997,
+        0.5686274766921997,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a05/decal/decal_shugeh2k_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/Grass_Dried_shugeh2k_00/MS_shugeh2k_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/Grass_Dried_shugeh2k_00/MS_shugeh2k_00_NRRH.tex",
+      "color": [
+        0.5803921818733215,
+        0.5803921818733215,
+        0.5803921818733215,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a08/decal/decal_honeyrock01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_vjuicalr_00/MS_vjuicalr_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_vjuicalr_00/MS_vjuicalr_00_NRRH.tex",
+      "color": [
+        1.0,
+        0.9176470637321472,
+        0.6823529601097107,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a08/decal/decal_honeyrock02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Capcom/Surface/CC_honey_00/CC_honey_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Capcom/Surface/CC_honey_00/CC_honey_00_NRRH.tex",
+      "color": [
+        0.4941176474094391,
+        0.48627451062202454,
+        0.48627451062202454,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a08/decal/decal_moss00_.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_NRRH.tex",
+      "color": [
+        0.5960784554481506,
+        0.6666666865348816,
+        0.5137255191802979,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a08/decal/decal_moss01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_NRRH.tex",
+      "color": [
+        0.37254902720451355,
+        0.46666666865348816,
+        0.43921568989753723,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a08/decal/decal_moss02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_NRRH.tex",
+      "color": [
+        0.3333333432674408,
+        0.3921568691730499,
+        0.2705882489681244,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a08/decal/decal_moss03.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_NRRH.tex",
+      "color": [
+        0.37254902720451355,
+        0.46666666865348816,
+        0.43921568989753723,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a08/decal/decal_moss04.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_NRRH.tex",
+      "color": [
+        0.5960784554481506,
+        0.6666666865348816,
+        0.5137255191802979,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a08/decal/decal_soilrock00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_ucumbgedy_00/MS_ucumbgedy_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_ucumbgedy_00/MS_ucumbgedy_00_NRRH.tex",
+      "color": [
+        0.6313725709915161,
+        0.6274510025978088,
+        0.6274510025978088,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a08/decal/decal_soilroots00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/MaterialLibrary/Textures/Megascans/Surface/00_Ground/ground_forest_smmsfbgp/MS_smmsfbgp_ALBD.tex",
+      "nrrh": "Art/Library/MaterialLibrary/Textures/Megascans/Surface/00_Ground/ground_forest_smmsfbgp/MS_smmsfbgp_NRRH.tex",
+      "color": [
+        0.8274509906768799,
+        0.8078431487083435,
+        0.7607843279838562,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a14/decal/dacal_gorund_debris_03.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a14/decal/dacal_gorund_debris_05.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a14/decal/decal_moss00_a14.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_NRRH.tex",
+      "color": [
+        0.4274509847164154,
+        0.4274509847164154,
+        0.4274509847164154,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a14/decal/decal_moss00_a14_2.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_NRRH.tex",
+      "color": [
+        0.6313725709915161,
+        0.6274510025978088,
+        0.6274510025978088,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a14/decal/decal_moss00_a14_3.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_NRRH.tex",
+      "color": [
+        0.12941177189350128,
+        0.13725490868091583,
+        0.12941177189350128,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a14/decal/decal_moss00_a14_4.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_NRRH.tex",
+      "color": [
+        0.6313725709915161,
+        0.6274510025978088,
+        0.6274510025978088,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a23/decal/decal_moss00_a23.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_NRRH.tex",
+      "color": [
+        0.6313725709915161,
+        0.6274510025978088,
+        0.6274510025978088,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a23/decal/decal_puddle00_a23.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_vjuicalr_00/MS_vjuicalr_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_vjuicalr_00/MS_vjuicalr_00_NRRH.tex",
+      "color": [
+        0.6823529601097107,
+        0.9647058844566345,
+        0.2666666805744171,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a23/decal/decal_soil00_a23.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_vi1qccumw_00/MS_vi1qccumw_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_vi1qccumw_00/MS_vi1qccumw_00_NRRH.tex",
+      "color": [
+        0.9921568632125854,
+        1.0,
+        0.5568627715110779,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st102/st102_a23/decal/decal_soil01_a23.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_vjuicalr_00/MS_vjuicalr_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_vjuicalr_00/MS_vjuicalr_00_NRRH.tex",
+      "color": [
+        0.18431372940540314,
+        0.3019607961177826,
+        0.0235294122248888,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a01/decale/decal_gravel00_.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_vglndb0g_00/MS_vglndb0g_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_vglndb0g_00/MS_vglndb0g_00_NRRH.tex",
+      "color": [
+        0.7686274647712708,
+        0.7450980544090271,
+        0.7058823704719543,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a01/decale/decal_gravel00__2.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_vglndb0g_00/MS_vglndb0g_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_vglndb0g_00/MS_vglndb0g_00_NRRH.tex",
+      "color": [
+        0.7686274647712708,
+        0.7450980544090271,
+        0.7058823704719543,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a01/decale/decal_rock00_.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/Rock_Rough_tepffaxg_00/MS_tepffaxg_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/Rock_Rough_tepffaxg_00/MS_tepffaxg_00_NRRH.tex",
+      "color": [
+        0.7686274647712708,
+        0.7450980544090271,
+        0.7058823704719543,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a06/decal/decal_gravel00_a06.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_vglndb0g_00/MS_vglndb0g_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_vglndb0g_00/MS_vglndb0g_00_NRRH.tex",
+      "color": [
+        0.7686274647712708,
+        0.7450980544090271,
+        0.7058823704719543,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a06/decal/decal_rock00_a06.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/Rock_Rough_tepffaxg_00/MS_tepffaxg_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/Rock_Rough_tepffaxg_00/MS_tepffaxg_00_NRRH.tex",
+      "color": [
+        0.7686274647712708,
+        0.7450980544090271,
+        0.7058823704719543,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a06/decal/decal_soil_mud_uhpmbido_00_a08_2.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/soil_mud_uhpmbido_00/MS_uhpmbido_00_ALBD.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/soil_mud_uhpmbido_00_D/MS_uhpmbido_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a06/decal/decal_torihun00_wall_a06.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_leakage_skiubhzc_00_D/MS_skiubhzc_00_D_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.4745098054409027,
+        0.29019609093666077,
+        0.1411764770746231,
+        0.9019607901573181
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a06/decal/decal_wet02_a06.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a07/decal/decal_gravel00_a07.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_vmchfjpn_00/MS_vmchfjpn_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_vmchfjpn_00/MS_vmchfjpn_00_NRRH.tex",
+      "color": [
+        0.7450980544090271,
+        0.7450980544090271,
+        0.7450980544090271,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a07/decal/decal_grounddebris01_a07.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a07/decal/decal_grounddebris02_a07.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_dirt_00_D/CC_dirt_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_dirt_00_D/CC_dirt_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a07/decal/decal_meltymetal00_a07.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Detail/001/Textures/Capcom/Surface/CC_metal_00_L/CC_metal_00_L_ALBD.tex",
+      "nrrh": "Art/Library/Detail/001/Textures/Capcom/Surface/CC_metal_00_L/CC_metal_00_L_NRRH.tex",
+      "color": [
+        0.3019607961177826,
+        0.2980392277240753,
+        0.29411765933036804,
+        0.6509804129600525
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a07/decal/decal_rock00_a07.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Capcom/Surface/CC_rock_04/CC_rock_04_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Capcom/Surface/CC_rock_04/CC_rock_04_NRRH.tex",
+      "color": [
+        0.8588235378265381,
+        0.7647058963775635,
+        0.5686274766921997,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_batdroppings_a08.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_ub4oagdg_00/MS_ub4oagdg_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_ub4oagdg_00/MS_ub4oagdg_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_batdroppings_a08_2.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_ub4oagdg_00/MS_ub4oagdg_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_ub4oagdg_00/MS_ub4oagdg_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_batdroppings_a08_3.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_ub4oagdg_01/MS_ub4oagdg_01_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_ub4oagdg_01/MS_ub4oagdg_01_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_batdroppings_a08_5.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_ub4oagdg_00/MS_ub4oagdg_00_ALBD.tex",
+      "nrrh": "Art/Stage/st103/st103_a08/texture/Bat_Decal_mod_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_cc_rock03.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Capcom/Surface/CC_rock_03/CC_rock_03_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Capcom/Surface/CC_rock_03/CC_rock_03_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_rock_cliffs_temsfahp_00_a08.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_cliffs_temsfahp_00/MS_temsfahp_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_cliffs_temsfahp_00/MS_temsfahp_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_rock_jagged_rmsiiop0_00_00_a08.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_rmsiiop0_00/MS_rmsiiop0_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_rmsiiop0_00/MS_rmsiiop0_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_rock_jagged_rmsiiop0_00_08.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_rmsiiop0_00/MS_rmsiiop0_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_rmsiiop0_00/MS_rmsiiop0_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_rock_jagged_ucumbgedy_01_a08.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_ucumbgedy_01/MS_ucumbgedy_01_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_ucumbgedy_01/MS_ucumbgedy_01_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_rock_smooth_olqj50_00_a08.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_smooth_olqj50_00/MS_olqj50_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_smooth_olqj50_00/MS_olqj50_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_soil_mud_pjea30_00_a08.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/soil_mud_pjEa30_00/MS_pjEa30_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/soil_mud_pjEa30_00/MS_pjEa30_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_soil_mud_uhpmbido_00_a08.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/soil_mud_uhpmbido_00/MS_uhpmbido_00_ALBD.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/soil_mud_uhpmbido_00_D/MS_uhpmbido_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_wet01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_leakage_skiubhzc_00_D/MS_skiubhzc_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/decals_leakage_skiubhzc_00_D/MS_skiubhzc_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_wet02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a08/decal/decal_wet03.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a10/decal/decal_ryuunyuu_01_a10_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st103/st103_a10/textures/CC_ryuunyuu_01_st103_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_rock_00_D/CC_rock_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a10/decal/decal_ryuunyuu_01_a10_01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st103/st103_a10/textures/CC_ryuunyuu_01_st103_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_rock_00_D/CC_rock_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a10/decal/decal_soil_mud_pjea30_00_a08_2.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/soil_mud_pjEa30_00/MS_pjEa30_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/soil_mud_pjEa30_00/MS_pjEa30_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a11/decal/decal_dirt00_a11.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st103/st103_a11/textures/MS_vlzheg0n_A_ALBA.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_lava_vlzheg0n_00/MS_vlzheg0n_00_NRRH.tex",
+      "color": [
+        0.6980392336845398,
+        0.21176470816135406,
+        0.0235294122248888,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a11/decal/decal_lavarock00_a11.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st103/st103_a11/textures/MS_vlzheg0n_S_04_ALBA.tex",
+      "nrrh": "Art/Library/MaterialLibrary/Textures/Megascans/Surface/02_Detail/rock_lava_vlzheg0n/MS_vlzheg0n_NRRH.tex",
+      "color": [
+        0.7686274647712708,
+        0.7411764860153198,
+        0.7019608020782471,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a11/decal/decal_lavarock01_a11.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st103/st103_a11/textures/MS_vlzheg0n_S_05_ALBA.tex",
+      "nrrh": "Art/Library/MaterialLibrary/Textures/Megascans/Surface/02_Detail/rock_lava_vlzheg0n/MS_vlzheg0n_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a11/decal/decal_lavarock02_a11.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st103/st103_a11/textures/MS_vlzheg0n_03_S_ALBA.tex",
+      "nrrh": "Art/Library/MaterialLibrary/Textures/Megascans/Surface/02_Detail/rock_lava_vlzheg0n/MS_vlzheg0n_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a11/decal/decal_whiteoilsoil00_a11.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Model/StageModel/sm45/sm45_069/textures/sm45_069_01_A_00_ALBD.tex",
+      "nrrh": "Art/Model/StageModel/sm45/sm45_069/textures/sm45_069_01_A_00_NRRH.tex",
+      "color": [
+        0.9019607901573181,
+        0.8901960849761963,
+        0.95686274766922,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a20/decal/decal_sand00_a20.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_coarse_sfilxqh_01/MS_sfilxqh_01_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_coarse_sfilxqh_01/MS_sfilxqh_01_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a20/decal/decal_sand01_a20.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a01/textures/phlvmjp_4K_ALBA.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_coarse_sfilxqh_01/MS_sfilxqh_01_NRRH.tex",
+      "color": [
+        0.08627451211214066,
+        0.08627451211214066,
+        0.08627451211214066,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a20/decal/decal_sand02_a20.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "systems/rendering/NullWhite.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/soil_mud_uhpmbido_00/MS_uhpmbido_00_NRRH.tex",
+      "color": [
+        0.6078431606292725,
+        0.6078431606292725,
+        0.6078431606292725,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a20/decal/decal_sand03_a20.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a01/textures/phlvmjp_4K_ALBA.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/Sand_Coarse_tg1hcg1o_00/MS_tg1hcg1o_00_NRRH.tex",
+      "color": [
+        0.4627451002597809,
+        0.4627451002597809,
+        0.4627451002597809,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a20/decal/decal_sand04_a20.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/MaterialLibrary/Textures/Megascans/Surface/00_Ground/debris_manmade_tl2mfaedy/MS_tl2mfaedy_ALBD.tex",
+      "nrrh": "Art/Library/MaterialLibrary/Textures/Megascans/Surface/00_Ground/debris_manmade_tl2mfaedy/MS_tl2mfaedy_NRRH.tex",
+      "color": [
+        0.658823549747467,
+        0.658823549747467,
+        0.658823549747467,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a20/decal/decal_sand05_a20.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_ukiqabefw_04/MS_ukiqabefw_04_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_ukiqabefw_04/MS_ukiqabefw_04_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a20/decal/decal_wet00_a20.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a20/decal/decal_wet02_a20.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        1.0,
+        0.6784313917160034,
+        0.6784313917160034,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a20/decal/decal_wet03_a20.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.10980392247438431,
+        0.21568627655506134,
+        0.32156863808631897,
+        0.9019607901573181
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st103/st103_a20/decal/decal_wet04_a20.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.11764705926179886,
+        0.1568627506494522,
+        0.0784313753247261,
+        0.9960784316062927
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a01/decale/ice_01.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a01/Texture/Ice_Decal01_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a01/Texture/Ice_Decal01_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a01/decale/najimmase_01.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a01/Texture/najimase_01_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a01/Texture/najimase_01_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a01/decale/najimmase_02.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a01/Texture/najimase_02_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a01/Texture/najimase_02_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a01/decale/poison_01.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a01/Texture/Poison_01_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a01/Texture/Poison_01_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a01/decale/ryunyu_01.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a01/Texture/CC_ryuunyuu_D_01_ALBD.tex",
+      "nrrh": "Art/Library/Detail/001/Textures/Capcom/Surface/CC_rock_00_L/CC_rock_00_L_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a01/decale/ryunyu_mat.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a01/Texture/CC_ryuunyuu_D_01_ALBD.tex",
+      "nrrh": "Art/Stage/st104/st104_a01/Texture/ryunyu_mat_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a01/decale/shimo_01.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a01/Texture/shimo01_ALBD.tex",
+      "nrrh": "Art/Stage/st104/st104_a01/Texture/shimo01_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a01/decale/snow_00.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a01/Texture/Snow00_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a01/Texture/Snow00_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a01/decale/snow_02.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a01/Texture/Snow00_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a01/Texture/Snow00_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a01/decale/spider_01.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a01/Texture/spider01_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a01/Texture/spider01_NRMR.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a01/decale/wall_rock_g.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a01/Texture/Wall_Rock_G_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a01/Texture/Wall_Rock_G_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a01/decale/wall_rock_g_2.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a01/Texture/Wall_Rock_G_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a01/Texture/Wall_Rock_G_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/a08_iceground_00.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/a08_Iceground_00_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/a08_Iceground_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/a08_iceground_02.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/a08_Iceground_02_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/a08_Iceground_02_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/ground_debri.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a03/textures/skphbg3c_4K_ALBA.tex",
+      "nrrh": "Art/Stage/st101/st101_a03/textures/skphbg3c_4K_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/hun_brown.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/hun_white.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_dirt_00_D/CC_dirt_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_dirt_00_D/CC_dirt_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/ice dirt drip.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Ice_Decal_Dirt_drip_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Ice_Decal_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/ice_basic.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Ice_Decal_S_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Ice_Decal_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/ice_dirt.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Ice_Decal_S2_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Ice_Decal_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/shimo_basic.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/shimo_S_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/shimo_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/shimo_dirt.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/shimo_S2_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/shimo_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/snow_basic.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Snow_S_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Snow_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/snow_dirt.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Snow_S2_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Snow_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/snow_dirt2.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Snow_S22_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Snow_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/soil_snow.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/SoilSnow_Decal_00_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/SoilSnow_Decal_00__NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/tetten_gareki.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Teten gareki_00_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Teten gareki_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/tetten_ground_01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Decal_tettenwall_01_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Decal_tettenwall_01_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/tetten_mazai.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Decal_Mazai_01_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Decal_Mazai_01_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/wall scratch.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Wall_Rock_S_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Wall_Rock_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a06/decal/water dirt.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/MS_Water_00_Dirt_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/decals_blood_se1kfffp_00_D/MS_se1kfffp_00_D_NRRH.tex",
+      "color": [
+        0.6392157077789307,
+        0.6392157077789307,
+        0.6392157077789307,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a12/decal/decal_ice_00.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a12/textures/st104_a12_01_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a12/textures/st104_a12_01_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a12/decal/decal_ice_00_2.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a12/textures/st104_a12_01_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a12/textures/st104_a12_01_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a12/decal/decal_snow_01.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a01/Texture/Snow00_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a01/Texture/Snow00_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a12/decal/decal_yogore_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st104/st104_a12/decal/decal_yogore_01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a01/decal/decal_ground00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_ve2kbizn_00/MS_ve2kbizn_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_ve2kbizn_00/MS_ve2kbizn_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a01/decal/decal_ground01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_cliff_ui1jei3dy_01/MS_ui1jei3dy_01_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_cliff_ui1jei3dy_01/MS_ui1jei3dy_01_NRRH.tex",
+      "color": [
+        0.8588235378265381,
+        0.8901960849761963,
+        0.95686274766922,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a01/decal/decal_ground02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_forest_vl1kdgpfw_00/MS_vl1kdgpfw_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_forest_vl1kdgpfw_00/MS_vl1kdgpfw_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a01/decal/decal_ground03.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_vczkddklw_01/MS_vczkddklw_01_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_vczkddklw_01/MS_vczkddklw_01_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a01/decal/decal_wall00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/concrete_dirty_rm4kshp0_00/MS_rm4kshp_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/concrete_dirty_rm4kshp0_00/MS_rm4kshp_00_NRRH.tex",
+      "color": [
+        0.5372549295425415,
+        0.47843137383461,
+        0.45098039507865906,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a01/decal/decal_wall01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_lava_tjmledzr_00/MS_tjmledzr_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_lava_tjmledzr_00/MS_tjmledzr_00_NRRH.tex",
+      "color": [
+        0.6745098233222961,
+        0.45490196347236633,
+        0.250980406999588,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a01/decal/decal_wall02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_leakage_skiubhzc_00_D/MS_skiubhzc_00_D_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.5529412031173706,
+        0.5215686559677124,
+        0.45098039507865906,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a01/decal/decal_wall03.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/concrete_dirty_rm4kshp0_00/MS_rm4kshp_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/concrete_dirty_rm4kshp0_00/MS_rm4kshp_00_NRRH.tex",
+      "color": [
+        0.5372549295425415,
+        0.47843137383461,
+        0.45098039507865906,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a01/decal/decal_wet00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "systems/rendering/NullWhite.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.6901960968971252,
+        0.6313725709915161,
+        0.5176470875740051,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/dacal_gorund_debris_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        0.4313725531101227
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/dacal_wet_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/Decal_Wet_00_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.4901960790157318,
+        0.4901960790157318,
+        0.4901960790157318,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/dacal_wet_01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st101/st101_a03/textures/skiubhzc_4K_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        0.9019607901573181
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_blueblood_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/Decal_BlueBlood_00_vlpgefpv_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.0,
+        0.1725490242242813,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_blueblood_00_gray.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/Decal_BlueBlood_00_vlpgefpv_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.5058823823928833,
+        0.5058823823928833,
+        0.5058823823928833,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_blueblood_01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/Decal_BlueBlood_01_sb4jej0p_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.0,
+        0.1725490242242813,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_blueblood_01_gray.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/Decal_BlueBlood_01_sb4jej0p_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.5058823823928833,
+        0.5058823823928833,
+        0.5058823823928833,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_blueblood_02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/Decal_BlueBlood_02_wlbvfhhc_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.0,
+        0.1725490242242813,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_blueblood_02_gray.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/Decal_BlueBlood_02_wlbvfhhc_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.5058823823928833,
+        0.5058823823928833,
+        0.5058823823928833,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_blueblood_03.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/Decal_BlueBlood_03_wlvfefov_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.0,
+        0.1725490242242813,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_blueblood_03_gray.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/Decal_BlueBlood_03_wlvfefov_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.5058823823928833,
+        0.5058823823928833,
+        0.5058823823928833,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_crack_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/Decal_crack_00_sfxmang_ALBA.tex",
+      "nrrh": "Art/Stage/st105/st105_a07/textures/Decal_crack_00_sfxmang_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_ground_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_cliff_ui1jei3dy_01/MS_ui1jei3dy_01_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_cliff_ui1jei3dy_01/MS_ui1jei3dy_01_NRRH.tex",
+      "color": [
+        0.7450980544090271,
+        0.772549033164978,
+        0.8274509906768799,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_mayu_00.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/Decal_mayu_00_ALBA.tex",
+      "nrrh": "Art/Stage/st105/st105_a07/textures/Decal_mayu_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_metalrubble_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Detail/001/Textures/Capcom/Surface/CC_stone_01_L/CC_stone_01_L_ALBD.tex",
+      "nrrh": "Art/Library/Detail/001/Textures/Capcom/Surface/CC_stone_01_L/CC_stone_01_L_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_ryuunyuu_00.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/st105_ryuunyuu_00_ALBD.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_rock_00_D/CC_rock_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_ryuunyuu_01.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/st105_ryuunyuu_00_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_rock_00_D/CC_rock_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_soil_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_vglndb0g_00/MS_vglndb0g_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_vglndb0g_00/MS_vglndb0g_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_st105_simbol.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st105/st105_a07/textures/Decal_st105_Simbol_ALBA.tex",
+      "nrrh": "Art/Stage/st105/st105_a07/textures/Decal_st105_Simbol_NRRH.tex",
+      "color": [
+        0.3176470696926117,
+        0.3176470696926117,
+        0.3176470696926117,
+        1.0
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_torihun_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/decals_leakage_skiubhzc_00_D/MS_skiubhzc_00_D_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.8274509906768799,
+        0.6470588445663452,
+        0.48235294222831726,
+        0.9019607901573181
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_torihun_01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_dirt_00_D/CC_dirt_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_dirt_00_D/CC_dirt_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_torihun_02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Megascans/scatter_misc_sl1kqjn_00_D/MS_sl1kqjn_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a07/decal/decal_wall_scratch_00.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Wall_Rock_S_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Wall_Rock_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a30/decal/decal_ground00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_forest_xielcbv_00/MS_xielcbv_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_forest_xielcbv_00/MS_xielcbv_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st105/st105_a30/decal/decal_ground01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_debris_seuiec0a_01/MS_seuiec0a_01_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_debris_seuiec0a_01/MS_seuiec0a_01_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st201/st201_a01/decal/decal_soil00_a23_2.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_vi1qccumw_00/MS_vi1qccumw_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_vi1qccumw_00/MS_vi1qccumw_00_NRRH.tex",
+      "color": [
+        0.9921568632125854,
+        1.0,
+        0.5568627715110779,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st201/st201_a01/decal/decal_wall_dirt00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st001/st001_a13/Textures/decal/sbcjq1p_4K_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/Sand_Fine_sj0jahwa_01/MS_sj0jahwa_01_NRRH.tex",
+      "color": [
+        0.3019607961177826,
+        0.2705882489681244,
+        0.250980406999588,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st202/st202_a01/decal/decal_gravel00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_vglndb0g_00/MS_vglndb0g_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_jagged_vglndb0g_00/MS_vglndb0g_00_NRRH.tex",
+      "color": [
+        0.7686274647712708,
+        0.7450980544090271,
+        0.7058823704719543,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st202/st202_a01/decal/decal_moss00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_NRRH.tex",
+      "color": [
+        0.5137255191802979,
+        0.6666666865348816,
+        0.5686274766921997,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st202/st202_a01/decal/decal_moss01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_NRRH.tex",
+      "color": [
+        0.37254902720451355,
+        0.46666666865348816,
+        0.43921568989753723,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st401/st401_a01/decal/decal_moss_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_ground_se4rwei_00/MS_se4rwei_00_NRRH.tex",
+      "color": [
+        0.34117648005485535,
+        0.5058823823928833,
+        0.23529411852359772,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st401/st401_a01/decal/decal_moss_01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Detail/001/Textures/Capcom/Surface/CC_moss_01_L/CC_moss_01_L_ALBD.tex",
+      "nrrh": "Art/Library/Detail/001/Textures/Capcom/Surface/CC_moss_01_L/CC_moss_01_L_NRRH.tex",
+      "color": [
+        0.6392157077789307,
+        0.6705882549285889,
+        0.250980406999588,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st401/st401_a01/decal/decal_moss_02.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_forest_vfylbge_00/MS_vfylbge_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/moss_forest_vfylbge_00/MS_vfylbge_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st401/st401_a01/decal/decal_rock_jagged_red.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_natural_vbigfc2lw/MS_vbigfc2lw_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_natural_vbigfc2lw/MS_vbigfc2lw_00_NRRH.tex",
+      "color": [
+        1.0,
+        0.8274509906768799,
+        0.6705882549285889,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st401/st401_a01/decal/decal_rock_jagged_rmsiiop0_00_08_2.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_rmsiiop0_00/MS_rmsiiop0_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_rmsiiop0_00/MS_rmsiiop0_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st401/st401_a01/decal/decal_rock_jagged_rmsiiop0_00_08_2_2.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_debris_seuiec0a_00/MS_seuiec0a_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_debris_seuiec0a_00/MS_seuiec0a_00_NRRH.tex",
+      "color": [
+        0.9254902005195618,
+        0.7882353067398071,
+        0.6901960968971252,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st401/st401_a01/decal/decal_rock_jagged_white.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_ucumbgedy_02/MS_ucumbgedy_02_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/rock_jagged_ucumbgedy_02/MS_ucumbgedy_02_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st401/st401_a01/decal/decal_rock_jagged_yellow.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_ujyiadmfw_00/MS_ujyiadmfw_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/ground_other_ujyiadmfw_00/MS_ujyiadmfw_00_NRRH.tex",
+      "color": [
+        1.0,
+        0.9882352948188782,
+        0.5686274766921997,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st401/st401_a01/decal/decal_sand03_a20_2.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/soil_dirt_pkbhw0_00/MS_pkbhw0_00_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/soil_dirt_pkbhw0_00/MS_pkbhw0_00_NRRH.tex",
+      "color": [
+        0.5568627715110779,
+        0.4313725531101227,
+        0.4313725531101227,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st402/st402_a02/decal/ice_basic.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Ice_Decal_S_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Ice_Decal_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st402/st402_a02/decal/ice_dirt.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Ice_Decal_S2_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Ice_Decal_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st402/st402_a02/decal/shimo_basic.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/shimo_S_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/shimo_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st402/st402_a02/decal/shimo_dirt.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/shimo_S2_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/shimo_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st402/st402_a02/decal/snow_dirt.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Stage/st104/st104_a06/texture/Snow_S2_ALBA.tex",
+      "nrrh": "Art/Stage/st104/st104_a06/texture/Snow_S_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st403/st403_a01/decal/dacal_crystal_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st403/st403_a01/textures/CC_crystal_00_D_ALBA.tex",
+      "nrrh": "Art/Stage/st403/st403_a01/textures/CC_crystal_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        0.6705882549285889
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st403/st403_a01/decal/dacal_fiber_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st403/st403_a01/textures/CC_fiber_00_D_ALBA.tex",
+      "nrrh": "Art/Stage/st403/st403_a01/textures/CC_fiber_00_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        0.6705882549285889
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st403/st403_a01/decal/dacal_fiber_01.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st403/st403_a01/textures/CC_fiber_01_D_ALBA.tex",
+      "nrrh": "Art/Stage/st403/st403_a01/textures/CC_fiber_01_D_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        0.6705882549285889
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st403/st403_a01/decal/dacal_glass_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st403/st403_a01/textures/CC_glass_00_ALBA.tex",
+      "nrrh": "Art/Stage/st403/st403_a01/textures/CC_glass_00_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st403/st403_a01/decal/dacal_wet_00.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Stage/st403/st403_a01/textures/skiubhzc_4K_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        0.9019607901573181
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st502/st502_a01/decal/st502_moss_a.mdf2.45",
+      "material": "Dacal_plane_mesh_lambert1",
+      "neutral": false,
+      "base": "Art/Library/MaterialLibrary/Textures/Megascans/Surface/00_Ground/moss_ground_se4rwei/MS_se4rwei_ALBD.tex",
+      "nrrh": "Art/Library/MaterialLibrary/Textures/Megascans/Surface/00_Ground/moss_ground_se4rwei/MS_se4rwei_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st502/st502_a01/decal/st502_paint_a.mdf2.45",
+      "material": "Dacal_plane_mesh_lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_painting_07_D/CC_painting_07_D_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        1.0,
+        0.13725490868091583,
+        0.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st502/st502_a01/decal/st502_paint_b.mdf2.45",
+      "material": "Dacal_plane_mesh_lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_painting_11_D/CC_painting_11_D_ALBA.tex",
+      "nrrh": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+      "color": [
+        0.7607843279838562,
+        0.0784313753247261,
+        0.0313725508749485,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st502/st502_a01/decal/st502_paint_c.mdf2.45",
+      "material": "Dacal_plane_mesh_lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_painting_03_D/CC_painting_03_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_painting_03_D/CC_painting_03_D_NRRH.tex",
+      "color": [
+        1.0,
+        0.501960813999176,
+        0.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st502/st502_a01/decal/st502_sand_a.mdf2.45",
+      "material": "Dacal_plane_mesh_lambert1",
+      "neutral": false,
+      "base": "Art/Library/MaterialLibrary/Textures/Megascans/Surface/00_Ground/sand_sand_pkbbs0/MS_pkbbs0_ALBD.tex",
+      "nrrh": "Art/Library/MaterialLibrary/Textures/Megascans/Surface/00_Ground/sand_sand_pkbbs0/MS_pkbbs0_NRRH.tex",
+      "color": [
+        0.6039215922355652,
+        0.5254902243614197,
+        0.47843137383461,
+        0.7490196228027344
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st502/st502_a01/decal/st502_water_a.mdf2.45",
+      "material": "Dacal_plane_mesh_lambert1",
+      "neutral": false,
+      "base": "Art/Library/Light/LightPostLibrary/LP_Assets/Texture/Check/LP_NullWhite.tex",
+      "nrrh": "Art/Stage/Common/Decal/Dacal_RoughnessWhite_NRRH.tex",
+      "color": [
+        0.6352941393852234,
+        0.6352941393852234,
+        0.6352941393852234,
+        0.7490196228027344
+      ],
+      "multiply": [
+        1.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st551/st551_a01/decal/cc_flower_a.mdf2.45",
+      "material": "Dacal_plane_mesh_lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_flower_00_D/CC_flower_00_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_flower_00_D/CC_flower_00_D_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st551/st551_a01/decal/cc_flower_b.mdf2.45",
+      "material": "Dacal_plane_mesh_lambert1",
+      "neutral": false,
+      "base": "Art/Library/Decal/001/Capcom/CC_flower_01_D/CC_flower_01_D_ALBA.tex",
+      "nrrh": "Art/Library/Decal/001/Capcom/CC_flower_01_D/CC_flower_01_D_NRRO.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st602/st602_a00/decal/dacal_sunanose.mdf2.45",
+      "material": "lambert1",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_coarse_sfilcmh_01/MS_sfilcmh_01_ALB.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/sand_coarse_sfilcmh_01/MS_sfilcmh_01_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/st604/st604_a00/decal/op_ground.mdf2.45",
+      "material": "lambert1_Mat__P_Env_BaseSimple",
+      "neutral": false,
+      "base": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_natural_ukikbe2lw_02/MS_ukikbe2lw_02_ALBD.tex",
+      "nrrh": "Art/Library/Ground/001/Textures/Megascans/Surface/gravel_natural_ukikbe2lw_02/MS_ukikbe2lw_02_NRRH.tex",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "multiply": [
+        0.0
+      ]
+    }
+  ],
+  "tests": {
+    "decal-red": [
+      [
+        "RE2UE.MultiGame.SurfaceProfiles",
+        "Fail",
+        [
+          "Expected 'Actual source scalar: UseNormalMap' to be 1.000000, but it was 0.000000 and outside tolerance 0.000100.",
+          "Expected 'Actual source scalar: NormalPacking' to be 1.000000, but it was 0.000000 and outside tolerance 0.000100.",
+          "Expected 'Mapped scalar exists: UseSourceOctNormal' to be not null.",
+          "Expected 'Actual source scalar: UsePackedRoughness' to be 1.000000, but it was 0.000000 and outside tolerance 0.000100."
+        ]
+      ]
+    ],
+    "decal-neutral-red": [
+      [
+        "RE2UE.MultiGame.SurfaceProfiles",
+        "Fail",
+        [
+          "Expected 'Source evidence selects family: F:/Reverse/REEngine/MHW/natives/stm/art/stage/common/decal/dacal_roughnesswhite.mdf2.45 / lambert1' to be \"M_DD2SurfaceV3_DecalNormalRoughness\", but it was \"M_DD2SurfaceV3_Decal\"."
+        ]
+      ]
+    ],
+    "decal-neutral-green": [
+      [
+        "RE2UE.MultiGame.SurfaceProfiles",
+        "Success",
+        []
+      ],
+      [
+        "RE2UE.Operations.ObservedShaderProfiles",
+        "Success",
+        []
+      ],
+      [
+        "RE2UE.Operations.PragmataEnvironmentNormals",
+        "Success",
+        []
+      ]
+    ],
+    "decal-218-green": [
+      [
+        "RE2UE.MultiGame.SurfaceProfiles",
+        "Success",
+        []
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "task": {
+        "id": "5904654F4EAEAE4BE5B39B9CBB1B6639",
+        "state": "<RETaskState.COMPLETED: 2>",
+        "message": "Imported 1 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 0",
+        "items": [
+          {
+            "key": "MHWILDS_PakVerifiedNulls|MHWILDS|art/stage/common/decal/dacal_roughnesswhite.mdf2||",
+            "outcome": "<REItemOutcome.IMPORTED: 2>",
+            "main_asset": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/MI_lambert1",
+            "assets": [
+              "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/T_lp_nullwhite",
+              "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/T_Linear_dacal_roughnesswhite_nrrh",
+              "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/MI_lambert1",
+              "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/MaterialRoutes/MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169"
+            ],
+            "issues": [
+              {
+                "code": "ApproximateMaterial",
+                "path": "F:/Reverse/REEngine/MHW/natives/stm/art/stage/common/decal/dacal_roughnesswhite.mdf2.45",
+                "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+              }
+            ]
+          }
+        ]
+      },
+      "material": {
+        "pid": 63500,
+        "sample": {
+          "material": "lambert1",
+          "batch": "decal",
+          "sample": 0,
+          "parent": "M_DD2SurfaceV3_DecalNormalRoughness",
+          "requiredTextures": [
+            "BaseMap",
+            "PackedMap"
+          ],
+          "scalars": {
+            "UseSourceOctNormal": 1,
+            "UsePackedRoughness": 1,
+            "NormalPacking": 1,
+            "UseNormalMap": 1
+          }
+        },
+        "slot": {
+          "slot": "lambert1",
+          "batch": "decal",
+          "sample": 0,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/MI_lambert1.MI_lambert1",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/MaterialRoutes/MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169.MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_DecalNormalRoughness.M_DD2SurfaceV3_DecalNormalRoughness",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/T_lp_nullwhite.T_lp_nullwhite",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/art/library/light/lightpostlibrary/lp_assets/texture/check/lp_nullwhite.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/T_Linear_dacal_roughnesswhite_nrrh.T_Linear_dacal_roughnesswhite_nrrh",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/art/stage/common/decal/dacal_roughnesswhite_nrrh.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseSourceOctNormal": true,
+            "UsePackedRoughness": true,
+            "NormalPacking": true,
+            "UseNormalMap": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      },
+      "shader": {
+        "instances": 1,
+        "routes": 1,
+        "results": [
+          {
+            "mr": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/MaterialRoutes/MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169.MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169",
+            "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/MaterialRoutes/MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169.MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169",
+            "shaderPlatform": 49,
+            "qualityLevel": 4,
+            "shaders": 97,
+            "pipelines": 0,
+            "shaderMapComplete": true,
+            "renderable": true,
+            "isCompilationFinished": true
+          }
+        ]
+      },
+      "render": {
+        "pid": 60740,
+        "source": 63500,
+        "images": [
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-neutral-render\\old.png",
+            "sha256": "8aef020c1f201096fc005ceca7c2bea04a1bc11ff7cd2611b8cf15a9ca5077a6",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_FINAL_COLOR_LDR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-neutral-render\\old-base.png",
+            "sha256": "53c3e80064d9b98ab741c50aaf7354b3f418a8751244a50c78187c5ecc47fd73",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_BASE_COLOR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-neutral-render\\off.png",
+            "sha256": "b8c89cdf01e2e01919f32a74e866a576e939d5b62f3d96741b2ec9ab5119ab25",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_FINAL_COLOR_LDR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-neutral-render\\off-base.png",
+            "sha256": "87d7bf79ec5f2f2984e7b90c8d98eadd65e3c3c28eeb2509870ab36adbb7a2ba",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_BASE_COLOR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-neutral-render\\mapped.png",
+            "sha256": "43c01b4652409d32e4ec714bfab8d098b738abec45b964157d4190d51f15d10e",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_FINAL_COLOR_LDR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-neutral-render\\mapped-base.png",
+            "sha256": "47409fece19cf769c34491dd8ebd384e8095c7f4dbd4bbc5e018771c749979a2",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_BASE_COLOR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-neutral-render\\off2.png",
+            "sha256": "a6e4112465d74cac4c5803d177128808614dbc2427750e490a2544ae6902d003",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_FINAL_COLOR_LDR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-neutral-render\\off2-base.png",
+            "sha256": "47409fece19cf769c34491dd8ebd384e8095c7f4dbd4bbc5e018771c749979a2",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_BASE_COLOR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          }
+        ],
+        "slot": {
+          "slot": "lambert1",
+          "batch": "decal",
+          "sample": 0,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/MI_lambert1.MI_lambert1",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/MaterialRoutes/MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169.MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_DecalNormalRoughness.M_DD2SurfaceV3_DecalNormalRoughness",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/T_lp_nullwhite.T_lp_nullwhite",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/art/library/light/lightpostlibrary/lp_assets/texture/check/lp_nullwhite.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalNeutral/T_Linear_dacal_roughnesswhite_nrrh.T_Linear_dacal_roughnesswhite_nrrh",
+              "sourceFiles": [
+                "F:/Reverse/REEngine/MHW/natives/stm/art/stage/common/decal/dacal_roughnesswhite_nrrh.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseSourceOctNormal": true,
+            "UsePackedRoughness": true,
+            "NormalPacking": true,
+            "UseNormalMap": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      },
+      "pixels": {
+        "lit": {
+          "old": {
+            "maxChannelDelta": 108,
+            "pixelsOver2": 260268,
+            "center": [
+              137,
+              137,
+              137
+            ]
+          },
+          "mapped": {
+            "maxChannelDelta": 5,
+            "pixelsOver2": 189712,
+            "center": [
+              41,
+              41,
+              41
+            ]
+          },
+          "off2": {
+            "maxChannelDelta": 0,
+            "pixelsOver2": 0,
+            "center": [
+              38,
+              38,
+              38
+            ]
+          }
+        },
+        "-base": {
+          "old": {
+            "maxChannelDelta": 191,
+            "pixelsOver2": 189712,
+            "center": [
+              255,
+              255,
+              255
+            ]
+          },
+          "mapped": {
+            "maxChannelDelta": 0,
+            "pixelsOver2": 0,
+            "center": [
+              64,
+              64,
+              64
+            ]
+          },
+          "off2": {
+            "maxChannelDelta": 0,
+            "pixelsOver2": 0,
+            "center": [
+              64,
+              64,
+              64
+            ]
+          }
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "C45D78A140A3BE308335CD96BAC80A5C",
+        "state": "<RETaskState.COMPLETED: 2>",
+        "message": "Imported 1 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 0",
+        "items": [
+          {
+            "key": "MHWILDS_PakVerifiedNulls|MHWILDS|art/stage/common/decal/dacal_roughnesswhite.mdf2||",
+            "outcome": "<REItemOutcome.IMPORTED: 2>",
+            "main_asset": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/MI_lambert1",
+            "assets": [
+              "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/T_lp_nullwhite",
+              "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/T_Linear_dacal_roughnesswhite_nrrh",
+              "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/MI_lambert1",
+              "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/MaterialRoutes/MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169"
+            ],
+            "issues": [
+              {
+                "code": "ApproximateMaterial",
+                "path": "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/decal-current-pak/natives/stm/art/stage/common/decal/dacal_roughnesswhite.mdf2.45",
+                "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+              }
+            ]
+          }
+        ]
+      },
+      "material": {
+        "pid": 68536,
+        "sample": {
+          "material": "lambert1",
+          "batch": "decal",
+          "sample": 0,
+          "parent": "M_DD2SurfaceV3_DecalNormalRoughness",
+          "requiredTextures": [
+            "BaseMap",
+            "PackedMap"
+          ],
+          "scalars": {
+            "UseSourceOctNormal": 1,
+            "UsePackedRoughness": 1,
+            "NormalPacking": 1,
+            "UseNormalMap": 1
+          }
+        },
+        "slot": {
+          "slot": "lambert1",
+          "batch": "decal",
+          "sample": 0,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/MI_lambert1.MI_lambert1",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/MaterialRoutes/MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169.MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_DecalNormalRoughness.M_DD2SurfaceV3_DecalNormalRoughness",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/T_lp_nullwhite.T_lp_nullwhite",
+              "sourceFiles": [
+                "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/decal-current-pak/natives/stm/art/library/light/lightpostlibrary/lp_assets/texture/check/lp_nullwhite.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/T_Linear_dacal_roughnesswhite_nrrh.T_Linear_dacal_roughnesswhite_nrrh",
+              "sourceFiles": [
+                "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/decal-current-pak/natives/stm/art/stage/common/decal/dacal_roughnesswhite_nrrh.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseSourceOctNormal": true,
+            "UsePackedRoughness": true,
+            "NormalPacking": true,
+            "UseNormalMap": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      },
+      "shader": {
+        "instances": 1,
+        "routes": 1,
+        "results": [
+          {
+            "mr": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/MaterialRoutes/MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169.MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169",
+            "resourceOwner": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/MaterialRoutes/MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169.MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169",
+            "shaderPlatform": 49,
+            "qualityLevel": 4,
+            "shaders": 97,
+            "pipelines": 0,
+            "shaderMapComplete": true,
+            "renderable": true,
+            "isCompilationFinished": true
+          }
+        ]
+      },
+      "render": {
+        "pid": 59996,
+        "source": 68536,
+        "images": [
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-currentpak-render\\old.png",
+            "sha256": "8aef020c1f201096fc005ceca7c2bea04a1bc11ff7cd2611b8cf15a9ca5077a6",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_FINAL_COLOR_LDR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-currentpak-render\\old-base.png",
+            "sha256": "50e3fc4eac18b3b55355b33dfcbec5cbaac0fbb9b3380507e776d43c9dcab44f",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_BASE_COLOR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-currentpak-render\\off.png",
+            "sha256": "b8c89cdf01e2e01919f32a74e866a576e939d5b62f3d96741b2ec9ab5119ab25",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_FINAL_COLOR_LDR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-currentpak-render\\off-base.png",
+            "sha256": "8bb0d6b7919f72fdddbf25571e6c24af9c33d44fda294789207776ed1ff71653",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_BASE_COLOR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-currentpak-render\\mapped.png",
+            "sha256": "69af07019eb7c3f866e73ad6005c97595060fe061977d35fb2946d77d06b4aab",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_FINAL_COLOR_LDR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-currentpak-render\\mapped-base.png",
+            "sha256": "36f51f812111125d8ebb6381323137aa347ec9502e83d5abc075abe33e6e48a3",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_BASE_COLOR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-currentpak-render\\off2.png",
+            "sha256": "61437db52e10f4387d96332de34a48ac50d7b6ef1f2c542d1e3c8c0566b8a7b7",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_FINAL_COLOR_LDR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          },
+          {
+            "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\decal-currentpak-render\\off2-base.png",
+            "sha256": "36f51f812111125d8ebb6381323137aa347ec9502e83d5abc075abe33e6e48a3",
+            "cameraLocation": [
+              -220.0,
+              -480.0,
+              300.0
+            ],
+            "cameraRotation": {
+              "pitch": -43.95691273888073,
+              "yaw": -44.99999999999997,
+              "roll": -2.419599246469939e-07
+            },
+            "captureSource": "SCS_BASE_COLOR",
+            "fixedExposureEV100": 0,
+            "sunIntensity": 3,
+            "scope": "Real Lit capture; file existence alone is not visual acceptance."
+          }
+        ],
+        "slot": {
+          "slot": "lambert1",
+          "batch": "decal",
+          "sample": 0,
+          "mi": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/MI_lambert1.MI_lambert1",
+          "mr": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/MaterialRoutes/MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169.MR_DD2SurfaceV3_DecalNormalRoughness_Translucent_OneSided_12562d226d35c6ec54dd560928718169",
+          "parent": "/RE2UE/Materials/M_DD2SurfaceV3_DecalNormalRoughness.M_DD2SurfaceV3_DecalNormalRoughness",
+          "textures": [
+            {
+              "name": "BaseMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/T_lp_nullwhite.T_lp_nullwhite",
+              "sourceFiles": [
+                "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/decal-current-pak/natives/stm/art/library/light/lightpostlibrary/lp_assets/texture/check/lp_nullwhite.tex.241106027"
+              ]
+            },
+            {
+              "name": "PackedMap",
+              "texture": "/Game/RE2UE/ThreeGameAcceptance/VolumeDecalCurrentPAK/T_Linear_dacal_roughnesswhite_nrrh.T_Linear_dacal_roughnesswhite_nrrh",
+              "sourceFiles": [
+                "C:/Users/14382/Documents/Codex/2026-11-17/re2ue-re-steam-worktree/work/decal-current-pak/natives/stm/art/stage/common/decal/dacal_roughnesswhite_nrrh.tex.241106027"
+              ]
+            }
+          ],
+          "expectedScalars": {
+            "UseSourceOctNormal": true,
+            "UsePackedRoughness": true,
+            "NormalPacking": true,
+            "UseNormalMap": true
+          },
+          "scalars": {
+            "RoughnessScale": 1.0,
+            "Roughness": 1.0,
+            "Metallic": 0.0,
+            "Opacity": 1.0,
+            "SubsurfaceStrength": 0.0,
+            "EmissiveStrength": 0.0
+          }
+        }
+      },
+      "pixels": {
+        "lit": {
+          "old": {
+            "maxChannelDelta": 108,
+            "pixelsOver2": 260268,
+            "center": [
+              137,
+              137,
+              137
+            ]
+          },
+          "mapped": {
+            "maxChannelDelta": 5,
+            "pixelsOver2": 189712,
+            "center": [
+              41,
+              41,
+              41
+            ]
+          },
+          "off2": {
+            "maxChannelDelta": 0,
+            "pixelsOver2": 0,
+            "center": [
+              38,
+              38,
+              38
+            ]
+          }
+        },
+        "-base": {
+          "old": {
+            "maxChannelDelta": 191,
+            "pixelsOver2": 189712,
+            "center": [
+              255,
+              255,
+              255
+            ]
+          },
+          "mapped": {
+            "maxChannelDelta": 0,
+            "pixelsOver2": 0,
+            "center": [
+              64,
+              64,
+              64
+            ]
+          },
+          "off2": {
+            "maxChannelDelta": 0,
+            "pixelsOver2": 0,
+            "center": [
+              64,
+              64,
+              64
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "graph": {
+    "Opacity": {
+      "node": "MaterialExpressionMultiply_3",
+      "output": ""
+    },
+    "Normal": {
+      "node": "MaterialExpressionNormalize_0",
+      "output": ""
+    },
+    "Roughness": {
+      "node": "MaterialExpressionSaturate_0",
+      "output": ""
+    }
+  }
+}

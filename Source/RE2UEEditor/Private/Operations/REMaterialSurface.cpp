@@ -63,6 +63,13 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	    TEXT("tiling_NRRA_tex"),
 	    TEXT("NormalMap"),
 	    TEXT("Stitch_NAM")});
+	const bool bVolumeDecalNRRH = D.Master.Equals(TEXT("MaterialShader/Variation/VolumeDecal_Base.mmtr"), ESearchCase::IgnoreCase) && D.Textures.Contains(TEXT("NormalRoughnessHeightMap"));
+	if (bVolumeDecalNRRH)
+	{
+		// VolumeDecalCustomMaterialPS samples G/A for the octahedral normal and R for roughness.
+		M.NormalSlot = TEXT("NormalRoughnessHeightMap");
+		M.Scalars.Add(TEXT("UseSourceOctNormal"), 1);
+	}
 	M.MaskSlot = FirstSlot({TEXT("AlphaTranslucentOcclusionCavityMap"),
 	    TEXT("AlphaTranslucentOcclusionSSSMap"),
 	    TEXT("ATOCorASOC"),
@@ -96,7 +103,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	}
 	M.Vectors.Add(TEXT("BaseColor"), Color);
 	const bool bPackedTranslucency = M.NormalSlot.Contains(TEXT("Translucen")) || M.NormalSlot == TEXT("NormalRoughnessTranlucentMap");
-	const bool bAG = M.NormalSlot.Contains(TEXT("Alpha")) || M.NormalSlot.Contains(TEXT("Cavity")) || M.NormalSlot.Contains(TEXT("Occlusion")) || bPackedTranslucency ||
+	const bool bAG = bVolumeDecalNRRH || M.NormalSlot.Contains(TEXT("Alpha")) || M.NormalSlot.Contains(TEXT("Cavity")) || M.NormalSlot.Contains(TEXT("Occlusion")) || bPackedTranslucency ||
 	                 M.NormalSlot.Contains(TEXT("Mask")) || M.NormalSlot.Contains(TEXT("NRRA"));
 	M.Scalars.Add(TEXT("NormalPacking"), bAG ? 1.f : 0.f);
 	M.Scalars.Add(TEXT("NormalRG"), M.NormalSlot == TEXT("Stitch_NAM") ? 1.f : 0.f);
@@ -205,7 +212,12 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	else if (Family(TEXT("Env_Decal")) || Family(TEXT("Env_VolumeDecal")) || Family(TEXT("Character_Decal")) ||
 	    Family(TEXT("V_Env_Decal")) || Family(TEXT("V_Env_VolumeDecal")) || Family(TEXT("VolumeDecal_Base")) || Family(TEXT("Decal_BaseAlpha")))
 	{
-		M.Parent = TEXT("M_DD2SurfaceV3_Decal");
+		// Multiplying receiver RGB by the stock white input and white tint is an identity.
+		const bool bPreserveReceiverColor = bVolumeDecalNRRH && Scalar(TEXT("Use_Multiply_BaseColor"), 0) != 0 &&
+		    Vector(TEXT("ColorParam"), FLinearColor::Transparent) == FLinearColor::White &&
+		    D.Textures.FindRef(TEXT("BaseAlphaMap")).Equals(
+		        TEXT("Art/Library/Light/LightPostLibrary/LP_Assets/Texture/Check/LP_NullWhite.tex"), ESearchCase::IgnoreCase);
+		M.Parent = bPreserveReceiverColor ? TEXT("M_DD2SurfaceV3_DecalNormalRoughness") : TEXT("M_DD2SurfaceV3_Decal");
 		M.bTranslucent = true;
 		M.bMasked = false;
 	}

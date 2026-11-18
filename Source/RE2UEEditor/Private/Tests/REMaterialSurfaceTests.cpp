@@ -385,6 +385,23 @@ bool FREObservedShaderProfilesTest::RunTest(const FString&)
 	TestEqual(TEXT("Observed MHW NRRO AO uses its independent UV1 selector"), WildsSurface.Scalars.FindChecked(TEXT("UseAOUV1")), 1.f);
 	RE2UE::DescribeSurface(WildsSurface, 1);
 	TestEqual(TEXT("Actual one-UV mesh still constrains its material selection"), WildsSurface.Scalars.FindChecked(TEXT("UseAOUV1")), 0.f);
+
+	FREPreparedMaterial VolumeDecal;
+	VolumeDecal.Data.Master = TEXT("MaterialShader/Variation/VolumeDecal_Base.mmtr");
+	VolumeDecal.Data.Textures.Add(TEXT("NormalRoughnessHeightMap"), TEXT("decal_nrrh.tex"));
+	RE2UE::DescribeSurface(VolumeDecal, 1);
+	TestEqual(TEXT("Wilds volume decal binds its packed source"), VolumeDecal.NormalSlot, FString(TEXT("NormalRoughnessHeightMap")));
+	TestEqual(TEXT("Volume decal uses the G/A octahedral normal"), VolumeDecal.Scalars.FindRef(TEXT("UseSourceOctNormal")), 1.f);
+	TestEqual(TEXT("Volume decal takes roughness from R"), VolumeDecal.Scalars.FindRef(TEXT("NormalPacking")), 1.f);
+	TestEqual(TEXT("Volume decal enables packed roughness"), VolumeDecal.Scalars.FindRef(TEXT("UsePackedRoughness")), 1.f);
+	VolumeDecal.Data.Textures.Add(TEXT("BaseAlphaMap"), TEXT("Art/Library/Light/LightPostLibrary/LP_Assets/Texture/Check/LP_NullWhite.tex"));
+	VolumeDecal.Data.Parameters.Add(TEXT("Use_Multiply_BaseColor"), {1});
+	VolumeDecal.Data.Parameters.Add(TEXT("ColorParam"), {1, 1, 1, 1});
+	RE2UE::DescribeSurface(VolumeDecal, 1);
+	TestEqual(TEXT("Neutral multiplication preserves receiver color"), VolumeDecal.Parent, FString(TEXT("M_DD2SurfaceV3_DecalNormalRoughness")));
+	VolumeDecal.Data.Parameters[TEXT("ColorParam")][0] = .5f;
+	RE2UE::DescribeSurface(VolumeDecal, 1);
+	TestEqual(TEXT("Tinted decal keeps its color output"), VolumeDecal.Parent, FString(TEXT("M_DD2SurfaceV3_Decal")));
 	return true;
 }
 
@@ -418,7 +435,7 @@ bool FREPragmataEnvironmentNormalsTest::RunTest(const FString&)
 			TestEqual(TEXT("Normal correction retains the independent LYMO UV1 selection"), Material.Scalars.FindRef(TEXT("UseLayerMaskUV1")), 1.f);
 		}
 	}
-	for (const FString& Master : {FString(TEXT("Env_Default.mmtr")), Prefix + TEXT("Env_1Layer_Common_Dirt.mmtr"), Prefix + TEXT("Env_Default_Variant.mmtr")})
+	for (const FString& Master : {FString(TEXT("Env_Default.mmtr")), Prefix + TEXT("Env_1Layer_Common_Dirt_Variant.mmtr"), Prefix + TEXT("Env_Default_Variant.mmtr")})
 	{
 		FREPreparedMaterial Unknown;
 		Unknown.Data.Master = Master;
@@ -426,6 +443,11 @@ bool FREPragmataEnvironmentNormalsTest::RunTest(const FString&)
 		RE2UE::DescribeSurface(Unknown, 2);
 		TestEqual(TEXT("Similar names and unobserved families retain their existing decoder"), Unknown.Scalars.FindRef(TEXT("UseSourceOctNormal")), 0.f);
 	}
+	FREPreparedMaterial CommonDirt;
+	CommonDirt.Data.Master = Prefix + TEXT("Env_1Layer_Common_Dirt.mmtr");
+	CommonDirt.Data.Textures.Add(TEXT("NormalRoughnessCavityMap"), TEXT("surface_NRRC.tex"));
+	RE2UE::DescribeSurface(CommonDirt, 2);
+	TestEqual(TEXT("Confirmed common dirt master uses the source normal decoder"), CommonDirt.Scalars.FindRef(TEXT("UseSourceOctNormal")), 1.f);
 	FREPreparedMaterial OtherPacking;
 	OtherPacking.Data.Master = Prefix + TEXT("Env_Default.mmtr");
 	OtherPacking.Data.Textures.Add(TEXT("NormalRoughnessOcclusionMap"), TEXT("different.tex"));
