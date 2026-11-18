@@ -1,0 +1,341 @@
+{
+  "resolution": [
+    1024,
+    768
+  ],
+  "pid_native": 9204,
+  "pid_two_transient_lights": 51732,
+  "output_directory": "F:\\Reverse\\scene-review-20261118",
+  "views": [
+    {
+      "pid": 9204,
+      "map": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/small/L_drawmesh",
+      "mesh_components": 1,
+      "min": [
+        -11197.40625,
+        -216688.625,
+        -1643.8992919921875
+      ],
+      "max": [
+        187438.140625,
+        83311.3671875,
+        3634.9697265625
+      ],
+      "radius": 179919.38629073955,
+      "eye": [
+        -235734.52813583118,
+        -273595.92314060044,
+        234890.73739524657
+      ],
+      "unique_bound_meshes": 1,
+      "mesh_instances_with_asset": 1,
+      "images": {
+        "MHWILDS-small-whole-base.png": {
+          "sha256": "7bed0a16695e822f6032cb7656fa481aa974b244964ac1055d95d310113719c2",
+          "pixels_gt4": 88999,
+          "max_channel": 60
+        },
+        "MHWILDS-small-whole-lit.png": {
+          "sha256": "fd3d853e89c6ca21c12a93518649d644c84fb89a5d02edbb26cf59d8090024fc",
+          "pixels_gt4": 0,
+          "max_channel": 1
+        },
+        "MHWILDS-small-whole-fill.png": {
+          "sha256": "3f0510dac6ccc2a1c141f387ee64dbccdbed83a0f93a99a085eb4e39ff170502",
+          "pixels_gt4": 86436,
+          "max_channel": 118
+        },
+        "MHWILDS-small-detail-base.png": {
+          "sha256": "73320132747334d89da3fa09f92781f20aa806aaef3eb414f388c99bc68270ca",
+          "pixels_gt4": 0,
+          "max_channel": 0
+        },
+        "MHWILDS-small-detail-lit.png": {
+          "sha256": "c22a03fc015aa5b601700c2de954117b103779ca1ca215799e4e99568432318c",
+          "pixels_gt4": 0,
+          "max_channel": 1
+        },
+        "MHWILDS-small-detail-fill.png": {
+          "sha256": "960719d11cfd30244feead4991d966b466c9ab7ed621e411a1cfb7c6cf117721",
+          "pixels_gt4": 0,
+          "max_channel": 1
+        }
+      }
+    },
+    {
+      "pid": 9204,
+      "map": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Scenes/complex/L_drawgrid_00_64_p00_n01_p00",
+      "mesh_components": 1256,
+      "min": [
+        -14728.944261843717,
+        -13128.263376330282,
+        -8974.948509243794
+      ],
+      "max": [
+        27418.987835204156,
+        17665.933216962716,
+        2819.47369866786
+      ],
+      "radius": 26757.42475978497,
+      "eye": [
+        -41818.34278093273,
+        -28502.2035534365,
+        31706.914782432497
+      ],
+      "unique_bound_meshes": 107,
+      "mesh_instances_with_asset": 1256,
+      "images": {
+        "MHWILDS-complex-whole-base.png": {
+          "sha256": "506e368b455ec928cb62f6dd50c91c01a6720f46900601b91cc3c3bd175d394e",
+          "pixels_gt4": 46246,
+          "max_channel": 255
+        },
+        "MHWILDS-complex-whole-lit.png": {
+          "sha256": "d64f03671095a21523ab7d5a1515fbe12ee759e4e31caf6b08542d36fc884312",
+          "pixels_gt4": 138,
+          "max_channel": 143
+        },
+        "MHWILDS-complex-whole-fill.png": {
+          "sha256": "3b2e9ccecf522de3df21894ca273a401cffae0923762f9be8eeeea5f808f7f41",
+          "pixels_gt4": 32034,
+          "max_channel": 203
+        },
+        "MHWILDS-complex-detail-base.png": {
+          "sha256": "db5a460f9b9f1cfde3dc0d598f39323930bb62891b05bc73bd3cdacda0bede00",
+          "pixels_gt4": 658982,
+          "max_channel": 255
+        },
+        "MHWILDS-complex-detail-lit.png": {
+          "sha256": "7fcc9754e4cfe3a0d38d9ccaf4780b4be587045ef423a132023be24d57fb3197",
+          "pixels_gt4": 27887,
+          "max_channel": 255
+        },
+        "MHWILDS-complex-detail-fill.png": {
+          "sha256": "134c81654606b46eaac2046bdf701948e19b1d3fe3ea23c52959edf3ece15829",
+          "pixels_gt4": 345226,
+          "max_channel": 255
+        }
+      }
+    },
+    {
+      "pid": 9204,
+      "map": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/small/L_sub_00",
+      "mesh_components": 1,
+      "min": [
+        -20270.092835849893,
+        -13611.485696786405,
+        11146.56829071045
+      ],
+      "max": [
+        -20223.90824814284,
+        -13547.495864962608,
+        11217.783674955368
+      ],
+      "radius": 53.14919019058445,
+      "eye": [
+        -20342.66908433942,
+        -13640.612349593679,
+        11251.269930080669
+      ],
+      "unique_bound_meshes": 1,
+      "mesh_instances_with_asset": 1,
+      "images": {
+        "ONIMUSHA-small-whole-base.png": {
+          "sha256": "5effb0f08feb16a3406847ace42b6a8fe96fac7832bd01f1b0947dbde8655738",
+          "pixels_gt4": 37926,
+          "max_channel": 99
+        },
+        "ONIMUSHA-small-whole-lit.png": {
+          "sha256": "8b40f6dc73bfb2eb6b23ecef02f10d24125b8b8820d9745d548cda45993f340b",
+          "pixels_gt4": 24743,
+          "max_channel": 255
+        },
+        "ONIMUSHA-small-whole-fill.png": {
+          "sha256": "51531dc27c02957407a24efc4ab125349abced909d77c8907644b50c43b0e76f",
+          "pixels_gt4": 34247,
+          "max_channel": 255
+        },
+        "ONIMUSHA-small-detail-base.png": {
+          "sha256": "417bcc5b2671675ed8ad2f567190d42b9ac55e9bc2c462eae83e0ec15ee2aa2a",
+          "pixels_gt4": 66616,
+          "max_channel": 111
+        },
+        "ONIMUSHA-small-detail-lit.png": {
+          "sha256": "e6c5b0c42b87d7c6b7401d6b5f1493c2d73cdce649d0ae29847570584c114992",
+          "pixels_gt4": 41631,
+          "max_channel": 255
+        },
+        "ONIMUSHA-small-detail-fill.png": {
+          "sha256": "d0088c5f55398b0ffcaa44f1bc4a8c606245c945f37d5dc08340932d7c6dbda1",
+          "pixels_gt4": 57612,
+          "max_channel": 255
+        }
+      }
+    },
+    {
+      "pid": 9204,
+      "map": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Scenes/complex/L_sm",
+      "mesh_components": 1692,
+      "min": [
+        -990523.4929695129,
+        -837402.9814810085,
+        -863256.01953125
+      ],
+      "max": [
+        990723.5898599625,
+        566859.1494878322,
+        1776285.734375
+      ],
+      "radius": 1793353.8974717134,
+      "eye": [
+        -3227936.9670038596,
+        -2197628.898089058,
+        2787874.9241351024
+      ],
+      "unique_bound_meshes": 39,
+      "mesh_instances_with_asset": 1899,
+      "images": {
+        "ONIMUSHA-complex-whole-base.png": {
+          "sha256": "940ce4841ba749ddf5d9faab895c8d2ae4a751cbbf68f6b021a6f4521ad34c30",
+          "pixels_gt4": 112612,
+          "max_channel": 200
+        },
+        "ONIMUSHA-complex-whole-lit.png": {
+          "sha256": "b21866e640ab66393ecbda8009f3212e730216b024a7c0e24a85e40f7d94d528",
+          "pixels_gt4": 0,
+          "max_channel": 1
+        },
+        "ONIMUSHA-complex-whole-fill.png": {
+          "sha256": "daf0a80211fdb663ecd9500634af0bab1e7775aab9ff574d4d1da71bf2ff7948",
+          "pixels_gt4": 111813,
+          "max_channel": 171
+        },
+        "ONIMUSHA-complex-detail-base.png": {
+          "sha256": "805b872e72d0b7caa78e053edb0ed244feeb27c605ab2db03d378b3cb6489cc6",
+          "pixels_gt4": 743937,
+          "max_channel": 202
+        },
+        "ONIMUSHA-complex-detail-lit.png": {
+          "sha256": "80a9532eeba9a58a0a98988f7e158caecadff219bffff698bf76780c01b7f0fd",
+          "pixels_gt4": 2696,
+          "max_channel": 255
+        },
+        "ONIMUSHA-complex-detail-fill.png": {
+          "sha256": "c15e5b2c5062d4a7b14fc0c8e287888da672c9a534c4b8239888652466929302",
+          "pixels_gt4": 28457,
+          "max_channel": 255
+        }
+      }
+    },
+    {
+      "pid": 9204,
+      "map": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Scenes/small/L_st40_300_light_probes",
+      "mesh_components": 1,
+      "min": [
+        -15303.02814395015,
+        -45144.94095848291,
+        13959.063848150981
+      ],
+      "max": [
+        -15050.1823052686,
+        -31730.260457532713,
+        20154.714838372456
+      ],
+      "radius": 7389.243451689496,
+      "eye": [
+        -28477.243437650468,
+        -46935.23067745073,
+        26662.905830458065
+      ],
+      "unique_bound_meshes": 1,
+      "mesh_instances_with_asset": 1,
+      "images": {
+        "PRAGMATA-small-whole-base.png": {
+          "sha256": "b6911c31fa292f34d02db7856ed9b06ed0035830e446b570bbbfde8408edf8f8",
+          "pixels_gt4": 116921,
+          "max_channel": 47
+        },
+        "PRAGMATA-small-whole-lit.png": {
+          "sha256": "4bb54233844e0cb872a29ab904dea620ba5741b787297805fcd6fba300057928",
+          "pixels_gt4": 0,
+          "max_channel": 1
+        },
+        "PRAGMATA-small-whole-fill.png": {
+          "sha256": "9301b8823b43d81ac4cf4a40cee2e430bf906d90f8ad217d372b7f31a36d9321",
+          "pixels_gt4": 117577,
+          "max_channel": 178
+        },
+        "PRAGMATA-small-detail-base.png": {
+          "sha256": "bedaebed1872bf4b1ff3c00af2640a94097f5ca0dbd7cf639b6d8a52d77808af",
+          "pixels_gt4": 786432,
+          "max_channel": 47
+        },
+        "PRAGMATA-small-detail-lit.png": {
+          "sha256": "b745af89dabfe052103d3e1f22cb69231f8995d708dcb85f2cac35912bc9b6dd",
+          "pixels_gt4": 0,
+          "max_channel": 1
+        },
+        "PRAGMATA-small-detail-fill.png": {
+          "sha256": "6d23d780dbdfd8a28b472c06a86438aab455225ff5c9080203309d654855cf6c",
+          "pixels_gt4": 786154,
+          "max_channel": 26
+        }
+      }
+    },
+    {
+      "pid": 9204,
+      "map": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Scenes/complex/L_st12_900_static_edit",
+      "mesh_components": 4474,
+      "min": [
+        -3945989.75,
+        -2786813.8627929688,
+        -904544.0402832031
+      ],
+      "max": [
+        4050277.3712158203,
+        5041152.394042969,
+        571072.2109375
+      ],
+      "radius": 5643464.957649374,
+      "eye": [
+        -10106093.113160964,
+        -5362815.43567178,
+        7169768.5302713355
+      ],
+      "unique_bound_meshes": 92,
+      "mesh_instances_with_asset": 4474,
+      "images": {
+        "PRAGMATA-complex-whole-base.png": {
+          "sha256": "cc39a87895531d3eaf2b418cbc2067017e71120f6e23c587664d85d9e83d1009",
+          "pixels_gt4": 80160,
+          "max_channel": 204
+        },
+        "PRAGMATA-complex-whole-lit.png": {
+          "sha256": "b5f0333fd4442ca9b7b66a52f488d4efd83b0b440b78f11411de08057f8bc060",
+          "pixels_gt4": 0,
+          "max_channel": 1
+        },
+        "PRAGMATA-complex-whole-fill.png": {
+          "sha256": "acfc8d41722b104de6ab3d07d7cd3fb41f66413e3264fc1d81488f7e2a2eef47",
+          "pixels_gt4": 77562,
+          "max_channel": 255
+        },
+        "PRAGMATA-complex-detail-base.png": {
+          "sha256": "887dc6d6e35489cea3e67728f40303f11a10b1ea6a81517a56ad536e01cc744d",
+          "pixels_gt4": 772747,
+          "max_channel": 255
+        },
+        "PRAGMATA-complex-detail-lit.png": {
+          "sha256": "6b67186eb8ea23c26e9089238c6ea43e53c70948346fc7c8f27e09db6e40be3b",
+          "pixels_gt4": 0,
+          "max_channel": 1
+        },
+        "PRAGMATA-complex-detail-fill.png": {
+          "sha256": "5ab788a6b0c83ae9f58befa6cf484c77e76e686145fd7f68b75bdd5bfd8b85a8",
+          "pixels_gt4": 739624,
+          "max_channel": 255
+        }
+      }
+    }
+  ]
+}
