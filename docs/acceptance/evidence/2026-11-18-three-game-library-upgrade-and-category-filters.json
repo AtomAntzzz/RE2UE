@@ -1,0 +1,561 @@
+{
+  "engine": "Unreal Editor 5.8, isolated project, Win64 Development, NullRHI",
+  "raw_outputs": "F:/Reverse/REEngine/build/libaccept-20261118",
+  "test_sources": {
+    "Tests/RELibraryCreatorTests.cpp": {
+      "path": "F:/Reverse/REEngine/build/libaccept-20261118/Plugins/RE2UE/Source/RE2UEEditor/Private/Tests/RELibraryCreatorTests.cpp",
+      "bytes": 7407,
+      "sha256": "4cae8bddca6275650860eea6cf753b05552cd207eba71b58f9f28ed3a843c7cf"
+    },
+    "Tests/REGameExtractorActualTests.cpp": {
+      "path": "F:/Reverse/REEngine/build/libaccept-20261118/Plugins/RE2UE/Source/RE2UEEditor/Private/Tests/REGameExtractorActualTests.cpp",
+      "bytes": 5407,
+      "sha256": "152330dee7ef7f3684970e6977960b48a52109af11a4533a2729e6d10229e601"
+    }
+  },
+  "native_reports": {
+    "A01Maintain": {
+      "process": "ATOMANT-002-68028",
+      "passed": 1,
+      "warnings": [],
+      "report": {
+        "path": "F:/Reverse/REEngine/build/libaccept-20261118/Report-A01Maintain/index.json",
+        "bytes": 2463,
+        "sha256": "40995848b80b7e68de9c76acc9d0872829bce82d23772fb7e2eb4538bbe2dd37"
+      }
+    },
+    "A02Reload": {
+      "process": "ATOMANT-002-67148",
+      "passed": 1,
+      "warnings": [],
+      "report": {
+        "path": "F:/Reverse/REEngine/build/libaccept-20261118/Report-A02Reload/index.json",
+        "bytes": 2208,
+        "sha256": "6f4d4b93e6db1cbee5da23edbbcb9988772ca2c2d70997549ea4a5985b9a6cd1"
+      }
+    },
+    "B03Filters": {
+      "process": "ATOMANT-002-73232",
+      "passed": 1,
+      "warnings": [
+        "LogHttp: HTTP request timed out after 3.00 seconds URL=https://www.google.com/generate_204"
+      ],
+      "report": {
+        "path": "F:/Reverse/REEngine/build/libaccept-20261118/Report-B03Filters/index.json",
+        "bytes": 14580,
+        "sha256": "76727c940865988efabf9d5f1139553929d539a5f6fae0460ec5aa11889131a3"
+      }
+    }
+  },
+  "production_sources_sha256": {
+    "Library/REAssetLibrary.cpp": "f8c8c88b64d0042c54b2429460d3676f41f451e0d3305033974ab76900acde84",
+    "Library/RELibraryWorkspace.cpp": "93b7f813d7dee83575c73671fa0c38e995963ee0c845d80a81c4c78500c8fafc",
+    "Library/RELibraryDownload.cpp": "c901ec259865cb7bfc244738002680f6e8139a181c964131c9b3dcae5d43f944",
+    "UI/SRELibraryCreator.cpp": "ef6387df13ebe0f846f4897162a49056c1e3376a1665a7858a649de30d5063d7",
+    "UI/SREGameExtractor.cpp": "9d284e1f826231a944a15fc4e473abf6e260c46905a492a466836e1b7557ffe3",
+    "Library/RELibraryCreation.cpp": "f0f976c878a540d2419ebfde508c1a7080fb06ba5e6be320c5e478f0c611f1fc",
+    "Library/RELibraryIO.cpp": "108fa9688fc1bb5d7844d490163b8f1c7fbfc808a458d222f20c97c7dd2d416e",
+    "Formats/REPakReader.cpp": "c2a455b5769eb9a2cc8adabef5d787e2c30a557f3cec6865c6d99f874830ac21",
+    "Formats/REPakCategories.h": "64ecae93f8d12bc625dcec0300ad79fb3219d9d5c229bd861f8047f8cd8d9d73",
+    "Operations/REExtractionDependencies.cpp": "74a706ab38f6f58b856dd14982a7d88c33ccc7697a1e25231967fff777315edf"
+  },
+  "games": {
+    "MHW": {
+      "B01": {
+        "original": {
+          "path": "C:/Users/14382/AppData/Local/RE2UE/Libraries/Acceptance_MHW_UI_20261118.reassetlib",
+          "bytes": 1105,
+          "sha256": "8b70a45463c95870b71884b30a868960aabf7410846ec1228875d7c7fd8d0d74"
+        },
+        "constructed_revision": {
+          "path": "F:/Reverse/REEngine/build/libaccept-20261118/Fixtures/MHW/revision.reassetlib",
+          "bytes": 939,
+          "sha256": "fe47f7d8b3771c0a5ea94a26cda6293a023291512ce4d813aa29ab251189d116"
+        },
+        "old_rows": 3,
+        "new_rows": 4,
+        "added_real_path": "_develop/personal/environment/nagasaki/tetten_test/kirakira_widmanstatten.tex",
+        "maintained": {
+          "path": "F:/Reverse/REEngine/build/libaccept-20261118/Saved/Acceptance/MHW/maintained.reassetlib",
+          "bytes": 17756,
+          "sha256": "3287a552c0243f2dc66706bcf8a5725763308a2ec79bd95112b9ba44fa10f514"
+        },
+        "thumbnail": {
+          "member": "MHWILDS/REAssetLibrary_MHWILDS_thumbnails/st101_a08_01.mesh-992283586.jp2",
+          "raster": [
+            256,
+            256
+          ],
+          "bytes": 16378,
+          "sha256": "9c87b486ec7111c5b20c5a199730fe0d63a599c779a7b544ee52c2f31008e304",
+          "crc32": "552215102"
+        }
+      },
+      "B03": {
+        "paks": 32,
+        "input_package": {
+          "path": "F:/Reverse/REEngine/build/libaccept-20261118/Fixtures/MHW/categories.reassetlib",
+          "bytes": 2090,
+          "sha256": "5c8a99b05930ea474176f81c6cc23b1931c976c5ec231333a3e5348c3bb60b51"
+        },
+        "representatives": {
+          "Model Files": "natives/stm/art/light/light_assets/mesh/st001_a27/st001_a27_screen_00.mesh.241111606",
+          "Model Related Files": "natives/stm/art/model/character/ch01/900/0/004/ch01_900_0004.chain2.13",
+          "Texture Files": "natives/stm/art/library/light/lightpostlibrary/lp_assets/texture/check/lp_nullblack.tex.241106027",
+          "Animation Files": "natives/stm/art/vfx/mesh/event/food/spice/11_evc2003_50_butter_000.mot.932",
+          "User Files": "natives/stm/art/model/character/ch02/001/000/3/hair/ch02_001_0003__ch01_000_0016__m_hairadjustparam.user.3",
+          "Prefab Files": "natives/stm/_develop/personal/programmer/shikano/emdeco/emdecopreview.pfb.18",
+          "Scene Files": "natives/stm/art/light/event/evc0002/evc0002_light.scn.21",
+          "Text Files": "natives/stm/gamedesign/text/_develop/devdialogue/dia_trial_0902023.msg.23",
+          "Effect Files": "natives/stm/art/vfx/effecteditor/common/hit/11_hit_elem_dung.efx.5571972",
+          "Audio Files": "natives/stm/sound/wwise/cat_cmn_01_00_m.sbnk.1.x64",
+          "Video Files": "natives/stm/gamedesign/event/resource/_movies/evc0001_video_2560_1080.mov.1",
+          "Other Files": "natives/stm/gui/ui000000/ui000200/lib000204.gui.850041"
+        },
+        "previews": {
+          "all": {
+            "planned": 113,
+            "bytes": 262097727,
+            "represented": 12,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "63cf92e2660fa6d4b65d58370dc16a852b8d3957e7e76d88c362f8f6694afeda"
+          },
+          "Animation Files": {
+            "planned": 1,
+            "bytes": 814,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "c56440916a603cb0dc237e1474602e58ea56820f033e28564b8d9908846579ba"
+          },
+          "Audio Files": {
+            "planned": 1,
+            "bytes": 48,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "364b0611ebcdf478e6f3be7b0f60a1dc734561e625053307540f72b9cb785ae7"
+          },
+          "Effect Files": {
+            "planned": 1,
+            "bytes": 756,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "1c53edd36194177bd27882a30d712e5440fafcc127465900363beca8ee3051f3"
+          },
+          "Model Files": {
+            "planned": 3,
+            "bytes": 7240,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "ed88f2464805518c7e4142c1a267f0f6ca3515a96a8d5be2c63b8e7929c22a1a"
+          },
+          "Model Related Files": {
+            "planned": 1,
+            "bytes": 464,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "5f6c7902e8e36e6e4a1f59aa9dc4de2664b8e2bedd9c25b5533d5159671e0ff5"
+          },
+          "Other Files": {
+            "planned": 1,
+            "bytes": 6343,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "4f0f73a2a29820eb3fbf988ad7d524bb75267334c7f85186907c2e044811efa3"
+          },
+          "Prefab Files": {
+            "planned": 1,
+            "bytes": 272,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "4447095e0619ae239fb727d95cd294d260b6304c28f8ff21b9b7bd2ed4aa27b3"
+          },
+          "Scene Files": {
+            "planned": 103,
+            "bytes": 3066912,
+            "represented": 3,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "3e537cb8bd49ae135ecc80d56dd6ce45d0341cf32b378d5653eec92eb38992a8",
+            "other_representatives_with_source": {
+              "Model Files": "natives/stm/art/light/light_assets/mesh/st001_a27/st001_a27_screen_00.mesh.241111606 | natives/stm/art/light/event/evc0002/evc0002_50_00.scn.21 | SCN/PFB | Added",
+              "Texture Files": "natives/stm/art/library/light/lightpostlibrary/lp_assets/texture/check/lp_nullblack.tex.241106027 | natives/stm/art/light/light_assets/mesh/shadowmodelmesh/shadowmodel_cube_00.mdf2.45 | Texture | Added"
+            }
+          },
+          "Text Files": {
+            "planned": 1,
+            "bytes": 216,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "4baad5b7df02dca6eb8e93002108013257bc8d574bd7854caba50c34a9559a8d"
+          },
+          "Texture Files": {
+            "planned": 1,
+            "bytes": 320,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "fe3e256e817a9a09d0373b3bc1914649bf32350c8c1db03ed103e1fbf2449003"
+          },
+          "User Files": {
+            "planned": 1,
+            "bytes": 137,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "b52ab224c9568107bed399299f05566f2495a9bbe5a69e0f607413ba918d29d6"
+          },
+          "Video Files": {
+            "planned": 2,
+            "bytes": 259021765,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "8b0fc49670f9cedf4ce6357083a39e5a2ec1bb8d3487b0938e7c33b7c00824e8",
+            "paths": [
+              "natives/stm/gamedesign/event/resource/_movies/evc0001_video_2560_1080.mov.1",
+              "natives/stm/streaming/gamedesign/event/resource/_movies/evc0001_video_2560_1080.mov.1"
+            ]
+          }
+        }
+      }
+    },
+    "ONIMUSHA": {
+      "B01": {
+        "original": {
+          "path": "C:/Users/14382/AppData/Local/RE2UE/Libraries/Acceptance_ONIMUSHA_UI_20261118.reassetlib",
+          "bytes": 1174,
+          "sha256": "b1f26f955afb58239f71c3ff02e20432850ec5678a471e3e10cc7df85b14c3b4"
+        },
+        "constructed_revision": {
+          "path": "F:/Reverse/REEngine/build/libaccept-20261118/Fixtures/ONIMUSHA/revision.reassetlib",
+          "bytes": 990,
+          "sha256": "023a8a6dd4b416d950733cf76ef8c40f929077e48e8d5bf1ecee96533b016593"
+        },
+        "old_rows": 5,
+        "new_rows": 6,
+        "added_real_path": "art/library/ground/002/decal/textures/capcom/tx11/tx11_000_00/tx11_000_00_alb.tex",
+        "maintained": {
+          "path": "F:/Reverse/REEngine/build/libaccept-20261118/Saved/Acceptance/ONIMUSHA/maintained.reassetlib",
+          "bytes": 17991,
+          "sha256": "be3828c33bdd28ce9088776daa5f7e1114a33cc97982e6a08d0f55b12c6daa23"
+        },
+        "thumbnail": {
+          "member": "ONIMUSHA/REAssetLibrary_ONIMUSHA_thumbnails/it143_0010_00.mesh-2350659424.jp2",
+          "raster": [
+            256,
+            256
+          ],
+          "bytes": 16386,
+          "sha256": "9dc793a4136f988c20e3acc03fdebcbe7bed608f6e8bb7a4652360dccb06bfd8",
+          "crc32": "3947358022"
+        }
+      },
+      "B03": {
+        "paks": 25,
+        "input_package": {
+          "path": "F:/Reverse/REEngine/build/libaccept-20261118/Fixtures/ONIMUSHA/categories.reassetlib",
+          "bytes": 1917,
+          "sha256": "628a956fcd3a4817061f0fd21241436a31c98dc068951c793efc95e43057f707"
+        },
+        "representatives": {
+          "Model Files": "natives/stm/art/light/light_assets/mesh/shadowmodelmesh/shadowmodel_plane_00.mesh.260209350",
+          "Model Related Files": "natives/stm/art/model/character/ch0/ch010_00/20/ch010_00_20.chain2.17",
+          "Texture Files": "natives/stm/art/library/ground/002/decal/textures/capcom/tx11/tx11_000_00/tx11_000_00_alb.tex.251111100",
+          "Animation Files": "natives/stm/motion/acting/dia_act_201_0004/gm004_000/body/gm004_000_action/fbx/gm004_000_fusuma_001.mot.973",
+          "User Files": "natives/stm/art/model/character/ch0/ch001_00/60/ch001_00_60_mmi.user.3",
+          "Prefab Files": "natives/stm/art/vfx/effectprovider/eu/eu006/epvr_eu006_000_00_event.pfb.18",
+          "Scene Files": "natives/stm/gamedesign/environment/elevatorwarpspace/sound.scn.21",
+          "Text Files": "natives/stm/gamedesign/text/export/dialogue/dia_act_201_0016text.msg.23",
+          "Effect Files": "natives/stm/art/vfx/effecteditor/common/hit/19_hit_01_200.efx.5834247",
+          "Audio Files": "natives/stm/sound/wwise/cmn_envepv.spck.1.x64",
+          "Video Files": "natives/stm/gamedesign/event/contemovie/cm0310_j.mov.1",
+          "Other Files": "natives/stm/gui/ui000000/ui000100/lib000130.gui.890041"
+        },
+        "previews": {
+          "all": {
+            "planned": 21,
+            "bytes": 56201707,
+            "represented": 12,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "3f9a0cc7ff51b4dc62f2bbc33967efa4a77b481d6e091072fd32fa7677724f31"
+          },
+          "Animation Files": {
+            "planned": 1,
+            "bytes": 964,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "61f6989cdeed3db03307396115c9919279ccac4c2be0e8d96b20c1f251f969eb"
+          },
+          "Audio Files": {
+            "planned": 2,
+            "bytes": 484898,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "c244f5953bb05f7928a4bc1f56f2835d315b1ecda24247b7ea9ad99b33e34da5"
+          },
+          "Effect Files": {
+            "planned": 1,
+            "bytes": 710,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "7dc9ecfc68cb709211baf7fcb13cf4de39f0dfd1e30830a4f7757b629416a95a"
+          },
+          "Model Files": {
+            "planned": 6,
+            "bytes": 4546,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "4f24b66949668ac789d4f520115a7d9fbd5d06f88b3300fa2495ad56083e327c"
+          },
+          "Model Related Files": {
+            "planned": 1,
+            "bytes": 480,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "9de81f5934b9c7058727f37eb7a90da25597bbc76c433ba2b4480c3914405772"
+          },
+          "Other Files": {
+            "planned": 1,
+            "bytes": 6974,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "6892f50d30647c4dafa4ac0b103e6b1610070d45775aeb2367d8255dd78306b6"
+          },
+          "Prefab Files": {
+            "planned": 2,
+            "bytes": 15027,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "c1ddd76ade4861cd6857d4939ebb1e1d22d7759faaacced76e526661047e1e02"
+          },
+          "Scene Files": {
+            "planned": 1,
+            "bytes": 128,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "98e6e3b4808564a36368320d0ea793a2f972802a6eed35432740d2475c8c5c1d"
+          },
+          "Text Files": {
+            "planned": 1,
+            "bytes": 286,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "8af986081566aa9b655e5c9f3f04d4f8182b4c92f313631b246a648b78ff7266"
+          },
+          "Texture Files": {
+            "planned": 2,
+            "bytes": 2850112,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "f12aa7f4fa3e29463bd82f69ab3cb8bcf4c53c21c0b32464b486c7978aa2df0b"
+          },
+          "User Files": {
+            "planned": 1,
+            "bytes": 132,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "110a4ca2e1e97b77bfe28d3ed128e7bfc7cc92100ba5697bf506517215a1478a"
+          },
+          "Video Files": {
+            "planned": 2,
+            "bytes": 52837450,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "784bf242816f1d31359bb5e87a839c33f4e922d54fd41fa9ac81b91cf41079f3",
+            "paths": [
+              "natives/stm/gamedesign/event/contemovie/cm0310_j.mov.1",
+              "natives/stm/streaming/gamedesign/event/contemovie/cm0310_j.mov.1"
+            ]
+          }
+        }
+      }
+    },
+    "PRAGMATA": {
+      "B01": {
+        "original": {
+          "path": "C:/Users/14382/AppData/Local/RE2UE/Libraries/Acceptance_PRAGMATA_UI_20261118.reassetlib",
+          "bytes": 1220,
+          "sha256": "a4722960f2188f096e76a08de9358fc62321b6ab9a30a8d58737af9ec49e98ae"
+        },
+        "constructed_revision": {
+          "path": "F:/Reverse/REEngine/build/libaccept-20261118/Fixtures/PRAGMATA/revision.reassetlib",
+          "bytes": 1034,
+          "sha256": "9064a1435254aed6a7d6508fe5875cd954833d05316e841d1c6dfd4361b1c0e5"
+        },
+        "old_rows": 7,
+        "new_rows": 8,
+        "added_real_path": "character/ch/ch00/ch0000/00/bake_high_to_low_simply_albd.tex",
+        "maintained": {
+          "path": "F:/Reverse/REEngine/build/libaccept-20261118/Saved/Acceptance/PRAGMATA/maintained.reassetlib",
+          "bytes": 18227,
+          "sha256": "b6772c2ca415f1e7b12c75312d74ffb8fc33abe0f09ebf989b532b142ca86ca3"
+        },
+        "thumbnail": {
+          "member": "PRAGMATA/REAssetLibrary_PRAGMATA_thumbnails/sm26_008_09.mesh-3316047106.jp2",
+          "raster": [
+            256,
+            256
+          ],
+          "bytes": 16371,
+          "sha256": "14fc64a3f2a0a891ac9728e40e124e6ed9c5240296b268f1d00ac410fdb7847a",
+          "crc32": "644886871"
+        }
+      },
+      "B03": {
+        "paks": 10,
+        "input_package": {
+          "path": "F:/Reverse/REEngine/build/libaccept-20261118/Fixtures/PRAGMATA/categories.reassetlib",
+          "bytes": 1766,
+          "sha256": "177015d59d20a06cd7c0d27343a251b20f734cac45c703070f02d58f57a6d163"
+        },
+        "representatives": {
+          "Model Files": "natives/stm/character/ch/ch01/ch0170/91/ch0170_91.mesh.251121828",
+          "Model Related Files": "natives/stm/environment/sm/sm7x/sm75/sm75_171/sm75_171.chain.55",
+          "Texture Files": "natives/stm/character/ch/ch00/ch0000/20/ch0000_20_innermonitor_ocma.tex.251111100",
+          "Animation Files": "natives/stm/character/ch/ch90/ch9010/00/ch9010_00.mot.993",
+          "User Files": "natives/stm/camera/userdata/railcameraparam/curvedata/default_curvedata.user.3",
+          "Prefab Files": "natives/stm/character/prefab/ch05000/cospa0050/ch05000_parts_hat_pa0050.pfb.18",
+          "Scene Files": "natives/stm/environment/scene/stage/st12/st12_104/st12_104_attribute.scn.21",
+          "Text Files": "natives/stm/message/mes_main/event/cutscene/cs0220.msg.23",
+          "Effect Files": "natives/stm/vfx/effects/character/ch0100/17_ch0100_000_09.efx.5965300",
+          "Audio Files": "natives/stm/sound/wwise/_ducker_command.sbnk.1.x64",
+          "Other Files": "natives/stm/systems/gui/imageplane_1920x1080.gui.910043",
+          "Video Files": "natives/stm/streaming/movie/ui/mov_00/mov_00_201.mov.1.x64"
+        },
+        "previews": {
+          "all": {
+            "planned": 38,
+            "bytes": 21983806,
+            "represented": 12,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "cb464b7e81998f398391587e40fa7f2880bcf20f78bf39ec969a0019cc0b380e"
+          },
+          "Animation Files": {
+            "planned": 1,
+            "bytes": 556,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "196f40af0e64476c5a8e617e036c5612da8ebb9d7dc96ca387fdd04011102e53"
+          },
+          "Audio Files": {
+            "planned": 1,
+            "bytes": 2733,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "bf8df9e26f4a1adc87078c9c39cae9220b082351dc8dfdc291adffbd7ea4f2e5"
+          },
+          "Effect Files": {
+            "planned": 1,
+            "bytes": 468,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "d50c10d4b67675f87ed607a5365d9cd91955fd4a5d54f0a5e2f8ac387dd912a6"
+          },
+          "Model Files": {
+            "planned": 17,
+            "bytes": 8766742,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "40fb7e9828d23e09796f239418bd7cffd9ca5ff9067b6dcf655b53ce63a973ac"
+          },
+          "Model Related Files": {
+            "planned": 1,
+            "bytes": 752,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "3c4924a8169e3c674f047ce198669fd07e2d1c601a225a5227785a613f566c62"
+          },
+          "Other Files": {
+            "planned": 1,
+            "bytes": 5395,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "d8c0e4a3756b32e41dc1f948c0324ee5faf20f776118daab0367720c214462e5"
+          },
+          "Prefab Files": {
+            "planned": 20,
+            "bytes": 17254072,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "9a77075b847bfb7ae4ab25388b39084d975ddb39089165de42ca08f3e908b714"
+          },
+          "Scene Files": {
+            "planned": 1,
+            "bytes": 128,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "1427d45de3b958f34531d480d03253ef6dad0b1f0231ebb6a0e93b4f989bade8"
+          },
+          "Text Files": {
+            "planned": 1,
+            "bytes": 216,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "e1c1b0747dfb59a28b9acca09b1547c4119b762fa5e13c42c5726711dcfedbab"
+          },
+          "Texture Files": {
+            "planned": 1,
+            "bytes": 576,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "b8559e497dda3cd72bcd61fe13c0e7df6c9b79388fecf9641c2b04c518ef512d"
+          },
+          "User Files": {
+            "planned": 1,
+            "bytes": 140,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "e7e85e1dbb4ba47f038530dc12221d3a743249268ec0cdb5e14e661e705e380c"
+          },
+          "Video Files": {
+            "planned": 2,
+            "bytes": 2092444,
+            "represented": 1,
+            "missing": 0,
+            "issues": 0,
+            "path_list_sha256": "ee28fc2cfc2aa2f48eab416c94975e1b83d89f592dae90609c5f2b166aebe516",
+            "paths": [
+              "natives/stm/movie/ui/mov_00/mov_00_201.mov.1.x64",
+              "natives/stm/streaming/movie/ui/mov_00/mov_00_201.mov.1.x64"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "pragmata_full_video_preview": "PRAGMATA fixed full catalog=79039 Video Files preview=0 missing=0"
+}
