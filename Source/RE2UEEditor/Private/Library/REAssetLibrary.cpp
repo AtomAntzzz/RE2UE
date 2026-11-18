@@ -379,6 +379,7 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 	BrowseEntries.Reset();
 	ByKey.Reset();
 	EntriesBySource.Reset();
+	TextureLanguages.Reset();
 	Directories.Reset();
 	TArray<FString> Lines;
 	Text.ParseIntoArrayLines(Lines, true);
@@ -465,6 +466,12 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 			return false;
 		}
 		Entry->Type = FPaths::GetExtension(Entry->Path).ToLower();
+		if (Entry->Type == TEXT("tex") && Entry->Platform.IsEmpty() && !Entry->Language.IsEmpty())
+		{
+			const FString Version = Entry->Version.IsEmpty() ? Versions.FindRef(TEXT("TEX_VERSION")) : Entry->Version;
+			if (!Version.IsEmpty())
+				TextureLanguages.FindOrAdd(Entry->Path.ToLower() + TEXT(".") + Version).AddUnique(Entry->Language);
+		}
 		if (FileTypeWhiteList.IsEmpty() || FileTypeWhiteList.Contains(Entry->Type))
 		{
 			BrowseEntries.Add(Entry);
@@ -596,6 +603,13 @@ bool FREAssetLibrary::ResolveVersion(const FREAssetEntry& Entry, FString& OutVer
 	}
 	OutVersion = *Declared;
 	return true;
+}
+
+const TArray<FString>* FREAssetLibrary::FindTextureAlternatives(const FREAssetEntry& PlainTexture, const FString& Version) const
+{
+	// A declared plain file stays a required lookup even when a translated copy is available.
+	if (EntriesBySource.Contains(SourceIdentity(PlainTexture))) return nullptr;
+	return TextureLanguages.Find(PlainTexture.Path.ToLower() + TEXT(".") + Version);
 }
 
 bool FREAssetLibrary::SourcePath(

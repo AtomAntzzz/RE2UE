@@ -218,6 +218,32 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				const FREFileStamp Stamp{DependencySource, IFileManager::Get().FileSize(*DependencySource), IFileManager::Get().GetTimeStamp(*DependencySource)};
 				Out.Files.Add(Stamp);
 				Dependency.bAvailable = Stamp.Size >= 0;
+				if (!Dependency.bAvailable && Entry.Type == TEXT("fsmv2") && DependencyEntry.Type == TEXT("tex"))
+				{
+					if (const auto* Languages = Library.FindTextureAlternatives(DependencyEntry, FPaths::GetExtension(DependencySource)))
+					{
+						int32 Available = 0;
+						for (const FString& Language : *Languages)
+						{
+							const FString File = DependencySource + TEXT(".") + Language;
+							const FREFileStamp Variant{File, IFileManager::Get().FileSize(*File), IFileManager::Get().GetTimeStamp(*File)};
+							Out.Files.Add(Variant);
+							FREDependencyInfo Localized = Dependency;
+							Localized.Path = File;
+							Localized.bAvailable = Variant.Size >= 0;
+							Localized.Reason = Localized.bAvailable ? NSLOCTEXT("RE2UE", "SourceFileFound", "Source file found.").ToString() : NSLOCTEXT("RE2UE", "SourceFileNotFound", "Source file not found.").ToString();
+							Available += Localized.bAvailable;
+							Out.Result.Dependencies.Add(MoveTemp(Localized));
+						}
+						if (Available > 0)
+						{
+							Issue(Out.Result, TEXT("MotionFsmLocalizedTexture"), TEXT("Validate"), Reference,
+							    FText::Format(NSLOCTEXT("RE2UE", "FsmLanguagesAvailable", "Found {0} of {1} cataloged language textures. The source graph does not select a display language."), Available, Languages->Num()).ToString(),
+							    NSLOCTEXT("RE2UE", "FsmChooseLanguage", "Use the texture for the intended display language.").ToString(), false);
+							continue;
+						}
+					}
+				}
 			}
 			Dependency.Reason = Dependency.bAvailable ? TEXT("Source reference found") : TEXT("Source reference missing or its version is undeclared");
 			Out.Result.Dependencies.Add(Dependency);

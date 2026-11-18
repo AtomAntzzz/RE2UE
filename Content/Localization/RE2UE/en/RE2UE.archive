@@ -2077,6 +2077,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Found {0} of {1} cataloged language textures. The source graph does not select a display language."
+					},
+					"Translation": {
+						"Text": "Found {0} of {1} cataloged language textures. The source graph does not select a display language."
+					},
+					"Key": "FsmLanguagesAvailable"
+				},
+				{
+					"Source": {
 						"Text": "Found · "
 					},
 					"Translation": {
@@ -2722,6 +2731,15 @@
 						"Text": "Local source available"
 					},
 					"Key": "LocalSourceAvailable"
+				},
+				{
+					"Source": {
+						"Text": "Localized texture"
+					},
+					"Translation": {
+						"Text": "Localized texture"
+					},
+					"Key": "FsmTextureVariant"
 				},
 				{
 					"Source": {
@@ -5524,15 +5542,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Unreal Engine could not save the level. The generated level remains in memory for inspection."
-					},
-					"Translation": {
-						"Text": "Unreal Engine could not save the level. The generated level remains in memory for inspection."
-					},
-					"Key": "SceneSaveFailed"
-				},
-				{
-					"Source": {
 						"Text": "Update"
 					},
 					"Translation": {
@@ -5602,6 +5611,15 @@
 						"Text": "Use original-path mode or separate target folders"
 					},
 					"Key": "UseOriginalPathModeOrSeparateTargetFolders"
+				},
+				{
+					"Source": {
+						"Text": "Use the texture for the intended display language."
+					},
+					"Translation": {
+						"Text": "Use the texture for the intended display language."
+					},
+					"Key": "FsmChooseLanguage"
 				},
 				{
 					"Source": {

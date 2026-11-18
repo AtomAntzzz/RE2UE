@@ -70,6 +70,7 @@ public:
 	bool ParseCatalog(const FString& Text, FString& Error, FRELibraryWork* Work = nullptr);
 	TArray<TSharedPtr<FREAssetEntry>> Query(const FRELibraryQuery& Query) const;
 	bool ResolveVersion(const FREAssetEntry& Entry, FString& OutVersion, FString& Error) const;
+	const TArray<FString>* FindTextureAlternatives(const FREAssetEntry& PlainTexture, const FString& Version) const;
 	bool SourcePath(
 	    const FREAssetEntry& Entry, const FString& Root, const FString& Platform, FString& Out, FString& Error) const;
 	FString ThumbnailMember(const FREAssetEntry& Entry) const;
@@ -83,4 +84,5 @@ public:
 
 private:
 	TMap<FString, TArray<TSharedPtr<FREAssetEntry>>> EntriesBySource;
+	TMap<FString, TArray<FString>> TextureLanguages;
 };

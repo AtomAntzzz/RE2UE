@@ -2077,6 +2077,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Found {0} of {1} cataloged language textures. The source graph does not select a display language."
+					},
+					"Translation": {
+						"Text": "资源库登记了 {1} 种语言的贴图，已找到 {0} 种。流程文件没有指定显示语言。"
+					},
+					"Key": "FsmLanguagesAvailable"
+				},
+				{
+					"Source": {
 						"Text": "Found · "
 					},
 					"Translation": {
@@ -2722,6 +2731,15 @@
 						"Text": "本地来源可用"
 					},
 					"Key": "LocalSourceAvailable"
+				},
+				{
+					"Source": {
+						"Text": "Localized texture"
+					},
+					"Translation": {
+						"Text": "分语言贴图"
+					},
+					"Key": "FsmTextureVariant"
 				},
 				{
 					"Source": {
@@ -5524,15 +5542,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Unreal Engine could not save the level. The generated level remains in memory for inspection."
-					},
-					"Translation": {
-						"Text": "虚幻引擎无法保存关卡。生成的关卡仍保留在内存中，可供检查。"
-					},
-					"Key": "SceneSaveFailed"
-				},
-				{
-					"Source": {
 						"Text": "Update"
 					},
 					"Translation": {
@@ -5602,6 +5611,15 @@
 						"Text": "选择原路径模式或分开目标目录"
 					},
 					"Key": "UseOriginalPathModeOrSeparateTargetFolders"
+				},
+				{
+					"Source": {
+						"Text": "Use the texture for the intended display language."
+					},
+					"Translation": {
+						"Text": "使用和目标显示语言对应的贴图。"
+					},
+					"Key": "FsmChooseLanguage"
 				},
 				{
 					"Source": {

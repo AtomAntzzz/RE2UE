@@ -1,0 +1,297 @@
+{
+  "verified_build": 24543093,
+  "archive_count": 10,
+  "tests": [
+    {
+      "name": "RE2UE.MotionFsm.PragmataLocalizedTextureDependencies",
+      "outcome": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "RE2UE.MotionFsm.PragmataWakeupSchema",
+      "outcome": "Success",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "source_report": "docs/acceptance/evidence/2026-11-18-pragmata-wakeup-schema.json",
+  "import_pid": 76016,
+  "reload": {
+    "pid": 75672,
+    "count": 16,
+    "identical": true
+  },
+  "imports": [
+    {
+      "source": "leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2",
+      "variant": "",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Graphs/neutral/FSM_wakeuplogoflow_fsm.FSM_wakeuplogoflow_fsm",
+        "kind": "REMotionFsmSource",
+        "metadata": {},
+        "graph_sha": "7bc34b46c82d92e0e3e8bf87637fa732334e1daeb092c4b020688ae0b5905699",
+        "notes": "Source graph and RSZ fields preserved. No runnable UE profile exists for this source; game action code and MTRE are not translated.",
+        "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42"
+      },
+      "issues": [
+        {
+          "code": "MotionFsmLocalizedTexture",
+          "message": "14/14 cataloged language textures are present. The source graph does not select a display language."
+        },
+        {
+          "code": "MotionFsmGameLogic",
+          "message": "Source nodes and conditions are preserved. Game action code and MTRE behavior are not executed. The ch00 profile generates an editable UE approximation, including ground movement, weapon stance and jumping."
+        }
+      ]
+    },
+    {
+      "source": "leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2",
+      "variant": "ja",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Graphs/ja/FSM_wakeuplogoflow_fsm.FSM_wakeuplogoflow_fsm",
+        "kind": "REMotionFsmSource",
+        "metadata": {},
+        "graph_sha": "575ed522c15cec8a80a6ea10ce731434b049e16ee168162afc9593b4c070195f",
+        "notes": "Source graph and RSZ fields preserved. No runnable UE profile exists for this source; game action code and MTRE are not translated.",
+        "source": "F:/Reverse/REEngine/PRAGMATA/natives/stm/leveldesign/scene/persistent/wakeuplogoflow_fsm.fsmv2.42.ja"
+      },
+      "issues": [
+        {
+          "code": "MotionFsmLocalizedTexture",
+          "message": "14/14 cataloged language textures are present. The source graph does not select a display language."
+        },
+        {
+          "code": "MotionFsmGameLogic",
+          "message": "Source nodes and conditions are preserved. Game action code and MTRE behavior are not executed. The ch00 profile generates an editable UE approximation, including ground movement, weapon stance and jumping."
+        }
+      ]
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "ar",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/ar/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ar"
+        ]
+      },
+      "issues": []
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "de",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/de/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.de"
+        ]
+      },
+      "issues": []
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "en",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/en/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.en"
+        ]
+      },
+      "issues": []
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "es",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/es/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.es"
+        ]
+      },
+      "issues": []
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "es419",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/es419/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.es419"
+        ]
+      },
+      "issues": []
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "fr",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/fr/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.fr"
+        ]
+      },
+      "issues": []
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "it",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/it/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.it"
+        ]
+      },
+      "issues": []
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "ja",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/ja/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ja"
+        ]
+      },
+      "issues": []
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "ko",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/ko/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ko"
+        ]
+      },
+      "issues": []
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "pl",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/pl/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.pl"
+        ]
+      },
+      "issues": []
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "ptbr",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/ptbr/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ptbr"
+        ]
+      },
+      "issues": []
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "ru",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/ru/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.ru"
+        ]
+      },
+      "issues": []
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "zhcn",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/zhcn/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.zhcn"
+        ]
+      },
+      "issues": []
+    },
+    {
+      "source": "ui/asset/ui1200/texture/ui1220_70.tex",
+      "variant": "zhtw",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "saved": {
+        "asset": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/WakeupLanguages/Textures/zhtw/T_ui1220_70.T_ui1220_70",
+        "kind": "Texture2D",
+        "metadata": {},
+        "width": 1920,
+        "height": 1080,
+        "sources": [
+          "F:/Reverse/REEngine/PRAGMATA/natives/stm/ui/asset/ui1200/texture/ui1220_70.tex.251111100.zhtw"
+        ]
+      },
+      "issues": []
+    }
+  ]
+}

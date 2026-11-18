@@ -181,8 +181,9 @@ namespace
 				else
 				{
 					FREMotionFsm Fsm;
-					const bool bFsmV2 = Source.Contains(TEXT(".fsmv2."));
-					if (!(bFsmV2 ? RE2UE::ReadFsmv2(Bytes, Source, FCString::Atoi(*FPaths::GetExtension(Source)), Fsm, ContainerError) : RE2UE::ReadMotfsm(Bytes, Source, Fsm, ContainerError)))
+					const FString FsmExtension = TEXT(".fsmv2.");
+					const int32 VersionStart = Source.Find(FsmExtension, ESearchCase::IgnoreCase, ESearchDir::FromEnd);
+					if (!(VersionStart != INDEX_NONE ? RE2UE::ReadFsmv2(Bytes, Source, FCString::Atoi(*Source + VersionStart + FsmExtension.Len()), Fsm, ContainerError) : RE2UE::ReadMotfsm(Bytes, Source, Fsm, ContainerError)))
 					{
 						Plan.Issues.Add({Source, FString(), ContainerError});
 						continue;
@@ -227,6 +228,19 @@ namespace
 						continue;
 					}
 					const FString Resource = Prefix + Path + TEXT(".") + Version;
+					if (Source.Contains(TEXT(".fsmv2.")) && Type == TEXT("tex") && !Archives.Find(Resource))
+					{
+						if (const auto* Languages = Library.FindTextureAlternatives(Dependency, Version))
+						{
+							for (const FString& Language : *Languages)
+							{
+								const FString Variant = Path + TEXT(".") + Version + TEXT(".") + Language;
+								Add(Prefix + Variant, Source, NSLOCTEXT("RE2UE", "FsmTextureVariant", "Localized texture").ToString(), false);
+								Add(Prefix + TEXT("streaming/") + Variant, Source, NSLOCTEXT("RE2UE", "ExtractKindStreaming", "Streaming").ToString(), true);
+							}
+							continue;
+						}
+					}
 					const bool bAlreadySeen = Seen.Contains(Resource);
 					Add(Resource, Source, bScene ? TEXT("SCN/PFB") : bBank ? TEXT("MOTBANK") : bList ? TEXT("MOTLIST") : TEXT("MOTFSM2"), false);
 					if (!Archives.Find(Resource)) continue;
