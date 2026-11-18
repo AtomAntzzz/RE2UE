@@ -1,0 +1,159 @@
+{
+  "capture": {
+    "pid": 58892,
+    "materials": [
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat",
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_teeth_Mat.MI_ch001_00_10_teeth_Mat",
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeNeutralRepair/Materials/MI_human_eyeball_01_Mat.MI_human_eyeball_01_Mat",
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/CorneaRepair/Materials/MI_human_cornea_Mat.MI_human_cornea_Mat",
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/EyeAORepair/Materials/MI_human_eye_shadow_Mat.MI_human_eye_shadow_Mat",
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_tear_Mat.MI_human_tear_Mat",
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyebrow_00_Mat.MI_human_eyebrow_00_Mat",
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_ch001_00_10_beard_Mat.MI_ch001_00_10_beard_Mat",
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/SourceInputRepair/Materials/MI_ch001_00_10_skin_Mat.MI_ch001_00_10_skin_Mat",
+      "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/MI_human_eyelash_Mat.MI_human_eyelash_Mat"
+    ],
+    "actor": "/Game/RE2UE/ThreeGameAcceptance/L_MaterialGallery41.L_MaterialGallery41:PersistentLevel.SkeletalMeshActor_11",
+    "eyeAim": [
+      623.5750182605246,
+      2393.948729186038,
+      167.86436436845645
+    ]
+  },
+  "raw_images": {
+    "head.png": {
+      "file": "head.png",
+      "sha256": "67ec7edd2d3d044fa45776e9c7830a3df6c4141f2eef16ab297da08afa4f61a0"
+    },
+    "eyes.png": {
+      "file": "eyes.png",
+      "sha256": "8cbbffd8ad062f457659c3070c9107560fdfa1428fa52dc528ab9d6015678ba2"
+    },
+    "face-front.png": {
+      "file": "face-front.png",
+      "sha256": "f28387d185800eeff9edaa90f57ad6cdd146b75a87c59167316053c9eaeb4ad6"
+    },
+    "eyes-front.png": {
+      "file": "eyes-front.png",
+      "sha256": "b01292cf0d0d05e1ca21f948356fe06f04d3c28e5c69f0cc7e5a8fb001b7755d"
+    }
+  },
+  "inputs": {
+    "1674e3.dxbc": {
+      "file": "1674e3.dxbc",
+      "sha256": "e3ccaf720160952646882096eece4378f7980441f648736ce9855dba6ab39236"
+    },
+    "oni-head-nine-materials.json": {
+      "file": "oni-head-nine-materials.json",
+      "sha256": "3f5423fffc742797b974fddb4268a049e36dbd5d9d103fd1599fbd2c6af36e6d"
+    },
+    "materialshader\\texture\\parallax_eye_msk4.tex.251111100": {
+      "file": "parallax_eye_msk4.tex.251111100",
+      "sha256": "54fac9e921710775e88c716dd1e7cce429fa27d6352436621e6513c87582fb72"
+    },
+    "art\\model\\common\\textures\\human\\eye\\human_eyeball_01_albd.tex.251111100": {
+      "file": "human_eyeball_01_albd.tex.251111100",
+      "sha256": "6a934c7c09d40ce47925824eb807c71edfc340000d6f31003d616c3a3d5b31e3"
+    },
+    "streaming\\materialshader\\texture\\parallax_eye_msk4.tex.251111100": {
+      "file": "parallax_eye_msk4.tex.251111100",
+      "sha256": "1c648d800aabf07a8112b37ec4d858bbb1bae0cc94fa6673695028338ef5d82d"
+    },
+    "streaming\\art\\model\\common\\textures\\human\\eye\\human_eyeball_01_albd.tex.251111100": {
+      "file": "human_eyeball_01_albd.tex.251111100",
+      "sha256": "365b992a3b77cabcda9ce770d1715d0e81f8a90024db5fc955d544e7fd2eb98d"
+    }
+  },
+  "source_pixel_projection": {
+    "pixels": 739,
+    "height_alpha_nonzero": 439,
+    "alpha_quantiles": [
+      0.0,
+      0.0,
+      0.023529411764705882,
+      0.1693197881974933,
+      0.32941176470588235
+    ],
+    "displacement_norm_quantiles": [
+      0.0,
+      0.00379546004202591,
+      0.05407833601873335,
+      0.07663033746113194,
+      0.0795699259046896
+    ],
+    "near_zero_denom": 0,
+    "before_mean_linear_rgb": [
+      0.1446260805608456,
+      0.11666954806117598,
+      0.09743673876595504
+    ],
+    "after_mean_linear_rgb": [
+      0.1458133237693496,
+      0.11746180865954732,
+      0.09795490485155876
+    ],
+    "changed_by_0p01": 187,
+    "changed_by_0p05": 11
+  },
+  "diagnostic": {
+    "editor_pid": 66748,
+    "folder": "/Game/RE2UEAcceptance/OniEyeRefractionReview",
+    "slot": 2,
+    "switch": "OniEyeRefractionProbe",
+    "raw_images": {
+      "disabled-eyes.png": {
+        "file": "disabled-eyes.png",
+        "sha256": "8303b74e900bf2bab007e26eb6496b22a0d29aee0db3fc81cf4bc57121981439"
+      },
+      "refracted-eyes.png": {
+        "file": "refracted-eyes.png",
+        "sha256": "e156d046356585da309462eeaf823308e1f0c6fe597b108c266b6b5a32dd0101"
+      }
+    },
+    "note": "Single-pass images are qualitative; texture streaming or temporal differences can affect raw pixel differences.",
+    "repeat": {
+      "pid": 68780,
+      "order": [
+        "off-a",
+        "on",
+        "off-b"
+      ],
+      "fixed_fov_degrees": 12,
+      "render_target": [
+        1536,
+        1024
+      ],
+      "capture_seconds_per_state": 4,
+      "off_render_flags": [
+        "TemporalAA",
+        "MotionBlur"
+      ],
+      "crop_boxes_xyxy_end_exclusive": [
+        [
+          390,
+          420,
+          745,
+          630
+        ],
+        [
+          940,
+          370,
+          1250,
+          560
+        ]
+      ],
+      "crop_pixels": 133450,
+      "numbers": "absolute maximum per-pixel RGB channel delta on 0..255 in both rectangular eye crops, includes lids",
+      "delta_over_20_pixels": {
+        "off-a_v_on": 393,
+        "off-b_v_on": 390,
+        "off-a_v_off-b": 22
+      },
+      "raw_sha256": {
+        "off-a": "5ec582b8e451b6a5a2c2642462134ae5381cd6488ad470228eb839393677b794",
+        "on": "d848dd5352bc08c9072c21bec6687d8f37818e0ab66c6fe16bd1319b49d6692b",
+        "off-b": "03ae88c659a18d2d00c751f7ea2fa616416bb9a660202cbe15d65f1e79008e39"
+      }
+    }
+  }
+}
