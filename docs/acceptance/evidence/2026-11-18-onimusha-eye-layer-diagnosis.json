@@ -1,0 +1,216 @@
+{
+  "scope": "Diagnostic only; no new support or complete-eye visual pass.",
+  "pid": 148924,
+  "source_render_uv": {
+    "triangleCount": 964,
+    "cornerCount": 2892,
+    "positionMaxError": 7.64509807641064e-06,
+    "uvMaxError": 0.0,
+    "uvOverOneThousandth": 0,
+    "sourceUVBounds": [
+      [
+        0.006351470947265625,
+        0.005100250244140625
+      ],
+      [
+        0.99169921875,
+        0.99267578125
+      ]
+    ],
+    "renderUVBounds": [
+      [
+        0.006351470947265625,
+        0.005100250244140625
+      ],
+      [
+        0.99169921875,
+        0.99267578125
+      ]
+    ]
+  },
+  "source_geometry_layers": {
+    "scope": "LOD0 source geometry, Part0 only; nearest two-sided depth, skin occlusion. No alpha, deformation, lighting, shadows or UE draw order. Geometry coverage alone cannot prove a shader defect.",
+    "rows": [
+      {
+        "material": 0,
+        "name": "human_eyelash_Mat",
+        "nearerPixels": 86,
+        "visibleEyePixels": 739
+      },
+      {
+        "material": 3,
+        "name": "human_cornea_Mat",
+        "nearerPixels": 739,
+        "visibleEyePixels": 739
+      },
+      {
+        "material": 4,
+        "name": "human_eye_shadow_Mat",
+        "nearerPixels": 493,
+        "visibleEyePixels": 739
+      },
+      {
+        "material": 5,
+        "name": "human_tear_Mat",
+        "nearerPixels": 90,
+        "visibleEyePixels": 739
+      }
+    ]
+  },
+  "capture_statistics": {
+    "scope": "Nearest-neighbor crops and statistics over a fixed independently projected source-eye footprint. Diagnostic layer isolation; no image recoloring. These counts do not establish correct appearance.",
+    "crop": [
+      488,
+      391,
+      637,
+      430
+    ],
+    "rows": [
+      {
+        "label": "base",
+        "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\final-material-captures-oni-eye-unlit-phased-formal-eye-only-skin-eye-teeth\\25-OnimushaWOTS-Initial29\\lit.png",
+        "sha256": "2eece57fb9cb2f0663dbc36d39f47af9602500eb11ad9cacc230eb8277e9bc72",
+        "meanRGB": [
+          36.30446549391069,
+          30.098782138024358,
+          25.929634641407308
+        ],
+        "medianRGB": [
+          13.0,
+          6.0,
+          3.0
+        ],
+        "maxRGBUnder40": 460,
+        "eyeMaskPixels": 739,
+        "repository_image": "2026-11-18-onimusha-eye-layer-00.png"
+      },
+      {
+        "label": "lashes",
+        "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\final-material-captures-oni-eye-unlit-phased-formal-eye-plus-lashes-only\\25-OnimushaWOTS-Initial29\\lit.png",
+        "sha256": "cabcf5cd878feda349e12a1703248c279c2a8e7015db5135e311be2ad37b4f58",
+        "meanRGB": [
+          29.24492557510149,
+          24.40189445196211,
+          21.07577807848444
+        ],
+        "medianRGB": [
+          10.0,
+          5.0,
+          3.0
+        ],
+        "maxRGBUnder40": 505,
+        "eyeMaskPixels": 739,
+        "repository_image": "2026-11-18-onimusha-eye-layer-01.png"
+      },
+      {
+        "label": "tear",
+        "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\final-material-captures-oni-eye-unlit-phased-formal-eye-plus-tear-only\\25-OnimushaWOTS-Initial29\\lit.png",
+        "sha256": "26dbebdc6988594f3673090499ec827d520ca48cf8be0fc645c52e34a27aaf7f",
+        "meanRGB": [
+          45.208389715832205,
+          32.48173207036536,
+          28.557510148849797
+        ],
+        "medianRGB": [
+          19.0,
+          11.0,
+          7.0
+        ],
+        "maxRGBUnder40": 426,
+        "eyeMaskPixels": 739,
+        "repository_image": "2026-11-18-onimusha-eye-layer-02.png"
+      },
+      {
+        "label": "ao",
+        "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\final-material-captures-oni-eye-unlit-phased-formal-eye-plus-ao-only\\25-OnimushaWOTS-Initial29\\lit.png",
+        "sha256": "76046e36e27399f157b674518bc6de8268359a3fce372d9a280138bc90c4b2b5",
+        "meanRGB": [
+          23.047361299052774,
+          18.849797023004058,
+          15.930987821380244
+        ],
+        "medianRGB": [
+          4.0,
+          1.0,
+          1.0
+        ],
+        "maxRGBUnder40": 558,
+        "eyeMaskPixels": 739,
+        "repository_image": "2026-11-18-onimusha-eye-layer-03.png"
+      },
+      {
+        "label": "cornea",
+        "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\final-material-captures-oni-eye-unlit-phased-formal-eye-plus-cornea-only\\25-OnimushaWOTS-Initial29\\lit.png",
+        "sha256": "451b566b39544ff7230b201d60ba524e6798882dfd1c89bf7d073f87d69fb647",
+        "meanRGB": [
+          32.50608930987821,
+          26.72936400541272,
+          22.86874154262517
+        ],
+        "medianRGB": [
+          10.0,
+          5.0,
+          2.0
+        ],
+        "maxRGBUnder40": 479,
+        "eyeMaskPixels": 739,
+        "repository_image": "2026-11-18-onimusha-eye-layer-04.png"
+      },
+      {
+        "label": "all layers",
+        "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\oni-eye-phased-lights-formal-all-slots\\lit.png",
+        "sha256": "00a802b4c8984f3515871a8c6606cfa8828cd39267726c3267311e3aecdad8f9",
+        "meanRGB": [
+          26.783491204330176,
+          18.886332882273344,
+          16.584573748308525
+        ],
+        "medianRGB": [
+          4.0,
+          2.0,
+          1.0
+        ],
+        "maxRGBUnder40": 556,
+        "eyeMaskPixels": 739,
+        "repository_image": "2026-11-18-onimusha-eye-layer-05.png"
+      }
+    ]
+  },
+  "ao_console_control": {
+    "original_and_restored": {
+      "r.AmbientOcclusionLevels": -1,
+      "r.Lumen.ScreenProbeGather.ShortRangeAO": 1
+    },
+    "diagnostic_values": 0,
+    "visual_result": "Eye remains dark; no sole lighting cause proven."
+  },
+  "phased_light_capture": {
+    "image": "C:\\Users\\14382\\Documents\\Codex\\2026-11-17\\re2ue-re-steam-worktree\\work\\oni-eye-phased-lights-formal-all-slots\\lit.png",
+    "sha256": "00a802b4c8984f3515871a8c6606cfa8828cd39267726c3267311e3aecdad8f9",
+    "cameraLocation": [
+      454.68285466008206,
+      2815.191843828337,
+      272.31714533991783
+    ],
+    "cameraRotation": {
+      "pitch": -18.280994156924976,
+      "yaw": -70.7099537808112,
+      "roll": -1.7181537274925396e-07
+    },
+    "captureSource": "SCS_FINAL_COLOR_LDR",
+    "fixedExposureEV100": 0,
+    "sunIntensity": 3,
+    "scope": "Diagnostic: formal saved materials; fill lights applied in an earlier remote call. No source assets or map saved.",
+    "pid": 148924,
+    "lights": [
+      {
+        "intensity": 5.0,
+        "castShadows": false
+      },
+      {
+        "intensity": 2.0,
+        "castShadows": false
+      }
+    ]
+  }
+}
