@@ -1,0 +1,2178 @@
+{
+  "build": 24769601,
+  "publication": {
+    "root": "F:/Reverse/REEngine/output/ONIMUSHA-DLC-Motion-20261118",
+    "native": "F:/UEProject/G004/Saved/RE2UE/Tests/ActualExtractor/AB9DB96C44A741DC3813138F66CC2788/OniDlcMotionOwners/Extracted",
+    "package": "F:/Reverse/REEngine/output/ONIMUSHA-DLC-Motion-20261118/ONIMUSHA_DLCMotionOwners_20261118.reassetlib",
+    "sha256": "0eb30947c80c9f36363edd218b6b15f807d94681689617eb6c6768c1a369fd71",
+    "selected": 72,
+    "totalBytes": 115797884,
+    "additionalNativeFiles": [],
+    "nativeTest": "Success"
+  },
+  "ownerPrefabs": [
+    {
+      "prefab": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/action/player/_prefab/_dlc/gauntlet00000001/partslist/gauntlet/ch001_32_60.pfb.18",
+      "type": "via.render.Mesh",
+      "index": 3,
+      "fields": {
+        "v2": "@Art/Model/Character/ch0/ch001_32/60/ch001_32_60.mesh",
+        "v3": "Art/Model/Character/ch0/ch001_32/60/ch001_32_60.mdf2"
+      }
+    },
+    {
+      "prefab": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/action/player/_prefab/_dlc/gauntlet00000001/partslist/gauntlet/ch001_32_60.pfb.18",
+      "type": "via.motion.Motion",
+      "index": 15,
+      "fields": {
+        "MotionBankAsset": "Motion/Gimmick/ch001/32/60/ch001_32_60.motbank"
+      }
+    },
+    {
+      "prefab": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/action/player/_prefab/_dlc/gauntlet00000001/partslist/gauntlet/ch001_32_60_hq.pfb.18",
+      "type": "via.render.Mesh",
+      "index": 3,
+      "fields": {
+        "v2": "@Art/Model/Character/ch0/ch001_32/60/ch001_32_60.mesh",
+        "v3": "Art/Model/Character/ch0/ch001_32/60/ch001_32_60.mdf2"
+      }
+    },
+    {
+      "prefab": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/action/player/_prefab/_dlc/gauntlet00000001/partslist/gauntlet/ch001_32_60_hq.pfb.18",
+      "type": "via.motion.Motion",
+      "index": 15,
+      "fields": {
+        "MotionBankAsset": "Motion/Gimmick/ch001/32/60/ch001_32_60.motbank"
+      }
+    },
+    {
+      "prefab": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/gimmick/gm800/gm800_001_00/prefabparts/_dlc/sword00000000003/it000_0230_10.pfb.18",
+      "type": "via.render.Mesh",
+      "index": 3,
+      "fields": {
+        "v2": "Art/Model/Item/it0/it000_0230/it000_0230_10.mesh",
+        "v3": "Art/Model/Item/it0/it000_0230/it000_0230_10_A.mdf2"
+      }
+    },
+    {
+      "prefab": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/gimmick/gm800/gm800_001_00/prefabparts/_dlc/sword00000000003/it000_0230_10.pfb.18",
+      "type": "via.motion.Motion",
+      "index": 16,
+      "fields": {
+        "MotionBankAsset": "Motion/Gimmick/it000/0230/10/it000_0230_10.motbank"
+      }
+    },
+    {
+      "prefab": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/gimmick/gm800/gm800_001_00/prefabparts/_dlc/sword00000000003/it000_0230_10_hq.pfb.18",
+      "type": "via.render.Mesh",
+      "index": 3,
+      "fields": {
+        "v2": "Art/Model/Item/it0/it000_0230/it000_0230_60.mesh",
+        "v3": "Art/Model/Item/it0/it000_0230/it000_0230_60_A_event_00.mdf2"
+      }
+    },
+    {
+      "prefab": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm/gamedesign/gimmick/gm800/gm800_001_00/prefabparts/_dlc/sword00000000003/it000_0230_10_hq.pfb.18",
+      "type": "via.motion.Motion",
+      "index": 16,
+      "fields": {
+        "MotionBankAsset": "Motion/Gimmick/it000/0230/10/it000_0230_10.motbank"
+      }
+    }
+  ],
+  "prefabPaks": {
+    "natives/stm/gamedesign/action/player/_prefab/_dlc/gauntlet00000001/partslist/gauntlet/ch001_32_60.pfb.18": {
+      "sha": "74545892b75213f23df32dbfc9640401782cfbab6167ad6ca4b3918157a3a715",
+      "hits": [
+        {
+          "pak": "re_chunk_000.pak.patch_001.pak",
+          "sha": "74545892b75213f23df32dbfc9640401782cfbab6167ad6ca4b3918157a3a715"
+        },
+        {
+          "pak": "re_dlc_stm_3935760.pak",
+          "sha": "74545892b75213f23df32dbfc9640401782cfbab6167ad6ca4b3918157a3a715"
+        }
+      ]
+    },
+    "natives/stm/gamedesign/action/player/_prefab/_dlc/gauntlet00000001/partslist/gauntlet/ch001_32_60_hq.pfb.18": {
+      "sha": "63dbd1e73a4f2de0467f89aef633137480fff099b1f2cdf306961018225ae56c",
+      "hits": [
+        {
+          "pak": "re_chunk_000.pak.patch_001.pak",
+          "sha": "63dbd1e73a4f2de0467f89aef633137480fff099b1f2cdf306961018225ae56c"
+        },
+        {
+          "pak": "re_dlc_stm_3935760.pak",
+          "sha": "63dbd1e73a4f2de0467f89aef633137480fff099b1f2cdf306961018225ae56c"
+        }
+      ]
+    },
+    "natives/stm/gamedesign/gimmick/gm800/gm800_001_00/prefabparts/_dlc/sword00000000003/it000_0230_10.pfb.18": {
+      "sha": "4a7fa7a8bdd761e71076caae5706c6a4eaf695c955bc9dbf934fff0a0e5c3b0f",
+      "hits": [
+        {
+          "pak": "re_chunk_000.pak.patch_001.pak",
+          "sha": "4a7fa7a8bdd761e71076caae5706c6a4eaf695c955bc9dbf934fff0a0e5c3b0f"
+        },
+        {
+          "pak": "re_dlc_stm_3935660.pak",
+          "sha": "4a7fa7a8bdd761e71076caae5706c6a4eaf695c955bc9dbf934fff0a0e5c3b0f"
+        }
+      ]
+    },
+    "natives/stm/gamedesign/gimmick/gm800/gm800_001_00/prefabparts/_dlc/sword00000000003/it000_0230_10_hq.pfb.18": {
+      "sha": "9c74351cd7dbc1e91fd46571e8fc5712914e3871a61d5e479cce954a4236ad14",
+      "hits": [
+        {
+          "pak": "re_chunk_000.pak.patch_001.pak",
+          "sha": "9c74351cd7dbc1e91fd46571e8fc5712914e3871a61d5e479cce954a4236ad14"
+        },
+        {
+          "pak": "re_dlc_stm_3935660.pak",
+          "sha": "9c74351cd7dbc1e91fd46571e8fc5712914e3871a61d5e479cce954a4236ad14"
+        }
+      ]
+    }
+  },
+  "sources": {
+    "natives/stm/art/model/character/ch0/ch001_32/60/ch001_32_60.mdf2.51": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 75314,
+      "sha256": "52a97afa1d0136379d46e534a3ce8636605bc5cd8fa788bd06fec307ba0a1236"
+    },
+    "natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motbank.4": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 166,
+      "sha256": "2fdd56ad6346f990ac8e9d8066c6ecad8143674b64c25d4d5473cf1904fc35c9"
+    },
+    "natives/stm/art/model/item/it0/it000_0230/it000_0230_10.mesh.260209350": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 732848,
+      "sha256": "fd70e7e89c1a59f5ebcb552d608d7e3bb1b1017c44099bbb7f9ef049ab2bd04f"
+    },
+    "natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motlist.1036": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 28000,
+      "sha256": "145fc8b0b192045d1fd691abc61a1d721beeec5edc865361344404acbb8206c8"
+    },
+    "natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motbank.4": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 174,
+      "sha256": "5578e95b71e688c59bc328744c6b4df919f9bc7bbd92b2966abc792db5ad7198"
+    },
+    "natives/stm/art/model/item/it0/it000_0230/it000_0230_10_a.mdf2.51": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 60086,
+      "sha256": "fed94bfc54d0fcfd45c2d0584089e1f65e4aeb8939894ca6d26c12634a75f811"
+    },
+    "natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motlist.1036": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 41568,
+      "sha256": "07964154baad8b988dc3e83670d652c7c89c2aa5ed72eb11582bc95f2eae943d"
+    },
+    "natives/stm/art/model/character/ch0/ch001_32/60/ch001_32_60.mesh.260209350": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 4250032,
+      "sha256": "004ec473deb1eb8ffb0e7800f76152a9f7b5eccb2f4f74088bb16dc4132ce8ad"
+    },
+    "natives/stm/systems/rendering/nullwhite.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 568,
+      "sha256": "9b5571054eef09d67deeb395272368e6caf18af68060415148932fd929a2eea9"
+    },
+    "natives/stm/streaming/materialshader/texture/sweat_sample_msk1.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 391320,
+      "sha256": "c45de402080d1bf01c320af12fd4c47a1574791c7acc32049e6633711a043720"
+    },
+    "natives/stm/streaming/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_wrist_mat_nrro.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 5594808,
+      "sha256": "95c77b5cb420dc7e77d4f68c7af90fd67d3f68387afa8d4c5f222cef71abc680"
+    },
+    "natives/stm/materialshader/texture/nulltexture/null_stcm.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 312,
+      "sha256": "4d25c0787130de7e751d708977aa9373c91175ba2b8a6387608ddcef1ea97179"
+    },
+    "natives/stm/_develop/pub/model/item/it0/it000_0230/texture/it000_0230_00_nrro.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 351896,
+      "sha256": "5a7c76ab1e4eb3ededd707e784ef75c666798d782f90761f87b7f79d36999a81"
+    },
+    "natives/stm/art/model/common/textures/dynamic_alteration/mud/mud_tiling_nrrm.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 89736,
+      "sha256": "5310e701b793370f97f3ddfd4acb9ec092cb0a68385edb2e58bf585592e3b581"
+    },
+    "natives/stm/materialshader/texture/blood_sample_msk3.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 24184,
+      "sha256": "4f1bdee0034f54d67262b6db4903d49651e881c0ac283794e231a32609da1217"
+    },
+    "natives/stm/art/model/item/it0/it000_0230/texture/it000_0230_00_albd.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 48776,
+      "sha256": "e3ae5e9a0d50219789a70bf7006a4a716f0008af6bf2a53b8abf12e409f2abb7"
+    },
+    "natives/stm/materialshader/texture/nulltexture/null_allblack.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 568,
+      "sha256": "88f1af3fba86d19f268a2df41c7d5c6fc04b5604c489dc992c003c580400bfa3"
+    },
+    "natives/stm/re_engine_library/vfx_library/texture/tex_vectorfield/tex_capcom_vectorfield_0003_msk4.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 262200,
+      "sha256": "c2e44ae08c174b142b70a9992d2be65d864c4038efd471a9af2f3bfe5ae545f1"
+    },
+    "natives/stm/materialshader/texture/sweat_sample_msk1.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 63608,
+      "sha256": "b64c01e31883902ef80091cae232de66a0e81ac2367fb09799c1e4e9351b651e"
+    },
+    "natives/stm/_develop/pub/model/item/it0/it000_0230/texture/it000_0230_00_albd.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 179864,
+      "sha256": "f3a167bc09e4e091cbec8788fb100849abce40d24db1223726c8248045cd93f1"
+    },
+    "natives/stm/streaming/art/model/item/it0/it000_0230/texture/it000_0230_00_albd.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 2801336,
+      "sha256": "048fa0f470cd50fc58f41bf443b336797e6e0611b1df24e062031c0dd59642f5"
+    },
+    "natives/stm/art/vfx/resources/_texture/shader/19_shader_noise_900_msk4.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 24184,
+      "sha256": "8da61c05d6e25fba341aafc9afaec6368fbefa55e91cf1fd83724f2987090328"
+    },
+    "natives/stm/_develop/pub/model/item/it0/it000_0230/texture/it000_0230_00_ffw.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 48776,
+      "sha256": "2cdc91199dc81529cc2cb04655fc88b28fec6c7813132dcbb5770521c918eeea"
+    },
+    "natives/stm/art/model/character/ch0/ch001_50/00/textures/ch001_50_00_hand_mat_nrro.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 89736,
+      "sha256": "582074e7501c9ecc6d47bcccaa6c26518edd90793b7e9f8bcf784e3c66999b47"
+    },
+    "natives/stm/art/vfx/resources/_texture/shader/19_shader_crack_000_msk3.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 704168,
+      "sha256": "13d6cab0ac3211385d092bd768335b30ae0781f3c3aa8bc8f3e8427757827dfb"
+    },
+    "natives/stm/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_red_mat_nrro.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 89736,
+      "sha256": "748a728a16c97f93433d2cd3bc858351117c02c1623d5f61fafe29ffd4fcc734"
+    },
+    "natives/stm/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_red_mat_cvt.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 48776,
+      "sha256": "2402254ab5415e60e062546813ace291f455a5e4bfc761826511be98b5a1de20"
+    },
+    "natives/stm/streaming/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_wrist_mat_emi.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 2801336,
+      "sha256": "3f40c516a45304bb60b6ae56dfb4f1f44579288a5d0a1ad049f782f9760c2eaa"
+    },
+    "natives/stm/materialshader/texture/nulltexture/nullblack_alpha_msk4.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 568,
+      "sha256": "88f1af3fba86d19f268a2df41c7d5c6fc04b5604c489dc992c003c580400bfa3"
+    },
+    "natives/stm/streaming/art/model/item/it0/it000_0230/texture/it000_0230_00_alp.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 2801336,
+      "sha256": "c8e399b5dd2794df56f3390040747ab7b52c792c9f9faac93c564be83f0a23a5"
+    },
+    "natives/stm/systems/rendering/nullgray.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 312,
+      "sha256": "8900b84ae41ed7559e9c1d0e1fa5b0755afb9ca81dbed51a139736dd86d0b9a5"
+    },
+    "natives/stm/streaming/_develop/pub/model/item/it0/it000_0230/texture/it000_0230_00_ffw.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 179864,
+      "sha256": "8d420d013cb29739aaffe4996e2cc41ef6c24709b0a3c78452efcd148c4013a1"
+    },
+    "natives/stm/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_wrist_mat_albd.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 89736,
+      "sha256": "4083945bfc6845d3969d6878652b687e7439f98faf9a102908ad5d822cfb4625"
+    },
+    "natives/stm/systems/rendering/nullnormalroughnessocclusion.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 568,
+      "sha256": "c308cba3e387344752867f2a46866be21cf3b73305fa4f456101c8ba191f4d54"
+    },
+    "natives/stm/streaming/art/model/item/it0/it000_0230/texture/it000_0230_00_nrro.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 5594808,
+      "sha256": "4aa65f7a4b66864c40b2f0e15184ce83cb4d3c77f9b15990e0b19e2de4d3fb02"
+    },
+    "natives/stm/streaming/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_wrist_mat_albd.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 5594808,
+      "sha256": "7b80c0f4c63481b7de056479a35b176831bd2fae5d6122e4a3d93564e20cbce5"
+    },
+    "natives/stm/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_wrist_mat_emi.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 48776,
+      "sha256": "8b8eb0c5dcade9695acce8c5c8c51a6b510f3af62a22d778f1d2e5421edfd1f0"
+    },
+    "natives/stm/streaming/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_red_mat_albd.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 5594808,
+      "sha256": "8013b0590baa66dd8efb81ba68a4f463188bb394ca909ede9585332ce7e0f554"
+    },
+    "natives/stm/streaming/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_red_mat_nrro.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 5594808,
+      "sha256": "6ee1ab3f8579614a50077c28f203d55eb2613c6f1c94d091d820c840522ca882"
+    },
+    "natives/stm/art/model/character/ch0/ch001_50/00/textures/ch001_50_00_detail.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 96616,
+      "sha256": "8a62833ff85c84ae9a834c548e40dbd86e0acb682a107b03befd5e3f17c621dd"
+    },
+    "natives/stm/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_red_mat_emi.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 48776,
+      "sha256": "bff160f474dde4c8d84d646e851fa0628c3fc5648ec2890acc085fc4757e3c99"
+    },
+    "natives/stm/materialshader/texture/nulltexture/null_cvt.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 312,
+      "sha256": "1e455f0704025ee500d84b2f37d7eb3cc1d285a329ac065108562291b11087aa"
+    },
+    "natives/stm/streaming/_develop/pub/model/item/it0/it000_0230/texture/it000_0230_00_nrro.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 22372040,
+      "sha256": "219762cc27da08a93a839030599271e050bcad6cd4dd2ba9ac61ffa59a3e3fcf"
+    },
+    "natives/stm/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_wrist_mat_alp.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 48776,
+      "sha256": "8c2a3959ca3e3449b1061d9470b69efeb6f8bd8f2ab41633d8f68ce72f20ced9"
+    },
+    "natives/stm/streaming/art/model/character/ch0/ch001_50/00/textures/ch001_50_00_hand_mat_albd.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 5594808,
+      "sha256": "a6374948367a8059eaa3a52cbd5f9b53b5bf5fdb63cba36f1bcbedebea989203"
+    },
+    "natives/stm/systems/rendering/nullblack.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 568,
+      "sha256": "8fead842eaf9a337d30b2f6b078a6037d4d4c6daef36e476d03207faa5bc524e"
+    },
+    "natives/stm/streaming/materialshader/texture/blood_sample_msk3.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 351896,
+      "sha256": "f3fb0927f632db4c6d88cd8a25600c1d5fda96af194f515040ff239f2f07cc32"
+    },
+    "natives/stm/materialshader/texture/bluenoise_msk1.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 3672,
+      "sha256": "24e7629ace97ce2609c48353bf0e57416a6d23554b20f219bcdf3cd69bf3189a"
+    },
+    "natives/stm/streaming/_develop/pub/model/item/it0/it000_0230/texture/it000_0230_00_alp.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 11189960,
+      "sha256": "d7e9a223fb894a776da7ef5b8a70364582b5a8c4192d1cd4e8c2b0b3a2fbcb46"
+    },
+    "natives/stm/streaming/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_wrist_mat_alp.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 2801336,
+      "sha256": "b0c5ddd684a2495a2a3a9bd8790b8813ed4ac48921a88db0277f7c8af0dc3693"
+    },
+    "natives/stm/_develop/pub/model/item/it0/it000_0230/texture/it000_0230_00_alp.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 179864,
+      "sha256": "f0fc1045daea43ed90d43ef6211d377d51f19c193055b9c94a7ceb0236b6d419"
+    },
+    "natives/stm/streaming/_develop/pub/model/item/it0/it000_0230/texture/it000_0230_00_albd.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 11189960,
+      "sha256": "91804ae8391e31559726f200315c43c0096aad7e78d9b82bc5075117fcf2f910"
+    },
+    "natives/stm/streaming/art/model/character/ch0/ch001_50/00/textures/ch001_50_00_blood_msk3.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 179864,
+      "sha256": "8c7953337cb8a807f3310694b5a9e6d38e2374c2170f65dade942e2b2ccd4278"
+    },
+    "natives/stm/materialshader/texture/furnoise/furpattern_02_fns.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 179864,
+      "sha256": "a97e5db0e8cae2d37dcfadb133c2bafac226285af3c0fb61eb8f2c8ddc8d09f3"
+    },
+    "natives/stm/streaming/art/model/character/ch0/ch001_50/00/textures/ch001_50_00_detail.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 1407464,
+      "sha256": "f360e9a704714376f90f6f5cfdc0241910528b2d8a1b09d6f41a9276bc7a5ba1"
+    },
+    "natives/stm/art/model/character/ch0/ch001_50/00/textures/ch001_50_00_hand_mat_albd.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 89736,
+      "sha256": "fe17b08173bd72969388bdacd462ed95e68693736d79a38eec9415424b881aec"
+    },
+    "natives/stm/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_wrist_mat_nrro.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 89736,
+      "sha256": "e634ff1608d048dbe2432aa658fbf72d0b33c4b663e0a179111590c6288af227"
+    },
+    "natives/stm/streaming/art/model/common/textures/dynamic_alteration/mud/mud_tiling_nrrm.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 1400488,
+      "sha256": "40697fa2f5a4680449ab33e45b5cc213727bf7c16aee9e72085d858e975bd437"
+    },
+    "natives/stm/streaming/art/vfx/resources/_texture/shader/19_shader_noise_900_msk4.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 351896,
+      "sha256": "6034d641dba3eedee2bfb50d783f35cd22247589fa4328c8bb06de4c7697de5a"
+    },
+    "natives/stm/streaming/materialshader/texture/samplenoise_04_msk1.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 179864,
+      "sha256": "3912e460063a7a2cefd927688dc0cc8e4c16af631ba453141ddcde3747e693c0"
+    },
+    "natives/stm/streaming/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_red_mat_cvt.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 2801336,
+      "sha256": "e7397482d762b0789cd025969e78c2d2c4d9a855cc2b56a02f2e2a9e8afea1a3"
+    },
+    "natives/stm/streaming/art/model/character/ch0/ch001_50/00/textures/ch001_50_00_hand_mat_nrro.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 5594808,
+      "sha256": "ca34b19050ec83a9f5fa846816e9396cf53b1a783e17d1741bc0f4c843a2117c"
+    },
+    "natives/stm/streaming/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_red_mat_emi.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 2801336,
+      "sha256": "87b8fdddfcbf12a405c239fd0701f96eccca27f9b97c5345c20f46ca05221c39"
+    },
+    "natives/stm/art/model/character/ch0/ch001_50/00/textures/ch001_50_00_blood_msk3.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 15992,
+      "sha256": "c289af9aa043062196522a427b2ae5c6ec589189ec00efde4ec823b33c04d151"
+    },
+    "natives/stm/art/vfx/texture/common/noise/19_noise_100_msk4.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 2097208,
+      "sha256": "6555e4ad404861d8aef50cbc9dbf52d7b86bd369db46008f29252d65190c7bae"
+    },
+    "natives/stm/art/model/character/ch0/ch001_32/60/textures/ch001_32_60_kote_red_mat_albd.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935760.pak",
+      "bytes": 89736,
+      "sha256": "acd14fd8e3d19d94c4c0859b2139e55ab6ec41c2990602196c458dd9075712d1"
+    },
+    "natives/stm/materialshader/texture/furnoise/furpattern_04_v4_fns.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 179864,
+      "sha256": "42c6bc678cbb6e15ee6d2e68baef1779e1051e6642540fcc34f16e401caa420f"
+    },
+    "natives/stm/materialshader/texture/oil_grd.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 568,
+      "sha256": "c3c070ffafde3e1b99d03489120349afea0647970082643dde3802965f423930"
+    },
+    "natives/stm/art/model/item/it0/it000_0230/texture/it000_0230_00_nrro.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 89736,
+      "sha256": "119c5fd6a4cad454a45dc403085402592b2793b574507eb79a9ab24c0121fc40"
+    },
+    "natives/stm/materialshader/texture/samplenoise_04_msk1.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 15992,
+      "sha256": "1d04572335c9b5fe2500a630318f6bd3a7af9d0b62511e4adfc008dda4a6e994"
+    },
+    "natives/stm/art/model/item/it0/it000_0230/texture/it000_0230_00_alp.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/dlc/re_dlc_stm_3935660.pak",
+      "bytes": 48776,
+      "sha256": "5da408e4179d3434753f355d45b81128d2235a455022b51ce501d627fd39d63c"
+    },
+    "natives/stm/materialshader/texture/blood_gradation.tex.251111100": {
+      "pak": "F:/Program Files (x86)/Steam/steamapps/common/OnimushaWotS/re_chunk_000.pak",
+      "bytes": 568,
+      "sha256": "1d82897af28aeb41880bc2f2da318a4d4f3324a7f6c141bf5a521ae0e966d7a8"
+    }
+  },
+  "imports": [
+    {
+      "pid": 66848,
+      "role": "gauntlet",
+      "key": "ONIMUSHA_DLCMotionOwners_20261118|ONIMUSHA|art/model/character/ch0/ch001_32/60/ch001_32_60.mesh||",
+      "task": "4E20111A4EE064B9FC49A09993BF7663",
+      "result": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "ModelPartsContextChecked": 1,
+        "ApproximateMaterial": 1
+      },
+      "sampleIssues": [
+        "Source default visibility was checked for this multi-part model. Owner associations are checked again on validation.",
+        "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ],
+      "outputCounts": {
+        "Texture2D": 9,
+        "MaterialInstanceConstant": 11,
+        "Skeleton": 1,
+        "SkeletalMesh": 1
+      }
+    },
+    {
+      "pid": 66848,
+      "role": "sheath",
+      "key": "ONIMUSHA_DLCMotionOwners_20261118|ONIMUSHA|art/model/item/it0/it000_0230/it000_0230_10.mesh||",
+      "task": "C992526046F170AB69D1078AA2009423",
+      "result": "<REItemOutcome.FAILED: 4>",
+      "issueCounts": {
+        "ModelPartsContextChecked": 1,
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "ApproximateMaterial": 1,
+        "BatchTargetCollision": 6
+      },
+      "sampleIssues": [
+        "Source default visibility was checked for this multi-part model. Owner associations are checked again on validation.",
+        "The specified file version is missing; other versions will not be used automatically",
+        "A material file in the same folder was matched by material name.",
+        "Materials use a basic surface approximation. Layered effects and game-specific shading may look different.",
+        "Different sources in this batch map to the same target"
+      ],
+      "outputCounts": {}
+    },
+    {
+      "pid": 66848,
+      "role": "gauntlet",
+      "key": "ONIMUSHA_DLCMotionOwners_20261118|ONIMUSHA|motion/gimmick/ch001/32/60/ch001_32_60.motbank||",
+      "task": "B64BCC974FAF4BFCE419CEBF41DD0DCA",
+      "result": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotbankRuntimeSemantics": 1,
+        "AnimationBindingWarning": 8
+      },
+      "sampleIssues": [
+        "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied.",
+        "Target Skeleton omits 50 source bones in complete branches; skipped 11 animation tracks",
+        "Target Skeleton omits 50 source bones in complete branches; skipped 0 animation tracks"
+      ],
+      "outputCounts": {
+        "REMotionLibrarySource": 1,
+        "AnimSequence": 8
+      }
+    },
+    {
+      "pid": 52880,
+      "role": "sheath",
+      "key": "ONIMUSHA_DLCMotionOwners_20261118|ONIMUSHA|art/model/item/it0/it000_0230/it000_0230_10.mesh||",
+      "task": "B0ACC90046B9C6C8BF35EBBFE3A97217",
+      "result": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "ModelPartsContextChecked": 1,
+        "MissingSource": 1,
+        "SharedMaterialFile": 1,
+        "ApproximateMaterial": 1
+      },
+      "sampleIssues": [
+        "Source default visibility was checked for this multi-part model. Owner associations are checked again on validation.",
+        "The specified file version is missing; other versions will not be used automatically",
+        "A material file in the same folder was matched by material name.",
+        "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ],
+      "outputCounts": {
+        "Texture2D": 7,
+        "MaterialInstanceConstant": 10,
+        "Skeleton": 1,
+        "SkeletalMesh": 1
+      }
+    },
+    {
+      "pid": 52880,
+      "role": "sheath",
+      "key": "ONIMUSHA_DLCMotionOwners_20261118|ONIMUSHA|motion/gimmick/it000/0230/10/it000_0230_10.motbank||",
+      "task": "1B9EC8AD4895BD567F0905843DEF58D6",
+      "result": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotbankRuntimeSemantics": 1
+      },
+      "sampleIssues": [
+        "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
+      ],
+      "outputCounts": {
+        "REMotionLibrarySource": 1,
+        "AnimSequence": 12
+      }
+    }
+  ],
+  "reload": {
+    "pid": 67120,
+    "sources": [
+      66848,
+      52880
+    ],
+    "assets": [
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/T_ch001_32_60_kote_red_mat_albd",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/T_Linear_ch001_32_60_kote_red_mat_nrro",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/T_Linear_nullwhite",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/T_ch001_32_60_kote_wrist_mat_albd",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/T_Linear_ch001_32_60_kote_wrist_mat_nrro",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/T_Linear_ch001_32_60_kote_wrist_mat_alp",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/T_nullblack",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/T_ch001_50_00_hand_mat_albd",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/T_Linear_ch001_50_00_hand_mat_nrro",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/MI_ch001_32_60_Kote_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_0f13c69025e1e7ff4e3ab2f1bef8a732",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/MI_ch001_32_60_face_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/MI_ch001_32_60_Kote_string_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_724744b17e29ed53b4caf5371543cde8",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/MI_ch001_32_60_Kote_string2_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/MI_ch001_32_60_Kote_Wrist_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_ce3c9834b51e160c10fb5c55ff396a39",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/MI_ch001_32_60_Kote_Black_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_77303f13f68ad24cad5913c5eb66074e",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/MI_ch001_32_60_Kote_Hand_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/SKEL_ch001_32_60",
+        "kind": "Skeleton"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/SK_ch001_32_60",
+        "kind": "SkeletalMesh",
+        "skeleton": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/SKEL_ch001_32_60.SKEL_ch001_32_60"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/ML_ch001_32_60",
+        "jsonSHA256": "5819a4b6b2e30fe9c98729f6ede7797078d69913675288bc9fc80efddf5f14a6"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/A_ch001_32_60_bank0_0_0_ch001_32_60_000_Loop",
+        "bones": 107,
+        "changed": 0,
+        "length": 0.01666666753590107,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "R_Shoulder",
+            "kind": "translation",
+            "error": 3.5762786865234375e-07,
+            "actual": [
+              2.0,
+              4.999999523162842,
+              16.0
+            ],
+            "expected": [
+              1.9999999552965164,
+              4.999999701976776,
+              15.999999642372131
+            ]
+          }
+        ],
+        "varying": 0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/A_ch001_32_60_bank0_1_1_ch001_32_60_001",
+        "bones": 107,
+        "changed": 26,
+        "length": 0.20000000298023224,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "R_D03",
+            "kind": "translation",
+            "error": 2.086162567138672e-07,
+            "actual": [
+              -6.615816593170166,
+              0.0,
+              5.819092273712158
+            ],
+            "expected": [
+              -6.615816801786423,
+              -9.302297806481488e-16,
+              5.819092318415642
+            ]
+          },
+          {
+            "frame": 12,
+            "bone": "R_D03",
+            "kind": "translation",
+            "error": 8.940696716308594e-08,
+            "actual": [
+              -3.415395975112915,
+              0.0,
+              4.792368412017822
+            ],
+            "expected": [
+              -3.415396064519882,
+              -9.302297806481488e-16,
+              4.792368412017822
+            ]
+          }
+        ],
+        "varying": 43
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/A_ch001_32_60_bank0_2_2_ch001_32_60_002",
+        "bones": 107,
+        "changed": 26,
+        "length": 0.3499999940395355,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "R_D03",
+            "kind": "translation",
+            "error": 3.2782554626464844e-07,
+            "actual": [
+              -3.415395736694336,
+              0.0,
+              4.792368412017822
+            ],
+            "expected": [
+              -3.415396064519882,
+              -9.302297806481488e-16,
+              4.792368412017822
+            ]
+          },
+          {
+            "frame": 21,
+            "bone": "R_D03",
+            "kind": "translation",
+            "error": 2.086162567138672e-07,
+            "actual": [
+              -9.016133308410645,
+              0.0,
+              6.589134693145752
+            ],
+            "expected": [
+              -9.016133099794388,
+              -9.302297806481488e-16,
+              6.589134782552719
+            ]
+          }
+        ],
+        "varying": 44
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/A_ch001_32_60_bank0_3_3_ch001_32_60_003_Loop",
+        "bones": 107,
+        "changed": 0,
+        "length": 0.01666666753590107,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "R_Shoulder",
+            "kind": "translation",
+            "error": 3.5762786865234375e-07,
+            "actual": [
+              2.0,
+              4.999999523162842,
+              16.0
+            ],
+            "expected": [
+              1.9999999552965164,
+              4.999999701976776,
+              15.999999642372131
+            ]
+          }
+        ],
+        "varying": 0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/A_ch001_32_60_bank0_4_4_ch001_32_60_0010_Loop",
+        "bones": 107,
+        "changed": 0,
+        "length": 0.01666666753590107,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "R_Shoulder",
+            "kind": "translation",
+            "error": 0.0,
+            "actual": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "expected": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "varying": 0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/A_ch001_32_60_bank0_5_5_ch001_32_60_0011",
+        "bones": 107,
+        "changed": 2,
+        "length": 0.3333333432674408,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "kote_OniHead_Upper_00",
+            "kind": "translation",
+            "error": 0.0,
+            "actual": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "expected": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 20,
+            "bone": "kote_OniHead_Upper_00",
+            "kind": "translation",
+            "error": 7.450580596923828e-08,
+            "actual": [
+              3.766227960586548,
+              0.0,
+              0.0
+            ],
+            "expected": [
+              3.766227886080742,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "varying": 2
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/A_ch001_32_60_bank0_6_6_ch001_32_60_0012",
+        "bones": 107,
+        "changed": 2,
+        "length": 0.3166666626930237,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "kote_OniHead_Upper_00",
+            "kind": "translation",
+            "error": 7.450580596923828e-08,
+            "actual": [
+              3.766227960586548,
+              0.0,
+              0.0
+            ],
+            "expected": [
+              3.766227886080742,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "frame": 19,
+            "bone": "kote_OniHead_Upper_00",
+            "kind": "translation",
+            "error": 0.0,
+            "actual": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "expected": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "varying": 2
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/gauntlet/A_ch001_32_60_bank0_7_7_ch001_32_60_0013_Loop",
+        "bones": 107,
+        "changed": 0,
+        "length": 0.01666666753590107,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "R_Shoulder",
+            "kind": "translation",
+            "error": 0.0,
+            "actual": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "expected": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "varying": 0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/art/model/item/it0/it000_0230/texture/T_it000_0230_00_albd",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/art/model/item/it0/it000_0230/texture/T_Linear_it000_0230_00_nrro",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/systems/rendering/T_nullblack",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/art/model/item/it0/it000_0230/texture/T_Linear_it000_0230_00_alp",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/_develop/pub/model/item/it0/it000_0230/texture/T_it000_0230_00_albd",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/_develop/pub/model/item/it0/it000_0230/texture/T_Linear_it000_0230_00_nrro",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/_develop/pub/model/item/it0/it000_0230/texture/T_Linear_it000_0230_00_alp",
+        "kind": "Texture2D"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/art/model/item/it0/it000_0230/MI_it000_0230_10_Take_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_03b2a9cb77f1674a1b8a37d9dd75c8a3",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/art/model/item/it0/it000_0230/MI_it000_0230_10_Sageo_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/art/model/item/it0/it000_0230/MI_it000_0230_10_SageoAlpha_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_ce3c9834b51e160c10fb5c55ff396a39",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/art/model/item/it0/it000_0230/MI_it000_0230_10_Leaf_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/art/model/item/it0/it000_0230/MI_it000_0230_10_pandaFur_Body_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_bea5a536c0e80ff7e390519ba39f7125",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/art/model/item/it0/it000_0230/MI_it000_0230_10_panda_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/art/model/item/it0/it000_0230/MI_it000_0230_10_pandaFur_Mouth_Mat",
+        "kind": "MaterialInstanceConstant"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/art/model/item/it0/it000_0230/SKEL_it000_0230_10",
+        "kind": "Skeleton"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/art/model/item/it0/it000_0230/SK_it000_0230_10",
+        "kind": "SkeletalMesh",
+        "skeleton": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/art/model/item/it0/it000_0230/SKEL_it000_0230_10.SKEL_it000_0230_10"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/ML_it000_0230_10",
+        "jsonSHA256": "ab252b83175a2408a4d48684af66cc60146b5c6b9176189bb757dea992583975"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/A_it000_0230_10_bank0_0_0_it000_0230_10_000_Loop",
+        "bones": 51,
+        "changed": 0,
+        "length": 0.01666666753590107,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "root",
+            "kind": "translation",
+            "error": 0.0,
+            "actual": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "expected": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "varying": 0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/A_it000_0230_10_bank0_1_1_it000_0230_10_001_Loop",
+        "bones": 51,
+        "changed": 0,
+        "length": 0.01666666753590107,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "root",
+            "kind": "translation",
+            "error": 0.0,
+            "actual": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "expected": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "varying": 0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/A_it000_0230_10_bank0_2_2_it000_0230_10_002",
+        "bones": 51,
+        "changed": 1,
+        "length": 0.9333333373069763,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.05044960676454772,
+            "actual": [
+              -9.313225746154785e-06,
+              0.00043076276779174805,
+              -0.1745934635400772,
+              0.9846405386924744
+            ],
+            "expected": [
+              2.160324360217514e-05,
+              -6.568483519853176e-05,
+              -0.17459346354007724,
+              0.9846406033207661
+            ],
+            "normalizedAngleDegrees": 0.05699891186105785
+          },
+          {
+            "frame": 51,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.0881454678405001,
+            "actual": [
+              0.17400683462619781,
+              0.9847441911697388,
+              -0.0004033693694509566,
+              0.0006548073724843562
+            ],
+            "expected": [
+              -0.17440506337405223,
+              -0.9846739885194392,
+              0.00010100847684149545,
+              0.0
+            ],
+            "normalizedAngleDegrees": 0.09475200094826576
+          }
+        ],
+        "varying": 1
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/A_it000_0230_10_bank0_3_3_it000_0230_10_003",
+        "bones": 51,
+        "changed": 1,
+        "length": 0.9333333373069763,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.11352504072995862,
+            "actual": [
+              -0.17459332942962646,
+              -0.9846402406692505,
+              2.0906314603053033e-05,
+              0.0008459857199341059
+            ],
+            "expected": [
+              0.1745934635400772,
+              0.9846405982971191,
+              -2.08655424336901e-05,
+              0.00011932644358630171
+            ],
+            "normalizedAngleDegrees": 0.11061664014547991
+          },
+          {
+            "frame": 56,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.14938186628588623,
+            "actual": [
+              3.6910176277160645e-05,
+              -0.0014892816543579102,
+              -0.17459341883659363,
+              0.9846394658088684
+            ],
+            "expected": [
+              2.4801992246498154e-05,
+              -0.00020161572720533985,
+              -0.17459346354007724,
+              0.9846405847947969
+            ],
+            "normalizedAngleDegrees": 0.14756223690272816
+          }
+        ],
+        "varying": 1
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/A_it000_0230_10_bank0_4_4_it000_0230_10_004",
+        "bones": 51,
+        "changed": 1,
+        "length": 3.566666603088379,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.0,
+            "actual": [
+              -2.8170645236968994e-05,
+              0.0,
+              -0.17460142076015472,
+              0.9846392273902893
+            ],
+            "expected": [
+              -0.0,
+              0.0,
+              -0.17461676620318395,
+              0.9846364735072242
+            ],
+            "normalizedAngleDegrees": 0.003689511466377768
+          },
+          {
+            "frame": 138,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.06383087516572039,
+            "actual": [
+              -0.09947612881660461,
+              0.3749985992908478,
+              -0.22844064235687256,
+              0.8929139971733093
+            ],
+            "expected": [
+              -0.09922036368359803,
+              0.3751875758171082,
+              -0.22885047117810797,
+              0.8927581219034271
+            ],
+            "normalizedAngleDegrees": 0.062068515864944676
+          }
+        ],
+        "varying": 1
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/A_it000_0230_10_bank0_5_5_it000_0230_10_005",
+        "bones": 51,
+        "changed": 1,
+        "length": 3.566666603088379,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.031387252403595134,
+            "actual": [
+              -0.0001865774393081665,
+              0.0,
+              -0.17458993196487427,
+              0.9846411943435669
+            ],
+            "expected": [
+              -0.0,
+              0.0,
+              -0.17462054181949602,
+              0.9846358039268457
+            ],
+            "normalizedAngleDegrees": 0.021674823272668557
+          },
+          {
+            "frame": 144,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.07785545980562002,
+            "actual": [
+              -0.1355876624584198,
+              0.42812517285346985,
+              -0.16286374628543854,
+              0.8785216808319092
+            ],
+            "expected": [
+              -0.13598035599304434,
+              0.42868509888648987,
+              -0.16288907091813354,
+              0.8781831126548225
+            ],
+            "normalizedAngleDegrees": 0.08749537253595525
+          }
+        ],
+        "varying": 1
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/A_it000_0230_10_bank0_6_6_it000_0230_10_006",
+        "bones": 51,
+        "changed": 1,
+        "length": 3.866666555404663,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.06521496525013415,
+            "actual": [
+              -0.0006850362406112254,
+              -0.0002061762206722051,
+              -0.17469274997711182,
+              0.9846228361129761
+            ],
+            "expected": [
+              -0.0,
+              0.0,
+              -0.1745934635400772,
+              0.9846406057486558
+            ],
+            "normalizedAngleDegrees": 0.08278847999456632
+          },
+          {
+            "frame": 190,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.13619458964161726,
+            "actual": [
+              -0.39618203043937683,
+              -0.0377134345471859,
+              -0.3182081878185272,
+              0.8604423403739929
+            ],
+            "expected": [
+              -0.3961820602416992,
+              -0.03754418918668116,
+              -0.31930420609629867,
+              0.860043622713505
+            ],
+            "normalizedAngleDegrees": 0.1350468211785037
+          }
+        ],
+        "varying": 1
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/A_it000_0230_10_bank0_7_7_it000_0230_10_007",
+        "bones": 51,
+        "changed": 1,
+        "length": 3.866666555404663,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.03932597360820691,
+            "actual": [
+              0.0,
+              0.0,
+              -0.17417533695697784,
+              0.984714686870575
+            ],
+            "expected": [
+              -0.0,
+              0.0,
+              -0.1745934635400772,
+              0.9846406057486558
+            ],
+            "normalizedAngleDegrees": 0.04865998673518255
+          },
+          {
+            "frame": 190,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.06029919609517802,
+            "actual": [
+              0.14686113595962524,
+              0.1945754885673523,
+              -0.2791113257408142,
+              0.9287998676300049
+            ],
+            "expected": [
+              0.14713996648788455,
+              0.1949945837259293,
+              -0.27944302164156537,
+              0.9285680051753493
+            ],
+            "normalizedAngleDegrees": 0.07401315812674113
+          }
+        ],
+        "varying": 1
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/A_it000_0230_10_bank0_8_8_it000_0230_10_008",
+        "bones": 51,
+        "changed": 1,
+        "length": 3.566666603088379,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.054066039387984724,
+            "actual": [
+              0.17462025582790375,
+              0.9845671653747559,
+              -4.736661196602654e-08,
+              0.011629399843513966
+            ],
+            "expected": [
+              0.17461676323169137,
+              0.9845730059890336,
+              7.63172280926483e-09,
+              0.011179529337395541
+            ],
+            "normalizedAngleDegrees": 0.051557261557608106
+          },
+          {
+            "frame": 138,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.046530555634498164,
+            "actual": [
+              0.2284405529499054,
+              0.8928505182266235,
+              0.09947614371776581,
+              0.3751499354839325
+            ],
+            "expected": [
+              0.22885044184190204,
+              0.8927100300788879,
+              0.09922040047673306,
+              0.37530199785579865
+            ],
+            "normalizedAngleDegrees": 0.060231287960478816
+          }
+        ],
+        "varying": 1
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/A_it000_0230_10_bank0_9_9_it000_0230_10_009",
+        "bones": 51,
+        "changed": 1,
+        "length": 3.566666603088379,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.010108142313949959,
+            "actual": [
+              0.17459449172019958,
+              0.9846404194831848,
+              0.0,
+              0.0
+            ],
+            "expected": [
+              0.17459419181499158,
+              0.9846404766128954,
+              7.631721866118398e-09,
+              0.0
+            ],
+            "normalizedAngleDegrees": 3.4994306073655696e-05
+          },
+          {
+            "frame": 144,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.02011609324760675,
+            "actual": [
+              0.1629018485546112,
+              0.8783140182495117,
+              0.13588690757751465,
+              0.42844170331954956
+            ],
+            "expected": [
+              0.16288342497430577,
+              0.8781738877296448,
+              0.13603176172922649,
+              0.42868983260544435
+            ],
+            "normalizedAngleDegrees": 0.036692005038331615
+          }
+        ],
+        "varying": 1
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/A_it000_0230_10_bank0_10_10_it000_0230_10_010",
+        "bones": 51,
+        "changed": 1,
+        "length": 3.866666555404663,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.04374538677861209,
+            "actual": [
+              -0.17459329962730408,
+              -0.9846405982971191,
+              1.1920928955078125e-07,
+              0.00024414059589616954
+            ],
+            "expected": [
+              0.1745934635400772,
+              0.9846405982971191,
+              0.0,
+              0.00012113699265475072
+            ],
+            "normalizedAngleDegrees": 0.041857735157769055
+          },
+          {
+            "frame": 190,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.04874389128796595,
+            "actual": [
+              -0.3192462921142578,
+              -0.8600567579269409,
+              -0.3961820602416992,
+              0.03773493692278862
+            ],
+            "expected": [
+              -0.3192230255449207,
+              -0.860082424012627,
+              -0.3961820602416992,
+              0.037345133674324196
+            ],
+            "normalizedAngleDegrees": 0.044844211245776366
+          }
+        ],
+        "varying": 1
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/DLCMotionOwners/sheath/A_it000_0230_10_bank0_11_11_it000_0230_10_011",
+        "bones": 51,
+        "changed": 1,
+        "length": 3.866666555404663,
+        "samples": [
+          {
+            "frame": 0,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.09437899506536854,
+            "actual": [
+              0.17459534108638763,
+              0.9846398234367371,
+              -5.215401870373171e-07,
+              0.0009134899592027068
+            ],
+            "expected": [
+              0.1745934635400772,
+              0.9846405982971191,
+              1.4901161193847656e-08,
+              0.00012113699173824867
+            ],
+            "normalizedAngleDegrees": 0.09079728443505274
+          },
+          {
+            "frame": 190,
+            "bone": "PandaHead",
+            "kind": "rotation",
+            "error": 0.08299865473297914,
+            "actual": [
+              0.27951085567474365,
+              0.9286983609199524,
+              -0.14714014530181885,
+              0.1942751258611679
+            ],
+            "expected": [
+              0.2793794513611024,
+              0.9285888075828552,
+              -0.14713993668556213,
+              0.19498663446808168
+            ],
+            "normalizedAngleDegrees": 0.08385672094150991
+          }
+        ],
+        "varying": 1
+      }
+    ]
+  },
+  "curveOracle": [
+    {
+      "path": "F:/Reverse/REEngine/output/ONIMUSHA-DLC-Motion-20261118/Extracted/natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motlist.1036",
+      "motions": [
+        {
+          "slot": 0,
+          "motion": "ch001_32_60_000_Loop",
+          "endFrame": 1.0,
+          "bones": 157,
+          "tracks": 118,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "translation",
+              "bone": "R_Shoulder",
+              "ue": [
+                1.9999999552965164,
+                4.999999701976776,
+                15.999999642372131
+              ]
+            }
+          ],
+          "varyingSourceTracks": 0,
+          "animatedHashes": 0
+        },
+        {
+          "slot": 1,
+          "motion": "ch001_32_60_001",
+          "endFrame": 12.0,
+          "bones": 157,
+          "tracks": 118,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "translation",
+              "bone": "R_D03",
+              "ue": [
+                -6.615816801786423,
+                -9.302297806481488e-16,
+                5.819092318415642
+              ]
+            },
+            {
+              "frame": 12,
+              "kind": "translation",
+              "bone": "R_D03",
+              "ue": [
+                -3.415396064519882,
+                -9.302297806481488e-16,
+                4.792368412017822
+              ]
+            }
+          ],
+          "varyingSourceTracks": 43,
+          "animatedHashes": 26
+        },
+        {
+          "slot": 2,
+          "motion": "ch001_32_60_002",
+          "endFrame": 21.0,
+          "bones": 157,
+          "tracks": 118,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "translation",
+              "bone": "R_D03",
+              "ue": [
+                -3.415396064519882,
+                -9.302297806481488e-16,
+                4.792368412017822
+              ]
+            },
+            {
+              "frame": 21,
+              "kind": "translation",
+              "bone": "R_D03",
+              "ue": [
+                -9.016133099794388,
+                -9.302297806481488e-16,
+                6.589134782552719
+              ]
+            }
+          ],
+          "varyingSourceTracks": 44,
+          "animatedHashes": 26
+        },
+        {
+          "slot": 3,
+          "motion": "ch001_32_60_003_Loop",
+          "endFrame": 1.0,
+          "bones": 157,
+          "tracks": 118,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "translation",
+              "bone": "R_Shoulder",
+              "ue": [
+                1.9999999552965164,
+                4.999999701976776,
+                15.999999642372131
+              ]
+            }
+          ],
+          "varyingSourceTracks": 0,
+          "animatedHashes": 0
+        },
+        {
+          "slot": 4,
+          "motion": "ch001_32_60_0010_Loop",
+          "endFrame": 1.0,
+          "bones": 157,
+          "tracks": 9,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "translation",
+              "bone": "R_Shoulder",
+              "ue": [
+                -0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "varyingSourceTracks": 0,
+          "animatedHashes": 0
+        },
+        {
+          "slot": 5,
+          "motion": "ch001_32_60_0011",
+          "endFrame": 20.0,
+          "bones": 157,
+          "tracks": 9,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "translation",
+              "bone": "kote_OniHead_Upper_00",
+              "ue": [
+                -0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 20,
+              "kind": "translation",
+              "bone": "kote_OniHead_Upper_00",
+              "ue": [
+                3.766227886080742,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "varyingSourceTracks": 2,
+          "animatedHashes": 2
+        },
+        {
+          "slot": 6,
+          "motion": "ch001_32_60_0012",
+          "endFrame": 19.0,
+          "bones": 157,
+          "tracks": 9,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "translation",
+              "bone": "kote_OniHead_Upper_00",
+              "ue": [
+                3.766227886080742,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "frame": 19,
+              "kind": "translation",
+              "bone": "kote_OniHead_Upper_00",
+              "ue": [
+                -0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "varyingSourceTracks": 2,
+          "animatedHashes": 2
+        },
+        {
+          "slot": 7,
+          "motion": "ch001_32_60_0013_Loop",
+          "endFrame": 1.0,
+          "bones": 157,
+          "tracks": 9,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "translation",
+              "bone": "R_Shoulder",
+              "ue": [
+                -0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "varyingSourceTracks": 0,
+          "animatedHashes": 0
+        }
+      ]
+    },
+    {
+      "path": "F:/Reverse/REEngine/output/ONIMUSHA-DLC-Motion-20261118/Extracted/natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motlist.1036",
+      "motions": [
+        {
+          "slot": 0,
+          "motion": "it000_0230_10_000_Loop",
+          "endFrame": 1.0,
+          "bones": 51,
+          "tracks": 38,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "translation",
+              "bone": "root",
+              "ue": [
+                -0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "varyingSourceTracks": 0,
+          "animatedHashes": 0
+        },
+        {
+          "slot": 1,
+          "motion": "it000_0230_10_001_Loop",
+          "endFrame": 1.0,
+          "bones": 51,
+          "tracks": 38,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "translation",
+              "bone": "root",
+              "ue": [
+                -0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "varyingSourceTracks": 0,
+          "animatedHashes": 0
+        },
+        {
+          "slot": 2,
+          "motion": "it000_0230_10_002",
+          "endFrame": 56.0,
+          "bones": 51,
+          "tracks": 38,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                2.160324360217514e-05,
+                -6.568483519853176e-05,
+                -0.17459346354007724,
+                0.9846406033207661
+              ]
+            },
+            {
+              "frame": 51,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                -0.17440506337405223,
+                -0.9846739885194392,
+                0.00010100847684149545,
+                0.0
+              ]
+            }
+          ],
+          "varyingSourceTracks": 1,
+          "animatedHashes": 1
+        },
+        {
+          "slot": 3,
+          "motion": "it000_0230_10_003",
+          "endFrame": 56.0,
+          "bones": 51,
+          "tracks": 38,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                0.1745934635400772,
+                0.9846405982971191,
+                -2.08655424336901e-05,
+                0.00011932644358630171
+              ]
+            },
+            {
+              "frame": 56,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                2.4801992246498154e-05,
+                -0.00020161572720533985,
+                -0.17459346354007724,
+                0.9846405847947969
+              ]
+            }
+          ],
+          "varyingSourceTracks": 1,
+          "animatedHashes": 1
+        },
+        {
+          "slot": 4,
+          "motion": "it000_0230_10_004",
+          "endFrame": 214.0,
+          "bones": 51,
+          "tracks": 38,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                -0.0,
+                0.0,
+                -0.17461676620318395,
+                0.9846364735072242
+              ]
+            },
+            {
+              "frame": 138,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                -0.09922036368359803,
+                0.3751875758171082,
+                -0.22885047117810797,
+                0.8927581219034271
+              ]
+            }
+          ],
+          "varyingSourceTracks": 1,
+          "animatedHashes": 1
+        },
+        {
+          "slot": 5,
+          "motion": "it000_0230_10_005",
+          "endFrame": 214.0,
+          "bones": 51,
+          "tracks": 38,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                -0.0,
+                0.0,
+                -0.17462054181949602,
+                0.9846358039268457
+              ]
+            },
+            {
+              "frame": 144,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                -0.13598035599304434,
+                0.42868509888648987,
+                -0.16288907091813354,
+                0.8781831126548225
+              ]
+            }
+          ],
+          "varyingSourceTracks": 1,
+          "animatedHashes": 1
+        },
+        {
+          "slot": 6,
+          "motion": "it000_0230_10_006",
+          "endFrame": 232.0,
+          "bones": 51,
+          "tracks": 38,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                -0.0,
+                0.0,
+                -0.1745934635400772,
+                0.9846406057486558
+              ]
+            },
+            {
+              "frame": 190,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                -0.3961820602416992,
+                -0.03754418918668116,
+                -0.31930420609629867,
+                0.860043622713505
+              ]
+            }
+          ],
+          "varyingSourceTracks": 1,
+          "animatedHashes": 1
+        },
+        {
+          "slot": 7,
+          "motion": "it000_0230_10_007",
+          "endFrame": 232.0,
+          "bones": 51,
+          "tracks": 38,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                -0.0,
+                0.0,
+                -0.1745934635400772,
+                0.9846406057486558
+              ]
+            },
+            {
+              "frame": 190,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                0.14713996648788455,
+                0.1949945837259293,
+                -0.27944302164156537,
+                0.9285680051753493
+              ]
+            }
+          ],
+          "varyingSourceTracks": 1,
+          "animatedHashes": 1
+        },
+        {
+          "slot": 8,
+          "motion": "it000_0230_10_008",
+          "endFrame": 214.0,
+          "bones": 51,
+          "tracks": 38,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                0.17461676323169137,
+                0.9845730059890336,
+                7.63172280926483e-09,
+                0.011179529337395541
+              ]
+            },
+            {
+              "frame": 138,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                0.22885044184190204,
+                0.8927100300788879,
+                0.09922040047673306,
+                0.37530199785579865
+              ]
+            }
+          ],
+          "varyingSourceTracks": 1,
+          "animatedHashes": 1
+        },
+        {
+          "slot": 9,
+          "motion": "it000_0230_10_009",
+          "endFrame": 214.0,
+          "bones": 51,
+          "tracks": 38,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                0.17459419181499158,
+                0.9846404766128954,
+                7.631721866118398e-09,
+                0.0
+              ]
+            },
+            {
+              "frame": 144,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                0.16288342497430577,
+                0.8781738877296448,
+                0.13603176172922649,
+                0.42868983260544435
+              ]
+            }
+          ],
+          "varyingSourceTracks": 1,
+          "animatedHashes": 1
+        },
+        {
+          "slot": 10,
+          "motion": "it000_0230_10_010",
+          "endFrame": 232.0,
+          "bones": 51,
+          "tracks": 38,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                0.1745934635400772,
+                0.9846405982971191,
+                0.0,
+                0.00012113699265475072
+              ]
+            },
+            {
+              "frame": 190,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                -0.3192230255449207,
+                -0.860082424012627,
+                -0.3961820602416992,
+                0.037345133674324196
+              ]
+            }
+          ],
+          "varyingSourceTracks": 1,
+          "animatedHashes": 1
+        },
+        {
+          "slot": 11,
+          "motion": "it000_0230_10_011",
+          "endFrame": 232.0,
+          "bones": 51,
+          "tracks": 38,
+          "sourceSamples": [
+            {
+              "frame": 0,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                0.1745934635400772,
+                0.9846405982971191,
+                1.4901161193847656e-08,
+                0.00012113699173824867
+              ]
+            },
+            {
+              "frame": 190,
+              "kind": "rotation",
+              "bone": "PandaHead",
+              "ue": [
+                0.2793794513611024,
+                0.9285888075828552,
+                -0.14713993668556213,
+                0.19498663446808168
+              ]
+            }
+          ],
+          "varyingSourceTracks": 1,
+          "animatedHashes": 1
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "translationKeys": 14,
+    "maxPositionComponentCm": 3.5762786865234375e-07,
+    "rotationKeys": 20,
+    "maxNormalizedAngleDegrees": 0.14756223690272816
+  },
+  "rawSHA256": {
+    "import.json": "fee3304529a8147c19b2d7de19b11aac3f141b22c6403c0f06ccbd55d014d637",
+    "sheath-original.json": "27a1864424a0706aa466304ff139a9e7b09321b26b19ea3a3397ff9f72e3ffc4",
+    "owner-reload.json": "ec46fd4ea08edb810171c443645765d920e6162432b2cd7300799abea0c6fe47",
+    "source-oracle.json": "7219583fcb465cd636409338f5c870a56c2fbf195e502780087396a4e19bd1d7",
+    "index.json": "8e59d0890fb45f8c0d6418b85ff0b53a9ee5c82211ee13403f1736d6d82f10da"
+  }
+}
