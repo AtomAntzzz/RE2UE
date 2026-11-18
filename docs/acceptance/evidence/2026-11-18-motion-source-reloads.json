@@ -1,0 +1,1871 @@
+{
+  "inventory": {
+    "MHW": {
+      "motlist": 5594,
+      "motbank": 3144,
+      "zero": 39,
+      "allNull": 97,
+      "mixed": 28,
+      "bankNoEntries": 0,
+      "bankEmpty": 17,
+      "bankMarker": 337,
+      "bankMissing": 0
+    },
+    "OnimushaWOTS": {
+      "motlist": 3541,
+      "motbank": 2648,
+      "zero": 30,
+      "allNull": 56,
+      "mixed": 67,
+      "bankNoEntries": 1,
+      "bankEmpty": 6,
+      "bankMarker": 651,
+      "bankMissing": 2
+    },
+    "PRAGMATA": {
+      "motlist": 1239,
+      "motbank": 144,
+      "zero": 3,
+      "allNull": 0,
+      "mixed": 19,
+      "bankNoEntries": 0,
+      "bankEmpty": 0,
+      "bankMarker": 0,
+      "bankMissing": 0
+    }
+  },
+  "disk": {
+    "MHW": {
+      "diskFileCount": 8738,
+      "fixedFileCount": 8738,
+      "outsideFixed": [],
+      "fixedNotPresent": [],
+      "absentReferencedLists": []
+    },
+    "OnimushaWOTS": {
+      "diskFileCount": 6191,
+      "fixedFileCount": 6189,
+      "outsideFixed": [
+        "f:\\reverse\\reengine\\onimushawots\\natives\\stm\\motion\\gimmick\\ch001\\32\\60\\ch001_32_60.motlist.1036",
+        "f:\\reverse\\reengine\\onimushawots\\natives\\stm\\motion\\gimmick\\it000\\0230\\10\\it000_0230_10.motlist.1036"
+      ],
+      "fixedNotPresent": [],
+      "absentReferencedLists": []
+    },
+    "PRAGMATA": {
+      "diskFileCount": 1383,
+      "fixedFileCount": 1383,
+      "outsideFixed": [],
+      "fixedNotPresent": [],
+      "absentReferencedLists": []
+    }
+  },
+  "paks": {
+    "MHW": {
+      "natives/stm/motion/enemy/em0005/00/em0005_05/em0005_05.motlist.992": {
+        "local": "954014cb5bd5879078232a15deeef788b9926a0b404db901c99e8f3bd8ae7be0",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 80,
+            "sha": "954014cb5bd5879078232a15deeef788b9926a0b404db901c99e8f3bd8ae7be0"
+          }
+        ]
+      },
+      "natives/stm/motion/playernpc/plnpc_u00001/plnpc_u00001_basemove_mir/plnpc_u00001_basemove_mir.motlist.992": {
+        "local": "db7e30971967885fb925459a21e9878b9dcd61cd7073b7512e422329ab863cae",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 360,
+            "sha": "db7e30971967885fb925459a21e9878b9dcd61cd7073b7512e422329ab863cae"
+          }
+        ]
+      },
+      "natives/stm/motion/enemy/em0100/51/em0100_51_tree/em0100_51_tree.motlist.992": {
+        "local": "c7452db68b81b2e592dd8a39c22bc9638f1d9bb5e51387095885d35d9607f316",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 12784,
+            "sha": "c7452db68b81b2e592dd8a39c22bc9638f1d9bb5e51387095885d35d9607f316"
+          }
+        ]
+      },
+      "natives/stm/motion/player/weapongimmick/wp04/wp04gimmick.motbank.4": {
+        "local": "2dd6cc1d098945a8804a5fe668b910261b52ace1b158168c4233052cddbe2214",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 190,
+            "sha": "2dd6cc1d098945a8804a5fe668b910261b52ace1b158168c4233052cddbe2214"
+          }
+        ]
+      },
+      "natives/stm/motion/player/weapongimmick/wp04/wpg04_00/wpg04_00.motlist.992": {
+        "local": "70830aea0ac57697afdc66c8716026207ba3dd1e793c8b4058a7e2c1a7d52720",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 80,
+            "sha": "70830aea0ac57697afdc66c8716026207ba3dd1e793c8b4058a7e2c1a7d52720"
+          }
+        ]
+      },
+      "natives/stm/gamedesign/event/evc/evc2012/evc2012_90/chara/npc102_13_014_00/evc2012_90_npc102_13_014_00.motbank.4": {
+        "local": "58adc7695817df1e2c16137ee91baa7aa1d4dfb308f7d4ed65ecf3fc510b7fe2",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 514,
+            "sha": "58adc7695817df1e2c16137ee91baa7aa1d4dfb308f7d4ed65ecf3fc510b7fe2"
+          }
+        ]
+      },
+      "natives/stm/gamedesign/event/evc/evc2012/evc2012_90/chara/npc102_13_014_00/face/evc2012_90_npc102_13_014_00_face.motlist.992": {
+        "local": "0f1a8d626e581164f8e3e0314d1e5bf4d10770b925c624a21711b923da978c17",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 182104,
+            "sha": "0f1a8d626e581164f8e3e0314d1e5bf4d10770b925c624a21711b923da978c17"
+          }
+        ]
+      },
+      "natives/stm/gamedesign/event/evc/evc2012/evc2012_90/chara/npc102_13_014_00/evc2012_90_npc102_13_014_00.motlist.992": {
+        "local": "5c01bbfa3e499bb99ae24c9af070934055aefb5883c44ebf2b84c7a75e101666",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 15560,
+            "sha": "5c01bbfa3e499bb99ae24c9af070934055aefb5883c44ebf2b84c7a75e101666"
+          }
+        ]
+      },
+      "natives/stm/@gamedesign/event/evc/evc2012/evc2012_90/chara/npc102_13_014_00/face/evc2012_90_npc102_13_014_00_face.motlist.992": {
+        "local": null,
+        "hits": []
+      },
+      "natives/stm/motion/player/common/plc_basemove_mir/plc_basemove_mir.motlist.992": {
+        "local": "c2236fba16f707cf0afc1010643e9803d54fbf3299e66a2c0b75de4464afe978",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 102104,
+            "sha": "c2236fba16f707cf0afc1010643e9803d54fbf3299e66a2c0b75de4464afe978"
+          }
+        ]
+      },
+      "natives/stm/gamedesign/event/evc/evc0032/evc0032_50/chara/npc102_00_010_00/evc0032_50_npc102_00_010_00.motbank.4": {
+        "local": "d9442a78b5c450a382d8178ebc9026b4ba4746da09b9aef6246adce6a4015fbf",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 516,
+            "sha": "d9442a78b5c450a382d8178ebc9026b4ba4746da09b9aef6246adce6a4015fbf"
+          }
+        ]
+      },
+      "natives/stm/gamedesign/event/evc/evc0032/evc0032_50/chara/npc102_00_010_00/face/evc0032_50_npc102_00_010_00_face.motlist.992": {
+        "local": "b405920c038fc2a33de75b3947aa2377e884d8db0f123ccec5d4d758e2261bf4",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 3448808,
+            "sha": "b405920c038fc2a33de75b3947aa2377e884d8db0f123ccec5d4d758e2261bf4"
+          }
+        ]
+      },
+      "natives/stm/gamedesign/event/evc/evc0032/evc0032_50/chara/npc102_00_010_00/evc0032_50_npc102_00_010_00.motlist.992": {
+        "local": "3e23d8d71c3b37d234668ee6b9616910c31b81bc5f6437055a67fa650e7c7077",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 402432,
+            "sha": "3e23d8d71c3b37d234668ee6b9616910c31b81bc5f6437055a67fa650e7c7077"
+          }
+        ]
+      },
+      "natives/stm/@gamedesign/event/evc/evc0032/evc0032_50/chara/npc102_00_010_00/face/evc0032_50_npc102_00_010_00_face.motlist.992": {
+        "local": null,
+        "hits": []
+      },
+      "natives/stm/@gamedesign/event/evc/evc0032/evc0032_50/chara/npc102_00_010_00/evc0032_50_npc102_00_010_00.motlist.992": {
+        "local": null,
+        "hits": []
+      }
+    },
+    "OnimushaWOTS": {
+      "natives/stm/motion/enemy/em514/face/em514_00_autolip/em514_00_autolip.motlist.1036": {
+        "local": "a3f37a2ca04451f3327d202e6a165ed68767052c33f71f089b152ac4b4e035cb",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 96,
+            "sha": "a3f37a2ca04451f3327d202e6a165ed68767052c33f71f089b152ac4b4e035cb"
+          }
+        ]
+      },
+      "natives/stm/motion/enemy/em301/00/plw_em301_tree/plw_em301_tree.motlist.1036": {
+        "local": "a1a97daac14d7698df6a3e0e78d6a20c8fa35db5fc5ae31a0c905655222279c8",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 312,
+            "sha": "a1a97daac14d7698df6a3e0e78d6a20c8fa35db5fc5ae31a0c905655222279c8"
+          }
+        ]
+      },
+      "natives/stm/motion/enemy/em107/00/em107_00_tree/em107_00_tree.motlist.1036": {
+        "local": "8d670874244bb5ed0e347d536f0c3084d7b752b90cd66167813dc718ee698142",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 6592,
+            "sha": "8d670874244bb5ed0e347d536f0c3084d7b752b90cd66167813dc718ee698142"
+          }
+        ]
+      },
+      "natives/stm/motion/talk/oneoff/dia_ms_100201_0020/pl/face/talk_pl_dia_ms_100201_0020.motbank.4": {
+        "local": "562d5bf6a1bf7bc00130479bf3cb5db0f9ac38e284cfdb2d4e9cf00e377e44a9",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 48,
+            "sha": "562d5bf6a1bf7bc00130479bf3cb5db0f9ac38e284cfdb2d4e9cf00e377e44a9"
+          }
+        ]
+      },
+      "natives/stm/motion/acting/dia_act_201_0006/gm003_003/body/gm003_003_dia_act_201_0006.motbank.4": {
+        "local": "ccc60e23b0095a7b2e7dc65d6836f76310a031301370952a793e7689aa2b9105",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 260,
+            "sha": "ccc60e23b0095a7b2e7dc65d6836f76310a031301370952a793e7689aa2b9105"
+          }
+        ]
+      },
+      "natives/stm/motion/acting/dia_act_201_0006/gm003_003/body/gm003_003_action/gm003_003_act_201_0006.motlist.1036": {
+        "local": "d7e50bcdc92fb67699994b46dcf05c4970534d5dc577ffcaaf1b7e4da0bc7082",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 1052,
+            "sha": "d7e50bcdc92fb67699994b46dcf05c4970534d5dc577ffcaaf1b7e4da0bc7082"
+          }
+        ]
+      },
+      "natives/stm/motion/npc/face/npc002_00/npc002_00_preview.motbank.4": {
+        "local": "1dcf18fc1c301769f010b14cc73d97a082e429235e8fe0d4c5f0f5eec6619a60",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 214,
+            "sha": "1dcf18fc1c301769f010b14cc73d97a082e429235e8fe0d4c5f0f5eec6619a60"
+          }
+        ]
+      },
+      "natives/stm/motion/npc/face/npc002_00/npc002_00_preview/npc002_00_preview.motlist.1036": {
+        "local": "c2b5c30b78271c397387c82d136a9a50a825e53c03615279fd591193c0939770",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 171832,
+            "sha": "c2b5c30b78271c397387c82d136a9a50a825e53c03615279fd591193c0939770"
+          }
+        ]
+      },
+      "natives/stm/@motion/npc/face/npc002_00/npc002_00_preview/npc002_00_preview.motlist.1036": {
+        "local": null,
+        "hits": []
+      },
+      "natives/stm/gamedesign/event/cutscene/evc/evc1150/evc1150_50/chara/pl000_00/evc1150_50_pl000_00.motbank.4": {
+        "local": "2c63ed998f0bba6e44a067081fb7fa1f4483a07d9282c1f2173cb39963377c9d",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 486,
+            "sha": "2c63ed998f0bba6e44a067081fb7fa1f4483a07d9282c1f2173cb39963377c9d"
+          }
+        ]
+      },
+      "natives/stm/gamedesign/event/cutscene/evc/evc1150/evc1150_50/chara/pl000_00/face/evc1150_50_pl000_00_face.motlist.1036": {
+        "local": "99ec5f9cca42d93fa88a38e3f440dff6c9ee23ee06f894f933cf0d0e196a2ead",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 274816,
+            "sha": "99ec5f9cca42d93fa88a38e3f440dff6c9ee23ee06f894f933cf0d0e196a2ead"
+          }
+        ]
+      },
+      "natives/stm/gamedesign/event/cutscene/evc/evc1150/evc1150_50/chara/pl000_00/evc1150_50_pl000_00.motlist.1036": {
+        "local": "b1b1ea24f085e9376de8170a88e0201d8bc0e41ea07ffbbb60c5fb0f07ebcaa3",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 343704,
+            "sha": "b1b1ea24f085e9376de8170a88e0201d8bc0e41ea07ffbbb60c5fb0f07ebcaa3"
+          }
+        ]
+      },
+      "natives/stm/@gamedesign/event/cutscene/evc/evc1150/evc1150_50/chara/pl000_00/face/evc1150_50_pl000_00_face.motlist.1036": {
+        "local": null,
+        "hits": []
+      },
+      "natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motbank.4": {
+        "local": "2fdd56ad6346f990ac8e9d8066c6ecad8143674b64c25d4d5473cf1904fc35c9",
+        "hits": [
+          {
+            "pak": "re_dlc_stm_3935760.pak",
+            "size": 166,
+            "sha": "2fdd56ad6346f990ac8e9d8066c6ecad8143674b64c25d4d5473cf1904fc35c9"
+          }
+        ]
+      },
+      "natives/stm/motion/gimmick/ch001/32/60/ch001_32_60.motlist.1036": {
+        "local": "07964154baad8b988dc3e83670d652c7c89c2aa5ed72eb11582bc95f2eae943d",
+        "hits": [
+          {
+            "pak": "re_dlc_stm_3935760.pak",
+            "size": 41568,
+            "sha": "07964154baad8b988dc3e83670d652c7c89c2aa5ed72eb11582bc95f2eae943d"
+          }
+        ]
+      },
+      "natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motbank.4": {
+        "local": "5578e95b71e688c59bc328744c6b4df919f9bc7bbd92b2966abc792db5ad7198",
+        "hits": [
+          {
+            "pak": "re_dlc_stm_3935660.pak",
+            "size": 174,
+            "sha": "5578e95b71e688c59bc328744c6b4df919f9bc7bbd92b2966abc792db5ad7198"
+          }
+        ]
+      },
+      "natives/stm/motion/gimmick/it000/0230/10/it000_0230_10.motlist.1036": {
+        "local": "145fc8b0b192045d1fd691abc61a1d721beeec5edc865361344404acbb8206c8",
+        "hits": [
+          {
+            "pak": "re_dlc_stm_3935660.pak",
+            "size": 28000,
+            "sha": "145fc8b0b192045d1fd691abc61a1d721beeec5edc865361344404acbb8206c8"
+          }
+        ]
+      }
+    },
+    "PRAGMATA": {
+      "natives/stm/character/animation/ch/ch76/ch7600_10/motlist/ch7600_10_add.motlist.1057": {
+        "local": "16be5fca2e506e6e72c07fc9b97ed6473f11be1483d6791362092142f753d7f0",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 96,
+            "sha": "16be5fca2e506e6e72c07fc9b97ed6473f11be1483d6791362092142f753d7f0"
+          }
+        ]
+      },
+      "natives/stm/character/animation/ch/ch68/ch6800/motlist/ch6800_general_ground.motlist.1057": {
+        "local": "9e4a85a9b62032426f2ddecf4ea315f559f4c88051fd4626e091a03183981355",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 16856,
+            "sha": "9e4a85a9b62032426f2ddecf4ea315f559f4c88051fd4626e091a03183981355"
+          }
+        ]
+      },
+      "natives/stm/character/animation/ch/ch00/ch0000/motlist/ch0000_wp2800h.motlist.1057": {
+        "local": "f8fa7baa9ae2fcec769801a4a16c3b400cca7cce4d2cc724394615f4179b46ef",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 66136,
+            "sha": "f8fa7baa9ae2fcec769801a4a16c3b400cca7cce4d2cc724394615f4179b46ef"
+          }
+        ]
+      },
+      "natives/stm/character/animation/ch/ch00/ch0000/facial/motbank/ch0000_facial.motbank.4": {
+        "local": "9222da9c779b929f5eea7576c8e41a649387aca656edf11714406f367c233e7b",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 772,
+            "sha": "9222da9c779b929f5eea7576c8e41a649387aca656edf11714406f367c233e7b"
+          }
+        ]
+      },
+      "natives/stm/character/animation/ch/ch00/ch0000/facial/motlist/ch0000_faceemotion.motlist.1057": {
+        "local": "8e8106411f21b79156fa3b322ebecc2d4e188a999dc0288c7c41cffbcb66ec6b",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 343432,
+            "sha": "8e8106411f21b79156fa3b322ebecc2d4e188a999dc0288c7c41cffbcb66ec6b"
+          }
+        ]
+      },
+      "natives/stm/character/animation/ch/ch00/ch0000/facial/motlist/ch0000_mouth.motlist.1057": {
+        "local": "14fa5aa3e72d91c1e505e94d15533b06a96a9690bcf74da458329ea91b2d93d9",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 242104,
+            "sha": "14fa5aa3e72d91c1e505e94d15533b06a96a9690bcf74da458329ea91b2d93d9"
+          }
+        ]
+      },
+      "natives/stm/character/animation/ch/ch00/ch0000/facial/motlist/ch0000_minidemo.motlist.1057": {
+        "local": "dbaab4165fef8e0d28409aab3aad356a5faea10b58970cd3b666a0fd41feed47",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 276920,
+            "sha": "dbaab4165fef8e0d28409aab3aad356a5faea10b58970cd3b666a0fd41feed47"
+          }
+        ]
+      },
+      "natives/stm/character/animation/ch/ch68/ch6800/motbank/ch6800_emp.motbank.4": {
+        "local": "a14d36726aadb69be762175d6f0f67e3c442bcd4d352000a2f2f10080b004a03",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 1030,
+            "sha": "a14d36726aadb69be762175d6f0f67e3c442bcd4d352000a2f2f10080b004a03"
+          }
+        ]
+      },
+      "natives/stm/character/animation/ch/ch68/ch6800/motlist/ch6800_add.motlist.1057": {
+        "local": "777c0ea8b810e24855fa8118906a6170c1846693857ecc3507517a72568afb05",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 151480,
+            "sha": "777c0ea8b810e24855fa8118906a6170c1846693857ecc3507517a72568afb05"
+          }
+        ]
+      },
+      "natives/stm/character/animation/ch/ch68/ch6800/motlist/ch6800_attack_ground.motlist.1057": {
+        "local": "5b1cbabab6416c1388be662985829671468e9c1cd8ee793614cfbcb958b2009e",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 40344,
+            "sha": "5b1cbabab6416c1388be662985829671468e9c1cd8ee793614cfbcb958b2009e"
+          }
+        ]
+      },
+      "natives/stm/character/animation/ch/ch68/ch6800/motlist/ch6800_damage_ground.motlist.1057": {
+        "local": "cb2e38e374932061537ee5c4916d31316a832542c5e7162a71b39487830f2e29",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 305192,
+            "sha": "cb2e38e374932061537ee5c4916d31316a832542c5e7162a71b39487830f2e29"
+          }
+        ]
+      },
+      "natives/stm/character/animation/ch/ch68/ch6800/motlist/ch6800_other.motlist.1057": {
+        "local": "92799f9af26c491301262e012d5b2d8bbf6a890299cf9cbe2ccfb1225bcf49b0",
+        "hits": [
+          {
+            "pak": "re_chunk_000.pak",
+            "size": 34632,
+            "sha": "92799f9af26c491301262e012d5b2d8bbf6a890299cf9cbe2ccfb1225bcf49b0"
+          }
+        ]
+      }
+    }
+  },
+  "tasks": [
+    {
+      "game": "MHW",
+      "role": "zero",
+      "pid": 61580,
+      "task": "04449626418B08D7970DDB8C9BD258C7",
+      "key": "MHWILDS_Local|MHWILDS|motion/enemy/em0005/00/em0005_05/em0005_05.motlist||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotionSourceDataOnly": 1
+      },
+      "sampleIssues": [
+        "This source imports reference data only; it contains no playable skeletal animation clips."
+      ],
+      "animations": 0,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/zero/ML_em0005_05",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "6c8af202a88a2e5d9826d80d39400a347b20f2f8e3145b8305d1a7f724ed8fbf",
+          "slots": 0,
+          "null": 0,
+          "bound": 0,
+          "entries": [],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "role": "allNull",
+      "pid": 61580,
+      "task": "2C236924454BEF3DFC22AB8A74CC8118",
+      "key": "MHWILDS_Local|MHWILDS|motion/playernpc/plnpc_u00001/plnpc_u00001_basemove_mir/plnpc_u00001_basemove_mir.motlist||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotionSourceDataOnly": 1
+      },
+      "sampleIssues": [
+        "This source imports reference data only; it contains no playable skeletal animation clips."
+      ],
+      "animations": 0,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/allNull/ML_plnpc_u00001_basemove_mir",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "0af29095bab2a264679a856c6b96ccdeaf3ece7401e86fbfd59f2c5b6558b7de",
+          "slots": 1,
+          "null": 1,
+          "bound": 0,
+          "entries": [],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "role": "mixed",
+      "pid": 61580,
+      "task": "AD987BC94CCD3808D75F42AE06213897",
+      "key": "MHWILDS_Local|MHWILDS|motion/enemy/em0100/51/em0100_51_tree/em0100_51_tree.motlist||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotionSourceDataOnly": 1
+      },
+      "sampleIssues": [
+        "This source imports reference data only; it contains no playable skeletal animation clips."
+      ],
+      "animations": 0,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/mixed/ML_em0100_51_tree",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "f94b26a4a3d35254283e4ef3d0b29dc5db3371e9c72be9493ff28f62551d3d5e",
+          "slots": 132,
+          "null": 130,
+          "bound": 0,
+          "entries": [],
+          "empty": 0,
+          "trees": 2,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "role": "bankEmpty",
+      "pid": 61580,
+      "task": "023D8DE84339C69F27970DBDFA1E5DAB",
+      "key": "MHWILDS_Local|MHWILDS|motion/player/weapongimmick/wp04/wp04gimmick.motbank||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotbankRuntimeSemantics": 1,
+        "MotionSourceDataOnly": 1
+      },
+      "sampleIssues": [
+        "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied.",
+        "This source imports reference data only; it contains no playable skeletal animation clips."
+      ],
+      "animations": 0,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/bankEmpty/ML_wp04gimmick",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "7e1f767dc00207145eb94464fe86569141509d67b1e5194a41a465bd6e1a782f",
+          "slots": 0,
+          "null": 0,
+          "bound": 0,
+          "entries": [
+            {
+              "raw": "Motion/Player/WeaponGimmick/Wp04/wpg04_00/wpg04_00.motlist",
+              "lookup": "motion/player/weapongimmick/wp04/wpg04_00/wpg04_00.motlist"
+            }
+          ],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "role": "bankMarker",
+      "pid": 61580,
+      "task": "CF16AB56440F3D17A60F9A904617095E",
+      "key": "MHWILDS_Local|MHWILDS|gamedesign/event/evc/evc2012/evc2012_90/chara/npc102_13_014_00/evc2012_90_npc102_13_014_00.motbank||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "issueCounts": {
+        "MotbankRuntimeSemantics": 1,
+        "IncompatibleMotion": 2,
+        "NoCompatibleMotions": 1
+      },
+      "sampleIssues": [
+        "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied.",
+        "Bone 'Head' has a different or missing parent in the target Skeleton",
+        "Bone 'root' has a different or missing parent in the target Skeleton",
+        "No supported motions can be bound to the selected Skeleton."
+      ],
+      "animations": 0,
+      "source": []
+    },
+    {
+      "game": "OnimushaWOTS",
+      "role": "zero",
+      "pid": 61580,
+      "task": "D7BD2B5941C4362A1BA2C7A68A9DE3CE",
+      "key": "ONIMUSHA|ONIMUSHA|motion/enemy/em514/face/em514_00_autolip/em514_00_autolip.motlist||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotionSourceDataOnly": 1
+      },
+      "sampleIssues": [
+        "This source imports reference data only; it contains no playable skeletal animation clips."
+      ],
+      "animations": 0,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/zero/ML_em514_00_autolip",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "1da321ece00c6d94ed34b153a5f0f434523485efc681c280acf6297931d1c162",
+          "slots": 0,
+          "null": 0,
+          "bound": 0,
+          "entries": [],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "role": "allNull",
+      "pid": 61580,
+      "task": "43C18B1D41416C303AFD8D9D65F7B1A9",
+      "key": "ONIMUSHA|ONIMUSHA|motion/enemy/em301/00/plw_em301_tree/plw_em301_tree.motlist||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotionSourceDataOnly": 1
+      },
+      "sampleIssues": [
+        "This source imports reference data only; it contains no playable skeletal animation clips."
+      ],
+      "animations": 0,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/allNull/ML_plw_em301_tree",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "93028214289c228e4517c583d45ee8cc93f4d23e1134fa48407a2aff9eb4a226",
+          "slots": 1,
+          "null": 1,
+          "bound": 0,
+          "entries": [],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "role": "mixed",
+      "pid": 61580,
+      "task": "EC829B164BA5F554AB3A4EAE4955827B",
+      "key": "ONIMUSHA|ONIMUSHA|motion/enemy/em107/00/em107_00_tree/em107_00_tree.motlist||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotionSourceDataOnly": 1
+      },
+      "sampleIssues": [
+        "This source imports reference data only; it contains no playable skeletal animation clips."
+      ],
+      "animations": 0,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/mixed/ML_em107_00_tree",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "d9bd4225ca4a22902ad2a48ca2053c29824503a7edf13cdee9be62b0aa437a26",
+          "slots": 64,
+          "null": 63,
+          "bound": 0,
+          "entries": [],
+          "empty": 0,
+          "trees": 1,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "role": "bankNoEntries",
+      "pid": 61580,
+      "task": "BD93D8384E532F0F60E114AC91C54E6F",
+      "key": "ONIMUSHA|ONIMUSHA|motion/talk/oneoff/dia_ms_100201_0020/pl/face/talk_pl_dia_ms_100201_0020.motbank||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotbankRuntimeSemantics": 1,
+        "MotionSourceDataOnly": 1
+      },
+      "sampleIssues": [
+        "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied.",
+        "This source imports reference data only; it contains no playable skeletal animation clips."
+      ],
+      "animations": 0,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/bankNoEntries/ML_talk_pl_dia_ms_100201_0020",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "6a80dc91064aec74564cb56b734d59f30991aa3f619be35e69edebe099adc6a7",
+          "slots": 0,
+          "null": 0,
+          "bound": 0,
+          "entries": [],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "role": "bankEmpty",
+      "pid": 61580,
+      "task": "C30537C74E1D6A81998DDABE7D584ADC",
+      "key": "ONIMUSHA|ONIMUSHA|motion/acting/dia_act_201_0006/gm003_003/body/gm003_003_dia_act_201_0006.motbank||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotbankRuntimeSemantics": 1,
+        "MotionSourceDataOnly": 1
+      },
+      "sampleIssues": [
+        "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied.",
+        "This source imports reference data only; it contains no playable skeletal animation clips."
+      ],
+      "animations": 0,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/bankEmpty/ML_gm003_003_dia_act_201_0006",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "491dd40c9e3bbac811cf804a9b15e82456ebb97d51d2129e16490976cef8933f",
+          "slots": 1,
+          "null": 1,
+          "bound": 0,
+          "entries": [
+            {
+              "raw": "Motion/Acting/Dia_Act_201_0006/Gm003_003/Body/Gm003_003_Action/Gm003_003_Act_201_0006.motlist",
+              "lookup": "motion/acting/dia_act_201_0006/gm003_003/body/gm003_003_action/gm003_003_act_201_0006.motlist"
+            }
+          ],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "role": "bankMarker",
+      "pid": 61580,
+      "task": "E9D5DE10476C77545CAA69A8B13B1AF0",
+      "key": "ONIMUSHA|ONIMUSHA|motion/npc/face/npc002_00/npc002_00_preview.motbank||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotbankRuntimeSemantics": 1,
+        "AnimationBindingWarning": 1
+      },
+      "sampleIssues": [
+        "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied.",
+        "Target Skeleton omits 457 source bones in complete branches; skipped 456 animation tracks"
+      ],
+      "animations": 1,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/bankMarker/ML_npc002_00_preview",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "005f5907b3de2aebcaacb58a89d21c6cb11ab39581f304c15079e36c1d8795b1",
+          "slots": 1,
+          "null": 0,
+          "bound": 1,
+          "entries": [
+            {
+              "raw": "@Motion/NPC/Face/NPC002_00/NPC002_00_Preview/NPC002_00_Preview.motlist",
+              "lookup": "motion/npc/face/npc002_00/npc002_00_preview/npc002_00_preview.motlist"
+            }
+          ],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "role": "zero",
+      "pid": 61580,
+      "task": "B8A508254EBCA4EB197DBEBB1426022E",
+      "key": "PRAGMATA|PRAGMATA|character/animation/ch/ch76/ch7600_10/motlist/ch7600_10_add.motlist||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotionSourceDataOnly": 1
+      },
+      "sampleIssues": [
+        "This source imports reference data only; it contains no playable skeletal animation clips."
+      ],
+      "animations": 0,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/zero/ML_ch7600_10_add",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "a50b51ee65a2e1fa1d95dbfeecbf110c7e2067e97c7de5c9bf8d05730adb5e23",
+          "slots": 0,
+          "null": 0,
+          "bound": 0,
+          "entries": [],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "role": "mixed",
+      "pid": 61580,
+      "task": "4F01EC974792600CBF6D02ACAD07D0A5",
+      "key": "PRAGMATA|PRAGMATA|character/animation/ch/ch68/ch6800/motlist/ch6800_general_ground.motlist||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "issueCounts": {
+        "IncompatibleMotion": 1,
+        "NoCompatibleMotions": 1
+      },
+      "sampleIssues": [
+        "Bone 'L_Shoulder' has a different or missing parent in the target Skeleton",
+        "No supported motions can be bound to the selected Skeleton."
+      ],
+      "animations": 0,
+      "source": []
+    },
+    {
+      "game": "MHW",
+      "role": "mixedPlayable",
+      "pid": 61580,
+      "task": "215185A6450EA35C08A65CB535E36C3D",
+      "key": "MHWILDS_Local|MHWILDS|motion/player/common/plc_basemove_mir/plc_basemove_mir.motlist||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "AnimationBindingWarning": 2
+      },
+      "sampleIssues": [
+        "Target Skeleton omits 12 source bones in complete branches; skipped 4 animation tracks"
+      ],
+      "animations": 2,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/mixedPlayable/ML_plc_basemove_mir",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "282889bb13d77b6794add6a325992b825228fc77b14ab35906eebac44ccf6cb7",
+          "slots": 271,
+          "null": 269,
+          "bound": 2,
+          "entries": [],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "role": "mixedPlayable",
+      "pid": 61580,
+      "task": "9EA2EAB04B0755ECD4B8C1B5F4A41E3A",
+      "key": "PRAGMATA|PRAGMATA|character/animation/ch/ch00/ch0000/motlist/ch0000_wp2800h.motlist||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "AnimationBindingWarning": 3
+      },
+      "sampleIssues": [
+        "Target Skeleton omits 1 source bones in complete branches; skipped 0 animation tracks"
+      ],
+      "animations": 3,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/mixedPlayable/ML_ch0000_wp2800h",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "d31842f88a6a1dc07efb939b0bdaffba4da149dd6ecb722ecc9eaa4009753c59",
+          "slots": 141,
+          "null": 138,
+          "bound": 3,
+          "entries": [],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "role": "bankPlain",
+      "pid": 61580,
+      "task": "6FCABE1D4227B7C362A416A0949737AE",
+      "key": "PRAGMATA|PRAGMATA|character/animation/ch/ch00/ch0000/facial/motbank/ch0000_facial.motbank||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "issueCounts": {
+        "MotbankRuntimeSemantics": 1,
+        "IncompatibleMotion": 21,
+        "NoCompatibleMotions": 1
+      },
+      "sampleIssues": [
+        "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied.",
+        "Bone 'Spine_2' has a different or missing parent in the target Skeleton",
+        "No supported motions can be bound to the selected Skeleton."
+      ],
+      "animations": 0,
+      "source": []
+    },
+    {
+      "game": "OnimushaWOTS",
+      "role": "bankMarkerPlayer",
+      "pid": 61580,
+      "task": "4F6C676F45A58B09940AD7A9B5F44CD9",
+      "key": "ONIMUSHA|ONIMUSHA|gamedesign/event/cutscene/evc/evc1150/evc1150_50/chara/pl000_00/evc1150_50_pl000_00.motbank||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotbankRuntimeSemantics": 1,
+        "IncompatibleMotion": 2,
+        "AnimationBindingWarning": 3
+      },
+      "sampleIssues": [
+        "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied.",
+        "Bone 'Head' has a different or missing parent in the target Skeleton",
+        "Target Skeleton omits 4 source bones in complete branches; skipped 2 animation tracks"
+      ],
+      "animations": 3,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/bankMarkerPlayer/ML_evc1150_50_pl000_00",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "79886f4a4e25516c2ead9f577af2192fd9d1e9c503669b23a3174653035081b2",
+          "slots": 5,
+          "null": 0,
+          "bound": 5,
+          "entries": [
+            {
+              "raw": "@GameDesign/Event/Cutscene/evc/evc1150/evc1150_50/chara/pl000_00/face/evc1150_50_pl000_00_face.motlist",
+              "lookup": "gamedesign/event/cutscene/evc/evc1150/evc1150_50/chara/pl000_00/face/evc1150_50_pl000_00_face.motlist"
+            },
+            {
+              "raw": "GameDesign/Event/Cutscene/evc/evc1150/evc1150_50/chara/pl000_00/evc1150_50_pl000_00.motlist",
+              "lookup": "gamedesign/event/cutscene/evc/evc1150/evc1150_50/chara/pl000_00/evc1150_50_pl000_00.motlist"
+            }
+          ],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "role": "dlcCh001",
+      "pid": 61580,
+      "task": "9535C64C4630EBFEB3746BBA36626C6F",
+      "key": "ONIMUSHA|ONIMUSHA|motion/gimmick/ch001/32/60/ch001_32_60.motbank||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotbankRuntimeSemantics": 1,
+        "AnimationBindingWarning": 8
+      },
+      "sampleIssues": [
+        "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied.",
+        "Target Skeleton omits 51 source bones in complete branches; skipped 37 animation tracks",
+        "Target Skeleton omits 51 source bones in complete branches; skipped 2 animation tracks"
+      ],
+      "animations": 8,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcCh001/ML_ch001_32_60",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "ea2d2bd3e70ced3ca33964e4a7ca0ffb76eed44a74a872740a362343d401be32",
+          "slots": 8,
+          "null": 0,
+          "bound": 8,
+          "entries": [
+            {
+              "raw": "Motion/Gimmick/ch001/32/60/ch001_32_60.motlist",
+              "lookup": "motion/gimmick/ch001/32/60/ch001_32_60.motlist"
+            }
+          ],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "OnimushaWOTS",
+      "role": "dlcItem",
+      "pid": 61580,
+      "task": "DA31029E459158532B44BF9F77DB0215",
+      "key": "ONIMUSHA|ONIMUSHA|motion/gimmick/it000/0230/10/it000_0230_10.motbank||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotbankRuntimeSemantics": 1,
+        "AnimationBindingWarning": 12
+      },
+      "sampleIssues": [
+        "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied.",
+        "Target Skeleton omits 50 source bones in complete branches; skipped 34 animation tracks"
+      ],
+      "animations": 12,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/ML_it000_0230_10",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "2efee7fb2160bd8904156604cfe6b3eb9573bcfa2be53d98211415a669b7de8a",
+          "slots": 12,
+          "null": 0,
+          "bound": 12,
+          "entries": [
+            {
+              "raw": "Motion/Gimmick/it000/0230/10/it000_0230_10.motlist",
+              "lookup": "motion/gimmick/it000/0230/10/it000_0230_10.motlist"
+            }
+          ],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "role": "repair",
+      "pid": 63064,
+      "task": "DF87B2814707A10EA4187D84D3EE5D08",
+      "key": "MHWILDS_Local|MHWILDS|motion/player/common/plc_basemove_mir/plc_basemove_mir.motlist||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "AnimationBindingWarning": 2
+      },
+      "sampleIssues": [
+        "Target Skeleton omits 12 source bones in complete branches; skipped 4 animation tracks"
+      ],
+      "animations": 2,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/mixedPlayable/ML_plc_basemove_mir",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "282889bb13d77b6794add6a325992b825228fc77b14ab35906eebac44ccf6cb7",
+          "slots": 271,
+          "null": 269,
+          "bound": 2,
+          "entries": [],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "MHW",
+      "role": "knownMarkedBank",
+      "pid": 63064,
+      "task": "406CCE6E4F95B0281D2834B1FCBF7683",
+      "key": "MHWILDS_Local|MHWILDS|gamedesign/event/evc/evc0032/evc0032_50/chara/npc102_00_010_00/evc0032_50_npc102_00_010_00.motbank||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotbankRuntimeSemantics": 1,
+        "IncompatibleMotion": 21,
+        "AnimationBindingWarning": 18
+      },
+      "sampleIssues": [
+        "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied.",
+        "Bone 'Head' has a different or missing parent in the target Skeleton",
+        "Target Skeleton omits 8 source bones in complete branches; skipped 3 animation tracks"
+      ],
+      "animations": 18,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/ML_evc0032_50_npc102_00_010_00",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "3daf31e4beb381955bb60c70974297551ee2c0f8321c2b622e6001f348e8f1f7",
+          "slots": 39,
+          "null": 0,
+          "bound": 39,
+          "entries": [
+            {
+              "raw": "@GameDesign/Event/evc/evc0032/evc0032_50/chara/npc102_00_010_00/face/evc0032_50_npc102_00_010_00_face.motlist",
+              "lookup": "gamedesign/event/evc/evc0032/evc0032_50/chara/npc102_00_010_00/face/evc0032_50_npc102_00_010_00_face.motlist"
+            },
+            {
+              "raw": "@GameDesign/Event/evc/evc0032/evc0032_50/chara/npc102_00_010_00/evc0032_50_npc102_00_010_00.motlist",
+              "lookup": "gamedesign/event/evc/evc0032/evc0032_50/chara/npc102_00_010_00/evc0032_50_npc102_00_010_00.motlist"
+            }
+          ],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "role": "ownerMixed",
+      "pid": 63064,
+      "task": "5ABD3BFF47CBB1A9ADEAD182CF5BC14D",
+      "key": "PRAGMATA|PRAGMATA|character/animation/ch/ch68/ch6800/motlist/ch6800_general_ground.motlist||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "AnimationBindingWarning": 1
+      },
+      "sampleIssues": [
+        "Target Skeleton omits 1 source bones in complete branches; skipped 1 animation tracks"
+      ],
+      "animations": 1,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerMixed/ML_ch6800_general_ground",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "170c1ed3a836533f328dd46f470956b60b30126f397abb050ec5cbf9f01a0987",
+          "slots": 13,
+          "null": 12,
+          "bound": 1,
+          "entries": [],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 0,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    },
+    {
+      "game": "PRAGMATA",
+      "role": "ownerBank",
+      "pid": 63064,
+      "task": "EDF765B4411AC1EE5091D295C75C7CBC",
+      "key": "PRAGMATA|PRAGMATA|character/animation/ch/ch68/ch6800/motbank/ch6800_emp.motbank||",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issueCounts": {
+        "MotbankRuntimeSemantics": 1,
+        "SkippedMotion": 3,
+        "AnimationBindingWarning": 36
+      },
+      "sampleIssues": [
+        "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied.",
+        "Motion slot 11: F:/Reverse/REEngine/PRAGMATA/natives/stm/character/animation/ch/ch68/ch6800/motlist/ch6800_add.motlist.1057: F:/Reverse/REEngine/PRAGMATA/natives/stm/character/animation/ch/ch68/ch6800/motlist/ch6800_add.motlist.1057 slot 11: BindingRequired: source curves decoded; no matching bone table/default pose in container",
+        "Motion slot 12: F:/Reverse/REEngine/PRAGMATA/natives/stm/character/animation/ch/ch68/ch6800/motlist/ch6800_add.motlist.1057: F:/Reverse/REEngine/PRAGMATA/natives/stm/character/animation/ch/ch68/ch6800/motlist/ch6800_add.motlist.1057 slot 12: BindingRequired: source curves decoded; no matching bone table/default pose in container",
+        "Motion slot 13: F:/Reverse/REEngine/PRAGMATA/natives/stm/character/animation/ch/ch68/ch6800/motlist/ch6800_add.motlist.1057: F:/Reverse/REEngine/PRAGMATA/natives/stm/character/animation/ch/ch68/ch6800/motlist/ch6800_add.motlist.1057 slot 13: BindingRequired: source curves decoded; no matching bone table/default pose in container"
+      ],
+      "animations": 36,
+      "source": [
+        {
+          "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/ML_ch6800_emp",
+          "kind": "REMotionLibrarySource",
+          "jsonSHA256": "0d3dc11dc5313e1fcb494bca9c3857ea3e58b60f26a7666f2cf42049eaca5bc8",
+          "slots": 57,
+          "null": 18,
+          "bound": 36,
+          "entries": [
+            {
+              "raw": "Character/Animation/ch/ch68/ch6800/motlist/ch6800_Add.motlist",
+              "lookup": "character/animation/ch/ch68/ch6800/motlist/ch6800_add.motlist"
+            },
+            {
+              "raw": "Character/Animation/ch/ch68/ch6800/motlist/ch6800_Attack_Ground.motlist",
+              "lookup": "character/animation/ch/ch68/ch6800/motlist/ch6800_attack_ground.motlist"
+            },
+            {
+              "raw": "Character/Animation/ch/ch68/ch6800/motlist/ch6800_Damage_Ground.motlist",
+              "lookup": "character/animation/ch/ch68/ch6800/motlist/ch6800_damage_ground.motlist"
+            },
+            {
+              "raw": "Character/Animation/ch/ch68/ch6800/motlist/ch6800_General_Ground.motlist",
+              "lookup": "character/animation/ch/ch68/ch6800/motlist/ch6800_general_ground.motlist"
+            },
+            {
+              "raw": "Character/Animation/ch/ch68/ch6800/motlist/ch6800_Other.motlist",
+              "lookup": "character/animation/ch/ch68/ch6800/motlist/ch6800_other.motlist"
+            }
+          ],
+          "empty": 0,
+          "trees": 0,
+          "unbound": 3,
+          "sourceCorrect": true,
+          "sourceNullMatches": true
+        }
+      ]
+    }
+  ],
+  "repair": [
+    {
+      "name": "A_plc_basemove_mir_169_217_plc_BaseMove_217.uasset",
+      "sha256": "98DC1317C634960C142B8B9F5BE31458FDEFF94420A8E8CC5A880C2D1F29F77A",
+      "withheld": false,
+      "afterSHA256": "98dc1317c634960c142b8b9f5be31458fdeff94420a8e8cc5a880c2d1f29f77a"
+    },
+    {
+      "name": "A_plc_basemove_mir_29_34_plc_BaseMove_033_Loop.uasset",
+      "sha256": "738505E611EFD2B6F2CDC4EB5410BB5D5A32079025E6328D9AC58A92DECBD306",
+      "withheld": true,
+      "afterSHA256": "c4abf9a56037622e58e07147b08f40b31799323299cc5a5b22acf82bc1e30204"
+    },
+    {
+      "name": "ML_plc_basemove_mir.uasset",
+      "sha256": "C59FD79005A36583824449393659D2F13F5D9E227C6E48741AEB864CCB8D9093",
+      "withheld": false,
+      "afterSHA256": "c59fd79005a36583824449393659d2f13f5d9e227c6e48741aeb864ccb8d9093"
+    }
+  ],
+  "reload": {
+    "pid": 57468,
+    "sources": [
+      61580,
+      63064
+    ],
+    "assets": [
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/zero/ML_em0005_05",
+        "jsonSHA256": "6c8af202a88a2e5d9826d80d39400a347b20f2f8e3145b8305d1a7f724ed8fbf"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/allNull/ML_plnpc_u00001_basemove_mir",
+        "jsonSHA256": "0af29095bab2a264679a856c6b96ccdeaf3ece7401e86fbfd59f2c5b6558b7de"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/mixed/ML_em0100_51_tree",
+        "jsonSHA256": "f94b26a4a3d35254283e4ef3d0b29dc5db3371e9c72be9493ff28f62551d3d5e"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/bankEmpty/ML_wp04gimmick",
+        "jsonSHA256": "7e1f767dc00207145eb94464fe86569141509d67b1e5194a41a465bd6e1a782f"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/zero/ML_em514_00_autolip",
+        "jsonSHA256": "1da321ece00c6d94ed34b153a5f0f434523485efc681c280acf6297931d1c162"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/allNull/ML_plw_em301_tree",
+        "jsonSHA256": "93028214289c228e4517c583d45ee8cc93f4d23e1134fa48407a2aff9eb4a226"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/mixed/ML_em107_00_tree",
+        "jsonSHA256": "d9bd4225ca4a22902ad2a48ca2053c29824503a7edf13cdee9be62b0aa437a26"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/bankNoEntries/ML_talk_pl_dia_ms_100201_0020",
+        "jsonSHA256": "6a80dc91064aec74564cb56b734d59f30991aa3f619be35e69edebe099adc6a7"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/bankEmpty/ML_gm003_003_dia_act_201_0006",
+        "jsonSHA256": "491dd40c9e3bbac811cf804a9b15e82456ebb97d51d2129e16490976cef8933f"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/bankMarker/ML_npc002_00_preview",
+        "jsonSHA256": "005f5907b3de2aebcaacb58a89d21c6cb11ab39581f304c15079e36c1d8795b1"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/bankMarker/A_npc002_00_preview_bank0_0_2_npc002_00_Shizuka_Preview_0002_Loop",
+        "bones": 317,
+        "changed": 0,
+        "length": 43.16666793823242
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/zero/ML_ch7600_10_add",
+        "jsonSHA256": "a50b51ee65a2e1fa1d95dbfeecbf110c7e2067e97c7de5c9bf8d05730adb5e23"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/mixedPlayable/ML_plc_basemove_mir",
+        "jsonSHA256": "282889bb13d77b6794add6a325992b825228fc77b14ab35906eebac44ccf6cb7"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/mixedPlayable/A_plc_basemove_mir_29_34_plc_BaseMove_033_Loop",
+        "bones": 346,
+        "changed": 64,
+        "length": 1.2666666507720947
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/mixedPlayable/A_plc_basemove_mir_169_217_plc_BaseMove_217",
+        "bones": 346,
+        "changed": 65,
+        "length": 3.566666603088379
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/mixedPlayable/ML_ch0000_wp2800h",
+        "jsonSHA256": "d31842f88a6a1dc07efb939b0bdaffba4da149dd6ecb722ecc9eaa4009753c59"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/mixedPlayable/A_ch0000_wp2800h_71_1000_ch0000_wp2800H_1000_Shoot",
+        "bones": 229,
+        "changed": 28,
+        "length": 0.3333333432674408
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/mixedPlayable/A_ch0000_wp2800h_72_1001_ch0000_wp2800H_1001_Shoot_VerB",
+        "bones": 229,
+        "changed": 28,
+        "length": 2.0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/mixedPlayable/A_ch0000_wp2800h_73_1002_ch0000_wp2800H_1002_Shoot_VerC",
+        "bones": 229,
+        "changed": 28,
+        "length": 3.5
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/bankMarkerPlayer/ML_evc1150_50_pl000_00",
+        "jsonSHA256": "79886f4a4e25516c2ead9f577af2192fd9d1e9c503669b23a3174653035081b2"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/bankMarkerPlayer/A_evc1150_50_pl000_00_bank1_0_0_evc1150_50_pl000_00_c000",
+        "bones": 317,
+        "changed": 67,
+        "length": 4.316666603088379
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/bankMarkerPlayer/A_evc1150_50_pl000_00_bank1_1_1_evc1150_50_pl000_00_c001",
+        "bones": 317,
+        "changed": 65,
+        "length": 3.316666603088379
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/bankMarkerPlayer/A_evc1150_50_pl000_00_bank1_2_2_evc1150_50_pl000_00_c002",
+        "bones": 317,
+        "changed": 69,
+        "length": 6.316666603088379
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcCh001/ML_ch001_32_60",
+        "jsonSHA256": "ea2d2bd3e70ced3ca33964e4a7ca0ffb76eed44a74a872740a362343d401be32"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcCh001/A_ch001_32_60_bank0_0_0_ch001_32_60_000_Loop",
+        "bones": 317,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcCh001/A_ch001_32_60_bank0_1_1_ch001_32_60_001",
+        "bones": 317,
+        "changed": 0,
+        "length": 0.20000000298023224
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcCh001/A_ch001_32_60_bank0_2_2_ch001_32_60_002",
+        "bones": 317,
+        "changed": 0,
+        "length": 0.3499999940395355
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcCh001/A_ch001_32_60_bank0_3_3_ch001_32_60_003_Loop",
+        "bones": 317,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcCh001/A_ch001_32_60_bank0_4_4_ch001_32_60_0010_Loop",
+        "bones": 317,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcCh001/A_ch001_32_60_bank0_5_5_ch001_32_60_0011",
+        "bones": 317,
+        "changed": 0,
+        "length": 0.3333333432674408
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcCh001/A_ch001_32_60_bank0_6_6_ch001_32_60_0012",
+        "bones": 317,
+        "changed": 0,
+        "length": 0.3166666626930237
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcCh001/A_ch001_32_60_bank0_7_7_ch001_32_60_0013_Loop",
+        "bones": 317,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/ML_it000_0230_10",
+        "jsonSHA256": "2efee7fb2160bd8904156604cfe6b3eb9573bcfa2be53d98211415a669b7de8a"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/A_it000_0230_10_bank0_0_0_it000_0230_10_000_Loop",
+        "bones": 317,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/A_it000_0230_10_bank0_1_1_it000_0230_10_001_Loop",
+        "bones": 317,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/A_it000_0230_10_bank0_2_2_it000_0230_10_002",
+        "bones": 317,
+        "changed": 0,
+        "length": 0.9333333373069763
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/A_it000_0230_10_bank0_3_3_it000_0230_10_003",
+        "bones": 317,
+        "changed": 0,
+        "length": 0.9333333373069763
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/A_it000_0230_10_bank0_4_4_it000_0230_10_004",
+        "bones": 317,
+        "changed": 0,
+        "length": 3.566666603088379
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/A_it000_0230_10_bank0_5_5_it000_0230_10_005",
+        "bones": 317,
+        "changed": 0,
+        "length": 3.566666603088379
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/A_it000_0230_10_bank0_6_6_it000_0230_10_006",
+        "bones": 317,
+        "changed": 0,
+        "length": 3.866666555404663
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/A_it000_0230_10_bank0_7_7_it000_0230_10_007",
+        "bones": 317,
+        "changed": 0,
+        "length": 3.866666555404663
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/A_it000_0230_10_bank0_8_8_it000_0230_10_008",
+        "bones": 317,
+        "changed": 0,
+        "length": 3.566666603088379
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/A_it000_0230_10_bank0_9_9_it000_0230_10_009",
+        "bones": 317,
+        "changed": 0,
+        "length": 3.566666603088379
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/A_it000_0230_10_bank0_10_10_it000_0230_10_010",
+        "bones": 317,
+        "changed": 0,
+        "length": 3.866666555404663
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/OnimushaWOTS/dlcItem/A_it000_0230_10_bank0_11_11_it000_0230_10_011",
+        "bones": 317,
+        "changed": 0,
+        "length": 3.866666555404663
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/ML_evc0032_50_npc102_00_010_00",
+        "jsonSHA256": "3daf31e4beb381955bb60c70974297551ee2c0f8321c2b622e6001f348e8f1f7"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_0_3_evc0032_50_npc102_00_010_00_c003",
+        "bones": 346,
+        "changed": 55,
+        "length": 2.4833333492279053
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_1_4_evc0032_50_npc102_00_010_00_c004",
+        "bones": 346,
+        "changed": 57,
+        "length": 2.4833333492279053
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_2_5_evc0032_50_npc102_00_010_00_c005",
+        "bones": 346,
+        "changed": 55,
+        "length": 1.9833333492279053
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_3_6_evc0032_50_npc102_00_010_00_c006",
+        "bones": 346,
+        "changed": 57,
+        "length": 7.199999809265137
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_4_7_evc0032_50_npc102_00_010_00_c007",
+        "bones": 346,
+        "changed": 55,
+        "length": 1.4833333492279053
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_5_10_evc0032_50_npc102_00_010_00_c010",
+        "bones": 346,
+        "changed": 58,
+        "length": 1.350000023841858
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_6_11_evc0032_50_npc102_00_010_00_c011",
+        "bones": 346,
+        "changed": 60,
+        "length": 3.799999952316284
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_7_12_evc0032_50_npc102_00_010_00_c012",
+        "bones": 346,
+        "changed": 59,
+        "length": 4.333333492279053
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_8_14_evc0032_50_npc102_00_010_00_c014",
+        "bones": 346,
+        "changed": 60,
+        "length": 1.4666666984558105
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_9_15_evc0032_50_npc102_00_010_00_c015",
+        "bones": 346,
+        "changed": 61,
+        "length": 1.9833333492279053
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_10_16_evc0032_50_npc102_00_010_00_c016",
+        "bones": 346,
+        "changed": 58,
+        "length": 4.483333110809326
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_11_18_evc0032_50_npc102_00_010_00_c018",
+        "bones": 346,
+        "changed": 59,
+        "length": 0.4833333194255829
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_12_27_evc0032_50_npc102_00_010_00_c027",
+        "bones": 346,
+        "changed": 59,
+        "length": 7.25
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_13_31_evc0032_50_npc102_00_010_00_c031",
+        "bones": 346,
+        "changed": 57,
+        "length": 2.6500000953674316
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_14_32_evc0032_50_npc102_00_010_00_c032",
+        "bones": 346,
+        "changed": 57,
+        "length": 3.4833333492279053
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_15_35_evc0032_50_npc102_00_010_00_c035",
+        "bones": 346,
+        "changed": 55,
+        "length": 11.883333206176758
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_16_38_evc0032_50_npc102_00_010_00_c038",
+        "bones": 346,
+        "changed": 55,
+        "length": 6.633333206176758
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/MHW/knownMarkedBank/A_evc0032_50_npc102_00_010_00_bank1_17_39_evc0032_50_npc102_00_010_00_c039",
+        "bones": 346,
+        "changed": 55,
+        "length": 3.9833333492279053
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerMixed/ML_ch6800_general_ground",
+        "jsonSHA256": "170c1ed3a836533f328dd46f470956b60b30126f397abb050ec5cbf9f01a0987"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerMixed/A_ch6800_general_ground_0_0_ch6800_General_0000_Idle_Ground_Loop",
+        "bones": 169,
+        "changed": 27,
+        "length": 10.0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/ML_ch6800_emp",
+        "jsonSHA256": "0d3dc11dc5313e1fcb494bca9c3857ea3e58b60f26a7666f2cf42049eaca5bc8"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank0_0_100_ch6800_Add_0100_Canon_UP_Start",
+        "bones": 169,
+        "changed": 22,
+        "length": 0.8833333253860474
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank0_1_105_ch6800_Add_0105_Canon_UP_Loop",
+        "bones": 169,
+        "changed": 12,
+        "length": 0.7833333611488342
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank0_2_110_ch6800_Add_0110_Canon_UP_Shot_R",
+        "bones": 169,
+        "changed": 18,
+        "length": 0.4166666567325592
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank0_3_111_ch6800_Add_0111_Canon_UP_Shot_L",
+        "bones": 169,
+        "changed": 18,
+        "length": 0.4166666567325592
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank0_4_120_ch6800_Add_0120_Canon_UP_End",
+        "bones": 169,
+        "changed": 22,
+        "length": 0.5833333134651184
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank0_5_125_ch6800_Add_0125_Canon_Loop",
+        "bones": 169,
+        "changed": 14,
+        "length": 0.8333333134651184
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank0_6_130_ch6800_Add_0130_Canon_Shot_R",
+        "bones": 169,
+        "changed": 20,
+        "length": 0.4166666567325592
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank0_7_131_ch6800_Add_0131_Canon_Shot_L",
+        "bones": 169,
+        "changed": 20,
+        "length": 0.4166666567325592
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank0_8_510_ch6800_Add_0510_Circuit_Short_Start",
+        "bones": 169,
+        "changed": 56,
+        "length": 0.5
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank0_9_1010_ch6800_Add_1010_Damage_Head_F",
+        "bones": 169,
+        "changed": 24,
+        "length": 0.8333333134651184
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank0_10_1020_ch6800_Add_1020_Damage_Body_F",
+        "bones": 169,
+        "changed": 49,
+        "length": 0.8333333134651184
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank0_14_5000_ch6800_Add_5000_FreezeReaction_VerA",
+        "bones": 169,
+        "changed": 34,
+        "length": 0.8999999761581421
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank1_0_100_ch6800_Attack_0100_Shot_Ground",
+        "bones": 169,
+        "changed": 38,
+        "length": 5.5
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_0_200_ch6800_Damage_0200_Body_Small_F_Ground",
+        "bones": 169,
+        "changed": 69,
+        "length": 1.0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_1_210_ch6800_Damage_0210_Body_Small_B_Ground",
+        "bones": 169,
+        "changed": 69,
+        "length": 1.0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_2_1000_ch6800_Damage_1000_Body_Large_F_Ground",
+        "bones": 169,
+        "changed": 63,
+        "length": 1.6666666269302368
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_3_1010_ch6800_Damage_1010_Body_Large_B_Ground",
+        "bones": 169,
+        "changed": 53,
+        "length": 1.6666666269302368
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_4_3100_ch6800_Damage_3100_Estun_Start_Ground",
+        "bones": 169,
+        "changed": 69,
+        "length": 0.8333333134651184
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_5_3110_ch6800_Damage_3110_Estun_Loop_Ground",
+        "bones": 169,
+        "changed": 51,
+        "length": 2.0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_6_3120_ch6800_Damage_3120_Estun_End_Ground",
+        "bones": 169,
+        "changed": 59,
+        "length": 1.1666666269302368
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_7_3200_ch6800_Damage_3200_Confuse_Ground",
+        "bones": 169,
+        "changed": 69,
+        "length": 2.2333333492279053
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_8_4000_ch6800_Damage_4000_Down_Start_F_Ground",
+        "bones": 169,
+        "changed": 71,
+        "length": 1.6666666269302368
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_11_4040_ch6800_Damage_4040_Down_Start_B_Ground",
+        "bones": 169,
+        "changed": 71,
+        "length": 1.6666666269302368
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_12_4100_ch6800_Damage_4100_Down_Loop_Ground",
+        "bones": 169,
+        "changed": 20,
+        "length": 2.0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_13_4105_ch6800_Damage_4105_Down_End_Ground",
+        "bones": 169,
+        "changed": 56,
+        "length": 2.3333332538604736
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_14_4900_ch6800_Damage_4900_Down_Pursuit_Ground",
+        "bones": 169,
+        "changed": 65,
+        "length": 1.1666666269302368
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_15_6000_ch6800_Damage_6000_FB_Idle_Start_Ground",
+        "bones": 169,
+        "changed": 62,
+        "length": 0.7166666388511658
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_16_6050_ch6800_Damage_6050_FB_Idle_Loop_Ground",
+        "bones": 169,
+        "changed": 48,
+        "length": 0.8666666746139526
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_17_6110_ch6800_Damage_6110_FB_Idle_Revival_Ground",
+        "bones": 169,
+        "changed": 59,
+        "length": 0.8500000238418579
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_18_7000_ch6800_Damage_7000_Death_F_Ground",
+        "bones": 169,
+        "changed": 58,
+        "length": 2.5
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_19_7010_ch6800_Damage_7010_Death_B_Ground",
+        "bones": 169,
+        "changed": 63,
+        "length": 2.5
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_22_7050_ch6800_Damage_7050_Death_Hack_Ground",
+        "bones": 169,
+        "changed": 69,
+        "length": 2.1666667461395264
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_23_7200_ch6800_Damage_7200_Death_Spot_BigShot_F_Ground",
+        "bones": 169,
+        "changed": 71,
+        "length": 2.1666667461395264
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank2_24_7210_ch6800_Damage_7210_Death_Spot_BigShot_B_Ground",
+        "bones": 169,
+        "changed": 71,
+        "length": 2.1666667461395264
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank3_0_0_ch6800_General_0000_Idle_Ground_Loop",
+        "bones": 169,
+        "changed": 27,
+        "length": 10.0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/MotionSources20261118/PRAGMATA/ownerBank/A_ch6800_emp_bank4_0_120_ch6800_Other_0120_Idle_Sleep_End_Floor_Storage_VerA",
+        "bones": 169,
+        "changed": 50,
+        "length": 2.8333332538604736
+      }
+    ]
+  },
+  "rawSHA256": {
+    "motion-sanity-selection.json": "fa7e72a0f6644484f2a42032c377868b67959fd6157f9613dcb4e02df42331aa",
+    "motion-sanity-selection-extra.json": "00cc78427ce8888a0924635b657c44e1a1ebcb4ae65a285bc7e8b4d5fd1de687",
+    "motion-sanity-exact-scan.json": "0034becfd67883cf745a8584fb92bb0bafdf1c6ae52fe17cd73393b94b35c380",
+    "motion-sanity-import.json": "9c947b31c8ad4cb51693a70177b8db79156c5a3d22f2c307696714810449ace9",
+    "motion-sanity-extra-import.json": "9b7adeb26e58fe0f1b00541767fc302d7290dbf50c1a112fb975e5d120bd4550",
+    "motion-sanity-independent-reload.json": "ab618a3679dcd3e94c6dd3c4ba577c476a824d75795d93d3e7c6b31b471d4b16",
+    "motion-sanity-current-paks.json": "6090635265bad4f9a5ab833639fb4223bb95991d1359ff292d3cf1cc5db57973",
+    "motion-sanity-extra-current-paks.json": "95487aedf6afaa43730392e1fcf26bc6f34269d30b3635e06a1288b308640de2"
+  }
+}
