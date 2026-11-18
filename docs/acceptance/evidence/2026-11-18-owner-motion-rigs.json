@@ -1,0 +1,1852 @@
+{
+  "builds": {
+    "MHW": 25921695,
+    "OnimushaWOTS": 24769601,
+    "PRAGMATA": 24543093
+  },
+  "archive": {
+    "MHW": {
+      "paks": 32,
+      "entries": {
+        "natives/stm/art/model/character/ch00/901/0001/ch00_901_0001.mesh.241111606": {
+          "local": "f354e10875e6044d7749716125f20cc632a45ef57795f9b3b86eefb5d9f90b69",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "f354e10875e6044d7749716125f20cc632a45ef57795f9b3b86eefb5d9f90b69"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_002.pak",
+              "sha": "93b09434ed59534a3df981a99fea79500a6ac94c104864faf1896f7c7cff69d1"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_012.pak",
+              "sha": "708fb5f70ed764347f4393ff108341f53cb139206792659b9279b3d49f8737a2"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_014.pak",
+              "sha": "fa399bf168b471a27f89f36e203e58779fc55631c6d0f48deb138bb17f2f59dd"
+            }
+          ]
+        },
+        "natives/stm/art/model/character/ch04/0/15/00/00/ch04_015_0000.mesh.241111606": {
+          "local": "f517a2313d55657005518aa0635a3b0fc534173c7003580ecdd8cac85ed62bf2",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "f517a2313d55657005518aa0635a3b0fc534173c7003580ecdd8cac85ed62bf2"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_012.pak",
+              "sha": "1dfd70c5ddcb9c8f22599b792927d01b6d6933e1a1762d4a3562cea61946cdc2"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_014.pak",
+              "sha": "04835eaf0720b87cf68b80996527f5dbeca77e7aec4a193cc1c08e894e4bb7b7"
+            }
+          ]
+        },
+        "natives/stm/gamedesign/event/evc/evc2012/evc2012_90/chara/npc102_13_014_00/evc2012_90_npc102_13_014_00.motbank.4": {
+          "local": "58adc7695817df1e2c16137ee91baa7aa1d4dfb308f7d4ed65ecf3fc510b7fe2",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "58adc7695817df1e2c16137ee91baa7aa1d4dfb308f7d4ed65ecf3fc510b7fe2"
+            }
+          ]
+        },
+        "natives/stm/gamedesign/event/evc/evc2012/evc2012_90/chara/npc102_13_014_00/evc2012_90_npc102_13_014_00.motlist.992": {
+          "local": "5c01bbfa3e499bb99ae24c9af070934055aefb5883c44ebf2b84c7a75e101666",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "5c01bbfa3e499bb99ae24c9af070934055aefb5883c44ebf2b84c7a75e101666"
+            }
+          ]
+        },
+        "natives/stm/gamedesign/event/evc/evc2012/evc2012_90/chara/npc102_13_014_00/face/evc2012_90_npc102_13_014_00_face.motlist.992": {
+          "local": "0f1a8d626e581164f8e3e0314d1e5bf4d10770b925c624a21711b923da978c17",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "0f1a8d626e581164f8e3e0314d1e5bf4d10770b925c624a21711b923da978c17"
+            }
+          ]
+        },
+        "natives/stm/gamedesign/npc/_prefab/model/human/ch04_015_0000.pfb.18": {
+          "local": "e6526660db7bb77496fd4e46108054be80ab43b03008a614cd0ecb817879264d",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "e6526660db7bb77496fd4e46108054be80ab43b03008a614cd0ecb817879264d"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_004.pak",
+              "sha": "286affe7e6df4cf6c001549b350f4ebddacb8c5abc11d9097b582cec99b1590d"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_006.pak",
+              "sha": "a27972b734ba6f4b069584dbcf09dd90576c92eda69cf62f1bd9419f58b1e27c"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_010.pak",
+              "sha": "1b27ebb264e3b3cd318e631ae1e80f35bb3088bf56f226a52f1cee4fe8de60a9"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_012.pak",
+              "sha": "818a803d5ed365ee86fcbe60a0024fcc8301a9a2a9e613d0614399c3f3e72b88"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_013.pak",
+              "sha": "215f448c0df631ea09d92628fe897d606f72cacb52b77f80e0c647157885e57c"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_014.pak",
+              "sha": "b006a654cef210941134c4a0b3a1b8081644af9d9f0bf187396aed7714ae9910"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_015.pak",
+              "sha": "2c7f2fa693a999047e8676579e9962fe58e2ef0b4dd0837cda75a3de6122bfea"
+            }
+          ]
+        },
+        "natives/stm/gamedesign/npc/_prefab/model/humanface/ch00_900_0001.pfb.18": {
+          "local": "469002e67f017091fab9a764962bb61070c763e1df2fb43ff53a8f4e784d9cd0",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "469002e67f017091fab9a764962bb61070c763e1df2fb43ff53a8f4e784d9cd0"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_002.pak",
+              "sha": "22357449d6a0252f9370e7dad7965841dd68b90549119df9ce43b0e7cd664942"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_004.pak",
+              "sha": "b404d6560c841d52a0179944aedf9df74b39eb72a687f6967f1e73e3c7e10f44"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_006.pak",
+              "sha": "3a55ed8c965541ec2b5e4e8f428c8a5ce0c75148f2605a5ecc0bb1aa69f130b7"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_010.pak",
+              "sha": "1d26829c60877fb018226ae1c172d11936ee545a04cca46f0e61e692e140b05d"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_012.pak",
+              "sha": "2987ce47a760994f56658a4701271d2af56614e7214e445e7ac5cfd86307ceef"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_014.pak",
+              "sha": "6b9099bf3938e4ead6af07b97158d16c2a9deb09f4ef1dc5805e2c2401c73ac4"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_015.pak",
+              "sha": "ed1ee4d5f00f3438751f0aa320247d55bcb0cbeb6b4fcf4d47f560f6d76eb114"
+            }
+          ]
+        },
+        "natives/stm/gamedesign/npc/character/st103/npc102_13_014/data/npc102_13_014_visualsetting.user.3": {
+          "local": "f2ce948428f0c34792843a8e8514d96bc33758210a7a7731afea39df26a26c23",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "f2ce948428f0c34792843a8e8514d96bc33758210a7a7731afea39df26a26c23"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_002.pak",
+              "sha": "a1ddb9fe42875be90eb1018cf5d7a2f0a18a236a75458e30510802a5a1532aed"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_006.pak",
+              "sha": "203d008a77d6883668acfe890222fc0a7c1997a037c319d8f298519b39c92407"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_010.pak",
+              "sha": "97d967594da55095939be4c25bcd7aa66819b47bf4c389c87155e25562e4d0ce"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_012.pak",
+              "sha": "9681414231ac58c2f290b2556f2b114e515147019cb6fb6622c3bbd5e0f097c9"
+            }
+          ]
+        },
+        "natives/stm/gamedesign/npc/character/st103/npc102_13_014/package/npc102_13_014_pkg.pfb.18": {
+          "local": "1635f797fa64008a32c9c2fd88a175d528f320ab0efe3bdbabad7ce729197330",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "1635f797fa64008a32c9c2fd88a175d528f320ab0efe3bdbabad7ce729197330"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_012.pak",
+              "sha": "1b10f200157e04a8f0d84b4dc636a732b50766f63dcb2c44b6babd3f7df86935"
+            }
+          ]
+        },
+        "natives/stm/gamedesign/npc/character/st103/npc102_13_014/package/npc102_13_014_pkg.user.3": {
+          "local": "6881444aa8c95920e94ed0517654fa732236e48b473d3de55a7c2d4a0d205e2a",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "6881444aa8c95920e94ed0517654fa732236e48b473d3de55a7c2d4a0d205e2a"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_012.pak",
+              "sha": "b5e4b32abc988955bfcc7f204e1d9dd49a333710199c4cad3fe84e3ebd3538d6"
+            }
+          ]
+        }
+      }
+    },
+    "PRAGMATA": {
+      "paks": 10,
+      "entries": {
+        "natives/stm/character/animation/ch/ch00/ch0000/facial/motbank/ch0000_facial.motbank.4": {
+          "local": "9222da9c779b929f5eea7576c8e41a649387aca656edf11714406f367c233e7b",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "9222da9c779b929f5eea7576c8e41a649387aca656edf11714406f367c233e7b"
+            }
+          ]
+        },
+        "natives/stm/character/animation/ch/ch00/ch0000/facial/motlist/ch0000_faceemotion.motlist.1057": {
+          "local": "8e8106411f21b79156fa3b322ebecc2d4e188a999dc0288c7c41cffbcb66ec6b",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "8e8106411f21b79156fa3b322ebecc2d4e188a999dc0288c7c41cffbcb66ec6b"
+            }
+          ]
+        },
+        "natives/stm/character/animation/ch/ch00/ch0000/facial/motlist/ch0000_minidemo.motlist.1057": {
+          "local": "dbaab4165fef8e0d28409aab3aad356a5faea10b58970cd3b666a0fd41feed47",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "dbaab4165fef8e0d28409aab3aad356a5faea10b58970cd3b666a0fd41feed47"
+            }
+          ]
+        },
+        "natives/stm/character/animation/ch/ch00/ch0000/facial/motlist/ch0000_mouth.motlist.1057": {
+          "local": "14fa5aa3e72d91c1e505e94d15533b06a96a9690bcf74da458329ea91b2d93d9",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "14fa5aa3e72d91c1e505e94d15533b06a96a9690bcf74da458329ea91b2d93d9"
+            }
+          ]
+        },
+        "natives/stm/character/ch/ch00/ch0000/10/ch0000_10.mesh.251121828": {
+          "local": "7557a695456717c95e0c5b26eae8175b9d9911e2b6a2a8657377daf14c768377",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "7557a695456717c95e0c5b26eae8175b9d9911e2b6a2a8657377daf14c768377"
+            }
+          ]
+        },
+        "natives/stm/character/prefab/ch01000/ch01000.pfb.18": {
+          "local": "a315212719d6f1897b3b314b4863bde26e8d43e3f44478deefb921472f9e058f",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "a315212719d6f1897b3b314b4863bde26e8d43e3f44478deefb921472f9e058f"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_002.pak",
+              "sha": "0019fab83d05637b6d155bb2ce21e75a7f0bd3f7cb0d97f6cddfe495d30477f7"
+            }
+          ]
+        },
+        "natives/stm/character/prefab/ch01000/ch01100.pfb.18": {
+          "local": "2f581e444aba5710cca374d8c8350d904fde86805d4a66b720957451bc062159",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "2f581e444aba5710cca374d8c8350d904fde86805d4a66b720957451bc062159"
+            },
+            {
+              "pak": "re_chunk_000.pak.patch_002.pak",
+              "sha": "d42deb76d3e3ded1f9cdb35bb92102fc1e72507d6d7d5776222fdb18695ec72b"
+            }
+          ]
+        }
+      }
+    },
+    "OnimushaWOTS": {
+      "paks": 25,
+      "entries": {
+        "natives/stm/motion/enemy/em501/00/em501_00_tail/em501_00_tail_4footmove/em501_00_tail_4footmove.motlist.1036": {
+          "local": "d3c5cd4740879458850aaa364af7a6a5f3846e9fef33464d3688151674015a4a",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "d3c5cd4740879458850aaa364af7a6a5f3846e9fef33464d3688151674015a4a"
+            }
+          ]
+        },
+        "natives/stm/motion/enemy/em501/00/em501_00_tail/em501_00_tail_damage/em501_00_tail_damage.motlist.1036": {
+          "local": "4b6f61f37ac1443d5cafcf039c7c0db900740a77754ae7af67b42674253fa68d",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "4b6f61f37ac1443d5cafcf039c7c0db900740a77754ae7af67b42674253fa68d"
+            }
+          ]
+        },
+        "natives/stm/motion/enemy/em501/00/em501_00_tail/em501_00_tail_issenem/em501_00_tail_issenem.motlist.1036": {
+          "local": "4d37b451e335bbe783aa08cbec9ca89773afeba834db2ea74e8c01af8d6a5ed9",
+          "hits": [
+            {
+              "pak": "re_chunk_000.pak",
+              "sha": "4d37b451e335bbe783aa08cbec9ca89773afeba834db2ea74e8c01af8d6a5ed9"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "wildsBodyStreamingAndMaterial": {
+    "natives/stm/streaming/art/model/character/ch04/0/15/00/00/ch04_015_0000.mesh.241111606": {
+      "hits": [
+        {
+          "pak": "re_chunk_000.pak",
+          "sha": "d3a18539679541459bbfcf218a3c9c4845c23b755a1616ad00789046051d10df"
+        },
+        {
+          "pak": "re_chunk_000.pak.patch_012.pak",
+          "sha": "4ebcf0595aaeec6858ce642492b8ed06e6bb73d0d84892affc3e41468b9e57e6"
+        },
+        {
+          "pak": "re_chunk_000.pak.patch_014.pak",
+          "sha": "1c4c6d9beea2d9caf2dbc42f8e224ddda33cceb0707c367f0c6665c3afd2629a"
+        }
+      ]
+    },
+    "natives/stm/art/model/character/ch04/0/15/00/00/ch04_015_0000.mdf2.45": {
+      "hits": [
+        {
+          "pak": "re_chunk_000.pak",
+          "sha": "1c18338814ddc0b65b1648cad5221884165d5272e3ac92eed8ab5fe4558332b7"
+        },
+        {
+          "pak": "re_chunk_000.pak.patch_004.pak",
+          "sha": "c54a04699e2c62fca42d42b5d04544902a397bd8f8a0ca2d26b44fdf9e5fcc3b"
+        },
+        {
+          "pak": "re_chunk_000.pak.patch_008.pak",
+          "sha": "eb41bcd48a1c3fa9e0b992f18117c7f13fa6e18a492d6e18a4399958dc1faaac"
+        },
+        {
+          "pak": "re_chunk_000.pak.patch_012.pak",
+          "sha": "8e7e751681ded6d0a935ab8e71c31b9248944cc5ef091e5f5afe3e6b980bd19c"
+        },
+        {
+          "pak": "re_chunk_000.pak.patch_014.pak",
+          "sha": "57cd579d7eedd8258aa7e501423aec6e90c347098e681611957afa62d36be82c"
+        },
+        {
+          "pak": "re_chunk_000.pak.patch_015.pak",
+          "sha": "6bf371d80d77cb1a258d67d1ba5b6963e2ec25488ec3699d89a444dbb352da7d"
+        }
+      ]
+    }
+  },
+  "pragmataPrefabResourceStrings": {
+    "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/prefab/ch01000/ch01000.pfb.18": [
+      "Character/Animation/ch/ch00/ch0000/facial/motbank/ch0000_facial.motbank",
+      "Character/ch/ch00/ch0000/10/ch0000_10.mesh"
+    ],
+    "F:/Reverse/REEngine/PRAGMATA/natives/stm/character/prefab/ch01000/ch01100.pfb.18": [
+      "Character/Animation/ch/ch00/ch0000/facial/motbank/ch0000_facial.motbank",
+      "Character/ch/ch00/ch0000/10/ch0000_10.mesh"
+    ]
+  },
+  "wildsExtractedCharacterMeshScan": {
+    "files": 2281,
+    "static": 19,
+    "hits": [],
+    "errors": []
+  },
+  "onimushaSlot0": {
+    "em501_00_tail_4footmove.motlist.1036": {
+      "bones": 133,
+      "groups": 55,
+      "duplicates": [
+        {
+          "first": {
+            "index": 3,
+            "name": "Hip",
+            "parent": "COG",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 1549972489
+          },
+          "duplicate": {
+            "index": 129,
+            "name": "Hip",
+            "parent": "COG1",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 1549972489
+          },
+          "tracks": [
+            [
+              129,
+              65283,
+              1549972489
+            ],
+            [
+              3,
+              65283,
+              1549972489
+            ]
+          ]
+        },
+        {
+          "first": {
+            "index": 4,
+            "name": "Spine_0",
+            "parent": "Hip",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 3992101857
+          },
+          "duplicate": {
+            "index": 130,
+            "name": "Spine_0",
+            "parent": "Hip",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 3992101857
+          },
+          "tracks": [
+            [
+              130,
+              65283,
+              3992101857
+            ],
+            [
+              4,
+              65283,
+              3992101857
+            ]
+          ]
+        },
+        {
+          "first": {
+            "index": 5,
+            "name": "Spine_1",
+            "parent": "Spine_0",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 1091167843
+          },
+          "duplicate": {
+            "index": 131,
+            "name": "Spine_1",
+            "parent": "Spine_0",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 1091167843
+          },
+          "tracks": [
+            [
+              131,
+              65283,
+              1091167843
+            ],
+            [
+              5,
+              65283,
+              1091167843
+            ]
+          ]
+        },
+        {
+          "first": {
+            "index": 6,
+            "name": "Back_tail_root_00",
+            "parent": "Spine_1",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 1286443327
+          },
+          "duplicate": {
+            "index": 132,
+            "name": "Back_tail_root_00",
+            "parent": "Spine_1",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 1286443327
+          },
+          "tracks": [
+            [
+              132,
+              65283,
+              1286443327
+            ],
+            [
+              6,
+              65283,
+              1286443327
+            ]
+          ]
+        }
+      ]
+    },
+    "em501_00_tail_issenem.motlist.1036": {
+      "bones": 133,
+      "groups": 51,
+      "duplicates": [
+        {
+          "first": {
+            "index": 3,
+            "name": "Hip",
+            "parent": "COG",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 1549972489
+          },
+          "duplicate": {
+            "index": 129,
+            "name": "Hip",
+            "parent": "COG1",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 1549972489
+          },
+          "tracks": [
+            [
+              3,
+              65281,
+              1549972489
+            ]
+          ]
+        },
+        {
+          "first": {
+            "index": 4,
+            "name": "Spine_0",
+            "parent": "Hip",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 3992101857
+          },
+          "duplicate": {
+            "index": 130,
+            "name": "Spine_0",
+            "parent": "Hip",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 3992101857
+          },
+          "tracks": [
+            [
+              4,
+              65281,
+              3992101857
+            ]
+          ]
+        },
+        {
+          "first": {
+            "index": 5,
+            "name": "Spine_1",
+            "parent": "Spine_0",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 1091167843
+          },
+          "duplicate": {
+            "index": 131,
+            "name": "Spine_1",
+            "parent": "Spine_0",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 1091167843
+          },
+          "tracks": [
+            [
+              5,
+              65281,
+              1091167843
+            ]
+          ]
+        },
+        {
+          "first": {
+            "index": 6,
+            "name": "Back_tail_root_00",
+            "parent": "Spine_1",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 1286443327
+          },
+          "duplicate": {
+            "index": 132,
+            "name": "Back_tail_root_00",
+            "parent": "Spine_1",
+            "transform": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "hash": 1286443327
+          },
+          "tracks": [
+            [
+              6,
+              65281,
+              1286443327
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "builderTests": [
+    {
+      "testDisplayName": "CompressedPose",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "testDisplayName": "DefaultPose",
+      "state": "Success",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "testDisplayName": "IdentityParent",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "testDisplayName": "Sampling",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "testDisplayName": "SkeletonBinding",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "testDisplayName": "Timing",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "firstImport": {
+    "pid": 70836,
+    "results": [
+      {
+        "role": "WildsFace",
+        "key": "MHWILDS_Local|MHWILDS|art/model/character/ch00/901/0001/ch00_901_0001.mesh||",
+        "task": "D82F50414CF0234DAA1BD596EED1687E",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          {
+            "code": "SurfaceApproximation",
+            "msg": "Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced."
+          },
+          {
+            "code": "DefaultOpacity",
+            "msg": "No supported opacity mask is available. The material will be imported as opaque."
+          },
+          {
+            "code": "SurfaceApproximation",
+            "msg": "Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced."
+          },
+          {
+            "code": "SourcePath",
+            "msg": "Ambiguous source versions for systems/rendering/NullATOS.tex"
+          },
+          {
+            "code": "SurfaceApproximation",
+            "msg": "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced."
+          },
+          {
+            "code": "SurfaceApproximation",
+            "msg": "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced."
+          },
+          {
+            "code": "SourcePath",
+            "msg": "Ambiguous source versions for systems/rendering/NullGray.tex"
+          },
+          {
+            "code": "DefaultMaterialSlot",
+            "msg": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+          },
+          {
+            "code": "ApproximateMaterial",
+            "msg": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+          }
+        ],
+        "outputs": [
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_f_face_blend_00_albd",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_Linear_f_face_blend_00_nrro",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_Linear_f_face_01_atos",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_teeth_albd",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_Linear_teeth_nrro",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_eyelash01_alba",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_Linear_eyelash01_nrro",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_eye_02_albd",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_Linear_eye_01_nrro",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_nullblack_alpha_msk4",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_Linear_eyelens_01_nrro",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_eyeline_alba",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_Linear_eyeline_nrro",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_eye_shadow_alba",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/T_Linear_null_face_nrro",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MI_face",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_5fc0d59eaf2795f3b0956f98793963ea",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MI_mouth",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MaterialRoutes/MR_DD2SurfaceV3_Opaque_TwoSided_a695a6f74dedaca5d577736d57755db6",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MI_eyelashes",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_e9afecb106ae6f57a5f8d42131bb21b4",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MI_eye_L",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_3ff70fb516f38706a286eb051d4a8f79",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MI_eye_R",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MI_eyelens",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_f2d2ae5de9b142612d15868128477aee",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MI_eyeline",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_f892f085fa47501094cdd743bb25eac5",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MI_eyeshadow",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/MaterialRoutes/MR_DD2SurfaceV3_Decal_Translucent_OneSided_c6ea68fd2d3de84dfaf25df88f983c00",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/SKEL_ch00_901_0001",
+            "kind": "Skeleton"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsFace/SK_ch00_901_0001",
+            "kind": "SkeletalMesh"
+          }
+        ]
+      },
+      {
+        "role": "WildsFace",
+        "key": "MHWILDS_Local|MHWILDS|gamedesign/event/evc/evc2012/evc2012_90/chara/npc102_13_014_00/evc2012_90_npc102_13_014_00.motbank||",
+        "task": "ABD151964086F95F8863229F7BC64AF4",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "MotbankRuntimeSemantics",
+            "msg": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
+          },
+          {
+            "code": "IncompatibleMotion",
+            "msg": "Bone 'Head' has a different or missing parent in the target Skeleton"
+          },
+          {
+            "code": "IncompatibleMotion",
+            "msg": "Bone 'root' has a different or missing parent in the target Skeleton"
+          },
+          {
+            "code": "NoCompatibleMotions",
+            "msg": "No supported motions can be bound to the selected Skeleton."
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "role": "WildsBody",
+        "key": "MHWILDS_Local|MHWILDS|art/model/character/ch04/0/15/00/00/ch04_015_0000.mesh||",
+        "task": "2AB424A340A60D1F888EB0875C04AED5",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          {
+            "code": "SurfaceApproximation",
+            "msg": "Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced."
+          },
+          {
+            "code": "SourcePath",
+            "msg": "Ambiguous source versions for systems/rendering/NullATOS.tex"
+          },
+          {
+            "code": "ApproximateMaterial",
+            "msg": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+          }
+        ],
+        "outputs": [
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/T_f_body_base_albd",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/T_Linear_f_body_base_nrro",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/T_ch04_015_0000_1_albd",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/T_Linear_ch04_015_0000_1_nrro",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/T_Linear_ch04_015_0000_1_atos",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/T_nullblack_alpha_msk4",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/T_ch04_015_0000_2_albd",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/T_Linear_ch04_015_0000_2_nrro",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/T_Linear_ch04_015_0000_2_atos",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/MI_skin",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_cfda1fffe3cbf99b9aec1b3e3d3839e6",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/MI_ch04_015_0000_body",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_2c9538565875d1502000591636ce5a7f",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/MI_ch04_015_0000_body_glass",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/MI_ch04_015_0000_leg",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/MI_ch04_015_0000_leg_glass",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/SKEL_ch04_015_0000",
+            "kind": "Skeleton"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/WildsBody/SK_ch04_015_0000",
+            "kind": "SkeletalMesh"
+          }
+        ]
+      },
+      {
+        "role": "WildsBody",
+        "key": "MHWILDS_Local|MHWILDS|gamedesign/event/evc/evc2012/evc2012_90/chara/npc102_13_014_00/evc2012_90_npc102_13_014_00.motbank||",
+        "task": "30723A1048E6CD340F7986AC3280F996",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          {
+            "code": "MotbankRuntimeSemantics",
+            "msg": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
+          },
+          {
+            "code": "IncompatibleMotion",
+            "msg": "Bone 'Head' has a different or missing parent in the target Skeleton"
+          },
+          {
+            "code": "IncompatibleMotion",
+            "msg": "Bone 'root' has a different or missing parent in the target Skeleton"
+          },
+          {
+            "code": "NoCompatibleMotions",
+            "msg": "No supported motions can be bound to the selected Skeleton."
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "role": "PragFace",
+        "key": "PRAGMATA|PRAGMATA|character/ch/ch00/ch0000/10/ch0000_10.mesh||",
+        "task": "F2E5ECDD470E1E57C7393E9F5BEE161A",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "SharedMaterialFile",
+            "msg": "A material file in the same folder was matched by material name."
+          },
+          {
+            "code": "SurfaceApproximation",
+            "msg": "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced."
+          },
+          {
+            "code": "SurfaceApproximation",
+            "msg": "The observed PRAGMATA eye shader supplies UV0 iris radius/rotation, UV1 RGB sclera veins, redness and sinusoidal limbus blending. This is a static front-view native approximation: view-dependent lens distortion, displacement, caustics, pupil deformation and layered cornea normals are not reproduced."
+          },
+          {
+            "code": "SurfaceApproximation",
+            "msg": "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced."
+          },
+          {
+            "code": "SurfaceApproximation",
+            "msg": "The observed PRAGMATA eye shader supplies UV0 iris radius/rotation, UV1 RGB sclera veins, redness and sinusoidal limbus blending. This is a static front-view native approximation: view-dependent lens distortion, displacement, caustics, pupil deformation and layered cornea normals are not reproduced."
+          },
+          {
+            "code": "SurfaceApproximation",
+            "msg": "The observed eye shell uses its source UV0 outline/fill occlusion as translucent background attenuation with native UE surface highlights. Source HDR background blur, depth gating, fake specular, light-list response, SpecularClamp and debug views are not reproduced; normal strength uses a normalized native approximation."
+          },
+          {
+            "code": "ApproximateMaterial",
+            "msg": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+          }
+        ],
+        "outputs": [
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/T_ch0000_12_head_face_albd",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/T_Linear_ch0000_12_head_face_nrmr",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/T_ch0000_10_head_tooth_albd",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/T_Linear_ch0000_10_head_tooth_nrmr",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/T_Linear_nullwhite",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/T_nullwhite",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/T_Linear_nullnormalroughnessocclusion",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/T_ch0000_00_iris_typeg_alb",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/T_Linear_vein_master",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/T_Linear_tearline_nrm",
+            "kind": "Texture2D"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/MI_Face_mat",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/MI_Mouth_mat",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/MI_BrowsEyeLashes_mat",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/MI_EyeBall_L_Mat",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/MI_EyeBall_R_Mat",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/MI_EyeShell_Mat",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10",
+            "kind": "Skeleton"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SK_ch0000_10",
+            "kind": "SkeletalMesh"
+          }
+        ]
+      },
+      {
+        "role": "PragFace",
+        "key": "PRAGMATA|PRAGMATA|character/animation/ch/ch00/ch0000/facial/motbank/ch0000_facial.motbank||",
+        "task": "9C0EE00E4946DEA49C9422B34F180472",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          {
+            "code": "MotbankRuntimeSemantics",
+            "msg": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Zero-duration source pose is represented by one constant UE frame interval"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Zero-duration source pose is represented by one constant UE frame interval"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Zero-duration source pose is represented by one constant UE frame interval"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Zero-duration source pose is represented by one constant UE frame interval"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Zero-duration source pose is represented by one constant UE frame interval"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Zero-duration source pose is represented by one constant UE frame interval"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Zero-duration source pose is represented by one constant UE frame interval"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Zero-duration source pose is represented by one constant UE frame interval"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Zero-duration source pose is represented by one constant UE frame interval"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Zero-duration source pose is represented by one constant UE frame interval"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Zero-duration source pose is represented by one constant UE frame interval"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 117 source bones in complete branches; skipped 117 animation tracks"
+          }
+        ],
+        "outputs": [
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/ML_ch0000_facial",
+            "kind": "REMotionLibrarySource",
+            "jsonSHA256": "a9de83f8ab93ea8fb2d30fd6fea51410336866eadf0d1d17af8e61b844d68018",
+            "bound": 21
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank0_0_0_ch0000_Face_Emotion_Calm_Basic_Loop",
+            "kind": "AnimSequence",
+            "length": 10.0,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank0_1_100_ch0000_Face_Emotion_Smile_Basic_Loop",
+            "kind": "AnimSequence",
+            "length": 10.0,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank0_2_200_ch0000_Face_Emotion_Sad_Basic_Loop",
+            "kind": "AnimSequence",
+            "length": 10.0,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank0_3_300_ch0000_Face_Emotion_Angry_Basic_Loop",
+            "kind": "AnimSequence",
+            "length": 10.0,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank0_4_400_ch0000_Face_Emotion_Surprise_Basic_Loop",
+            "kind": "AnimSequence",
+            "length": 10.0,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_0_0_ch0000_Face_Mouth_Lipsync_Mouthclosed",
+            "kind": "AnimSequence",
+            "length": 0.01666666753590107,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_1_10_ch0000_Face_Mouth_Lipsync_a",
+            "kind": "AnimSequence",
+            "length": 0.01666666753590107,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_2_11_ch0000_Face_Mouth_Lipsync_a_Emotion",
+            "kind": "AnimSequence",
+            "length": 0.01666666753590107,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_3_20_ch0000_Face_Mouth_Lipsync_i",
+            "kind": "AnimSequence",
+            "length": 0.01666666753590107,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_4_21_ch0000_Face_Mouth_Lipsync_i_Emotion",
+            "kind": "AnimSequence",
+            "length": 0.01666666753590107,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_5_30_ch0000_Face_Mouth_Lipsync_u",
+            "kind": "AnimSequence",
+            "length": 0.01666666753590107,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_6_31_ch0000_Face_Mouth_Lipsync_u_Emotion",
+            "kind": "AnimSequence",
+            "length": 0.01666666753590107,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_7_40_ch0000_Face_Mouth_Lipsync_e",
+            "kind": "AnimSequence",
+            "length": 0.01666666753590107,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_8_41_ch0000_Face_Mouth_Lipsync_e_Emotion",
+            "kind": "AnimSequence",
+            "length": 0.01666666753590107,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_9_50_ch0000_Face_Mouth_Lipsync_o",
+            "kind": "AnimSequence",
+            "length": 0.01666666753590107,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_10_51_ch0000_Face_Mouth_Lipsync_o_Emotion",
+            "kind": "AnimSequence",
+            "length": 0.01666666753590107,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank2_0_0_ch0000_Face_MiniDemo_md10014_Start",
+            "kind": "AnimSequence",
+            "length": 5.5,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank2_1_10_ch0000_Face_MiniDemo_md10014_Reaction_Happy",
+            "kind": "AnimSequence",
+            "length": 4.083333492279053,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank2_2_20_ch0000_Face_MiniDemo_md10014_Output_Start",
+            "kind": "AnimSequence",
+            "length": 3.4166667461395264,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank2_3_21_ch0000_Face_MiniDemo_md10014_Output_Loop",
+            "kind": "AnimSequence",
+            "length": 3.7666666507720947,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank2_4_30_ch0000_Face_MiniDemo_md10014_End",
+            "kind": "AnimSequence",
+            "length": 9.016666412353516,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/SKEL_ch0000_10.SKEL_ch0000_10"
+          }
+        ]
+      }
+    ]
+  },
+  "currentWildsImport": {
+    "pid": 78680,
+    "results": [
+      {
+        "role": "WildsBody",
+        "key": "MHWILDS_Local|MHWILDS|art/model/character/ch04/0/15/00/00/ch04_015_0000.mesh||",
+        "task": "C569E5F246FC778B9439ABAB27BC2CE8",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          {
+            "code": "SurfaceApproximation",
+            "msg": "Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced."
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "SourcePath",
+            "msg": "Ambiguous source versions for systems/rendering/NullATOS.tex"
+          },
+          {
+            "code": "DefaultMaterialSlot",
+            "msg": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "DefaultMaterialSlot",
+            "msg": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "DefaultMaterialSlot",
+            "msg": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "DefaultMaterialSlot",
+            "msg": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "MissingSource",
+            "msg": "The specified file version is missing; other versions will not be used automatically"
+          },
+          {
+            "code": "DefaultMaterialSlot",
+            "msg": "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+          },
+          {
+            "code": "ApproximateMaterial",
+            "msg": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+          }
+        ],
+        "outputs": [
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Current/WildsBody/MI_skin",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Current/WildsBody/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_b3b0eae44b86d44b18ccb5ebb9393e34",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Current/WildsBody/MI_ch04_015_0000_body",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Current/WildsBody/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_ba73fabebbaa2b984777471a2d480665",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Current/WildsBody/MI_ch04_015_0000_body_glass",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Current/WildsBody/MI_ch04_015_0000_leg",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Current/WildsBody/MI_ch04_015_0000_leg_glass",
+            "kind": "MaterialInstanceConstant"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Current/WildsBody/SKEL_ch04_015_0000",
+            "kind": "Skeleton"
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Current/WildsBody/SK_ch04_015_0000",
+            "kind": "SkeletalMesh"
+          }
+        ]
+      },
+      {
+        "role": "WildsBody",
+        "key": "MHWILDS_Local|MHWILDS|gamedesign/event/evc/evc2012/evc2012_90/chara/npc102_13_014_00/evc2012_90_npc102_13_014_00.motbank||",
+        "task": "3730DF69438F16BE579419B182B4D9E3",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          {
+            "code": "MotbankRuntimeSemantics",
+            "msg": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
+          },
+          {
+            "code": "IncompatibleMotion",
+            "msg": "Bone 'Head' has a different or missing parent in the target Skeleton"
+          },
+          {
+            "code": "AnimationBindingWarning",
+            "msg": "Target Skeleton omits 9 source bones in complete branches; skipped 3 animation tracks"
+          }
+        ],
+        "outputs": [
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Current/WildsBody/ML_evc2012_90_npc102_13_014_00",
+            "kind": "REMotionLibrarySource",
+            "jsonSHA256": "517bdfb88af6ed3cca84b5f05792259be6f5e558fe75c6fd3b6121121e009572",
+            "bound": 2
+          },
+          {
+            "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Current/WildsBody/A_evc2012_90_npc102_13_014_00_bank1_0_0_evc2012_90_npc102_13_014_00_c000",
+            "kind": "AnimSequence",
+            "length": 3.9833333492279053,
+            "skeleton": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Current/WildsBody/SKEL_ch04_015_0000.SKEL_ch04_015_0000"
+          }
+        ]
+      }
+    ]
+  },
+  "pragmataReload": {
+    "pid": 74844,
+    "sources": [
+      70836
+    ],
+    "assets": [
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/ML_ch0000_facial",
+        "jsonSHA256": "a9de83f8ab93ea8fb2d30fd6fea51410336866eadf0d1d17af8e61b844d68018"
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank0_0_0_ch0000_Face_Emotion_Calm_Basic_Loop",
+        "bones": 234,
+        "changed": 180,
+        "length": 10.0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank0_1_100_ch0000_Face_Emotion_Smile_Basic_Loop",
+        "bones": 234,
+        "changed": 175,
+        "length": 10.0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank0_2_200_ch0000_Face_Emotion_Sad_Basic_Loop",
+        "bones": 234,
+        "changed": 180,
+        "length": 10.0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank0_3_300_ch0000_Face_Emotion_Angry_Basic_Loop",
+        "bones": 234,
+        "changed": 189,
+        "length": 10.0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank0_4_400_ch0000_Face_Emotion_Surprise_Basic_Loop",
+        "bones": 234,
+        "changed": 184,
+        "length": 10.0
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_0_0_ch0000_Face_Mouth_Lipsync_Mouthclosed",
+        "bones": 234,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_1_10_ch0000_Face_Mouth_Lipsync_a",
+        "bones": 234,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_2_11_ch0000_Face_Mouth_Lipsync_a_Emotion",
+        "bones": 234,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_3_20_ch0000_Face_Mouth_Lipsync_i",
+        "bones": 234,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_4_21_ch0000_Face_Mouth_Lipsync_i_Emotion",
+        "bones": 234,
+        "changed": 1,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_5_30_ch0000_Face_Mouth_Lipsync_u",
+        "bones": 234,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_6_31_ch0000_Face_Mouth_Lipsync_u_Emotion",
+        "bones": 234,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_7_40_ch0000_Face_Mouth_Lipsync_e",
+        "bones": 234,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_8_41_ch0000_Face_Mouth_Lipsync_e_Emotion",
+        "bones": 234,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_9_50_ch0000_Face_Mouth_Lipsync_o",
+        "bones": 234,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank1_10_51_ch0000_Face_Mouth_Lipsync_o_Emotion",
+        "bones": 234,
+        "changed": 0,
+        "length": 0.01666666753590107
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank2_0_0_ch0000_Face_MiniDemo_md10014_Start",
+        "bones": 234,
+        "changed": 202,
+        "length": 5.5
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank2_1_10_ch0000_Face_MiniDemo_md10014_Reaction_Happy",
+        "bones": 234,
+        "changed": 170,
+        "length": 4.083333492279053
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank2_2_20_ch0000_Face_MiniDemo_md10014_Output_Start",
+        "bones": 234,
+        "changed": 197,
+        "length": 3.4166667461395264
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank2_3_21_ch0000_Face_MiniDemo_md10014_Output_Loop",
+        "bones": 234,
+        "changed": 125,
+        "length": 3.7666666507720947
+      },
+      {
+        "path": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118/PragFace/A_ch0000_facial_bank2_4_30_ch0000_Face_MiniDemo_md10014_End",
+        "bones": 234,
+        "changed": 203,
+        "length": 9.016666412353516
+      }
+    ]
+  },
+  "wildsReload": {
+    "pid": 81228,
+    "importPid": 78680,
+    "sourceHash": "517bdfb88af6ed3cca84b5f05792259be6f5e558fe75c6fd3b6121121e009572",
+    "sequence": "/Game/RE2UE/ThreeGameAcceptance/OwnerRigs20261118Current/WildsBody/A_evc2012_90_npc102_13_014_00_bank1_0_0_evc2012_90_npc102_13_014_00_c000.A_evc2012_90_npc102_13_014_00_bank1_0_0_evc2012_90_npc102_13_014_00_c000",
+    "sample": {
+      "RAW": {
+        "bones": 66,
+        "frames": 240,
+        "maxTranslationCm": 1.188581673261524e-05,
+        "maxRotationDegrees": 0.001593020828211995,
+        "maxScale": 0,
+        "rootTranslationCm": 1.188581673261524e-05
+      },
+      "COMPRESSED": {
+        "bones": 66,
+        "frames": 240,
+        "maxTranslationCm": 0.005128934922520756,
+        "maxRotationDegrees": 0.1755011215525965,
+        "maxScale": 3.538954518322868e-08,
+        "rootTranslationCm": 0.004800720449618101
+      }
+    }
+  }
+}

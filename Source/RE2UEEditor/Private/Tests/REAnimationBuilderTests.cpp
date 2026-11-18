@@ -230,6 +230,40 @@ bool FREAnimationSkeletonTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREAnimationIdentityParentTest, "RE2UE.Animation.Builder.IdentityParent",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREAnimationIdentityParentTest::RunTest(const FString&)
+{
+	FREMotionClip Clip = AnimationFixture();
+	FREMotionBone ExtraRoot;
+	ExtraRoot.Name = TEXT("Scale_Base");
+	Clip.Bones.Insert(ExtraRoot, 0);
+	Clip.Bones[1].ParentIndex = 0;
+	Clip.Bones[2].ParentIndex = 1;
+	for (FREMotionTrack& Track : Clip.Tracks)
+	{
+		++Track.BoneIndex;
+	}
+	USkeleton* Skeleton = AnimationFixtureSkeleton();
+	FString Error;
+	TArray<FString> Warnings;
+	TestTrue(TEXT("Trackless identity parent above the target root leaves absolute poses unchanged"), RE2UE::CheckAnimationSkeleton(Clip, Skeleton, Error, Warnings));
+	Clip.Bones[0].Scale.X = 2;
+	TestFalse(TEXT("Static scale cannot be discarded"), RE2UE::CheckAnimationSkeleton(Clip, Skeleton, Error, Warnings));
+	Clip.Bones[0].Scale = FVector3f::OneVector;
+	Clip.Bones[0].Translation.X = 0.01f;
+	TestFalse(TEXT("Static translation cannot be discarded"), RE2UE::CheckAnimationSkeleton(Clip, Skeleton, Error, Warnings));
+	Clip.Bones[0].Translation = FVector3f::ZeroVector;
+	Clip.Bones[0].Rotation = FQuat4f(FVector3f::UpVector, UE_PI / 2);
+	TestFalse(TEXT("Static rotation cannot be discarded"), RE2UE::CheckAnimationSkeleton(Clip, Skeleton, Error, Warnings));
+	Clip.Bones[0].Rotation = FQuat4f::Identity;
+	FREMotionTrack& ParentTrack = Clip.Tracks.AddDefaulted_GetRef();
+	ParentTrack.BoneIndex = 0;
+	ParentTrack.Scales = {{0, FVector3f::OneVector}, {1, FVector3f(1, 2, 1)}, {2, FVector3f::OneVector}};
+	TestFalse(TEXT("A parent with a middle-frame scale key cannot be discarded"), RE2UE::CheckAnimationSkeleton(Clip, Skeleton, Error, Warnings));
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREAnimationCompressedPoseTest, "RE2UE.Animation.Builder.CompressedPose",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREAnimationCompressedPoseTest::RunTest(const FString&)

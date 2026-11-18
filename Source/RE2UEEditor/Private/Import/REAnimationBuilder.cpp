@@ -18,6 +18,14 @@ FTransform ConvertLocal(const FVector3f& Translation, const FQuat4f& Rotation, c
 	    FVector(RE2UE::ConvertPositionToUE(Translation)), FVector(Scale.X, Scale.Z, Scale.Y));
 }
 
+bool IsUnanimatedIdentityRoot(const FREMotionClip& Clip, int32 BoneIndex)
+{
+	const FREMotionBone& Bone = Clip.Bones[BoneIndex];
+	return Bone.ParentIndex == INDEX_NONE && Bone.Translation == FVector3f::ZeroVector
+	    && Bone.Rotation == FQuat4f::Identity && Bone.Scale == FVector3f::OneVector
+	    && !Clip.Tracks.ContainsByPredicate([BoneIndex](const FREMotionTrack& Track) { return Track.BoneIndex == BoneIndex; });
+}
+
 bool MapSkeleton(const FREMotionClip& Clip, const USkeleton* Skeleton,
     TArray<int32>& TargetBones, FString& Error, TArray<FString>& Warnings)
 {
@@ -60,7 +68,14 @@ bool MapSkeleton(const FREMotionClip& Clip, const USkeleton* Skeleton,
 		}
 		const FREMotionBone& Bone = Clip.Bones[I];
 		const int32 Parent = Bone.ParentIndex == INDEX_NONE ? INDEX_NONE : TargetBones[Bone.ParentIndex];
-		if ((Bone.ParentIndex != INDEX_NONE && Parent == INDEX_NONE) || Ref.GetRawParentIndex(Target) != Parent)
+		const int32 TargetParent = Ref.GetRawParentIndex(Target);
+		const bool bMissingParent = Bone.ParentIndex != INDEX_NONE && Parent == INDEX_NONE;
+		if (bMissingParent && TargetParent == INDEX_NONE && IsUnanimatedIdentityRoot(Clip, Bone.ParentIndex))
+		{
+			// The missing top-level transform is identity at every frame; the target root keeps its exact source-local keys.
+			--OmittedBones;
+		}
+		else if (bMissingParent || TargetParent != Parent)
 		{
 			Error = FText::Format(NSLOCTEXT("RE2UE", "AnimationBoneParentMismatch",
 			    "Bone '{0}' has a different or missing parent in the target Skeleton"), FText::FromString(Bone.Name)).ToString();
