@@ -1,0 +1,42 @@
+{
+  "MHWILDS": {
+    "pid": 75452,
+    "world": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Player/UEDPIE_0_L_PlayerDemo.L_PlayerDemo",
+    "character": "/Game/RE2UE/ThreeGameAcceptance/MHWILDS/Player/LOC_common/BP_LocomotionCharacter.BP_LocomotionCharacter_C",
+    "lights": [
+      "DirectionalLight",
+      "SkyLight"
+    ],
+    "head": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/MHWILDS/Initial04/Mesh/SK_ch00_000_0000.SK_ch00_000_0000",
+    "travel_cm": 190.74025914696202,
+    "max_speed": 350.00000000000006,
+    "frames": 45,
+    "max_head_joint_error_cm": 9.197686854633686e-14
+  },
+  "ONIMUSHA": {
+    "pid": 75452,
+    "world": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Player/UEDPIE_0_L_PlayerDemo.L_PlayerDemo",
+    "character": "/Game/RE2UE/ThreeGameAcceptance/ONIMUSHA/Player/LOC_common/BP_LocomotionCharacter.BP_LocomotionCharacter_C",
+    "lights": [
+      "DirectionalLight",
+      "SkyLight"
+    ],
+    "head": "/Game/RE2UE/ThreeGameAcceptance/FinalMaterials41/ONIMUSHA/Initial29/Mesh/SK_ch001_00_10.SK_ch001_00_10",
+    "travel_cm": 130.14914208718744,
+    "max_speed": 350.0,
+    "frames": 45,
+    "max_head_joint_error_cm": 8.885780101013701e-14
+  },
+  "PRAGMATA": {
+    "pid": 75452,
+    "world": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Player/UEDPIE_0_L_PlayerDemo.L_PlayerDemo",
+    "character": "/Game/RE2UE/ThreeGameAcceptance/PRAGMATA/Player/LOC_ch0000_emp/BP_LocomotionCharacter.BP_LocomotionCharacter_C",
+    "lights": [
+      "DirectionalLight",
+      "SkyLight"
+    ],
+    "travel_cm": 111.44417535016704,
+    "max_speed": 350.0,
+    "frames": 45
+  }
+}
