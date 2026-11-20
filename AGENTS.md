@@ -6,6 +6,7 @@
 
 1. 使用方法与任务接口读 [README](README.md)。判断“现在支持什么”读 [DD2 覆盖记录的当前摘要](docs/re-engine-games/dd2-support.md)，不要从首轮报告或计划推断当前能力。
    **接入新游戏必读 [新游戏交付标准](docs/re-engine-games/delivery-standard.md)**：未明确缩小范围时，默认至少交付当前 DD2 的全部适用能力和验收深度，逐项对照 B01–B13；只做库/解包/mesh 不得称完整接入。交付前复核最新标准，不能沿用过时首轮范围。
+   做模型或材质画面检查（包括单项复查）时，先按 [LookDev 检查步骤](docs/re-engine-games/delivery-standard.md#lookdev) 复制模板关卡。
 2. 后续游戏行为采集与 UE 规则对照见 [TODO](docs/TODO.md)。只读取本次工作对应的下表资料，再定位源码与测试；无需开工就读完全部历史报告。
 3. 动手前确认工作区改动、游戏与文件版本、源目录、目标项目和正在运行的 Editor。机器路径来自项目 `.ue-py-config.json`、本机测试配置及实际绑定，不照抄报告中的路径。
 
