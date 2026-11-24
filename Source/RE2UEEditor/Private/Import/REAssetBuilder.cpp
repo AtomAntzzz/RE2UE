@@ -28,6 +28,8 @@
 #include "Engine/SkeletalMesh.h"
 #include "Animation/Skeleton.h"
 #include "Materials/MaterialInstanceConstant.h"
+#include "Materials/Material.h"
+#include "MaterialShared.h"
 #include "EditorFramework/AssetImportData.h"
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "AssetCompilingManager.h"
@@ -37,6 +39,111 @@
 #include "HAL/FileManager.h"
 #include "UObject/SavePackage.h"
 #include "ObjectTools.h"
+
+static void ApplyMaterialInputs(UMaterialInstanceConstant* Material, UMaterialInterface* RouteInstance, const FREPreparedMaterial& M,
+    TFunctionRef<UTexture*(const FString&, bool)> FindTexture)
+{
+	Material->PreEditChange(nullptr);
+	Material->ClearParameterValuesEditorOnly();
+	Material->SetParentEditorOnly(RouteInstance);
+	if (!M.BaseTexture.IsEmpty())
+	{
+		Material->SetTextureParameterValueEditorOnly(FMaterialParameterInfo(TEXT("BaseMap")), FindTexture(M.BaseTexture, true));
+	}
+	if (!M.NormalTexture.IsEmpty())
+	{
+		Material->SetTextureParameterValueEditorOnly(FMaterialParameterInfo(TEXT("PackedMap")), FindTexture(M.NormalTexture, false));
+	}
+	if (!M.MaskTexture.IsEmpty())
+	{
+		Material->SetTextureParameterValueEditorOnly(FMaterialParameterInfo(TEXT("MaskMap")), FindTexture(M.MaskTexture, false));
+	}
+	if (!M.EmissiveTexture.IsEmpty())
+	{
+		Material->SetTextureParameterValueEditorOnly(FMaterialParameterInfo(TEXT("EmissiveMap")), FindTexture(M.EmissiveTexture, true));
+	}
+	for (const auto& Texture : M.ExtraTextures)
+	{
+		Material->SetTextureParameterValueEditorOnly(
+		    FMaterialParameterInfo(Texture.Key), FindTexture(Texture.Value, M.ExtraSRGBTextures.Contains(Texture.Key)));
+	}
+	for (const auto& Parameter : M.Scalars)
+	{
+		if (!RE2UE::IsMaterialRouteScalar(Parameter.Key))
+		{
+			Material->SetScalarParameterValueEditorOnly(FMaterialParameterInfo(Parameter.Key), Parameter.Value);
+		}
+	}
+	for (const auto& Parameter : M.Vectors)
+	{
+		if (!RE2UE::IsMaterialRouteVector(Parameter.Key))
+		{
+			Material->SetVectorParameterValueEditorOnly(FMaterialParameterInfo(Parameter.Key), Parameter.Value);
+		}
+	}
+	// Reimport must remove old MI overrides as well as assign the new parent.
+	FMaterialInstanceBasePropertyOverrides InheritedProperties;
+	Material->UpdateStaticPermutation(FStaticParameterSet(), InheritedProperties);
+	Material->PostEditChange();
+}
+
+bool RE2UE::BuildThumbnailMaterials(const TArray<FREPreparedMaterial>& MaterialData, const TArray<FREPreparedTexture>& TextureData,
+    TArray<UMaterialInterface*>& Materials, FString& Error)
+{
+	TMap<FString, UTexture*> ColorTextures, LinearTextures;
+	for (const auto& T : TextureData)
+	{
+		// Material inputs accepted by Prepare are two-dimensional.
+		if (T.Shape != ERETextureShape::Texture2D) continue;
+		// The capture is 512 pixels wide before downsampling. Avoid uploading full-size game maps.
+		const int32 LongSide = FMath::Max(T.Image.SizeX, T.Image.SizeY);
+		FImage Reduced;
+		const FImage* Image = &T.Image;
+		if (LongSide > 512)
+		{
+			T.Image.ResizeTo(Reduced, FMath::Max(1, T.Image.SizeX * 512 / LongSide), FMath::Max(1, T.Image.SizeY * 512 / LongSide), T.Image.Format, T.Image.GammaSpace);
+			Image = &Reduced;
+		}
+		auto* Texture = UTexture2D::CreateTransientFromImage(Image);
+		Texture->SRGB = T.bSRGB;
+		Texture->UpdateResource();
+		(T.bSRGB ? ColorTextures : LinearTextures).Add(T.LogicalPath, Texture);
+	}
+	TMap<FString, UMaterialInstanceConstant*> Routes;
+	for (const auto& M : MaterialData)
+	{
+		if (M.Data.Master.IsEmpty())
+		{
+			Materials.Add(UMaterial::GetDefaultMaterial(MD_Surface));
+			continue;
+		}
+		const auto Route = DescribeMaterialRoute(M);
+		auto*& RouteInstance = Routes.FindOrAdd(Route.Name());
+		if (!RouteInstance)
+		{
+			const FString Path = TEXT("/RE2UE/Materials/") + M.Parent + TEXT(".") + M.Parent;
+			auto* Parent = LoadObject<UMaterialInterface>(nullptr, *Path);
+			if (!Parent)
+			{
+				Error = NSLOCTEXT("RE2UE", "APluginParentMaterialIsMissing", "A plugin parent material is missing").ToString() + TEXT(" ") + Path;
+				return false;
+			}
+			RouteInstance = NewObject<UMaterialInstanceConstant>(GetTransientPackage(), NAME_None, RF_Transient);
+			ApplyMaterialRoute(RouteInstance, Parent, Route);
+			// A newly created transient route needs its static switches compiled before the single-frame capture.
+			FMaterialUpdateContext Update;
+			Update.AddMaterialInstance(RouteInstance);
+			RouteInstance->ForceRecompileForRendering(EMaterialShaderPrecompileMode::Synchronous);
+		}
+		auto* Material = NewObject<UMaterialInstanceConstant>(GetTransientPackage(), NAME_None, RF_Transient);
+		ApplyMaterialInputs(Material, RouteInstance, M, [&](const FString& Path, bool bColor)
+		{
+			return (bColor ? ColorTextures : LinearTextures).FindChecked(Path);
+		});
+		Materials.Add(Material);
+	}
+	return true;
+}
 
 UClass* RE2UE::TextureClass(ERETextureShape Shape)
 {
@@ -651,48 +758,10 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		{
 			ApplyMaterialRoute(RouteInstance, Parents.FindChecked(M.Parent), Route);
 		}
-		Material->PreEditChange(nullptr);
-		Material->ClearParameterValuesEditorOnly();
-		Material->SetParentEditorOnly(RouteInstance);
-		if (!M.BaseTexture.IsEmpty())
+		ApplyMaterialInputs(Material, RouteInstance, M, [&](const FString& Path, bool bColor)
 		{
-			Material->SetTextureParameterValueEditorOnly(FMaterialParameterInfo(TEXT("BaseMap")), Textures.FindChecked(TextureTargetPackage(Request, M.BaseTexture, true)));
-		}
-		if (!M.NormalTexture.IsEmpty())
-		{
-			Material->SetTextureParameterValueEditorOnly(FMaterialParameterInfo(TEXT("PackedMap")), Textures.FindChecked(TextureTargetPackage(Request, M.NormalTexture, false)));
-		}
-		if (!M.MaskTexture.IsEmpty())
-		{
-			Material->SetTextureParameterValueEditorOnly(FMaterialParameterInfo(TEXT("MaskMap")), Textures.FindChecked(TextureTargetPackage(Request, M.MaskTexture, false)));
-		}
-		if (!M.EmissiveTexture.IsEmpty())
-		{
-			Material->SetTextureParameterValueEditorOnly(FMaterialParameterInfo(TEXT("EmissiveMap")), Textures.FindChecked(TextureTargetPackage(Request, M.EmissiveTexture, true)));
-		}
-		for (const auto& Texture : M.ExtraTextures)
-		{
-			Material->SetTextureParameterValueEditorOnly(
-			    FMaterialParameterInfo(Texture.Key), Textures.FindChecked(TextureTargetPackage(Request, Texture.Value, M.ExtraSRGBTextures.Contains(Texture.Key))));
-		}
-		for (const auto& Parameter : M.Scalars)
-		{
-			if (!IsMaterialRouteScalar(Parameter.Key))
-			{
-				Material->SetScalarParameterValueEditorOnly(FMaterialParameterInfo(Parameter.Key), Parameter.Value);
-			}
-		}
-		for (const auto& Parameter : M.Vectors)
-		{
-			if (!IsMaterialRouteVector(Parameter.Key))
-			{
-				Material->SetVectorParameterValueEditorOnly(FMaterialParameterInfo(Parameter.Key), Parameter.Value);
-			}
-		}
-		// Reimport must remove old MI overrides as well as assign the new parent.
-		FMaterialInstanceBasePropertyOverrides InheritedProperties;
-		Material->UpdateStaticPermutation(FStaticParameterSet(), InheritedProperties);
-		Material->PostEditChange();
+			return Textures.FindChecked(TextureTargetPackage(Request, Path, bColor));
+		});
 		Material->MarkPackageDirty();
 	}
 	if (bChain)

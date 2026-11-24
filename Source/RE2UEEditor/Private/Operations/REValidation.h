@@ -78,6 +78,7 @@ namespace RE2UE
 		TSet<FString> Materials;
 	};
 
+	bool HasImportProfile(const FString& Game);
 	FREPreparedAsset Prepare(const FREAssetLibrary& Library,
 	    const FREAssetEntry& Entry,
 	    const FRESourceBinding& Binding,

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Async/Future.h"
-#include "Formats/REFormats.h"
+#include "Operations/REValidation.h"
 #include "Library/RELibraryCreation.h"
 #include "Widgets/SCompoundWidget.h"
 #include "Widgets/Input/SComboBox.h"
@@ -49,6 +49,8 @@ private:
 		FString Error;
 		FRELibraryCreationPreview Preview;
 		FREMesh Mesh;
+		TArray<FREPreparedMaterial> Materials;
+		TArray<FREPreparedTexture> Textures;
 		TArray<FString> Warnings;
 		int32 ImportedThumbnails = 0;
 	};
@@ -76,6 +78,8 @@ private:
 	TSharedPtr<SListView<TSharedPtr<FREAssetEntry>>> EntryList;
 	TSharedPtr<SListView<TSharedPtr<FString>>> ErrorList;
 	TSharedPtr<FRELibraryWork, ESPMode::ThreadSafe> Work;
+	TSharedPtr<FREMaterialResolver> ThumbnailMaterialResolver;
+	TSharedPtr<class FRELibraryThumbnailScene> ThumbnailScene;
 	TFuture<FResult> Future;
 	EOperation Operation = EOperation::Idle;
 	FString Search;
@@ -100,7 +104,7 @@ private:
 	FReply Cancel();
 	void StartPackage();
 	void StartNextThumbnail();
-	void RenderThumbnail(FREMesh&& Mesh);
+	void RenderThumbnail(FResult&& Model);
 	void RecordThumbnailError(const FString& Error);
 	TSharedRef<ITableRow> MakeEntry(TSharedPtr<FREAssetEntry> Entry, const TSharedRef<STableViewBase>& Owner);
 };

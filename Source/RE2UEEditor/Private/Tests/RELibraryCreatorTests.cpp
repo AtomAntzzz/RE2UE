@@ -240,12 +240,32 @@ bool FRELibraryCreatorRenderTest::RunTest(const FString&)
 	{
 		IFileManager::Get().DeleteDirectory(*Root, false, true);
 	};
-	const FString Source = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_SOURCE_ROOT")) / TEXT("natives/stm/environment/props/sm8x/sm82/sm82_025/sm82_025_00.mesh.240423143");
-	if (!TestEqual(TEXT("Copy real DD2 mesh"), IFileManager::Get().Copy(*(Root / TEXT("natives/stm/model.mesh.240423143")), *Source), COPY_OK))
+	const FString Platform = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_SOURCE_ROOT")) / TEXT("natives/stm");
+	const FString Mesh = TEXT("environment/props/sm8x/sm82/sm82_025/sm82_025_00.mesh.260421070");
+	const FString Mdf = FPaths::ChangeExtension(FPaths::GetBaseFilename(Mesh, false), TEXT("mdf2.51"));
+	auto CopyFixture = [&](const FString& Input, const FString& Output)
+	{
+		const FString Destination = Root / TEXT("natives/stm") / Output;
+		IFileManager::Get().MakeDirectory(*FPaths::GetPath(Destination), true);
+		return TestEqual(TEXT("Copy DD2 fixture ") + Input, IFileManager::Get().Copy(*Destination, *(Platform / Input)), COPY_OK);
+	};
+	if (!CopyFixture(Mesh, TEXT("model.mesh.260421070")) || !CopyFixture(Mdf, TEXT("model.mdf2.51")) ||
+	    !CopyFixture(Mesh, TEXT("plain/model.mesh.260421070")))
 	{
 		return false;
 	}
-	TestTrue(TEXT("Write unsupported mesh fixture"), FFileHelper::SaveStringToFile(TEXT("unsupported mesh"), *(Root / TEXT("natives/stm/unsupported.mesh.240423143"))));
+	for (const FString& Albedo : {FString(TEXT("environment/props/sm2x/sm24/sm24_019/sm24_019_sginfjhb_2k_albd.tex.251211553")),
+	         FString(TEXT("environment/props/sm2x/sm22/sm22_025/tgorecfs_2k_albd.tex.251211553"))})
+	{
+		if (!CopyFixture(Albedo, Albedo)) return false;
+	}
+	const FString Weapon = TEXT("character/wp/wp02/000/wp02_000");
+	for (const TCHAR* Suffix : {TEXT(".mesh.260421070"), TEXT(".mdf2.51"), TEXT("_0_0_albd.tex.251211553"),
+	         TEXT("_0_0_atos.tex.251211553"), TEXT("_0_0_nrmr.tex.251211553"), TEXT("_0_0_wpms.tex.251211553")})
+	{
+		if (!CopyFixture(Weapon + Suffix, Weapon + Suffix)) return false;
+	}
+	TestTrue(TEXT("Write unsupported mesh fixture"), FFileHelper::SaveStringToFile(TEXT("unsupported mesh"), *(Root / TEXT("natives/stm/unsupported.mesh.260421070"))));
 	auto Creator = SNew(SRELibraryCreator).DestinationDirectory(Root);
 	Creator->Request.Source = ERELibraryCreationSource::NativesDirectory;
 	Creator->Request.Name = TEXT("Rendered");
@@ -267,7 +287,7 @@ bool FRELibraryCreatorRenderTest::RunTest(const FString&)
 		Creator->Future.Wait();
 		Creator->Tick(FGeometry(), 0, 0);
 	}
-	TestEqual(TEXT("Supported model generated"), Creator->GeneratedThumbnails, 1);
+	TestEqual(TEXT("Supported model generated"), Creator->GeneratedThumbnails, 3);
 	TestEqual(TEXT("Unsupported model is reported"), Creator->ThumbnailErrors.Num(), 1);
 	FREAssetLibrary Loaded;
 	FString Error;
@@ -302,6 +322,21 @@ bool FRELibraryCreatorRenderTest::RunTest(const FString&)
 		}
 	}
 	TestTrue(TEXT("Thumbnail contains rendered detail rather than a flat clear color"), bHasImageDetail);
+	const auto* Plain = Loaded.Entries.FindByPredicate([](const TSharedPtr<FREAssetEntry>& Entry) { return Entry->Path == TEXT("plain/model.mesh"); });
+	FImage PlainImage;
+	if (!TestNotNull(TEXT("Model without MDF remains indexed"), Plain) ||
+	    !TestTrue(TEXT("Read neutral preview"), RE2UE::ReadArchiveFile(Creator->PackagePath, Loaded.ThumbnailMember(**Plain), Bytes, Error) && RE2UE::DecodeThumbnail(Bytes, PlainImage, Error)))
+	{
+		return false;
+	}
+	const auto PlainColors = PlainImage.AsBGRA8();
+	int32 ChangedPixels = 0;
+	for (int32 I = 0; I < Image.SizeX * Image.SizeY; ++I)
+	{
+		ChangedPixels += Colors[I].A > 224 && PlainColors[I].A > 224 && FMath::Abs(int32(Colors[I].R) - PlainColors[I].R) > 16;
+	}
+	TestTrue(TEXT("Background is transparent"), Colors[0].A < 8 && PlainColors[0].A < 8);
+	TestTrue(TEXT("Source material visibly changes the rendered model"), ChangedPixels > 256);
 	int32 Refreshed = 0;
 	auto Maintenance = SNew(SRELibraryCreator)
 	                       .MaintenanceLibrary(MakeShared<FREAssetLibrary>(Loaded))
@@ -316,7 +351,7 @@ bool FRELibraryCreatorRenderTest::RunTest(const FString&)
 		Maintenance->Tick(FGeometry(), 0, 0);
 	}
 	TestEqual(TEXT("Maintenance skips thumbnails already in the package"), Maintenance->GeneratedThumbnails, 0);
-	TestEqual(TEXT("Maintenance counts existing archived thumbnail"), Maintenance->ExistingThumbnails, 1);
+	TestEqual(TEXT("Maintenance counts existing archived thumbnail"), Maintenance->ExistingThumbnails, 3);
 	TestEqual(TEXT("Maintenance completion requests browser refresh"), Refreshed, 1);
 	TestTrue(TEXT("Maintenance never recreates package"), Maintenance->PackagePath.IsEmpty());
 	return true;

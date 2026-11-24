@@ -11,14 +11,15 @@
 #include "Library/RELibraryWorkspace.h"
 #include "IDesktopPlatform.h"
 #include "Import/REMeshBuilder.h"
+#include "Import/REAssetBuilder.h"
+#include "Operations/REMaterialResolver.h"
+#include "Library/RELibraryThumbnailScene.h"
 #include "Library/RELibraryThumbnailWriter.h"
 #include "Materials/Material.h"
 #include "Misc/App.h"
 #include "Misc/FileHelper.h"
-#include "Misc/ObjectThumbnail.h"
 #include "Misc/Paths.h"
 #include "Misc/ScopeExit.h"
-#include "ObjectTools.h"
 #include "SPrimaryButton.h"
 #include "Styling/AppStyle.h"
 #include "UObject/StrongObjectPtr.h"
@@ -110,7 +111,7 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 		bHasPreview = bGenerateThumbnails = true;
 		RefreshNativePlatforms();
 		RefreshEntries();
-		Status = NSLOCTEXT("RE2UE", "CreatorMaintainThumbnails", "Import existing JP2 thumbnails, or render missing thumbnails for supported models with a neutral material. Existing files are preserved.");
+		Status = NSLOCTEXT("RE2UE", "CreatorMaintainThumbnails", "Import existing JP2 thumbnails, or render missing thumbnails for supported models with source materials when available. Existing files are preserved.");
 	}
 
 	ChildSlot
@@ -291,7 +292,7 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 					SNew(SCheckBox).IsEnabled(this, &SRELibraryCreator::CanGenerateThumbnails)
 					.IsChecked_Lambda([this] { return bGenerateThumbnails ? ECheckBoxState::Checked : ECheckBoxState::Unchecked; })
 					.OnCheckStateChanged_Lambda([this](ECheckBoxState State) { bGenerateThumbnails = State == ECheckBoxState::Checked; })
-					.ToolTipText(NSLOCTEXT("RE2UE", "CreatorGenerateThumbnailsTip", "Requires a preview of one native platform and a thumbnail folder. Renders supported models using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."))
+					.ToolTipText(NSLOCTEXT("RE2UE", "CreatorGenerateThumbnailsTip", "Requires a preview of one native platform and a thumbnail folder. Renders supported models with source materials when available; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."))
 					[
 						SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "CreatorGenerateThumbnails", "Generate missing model thumbnails"))
 					]
@@ -762,6 +763,7 @@ FReply SRELibraryCreator::StartCreation()
 	ThumbnailErrors.Reset();
 	ErrorList->RequestListRefresh();
 	ThumbnailEntries.Reset();
+	ThumbnailMaterialResolver.Reset();
 	if (bGenerateThumbnails)
 	{
 		if (!IFileManager::Get().MakeDirectory(*Request.ThumbnailDirectory, true))
@@ -885,14 +887,43 @@ void SRELibraryCreator::StartNextThumbnail()
 			++ThumbnailIndex;
 			continue;
 		}
+		FRESourceBinding Binding;
+		Binding.Root = Root;
+		Binding.Game = Preview.Library.Game;
+		Binding.Platform = Preview.NativePlatforms[0];
+		Binding.LibraryId = Preview.Library.Id;
+		FREAssetEntry Mdf = Entry;
+		Mdf.Type = TEXT("mdf2");
+		Mdf.Path = FPaths::ChangeExtension(Entry.Path, Mdf.Type);
+		Mdf.Version.Reset();
+		FString MdfVersion;
+		const bool bLoadMaterials = Binding.Platform == TEXT("stm") && RE2UE::HasImportProfile(Binding.Game) && Preview.Library.ResolveVersion(Mdf, MdfVersion, Error);
+		if (bLoadMaterials && !ThumbnailMaterialResolver)
+		{
+			ThumbnailMaterialResolver = MakeShared<FREMaterialResolver>(Root / TEXT("natives") / Binding.Platform, Preview.Library);
+		}
 		Operation = EOperation::ReadMesh;
 		Future = Async(EAsyncExecution::ThreadPool,
-		    [Source = MeshSource, Type = Entry.Type, Job = Work]
+		    [this, Source = MeshSource, Entry, Binding, bLoadMaterials, Job = Work]
 		{
 			FResult Result;
 			TArray<uint8> Bytes;
 			if (Job->CheckCancelled(Result.Error))
 			{
+				return Result;
+			}
+			if (bLoadMaterials)
+			{
+				auto Prepared = RE2UE::Prepare(Preview.Library, Entry, Binding, true, nullptr, ThumbnailMaterialResolver.Get());
+				Result.bSucceeded = Prepared.Result.Outcome == EREItemOutcome::Validated;
+				if (!Result.bSucceeded)
+				{
+					Result.Error = Prepared.Result.Issues.Last().Message;
+					return Result;
+				}
+				Result.Mesh = MoveTemp(Prepared.Mesh);
+				Result.Materials = MoveTemp(Prepared.Materials);
+				Result.Textures = MoveTemp(Prepared.Textures);
 				return Result;
 			}
 			if (!FFileHelper::LoadFileToArray(Bytes, *Source))
@@ -901,7 +932,7 @@ void SRELibraryCreator::StartNextThumbnail()
 				return Result;
 			}
 			const bool bMply = Bytes.Num() >= 4 && FMemory::Memcmp(Bytes.GetData(), "MPLY", 4) == 0;
-			Result.bSucceeded = Type == TEXT("stmesh") ? RE2UE::ReadStmesh(Bytes, Source, Result.Mesh, Result.Error) :
+			Result.bSucceeded = Entry.Type == TEXT("stmesh") ? RE2UE::ReadStmesh(Bytes, Source, Result.Mesh, Result.Error) :
 			    bMply ? RE2UE::ReadMply(Bytes, Source, Result.Mesh, Result.Error) : RE2UE::ReadMesh(Bytes, Source, Result.Mesh, Result.Error);
 			return Result;
 		});
@@ -919,25 +950,30 @@ void SRELibraryCreator::StartNextThumbnail()
 	}
 }
 
-void SRELibraryCreator::RenderThumbnail(FREMesh&& Mesh)
+void SRELibraryCreator::RenderThumbnail(FResult&& Model)
 {
 	TStrongObjectPtr<UStaticMesh> Asset(NewObject<UStaticMesh>(GetTransientPackage(), NAME_None, RF_Transient));
 	TArray<UMaterialInterface*> Materials;
-	Materials.Init(UMaterial::GetDefaultMaterial(MD_Surface), Mesh.Materials.Num());
+	auto& Mesh = Model.Mesh;
+	Mesh.LODs.SetNum(1);
+	if (Model.Materials.IsEmpty())
+	{
+		Materials.Init(UMaterial::GetDefaultMaterial(MD_Surface), Mesh.Materials.Num());
+	}
 	FString Error;
-	if (!RE2UE::BuildStatic(Asset.Get(), Mesh, Materials, MeshSource, Error))
+	if (!RE2UE::BuildThumbnailMaterials(Model.Materials, Model.Textures, Materials, Error) || !RE2UE::BuildStatic(Asset.Get(), Mesh, Materials, MeshSource, Error))
 	{
 		RecordThumbnailError(Error);
 		++ThumbnailIndex;
 		StartNextThumbnail();
 		return;
 	}
-	FObjectThumbnail Thumbnail;
-	ThumbnailTools::RenderThumbnail(Asset.Get(), 256, 256, ThumbnailTools::EThumbnailTextureFlushMode::AlwaysFlush, nullptr, &Thumbnail);
-	const int32 Width = Thumbnail.GetImageWidth();
-	const int32 Height = Thumbnail.GetImageHeight();
-	TArray<uint8> Pixels = Thumbnail.GetUncompressedImageData();
-	if (Width <= 0 || Height <= 0 || Pixels.Num() != int64(Width) * Height * 4)
+	if (!ThumbnailScene)
+	{
+		ThumbnailScene = MakeShared<FRELibraryThumbnailScene>();
+	}
+	TArray<FColor> Pixels;
+	if (!ThumbnailScene->Render(Asset.Get(), Pixels))
 	{
 		RecordThumbnailError(NSLOCTEXT("RE2UE", "CreatorEmptyRender", "The editor did not return a rendered thumbnail").ToString());
 		++ThumbnailIndex;
@@ -946,11 +982,11 @@ void SRELibraryCreator::RenderThumbnail(FREMesh&& Mesh)
 	}
 	Operation = EOperation::WriteThumbnail;
 	Future = Async(EAsyncExecution::ThreadPool,
-	    [Pixels = MoveTemp(Pixels), Width, Height, Output = ThumbnailPath, Job = Work]() mutable
+	    [Pixels = MoveTemp(Pixels), Output = ThumbnailPath, Job = Work]() mutable
 	{
 		FResult Result;
 		TArray<uint8> Encoded;
-		if (Job->CheckCancelled(Result.Error) || !RE2UE::EncodeLibraryThumbnail(FImageView(Pixels.GetData(), Width, Height, 1, ERawImageFormat::BGRA8, EGammaSpace::sRGB), Encoded, Result.Error) ||
+		if (Job->CheckCancelled(Result.Error) || !RE2UE::EncodeLibraryThumbnail(FImageView(Pixels.GetData(), FRELibraryThumbnailScene::Size, FRELibraryThumbnailScene::Size, 1, ERawImageFormat::BGRA8, EGammaSpace::sRGB), Encoded, Result.Error) ||
 		    Job->CheckCancelled(Result.Error))
 		{
 			return Result;
@@ -1080,7 +1116,7 @@ void SRELibraryCreator::Tick(const FGeometry& Geometry, double Time, float Delta
 		}
 		else if (FinishedOperation == EOperation::ReadMesh)
 		{
-			RenderThumbnail(MoveTemp(Result.Mesh));
+			RenderThumbnail(MoveTemp(Result));
 		}
 		else
 		{

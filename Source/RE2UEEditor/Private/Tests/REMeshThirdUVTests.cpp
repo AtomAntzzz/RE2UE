@@ -189,9 +189,9 @@ bool FREMeshThirdUVFixtureTest::RunTest(const FString&)
 	for (int32 Case = 0; Case < 3; ++Case)
 	{
 		TArray<uint8> Invalid = Bytes;
-		if (Case == 0) Put<uint16>(Invalid, 410, 8); // type6 stride must remain four bytes
-		if (Case == 1) Put<uint32>(Invalid, 412, 80); // 80 + 3*4 crosses index region at 84
-		if (Case == 2) Put<uint16>(Invalid, 536, 0x7c00); // infinity in actual UV2
+		if (Case == 0) REMeshThirdUVTest::Put<uint16>(Invalid, 410, 8); // type6 stride must remain four bytes
+		if (Case == 1) REMeshThirdUVTest::Put<uint32>(Invalid, 412, 80); // 80 + 3*4 crosses index region at 84
+		if (Case == 2) REMeshThirdUVTest::Put<uint16>(Invalid, 536, 0x7c00); // infinity in actual UV2
 		FREMesh Preserved = Three;
 		TestFalse(TEXT("Bad UV2 stride/bounds/nonfinite rejected"), RE2UE::ReadMesh(Invalid, TEXT("bad-third.mesh"), Preserved, Error));
 		TestTrue(TEXT("Boundary failure identifies source"), Error.Contains(TEXT("bad-third.mesh")));

@@ -15,6 +15,8 @@ struct FREImportChanges
 
 namespace RE2UE
 {
+	bool BuildThumbnailMaterials(const TArray<FREPreparedMaterial>& MaterialData, const TArray<FREPreparedTexture>& TextureData,
+	    TArray<UMaterialInterface*>& Materials, FString& Error);
 	UClass* TextureClass(ERETextureShape Shape);
 	UObject* ExistingAsset(const FString& Package);
 	TArray<FREAssetTarget> Targets(const FREPreparedAsset& Prepared, const FREOperationRequest& Request);

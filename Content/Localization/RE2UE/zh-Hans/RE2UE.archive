@@ -2311,10 +2311,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported models with a neutral material. Existing files are preserved."
+						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported models with source materials when available. Existing files are preserved."
 					},
 					"Translation": {
-						"Text": "导入已有 JP2 缩略图，或使用素色材质为支持的模型渲染缺失的缩略图。现有文件会保留。"
+						"Text": "导入已有 JP2 缩略图，或为支持的模型补画缺失的缩略图，有源材质时使用源材质。现有文件会保留。"
 					},
 					"Key": "CreatorMaintainThumbnails"
 				},
@@ -3931,10 +3931,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported models using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
+						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported models with source materials when available; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
 					},
 					"Translation": {
-						"Text": "需要先预览仅含一个平台的来源，并选择缩略图目录。对支持的模型使用素色材质渲染，其他网格格式会列为已跳过。已有 JP2 文件会保留；取消后，已生成的文件也会保留在此目录。不会保存虚幻资产。"
+						"Text": "需要先预览仅含一个平台的来源，并选择缩略图目录。对支持的模型优先使用源材质渲染，其他网格格式会列为已跳过。已有 JP2 文件会保留；取消后，已生成的文件也会保留在此目录。不会保存虚幻资产。"
 					},
 					"Key": "CreatorGenerateThumbnailsTip"
 				},

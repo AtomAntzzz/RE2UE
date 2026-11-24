@@ -83,6 +83,11 @@ FString RE2UE::TargetPackage(const FREOperationRequest& Request, const FString& 
 	return Directory / (Prefix + ObjectTools::SanitizeObjectName(FPaths::GetBaseFilename(LogicalPath)));
 }
 
+bool RE2UE::HasImportProfile(const FString& Game)
+{
+	return Game == TEXT("DD2") || Game == TEXT("ONIMUSHA") || Game == TEXT("MHWILDS") || Game == TEXT("PRAGMATA");
+}
+
 FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
     const FREAssetEntry& Entry,
     const FRESourceBinding& Binding,
@@ -127,7 +132,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		    NSLOCTEXT("RE2UE", "LibraryGamePlatformMismatch", "Library, game or platform binding mismatch; an stm binding is required.").ToString());
 		return Out;
 	}
-	if (Library.Game != TEXT("DD2") && Library.Game != TEXT("ONIMUSHA") && Library.Game != TEXT("MHWILDS") && Library.Game != TEXT("PRAGMATA"))
+	if (!HasImportProfile(Library.Game))
 	{
 		Block(TEXT("UnsupportedProfile"), Entry.Path, NSLOCTEXT("RE2UE", "UnsupportedGameProfile", "This game's asset import profile has not been enabled.").ToString());
 		Out.Result.Check = ERECheckState::Unsupported;

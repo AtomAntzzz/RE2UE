@@ -32,3 +32,15 @@ Evidence directory: `Saved/Acceptance/2026-11-03-workflow/` (local, not source-c
 - Encryption types 2–5 have synthetic independent fixtures; real game evidence currently covers type 1. No claim of exhaustive validation across every game or every PAK entry.
 - Thumbnail rendering uses the existing supported mesh importer and neutral material renderer. This work adds the independent maintenance workflow, not universal game-format/material support. Unsupported model formats remain per-model thumbnail failures; valid JP2 import and library creation still work.
 - Latest DD2 extraction does not establish latest DD2 model/material/texture import compatibility. Old import acceptance tests needing the currently empty `F:/Reverse/REEngine/DD2Game` sample directory are excluded from this run; this is not a full import-suite pass.
+
+## 2026-11-24 模型缩略图
+
+NSACloud 的 RE-Asset-Library 在 `Resources/Scripts/renderAssets.py` 中用 Blender EEVEE 导入首级模型和材质，绕包围盒中心取景，距离取最大边长的 1.7 倍。它旋转 HDR 环境贴图照明，设置透明背景，隐藏 fake AO 等辅助网格，默认输出 256 × 256 的 JP2。
+
+RE2UE 的创建库和“渲染 / 导入缩略图”窗口共用一个临时 UE 预览场景。相机俯视 35°，按模型包围盒在画面中的宽高取景。预览场景使用引擎自带的 EpicQuadPanorama 环境贴图、主光和补光，直接渲染最高细节模型，512 × 512 采样后缩到 256 × 256 并保留透明度。它可以在没有宿主项目 ExampleLookDev 关卡及其依赖的情况下工作。
+
+对于已支持材质导入的 stm 游戏库，预览沿用导入器的 MDF 关联、贴图选择与材质参数，并在拍摄前编译临时材质。缺少源材质的槽位使用默认材质。其他平台或尚未接入材质的游戏沿用几何预览。生成结果写到原有 JP2 目录，不会写入内容浏览器。已有本地或库内缩略图继续跳过；要比较旧图，可在创建新库时选择空的缩略图目录。
+
+UE 5.8 / Win64 / D3D12 实测 `RE2UE.UI.LibraryCreator` 下 3 项测试均通过。DD2 MESH 260421070、MDF 51、TEX 251211553 样本生成了 3 张图，包括道具 `sm82_025_00` 的带材质与缺材质对照，以及武器 `wp02_000`。三张 JP2 均有透明背景；道具两张图在共同的不透明区域中有 5,764 个像素的红色通道相差超过 16。坏模型单独报告，打包后维护入口跳过已有图。PRAGMATA 的回归覆盖模型读取；本轮没有做其他游戏的画面或全库性能验收。游戏导入格式的支持范围沿用已有交付标准。
+
+![DD2 道具和武器的实际 JP2 对照](evidence/2026-11-24-library-thumbnails.png)

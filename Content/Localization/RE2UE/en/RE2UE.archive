@@ -2311,10 +2311,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported models with a neutral material. Existing files are preserved."
+						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported models with source materials when available. Existing files are preserved."
 					},
 					"Translation": {
-						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported models with a neutral material. Existing files are preserved."
+						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported models with source materials when available. Existing files are preserved."
 					},
 					"Key": "CreatorMaintainThumbnails"
 				},
@@ -3931,10 +3931,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported models using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
+						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported models with source materials when available; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
 					},
 					"Translation": {
-						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported models using a neutral material; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
+						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported models with source materials when available; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
 					},
 					"Key": "CreatorGenerateThumbnailsTip"
 				},
