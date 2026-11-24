@@ -1,6 +1,8 @@
 #include "RELibraryThumbnailScene.h"
 #include "RE2UELog.h"
 #include "Import/REMaterialRoute.h"
+#include "Import/RECoordinates.h"
+#include "Formats/REFormats.h"
 #include "Materials/MaterialInstanceConstant.h"
 #include "Misc/ScopeExit.h"
 #include "Components/SceneCaptureComponent2D.h"
@@ -47,7 +49,7 @@ FRELibraryThumbnailScene::FRELibraryThumbnailScene()
 	AddComponent(Camera, FTransform::Identity);
 }
 
-bool FRELibraryThumbnailScene::Render(UStaticMesh* Mesh, const FString& Source, TArray<FColor>& Pixels)
+bool FRELibraryThumbnailScene::Render(UStaticMesh* Mesh, const FREMeshLOD& LOD, const FString& Source, TArray<FColor>& Pixels)
 {
 	Model->SetStaticMesh(Mesh);
 	ON_SCOPE_EXIT { Model->SetStaticMesh(nullptr); };
@@ -86,18 +88,64 @@ bool FRELibraryThumbnailScene::Render(UStaticMesh* Mesh, const FString& Source, 
 		RE2UE::ApplyMaterialRoute(NeutralMaterial.Get(), Parent, Route);
 	}
 	ON_SCOPE_EXIT { Model->EmptyOverrideMaterials(); };
-	for (int32 Slot = 0; Slot < Mesh->GetStaticMaterials().Num(); ++Slot)
+	auto ApplyNeutralMaterial = [&]()
 	{
-		Model->SetMaterial(Slot, NeutralMaterial.Get());
-	}
+		for (int32 Slot = 0; Slot < Mesh->GetStaticMaterials().Num(); ++Slot)
+		{
+			Model->SetMaterial(Slot, NeutralMaterial.Get());
+		}
+	};
+	ApplyNeutralMaterial();
 	Aim(Rotation);
 	if (!CapturePixels(Pixels)) return false;
-	if (!IsVisible())
+	if (IsVisible())
 	{
-		UE_LOG(LogRE2UE, Warning, TEXT("Thumbnail geometry remained transparent with opaque two-sided material: %s"), *Source);
-		return false;
+		UE_LOG(LogRE2UE, Display, TEXT("Thumbnail used opaque two-sided material after both original-material views were transparent: %s"), *Source);
+		return true;
 	}
-	UE_LOG(LogRE2UE, Display, TEXT("Thumbnail used opaque two-sided material after both original-material views were transparent: %s"), *Source);
+
+	// Opposing camera directions both see an edge-on plane as a line.
+	if (!AimAtLargestFace(LOD)) return false;
+	Model->EmptyOverrideMaterials();
+	if (!CapturePixels(Pixels)) return false;
+	if (IsVisible())
+	{
+		UE_LOG(LogRE2UE, Display, TEXT("Thumbnail used face-on view with original materials: %s"), *Source);
+		return true;
+	}
+	ApplyNeutralMaterial();
+	if (!CapturePixels(Pixels) || !IsVisible()) return false;
+	UE_LOG(LogRE2UE, Display, TEXT("Thumbnail used face-on view with opaque two-sided material: %s"), *Source);
+	return true;
+}
+
+bool FRELibraryThumbnailScene::AimAtLargestFace(const FREMeshLOD& LOD)
+{
+	auto Position = [&](uint32 Index) { return FVector(RE2UE::ConvertPositionToUE(LOD.Vertices[Index].Position)); };
+	FVector Normal = FVector::ZeroVector;
+	for (const FRESubMesh& Sub : LOD.SubMeshes)
+	{
+		for (int32 I = 0; I < Sub.Indices.Num(); I += 3)
+		{
+			const FVector A = Position(Sub.Indices[I]);
+			const FVector Face = FVector::CrossProduct(Position(Sub.Indices[I + 1]) - A, Position(Sub.Indices[I + 2]) - A);
+			if (Face.SizeSquared() > Normal.SizeSquared()) Normal = Face;
+		}
+	}
+	if (Normal.IsZero()) return false;
+	const FRotator View = (-Normal).Rotation();
+	const FQuat Axes = View.Quaternion();
+	const FVector Center = Model->Bounds.Origin;
+	const double FrameSlope = 0.9 * FMath::Tan(FMath::DegreesToRadians(Camera->FOVAngle * 0.5));
+	double Distance = 0.0;
+	for (const FREVertex& Vertex : LOD.Vertices)
+	{
+		const FVector P = Axes.UnrotateVector(FVector(RE2UE::ConvertPositionToUE(Vertex.Position)) - Center);
+		// At depth Distance + P.X, both image axes must fit in 90% of the square frame.
+		Distance = FMath::Max(Distance, FMath::Max(FMath::Abs(P.Y), FMath::Abs(P.Z)) / FrameSlope - P.X);
+	}
+	Camera->CustomNearClippingPlane = FMath::Min(1.0, Distance * 0.1);
+	Camera->SetWorldLocationAndRotation(Center - View.Vector() * Distance, View);
 	return true;
 }
 
