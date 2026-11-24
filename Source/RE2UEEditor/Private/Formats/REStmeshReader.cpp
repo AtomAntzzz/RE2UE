@@ -8,7 +8,7 @@
 // 7277c235520d582ebd14e9d54df8649541ab89d0. See ThirdParty/REasy/LICENSE.txt.
 // Wilds/Onimusha flag differences are verified against the extracted source sets.
 
-bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error)
+bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode)
 {
 	FREBinaryReader R(Bytes, Source, Error);
 	if (!R.Range(0, 16 + 0x480, 1, TEXT("STM8 header"))) return false;
@@ -29,6 +29,7 @@ bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 	FREMesh Mesh;
 	if (!ReadMeshMaterialNames(Bytes, Source, Mesh.Materials, Error)) return false;
 	Mesh.SourceLODCount = LODCount;
+	const uint32 ReadLODs = Mode == EREMeshReadMode::StaticThumbnail ? 1 : LODCount;
 	FVector3f Directions[256];
 	for (int32 I = 0; I < 256; ++I)
 	{
@@ -62,7 +63,7 @@ bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 		}
 		const uint64 Table = 16 + R.Read<uint64>(16 + 0x60, TEXT("LOD table"));
 		if (Table < 16 + 0x480 || Table + uint64(LODCount) * 8 > Buffer) return R.Fail(TEXT("LOD table"), Table, TEXT("outside runtime metadata"));
-		for (uint32 L = 0; L < LODCount; ++L)
+		for (uint32 L = 0; L < ReadLODs; ++L)
 		{
 			const uint64 At = 16 + R.Read<uint64>(Table + L * 8, TEXT("LOD offset"));
 			if (At < Table + uint64(LODCount) * 8 || At + 16 > Buffer) return R.Fail(TEXT("LOD"), At, TEXT("outside runtime metadata"));
@@ -141,7 +142,7 @@ bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 	if (!FFileHelper::LoadFileToArray(Streaming, *StreamingPath)) return R.Fail(TEXT("streaming indices"), 0, *(TEXT("cannot read ") + StreamingPath));
 	uint64 StreamCursor = 0;
 	TArray<TPair<uint64, uint64>> Spans;
-	for (uint32 L = 0; L < LODCount; ++L)
+	for (uint32 L = 0; L < ReadLODs; ++L)
 	{
 		FREMeshLOD& LOD = Mesh.LODs.AddDefaulted_GetRef();
 		const uint64 Table = Blob + R.Read<uint32>(Blob + 0x20 + L * 4, TEXT("cluster table"));
@@ -232,7 +233,7 @@ bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 	Spans.Sort([](const auto& A, const auto& B) { return A.Key < B.Key; });
 	for (int32 I = 1; I < Spans.Num(); ++I)
 		if (Spans[I - 1].Value > Spans[I].Key) return R.Fail(TEXT("clusters"), Spans[I].Key, TEXT("overlapping cluster data"));
-	if (StreamCursor != uint64(Streaming.Num())) return R.Fail(TEXT("streaming indices"), StreamCursor, TEXT("unused streaming index data"));
+	if (ReadLODs == LODCount && StreamCursor != uint64(Streaming.Num())) return R.Fail(TEXT("streaming indices"), StreamCursor, TEXT("unused streaming index data"));
 	if (!R.Ok()) return false;
 	Out = MoveTemp(Mesh);
 	return true;

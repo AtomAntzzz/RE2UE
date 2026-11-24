@@ -1,4 +1,5 @@
 #include "SRELibraryCreator.h"
+#include "RE2UELog.h"
 #include "Async/Async.h"
 #include "DesktopPlatformModule.h"
 #include "Engine/StaticMesh.h"
@@ -16,6 +17,8 @@
 #include "Library/RELibraryThumbnailScene.h"
 #include "Library/RELibraryThumbnailWriter.h"
 #include "Materials/Material.h"
+#include "Materials/MaterialInstanceConstant.h"
+#include "HAL/IConsoleManager.h"
 #include "Misc/App.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -764,6 +767,7 @@ FReply SRELibraryCreator::StartCreation()
 	ErrorList->RequestListRefresh();
 	ThumbnailEntries.Reset();
 	ThumbnailMaterialResolver.Reset();
+	ThumbnailMaterialRoutes.Reset();
 	if (bGenerateThumbnails)
 	{
 		if (!IFileManager::Get().MakeDirectory(*Request.ThumbnailDirectory, true))
@@ -914,7 +918,7 @@ void SRELibraryCreator::StartNextThumbnail()
 			}
 			if (bLoadMaterials)
 			{
-				auto Prepared = RE2UE::Prepare(Preview.Library, Entry, Binding, true, nullptr, ThumbnailMaterialResolver.Get());
+				auto Prepared = RE2UE::Prepare(Preview.Library, Entry, Binding, true, nullptr, ThumbnailMaterialResolver.Get(), FString(), false, EREMeshReadMode::StaticThumbnail);
 				Result.bSucceeded = Prepared.Result.Outcome == EREItemOutcome::Validated;
 				if (!Result.bSucceeded)
 				{
@@ -932,8 +936,8 @@ void SRELibraryCreator::StartNextThumbnail()
 				return Result;
 			}
 			const bool bMply = Bytes.Num() >= 4 && FMemory::Memcmp(Bytes.GetData(), "MPLY", 4) == 0;
-			Result.bSucceeded = Entry.Type == TEXT("stmesh") ? RE2UE::ReadStmesh(Bytes, Source, Result.Mesh, Result.Error) :
-			    bMply ? RE2UE::ReadMply(Bytes, Source, Result.Mesh, Result.Error) : RE2UE::ReadMesh(Bytes, Source, Result.Mesh, Result.Error);
+			Result.bSucceeded = Entry.Type == TEXT("stmesh") ? RE2UE::ReadStmesh(Bytes, Source, Result.Mesh, Result.Error, EREMeshReadMode::StaticThumbnail) :
+			    bMply ? RE2UE::ReadMply(Bytes, Source, Result.Mesh, Result.Error, EREMeshReadMode::StaticThumbnail) : RE2UE::ReadMesh(Bytes, Source, Result.Mesh, Result.Error, EREMeshReadMode::StaticThumbnail);
 			return Result;
 		});
 		return;
@@ -955,19 +959,20 @@ void SRELibraryCreator::RenderThumbnail(FResult&& Model)
 	TStrongObjectPtr<UStaticMesh> Asset(NewObject<UStaticMesh>(GetTransientPackage(), NAME_None, RF_Transient));
 	TArray<UMaterialInterface*> Materials;
 	auto& Mesh = Model.Mesh;
-	Mesh.LODs.SetNum(1);
+	Mesh.Bones.Reset(); // The thumbnail mesh is static even when the source carries a skeleton.
 	if (Model.Materials.IsEmpty())
 	{
 		Materials.Init(UMaterial::GetDefaultMaterial(MD_Surface), Mesh.Materials.Num());
 	}
 	FString Error;
-	if (!RE2UE::BuildThumbnailMaterials(Model.Materials, Model.Textures, Materials, Error) || !RE2UE::BuildStatic(Asset.Get(), Mesh, Materials, MeshSource, Error))
+	if (!RE2UE::BuildThumbnailMaterials(Model.Materials, Model.Textures, ThumbnailMaterialRoutes, Materials, Error))
 	{
 		RecordThumbnailError(Error);
 		++ThumbnailIndex;
 		StartNextThumbnail();
 		return;
 	}
+	RE2UE::BuildThumbnailMesh(Asset.Get(), Mesh, Materials);
 	if (!ThumbnailScene)
 	{
 		ThumbnailScene = MakeShared<FRELibraryThumbnailScene>();
@@ -1166,4 +1171,69 @@ SRELibraryCreator::~SRELibraryCreator()
 	{
 		Future.Wait();
 	}
+}
+
+static FAutoConsoleCommand GRenderThumbnailList(
+    TEXT("RE2UE.RenderThumbnailList"),
+    TEXT("Render model thumbnails using the library creator: <library> <source root> <platform> <output directory> <asset key list>"),
+    FConsoleCommandWithArgsDelegate::CreateStatic(&SRELibraryCreator::RenderThumbnailList));
+
+void SRELibraryCreator::RenderThumbnailList(const TArray<FString>& Args)
+{
+	if (Args.Num() != 5)
+	{
+		UE_LOG(LogRE2UE, Error, TEXT("RE2UE.RenderThumbnailList expects: <library> <source root> <platform> <output directory> <asset key list>"));
+		return;
+	}
+	FString Error;
+	auto Library = MakeShared<FREAssetLibrary>();
+	if (!Library->Load(Args[0], FPaths::GetBaseFilename(Args[0]), Error) || !FRELibraryWorkspace::ApplySavedCatalog(*Library, Error))
+	{
+		UE_LOG(LogRE2UE, Error, TEXT("Thumbnail library: %s"), *Error);
+		return;
+	}
+	TArray<FString> Keys;
+	if (!FFileHelper::LoadFileToStringArray(Keys, *Args[4]) || !IFileManager::Get().MakeDirectory(*Args[3], true))
+	{
+		UE_LOG(LogRE2UE, Error, TEXT("Cannot read thumbnail list %s or create %s"), *Args[4], *Args[3]);
+		return;
+	}
+	auto Creator = SNew(SRELibraryCreator).MaintenanceLibrary(Library).MeshSourceRoot(Args[1]).NativePlatform(Args[2]).ThumbnailDirectory(Args[3]);
+	if (!Creator->CanGenerateThumbnails() || Creator->NativePlatform != Args[2])
+	{
+		UE_LOG(LogRE2UE, Error, TEXT("Thumbnail rendering needs a rendering device and a bound natives/%s directory"), *Args[2]);
+		return;
+	}
+	Creator->Work = MakeShared<FRELibraryWork>();
+	int32 Failed = 0;
+	for (int32 Index = 0; Index < Keys.Num(); ++Index)
+	{
+		const auto* Entry = Library->ByKey.Find(Keys[Index]);
+		if (!Entry || ((*Entry)->Type != TEXT("mesh") && (*Entry)->Type != TEXT("stmesh")))
+		{
+			UE_LOG(LogRE2UE, Error, TEXT("Thumbnail key is not a model in this library: %s"), *Keys[Index]);
+			++Failed;
+			continue;
+		}
+		UE_LOG(LogRE2UE, Display, TEXT("Thumbnail %d/%d: %s"), Index + 1, Keys.Num(), *Keys[Index]);
+		Creator->ThumbnailEntries = {*Entry};
+		Creator->ThumbnailIndex = 0;
+		Creator->StartNextThumbnail();
+		while (Creator->IsBusy())
+		{
+			Creator->Future.Wait();
+			Creator->Tick(FGeometry(), 0, 0);
+		}
+		for (const auto& Failure : Creator->ThumbnailErrors)
+		{
+			UE_LOG(LogRE2UE, Error, TEXT("Thumbnail failed [%s] %s"), *Keys[Index], **Failure);
+			++Failed;
+		}
+		Creator->ThumbnailErrors.Reset();
+		if ((Index + 1) % 8 == 0)
+		{
+			CollectGarbage(RF_NoFlags);
+		}
+	}
+	UE_LOG(LogRE2UE, Display, TEXT("Thumbnail list finished: %d generated, %d existing, %d failed"), Creator->GeneratedThumbnails, Creator->ExistingThumbnails, Failed);
 }

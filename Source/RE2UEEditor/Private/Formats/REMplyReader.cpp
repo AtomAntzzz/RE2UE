@@ -1,7 +1,8 @@
 #include "REFormats.h"
+#include "RE2UELog.h"
 #include "REBinaryReader.h"
 
-bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error)
+bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode)
 {
 	// DD2, Wilds, Onimusha and PRAGMATA keep compressed meshlet attributes
 	// and byte indices in the main file; streaming holds an index copy.
@@ -38,6 +39,8 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 		return false;
 	}
 	FREMesh Mesh;
+	const bool bThumbnail = Mode == EREMeshReadMode::StaticThumbnail;
+	int32 ReplacedUVs = 0, UnweightedVertices = 0;
 	Mesh.SourceLODCount = R.Read<uint8>(Layout + 20, TEXT("LOD count"));
 	if (Mesh.SourceLODCount < 1 || Mesh.SourceLODCount > 8 ||
 	    R.Read<uint64>(Layout, TEXT("layout meshlet buffer")) != GPU)
@@ -119,7 +122,8 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	{
 		Mesh.Materials.Add(ReadName(MaterialIndices + I * 2));
 	}
-	for (int32 LODIndex = 0; LODIndex < Mesh.SourceLODCount; ++LODIndex)
+	const int32 LODCount = bThumbnail ? 1 : Mesh.SourceLODCount;
+	for (int32 LODIndex = 0; LODIndex < LODCount; ++LODIndex)
 	{
 		auto& LOD = Mesh.LODs.AddDefaulted_GetRef();
 		const uint32 ClusterCount = R.Read<uint16>(BVH + 32 + LODIndex * 4, TEXT("LOD cluster count"));
@@ -291,11 +295,14 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 						Vertex.UV[Channel] = FVector2f(R.Half(U, TEXT("UV")), R.Half(U + 2, TEXT("UV")));
 						if (Vertex.UV[Channel].ContainsNaN())
 						{
-							return R.Fail(TEXT("UV"), U, TEXT("non-finite UV"));
+							if (!bThumbnail) return R.Fail(TEXT("UV"), U, TEXT("non-finite UV"));
+							Vertex.UV[Channel] = FVector2f::ZeroVector;
+							++ReplacedUVs;
 						}
 					}
 				}
-				if (bSkin)
+				if (bThumbnail && bSkin && !Palette.IsEmpty() && R.Read<uint64>(Skin + (Flags & 0x80 ? 0 : V * 16) + 8, TEXT("weight bytes")) == 0) ++UnweightedVertices;
+				if (bSkin && !bThumbnail)
 				{
 					const uint64 W = Skin + (Flags & 0x80 ? 0 : V * 16);
 					const bool bPackedBones = Version != 251205828;
@@ -362,6 +369,10 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	if (Palette.IsEmpty())
 	{
 		Mesh.Bones.Reset();
+	}
+	if (ReplacedUVs || UnweightedVertices)
+	{
+		UE_LOG(LogRE2UE, Warning, TEXT("Static thumbnail %s: replaced %d non-finite UV pairs, ignored skinning on %d unweighted vertices"), *Source, ReplacedUVs, UnweightedVertices);
 	}
 	Out = MoveTemp(Mesh);
 	return true;

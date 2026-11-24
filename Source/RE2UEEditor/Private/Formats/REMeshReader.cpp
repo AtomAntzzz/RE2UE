@@ -1,9 +1,10 @@
 #include "REFormats.h"
+#include "RE2UELog.h"
 #include "REBinaryReader.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 
-bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error)
+bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode)
 {
 	// DD2 .240423143 header: names=20, LOD=32, vertex header=72, bones=104,
 	// material name indices=112, bone name indices=120, name pointer table=136.
@@ -33,6 +34,8 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 		return R.Fail(TEXT("file size"), 8, TEXT("declared length differs from input"));
 	}
 	FREMesh Mesh;
+	const bool bThumbnail = Mode == EREMeshReadMode::StaticThumbnail;
+	int32 ReplacedUVs = 0, UnweightedVertices = 0;
 	// Current DD2, Wilds, Onimusha and PRAGMATA share the 176-byte top-level header.
 	const uint32 NameCount = bCurrent ? R.Read<uint16>(20, TEXT("name count")) : R.Read<uint32>(20, TEXT("name count"));
 	const uint64 Main = R.Read<uint64>(bCurrent ? 48 : 32, TEXT("LOD header"));
@@ -233,7 +236,8 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 		return true;
 	};
 	if (!bOcclusionOnly && !R.Range(Main + 64, Mesh.SourceLODCount, 8, TEXT("LOD pointers"))) return false;
-	for (int32 LODIndex = 0; LODIndex < Mesh.SourceLODCount; ++LODIndex)
+	const int32 LODCount = bThumbnail ? 1 : Mesh.SourceLODCount;
+	for (int32 LODIndex = 0; LODIndex < LODCount; ++LODIndex)
 	{
 		auto& MeshLOD = Mesh.LODs.AddDefaulted_GetRef();
 		MeshLOD.bRecomputeNormals = bOcclusionOnly;
@@ -332,7 +336,9 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 							Vertex.UV[Channel] = FVector2f(Geometry.Half(A, TEXT("UV")), Geometry.Half(A + 2, TEXT("UV")));
 							if (Vertex.UV[Channel].ContainsNaN())
 							{
-								return Geometry.Fail(TEXT("UV"), A, TEXT("non-finite UV"));
+								if (!bThumbnail) return Geometry.Fail(TEXT("UV"), A, TEXT("non-finite UV"));
+								Vertex.UV[Channel] = FVector2f::ZeroVector;
+								++ReplacedUVs;
 							}
 							break;
 						}
@@ -340,6 +346,11 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 						{
 							const bool bExtra = Buffer.ExtraWeightOffset >= 0;
 							const uint64 Extra = bExtra ? VertexStart + Buffer.ExtraWeightOffset + V * 16 : 0;
+							if (bThumbnail)
+							{
+								if (!Palette.IsEmpty() && Geometry.Read<uint64>(A + 8, TEXT("weight bytes")) == 0 && (!bExtra || Geometry.Read<uint32>(Extra + 8, TEXT("extra weights")) == 0)) ++UnweightedVertices;
+								break;
+							}
 							if (bPackedBones && Palette.Num() > 1024)
 							{
 								// Wilds' three large rigid palettes use one wide index, repeated
@@ -439,6 +450,10 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	if (Palette.IsEmpty())
 	{
 		Mesh.Bones.Reset();
+	}
+	if (ReplacedUVs || UnweightedVertices)
+	{
+		UE_LOG(LogRE2UE, Warning, TEXT("Static thumbnail %s: replaced %d non-finite UV pairs, ignored skinning on %d unweighted vertices"), *Source, ReplacedUVs, UnweightedVertices);
 	}
 	Out = MoveTemp(Mesh);
 	return true;

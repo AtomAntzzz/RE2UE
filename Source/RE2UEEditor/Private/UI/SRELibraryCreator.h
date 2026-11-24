@@ -3,6 +3,7 @@
 #include "Async/Future.h"
 #include "Operations/REValidation.h"
 #include "Library/RELibraryCreation.h"
+#include "UObject/StrongObjectPtr.h"
 #include "Widgets/SCompoundWidget.h"
 #include "Widgets/Input/SComboBox.h"
 #include "Widgets/Views/SListView.h"
@@ -25,6 +26,7 @@ public:
 	SLATE_END_ARGS()
 
 	void Construct(const FArguments& Args);
+	static void RenderThumbnailList(const TArray<FString>& Args);
 	virtual void Tick(const FGeometry& Geometry, double Time, float DeltaTime) override;
 	virtual ~SRELibraryCreator() override;
 
@@ -80,6 +82,7 @@ private:
 	TSharedPtr<FRELibraryWork, ESPMode::ThreadSafe> Work;
 	TSharedPtr<FREMaterialResolver> ThumbnailMaterialResolver;
 	TSharedPtr<class FRELibraryThumbnailScene> ThumbnailScene;
+	TMap<FString, TStrongObjectPtr<class UMaterialInstanceConstant>> ThumbnailMaterialRoutes;
 	TFuture<FResult> Future;
 	EOperation Operation = EOperation::Idle;
 	FString Search;

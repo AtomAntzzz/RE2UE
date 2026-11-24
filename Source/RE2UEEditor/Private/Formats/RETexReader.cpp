@@ -38,7 +38,7 @@ namespace
 	}
 }
 
-bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FRETexture& Out, FString& Error)
+bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FRETexture& Out, FString& Error, int32 PreviewSize)
 {
 	constexpr uint32 DD2TexVersion = 760230703;
 	constexpr uint32 CurrentDD2TexVersion = 251211553;
@@ -154,6 +154,11 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	}
 	const uint64 TableEnd = 40 + uint64(TableBytes) * Texture.Images;
 	const uint32 MipCount = TableBytes / 16;
+	uint32 SelectedMip = 0;
+	while (PreviewSize > 0 && SelectedMip + 1 < MipCount && (FMath::Max(Texture.Width, Texture.Height) >> (SelectedMip + 1)) >= PreviewSize)
+	{
+		++SelectedMip;
+	}
 	const uint32 RecordCount = MipCount * Texture.Images;
 	const uint64 Payload = TableEnd + RecordCount * 8;
 	bool bChunked = bChunkVersion && Payload <= uint64(Bytes.Num());
@@ -209,6 +214,7 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 		{
 			return R.Fail(TEXT("mip pitch/size"), Header, TEXT("incomplete texture rows"));
 		}
+		if (PreviewSize > 0 && Mip != SelectedMip) continue;
 		TArray<uint8> Decoded;
 		const uint8* Pixels = Bytes.GetData() + PhysicalOffset;
 		if (bChunked && StoredSize != TotalSize)
@@ -219,7 +225,7 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 			}
 			Pixels = Decoded.GetData();
 		}
-		if (Mip == 0)
+		if (Mip == SelectedMip)
 		{
 			const int64 SliceBytes = int64(Row) * Rows;
 			const int64 TopBytes = SliceBytes * Depth * Texture.Images;
@@ -248,6 +254,9 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 			return R.Fail(TEXT("mip data"), RawRanges[I].Key, TEXT("raw mip/layer ranges overlap"));
 		}
 	}
+	Texture.Width = FMath::Max(1, Texture.Width >> SelectedMip);
+	Texture.Height = FMath::Max(1, Texture.Height >> SelectedMip);
+	Texture.Depth = FMath::Max(1, Texture.Depth >> SelectedMip);
 	Out = MoveTemp(Texture);
 	return true;
 }

@@ -6,6 +6,7 @@
 #include "Animation/Skeleton.h"
 #include "ReferenceSkeleton.h"
 #include "StaticMeshAttributes.h"
+#include "StaticMeshOperations.h"
 #include "SkeletalMeshAttributes.h"
 #include "BoneWeights.h"
 #include "AssetCompilingManager.h"
@@ -98,6 +99,30 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, 
 			Skeletal.GetBonePoses()[Id] = RE2UE::ConvertBoneTransformToUE(Bone.Local);
 		}
 	}
+}
+
+void RE2UE::BuildThumbnailMesh(UStaticMesh* Asset, const FREMesh& Mesh, const TArray<UMaterialInterface*>& Materials)
+{
+	const auto& LOD = Mesh.LODs[0];
+	FMeshDescription Description;
+	FillDescription(Description, Mesh, LOD);
+	if (LOD.bRecomputeNormals || LOD.bRecomputeTangents)
+	{
+		FStaticMeshOperations::ComputeTriangleTangentsAndNormals(Description);
+		const auto Flags = LOD.bRecomputeNormals ? EComputeNTBsFlags::Normals : EComputeNTBsFlags::Tangents;
+		FStaticMeshOperations::ComputeTangentsAndNormals(Description, Flags | EComputeNTBsFlags::UseMikkTSpace);
+	}
+	for (int32 I = 0; I < Materials.Num(); ++I)
+	{
+		const FName Slot(*Mesh.Materials[I]);
+		Asset->GetStaticMaterials().Emplace(Materials[I], Slot, Slot);
+	}
+	// Only render buffers are needed for a one-frame transient mesh.
+	UStaticMesh::FBuildMeshDescriptionsParams Params;
+	Params.bFastBuild = true;
+	Params.bCommitMeshDescription = false;
+	Params.bMarkPackageDirty = false;
+	Asset->BuildFromMeshDescriptions({&Description}, Params);
 }
 
 bool RE2UE::BuildStatic(UStaticMesh* Asset,

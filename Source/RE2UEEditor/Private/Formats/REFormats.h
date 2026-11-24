@@ -72,11 +72,17 @@ struct FRETexture
 	TArray<uint8> Blocks;
 };
 
+enum class EREMeshReadMode : uint8
+{
+	Full,
+	StaticThumbnail
+};
+
 namespace RE2UE
 {
-	bool ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error);
-	bool ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error);
-	bool ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error);
+	bool ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode = EREMeshReadMode::Full);
+	bool ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode = EREMeshReadMode::Full);
+	bool ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode = EREMeshReadMode::Full);
 	bool ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FREMaterial>& Out, FString& Error);
-	bool ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FRETexture& Out, FString& Error);
+	bool ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FRETexture& Out, FString& Error, int32 PreviewSize = 0);
 } // namespace RE2UE

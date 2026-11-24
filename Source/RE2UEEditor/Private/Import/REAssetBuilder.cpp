@@ -88,7 +88,7 @@ static void ApplyMaterialInputs(UMaterialInstanceConstant* Material, UMaterialIn
 }
 
 bool RE2UE::BuildThumbnailMaterials(const TArray<FREPreparedMaterial>& MaterialData, const TArray<FREPreparedTexture>& TextureData,
-    TArray<UMaterialInterface*>& Materials, FString& Error)
+    TMap<FString, TStrongObjectPtr<UMaterialInstanceConstant>>& Routes, TArray<UMaterialInterface*>& Materials, FString& Error)
 {
 	TMap<FString, UTexture*> ColorTextures, LinearTextures;
 	for (const auto& T : TextureData)
@@ -109,7 +109,6 @@ bool RE2UE::BuildThumbnailMaterials(const TArray<FREPreparedMaterial>& MaterialD
 		Texture->UpdateResource();
 		(T.bSRGB ? ColorTextures : LinearTextures).Add(T.LogicalPath, Texture);
 	}
-	TMap<FString, UMaterialInstanceConstant*> Routes;
 	for (const auto& M : MaterialData)
 	{
 		if (M.Data.Master.IsEmpty())
@@ -118,7 +117,7 @@ bool RE2UE::BuildThumbnailMaterials(const TArray<FREPreparedMaterial>& MaterialD
 			continue;
 		}
 		const auto Route = DescribeMaterialRoute(M);
-		auto*& RouteInstance = Routes.FindOrAdd(Route.Name());
+		auto& RouteInstance = Routes.FindOrAdd(Route.Name());
 		if (!RouteInstance)
 		{
 			const FString Path = TEXT("/RE2UE/Materials/") + M.Parent + TEXT(".") + M.Parent;
@@ -128,15 +127,15 @@ bool RE2UE::BuildThumbnailMaterials(const TArray<FREPreparedMaterial>& MaterialD
 				Error = NSLOCTEXT("RE2UE", "APluginParentMaterialIsMissing", "A plugin parent material is missing").ToString() + TEXT(" ") + Path;
 				return false;
 			}
-			RouteInstance = NewObject<UMaterialInstanceConstant>(GetTransientPackage(), NAME_None, RF_Transient);
-			ApplyMaterialRoute(RouteInstance, Parent, Route);
+			RouteInstance.Reset(NewObject<UMaterialInstanceConstant>(GetTransientPackage(), NAME_None, RF_Transient));
+			ApplyMaterialRoute(RouteInstance.Get(), Parent, Route);
 			// A newly created transient route needs its static switches compiled before the single-frame capture.
 			FMaterialUpdateContext Update;
-			Update.AddMaterialInstance(RouteInstance);
+			Update.AddMaterialInstance(RouteInstance.Get());
 			RouteInstance->ForceRecompileForRendering(EMaterialShaderPrecompileMode::Synchronous);
 		}
 		auto* Material = NewObject<UMaterialInstanceConstant>(GetTransientPackage(), NAME_None, RF_Transient);
-		ApplyMaterialInputs(Material, RouteInstance, M, [&](const FString& Path, bool bColor)
+		ApplyMaterialInputs(Material, RouteInstance.Get(), M, [&](const FString& Path, bool bColor)
 		{
 			return (bColor ? ColorTextures : LinearTextures).FindChecked(Path);
 		});

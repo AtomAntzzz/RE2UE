@@ -95,7 +95,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
     const FREPrepareReuse* Reuse,
     FREMaterialResolver* MaterialResolver,
     const FString& ExplicitMdf,
-    bool bSceneContext)
+    bool bSceneContext,
+    EREMeshReadMode Mode)
 {
 	FREPreparedAsset Out;
 	Out.Result.Key = Entry.Key;
@@ -505,8 +506,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Stamp.Modified = IFileManager::Get().GetTimeStamp(*StreamingMesh);
 		Out.Files.Add(MoveTemp(Stamp));
 		const bool bMply = Bytes.Num() >= 4 && FMemory::Memcmp(Bytes.GetData(), "MPLY", 4) == 0;
-		if (!(Entry.Type == TEXT("stmesh") ? ReadStmesh(Bytes, Out.Source, Out.Mesh, Error) :
-		      bMply ? ReadMply(Bytes, Out.Source, Out.Mesh, Error) : ReadMesh(Bytes, Out.Source, Out.Mesh, Error)))
+		if (!(Entry.Type == TEXT("stmesh") ? ReadStmesh(Bytes, Out.Source, Out.Mesh, Error, Mode) :
+		      bMply ? ReadMply(Bytes, Out.Source, Out.Mesh, Error, Mode) : ReadMesh(Bytes, Out.Source, Out.Mesh, Error, Mode)))
 		{
 			Block(TEXT("InvalidMesh"), Out.Source, Error);
 			return Out;
@@ -558,7 +559,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		{
 			return false;
 		}
-		if (!ReadTex(Bytes, Prepared.BaseSource, Selected, Error))
+		const int32 PreviewSize = Mode == EREMeshReadMode::StaticThumbnail ? 512 : 0;
+		if (!ReadTex(Bytes, Prepared.BaseSource, Selected, Error, PreviewSize))
 		{
 			Block(TEXT("InvalidTexture"), Prepared.BaseSource, Error);
 			return false;
@@ -575,11 +577,12 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		const bool bWasOptional = bOptionalDependency;
 		bOptionalDependency = true;
 		FRETexture High;
-		if (IFileManager::Get().FileExists(*Streaming))
+		const bool bNeedStreaming = !PreviewSize || FMath::Max(Selected.Width, Selected.Height) < PreviewSize;
+		if (bNeedStreaming && IFileManager::Get().FileExists(*Streaming))
 		{
 			if (Read(Streaming, Bytes))
 			{
-				if (!ReadTex(Bytes, Streaming, High, Error))
+				if (!ReadTex(Bytes, Streaming, High, Error, PreviewSize))
 				{
 					Block(TEXT("InvalidStreamingTexture"), Streaming, Error);
 				}
@@ -595,7 +598,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				}
 			}
 		}
-		else
+		else if (bNeedStreaming)
 		{
 			FREFileStamp Absent;
 			Absent.Path = Streaming;
@@ -653,6 +656,21 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				bOptionalDependency = false;
 				Block(TEXT("SourcePath"), MdfEntry.Path, Error);
 				return Out;
+			}
+			if (Mode == EREMeshReadMode::StaticThumbnail && ExplicitMdf.IsEmpty() && !IFileManager::Get().FileExists(*MdfSource))
+			{
+				// NSACloud's preview uses the default named variant when a model has several authored palettes.
+				const FString Stem = FPaths::GetBaseFilename(Entry.Path, false);
+				for (const TCHAR* Suffix : {TEXT("_mat.mdf2"), TEXT("_v00.mdf2"), TEXT("_a.mdf2")})
+				{
+					MdfEntry.Path = Stem + Suffix;
+					FString Candidate, CandidateError;
+					if (Library.SourcePath(MdfEntry, Binding.Root, Binding.Platform, Candidate, CandidateError) && IFileManager::Get().FileExists(*Candidate))
+					{
+						MdfSource = MoveTemp(Candidate);
+						break;
+					}
+				}
 			}
 		}
 		if (Read(MdfSource, Bytes))

@@ -214,7 +214,8 @@ bool FRELibraryCreatorMeshReadTest::RunTest(const FString&)
 		// Deliberately do not Tick: consuming ReadMesh through Tick starts the RHI renderer.
 		if (!TestTrue(TEXT("Thumbnail worker accepts source: ") + Result.Error, Result.bSucceeded)) return false;
 		TestTrue(TEXT("All material identities match the pinned reader"), Result.Mesh.Materials == Expected.Materials);
-		TestEqual(TEXT("All source LODs are retained"), Result.Mesh.LODs.Num(), Expected.LODs.Num());
+		TestEqual(TEXT("Static thumbnails read LOD0 only"), Result.Mesh.LODs.Num(), 1);
+		TestEqual(TEXT("Original LOD count retained"), Result.Mesh.SourceLODCount, Expected.SourceLODCount);
 		TestEqual(TEXT("Bones remain unchanged"), Result.Mesh.Bones.Num(), Expected.Bones.Num());
 		if (!TestTrue(TEXT("Actual geometry is present"), !Result.Mesh.LODs.IsEmpty() && !Result.Mesh.LODs[0].Vertices.IsEmpty())) return false;
 		for (int32 LOD = 0; LOD < FMath::Min(Result.Mesh.LODs.Num(), Expected.LODs.Num()); ++LOD)
@@ -225,6 +226,28 @@ bool FRELibraryCreatorMeshReadTest::RunTest(const FString&)
 		}
 		TestEqual(TEXT("Reader-only test performs no rendering"), Creator->GeneratedThumbnails, 0);
 		TestFalse(TEXT("Reader-only test writes no thumbnail"), IFileManager::Get().FileExists(*Creator->ThumbnailPath));
+	}
+	// The full importer needs valid skinning and UVs. A static thumbnail can still
+	// display the original LOD0 triangles from these two real PRAGMATA models.
+	for (const TCHAR* Path : {TEXT("character/ch/ch01/ch0150/40/ch0150_40.mesh.251121828"), TEXT("environment/sm/sm3x/sm33/sm33_029/sm33_029_00.mesh.251121828")})
+	{
+		const FString Source = Root / TEXT("natives/stm") / Path;
+		TArray<uint8> Bytes;
+		if (!TestTrue(TEXT("Read model with a known unusable attribute"), FFileHelper::LoadFileToArray(Bytes, *Source))) return false;
+		FString Error;
+		FREMesh Mesh;
+		const bool bMply = FMemory::Memcmp(Bytes.GetData(), "MPLY", 4) == 0;
+		const auto Reader = bMply ? RE2UE::ReadMply : RE2UE::ReadMesh;
+		TestFalse(TEXT("Full reader still rejects unusable source attributes"), Reader(Bytes, Source, Mesh, Error, EREMeshReadMode::Full));
+		TestTrue(TEXT("Expected source attribute error"), Error.Contains(bMply ? TEXT("non-finite UV") : TEXT("unweighted skeletal vertex")));
+		Error.Reset();
+		if (!TestTrue(TEXT("Preview reader accepts the same source"), Reader(Bytes, Source, Mesh, Error, EREMeshReadMode::StaticThumbnail))) return false;
+		if (!TestEqual(TEXT("One preview LOD"), Mesh.LODs.Num(), 1)) return false;
+		TestTrue(TEXT("Preview has geometry"), !Mesh.LODs[0].Vertices.IsEmpty() && !Mesh.LODs[0].SubMeshes.IsEmpty());
+		TestFalse(TEXT("All preview UVs are finite"), Mesh.LODs[0].Vertices.ContainsByPredicate([](const FREVertex& Vertex)
+		{
+			return Vertex.UV[0].ContainsNaN() || Vertex.UV[1].ContainsNaN() || Vertex.UV[2].ContainsNaN();
+		}));
 	}
 	return true;
 }

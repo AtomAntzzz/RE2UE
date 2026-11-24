@@ -7,6 +7,7 @@ class UMaterialInterface;
 
 namespace RE2UE
 {
+	void BuildThumbnailMesh(UStaticMesh* Asset, const FREMesh& Mesh, const TArray<UMaterialInterface*>& Materials);
 	bool BuildStatic(UStaticMesh* Asset,
 	    const FREMesh& Mesh,
 	    const TArray<UMaterialInterface*>& Materials,
