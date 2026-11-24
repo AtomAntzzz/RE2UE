@@ -27,7 +27,10 @@ FRELibraryThumbnailScene::FRELibraryThumbnailScene()
 	Camera = NewObject<USceneCaptureComponent2D>();
 	Camera->bCaptureEveryFrame = false;
 	Camera->bCaptureOnMovement = false;
-	Camera->ProjectionType = ECameraProjectionMode::Orthographic;
+	// NSACloud uses a 50 mm perspective lens on a 36 mm sensor.
+	Camera->ProjectionType = ECameraProjectionMode::Perspective;
+	Camera->FOVAngle = FMath::RadiansToDegrees(2.f * FMath::Atan(18.f / 50.f));
+	Camera->bOverride_CustomNearClippingPlane = true;
 	Camera->CaptureSource = SCS_SceneColorHDR; // alpha holds inverse opacity
 	Camera->ShowFlags.SetFog(false);
 	Camera->ShowFlags.SetAtmosphere(false);
@@ -44,12 +47,12 @@ bool FRELibraryThumbnailScene::Render(UStaticMesh* Mesh, TArray<FColor>& Pixels)
 {
 	Model->SetStaticMesh(Mesh);
 	const auto Bounds = Model->Bounds;
-	const FRotator Rotation(-35, -135, 0);
-	const FRotationMatrix Axes(Rotation);
-	const double HalfWidth = FVector::DotProduct(Bounds.BoxExtent, Axes.GetUnitAxis(EAxis::Y).GetAbs());
-	const double HalfHeight = FVector::DotProduct(Bounds.BoxExtent, Axes.GetUnitAxis(EAxis::Z).GetAbs());
-	Camera->OrthoWidth = 2.2 * FMath::Max(HalfWidth, HalfHeight);
-	Camera->SetWorldLocationAndRotation(Bounds.Origin - Rotation.Vector() * (2 * Bounds.SphereRadius + 10), Rotation);
+	// Convert Blender's camera helper (55, 0, 45) through the mesh import coordinate basis.
+	const FRotator Rotation(-35, -45, 0);
+	const double Distance = 1.7 * 2.0 * Bounds.BoxExtent.GetMax();
+	// Keep the reference's 1 cm near plane, shortened for centimetre-scale items.
+	Camera->CustomNearClippingPlane = FMath::Min(1.0, Distance * 0.1);
+	Camera->SetWorldLocationAndRotation(Bounds.Origin - Rotation.Vector() * Distance, Rotation);
 	GetWorld()->SendAllEndOfFrameUpdates();
 	// The editor defers material shaders. Submit them before taking this single frame.
 	UMaterialInterface::SubmitRemainingJobsForWorld(GetWorld(), EMaterialShaderPrecompileMode::Synchronous);
@@ -73,10 +76,14 @@ bool FRELibraryThumbnailScene::Render(UStaticMesh* Mesh, TArray<FColor>& Pixels)
 			if (Opacity > 0.f)
 			{
 				Color /= Opacity;
-				Color /= 1.f + Color.GetLuminance();
+				// Approximate the reference's medium-high contrast in luminance before highlight roll-off.
+				const float Luminance = FMath::Max(0.f, Color.GetLuminance());
+				const float Contrast = FMath::Pow(Luminance / 0.30f, 0.25f);
+				Color *= Contrast / (1.f + Luminance * Contrast);
 			}
 			Color.A = Opacity;
-			Pixels[Y * Size + X] = Color.ToFColorSRGB();
+			// With the corresponding viewing direction, UE's screen right is Blender's screen left.
+			Pixels[Y * Size + (Size - 1 - X)] = Color.ToFColorSRGB();
 		}
 	}
 	return true;
