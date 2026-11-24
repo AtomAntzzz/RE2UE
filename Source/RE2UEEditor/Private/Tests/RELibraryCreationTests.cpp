@@ -289,3 +289,83 @@ bool FRELibraryCreationUnknownVariantTest::RunTest(const FString&)
 	}
 	return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRELibraryPurposeFoldersTest, "RE2UE.Library.Creation.PurposeFolders", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRELibraryPurposeFoldersTest::RunTest(const FString&)
+{
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/PurposeFolders") / FGuid::NewGuid().ToString();
+	IFileManager::Get().MakeDirectory(*Root, true);
+	ON_SCOPE_EXIT { IFileManager::Get().DeleteDirectory(*Root, false, true); };
+	struct FCase { const TCHAR* Game; const TCHAR* Path; const TCHAR* Folder; };
+	for (const FCase& Example : {
+	         FCase{TEXT("MHWILDS"), TEXT("ART/Model/Item/it03/weapon.mesh"), TEXT("Weapons/Long Sword")},
+	         FCase{TEXT("MHWILDS"), TEXT("art/model/character/ch02/027/300/3/ch02_027_3003.mesh"), TEXT("Armors/Male/Helmet")},
+	         FCase{TEXT("MHWILDS"), TEXT("art/model/character/ch03/000/900/ch03_000_9000.fbxskel"), TEXT("Player/Skeleton/Female")},
+	         FCase{TEXT("PRAGMATA"), TEXT("character/ch/ch01/ch0100.mesh"), TEXT("Characters/Diana")},
+	         FCase{TEXT("PRAG"), TEXT("environment/sm/sm01.stmesh"), TEXT("Props")},
+	         FCase{TEXT("ONIMUSHA"), TEXT("motion/enemy/ch200/move.motlist"), TEXT("Animations/Enemies")}})
+	{
+		FRELibraryCreationRequest Request;
+		Request.Source = ERELibraryCreationSource::ListFile;
+		Request.Game = Example.Game;
+		Request.Name = Request.Game;
+		Request.SourcePath = Root / TEXT("files.list");
+		Request.FileTypeWhiteList.Reset();
+		FString Error;
+		const FString Line = FString(TEXT("natives/stm/")) + Example.Path + TEXT(".1");
+		if (!FFileHelper::SaveStringToFile(Line, *Request.SourcePath)) return false;
+		FRELibraryCreationPreview Preview;
+		if (!TestTrue(TEXT("Preview categorized source list"), RE2UE::PreviewLibraryCreation(Request, Preview, Error))) return false;
+		TestEqual(Example.Path, Preview.Library.Entries[0]->Category, FString(Example.Folder));
+		const FString Output = Root / (FGuid::NewGuid().ToString() + TEXT(".reassetlib"));
+		if (!TestTrue(TEXT("Package categorized library"), RE2UE::CreateLibraryPackage(Request, Preview, Output, Error))) return false;
+		TArray<uint8> Bytes;
+		if (!TestTrue(TEXT("Read physical catalog"), RE2UE::ReadArchiveFile(Output, Request.Game / (TEXT("REAssetCatalog_") + Request.Game + TEXT(".tsv")), Bytes, Error))) return false;
+		FString Catalog;
+		FFileHelper::BufferToString(Catalog, Bytes.GetData(), Bytes.Num());
+		TestTrue(TEXT("Folder is written in exported TSV"), Catalog.Contains(FString(TEXT("\t")) + Example.Folder + TEXT("\t")));
+	}
+	FREAssetLibrary Library;
+	Library.Id = Library.Game = TEXT("PRAGMATA");
+	const FString Catalog = TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\n")
+	    TEXT("character/ch/ch00/hero.mesh\tHero\t\t\t\t\n")
+	    TEXT("environment/sm/custom.mesh\tCustom\tFavorites/Drawings\t\t\t\n")
+	    TEXT("character/ch/ch01/albedo.tex\tMap\tTEX Files\t\t\t\n")
+	    TEXT("unknown/file.user\tUnknown\tUserData Files\t\t\t\n");
+	FString Error;
+	if (!TestTrue(TEXT("Read existing six-column catalog"), Library.ParseCatalog(Catalog, Error))) return false;
+	TestTrue(TEXT("Preserve explicit folder"), Library.Directories.Contains(TEXT("Favorites/Drawings")));
+	TestEqual(TEXT("Unknown path keeps type folder"), Library.Entries.Last()->Category, FString(TEXT("UserData Files")));
+	FRELibraryQuery Query;
+	Query.CatalogPath = TEXT("Characters");
+	TestEqual(TEXT("Recursive parent includes both characters"), Library.Query(Query).Num(), 2);
+	Query.CatalogPath = TEXT("Characters/Diana");
+	TestEqual(TEXT("Specific character includes matching map"), Library.Query(Query).Num(), 1);
+
+	// Optional full catalogs exercise the installed-package and existing-cache paths.
+	FString Installed = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_PURPOSE_LIBRARIES"));
+	FPaths::NormalizeDirectoryName(Installed);
+	if (!Installed.IsEmpty())
+	{
+		struct FInstalledCase { const TCHAR* Id; const TCHAR* Folder; };
+		for (const FInstalledCase& Sample : {FInstalledCase{TEXT("MHWILDS_Local"), TEXT("Weapons/Great Sword")},
+		         FInstalledCase{TEXT("ONIMUSHA"), TEXT("Stage/Set Models")}, FInstalledCase{TEXT("PRAGMATA"), TEXT("Characters/Hugh")}})
+		{
+			FREAssetLibrary Packed;
+			const FString Package = Installed / (FString(Sample.Id) + TEXT(".reassetlib"));
+			if (!TestTrue(FString(TEXT("Read installed library ")) + Sample.Id, Packed.Load(Package, Sample.Id, Error))) return false;
+			FRELibraryQuery Purpose;
+			Purpose.CatalogPath = Sample.Folder;
+			const int32 Matching = Packed.Query(Purpose).Num();
+			TestTrue(TEXT("Installed library contains assets under purpose"), Matching > 0);
+			AddInfo(FString::Printf(TEXT("%s: %d entries, %d visible, %d folders; %s contains %d visible records"),
+			    Sample.Id, Packed.Entries.Num(), Packed.BrowseEntries.Num(), Packed.Directories.Num(), Sample.Folder, Matching));
+			FREAssetLibrary Cached;
+			Cached.Id = Sample.Id;
+			Cached.PackagePath = Package;
+			if (!TestTrue(TEXT("Read pre-existing local index"), Cached.ReadCache(Package + TEXT(".index")))) return false;
+			TestEqual(TEXT("Cached and packed folder results agree"), Cached.Query(Purpose).Num(), Matching);
+		}
+	}
+	return true;
+}

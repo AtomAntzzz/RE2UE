@@ -1,4 +1,5 @@
 #include "REAssetLibrary.h"
+#include "RELibraryCategories.h"
 #include "RELibraryIO.h"
 #include "FileUtilities/ZipArchiveReader.h"
 #include "HAL/PlatformFileManager.h"
@@ -472,16 +473,6 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 			if (!Version.IsEmpty())
 				TextureLanguages.FindOrAdd(Entry->Path.ToLower() + TEXT(".") + Version).AddUnique(Entry->Language);
 		}
-		if (FileTypeWhiteList.IsEmpty() || FileTypeWhiteList.Contains(Entry->Type))
-		{
-			BrowseEntries.Add(Entry);
-			FString Parent = Entry->Category;
-			while (!Parent.IsEmpty() && !Directories.Contains(Parent))
-			{
-				Directories.Add(Parent);
-				Parent = FPaths::GetPath(Parent);
-			}
-		}
 		ByKey.Add(Entry->Key, Entry);
 		EntriesBySource.FindOrAdd(Identity).Add(Entry);
 		Entries.Add(MoveTemp(Entry));
@@ -495,6 +486,19 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 	ByKey.Reset();
 	for (const auto& Entry : Entries)
 	{
+		// Validate duplicate source rows before applying generated folder names.
+		FString Inferred = RE2UE::InferLibraryCategory(Game, Entry->Path, Entry->Type, Entry->Category);
+		if (!Inferred.IsEmpty()) Entry->Category = MoveTemp(Inferred);
+		if (FileTypeWhiteList.IsEmpty() || FileTypeWhiteList.Contains(Entry->Type))
+		{
+			BrowseEntries.Add(Entry);
+			FString Parent = Entry->Category;
+			while (!Parent.IsEmpty() && !Directories.Contains(Parent))
+			{
+				Directories.Add(Parent);
+				Parent = FPaths::GetPath(Parent);
+			}
+		}
 		const FString Identity = SourceIdentity(*Entry);
 		Entry->Key = Id + TEXT("|") + Game + TEXT("|") + Identity;
 		const FString* Declared = Versions.Find(Entry->Type.ToUpper() + TEXT("_VERSION"));

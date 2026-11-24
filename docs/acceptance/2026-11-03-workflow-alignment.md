@@ -44,3 +44,23 @@ RE2UE 的创建库和“渲染 / 导入缩略图”窗口共用一个临时 UE �
 UE 5.8 / Win64 / D3D12 实测 `RE2UE.UI.LibraryCreator` 下 3 项测试均通过。DD2 MESH 260421070、MDF 51、TEX 251211553 样本生成了 3 张图，包括道具 `sm82_025_00` 的带材质与缺材质对照，以及武器 `wp02_000`。三张 JP2 均有透明背景；道具两张图在共同的不透明区域中有 5,764 个像素的红色通道相差超过 16。坏模型单独报告，打包后维护入口跳过已有图。PRAGMATA 的回归覆盖模型读取；本轮没有做其他游戏的画面或全库性能验收。游戏导入格式的支持范围沿用已有交付标准。
 
 ![DD2 道具和武器的实际 JP2 对照](evidence/2026-11-24-library-thumbnails.png)
+
+## 2026-11-25 按用途组织资源库
+
+NSACloud 的 Blender 插件读取 TSV 的 Category 列，按斜线拆出目录层级。发行库的用途分类来自另一个仓库的逐游戏脚本。《荒野》先选择最具体的路径匹配，再按资源名细分防具部位，最后应用逐文件修订。PRAG 的发布脚本按路径识别 Hugh、Diana、其他角色、道具和场景。上游 PRAG 库针对 Sketchbook 试玩版，RE2UE 也将相同规则用于 PRAGMATA 正式版中匹配的路径。参考 [Wilds 脚本](https://github.com/NSACloud/RE-Asset-Library-Collection/blob/545c768e5123e72790c23c7e1567cbeec42c26f0/ExtraUtils/Scripts/MHWilds/generateCatalogOverrides_MHWILDS.py) 和 [PRAG 脚本](https://github.com/NSACloud/RE-Asset-Library-Collection/blob/545c768e5123e72790c23c7e1567cbeec42c26f0/ExtraUtils/Scripts/PRAG/generateCatalogOverrides_PRAG.py)。
+
+RE2UE 读取目录时，对空分类和对应文件类型的默认分类应用用途规则。手工分类优先；没有匹配的记录保留原值。Wilds 另外收录了上游发布库与自动规则不同的 238 个明确路径。上游本次核对的版本没有《鬼武者：剑之道》脚本，该游戏采用本机源目录中明确区分的角色、物品、场景、动画、特效和其他用途。分类只改变资源浏览器的虚拟目录，来源路径、版本、标签和资产标识保持原值。
+
+现有库在重新加载时生效，已有索引缓存同样重建分类树。新建库将用途目录写入同一 TSV 分类列，供其他读取该格式的工具使用。无需修改原游戏目录或重新提取。本次调整属于浏览器分类，游戏导入格式标准沿用原范围。
+
+对本机库目录记录的统计如下。分母为该库文件类型白名单可见的记录；其余保留文件类型目录或库根。
+
+| 已安装库 | 具有用途分类的可见记录 | 示例目录 |
+| --- | ---: | --- |
+| MHWILDS_Local | 24,561 / 40,885 | Weapons/Great Sword、Armors/Male/Helmet |
+| PRAGMATA | 28,522 / 45,356 | Characters/Hugh、Characters/Diana、Props |
+| ONIMUSHA | 37,811 / 49,708 | Characters、Stage/Set Models、Animations/Enemies |
+
+Wilds 以资源路径、平台和语言与上游发布包交叉核对。本地目录中与上游非默认分类重叠的 83,183 条记录全部得到相同的分类。该数量包含白名单外的记录。鬼武者的目录依据来自本地文件布局，PRAGMATA 的目录依据来自上游脚本，两者没有做正式版上游包逐项对照。
+
+UE 5.8 Win64 构建通过。建库、工作区和重复行回归共 10 项通过。用途分类用例分别从本机的 3 个原包和旧索引查询同一文件夹，结果一致；《荒野》大剑目录 46 条，鬼武者场景模型目录 11,549 条，PRAGMATA 的 Hugh 目录 267 条。新包测试另外直接读取压缩包内 TSV，核对用途路径确实写入。此次验证覆盖目录和查询数据，没有逐个打开 Slate 界面做目测。
