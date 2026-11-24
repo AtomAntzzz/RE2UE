@@ -1,4 +1,8 @@
 #include "RELibraryThumbnailScene.h"
+#include "RE2UELog.h"
+#include "Import/REMaterialRoute.h"
+#include "Materials/MaterialInstanceConstant.h"
+#include "Misc/ScopeExit.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -43,16 +47,62 @@ FRELibraryThumbnailScene::FRELibraryThumbnailScene()
 	AddComponent(Camera, FTransform::Identity);
 }
 
-bool FRELibraryThumbnailScene::Render(UStaticMesh* Mesh, TArray<FColor>& Pixels)
+bool FRELibraryThumbnailScene::Render(UStaticMesh* Mesh, const FString& Source, TArray<FColor>& Pixels)
 {
 	Model->SetStaticMesh(Mesh);
+	ON_SCOPE_EXIT { Model->SetStaticMesh(nullptr); };
 	const auto Bounds = Model->Bounds;
 	// Convert Blender's camera helper (55, 0, 45) through the mesh import coordinate basis.
 	const FRotator Rotation(-35, -45, 0);
 	const double Distance = 1.7 * 2.0 * Bounds.BoxExtent.GetMax();
 	// Keep the reference's 1 cm near plane, shortened for centimetre-scale items.
 	Camera->CustomNearClippingPlane = FMath::Min(1.0, Distance * 0.1);
-	Camera->SetWorldLocationAndRotation(Bounds.Origin - Rotation.Vector() * Distance, Rotation);
+	auto Aim = [&](const FRotator& View)
+	{
+		Camera->SetWorldLocationAndRotation(Bounds.Origin - View.Vector() * Distance, View);
+	};
+	auto IsVisible = [&Pixels] { return Pixels.ContainsByPredicate([](FColor Pixel) { return Pixel.A != 0; }); };
+	Aim(Rotation);
+	if (!CapturePixels(Pixels)) return false;
+	if (IsVisible()) return true;
+
+	// A single-sided surface can be entirely back-facing in the reference view.
+	Aim(FRotator(-Rotation.Pitch, Rotation.Yaw + 180, 0));
+	if (!CapturePixels(Pixels)) return false;
+	if (IsVisible())
+	{
+		UE_LOG(LogRE2UE, Display, TEXT("Thumbnail used opposite view after transparent capture: %s"), *Source);
+		return true;
+	}
+
+	// Decals and additive effects can remain invisible on an isolated mesh from either side.
+	if (!NeutralMaterial.IsValid())
+	{
+		auto* Parent = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+		if (!Parent) return false;
+		NeutralMaterial.Reset(NewObject<UMaterialInstanceConstant>(GetTransientPackage(), NAME_None, RF_Transient));
+		RE2UE::FREMaterialRoute Route;
+		Route.bTwoSided = true;
+		RE2UE::ApplyMaterialRoute(NeutralMaterial.Get(), Parent, Route);
+	}
+	ON_SCOPE_EXIT { Model->EmptyOverrideMaterials(); };
+	for (int32 Slot = 0; Slot < Mesh->GetStaticMaterials().Num(); ++Slot)
+	{
+		Model->SetMaterial(Slot, NeutralMaterial.Get());
+	}
+	Aim(Rotation);
+	if (!CapturePixels(Pixels)) return false;
+	if (!IsVisible())
+	{
+		UE_LOG(LogRE2UE, Warning, TEXT("Thumbnail geometry remained transparent with opaque two-sided material: %s"), *Source);
+		return false;
+	}
+	UE_LOG(LogRE2UE, Display, TEXT("Thumbnail used opaque two-sided material after both original-material views were transparent: %s"), *Source);
+	return true;
+}
+
+bool FRELibraryThumbnailScene::CapturePixels(TArray<FColor>& Pixels)
+{
 	GetWorld()->SendAllEndOfFrameUpdates();
 	// The editor defers material shaders. Submit them before taking this single frame.
 	UMaterialInterface::SubmitRemainingJobsForWorld(GetWorld(), EMaterialShaderPrecompileMode::Synchronous);
@@ -60,7 +110,6 @@ bool FRELibraryThumbnailScene::Render(UStaticMesh* Mesh, TArray<FColor>& Pixels)
 	Camera->CaptureScene();
 	TArray<FFloat16Color> Samples;
 	const bool bRead = Camera->TextureTarget->GameThread_GetRenderTargetResource()->ReadFloat16Pixels(Samples, FReadSurfaceDataFlags(RCM_MinMax));
-	Model->SetStaticMesh(nullptr);
 	if (!bRead) return false;
 
 	// Average premultiplied HDR samples before converting to straight alpha for JP2.

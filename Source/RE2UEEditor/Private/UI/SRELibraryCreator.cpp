@@ -978,7 +978,7 @@ void SRELibraryCreator::RenderThumbnail(FResult&& Model)
 		ThumbnailScene = MakeShared<FRELibraryThumbnailScene>();
 	}
 	TArray<FColor> Pixels;
-	if (!ThumbnailScene->Render(Asset.Get(), Pixels))
+	if (!ThumbnailScene->Render(Asset.Get(), MeshSource, Pixels))
 	{
 		RecordThumbnailError(NSLOCTEXT("RE2UE", "CreatorEmptyRender", "The editor did not return a rendered thumbnail").ToString());
 		++ThumbnailIndex;
