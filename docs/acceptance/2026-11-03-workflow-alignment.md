@@ -77,4 +77,14 @@ UE 5.8 Win64 构建通过。建库、工作区和重复行回归共 10 项通过
 RE2UE.RenderThumbnailList "<库文件>" "<解包目录>" stm "<缩略图目录>" "<模型清单>"
 ```
 
+命令按编辑器帧推进，完成后日志输出生成、已有和失败数量。交互会话继续运行。无人值守时可单独启动一个有渲染设备的编辑器进程，清单完成后自动退出。下面的示例使用无空格的路径。
+
+```powershell
+UnrealEditor-Cmd.exe D:/Project/Game.uproject /Engine/Maps/Entry -unattended -RenderOffscreen -d3d12 -RE2UEExitAfterThumbnailList '-ExecCmds=RE2UE.RenderThumbnailList D:/Libraries/Game.reassetlib D:/Sources/Game stm D:/Previews D:/Lists/keys.txt'
+```
+
+每个进程同时处理一份清单。请单独提交渲染命令，附加的 `QUIT` 会在任务完成前关闭编辑器。同时传入 `-unattended` 和 `-RE2UEExitAfterThumbnailList` 时，整份清单成功返回 0，参数错误或任一模型失败返回 1。个别模型失败时，进程仍会处理其余模型、释放批任务并写出日志。
+
 已在 UE 5.8 / Win64 / D3D12 运行 `RE2UE.UI.LibraryCreator` 三项回归。全链路用例生成并解码 JP2，读取用例包含真实 MESH、MPLY 和 STMESH。两个 PRAGMATA 反例在完整读取时仍拒绝坏输入，静态读取记录了 48 个无骨权顶点和 11,761 对无效纹理坐标。实际缺图、源依赖补提与正式库覆盖另行统计。
+
+逐帧批处理实测中，《鬼武者》一个 384 项清单生成 384 张，0 项失败，进程返回 0，记录的进程专用内存峰值为 8.61 GiB。另一份清单先给出一个不存在的模型 Key，再给出《荒野》的骨头；该进程记录一项失败，继续生成骨头，随后返回 1。批量运行时会在不同编辑器帧记录进度，打开窗口手工维护仍可使用原入口。

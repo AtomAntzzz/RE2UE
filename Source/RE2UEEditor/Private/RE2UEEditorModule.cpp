@@ -2,9 +2,11 @@
 #include "Modules/ModuleManager.h"
 #include "HAL/PlatformProcess.h"
 #include "Misc/Paths.h"
+#include "Misc/CoreDelegates.h"
 #include "Integration/REContentBrowserDrop.h"
 #include "Integration/REAutomation.h"
 #include "UI/SREAssetBrowser.h"
+#include "UI/SRELibraryCreator.h"
 #include "Framework/Docking/TabManager.h"
 #include "Widgets/Docking/SDockTab.h"
 #include "ToolMenus.h"
@@ -17,6 +19,7 @@ class FRE2UEEditorModule : public IModuleInterface
 	void* FreeImageHandle = nullptr;
 	FREContentBrowserDrop Drop;
 	FREAutomation Automation;
+	FDelegateHandle ThumbnailPreExit;
 	IConsoleObject* OpenCommand = nullptr;
 	TWeakPtr<SDockTab> BrowserTab;
 	TWeakPtr<SREAssetBrowser> Browser;
@@ -44,6 +47,7 @@ public:
 		    *(FPaths::EngineDir() / TEXT("Binaries/ThirdParty/FreeImage/Win64/FreeImage.dll")));
 		checkf(FreeImageHandle, TEXT("RE2UE requires the engine FreeImage library"));
 
+		ThumbnailPreExit = FCoreDelegates::OnEnginePreExit.AddStatic(&SRELibraryCreator::StopThumbnailList);
 		Drop.Register();
 		Automation.Register();
 		FGlobalTabmanager::Get()
@@ -69,6 +73,8 @@ public:
 
 	virtual void ShutdownModule() override
 	{
+		FCoreDelegates::OnEnginePreExit.Remove(ThumbnailPreExit);
+		SRELibraryCreator::StopThumbnailList();
 		Drop.Unregister();
 		Automation.Unregister();
 		UToolMenus::UnRegisterStartupCallback(this);

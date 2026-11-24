@@ -27,10 +27,13 @@ public:
 
 	void Construct(const FArguments& Args);
 	static void RenderThumbnailList(const TArray<FString>& Args);
+	static void StopThumbnailList();
 	virtual void Tick(const FGeometry& Geometry, double Time, float DeltaTime) override;
 	virtual ~SRELibraryCreator() override;
 
 private:
+	struct FThumbnailList;
+	static TUniquePtr<FThumbnailList> ActiveThumbnailList;
 	friend class FRELibraryCreatorStateTest;
 	friend class FRELibraryCreatorRenderTest;
 	friend class FRELibraryCreatorMeshReadTest;

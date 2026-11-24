@@ -1,6 +1,7 @@
 #include "SRELibraryCreator.h"
 #include "RE2UELog.h"
 #include "Async/Async.h"
+#include "Containers/Ticker.h"
 #include "DesktopPlatformModule.h"
 #include "Engine/StaticMesh.h"
 #include "Framework/Application/SlateApplication.h"
@@ -20,9 +21,13 @@
 #include "Materials/MaterialInstanceConstant.h"
 #include "HAL/IConsoleManager.h"
 #include "Misc/App.h"
+#include "Misc/CommandLine.h"
+#include "Misc/OutputDeviceRedirector.h"
+#include "Misc/Parse.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Misc/ScopeExit.h"
+#include "RenderingThread.h"
 #include "SPrimaryButton.h"
 #include "Styling/AppStyle.h"
 #include "UObject/StrongObjectPtr.h"
@@ -1178,11 +1183,96 @@ static FAutoConsoleCommand GRenderThumbnailList(
     TEXT("Render model thumbnails using the library creator: <library> <source root> <platform> <output directory> <asset key list>"),
     FConsoleCommandWithArgsDelegate::CreateStatic(&SRELibraryCreator::RenderThumbnailList));
 
+namespace
+{
+	void ExitAfterThumbnailList(bool bRequested, int32 Failures)
+	{
+		if (bRequested)
+		{
+			GLog->Flush();
+			// Win64's graceful editor loop returns its initialization result. Automation
+			// uses a forced exit on failure to preserve the process status.
+			FPlatformMisc::RequestExitWithStatus(Failures != 0, Failures ? 1 : 0, TEXT("RE2UE.RenderThumbnailList"));
+		}
+	}
+}
+
+struct SRELibraryCreator::FThumbnailList : FTSTickerObjectBase
+{
+	FThumbnailList(TSharedRef<SRELibraryCreator> InCreator, TArray<FString>&& InKeys, bool bExit)
+	    : Creator(InCreator), Keys(MoveTemp(InKeys)), bExitAfter(bExit)
+	{
+	}
+
+	TSharedPtr<SRELibraryCreator> Creator;
+	TArray<FString> Keys;
+	int32 NextIndex = 0, Failed = 0;
+	bool bExitAfter;
+
+	virtual bool Tick(float DeltaTime) override
+	{
+		if (Creator->IsBusy())
+		{
+			Creator->Tick(FGeometry(), FApp::GetCurrentTime(), DeltaTime);
+		}
+		else if (NextIndex < Keys.Num())
+		{
+			const FString& Key = Keys[NextIndex++];
+			const auto* Entry = Creator->MaintenanceLibrary->ByKey.Find(Key);
+			if (!Entry || ((*Entry)->Type != TEXT("mesh") && (*Entry)->Type != TEXT("stmesh")))
+			{
+				UE_LOG(LogRE2UE, Error, TEXT("Thumbnail key is not a model in this library: %s"), *Key);
+				++Failed;
+			}
+			else
+			{
+				UE_LOG(LogRE2UE, Display, TEXT("Thumbnail %d/%d: %s"), NextIndex, Keys.Num(), *Key);
+				Creator->ThumbnailEntries = {*Entry};
+				Creator->ThumbnailIndex = 0;
+				Creator->StartNextThumbnail();
+			}
+		}
+		if (Creator->IsBusy()) return true;
+
+		for (const auto& Failure : Creator->ThumbnailErrors)
+		{
+			UE_LOG(LogRE2UE, Error, TEXT("Thumbnail failed [%s] %s"), *Keys[NextIndex - 1], **Failure);
+			++Failed;
+		}
+		Creator->ThumbnailErrors.Reset();
+		if (NextIndex < Keys.Num()) return true;
+
+		const int32 Generated = Creator->GeneratedThumbnails, Existing = Creator->ExistingThumbnails;
+		Creator.Reset();
+		Keys.Empty();
+		if (bExitAfter && Failed) FlushRenderingCommands();
+		UE_LOG(LogRE2UE, Display, TEXT("Thumbnail list finished: %d generated, %d existing, %d failed"), Generated, Existing, Failed);
+		ExitAfterThumbnailList(bExitAfter, Failed);
+		return false;
+	}
+};
+
+TUniquePtr<SRELibraryCreator::FThumbnailList> SRELibraryCreator::ActiveThumbnailList;
+
+void SRELibraryCreator::StopThumbnailList()
+{
+	// Destroy the hidden creator while its renderer and encoder are still loaded.
+	// Its destructor cancels and joins the single outstanding worker.
+	ActiveThumbnailList.Reset();
+}
+
 void SRELibraryCreator::RenderThumbnailList(const TArray<FString>& Args)
 {
+	if (ActiveThumbnailList && ActiveThumbnailList->Creator)
+	{
+		UE_LOG(LogRE2UE, Error, TEXT("A thumbnail list is already running"));
+		return;
+	}
+	const bool bExitAfter = FParse::Param(FCommandLine::Get(), TEXT("unattended")) && FParse::Param(FCommandLine::Get(), TEXT("RE2UEExitAfterThumbnailList"));
 	if (Args.Num() != 5)
 	{
 		UE_LOG(LogRE2UE, Error, TEXT("RE2UE.RenderThumbnailList expects: <library> <source root> <platform> <output directory> <asset key list>"));
+		ExitAfterThumbnailList(bExitAfter, 1);
 		return;
 	}
 	FString Error;
@@ -1190,50 +1280,24 @@ void SRELibraryCreator::RenderThumbnailList(const TArray<FString>& Args)
 	if (!Library->Load(Args[0], FPaths::GetBaseFilename(Args[0]), Error) || !FRELibraryWorkspace::ApplySavedCatalog(*Library, Error))
 	{
 		UE_LOG(LogRE2UE, Error, TEXT("Thumbnail library: %s"), *Error);
+		ExitAfterThumbnailList(bExitAfter, 1);
 		return;
 	}
 	TArray<FString> Keys;
 	if (!FFileHelper::LoadFileToStringArray(Keys, *Args[4]) || !IFileManager::Get().MakeDirectory(*Args[3], true))
 	{
 		UE_LOG(LogRE2UE, Error, TEXT("Cannot read thumbnail list %s or create %s"), *Args[4], *Args[3]);
+		ExitAfterThumbnailList(bExitAfter, 1);
 		return;
 	}
-	auto Creator = SNew(SRELibraryCreator).MaintenanceLibrary(Library).MeshSourceRoot(Args[1]).NativePlatform(Args[2]).ThumbnailDirectory(Args[3]);
+	TSharedPtr<SRELibraryCreator> Creator = SNew(SRELibraryCreator).MaintenanceLibrary(Library).MeshSourceRoot(Args[1]).NativePlatform(Args[2]).ThumbnailDirectory(Args[3]);
 	if (!Creator->CanGenerateThumbnails() || Creator->NativePlatform != Args[2])
 	{
+		Creator.Reset();
 		UE_LOG(LogRE2UE, Error, TEXT("Thumbnail rendering needs a rendering device and a bound natives/%s directory"), *Args[2]);
+		ExitAfterThumbnailList(bExitAfter, 1);
 		return;
 	}
 	Creator->Work = MakeShared<FRELibraryWork>();
-	int32 Failed = 0;
-	for (int32 Index = 0; Index < Keys.Num(); ++Index)
-	{
-		const auto* Entry = Library->ByKey.Find(Keys[Index]);
-		if (!Entry || ((*Entry)->Type != TEXT("mesh") && (*Entry)->Type != TEXT("stmesh")))
-		{
-			UE_LOG(LogRE2UE, Error, TEXT("Thumbnail key is not a model in this library: %s"), *Keys[Index]);
-			++Failed;
-			continue;
-		}
-		UE_LOG(LogRE2UE, Display, TEXT("Thumbnail %d/%d: %s"), Index + 1, Keys.Num(), *Keys[Index]);
-		Creator->ThumbnailEntries = {*Entry};
-		Creator->ThumbnailIndex = 0;
-		Creator->StartNextThumbnail();
-		while (Creator->IsBusy())
-		{
-			Creator->Future.Wait();
-			Creator->Tick(FGeometry(), 0, 0);
-		}
-		for (const auto& Failure : Creator->ThumbnailErrors)
-		{
-			UE_LOG(LogRE2UE, Error, TEXT("Thumbnail failed [%s] %s"), *Keys[Index], **Failure);
-			++Failed;
-		}
-		Creator->ThumbnailErrors.Reset();
-		if ((Index + 1) % 8 == 0)
-		{
-			CollectGarbage(RF_NoFlags);
-		}
-	}
-	UE_LOG(LogRE2UE, Display, TEXT("Thumbnail list finished: %d generated, %d existing, %d failed"), Creator->GeneratedThumbnails, Creator->ExistingThumbnails, Failed);
+	ActiveThumbnailList = MakeUnique<FThumbnailList>(Creator.ToSharedRef(), MoveTemp(Keys), bExitAfter);
 }
