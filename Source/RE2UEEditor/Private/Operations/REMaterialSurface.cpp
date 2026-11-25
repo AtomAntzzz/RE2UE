@@ -1,6 +1,11 @@
 #include "REMaterialSurface.h"
 #include "Misc/Paths.h"
 
+bool RE2UE::IsWildsItemSurface(const FREMaterial& Material)
+{
+	return Material.Master.Equals(TEXT("MaterialShader/Variation/Base_ATOS_FX_SecEmit_VEmit_Detail_ColLayer_VFXwe.mmtr"), ESearchCase::IgnoreCase);
+}
+
 void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 {
 	const FREMaterial& D = M.Data;
@@ -170,6 +175,11 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	{
 		M.Scalars.Add(TEXT("UseSourceOctNormal"), 1);
 	}
+	const bool bWildsItem = IsWildsItemSurface(D);
+	if (bWildsItem && M.NormalSlot == TEXT("NormalRoughnessOcclusionMap"))
+	{
+		M.Scalars.Add(TEXT("UseSourceOctNormal"), 1);
+	}
 	if (Master == TEXT("Base_simple") && M.NormalSlot == TEXT("NormalRoughnessOcclusionMap"))
 	{
 		// MHW PS_GBuffer: NRRO G/A signed-square octahedral normal; B AO
@@ -281,7 +291,13 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 			break;
 		}
 	}
-	const float Emissive = Scalar(TEXT("Emissive_Enable"), 1) * Scalar(TEXT("Emissive_Overall_Rate"), 1) * Scalar(TEXT("Emissive_Intensity"), Scalar(TEXT("EmissiveIntensity"), Scalar(TEXT("Emission_Rate"), 0)));
+	float Emissive = Scalar(TEXT("Emissive_Enable"), 1) * Scalar(TEXT("Emissive_Overall_Rate"), 1) * Scalar(TEXT("Emissive_Intensity"), Scalar(TEXT("EmissiveIntensity"), Scalar(TEXT("Emission_Rate"), 0)));
+	if (bWildsItem && !M.EmissiveSlot.IsEmpty())
+	{
+		// PS_GBuffer multiplies EMI RGB by the source tint, intensity and exp2(power).
+		M.Vectors.Add(TEXT("EmissiveColor"), Vector(TEXT("Emissive_Color"), FLinearColor::White));
+		Emissive *= FMath::Exp2(Scalar(TEXT("Emissive_Power"), 0));
+	}
 	M.Scalars.Add(TEXT("EmissiveStrength"), M.Vectors.Contains(TEXT("EmissiveColor")) || !M.EmissiveSlot.IsEmpty() ? Emissive : 0);
 	M.Scalars.Add(TEXT("UseEmissiveMap"), !M.EmissiveSlot.IsEmpty() && Emissive > 0 ? 1.f : 0.f);
 	if ((Master == TEXT("VFX_Default_Simple") || Master == TEXT("M_LP_Emissive") || Master == TEXT("M_LP_Unlit")) && M.EmissiveSlot == TEXT("EmissiveMap"))

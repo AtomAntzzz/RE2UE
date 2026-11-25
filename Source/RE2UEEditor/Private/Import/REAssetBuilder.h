@@ -18,7 +18,7 @@ struct FREImportChanges
 
 namespace RE2UE
 {
-	bool BuildThumbnailMaterials(const TArray<FREPreparedMaterial>& MaterialData, const TArray<FREPreparedTexture>& TextureData,
+	bool BuildThumbnailMaterials(TArray<FREPreparedMaterial>& MaterialData, const TArray<FREPreparedTexture>& TextureData,
 	    TMap<FString, TStrongObjectPtr<UMaterialInstanceConstant>>& Routes, TArray<UMaterialInterface*>& Materials, FString& Error);
 	UClass* TextureClass(ERETextureShape Shape);
 	UObject* ExistingAsset(const FString& Package);

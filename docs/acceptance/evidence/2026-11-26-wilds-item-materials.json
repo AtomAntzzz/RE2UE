@@ -1,0 +1,325 @@
+{
+  "game": "MHWILDS",
+  "mdfVersion": 45,
+  "meshVersion": 241111606,
+  "texVersion": 241106027,
+  "sourceNormalCases": 1009,
+  "sourceNormalMaxAbsoluteError": 2.220446049250313e-16,
+  "imported": [
+    {
+      "tag": "it0000_0000_0",
+      "path": "/Game/WildsItemCheck/it0000_0000_0/SK_it0000_0000_0",
+      "issues": [
+        "ApproximateMaterial"
+      ]
+    },
+    {
+      "tag": "it0100_0025_0",
+      "path": "/Game/WildsItemCheck/it0100_0025_0/SK_it0100_0025_0",
+      "issues": [
+        "ApproximateMaterial"
+      ]
+    },
+    {
+      "tag": "it0100_0025_1",
+      "path": "/Game/WildsItemCheck/it0100_0025_1/SK_it0100_0025_1",
+      "issues": [
+        "ApproximateMaterial"
+      ]
+    },
+    {
+      "tag": "it4800_0037_0",
+      "path": "/Game/WildsItemCheck/it4800_0037_0/SK_it4800_0037_0",
+      "issues": [
+        "ApproximateMaterial"
+      ]
+    }
+  ],
+  "reloaded": [
+    {
+      "mesh": "it0000_0000_0",
+      "name": "MI_lambert3",
+      "parent": "/Game/WildsItemCheck/it0000_0000_0/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad.MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad",
+      "root": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gain": 1.0,
+      "emi": "/Game/WildsItemCheck/it0000_0000_0/T_nullblack_alpha_msk4.T_nullblack_alpha_msk4"
+    },
+    {
+      "mesh": "it0100_0025_0",
+      "name": "MI_lambert2",
+      "parent": "/Game/WildsItemCheck/it0100_0025_0/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad.MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad",
+      "root": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gain": 4.0,
+      "emi": "/Game/WildsItemCheck/it0100_0025_0/T_it0100_0025_0_emi.T_it0100_0025_0_emi"
+    },
+    {
+      "mesh": "it0100_0025_0",
+      "name": "MI_lambert",
+      "parent": "/Game/WildsItemCheck/it0100_0025_0/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad.MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad",
+      "root": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+      "tint": [
+        0.6313725709915161,
+        0.6470588445663452,
+        0.8588235378265381
+      ],
+      "gain": 6.0,
+      "emi": "/Game/WildsItemCheck/it0100_0025_0/T_it0100_0025_0_emi.T_it0100_0025_0_emi"
+    },
+    {
+      "mesh": "it0100_0025_1",
+      "name": "MI_lambert3",
+      "parent": "/Game/WildsItemCheck/it0100_0025_1/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad.MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad",
+      "root": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+      "tint": [
+        0.7333333492279053,
+        0.7450980544090271,
+        0.6235294342041016
+      ],
+      "gain": 4.0,
+      "emi": "/Game/WildsItemCheck/it0100_0025_1/T_it0100_0025_1_emi.T_it0100_0025_1_emi"
+    },
+    {
+      "mesh": "it0100_0025_1",
+      "name": "MI_lambert",
+      "parent": "/Game/WildsItemCheck/it0100_0025_1/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad.MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad",
+      "root": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+      "tint": [
+        0.7647058963775635,
+        0.9019607901573181,
+        0.9960784316062927
+      ],
+      "gain": 6.0,
+      "emi": "/Game/WildsItemCheck/it0100_0025_1/T_it0100_0025_1_emi.T_it0100_0025_1_emi"
+    },
+    {
+      "mesh": "it4800_0037_0",
+      "name": "MI_lambert3",
+      "parent": "/Game/WildsItemCheck/it4800_0037_0/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_e69de5970bc32885a0a49ad97249b3e7.MR_DD2SurfaceV3_Masked_TwoSided_e69de5970bc32885a0a49ad97249b3e7",
+      "root": "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gain": 60.0,
+      "emi": "/Game/WildsItemCheck/it4800_0037_0/T_it4800_0037_0_emi.T_it4800_0037_0_emi"
+    }
+  ],
+  "shaders": {
+    "instances": 6,
+    "routes": 4,
+    "results": [
+      {
+        "mr": "/Game/WildsItemCheck/it0000_0000_0/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad.MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad",
+        "resourceOwner": "/Game/WildsItemCheck/it0000_0000_0/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad.MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/WildsItemCheck/it0100_0025_0/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad.MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad",
+        "resourceOwner": "/Game/WildsItemCheck/it0100_0025_0/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad.MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/WildsItemCheck/it0100_0025_1/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad.MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad",
+        "resourceOwner": "/Game/WildsItemCheck/it0100_0025_1/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad.MR_DD2SurfaceV3_Opaque_OneSided_79b7402c5384795b653f7a26effc95ad",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 60,
+        "pipelines": 0,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      },
+      {
+        "mr": "/Game/WildsItemCheck/it4800_0037_0/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_e69de5970bc32885a0a49ad97249b3e7.MR_DD2SurfaceV3_Masked_TwoSided_e69de5970bc32885a0a49ad97249b3e7",
+        "resourceOwner": "/Game/WildsItemCheck/it4800_0037_0/MaterialRoutes/MR_DD2SurfaceV3_Masked_TwoSided_e69de5970bc32885a0a49ad97249b3e7.MR_DD2SurfaceV3_Masked_TwoSided_e69de5970bc32885a0a49ad97249b3e7",
+        "shaderPlatform": 49,
+        "qualityLevel": 4,
+        "shaders": 124,
+        "pipelines": 12,
+        "shaderMapComplete": true,
+        "renderable": true,
+        "isCompilationFinished": true
+      }
+    ]
+  },
+  "thumbnailMetricColumns": [
+    "original library",
+    "old UE",
+    "updated source material",
+    "final library preview",
+    "backface-culling control"
+  ],
+  "thumbnails": {
+    "it0000_0000_0.mesh-660901117.jp2": [
+      {
+        "pixels": 3240,
+        "p50": 133.6,
+        "white": 0,
+        "iou": 1.0,
+        "mae": 0.0
+      },
+      {
+        "pixels": 3278,
+        "p50": 134.3,
+        "white": 0,
+        "iou": 0.98,
+        "mae": 17.58
+      },
+      {
+        "pixels": 3280,
+        "p50": 136.5,
+        "white": 0,
+        "iou": 0.98,
+        "mae": 15.34
+      },
+      {
+        "pixels": 3280,
+        "p50": 136.5,
+        "white": 0,
+        "iou": 0.98,
+        "mae": 15.35
+      },
+      {
+        "pixels": 3280,
+        "p50": 136.5,
+        "white": 0,
+        "iou": 0.98,
+        "mae": 15.35
+      }
+    ],
+    "it0100_0025_0.mesh-913464712.jp2": [
+      {
+        "pixels": 1699,
+        "p50": 183.4,
+        "white": 0,
+        "iou": 1.0,
+        "mae": 0.0
+      },
+      {
+        "pixels": 1780,
+        "p50": 199.8,
+        "white": 0,
+        "iou": 0.9545,
+        "mae": 21.9
+      },
+      {
+        "pixels": 1780,
+        "p50": 209.4,
+        "white": 0,
+        "iou": 0.9545,
+        "mae": 29.51
+      },
+      {
+        "pixels": 1780,
+        "p50": 188.2,
+        "white": 0,
+        "iou": 0.9545,
+        "mae": 10.91
+      },
+      {
+        "pixels": 1780,
+        "p50": 209.4,
+        "white": 0,
+        "iou": 0.9545,
+        "mae": 29.51
+      }
+    ],
+    "it0100_0025_1.mesh-4247686701.jp2": [
+      {
+        "pixels": 6401,
+        "p50": 199.9,
+        "white": 0,
+        "iou": 1.0,
+        "mae": 0.0
+      },
+      {
+        "pixels": 6398,
+        "p50": 196.8,
+        "white": 0,
+        "iou": 0.9871,
+        "mae": 14.21
+      },
+      {
+        "pixels": 6383,
+        "p50": 201.4,
+        "white": 0,
+        "iou": 0.986,
+        "mae": 14.46
+      },
+      {
+        "pixels": 6385,
+        "p50": 193.3,
+        "white": 0,
+        "iou": 0.9857,
+        "mae": 9.79
+      },
+      {
+        "pixels": 6384,
+        "p50": 201.4,
+        "white": 0,
+        "iou": 0.9862,
+        "mae": 14.47
+      }
+    ],
+    "it4800_0037_0.mesh-3473905512.jp2": [
+      {
+        "pixels": 3295,
+        "p50": 225.6,
+        "white": 0,
+        "iou": 1.0,
+        "mae": 0.0
+      },
+      {
+        "pixels": 5038,
+        "p50": 249.4,
+        "white": 1289,
+        "iou": 0.6468,
+        "mae": 24.43
+      },
+      {
+        "pixels": 5047,
+        "p50": 251.4,
+        "white": 1537,
+        "iou": 0.6457,
+        "mae": 26.42
+      },
+      {
+        "pixels": 3928,
+        "p50": 210.4,
+        "white": 0,
+        "iou": 0.8231,
+        "mae": 14.73
+      },
+      {
+        "pixels": 3924,
+        "p50": 252.4,
+        "white": 910,
+        "iou": 0.8248,
+        "mae": 28.19
+      }
+    ]
+  }
+}

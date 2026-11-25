@@ -12,6 +12,7 @@
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
 #include "Operations/REScenePreparation.h"
+#include "Operations/REMaterialSurface.h"
 #include "Engine/World.h"
 #include "Animation/AnimBlueprint.h"
 #include "Animation/AnimBlueprintGeneratedClass.h"
@@ -41,7 +42,7 @@
 #include "ObjectTools.h"
 
 static void ApplyMaterialInputs(UMaterialInstanceConstant* Material, UMaterialInterface* RouteInstance, const FREPreparedMaterial& M,
-    TFunctionRef<UTexture*(const FString&, bool)> FindTexture)
+    TFunctionRef<UTexture*(const FString&, bool)> FindTexture, UTexture* PreviewEmission = nullptr)
 {
 	Material->PreEditChange(nullptr);
 	Material->ClearParameterValuesEditorOnly();
@@ -60,7 +61,7 @@ static void ApplyMaterialInputs(UMaterialInstanceConstant* Material, UMaterialIn
 	}
 	if (!M.EmissiveTexture.IsEmpty())
 	{
-		Material->SetTextureParameterValueEditorOnly(FMaterialParameterInfo(TEXT("EmissiveMap")), FindTexture(M.EmissiveTexture, true));
+		Material->SetTextureParameterValueEditorOnly(FMaterialParameterInfo(TEXT("EmissiveMap")), PreviewEmission ? PreviewEmission : FindTexture(M.EmissiveTexture, true));
 	}
 	for (const auto& Texture : M.ExtraTextures)
 	{
@@ -87,10 +88,10 @@ static void ApplyMaterialInputs(UMaterialInstanceConstant* Material, UMaterialIn
 	Material->PostEditChange();
 }
 
-bool RE2UE::BuildThumbnailMaterials(const TArray<FREPreparedMaterial>& MaterialData, const TArray<FREPreparedTexture>& TextureData,
+bool RE2UE::BuildThumbnailMaterials(TArray<FREPreparedMaterial>& MaterialData, const TArray<FREPreparedTexture>& TextureData,
     TMap<FString, TStrongObjectPtr<UMaterialInstanceConstant>>& Routes, TArray<UMaterialInterface*>& Materials, FString& Error)
 {
-	TMap<FString, UTexture*> ColorTextures, LinearTextures;
+	TMap<FString, UTexture*> ColorTextures, LinearTextures, PreviewEmissions;
 	for (const auto& T : TextureData)
 	{
 		// Material inputs accepted by Prepare are two-dimensional.
@@ -104,17 +105,48 @@ bool RE2UE::BuildThumbnailMaterials(const TArray<FREPreparedMaterial>& MaterialD
 			T.Image.ResizeTo(Reduced, FMath::Max(1, T.Image.SizeX * 512 / LongSide), FMath::Max(1, T.Image.SizeY * 512 / LongSide), T.Image.Format, T.Image.GammaSpace);
 			Image = &Reduced;
 		}
+		if (T.bSRGB && MaterialData.ContainsByPredicate([&](const FREPreparedMaterial& M) { return IsWildsItemSurface(M.Data) && M.EmissiveTexture == T.LogicalPath; }))
+		{
+			// Blender loads EMI as Non-Color and multiplies emission strength by its grayscale.
+			// Bake that factor into this preview-only copy; other slots may share the original.
+			FImageView RawEmission = *Image;
+			RawEmission.GammaSpace = EGammaSpace::Linear;
+			FImage Modulated(Image->SizeX, Image->SizeY, ERawImageFormat::RGBA32F, EGammaSpace::Linear);
+			FImageCore::CopyImage(RawEmission, Modulated);
+			for (FLinearColor& Pixel : Modulated.AsRGBA32F())
+			{
+				const float Luminance = .2126f * Pixel.R + .7152f * Pixel.G + .0722f * Pixel.B;
+				Pixel.R *= Luminance;
+				Pixel.G *= Luminance;
+				Pixel.B *= Luminance;
+			}
+			PreviewEmissions.Add(T.LogicalPath, UTexture2D::CreateTransientFromImage(&Modulated));
+		}
 		auto* Texture = UTexture2D::CreateTransientFromImage(Image);
 		Texture->SRGB = T.bSRGB;
 		Texture->UpdateResource();
 		(T.bSRGB ? ColorTextures : LinearTextures).Add(T.LogicalPath, Texture);
 	}
-	for (const auto& M : MaterialData)
+	for (auto& M : MaterialData)
 	{
 		if (M.Data.Master.IsEmpty())
 		{
 			Materials.Add(UMaterial::GetDefaultMaterial(MD_Surface));
 			continue;
+		}
+		UTexture* PreviewEmission = nullptr;
+		if (IsWildsItemSurface(M.Data))
+		{
+			// Reproduce the original library preview's backface culling and reduced EMI.
+			M.bTwoSided = false;
+			PreviewEmission = PreviewEmissions.FindRef(M.EmissiveTexture);
+			if (PreviewEmission)
+			{
+				if (const auto* Intensity = M.Data.Parameters.Find(TEXT("Emissive_Intensity")); Intensity && Intensity->Num() == 1)
+				{
+					M.Scalars.Add(TEXT("EmissiveStrength"), .1f * (*Intensity)[0]);
+				}
+			}
 		}
 		const auto Route = DescribeMaterialRoute(M);
 		auto& RouteInstance = Routes.FindOrAdd(Route.Name());
@@ -138,7 +170,7 @@ bool RE2UE::BuildThumbnailMaterials(const TArray<FREPreparedMaterial>& MaterialD
 		ApplyMaterialInputs(Material, RouteInstance.Get(), M, [&](const FString& Path, bool bColor)
 		{
 			return (bColor ? ColorTextures : LinearTextures).FindChecked(Path);
-		});
+		}, PreviewEmission);
 		Materials.Add(Material);
 	}
 	return true;

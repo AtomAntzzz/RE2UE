@@ -405,6 +405,38 @@ bool FREObservedShaderProfilesTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREWildsItemSurfaceTest, "RE2UE.Operations.WildsItemSurface", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREWildsItemSurfaceTest::RunTest(const FString&)
+{
+	const FString Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT")) / TEXT("natives/stm/art/model/item");
+	struct FSample { const TCHAR* File; const TCHAR* Slot; FLinearColor Color; float Strength; };
+	const FSample Samples[] = {
+	    {TEXT("it01/00/0025/it0100_0025_0"), TEXT("lambert"), FLinearColor(161/255.f, 165/255.f, 219/255.f, 1), 6},
+	    {TEXT("it01/00/0025/it0100_0025_0"), TEXT("lambert2"), FLinearColor::White, 4},
+	    {TEXT("it01/00/0025/it0100_0025_1"), TEXT("lambert"), FLinearColor(195/255.f, 230/255.f, 254/255.f, 1), 6},
+	    {TEXT("it01/00/0025/it0100_0025_1"), TEXT("lambert3"), FLinearColor(187/255.f, 190/255.f, 159/255.f, 1), 4},
+	    {TEXT("it48/00/0037/it4800_0037_0"), TEXT("lambert3"), FLinearColor::White, 60},
+	    {TEXT("it00/00/0000/it0000_0000_0"), TEXT("lambert3"), FLinearColor::White, 1}};
+	for (const FSample& Sample : Samples)
+	{
+		const FString Path = (Root / Sample.File) + TEXT(".mdf2.45");
+		TArray<uint8> Bytes;
+		TArray<FREMaterial> Materials;
+		FString Error;
+		if (!TestTrue(Path, FFileHelper::LoadFileToArray(Bytes, *Path)) ||
+		    !TestTrue(Path, RE2UE::ReadMdf(Bytes, Path, Materials, Error))) return false;
+		const auto* Slot = Materials.FindByPredicate([&](const FREMaterial& M) { return M.Name == Sample.Slot; });
+		if (!TestNotNull(Path + TEXT(" ") + Sample.Slot, Slot)) return false;
+		FREPreparedMaterial M;
+		M.Data = *Slot;
+		RE2UE::DescribeSurface(M, 2);
+		TestTrue(TEXT("MDF emission tint"), M.Vectors.FindRef(TEXT("EmissiveColor")).Equals(Sample.Color));
+		TestEqual(TEXT("Static emission gain"), M.Scalars.FindRef(TEXT("EmissiveStrength")), Sample.Strength);
+		TestEqual(TEXT("NRRO octahedral decoding"), M.Scalars.FindRef(TEXT("UseSourceOctNormal")), 1.f);
+	}
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREPragmataEnvironmentNormalsTest, "RE2UE.Operations.PragmataEnvironmentNormals", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREPragmataEnvironmentNormalsTest::RunTest(const FString&)
 {
