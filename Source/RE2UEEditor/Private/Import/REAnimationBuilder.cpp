@@ -214,6 +214,27 @@ FQuat4f Sample(const TArray<FREMotionRotationKey>& Keys, float Frame, int32& Cur
 }
 }
 
+void RE2UE::SampleMotionPose(const FREMotionClip& Clip, float Frame, TArray<FTransform>& Pose)
+{
+	Pose.Reset(Clip.Bones.Num());
+	for (const FREMotionBone& Bone : Clip.Bones)
+	{
+		Pose.Add(ConvertLocal(Bone.Translation, Bone.Rotation, Bone.Scale));
+	}
+	for (const FREMotionTrack& Track : Clip.Tracks)
+	{
+		const auto& Bone = Clip.Bones[Track.BoneIndex];
+		int32 PositionCursor = 0, RotationCursor = 0, ScaleCursor = 0;
+		Pose[Track.BoneIndex] = ConvertLocal(Sample(Track.Translations, Frame, PositionCursor, Bone.Translation),
+		    Sample(Track.Rotations, Frame, RotationCursor, Bone.Rotation), Sample(Track.Scales, Frame, ScaleCursor, Bone.Scale));
+	}
+	for (int32 I = 0; I < Pose.Num(); ++I)
+	{
+		const int32 Parent = Clip.Bones[I].ParentIndex;
+		if (Parent != INDEX_NONE) Pose[I] *= Pose[Parent];
+	}
+}
+
 bool RE2UE::CheckAnimationSkeleton(const FREMotionClip& Clip, const USkeleton* Skeleton,
     FString& Error, TArray<FString>& Warnings)
 {

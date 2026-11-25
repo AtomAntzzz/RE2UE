@@ -17,6 +17,7 @@
 #include "Operations/REMaterialResolver.h"
 #include "Library/RELibraryThumbnailScene.h"
 #include "Library/RELibraryThumbnailWriter.h"
+#include "Library/RESourceThumbnail.h"
 #include "Materials/Material.h"
 #include "Materials/MaterialInstanceConstant.h"
 #include "HAL/IConsoleManager.h"
@@ -74,6 +75,19 @@ namespace
 		}
 		return bWritten;
 	}
+	bool IsThumbnailType(const FString& Type)
+	{
+		return Type == TEXT("mesh") || Type == TEXT("stmesh") || Type == TEXT("scn") ||
+		    Type == TEXT("motlist") || Type == TEXT("motbank") || Type == TEXT("mov");
+	}
+
+	bool SaveThumbnailPixels(TArray<FColor>& Pixels, const FString& Output, FRELibraryWork& Work, FString& Error)
+	{
+		TArray<uint8> Encoded;
+		const FImageView Image(Pixels.GetData(), FRELibraryThumbnailScene::Size, FRELibraryThumbnailScene::Size, 1, ERawImageFormat::BGRA8, EGammaSpace::sRGB);
+		return !Work.CheckCancelled(Error) && RE2UE::EncodeLibraryThumbnail(Image, Encoded, Error) && !Work.CheckCancelled(Error)
+		    && WriteThumbnailFile(Encoded, Output, Work, Error);
+	}
 } // namespace
 
 // clang-format off
@@ -119,7 +133,7 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 		bHasPreview = bGenerateThumbnails = true;
 		RefreshNativePlatforms();
 		RefreshEntries();
-		Status = NSLOCTEXT("RE2UE", "CreatorMaintainThumbnails", "Import existing JP2 thumbnails, or render missing thumbnails for supported models with source materials when available. Existing files are preserved.");
+		Status = NSLOCTEXT("RE2UE", "CreatorMaintainThumbnails", "Import existing JP2 thumbnails, or generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved.");
 	}
 
 	ChildSlot
@@ -300,9 +314,9 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 					SNew(SCheckBox).IsEnabled(this, &SRELibraryCreator::CanGenerateThumbnails)
 					.IsChecked_Lambda([this] { return bGenerateThumbnails ? ECheckBoxState::Checked : ECheckBoxState::Unchecked; })
 					.OnCheckStateChanged_Lambda([this](ECheckBoxState State) { bGenerateThumbnails = State == ECheckBoxState::Checked; })
-					.ToolTipText(NSLOCTEXT("RE2UE", "CreatorGenerateThumbnailsTip", "Requires a preview of one native platform and a thumbnail folder. Renders supported models with source materials when available; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."))
+					.ToolTipText(NSLOCTEXT("RE2UE", "CreatorGenerateThumbnailsTip", "Requires a preview of one native platform and a thumbnail folder. Generates previews from supported source assets; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."))
 					[
-						SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "CreatorGenerateThumbnails", "Generate missing model thumbnails"))
+						SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "CreatorGenerateThumbnails", "Generate missing asset thumbnails"))
 					]
 				]
 			]
@@ -312,7 +326,7 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 				.IsEnabled_Lambda([this] { return !IsBusy(); })
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
 				[
-					SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "CreatorMaintenanceSource", "Extracted natives directory (only needed to render models)"))
+					SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "CreatorMaintenanceSource", "Extracted natives directory (used to generate thumbnails)"))
 				]
 				+ SVerticalBox::Slot().AutoHeight()
 				[
@@ -340,12 +354,14 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 					]
 					+ SHorizontalBox::Slot().AutoWidth().Padding(8, 0)
 					[
-						SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorChooseSource", "Choose Source"))
+						SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorChooseSource", "Browse…"))
+						.ToolTipText(NSLOCTEXT("RE2UE", "CreatorChooseSourceTip", "Choose the extracted natives directory or its parent to generate asset thumbnails."))
 						.OnClicked(this, &SRELibraryCreator::BrowseSource)
 					]
 					+ SHorizontalBox::Slot().AutoWidth()
 					[
-						SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorImportThumbnails", "Import JP2 Folder"))
+						SNew(SButton).Text(NSLOCTEXT("RE2UE", "CreatorImportThumbnails", "Import Thumbnails…"))
+						.ToolTipText(NSLOCTEXT("RE2UE", "CreatorImportThumbnailsTip", "Choose a folder of JP2 thumbnails. Copy matching images into the library workspace and keep existing thumbnails."))
 						.OnClicked(this, &SRELibraryCreator::BrowseThumbnailImport)
 					]
 				]
@@ -439,7 +455,8 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 				]
 				+ SHorizontalBox::Slot().AutoWidth().Padding(8, 0)
 				[
-					SNew(SPrimaryButton).Text(MaintenanceLibrary ? NSLOCTEXT("RE2UE", "CreatorRenderMissing", "Render Missing Thumbnails") : NSLOCTEXT("RE2UE", "CreatorCreate", "Create Editable Library"))
+					SNew(SPrimaryButton).Text(MaintenanceLibrary ? NSLOCTEXT("RE2UE", "CreatorRenderMissing", "Generate Missing") : NSLOCTEXT("RE2UE", "CreatorCreate", "Create Library"))
+					.ToolTipText(MaintenanceLibrary ? NSLOCTEXT("RE2UE", "CreatorRenderMissingTip", "Generate missing model, scene, animation, and video thumbnails in this library.") : NSLOCTEXT("RE2UE", "CreatorCreateTip", "Create an editable asset library from the previewed index."))
 					.IsEnabled_Lambda([this] { return !IsBusy() && (MaintenanceLibrary ? CanGenerateThumbnails() : bHasPreview); }).OnClicked(this, &SRELibraryCreator::StartCreation)
 				]
 				+ SHorizontalBox::Slot().AutoWidth()
@@ -584,7 +601,7 @@ FText SRELibraryCreator::ProgressText() const
 	}
 	if (Operation == EOperation::ReadMesh || Operation == EOperation::WriteThumbnail)
 	{
-		return FText::Format(NSLOCTEXT("RE2UE", "CreatorRendering", "Model thumbnails: {0} / {1}\n{2}"), FText::AsNumber(ThumbnailIndex), FText::AsNumber(ThumbnailEntries.Num()), ThumbnailSummary());
+		return FText::Format(NSLOCTEXT("RE2UE", "CreatorRendering", "Asset thumbnails: {0} / {1}\n{2}"), FText::AsNumber(ThumbnailIndex), FText::AsNumber(ThumbnailEntries.Num()), ThumbnailSummary());
 	}
 	return FText::Format(NSLOCTEXT("RE2UE", "CreatorWorking", "{0} ({1} processed)"),
 	    Operation == EOperation::Preview            ? NSLOCTEXT("RE2UE", "CreatorScanning", "Scanning and indexing source")
@@ -802,9 +819,11 @@ FReply SRELibraryCreator::StartCreation()
 			}
 		}
 		TSet<FString> ThumbnailNames;
-		for (const TSharedPtr<FREAssetEntry>& Entry : Preview.Library.BrowseEntries)
+		for (const TSharedPtr<FREAssetEntry>& Entry : Preview.Library.Entries)
 		{
-			if (Entry->Type == TEXT("mesh") || Entry->Type == TEXT("stmesh"))
+			// MOV records in existing catalog packages can be extraction-only and absent from the browse whitelist.
+			const auto& Types = Preview.Library.FileTypeWhiteList;
+			if (IsThumbnailType(Entry->Type) && (Entry->Type == TEXT("mov") || Types.IsEmpty() || Types.Contains(Entry->Type)))
 			{
 				const FString Name = Preview.Library.ThumbnailMember(*Entry);
 				if (!ThumbnailNames.Contains(Name))
@@ -901,6 +920,20 @@ void SRELibraryCreator::StartNextThumbnail()
 		Binding.Game = Preview.Library.Game;
 		Binding.Platform = Preview.NativePlatforms[0];
 		Binding.LibraryId = Preview.Library.Id;
+		if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("stmesh"))
+		{
+			Operation = EOperation::WriteThumbnail;
+			Future = Async(EAsyncExecution::ThreadPool, [this, Entry, Binding, Source = MeshSource, Output = ThumbnailPath, Job = Work]
+			{
+				FResult Result;
+				TArray<FColor> Pixels;
+				Result.bSucceeded = !Job->CheckCancelled(Result.Error) &&
+				    RE2UE::RenderSourceThumbnail(Preview.Library, Entry, Binding, Source, *Job, Pixels, Result.Error) &&
+				    SaveThumbnailPixels(Pixels, Output, *Job, Result.Error);
+				return Result;
+			});
+			return;
+		}
 		FREAssetEntry Mdf = Entry;
 		Mdf.Type = TEXT("mdf2");
 		Mdf.Path = FPaths::ChangeExtension(Entry.Path, Mdf.Type);
@@ -995,13 +1028,7 @@ void SRELibraryCreator::RenderThumbnail(FResult&& Model)
 	    [Pixels = MoveTemp(Pixels), Output = ThumbnailPath, Job = Work]() mutable
 	{
 		FResult Result;
-		TArray<uint8> Encoded;
-		if (Job->CheckCancelled(Result.Error) || !RE2UE::EncodeLibraryThumbnail(FImageView(Pixels.GetData(), FRELibraryThumbnailScene::Size, FRELibraryThumbnailScene::Size, 1, ERawImageFormat::BGRA8, EGammaSpace::sRGB), Encoded, Result.Error) ||
-		    Job->CheckCancelled(Result.Error))
-		{
-			return Result;
-		}
-		Result.bSucceeded = WriteThumbnailFile(Encoded, Output, *Job, Result.Error);
+		Result.bSucceeded = SaveThumbnailPixels(Pixels, Output, *Job, Result.Error);
 		return Result;
 	});
 }
@@ -1180,7 +1207,7 @@ SRELibraryCreator::~SRELibraryCreator()
 
 static FAutoConsoleCommand GRenderThumbnailList(
     TEXT("RE2UE.RenderThumbnailList"),
-    TEXT("Render model thumbnails using the library creator: <library> <source root> <platform> <output directory> <asset key list>"),
+    TEXT("Render asset thumbnails using the library creator: <library> <source root> <platform> <output directory> <asset key list>"),
     FConsoleCommandWithArgsDelegate::CreateStatic(&SRELibraryCreator::RenderThumbnailList));
 
 namespace
@@ -1219,9 +1246,9 @@ struct SRELibraryCreator::FThumbnailList : FTSTickerObjectBase
 		{
 			const FString& Key = Keys[NextIndex++];
 			const auto* Entry = Creator->MaintenanceLibrary->ByKey.Find(Key);
-			if (!Entry || ((*Entry)->Type != TEXT("mesh") && (*Entry)->Type != TEXT("stmesh")))
+			if (!Entry || !IsThumbnailType((*Entry)->Type))
 			{
-				UE_LOG(LogRE2UE, Error, TEXT("Thumbnail key is not a model in this library: %s"), *Key);
+				UE_LOG(LogRE2UE, Error, TEXT("Unsupported thumbnail key in this library: %s"), *Key);
 				++Failed;
 			}
 			else

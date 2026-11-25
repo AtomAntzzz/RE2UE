@@ -13,7 +13,7 @@ FREOperationRequest RE2UE::SceneDependencyRequest(const FREOperationRequest& Req
 	return Child;
 }
 
-void RE2UE::PrepareSceneDependencies(FREPreparedAsset& Out, const FREAssetLibrary& Library, const FRESourceBinding& Binding, FREMaterialResolver* Resolver)
+void RE2UE::ExpandNestedScenes(FREPreparedAsset& Out, const FREAssetLibrary& Library, const FRESourceBinding& Binding)
 {
 	auto Warn = [&](const FString& Code, const FString& Path, const FString& Message)
 	{ Issue(Out.Result, Code, TEXT("Scene"), Path, Message, NSLOCTEXT("RE2UE", "ReviewSceneImport", "Review the imported level and the reported source dependencies.").ToString(), false); };
@@ -98,8 +98,13 @@ void RE2UE::PrepareSceneDependencies(FREPreparedAsset& Out, const FREAssetLibrar
 			Out.Scene.Diagnostics.AddUnique(Message);
 		}
 	}
-	ParsedScenes.Empty();
-	Ancestry.Empty();
+}
+
+void RE2UE::PrepareSceneDependencies(FREPreparedAsset& Out, const FREAssetLibrary& Library, const FRESourceBinding& Binding, FREMaterialResolver* Resolver)
+{
+	auto Warn = [&](const FString& Code, const FString& Path, const FString& Message)
+	{ Issue(Out.Result, Code, TEXT("Scene"), Path, Message, NSLOCTEXT("RE2UE", "ReviewSceneImport", "Review the imported level and the reported source dependencies.").ToString(), false); };
+	ExpandNestedScenes(Out, Library, Binding);
 	for (const auto& Node : Out.Scene.Nodes)
 	{
 		for (const auto& Ref : Node.Meshes)
