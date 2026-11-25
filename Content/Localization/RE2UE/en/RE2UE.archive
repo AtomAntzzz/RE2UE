@@ -502,6 +502,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Asset thumbnails: {0} / {1}\n{2}"
+					},
+					"Translation": {
+						"Text": "Asset thumbnails: {0} / {1}\n{2}"
+					},
+					"Key": "CreatorRendering"
+				},
+				{
+					"Source": {
 						"Text": "Assets with warnings that can still be imported. These are also included in the successful asset counts."
 					},
 					"Translation": {
@@ -616,6 +625,15 @@
 						"Text": "Browse and import RE assets"
 					},
 					"Key": "BrowseAndImportREAssets"
+				},
+				{
+					"Source": {
+						"Text": "Browse…"
+					},
+					"Translation": {
+						"Text": "Browse…"
+					},
+					"Key": "CreatorChooseSource"
 				},
 				{
 					"Source": {
@@ -1024,15 +1042,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose Source"
-					},
-					"Translation": {
-						"Text": "Choose Source"
-					},
-					"Key": "CreatorChooseSource"
-				},
-				{
-					"Source": {
 						"Text": "Choose a Skeletal Mesh with matching source bone names and hierarchy."
 					},
 					"Translation": {
@@ -1057,6 +1066,15 @@
 						"Text": "Choose a Skeleton with matching source bone names and hierarchy."
 					},
 					"Key": "ChooseMatchingSkeleton"
+				},
+				{
+					"Source": {
+						"Text": "Choose a folder of JP2 thumbnails. Copy matching images into the library workspace and keep existing thumbnails."
+					},
+					"Translation": {
+						"Text": "Choose a folder of JP2 thumbnails. Copy matching images into the library workspace and keep existing thumbnails."
+					},
+					"Key": "CreatorImportThumbnailsTip"
 				},
 				{
 					"Source": {
@@ -1129,6 +1147,24 @@
 						"Text": "Choose source"
 					},
 					"Key": "CreatorBrowseSource"
+				},
+				{
+					"Source": {
+						"Text": "Choose the Content Browser folder for original-path imports. Flat Import asks for its own folder."
+					},
+					"Translation": {
+						"Text": "Choose the Content Browser folder for original-path imports. Flat Import asks for its own folder."
+					},
+					"Key": "RootFolderForOriginalPathImportsFlatImportAsks"
+				},
+				{
+					"Source": {
+						"Text": "Choose the extracted natives directory or its parent to generate asset thumbnails."
+					},
+					"Translation": {
+						"Text": "Choose the extracted natives directory or its parent to generate asset thumbnails."
+					},
+					"Key": "CreatorChooseSourceTip"
 				},
 				{
 					"Source": {
@@ -1321,10 +1357,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Create Editable Library"
+						"Text": "Create Library"
 					},
 					"Translation": {
-						"Text": "Create Editable Library"
+						"Text": "Create Library"
 					},
 					"Key": "CreatorCreate"
 				},
@@ -1345,6 +1381,15 @@
 						"Text": "Create a collection."
 					},
 					"Key": "NewCollection_Tooltip"
+				},
+				{
+					"Source": {
+						"Text": "Create an editable asset library from the previewed index."
+					},
+					"Translation": {
+						"Text": "Create an editable asset library from the previewed index."
+					},
+					"Key": "CreatorCreateTip"
 				},
 				{
 					"Source": {
@@ -1807,10 +1852,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Extracted natives directory (only needed to render models)"
+						"Text": "Extracted natives directory (used to generate thumbnails)"
 					},
 					"Translation": {
-						"Text": "Extracted natives directory (only needed to render models)"
+						"Text": "Extracted natives directory (used to generate thumbnails)"
 					},
 					"Key": "CreatorMaintenanceSource"
 				},
@@ -2176,12 +2221,30 @@
 				},
 				{
 					"Source": {
-						"Text": "Generate missing model thumbnails"
+						"Text": "Generate Missing"
 					},
 					"Translation": {
-						"Text": "Generate missing model thumbnails"
+						"Text": "Generate Missing"
+					},
+					"Key": "CreatorRenderMissing"
+				},
+				{
+					"Source": {
+						"Text": "Generate missing asset thumbnails"
+					},
+					"Translation": {
+						"Text": "Generate missing asset thumbnails"
 					},
 					"Key": "CreatorGenerateThumbnails"
+				},
+				{
+					"Source": {
+						"Text": "Generate missing model, scene, animation, and video thumbnails in this library."
+					},
+					"Translation": {
+						"Text": "Generate missing model, scene, animation, and video thumbnails in this library."
+					},
+					"Key": "CreatorRenderMissingTip"
 				},
 				{
 					"Source": {
@@ -2266,12 +2329,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Import JP2 Folder"
+						"Text": "Import Folder…"
 					},
 					"Translation": {
-						"Text": "Import JP2 Folder"
+						"Text": "Import Folder…"
 					},
-					"Key": "CreatorImportThumbnails"
+					"Key": "UEImportTarget"
 				},
 				{
 					"Source": {
@@ -2302,6 +2365,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Thumbnails…"
+					},
+					"Translation": {
+						"Text": "Import Thumbnails…"
+					},
+					"Key": "CreatorImportThumbnails"
+				},
+				{
+					"Source": {
 						"Text": "Import and place at the current level origin"
 					},
 					"Translation": {
@@ -2311,10 +2383,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported models with source materials when available. Existing files are preserved."
+						"Text": "Import existing JP2 thumbnails, or generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
 					},
 					"Translation": {
-						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported models with source materials when available. Existing files are preserved."
+						"Text": "Import existing JP2 thumbnails, or generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
 					},
 					"Key": "CreatorMaintainThumbnails"
 				},
@@ -2887,15 +2959,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Model thumbnails: {0} / {1}\n{2}"
-					},
-					"Translation": {
-						"Text": "Model thumbnails: {0} / {1}\n{2}"
-					},
-					"Key": "CreatorRendering"
-				},
-				{
-					"Source": {
 						"Text": "Monster Hunter Rise"
 					},
 					"Translation": {
@@ -3400,15 +3463,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Override · Replace Matching Assets"
-					},
-					"Translation": {
-						"Text": "Override · Replace Matching Assets"
-					},
-					"Key": "OverrideReplaceMatchingAssets"
-				},
-				{
-					"Source": {
 						"Text": "Owning prefabs declare different default part visibility. No default part visibility is applied; original geometry is retained."
 					},
 					"Translation": {
@@ -3877,15 +3931,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Render Missing Thumbnails"
-					},
-					"Translation": {
-						"Text": "Render Missing Thumbnails"
-					},
-					"Key": "CreatorRenderMissing"
-				},
-				{
-					"Source": {
 						"Text": "Repair the plugin content installation"
 					},
 					"Translation": {
@@ -3895,21 +3940,21 @@
 				},
 				{
 					"Source": {
+						"Text": "Replace Existing Assets"
+					},
+					"Translation": {
+						"Text": "Replace Existing Assets"
+					},
+					"Key": "OverrideReplaceMatchingAssets"
+				},
+				{
+					"Source": {
 						"Text": "Replace existing files"
 					},
 					"Translation": {
 						"Text": "Replace existing files"
 					},
 					"Key": "ExtractReplaceExisting"
-				},
-				{
-					"Source": {
-						"Text": "Replace main assets and dependencies; keep existing assets when disabled"
-					},
-					"Translation": {
-						"Text": "Replace main assets and dependencies; keep existing assets when disabled"
-					},
-					"Key": "ReplaceMainAssetsAndDependenciesKeepExistingAssetsWhen"
 				},
 				{
 					"Source": {
@@ -3931,10 +3976,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported models with source materials when available; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
+						"Text": "Requires a preview of one native platform and a thumbnail folder. Generates previews from supported source assets; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
 					},
 					"Translation": {
-						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported models with source materials when available; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
+						"Text": "Requires a preview of one native platform and a thumbnail folder. Generates previews from supported source assets; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
 					},
 					"Key": "CreatorGenerateThumbnailsTip"
 				},
@@ -4180,15 +4225,6 @@
 						"Text": "Right click a folder to add it to your favorites."
 					},
 					"Key": "RightClickAFolderToAddItToYour"
-				},
-				{
-					"Source": {
-						"Text": "Root folder for original-path imports; Flat Import asks for a separate target"
-					},
-					"Translation": {
-						"Text": "Root folder for original-path imports; Flat Import asks for a separate target"
-					},
-					"Key": "RootFolderForOriginalPathImportsFlatImportAsks"
 				},
 				{
 					"Source": {
@@ -5488,15 +5524,6 @@
 				},
 				{
 					"Source": {
-						"Text": "UE Import Target…"
-					},
-					"Translation": {
-						"Text": "UE Import Target…"
-					},
-					"Key": "UEImportTarget"
-				},
-				{
-					"Source": {
 						"Text": "UE failed to save the asset"
 					},
 					"Translation": {
@@ -5557,6 +5584,15 @@
 						"Text": "Update available"
 					},
 					"Key": "UpdateAvailable"
+				},
+				{
+					"Source": {
+						"Text": "Update matching Unreal assets and their dependencies during import. Turn this off to keep existing assets."
+					},
+					"Translation": {
+						"Text": "Update matching Unreal assets and their dependencies during import. Turn this off to keep existing assets."
+					},
+					"Key": "ReplaceMainAssetsAndDependenciesKeepExistingAssetsWhen"
 				},
 				{
 					"Source": {

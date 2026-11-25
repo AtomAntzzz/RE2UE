@@ -26,3 +26,20 @@
 - 英文实窗 `installer-en.jpg`：英文浏览器、收藏及下载窗口显示正确，实际在线查询同样显示 `Download size: 153.431 MiB` 和 `Unpacked library size: 2.614 GiB`；默认窗口中两行大小和操作按钮均可见。未遍历每条错误提示的实窗表现。
 
 证据目录：`Saved/Acceptance/2026-10-30-localization/`。首次用 G004 执行语言收集时，宿主构造函数打印错误造成命令行退出码 1；已改为无工程的引擎命令行，最终成功，未忽略退出码。
+
+## 2026-11-26 导入与资产库按钮
+
+在 UE 5.8 隔离编辑器中，使用 D3D12 分别显示英文和简体中文的设置菜单、建库窗口、缩略图维护窗口。六处按钮文字均可见，默认窗口宽度下没有截断。
+
+| 位置 | 英文 | 简体中文 |
+| --- | --- | --- |
+| 设置 · 导入选项 | Replace Existing Assets | 替换已有资产 |
+| 设置 · 导入选项 | Import Folder… | 导入文件夹… |
+| 建库窗口主按钮 | Create Library | 创建资产库 |
+| 缩略图维护 · 源目录 | Browse… | 浏览… |
+| 缩略图维护 · JP2 文件夹 | Import Thumbnails… | 导入缩略图… |
+| 缩略图维护窗口主按钮 | Generate Missing | 生成缺失缩略图 |
+
+提示中说明了按原路径导入的目标目录、替换开关影响的资产及依赖、导入 JP2 时保留已有图片，以及按游戏源文件生成缺失缩略图的范围。此次变更涉及的 17 个英文键与简体中文翻译已逐项核对并编译为 UE 语言资源。
+
+隔离主机通过了三项自动化检查（EditorLanguages、BrowserChromeLayout、LibraryCreatorState）。其中布局检查期间编辑器的联网状态探测超时一次，三项均无失败。截图使用临时测试入口采集，发布构建已移除该入口。[双语窗口截图](<F:/Reverse/REEngine/output/RE2UE-20261126-ui/captures/overview.jpg>) · [自动化报告](<F:/Reverse/REEngine/output/RE2UE-20261126-ui/tests/index.json>)

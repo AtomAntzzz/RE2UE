@@ -554,10 +554,10 @@ TSharedRef<SWidget> SREAssetBrowser::SettingsMenu()
 
 	Menu.BeginSection(TEXT("ImportOptions"),
 	    NSLOCTEXT("RE2UE", "ImportOptionsHeading", "Import Options"));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "OverrideReplaceMatchingAssets", "Override · Replace Matching Assets"),
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "OverrideReplaceMatchingAssets", "Replace Existing Assets"),
 	    NSLOCTEXT("RE2UE",
 	        "ReplaceMainAssetsAndDependenciesKeepExistingAssetsWhen",
-	        "Replace main assets and dependencies; keep existing assets when disabled"),
+	        "Update matching Unreal assets and their dependencies during import. Turn this off to keep existing assets."),
 	    FSlateIcon(),
 	    FUIAction(FExecuteAction::CreateSPLambda(this,
 	                  [this]
@@ -569,10 +569,10 @@ TSharedRef<SWidget> SREAssetBrowser::SettingsMenu()
 	        FIsActionChecked::CreateSPLambda(this, [this] { return bOverride; })),
 	    NAME_None,
 	    EUserInterfaceActionType::ToggleButton);
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "UEImportTarget", "UE Import Target…"),
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "UEImportTarget", "Import Folder…"),
 	    NSLOCTEXT("RE2UE",
 	        "RootFolderForOriginalPathImportsFlatImportAsks",
-	        "Root folder for original-path imports; Flat Import asks for a separate target"),
+	        "Choose the Content Browser folder for original-path imports. Flat Import asks for its own folder."),
 	    FSlateIcon(),
 	    FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::ChooseImportTarget),
 	        FCanExecuteAction::CreateSPLambda(this, [this] { return Library && !Loading.IsValid(); })));
@@ -962,7 +962,7 @@ void SREAssetBrowser::ChooseImportTarget()
 	Window->SetContent(SNew(SVerticalBox)
 	+ SVerticalBox::Slot().AutoHeight().Padding(8)
 	[
-		SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "RootFolderForOriginalPathImportsFlatImportAsks", "Root folder for original-path imports; Flat Import asks for a separate target"))
+		SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "RootFolderForOriginalPathImportsFlatImportAsks", "Choose the Content Browser folder for original-path imports. Flat Import asks for its own folder."))
 	]
 	+ SVerticalBox::Slot().FillHeight(1)
 	[

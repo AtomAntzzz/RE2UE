@@ -502,6 +502,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Asset thumbnails: {0} / {1}\n{2}"
+					},
+					"Translation": {
+						"Text": "资产缩略图：{0} / {1}\n{2}"
+					},
+					"Key": "CreatorRendering"
+				},
+				{
+					"Source": {
 						"Text": "Assets with warnings that can still be imported. These are also included in the successful asset counts."
 					},
 					"Translation": {
@@ -616,6 +625,15 @@
 						"Text": "浏览和导入 RE 资产"
 					},
 					"Key": "BrowseAndImportREAssets"
+				},
+				{
+					"Source": {
+						"Text": "Browse…"
+					},
+					"Translation": {
+						"Text": "浏览…"
+					},
+					"Key": "CreatorChooseSource"
 				},
 				{
 					"Source": {
@@ -1024,15 +1042,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose Source"
-					},
-					"Translation": {
-						"Text": "选择来源"
-					},
-					"Key": "CreatorChooseSource"
-				},
-				{
-					"Source": {
 						"Text": "Choose a Skeletal Mesh with matching source bone names and hierarchy."
 					},
 					"Translation": {
@@ -1057,6 +1066,15 @@
 						"Text": "请选择骨骼名称和层级与源动画匹配的骨架。"
 					},
 					"Key": "ChooseMatchingSkeleton"
+				},
+				{
+					"Source": {
+						"Text": "Choose a folder of JP2 thumbnails. Copy matching images into the library workspace and keep existing thumbnails."
+					},
+					"Translation": {
+						"Text": "选择存放 JP2 缩略图的文件夹。匹配的图片会复制到资产库工作区，并保留已有缩略图。"
+					},
+					"Key": "CreatorImportThumbnailsTip"
 				},
 				{
 					"Source": {
@@ -1129,6 +1147,24 @@
 						"Text": "选择来源"
 					},
 					"Key": "CreatorBrowseSource"
+				},
+				{
+					"Source": {
+						"Text": "Choose the Content Browser folder for original-path imports. Flat Import asks for its own folder."
+					},
+					"Translation": {
+						"Text": "选择按原路径导入时使用的内容浏览器文件夹。平铺导入会单独选择文件夹。"
+					},
+					"Key": "RootFolderForOriginalPathImportsFlatImportAsks"
+				},
+				{
+					"Source": {
+						"Text": "Choose the extracted natives directory or its parent to generate asset thumbnails."
+					},
+					"Translation": {
+						"Text": "选择已解包的 natives 目录或其上一级目录，用于生成资产缩略图。"
+					},
+					"Key": "CreatorChooseSourceTip"
 				},
 				{
 					"Source": {
@@ -1321,10 +1357,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Create Editable Library"
+						"Text": "Create Library"
 					},
 					"Translation": {
-						"Text": "创建可编辑资产库"
+						"Text": "创建资产库"
 					},
 					"Key": "CreatorCreate"
 				},
@@ -1345,6 +1381,15 @@
 						"Text": "创建集合。"
 					},
 					"Key": "NewCollection_Tooltip"
+				},
+				{
+					"Source": {
+						"Text": "Create an editable asset library from the previewed index."
+					},
+					"Translation": {
+						"Text": "根据已预览的索引创建可编辑的资产库。"
+					},
+					"Key": "CreatorCreateTip"
 				},
 				{
 					"Source": {
@@ -1807,10 +1852,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Extracted natives directory (only needed to render models)"
+						"Text": "Extracted natives directory (used to generate thumbnails)"
 					},
 					"Translation": {
-						"Text": "已解压的 natives 目录（仅在渲染模型时需要）"
+						"Text": "已解包的 natives 目录（用于生成缩略图）"
 					},
 					"Key": "CreatorMaintenanceSource"
 				},
@@ -2176,12 +2221,30 @@
 				},
 				{
 					"Source": {
-						"Text": "Generate missing model thumbnails"
+						"Text": "Generate Missing"
 					},
 					"Translation": {
-						"Text": "生成缺失的模型缩略图"
+						"Text": "生成缺失缩略图"
+					},
+					"Key": "CreatorRenderMissing"
+				},
+				{
+					"Source": {
+						"Text": "Generate missing asset thumbnails"
+					},
+					"Translation": {
+						"Text": "生成缺失的资产缩略图"
 					},
 					"Key": "CreatorGenerateThumbnails"
+				},
+				{
+					"Source": {
+						"Text": "Generate missing model, scene, animation, and video thumbnails in this library."
+					},
+					"Translation": {
+						"Text": "为此资产库中的模型、场景、动画和视频生成缺失的缩略图。"
+					},
+					"Key": "CreatorRenderMissingTip"
 				},
 				{
 					"Source": {
@@ -2266,12 +2329,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Import JP2 Folder"
+						"Text": "Import Folder…"
 					},
 					"Translation": {
-						"Text": "导入 JP2 目录"
+						"Text": "导入文件夹…"
 					},
-					"Key": "CreatorImportThumbnails"
+					"Key": "UEImportTarget"
 				},
 				{
 					"Source": {
@@ -2302,6 +2365,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Thumbnails…"
+					},
+					"Translation": {
+						"Text": "导入缩略图…"
+					},
+					"Key": "CreatorImportThumbnails"
+				},
+				{
+					"Source": {
 						"Text": "Import and place at the current level origin"
 					},
 					"Translation": {
@@ -2311,10 +2383,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Import existing JP2 thumbnails, or render missing thumbnails for supported models with source materials when available. Existing files are preserved."
+						"Text": "Import existing JP2 thumbnails, or generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
 					},
 					"Translation": {
-						"Text": "导入已有 JP2 缩略图，或为支持的模型补画缺失的缩略图，有源材质时使用源材质。现有文件会保留。"
+						"Text": "导入已有的 JP2 缩略图，或为模型、场景、动画和视频生成缺失的缩略图。保留已有文件。"
 					},
 					"Key": "CreatorMaintainThumbnails"
 				},
@@ -2887,15 +2959,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Model thumbnails: {0} / {1}\n{2}"
-					},
-					"Translation": {
-						"Text": "模型缩略图：{0} / {1}\n{2}"
-					},
-					"Key": "CreatorRendering"
-				},
-				{
-					"Source": {
 						"Text": "Monster Hunter Rise"
 					},
 					"Translation": {
@@ -3400,15 +3463,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Override · Replace Matching Assets"
-					},
-					"Translation": {
-						"Text": "覆盖 · 替换匹配资产"
-					},
-					"Key": "OverrideReplaceMatchingAssets"
-				},
-				{
-					"Source": {
 						"Text": "Owning prefabs declare different default part visibility. No default part visibility is applied; original geometry is retained."
 					},
 					"Translation": {
@@ -3877,15 +3931,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Render Missing Thumbnails"
-					},
-					"Translation": {
-						"Text": "渲染缺失的缩略图"
-					},
-					"Key": "CreatorRenderMissing"
-				},
-				{
-					"Source": {
 						"Text": "Repair the plugin content installation"
 					},
 					"Translation": {
@@ -3895,21 +3940,21 @@
 				},
 				{
 					"Source": {
+						"Text": "Replace Existing Assets"
+					},
+					"Translation": {
+						"Text": "替换已有资产"
+					},
+					"Key": "OverrideReplaceMatchingAssets"
+				},
+				{
+					"Source": {
 						"Text": "Replace existing files"
 					},
 					"Translation": {
 						"Text": "覆盖已有文件"
 					},
 					"Key": "ExtractReplaceExisting"
-				},
-				{
-					"Source": {
-						"Text": "Replace main assets and dependencies; keep existing assets when disabled"
-					},
-					"Translation": {
-						"Text": "覆盖主资产及依赖；关闭时保留已有资产"
-					},
-					"Key": "ReplaceMainAssetsAndDependenciesKeepExistingAssetsWhen"
 				},
 				{
 					"Source": {
@@ -3931,10 +3976,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Requires a preview of one native platform and a thumbnail folder. Renders supported models with source materials when available; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
+						"Text": "Requires a preview of one native platform and a thumbnail folder. Generates previews from supported source assets; other mesh formats are reported as skipped. Existing JP2 files are preserved. Generated files remain in this folder if you cancel. No Unreal assets are saved."
 					},
 					"Translation": {
-						"Text": "需要先预览仅含一个平台的来源，并选择缩略图目录。对支持的模型优先使用源材质渲染，其他网格格式会列为已跳过。已有 JP2 文件会保留；取消后，已生成的文件也会保留在此目录。不会保存虚幻资产。"
+						"Text": "请先预览一个原生平台并选择缩略图文件夹。根据支持的源资产生成预览，其他模型格式会标记为已跳过。保留已有 JP2 文件。取消后已生成的图片仍保存在此文件夹中。此操作不会保存 UE 资产。"
 					},
 					"Key": "CreatorGenerateThumbnailsTip"
 				},
@@ -4180,15 +4225,6 @@
 						"Text": "右键点击文件夹以将其添加到收藏夹。"
 					},
 					"Key": "RightClickAFolderToAddItToYour"
-				},
-				{
-					"Source": {
-						"Text": "Root folder for original-path imports; Flat Import asks for a separate target"
-					},
-					"Translation": {
-						"Text": "按原游戏路径导入的根目录；平铺导入会另选目标"
-					},
-					"Key": "RootFolderForOriginalPathImportsFlatImportAsks"
 				},
 				{
 					"Source": {
@@ -5488,15 +5524,6 @@
 				},
 				{
 					"Source": {
-						"Text": "UE Import Target…"
-					},
-					"Translation": {
-						"Text": "UE 导入目标…"
-					},
-					"Key": "UEImportTarget"
-				},
-				{
-					"Source": {
 						"Text": "UE failed to save the asset"
 					},
 					"Translation": {
@@ -5557,6 +5584,15 @@
 						"Text": "可更新"
 					},
 					"Key": "UpdateAvailable"
+				},
+				{
+					"Source": {
+						"Text": "Update matching Unreal assets and their dependencies during import. Turn this off to keep existing assets."
+					},
+					"Translation": {
+						"Text": "导入时更新匹配的 UE 资产及其依赖。关闭此选项可保留已有资产。"
+					},
+					"Key": "ReplaceMainAssetsAndDependenciesKeepExistingAssetsWhen"
 				},
 				{
 					"Source": {
