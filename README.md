@@ -11,7 +11,7 @@ UE 5.8 / Win64 编辑器插件：浏览 `.reassetlib` 索引和缩略图，从�
 ## 使用
 
 1. 把插件放入项目 `Plugins/RE2UE`，同时安装 `AgentGraphTools`，编译 Development Editor；随附 `Content/Materials` 必须保留。编辑器的 PATH 须包含 Node.js，在 `AgentGraphTools/Tools/GraphLayout` 执行一次 `npm ci --ignore-scripts --no-audit --no-fund` 安装锁定的 ELK 依赖。
-2. 在 Window 菜单打开 **RE Asset Browser**，也可运行编辑器命令 `RE2UE.Open`。Add 支持在线下载 DD2 索引或安装本地 `.reassetlib`。
+2. 在 **Window** 菜单的 **Get Content** 分组打开 **RE Asset Browser**，也可运行编辑器命令 `RE2UE.Open`。Add 支持在线下载 DD2 索引或安装本地 `.reassetlib`。
 3. 选择“绑定已有目录”，填写游戏 DD2、平台 stm、解压根目录（其下有 `natives/stm`）和项目内 ImportRoot。
 4. 搜索并选择资源。Validate 检查来源和必需依赖；Import 自动做相同必要检查，无需先 Validate。
 5. Import 在 ImportRoot 下保留原目录；Flat Import 把主资产和新依赖放进选定目录。拖入原生 Content Browser 后也可以选这两种模式，菜单显示最终目标。

@@ -27,17 +27,15 @@ class FRE2UEEditorModule : public IModuleInterface
 	void RegisterMenus()
 	{
 		FToolMenuOwnerScoped Owner(this);
-		for (const TCHAR* Name : {TEXT("LevelEditor.MainMenu.Window"), TEXT("LevelEditor.MainMenu.Tools")})
-		{
-			UToolMenu* Menu = UToolMenus::Get()->ExtendMenu(Name);
-			Menu->FindOrAddSection(TEXT("RE2UE"))
-			    .AddMenuEntry(TEXT("REAssetBrowser"),
-			        NSLOCTEXT("RE2UE", "BrowserTitle", "RE Asset Browser"),
-			        NSLOCTEXT("RE2UE", "BrowseAndImportREAssets", "Browse and import RE assets"),
-			        FSlateIcon(TEXT("ContentBrowser"), TEXT("ContentBrowser.TabIcon")),
-			        FUIAction(FExecuteAction::CreateLambda(
-			            [] { FGlobalTabmanager::Get()->TryInvokeTab(FName(TEXT("REAssetBrowser"))); })));
-		}
+		const FToolMenuEntry Entry = FToolMenuEntry::InitMenuEntry(TEXT("REAssetBrowser"),
+		    NSLOCTEXT("RE2UE", "BrowserTitle", "RE Asset Browser"),
+		    NSLOCTEXT("RE2UE", "BrowseAndImportREAssets", "Browse and import RE assets"),
+		    FSlateIcon(TEXT("ContentBrowser"), TEXT("ContentBrowser.TabIcon")),
+		    FUIAction(FExecuteAction::CreateLambda(
+		        [] { FGlobalTabmanager::Get()->TryInvokeTab(FName(TEXT("REAssetBrowser"))); })));
+		auto* Menus = UToolMenus::Get();
+		Menus->ExtendMenu(TEXT("LevelEditor.MainMenu.Window"))->FindOrAddSection(TEXT("GetContent")).AddEntry(Entry);
+		Menus->ExtendMenu(TEXT("LevelEditor.MainMenu.Tools"))->FindOrAddSection(TEXT("RE2UE")).AddEntry(Entry);
 	}
 
 public:
@@ -62,7 +60,8 @@ public:
 			return Tab;
 		}))
 		    .SetDisplayName(NSLOCTEXT("RE2UE", "BrowserTitle", "RE Asset Browser"))
-		    .SetIcon(FSlateIcon(TEXT("ContentBrowser"), TEXT("ContentBrowser.TabIcon")));
+		    .SetIcon(FSlateIcon(TEXT("ContentBrowser"), TEXT("ContentBrowser.TabIcon")))
+		    .SetMenuType(ETabSpawnerMenuType::Hidden);
 		OpenCommand = IConsoleManager::Get().RegisterConsoleCommand(TEXT("RE2UE.Open"),
 		    TEXT("Open RE Asset Browser"),
 		    FConsoleCommandDelegate::CreateLambda(

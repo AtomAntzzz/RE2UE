@@ -88,3 +88,9 @@ UnrealEditor-Cmd.exe D:/Project/Game.uproject /Engine/Maps/Entry -unattended -Re
 已在 UE 5.8 / Win64 / D3D12 运行 `RE2UE.UI.LibraryCreator` 三项回归。全链路用例生成并解码 JP2，读取用例包含真实 MESH、MPLY 和 STMESH。两个 PRAGMATA 反例在完整读取时仍拒绝坏输入，静态读取记录了 48 个无骨权顶点和 11,761 对无效纹理坐标。实际缺图、源依赖补提与正式库覆盖另行统计。
 
 逐帧批处理实测中，《鬼武者》一个 384 项清单生成 384 张，0 项失败，进程返回 0，记录的进程专用内存峰值为 8.61 GiB。另一份清单先给出一个不存在的模型 Key，再给出《荒野》的骨头；该进程记录一项失败，继续生成骨头，随后返回 1。批量运行时会在不同编辑器帧记录进度，打开窗口手工维护仍可使用原入口。
+
+## 2026-11-25 · Window 菜单中的资源浏览器
+
+UE 5.8 的 Window 菜单在内部以 `GetContent` 标识 Get Content 分组。RE Asset Browser 现与 Fab、Quixel Bridge 同组。Tools 中仍可打开同一个标签页，控制台命令为 `RE2UE.Open`。
+
+在隔离编辑器用 D3D12 生成实际关卡编辑器的 Window 菜单，核对该分组和条目数并目测截图。菜单内只有一个 RE Asset Browser 入口；从标签页已关闭的状态执行该菜单项，打开了内容为 `SREAssetBrowser` 的标签页。Tools 原分组中也查到了入口。自动化 `MenuCheck.WindowGetContent` 通过，0 个警告、0 个错误。G004 部署文件与本次受测模块哈希相同，重启编辑器后使用新位置。[Window 菜单实图](evidence/2026-11-25-window-get-content.png)
