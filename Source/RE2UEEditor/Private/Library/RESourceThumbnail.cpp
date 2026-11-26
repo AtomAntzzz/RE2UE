@@ -11,13 +11,6 @@ namespace
 {
 constexpr int32 SourceThumbnailSize = FRELibraryThumbnailScene::Size;
 
-// Fixed three-quarter orthographic view in UE coordinates. Z stores camera depth.
-FVector Project(const FVector& P)
-{
-	return FVector((P.X + P.Y) * 0.70710678, (P.X - P.Y) * 0.35355339 - P.Z * 0.86602540,
-	    (P.X - P.Y) * 0.61237244 + P.Z * 0.5);
-}
-
 bool DrawMotion(const FREMotionClip& Clip, bool bRequireMovement, TArray<FColor>& Pixels)
 {
 	if (Clip.Bones.Num() < 2 || Clip.Tracks.IsEmpty()) return false;
@@ -30,7 +23,7 @@ bool DrawMotion(const FREMotionClip& Clip, bool bRequireMovement, TArray<FColor>
 		const FVector Origin = Pose[0].GetTranslation();
 		for (const FTransform& Bone : Pose)
 		{
-			const FVector P = Project(Bone.GetTranslation() - Origin);
+			const FVector P = FRELibraryThumbnailScene::ProjectOrthographic(Bone.GetTranslation() - Origin);
 			const FVector2D Point(P.X, P.Y);
 			Positions.Add(Point);
 			Bounds += Point;
@@ -161,7 +154,7 @@ bool DrawScene(const FREAssetLibrary& Library, const FREAssetEntry& Entry, const
 			for (int32 C = 0; C < 8; ++C)
 			{
 				const FVector Corner(C & 1 ? LocalBox.Max.X : LocalBox.Min.X, C & 2 ? LocalBox.Max.Y : LocalBox.Min.Y, C & 4 ? LocalBox.Max.Z : LocalBox.Min.Z);
-				Projection += Project(Transform.TransformPosition(Corner));
+				Projection += FRELibraryThumbnailScene::ProjectOrthographic(Transform.TransformPosition(Corner));
 			}
 		}
 	}
@@ -186,7 +179,7 @@ bool DrawScene(const FREAssetLibrary& Library, const FREAssetEntry& Entry, const
 			Screen.Reserve(Data.Positions.Num());
 			for (const auto& V : Data.Positions)
 			{
-				const FVector P = (Project(Transform.TransformPosition(FVector(V))) - Center) * Scale;
+				const FVector P = (FRELibraryThumbnailScene::ProjectOrthographic(Transform.TransformPosition(FVector(V))) - Center) * Scale;
 				Screen.Emplace(P.X + SourceThumbnailSize / 2., P.Y + SourceThumbnailSize / 2., P.Z);
 			}
 			for (int32 I = 0; I < Data.Indices.Num(); I += 3)

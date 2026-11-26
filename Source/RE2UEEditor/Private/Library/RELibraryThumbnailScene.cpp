@@ -16,15 +16,31 @@
 #include "Components/DirectionalLightComponent.h"
 #include "AssetCompilingManager.h"
 
+namespace
+{
+// NSACloud rotates the camera's local +Z offset by Blender Euler (55, 0, 45).
+// RE (x,y,z) becomes Blender (x,-z,y), so Blender -> UE is (x,-y,z).
+// The camera is on the +X,+Y side in UE, looking back toward the mesh.
+const FRotator ReferenceView(-35, -135, 0);
+}
+
+FVector FRELibraryThumbnailScene::ProjectOrthographic(const FVector& P)
+{
+	static const FQuat CameraAxes = ReferenceView.Quaternion();
+	const FVector Local = CameraAxes.UnrotateVector(P);
+	// Image axes are right and down. Larger depth is closer to the camera.
+	return FVector(Local.Y, -Local.Z, -Local.X);
+}
+
 FRELibraryThumbnailScene::FRELibraryThumbnailScene()
     : FPreviewScene(ConstructionValues().SetCreatePhysicsScene(false).SetTransactional(false)
-                        .SetLightRotation(FRotator(-50, -120, 0)).SetLightBrightness(4.f).SetSkyBrightness(2.f))
+                        .SetLightRotation(FRotator(-50, -60, 0)).SetLightBrightness(4.f).SetSkyBrightness(2.f))
 {
 	SetSkyCubemap(LoadObject<UTextureCube>(nullptr, TEXT("/Engine/EditorMaterials/AssetViewer/EpicQuadPanorama_CC+EV1.EpicQuadPanorama_CC+EV1")));
 	auto* Fill = NewObject<UDirectionalLightComponent>();
 	Fill->SetIntensity(1.5f);
 	Fill->SetCastShadows(false);
-	AddComponent(Fill, FTransform(FRotator(-25, 130, 0)));
+	AddComponent(Fill, FTransform(FRotator(-25, 50, 0)));
 	UpdateCaptureContents();
 	Model = NewObject<UStaticMeshComponent>();
 	Model->SetMobility(EComponentMobility::Movable);
@@ -54,8 +70,6 @@ bool FRELibraryThumbnailScene::Render(UStaticMesh* Mesh, const FREMeshLOD& LOD, 
 	Model->SetStaticMesh(Mesh);
 	ON_SCOPE_EXIT { Model->SetStaticMesh(nullptr); };
 	const auto Bounds = Model->Bounds;
-	// Convert Blender's camera helper (55, 0, 45) through the mesh import coordinate basis.
-	const FRotator Rotation(-35, -45, 0);
 	const double Distance = 1.7 * 2.0 * Bounds.BoxExtent.GetMax();
 	// Keep the reference's 1 cm near plane, shortened for centimetre-scale items.
 	Camera->CustomNearClippingPlane = FMath::Min(1.0, Distance * 0.1);
@@ -64,12 +78,12 @@ bool FRELibraryThumbnailScene::Render(UStaticMesh* Mesh, const FREMeshLOD& LOD, 
 		Camera->SetWorldLocationAndRotation(Bounds.Origin - View.Vector() * Distance, View);
 	};
 	auto IsVisible = [&Pixels] { return Pixels.ContainsByPredicate([](FColor Pixel) { return Pixel.A != 0; }); };
-	Aim(Rotation);
+	Aim(ReferenceView);
 	if (!CapturePixels(Pixels)) return false;
 	if (IsVisible()) return true;
 
 	// A single-sided surface can be entirely back-facing in the reference view.
-	Aim(FRotator(-Rotation.Pitch, Rotation.Yaw + 180, 0));
+	Aim(FRotator(-ReferenceView.Pitch, ReferenceView.Yaw + 180, 0));
 	if (!CapturePixels(Pixels)) return false;
 	if (IsVisible())
 	{
@@ -96,7 +110,7 @@ bool FRELibraryThumbnailScene::Render(UStaticMesh* Mesh, const FREMeshLOD& LOD, 
 		}
 	};
 	ApplyNeutralMaterial();
-	Aim(Rotation);
+	Aim(ReferenceView);
 	if (!CapturePixels(Pixels)) return false;
 	if (IsVisible())
 	{
@@ -179,8 +193,7 @@ bool FRELibraryThumbnailScene::CapturePixels(TArray<FColor>& Pixels)
 				Color *= Contrast / (1.f + Luminance * Contrast);
 			}
 			Color.A = Opacity;
-			// With the corresponding viewing direction, UE's screen right is Blender's screen left.
-			Pixels[Y * Size + (Size - 1 - X)] = Color.ToFColorSRGB();
+			Pixels[Y * Size + X] = Color.ToFColorSRGB();
 		}
 	}
 	return true;

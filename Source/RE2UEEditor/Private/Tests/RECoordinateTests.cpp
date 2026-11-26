@@ -1,6 +1,8 @@
 #include "Misc/AutomationTest.h"
 #include "Import/RECoordinates.h"
 #include "Import/REMeshBuilder.h"
+#include "Library/RELibraryThumbnailScene.h"
+#include "RHI.h"
 #include "Animation/Skeleton.h"
 #include "Components/PoseableMeshComponent.h"
 #include "Editor.h"
@@ -195,5 +197,67 @@ bool FRECoordinateMeshSkinningTest::RunTest(const FString&)
 		}
 	}
 	Component->DestroyComponent();
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREThumbnailProjectionTest,
+    "RE2UE.Import.Coordinates.ThumbnailProjection",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREThumbnailProjectionTest::RunTest(const FString&)
+{
+	// Blender's camera local X, -Y and +Z are screen right, down and toward the viewer.
+	// Transform those axes by its Euler (55, 0, 45) and the mesh import's +90 degree X rotation.
+	const auto Project = [](const FVector& Source)
+	{
+		return FRELibraryThumbnailScene::ProjectOrthographic(RE2UE::ConvertDirectionToUE(Source));
+	};
+	TestTrue(TEXT("Source lateral direction is right, down and nearer in the overview"),
+	    Project(FVector(1, 0, 0)).Equals(FVector(.70710678, .40557979, .57922797), 1.e-6));
+	TestTrue(TEXT("Source up is up and nearer"),
+	    Project(FVector(0, 1, 0)).Equals(FVector(0, -.81915204, .57357644), 1.e-6));
+	TestTrue(TEXT("Source forward is left, down and nearer"),
+	    Project(FVector(0, 0, 1)).Equals(FVector(-.70710678, .40557979, .57922797), 1.e-6));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREThumbnailCaptureOrientationTest,
+    "RE2UE.ThumbnailRender.Orientation",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREThumbnailCaptureOrientationTest::RunTest(const FString&)
+{
+	if (GUsingNullRHI)
+	{
+		AddWarning(TEXT("Thumbnail capture requires a rendering RHI."));
+		return true;
+	}
+	FREMesh Source;
+	Source.Materials.Add(TEXT("Triangle"));
+	auto& LOD = Source.LODs.AddDefaulted_GetRef();
+	for (const FVector3f P : {FVector3f(-1, 0, 0), FVector3f(1, 0, 0), FVector3f(1, 1.5f, 0)})
+	{
+		auto& Vertex = LOD.Vertices.AddDefaulted_GetRef();
+		Vertex.Position = P;
+		Vertex.Normal = FVector3f(0, 0, 1);
+		Vertex.Tangent = FVector3f(1, 0, 0);
+		Vertex.UV[0] = FVector2f(P.X, -P.Y);
+	}
+	auto& Sub = LOD.SubMeshes.AddDefaulted_GetRef();
+	Sub.VertexCount = 3;
+	Sub.Indices = {0, 1, 2};
+	TStrongObjectPtr<UStaticMesh> Mesh(NewObject<UStaticMesh>());
+	RE2UE::BuildThumbnailMesh(Mesh.Get(), Source, {UMaterial::GetDefaultMaterial(MD_Surface)});
+	FRELibraryThumbnailScene Studio;
+	TArray<FColor> Pixels;
+	if (!TestTrue(TEXT("Capture asymmetric triangle through the thumbnail studio"),
+	        Studio.Render(Mesh.Get(), LOD, TEXT("Triangle"), Pixels))) return false;
+	// Independent 50 mm Blender projection gives corners (71,145), (205,240), (233,97).
+	for (const FIntPoint Point : {FIntPoint(107, 150), FIntPoint(195, 204), FIntPoint(207, 126)})
+	{
+		TestTrue(TEXT("Reference triangle interior is opaque"), Pixels[Point.Y * Studio.Size + Point.X].A > 128);
+	}
+	for (const FIntPoint Point : {FIntPoint(65, 180), FIntPoint(100, 105)})
+	{
+		TestTrue(TEXT("Reference triangle exterior stays clear"), Pixels[Point.Y * Studio.Size + Point.X].A < 128);
+	}
 	return true;
 }

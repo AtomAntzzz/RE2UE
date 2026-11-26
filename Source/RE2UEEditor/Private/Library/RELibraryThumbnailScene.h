@@ -13,6 +13,7 @@ class FRELibraryThumbnailScene : public FPreviewScene
 public:
 	static constexpr int32 Size = 256;
 	FRELibraryThumbnailScene();
+	static FVector ProjectOrthographic(const FVector& P);
 	bool Render(UStaticMesh* Mesh, const FREMeshLOD& LOD, const FString& Source, TArray<FColor>& Pixels);
 
 private:
