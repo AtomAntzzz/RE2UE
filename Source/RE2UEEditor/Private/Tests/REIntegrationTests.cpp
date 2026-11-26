@@ -533,6 +533,45 @@ bool FREBrowserStartupTest::RunTest(const FString&)
 		Browser->Loading.Wait();
 		Browser->Tick(FGeometry(), 0, 0);
 	}
+	const FString LegacyPackage = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_V3_INDEX_PACKAGE"));
+	if (!LegacyPackage.IsEmpty())
+	{
+		FREAssetLibrary Cached;
+		Cached.PackagePath = LegacyPackage;
+		Cached.Id = FPaths::GetBaseFilename(LegacyPackage);
+		if (TestTrue(TEXT("Existing v3 index is usable without invalidating validation results"), Cached.ReadCache(LegacyPackage + TEXT(".index"))))
+		{
+			TestFalse(TEXT("Existing index contains assets"), Cached.Entries.IsEmpty());
+			AddInfo(FString::Printf(TEXT("Read existing index for %s with %d entries"), *Cached.Id, Cached.Entries.Num()));
+		}
+	}
+	const FString OnimushaPackage = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_ONIMUSHA_BILINGUAL_PACKAGE"));
+	if (!OnimushaPackage.IsEmpty())
+	{
+		Browser->LoadAssetLibrary(OnimushaPackage, false);
+		Browser->Loading.Wait();
+		Browser->Tick(FGeometry(), 0, 0);
+		if (TestTrue(TEXT("Opened the requested formal library"), Browser->Library.IsValid() && Browser->Library->PackagePath == OnimushaPackage))
+		{
+			FRELibraryQuery Query;
+			Query.CatalogPath = TEXT("Characters/Miyamoto Musashi");
+			Query.bSearchAssetPaths = false;
+			Query.Search = TEXT("ch001_00_10.mesh");
+			const auto Matches = Browser->Library->Query(Query);
+			if (TestEqual(TEXT("Head found by its source basename"), Matches.Num(), 1))
+			{
+				const auto& Head = Matches[0];
+				TestEqual(TEXT("English head name"), Head->DisplayName, FString(TEXT("Miyamoto Musashi · Head")));
+				TestEqual(TEXT("Chinese head name"), Head->DisplayNameZhHans, FString(TEXT("宫本武藏 · 头部")));
+				for (const FString& Term : {Head->DisplayName, Head->DisplayNameZhHans, FString(TEXT("Musashi Miyamoto"))})
+				{
+					Query.Search = Term;
+					TestTrue(TEXT("Find the same head using ") + Term, Browser->Library->Query(Query).Contains(Head));
+				}
+			}
+			AddInfo(FString::Printf(TEXT("Opened %s with %d entries"), *OnimushaPackage, Browser->Library->Entries.Num()));
+		}
+	}
 	// Full prepass/arrange of the browser, as happens when the editor restores its layout.
 	Browser->SlatePrepass(1.f);
 	FArrangedChildren Arranged(EVisibility::Visible);

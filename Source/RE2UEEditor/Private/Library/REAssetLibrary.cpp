@@ -133,7 +133,7 @@ bool FREAssetLibrary::ReadCache(const FString& CachePath, FRELibraryWork* Work)
 	{
 		return false;
 	}
-	if (Schema != 4)
+	if (Schema != 3 && Schema != 4)
 	{
 		CacheMissReason = NSLOCTEXT("RE2UE", "CacheVersionMismatch", "Cache version mismatch").ToString();
 		return false;
@@ -181,11 +181,12 @@ bool FREAssetLibrary::ReadCache(const FString& CachePath, FRELibraryWork* Work)
 	}
 	int32 Count = 0;
 	Ar << Count;
-	if (Ar.IsError() || Count < 0 || Count > (Bytes.Num() - Ar.Tell()) / 40)
+	const int32 FieldCount = Schema == 3 ? 7 : 10;
+	if (Ar.IsError() || Count < 0 || Count > (Bytes.Num() - Ar.Tell()) / (4 * FieldCount))
 	{
 		return false;
 	}
-	FString Catalog = CatalogHeader(true);
+	FString Catalog = CatalogHeader(Schema == 4);
 	Catalog.Reserve(Bytes.Num() / 2);
 	for (int32 I = 0; I < Count && !Ar.IsError(); ++I)
 	{
@@ -193,15 +194,12 @@ bool FREAssetLibrary::ReadCache(const FString& CachePath, FRELibraryWork* Work)
 		{
 			return false;
 		}
-		FString Fields[10];
-		for (FString& Field : Fields)
+		for (int32 J = 0; J < FieldCount && !Ar.IsError(); ++J)
 		{
+			FString Field;
 			Ar << Field;
-		}
-		for (int32 J = 0; J < UE_ARRAY_COUNT(Fields); ++J)
-		{
-			Catalog += Fields[J];
-			Catalog += J + 1 == UE_ARRAY_COUNT(Fields) ? TEXT("\n") : TEXT("\t");
+			Catalog += Field;
+			Catalog += J + 1 == FieldCount ? TEXT("\n") : TEXT("\t");
 		}
 	}
 	if (Ar.IsError() || Ar.Tell() != Bytes.Num())

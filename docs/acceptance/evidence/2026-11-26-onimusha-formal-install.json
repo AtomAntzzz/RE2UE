@@ -1,0 +1,71 @@
+{
+  "game": "ONIMUSHA",
+  "build": "24769601",
+  "sourceSHA256": "b952cfac8488ef94aeb15746235020039bfa7f45cb170d66ff2ca1732a197b2b",
+  "installed": {
+    "physical": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\ONIMUSHA.reassetlib",
+    "redirected": false,
+    "sha256": "3adcdaeed48a1a75489acec65e5a89b266065ef9bdf9ee148b7c5dedae8a9104",
+    "identicalThumbnails": 5661,
+    "thumbnailSetEqual": true,
+    "thumbnailCount": 5661,
+    "configsEqual": {
+      "Settings.ini": true,
+      "Mappings.ini": true
+    },
+    "indexSchema": 4,
+    "activeLibraries": [
+      "DD2.reassetlib",
+      "MHWILDS.reassetlib",
+      "ONIMUSHA.reassetlib",
+      "PRAGMATA.reassetlib"
+    ]
+  },
+  "editor": {
+    "loaded": "F:\\UEProject\\G004\\Plugins\\RE2UE\\Binaries\\Win64\\UnrealEditor-RE2UEEditor-2026112604.dll",
+    "pid": 57872,
+    "sha256": "A7AFB206ECA65346579DBC9667FCF318D09F3CC9741D4414B64DA89465078CF8",
+    "exit": 0,
+    "test": "RE2UE.UI.BrowserStartup",
+    "state": "Success"
+  },
+  "workspaceAndBrowserTests": [
+    {
+      "name": "RE2UE.Library.Workspace.LocalizedCatalog",
+      "state": "Success",
+      "warnings": 0
+    },
+    {
+      "name": "RE2UE.Library.Workspace.PackedBaseline",
+      "state": "Success",
+      "warnings": 0
+    },
+    {
+      "name": "RE2UE.Library.Workspace.RoundTrip",
+      "state": "Success",
+      "warnings": 0
+    },
+    {
+      "name": "RE2UE.Library.Workspace.SourceUpdate",
+      "state": "Success",
+      "warnings": 0
+    },
+    {
+      "name": "RE2UE.UI.BrowserStartup",
+      "state": "Success",
+      "warnings": 2
+    }
+  ],
+  "entries": 108743,
+  "browseEntries": 26234,
+  "mapped": 220,
+  "renamed": 187,
+  "ownerWithOriginalBasename": 33,
+  "sourceIdentityRowsCompared": 108743,
+  "oldIndexRead": {
+    "game": "MHWILDS",
+    "version": 3,
+    "rows": 282038
+  },
+  "validationStatus": "Onimusha binding marker only after index rebuild. Previous count unverified."
+}
