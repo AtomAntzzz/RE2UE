@@ -40,7 +40,9 @@ namespace
 				return SNew(STextBlock).Text(FText::FromString(Path)).ToolTipText(FText::FromString(Path));
 			}
 			FString FREAssetEntry::* Field = Column == TEXT("Name") ? &FREAssetEntry::DisplayName :
-				Column == TEXT("Category") ? &FREAssetEntry::Category : &FREAssetEntry::Tags;
+				Column == TEXT("Category") ? &FREAssetEntry::Category :
+				Column == TEXT("NameZhHans") ? &FREAssetEntry::DisplayNameZhHans :
+				Column == TEXT("CategoryZhHans") ? &FREAssetEntry::CategoryZhHans : &FREAssetEntry::Tags;
 			return SNew(SEditableTextBox)
 				.Text(FText::FromString(Entry.Get()->*Field))
 				.OnTextChanged_Lambda([Item = Entry, Field, Changed = Edited](const FText& Text)
@@ -59,6 +61,13 @@ namespace
 // clang-format off
 void SRELibraryEditor::Construct(const FArguments& Args)
 {
+	const bool bHasTranslations = Args._Library->HasLocalizedMetadata();
+	const FText NameLabel = NSLOCTEXT("RE2UE", "LibraryEditorName", "Display name");
+	const FText CategoryLabel = NSLOCTEXT("RE2UE", "LibraryEditorCategory", "Category / subcategory");
+	auto LanguageLabel = [](const FText& Field, const TCHAR* Language)
+	{
+		return FText::Join(FText::FromString(TEXT(" · ")), Field, FText::AsCultureInvariant(Language));
+	};
 	Saved = Args._OnSaved;
 	Workspace = MakeShared<FRELibraryWorkspace, ESPMode::ThreadSafe>();
 	// Only immutable metadata crosses threads. The worker parses its own catalog
@@ -103,8 +112,10 @@ void SRELibraryEditor::Construct(const FArguments& Args)
 			(
 				SNew(SHeaderRow)
 				+ SHeaderRow::Column(TEXT("Path")).DefaultLabel(NSLOCTEXT("RE2UE", "LibraryEditorPath", "File / variant")).FillWidth(.4f)
-				+ SHeaderRow::Column(TEXT("Name")).DefaultLabel(NSLOCTEXT("RE2UE", "LibraryEditorName", "Display name")).FillWidth(.2f)
-				+ SHeaderRow::Column(TEXT("Category")).DefaultLabel(NSLOCTEXT("RE2UE", "LibraryEditorCategory", "Category / subcategory")).FillWidth(.2f)
+				+ SHeaderRow::Column(TEXT("Name")).DefaultLabel(bHasTranslations ? LanguageLabel(NameLabel, TEXT("en")) : NameLabel).FillWidth(.2f)
+				+ SHeaderRow::Column(TEXT("NameZhHans")).ShouldGenerateWidget(bHasTranslations).DefaultLabel(LanguageLabel(NameLabel, TEXT("zh-Hans"))).FillWidth(.2f)
+				+ SHeaderRow::Column(TEXT("Category")).DefaultLabel(bHasTranslations ? LanguageLabel(CategoryLabel, TEXT("en")) : CategoryLabel).FillWidth(.2f)
+				+ SHeaderRow::Column(TEXT("CategoryZhHans")).ShouldGenerateWidget(bHasTranslations).DefaultLabel(LanguageLabel(CategoryLabel, TEXT("zh-Hans"))).FillWidth(.2f)
 				+ SHeaderRow::Column(TEXT("Tags")).DefaultLabel(NSLOCTEXT("RE2UE", "LibraryEditorTags", "Tags (comma-separated)")).FillWidth(.2f)
 			)
 		]
@@ -167,7 +178,8 @@ void SRELibraryEditor::RefreshEntries()
 	VisibleEntries.Reset();
 	for (const TSharedPtr<FREAssetEntry>& Entry : Workspace->GetLibrary().Entries)
 	{
-		if (Search.IsEmpty() || Entry->Path.Contains(Search) || Entry->DisplayName.Contains(Search) || Entry->Category.Contains(Search) || Entry->Tags.Contains(Search))
+		if (Search.IsEmpty() || Entry->Path.Contains(Search) || Entry->DisplayName.Contains(Search) || Entry->Category.Contains(Search) ||
+		    Entry->DisplayNameZhHans.Contains(Search) || Entry->CategoryZhHans.Contains(Search) || Entry->Aliases.Contains(Search) || Entry->Tags.Contains(Search))
 		{
 			VisibleEntries.Add(Entry);
 		}

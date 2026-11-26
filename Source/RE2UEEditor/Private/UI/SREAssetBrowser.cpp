@@ -24,6 +24,7 @@
 #include "Framework/Text/SlateTextRun.h"
 #include "Framework/Text/SlateTextLayout.h"
 #include "Internationalization/BreakIterator.h"
+#include "Internationalization/Internationalization.h"
 #include "Async/Async.h"
 #include "DesktopPlatformModule.h"
 #include "Framework/Application/SlateApplication.h"
@@ -114,6 +115,17 @@ void SREAssetBrowser::Construct(const FArguments&)
 			Refresh();
 		}
 	});
+	FInternationalization::Get().OnCultureChanged().AddSPLambda(this, [this]
+	{
+		if (Library && !bShutdown)
+		{
+			BuildTree();
+			BuildFilterOptions();
+			Refresh();
+			AssetListView->RebuildList();
+			AssetColumnView->RebuildList();
+		}
+	});
 	Collections.Load();
 	Thumbnails = MakeShared<FREThumbnailCache>();
 	bOverride = Operations()->GetOverridePreference();
@@ -180,7 +192,7 @@ void SREAssetBrowser::Construct(const FArguments&)
 		return SNew(SActionButton)
 			.ActionButtonType(EActionButtonType::Simple)
 			.IsEnabled_Lambda([this,Delta] { return !Loading.IsValid() && History.IsValidIndex(HistoryIndex + Delta); })
-			.ToolTipText_Lambda([this,Delta] { return FText::FromString(History.IsValidIndex(HistoryIndex + Delta) ? (History[HistoryIndex + Delta].Path.IsEmpty() ? Library->Id : History[HistoryIndex + Delta].Path) : FString()); })
+			.ToolTipText_Lambda([this,Delta] { return FText::FromString(History.IsValidIndex(HistoryIndex + Delta) ? (History[HistoryIndex + Delta].Path.IsEmpty() ? Library->Id : Library->GetDisplayDirectory(History[HistoryIndex + Delta].Path)) : FString()); })
 			.OnClicked_Lambda([this,Delta]
 			{
 				MoveHistory(Delta);
@@ -766,9 +778,14 @@ void SREAssetBrowser::BuildTree()
 	{
 		auto Node = MakeShared<FREDirectory>();
 		Node->Path = Path;
+		Node->DisplayPath = Library->GetDisplayDirectory(Path);
 		Node->LibraryId = Library->Id;
 		Nodes.Add(Path, Node);
 		Nodes.FindChecked(FPaths::GetPath(Path))->Children.Add(Node);
+	}
+	for (const auto& Node : Nodes)
+	{
+		Node.Value->Children.Sort([](const auto& A, const auto& B) { return A->DisplayPath < B->DisplayPath; });
 	}
 	SearchExpansion.Reset();
 	RefreshDirectoryFilter();
@@ -921,7 +938,7 @@ void SREAssetBrowser::Refresh()
 			{
 				auto FolderEntry = MakeShared<FREAssetEntry>();
 				FolderEntry->Path = Path;
-				FolderEntry->DisplayName = FPaths::GetCleanFilename(Path);
+				FolderEntry->DisplayName = FPaths::GetCleanFilename(Library->GetDisplayDirectory(Path));
 				FolderEntry->Type = TEXT("folder");
 				Visible.Add(FolderEntry);
 			}
@@ -934,7 +951,7 @@ void SREAssetBrowser::Refresh()
 			return A->Type == TEXT("folder");
 		}
 		const int32 Compare = bSortByName
-		                          ? A->DisplayName.Compare(B->DisplayName, ESearchCase::IgnoreCase)
+		                          ? A->GetDisplayName().Compare(B->GetDisplayName(), ESearchCase::IgnoreCase)
 		                          : A->Path.Compare(B->Path, ESearchCase::IgnoreCase);
 		return bDescending ? Compare > 0 : Compare < 0;
 	});
@@ -961,7 +978,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeDirectory(TSharedPtr<FREDirectory> It
 				SNew(STextBlock)
 				.Font(FAppStyle::GetFontStyle(TEXT("NormalFont")))
 				.HighlightText_Lambda([this,bFavorite=Owner == FavoriteTree] { return FText::FromString(bFavorite ? FavoriteSearch : DirectorySearch); })
-				.Text(FText::FromString(Item->Path.IsEmpty() ? Item->LibraryId : FPaths::GetCleanFilename(Item->Path)))
+				.Text(FText::FromString(Item->Path.IsEmpty() ? Item->LibraryId : FPaths::GetCleanFilename(Item->DisplayPath)))
 			]
 		];
 }
@@ -1192,7 +1209,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeListRow(TSharedPtr<FREAssetEntry> Ite
 	        .AutoWidth()
 	        .VAlign(VAlign_Center)
 	        .Padding(4.f, 0.f)[SNew(SBox).WidthOverride(20.f).HeightOverride(20.f)[SNew(SImage).Image_Lambda([Thumbnail, Icon] { return Thumbnail->Brush ? Thumbnail->Brush.Get() : Icon; })]] +
-	    SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)[SNew(STextBlock).Text(FText::FromString(Item->DisplayName)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)] +
+	    SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)[SNew(STextBlock).Text(FText::FromString(Item->GetDisplayName())).OverflowPolicy(ETextOverflowPolicy::Ellipsis)] +
 	    SHorizontalBox::Slot()
 	        .AutoWidth()
 	        .VAlign(VAlign_Center)
@@ -1213,7 +1230,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeColumnRow(TSharedPtr<FREAssetEntry> I
 	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner).Padding(FMargin(2.f)).OnDragDetected(this, &SREAssetBrowser::BeginDrag);
 	Row->SetContent(
 	    SNew(SHorizontalBox) +
-	    SHorizontalBox::Slot().FillWidth(3.f).VAlign(VAlign_Center).Padding(4.f, 0.f)[SNew(STextBlock).Text(FText::FromString(Item->DisplayName)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)] +
+	    SHorizontalBox::Slot().FillWidth(3.f).VAlign(VAlign_Center).Padding(4.f, 0.f)[SNew(STextBlock).Text(FText::FromString(Item->GetDisplayName())).OverflowPolicy(ETextOverflowPolicy::Ellipsis)] +
 	    SHorizontalBox::Slot()
 	        .FillWidth(1.f)
 	        .VAlign(VAlign_Center)
@@ -1289,7 +1306,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
 		[
 			SNew(SBox).MaxDesiredWidth_Lambda([this] { return ThumbnailSize - 24; })
 			[
-				SNew(STextBlock).Font(FAppStyle::GetFontStyle(TEXT("SmallFont"))).Text(FText::FromString(Item->DisplayName)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
+				SNew(STextBlock).Font(FAppStyle::GetFontStyle(TEXT("SmallFont"))).Text(FText::FromString(Item->GetDisplayName())).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
 			]
 		]];
 	}
@@ -1336,7 +1353,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
 						SNew(SBox).HeightOverride(42)
 						[
 							SNew(STextBlock)
-							.Text(FText::FromString(Item->DisplayName))
+							.Text(FText::FromString(Item->GetDisplayName()))
 							.Font(FAppStyle::GetFontStyle(TEXT("ContentBrowser.AssetTileViewNameFont")))
 							.AutoWrapText(true)
 							.LineBreakPolicy(FBreakIterator::CreateCamelCaseBreakIterator())

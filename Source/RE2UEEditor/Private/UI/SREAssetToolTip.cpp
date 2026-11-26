@@ -60,7 +60,14 @@ void SREAssetToolTip::OnOpening()
 		auto Box = SNew(SVerticalBox);
 		if (!bExtended)
 		{
-			Box->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[SNew(STextBlock).Text(FText::FromString(Entry.DisplayName)).ColorAndOpacity(FLinearColor::White).WrapTextAt(700)];
+			const FString& Name = Entry.GetDisplayName();
+			Box->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[SNew(STextBlock).Text(FText::FromString(Name)).ColorAndOpacity(FLinearColor::White).WrapTextAt(700)];
+			if (!Entry.DisplayNameZhHans.IsEmpty() && Entry.DisplayName != Entry.DisplayNameZhHans)
+			{
+				const FString& OtherName = Name == Entry.DisplayName ? Entry.DisplayNameZhHans : Entry.DisplayName;
+				Box->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[SNew(STextBlock).Text(FText::FromString(OtherName)).WrapTextAt(700)];
+			}
+			Box->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[SNew(STextBlock).Text(FText::FromString(Entry.Path)).WrapTextAt(700)];
 			Box->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)
 			[
@@ -121,7 +128,7 @@ void SREAssetToolTip::OnOpening()
 						]
 					];
 			};
-			Field(NSLOCTEXT("RE2UE", "Category", "Category").ToString(), Entry.Category.IsEmpty() ? NSLOCTEXT("RE2UE", "LibraryRoot", "Library root").ToString() : Entry.Category);
+			Field(NSLOCTEXT("RE2UE", "Category", "Category").ToString(), Entry.Category.IsEmpty() ? NSLOCTEXT("RE2UE", "LibraryRoot", "Library root").ToString() : Entry.GetDisplayCategory());
 			Field(NSLOCTEXT("RE2UE", "Tags", "Tags").ToString(), Entry.Tags.IsEmpty() ? NSLOCTEXT("RE2UE", "None", "None").ToString() : Entry.Tags);
 			Field(NSLOCTEXT("RE2UE", "LogicalPath", "Logical path").ToString(), Entry.Path);
 			Field(NSLOCTEXT("RE2UE", "ResolvedSource", "Resolved source").ToString(), SourcePath);

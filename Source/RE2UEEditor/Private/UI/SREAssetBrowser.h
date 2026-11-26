@@ -13,7 +13,7 @@
 
 struct FREDirectory
 {
-	FString Path;
+	FString Path, DisplayPath;
 	FString LibraryId;
 	TArray<TSharedPtr<FREDirectory>> Children;
 };

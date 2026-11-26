@@ -89,7 +89,10 @@ void SREAssetBrowser::BuildFilterOptions()
 			}
 		}
 	}
-	CategoryOptions.Sort();
+	CategoryOptions.Sort([this](const FString& A, const FString& B)
+	{
+		return Library->GetDisplayDirectory(A) < Library->GetDisplayDirectory(B);
+	});
 	TagOptions.Sort();
 }
 
@@ -258,7 +261,7 @@ TSharedRef<SWidget> SREAssetBrowser::FilterMenu()
 		{
 			for (const FString& Option : *Options)
 			{
-				Sub.AddMenuEntry(FText::FromString(Option),
+				Sub.AddMenuEntry(FText::FromString(Index == 1 ? Library->GetDisplayDirectory(Option) : Option),
 				    FText(),
 				    FSlateIcon(),
 				    FUIAction(FExecuteAction::CreateSPLambda(this,
@@ -661,7 +664,8 @@ TSharedRef<SWidget> SREAssetBrowser::MakeFilterPill(int32 Index, const FString& 
 	    FStyleColors::AccentPurple.GetSpecifiedColor(),
 	    FStyleColors::AccentOrange.GetSpecifiedColor(),
 	    FStyleColors::AccentGreen.GetSpecifiedColor()};
-	auto Pill = SNew(SREFilter, Value, Colors[Index])
+	const FString Label = Index == 1 ? Library->GetDisplayDirectory(Value) : Value;
+	auto Pill = SNew(SREFilter, Label, Colors[Index])
 		.FilterPillStyle(EFilterPillStyle::Default)
 		.OnFilterChanged_Lambda([this, Index, Value]
 		{
@@ -753,7 +757,7 @@ void SREAssetBrowser::UpdateNavigation()
 		for (const auto& Part : Parts)
 		{
 			Path = Path.IsEmpty() ? Part : Path + TEXT("/") + Part;
-			Breadcrumbs->PushCrumb(FText::FromString(Part), Path);
+			Breadcrumbs->PushCrumb(FText::FromString(FPaths::GetCleanFilename(Library->GetDisplayDirectory(Path))), Path);
 		}
 	}
 	Breadcrumbs->ScrollToEnd();
@@ -942,12 +946,16 @@ TSharedRef<SWidget> SREAssetBrowser::PathMenu(const FString& Parent, bool bRecen
 				Paths.Add(Path);
 			}
 		}
-		Paths.Sort();
+		Paths.Sort([this](const FString& A, const FString& B)
+		{
+			return Library->GetDisplayDirectory(A) < Library->GetDisplayDirectory(B);
+		});
 	}
 	for (const auto& Path : Paths)
 	{
+		const FString Label = Library->GetDisplayDirectory(Path);
 		Menu.AddMenuEntry(
-		    FText::FromString(Path.IsEmpty() ? Library->Id : (bRecent ? Path : FPaths::GetCleanFilename(Path))),
+		    FText::FromString(Path.IsEmpty() ? Library->Id : (bRecent ? Label : FPaths::GetCleanFilename(Label))),
 		    FText::FromString(Path),
 		    FSlateIcon(FAppStyle::GetAppStyleSetName(), bRecent ? TEXT("Icons.Recent") : TEXT("Icons.FolderClosed")),
 		    FUIAction(FExecuteAction::CreateSPLambda(this, [this, Path] { Navigate(Path); })));

@@ -188,7 +188,7 @@ void SREAssetBrowser::RefreshDirectoryFilter()
 	FilteredRoots.Reset();
 	TFunction<bool(const TSharedPtr<FREDirectory>&)> Match = [&](const auto& Item)
 	{
-		bool bMatch = (Item->LibraryId + TEXT("/") + Item->Path).Contains(DirectorySearch);
+		bool bMatch = (Item->LibraryId + TEXT("/") + Item->Path).Contains(DirectorySearch) || Item->DisplayPath.Contains(DirectorySearch);
 		for (const auto& Child : Item->Children)
 		{
 			bMatch = Match(Child) || bMatch;
@@ -226,6 +226,7 @@ void SREAssetBrowser::RefreshFavorites()
 			auto Item = MakeShared<FREDirectory>();
 			Item->LibraryId = Root->LibraryId;
 			Item->Path = Path;
+			Item->DisplayPath = Library && Root->LibraryId == Library->Id ? Library->GetDisplayDirectory(Path) : Path;
 			Favorites.Add(Item);
 		}
 	}
@@ -235,7 +236,7 @@ void SREAssetBrowser::RefreshFavorites()
 void SREAssetBrowser::FilterFavorites()
 {
 	VisibleFavorites = Favorites.FilterByPredicate(
-	    [this](const auto& Item) { return (Item->LibraryId + TEXT("/") + Item->Path).Contains(FavoriteSearch); });
+	    [this](const auto& Item) { return (Item->LibraryId + TEXT("/") + Item->Path).Contains(FavoriteSearch) || Item->DisplayPath.Contains(FavoriteSearch); });
 	FavoriteTree->RequestTreeRefresh();
 }
 
