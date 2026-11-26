@@ -64,7 +64,7 @@ void SRETaskResults::Construct(const FArguments& Args)
 			]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0,8)[SAssignNew(Progress, SProgressBar)]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0,0,0,10)[SAssignNew(Message, STextBlock).AutoWrapText(true)]
-			+ SVerticalBox::Slot().FillContentHeight(0.f, 1.f)
+			+ SVerticalBox::Slot().FillHeight(1).VAlign(VAlign_Top)
 			[
 				SAssignNew(List, SListView<FRowIndex>)
 				.ListItemsSource(&Rows).SelectionMode(ESelectionMode::None)
@@ -78,7 +78,7 @@ void SRETaskResults::Construct(const FArguments& Args)
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 				[
 					SAssignNew(CancelButton, SButton)
-					.Text(NSLOCTEXT("RE2UE", "CancelRemainingItems", "Cancel remaining items"))
+					.Text(NSLOCTEXT("RE2UE", "Cancel", "Cancel"))
 					.OnClicked_Lambda([this, Cancel = Args._OnCancel]
 					{
 						Cancel.Execute();

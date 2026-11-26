@@ -57,7 +57,11 @@ public:
 		if (!Test->TestTrue(TEXT("Write task results PNG"), FFileHelper::SaveArrayToFile(PNG, *Path))) return true;
 		Test->AddInfo(FString::Printf(TEXT("Slate capture: %s (%d x %d)"), *Path, Size.X, Size.Y));
 		const float ListHeight = Results->List->GetCachedGeometry().GetLocalSize().Y;
-		Test->AddInfo(FString::Printf(TEXT("%s: list height %.1f"), Names[Shot], ListHeight));
+		const FGeometry& Panel = Results->GetCachedGeometry();
+		const FGeometry& Button = Results->CancelButton->GetCachedGeometry();
+		const float FooterGap = Panel.GetLocalSize().Y - Panel.AbsoluteToLocal(Button.GetAbsolutePositionAtCoordinates(FVector2D(0, 1))).Y;
+		Test->AddInfo(FString::Printf(TEXT("%s: list height %.1f, footer bottom inset %.1f"), Names[Shot], ListHeight, FooterGap));
+		Test->TestTrue(TEXT("Footer stays at the panel bottom padding"), FMath::IsNearlyEqual(FooterGap, 16.f, 1.f));
 		if (Shot <= 2)
 		{
 			const auto Last = Results->List->WidgetFromItem(Results->Rows.Last());
@@ -71,7 +75,7 @@ public:
 			else if (Shot == 1)
 			{
 				ExpandedListHeight = ListHeight;
-				Test->TestTrue(TEXT("Last row expansion moves the footer down"), ListHeight > CollapsedListHeight + 1.f);
+				Test->TestTrue(TEXT("Last row expansion increases the list height"), ListHeight > CollapsedListHeight + 1.f);
 				Area->SetExpanded(false);
 			}
 			else
@@ -96,8 +100,6 @@ public:
 		else
 		{
 			Test->TestTrue(TEXT("Overflowing list can scroll to the last row"), Results->List->GetScrollOffset() > 0.f);
-			const FGeometry& Footer = Results->CancelButton->GetCachedGeometry();
-			Test->TestTrue(TEXT("Footer fits inside reduced window"), Footer.GetLayoutBoundingRect().Bottom <= Results->GetCachedGeometry().GetLayoutBoundingRect().Bottom);
 			return true;
 		}
 		++Shot;
@@ -140,6 +142,9 @@ bool FRETaskResultsTest::RunTest(const FString&)
 			Fixture->Items[3].Outcome = EREItemOutcome::Cancelled;
 			Fixture->Message = NSLOCTEXT("RE2UE", "CancellingMainAssetsAlreadyBeingSavedWillFinishFirst", "Cancelling; main assets already being saved will finish first").ToString();
 		});
+	const auto CancelLabel = StaticCastSharedRef<STextBlock>(Widget->CancelButton->GetContent());
+	TestEqual(TEXT("Task button uses the localized Cancel label"), CancelLabel->GetText().ToString(),
+		NSLOCTEXT("RE2UE", "Cancel", "Cancel").ToString());
 	TestEqual(TEXT("Only request rows"), Widget->Rows.Num(), 4);
 	TestTrue(TEXT("Prepared item remains pending import"), Widget->ProcessedText->GetText().ToString().Contains(TEXT("2 / 4")));
 	TestTrue(TEXT("Warning visible on successful parent"), Widget->RowStatus(2).ToString().Contains(TEXT("1")));
