@@ -47,9 +47,8 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	{
 		return R.Fail(TEXT("meshlet layout"), Layout, TEXT("invalid LOD count or buffer pointer"));
 	}
-	auto ReadName = [&](uint64 Offset) -> FString
+	auto ReadName = [&](uint16 Index, uint64 Offset) -> FString
 	{
-		const uint16 Index = R.Read<uint16>(Offset, TEXT("name index"));
 		if (Index >= NameCount)
 		{
 			R.Fail(TEXT("name index"), Offset, TEXT("outside name table"));
@@ -79,7 +78,8 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 		for (uint32 I = 0; I < BoneCount; ++I)
 		{
 			FREBone Bone;
-			Bone.Name = ReadName(BoneIndices + I * 2);
+			const uint64 NameEntry = BoneIndices + I * 2;
+			Bone.Name = ReadName(R.Read<uint16>(NameEntry, TEXT("bone name index")), NameEntry);
 			Bone.Parent = R.Read<int16>(Hierarchy + I * 16 + 2, TEXT("bone parent"));
 			if (Bone.Parent < -1 || Bone.Parent >= int32(I))
 			{
@@ -118,9 +118,24 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	{
 		return false;
 	}
-	for (uint32 I = 0; I < MaterialCount; ++I)
+	// Keep the authored slot order for UE. Unlike ordinary MESH submeshes, MPLY
+	// clusters identify a material by its index in the raw name table.
+	TArray<int32> SlotByNameIndex;
+	SlotByNameIndex.Init(INDEX_NONE, NameCount);
+	for (uint32 Slot = 0; Slot < MaterialCount; ++Slot)
 	{
-		Mesh.Materials.Add(ReadName(MaterialIndices + I * 2));
+		const uint64 NameEntry = MaterialIndices + Slot * 2;
+		const uint16 NameIndex = R.Read<uint16>(NameEntry, TEXT("material name index"));
+		Mesh.Materials.Add(ReadName(NameIndex, NameEntry));
+		if (!R.Ok())
+		{
+			return false;
+		}
+		if (SlotByNameIndex[NameIndex] != INDEX_NONE)
+		{
+			return R.Fail(TEXT("material name index"), NameEntry, TEXT("duplicate material slot"));
+		}
+		SlotByNameIndex[NameIndex] = Slot;
 	}
 	const int32 LODCount = bThumbnail ? 1 : Mesh.SourceLODCount;
 	for (int32 LODIndex = 0; LODIndex < LODCount; ++LODIndex)
@@ -152,12 +167,13 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			}
 			const uint32 VertexCount = R.Read<uint8>(Entry + 12, TEXT("cluster vertex count"));
 			const uint32 IndexCount = uint32(R.Read<uint8>(Entry + 13, TEXT("cluster face count"))) * 3;
-			const uint32 Material = R.Read<uint8>(Entry + 14, TEXT("cluster material"));
+			const uint32 MaterialNameIndex = R.Read<uint8>(Entry + 14, TEXT("cluster material"));
 			const uint64 Packed = R.Read<uint64>(Compact + I * 16, TEXT("compact cluster"));
 			const uint32 Flags = R.Read<uint32>(Entry + 28, TEXT("cluster flags"));
 			const bool bSkin = !bWilds && (Flags & 0x40);
-			if (!VertexCount || !IndexCount || Material >= MaterialCount || VertexCount != (Packed & 255) ||
-			    IndexCount != ((Packed >> 8) & 511) || Material != ((Packed >> 23) & 255))
+			if (!VertexCount || !IndexCount || MaterialNameIndex >= NameCount || SlotByNameIndex[MaterialNameIndex] == INDEX_NONE ||
+			    VertexCount != (Packed & 255) ||
+			    IndexCount != ((Packed >> 8) & 511) || MaterialNameIndex != ((Packed >> 23) & 255))
 			{
 				return R.Fail(TEXT("cluster header"), Entry, TEXT("invalid or inconsistent geometry counts/material"));
 			}
@@ -253,7 +269,7 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 				               (R.Read<uint16>(Entry + 16 + Axis * 4, TEXT("cluster center")) / 65535.0 - 0.5) * CenterScale;
 			}
 			FRESubMesh Sub;
-			Sub.Material = Material;
+			Sub.Material = SlotByNameIndex[MaterialNameIndex];
 			Sub.FirstVertex = LOD.Vertices.Num();
 			Sub.VertexCount = VertexCount;
 			for (uint32 V = 0; V < VertexCount; ++V)
