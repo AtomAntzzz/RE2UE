@@ -1,0 +1,313 @@
+{
+  "steam_build": 24901913,
+  "native_platform": "x64",
+  "mesh_suffix": "1808282334",
+  "mesh_internal": 386270720,
+  "validate": {
+    "requested": 5065,
+    "validated_with_warnings": 5064,
+    "without_warnings": 0,
+    "failed": [
+      {
+        "key": "DMC5|DMC5|props/mesh/sm1390_l08_royalisland/sm1390_l08_royalisland.mesh||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "asset": "",
+        "issues": [
+          {
+            "code": "InvalidMesh",
+            "message": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/props/mesh/sm1390_l08_royalisland/sm1390_l08_royalisland.mesh.1808282334: UV at offset 0x51728: non-finite UV",
+            "path": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/props/mesh/sm1390_l08_royalisland/sm1390_l08_royalisland.mesh.1808282334"
+          }
+        ]
+      }
+    ],
+    "not_run": 0,
+    "mesh_count_by_issue_code": {
+      "ApproximateMaterial": 5064,
+      "MissingMaterial": 592,
+      "MissingSource": 4404,
+      "DefaultOpacity": 203,
+      "DefaultMaterialSlot": 157,
+      "SharedMaterialFile": 3855,
+      "ImplicitRootSkinning": 86,
+      "SurfaceApproximation": 104,
+      "IncompatibleTextureShape": 2,
+      "MissingSecondaryUV": 1,
+      "AmbiguousMaterial": 85,
+      "InvalidMesh": 1
+    }
+  },
+  "import": {
+    "pid": 76296,
+    "count": 22,
+    "outputs_by_filename_prefix": {
+      "T": 167,
+      "MI": 115,
+      "SKEL": 13,
+      "SK": 13,
+      "SM": 9,
+      "MR": 11
+    }
+  },
+  "reload": {
+    "pid": 55228,
+    "matching_declared_material_names": 22,
+    "matching_lod_counts": 22,
+    "primary_lods": 42,
+    "material_slots_across_lods": 204,
+    "coincident_static_triangles": {
+      "material": "pipestrimsgirder_dirty_Mat",
+      "source": 13856,
+      "identical_position": 12
+    }
+  },
+  "formal_library": {
+    "original": 5040,
+    "added": 25,
+    "missing": 0,
+    "catalog_rows": 60573,
+    "package_sha256": "8e779c9b4516b422618349ff0c1f4232c587aa70de9c516beffea703a254ac48",
+    "added_members": [
+      "DMC5/REAssetLibrary_DMC5_thumbnails/box.mesh-198220019.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/cylinder.mesh-1853555284.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/eyeball.mesh-2504022905.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/l04_08_secret03.mesh-4069048208.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/l05_03_shipyard.mesh-1019120220.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/l05_60_shipyard10.mesh-3691609934.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/l05_61_shipyard11.mesh-3729265991.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/l05_62_shipyard12.mesh-3633032028.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/l05_63_shipyard13.mesh-3670720853.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/l07_18_connect04.mesh-839288930.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/l14_07_bossarealast.mesh-3616676962.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/mesh_03_wp08_002_0000_00.mesh-2126478187.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/mesh_capcom_other_vectoraxis00_00.mesh-1811836727.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/orb000_1.mesh-2613399568.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/orb001_0.mesh-633886915.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/sm00018_vfxdevtest_00.mesh-234772997.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/sm00024_vfxlooktable_00.mesh-504251000.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/sm0855_m04breakablebridge04.mesh-4220297880.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/sm0937_explosiondrumcan.mesh-1559132553.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/sm1191_cerberusfloor_water.mesh-2937690383.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/sm1222_paperb.mesh-2264450030.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/sphere.mesh-2043561481.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/wp08_001.mesh-3623578786.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/wp08_001_00.mesh-1176235541.jp2",
+      "DMC5/REAssetLibrary_DMC5_thumbnails/wp08_002.mesh-1074951285.jp2"
+    ]
+  },
+  "formal_editor": {
+    "pid": 70844,
+    "package": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\DMC5.reassetlib",
+    "sha256": "8e779c9b4516b422618349ff0c1f4232c587aa70de9c516beffea703a254ac48",
+    "root": "F:/Reverse/REEngine/DMC5/24901913/ModelSources",
+    "platform": "x64",
+    "target": "/Game/DMC5",
+    "result": "<REItemOutcome.VALIDATED: 1>"
+  },
+  "restart_and_override": {
+    "pid": 73480,
+    "package": {
+      "pid": 73480,
+      "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\DMC5.reassetlib",
+      "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\DMC5.reassetlib",
+      "redirected": false,
+      "file_id": 9007199255802865,
+      "size": 151527088,
+      "types": [
+        "chain",
+        "mesh",
+        "chain2"
+      ],
+      "game_info": "DMC5/GameInfo_DMC5.json",
+      "game_info_sha256": "461be9d4275559746338914efa7d4d67a36037957d4af404fbe3f591c54bdd49"
+    },
+    "binding": "F:/Reverse/REEngine/DMC5/24901913/ModelSources",
+    "scalar": "RoughnessScale",
+    "initial": 1.0,
+    "marker": 0.37129,
+    "results": [
+      {
+        "override": false,
+        "items": [
+          {
+            "key": "DMC5|DMC5|props/mesh/sm0268_wallframe/sm0268_wallframe.mesh||",
+            "outcome": "<REItemOutcome.SKIPPED: 3>",
+            "asset": "/Game/RE2UEAcceptance/DMC5_24901913/props/mesh/sm0268_wallframe/SM_sm0268_wallframe"
+          },
+          {
+            "key": "DMC5|DMC5|character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh||",
+            "outcome": "<REItemOutcome.SKIPPED: 3>",
+            "asset": "/Game/RE2UEAcceptance/DMC5_24901913/character/player/pl0000_nero/pl0000_01_head/SK_pl0000_01"
+          }
+        ],
+        "value": 0.371289998292923
+      },
+      {
+        "override": true,
+        "items": [
+          {
+            "key": "DMC5|DMC5|props/mesh/sm0268_wallframe/sm0268_wallframe.mesh||",
+            "outcome": "<REItemOutcome.IMPORTED: 2>",
+            "asset": "/Game/RE2UEAcceptance/DMC5_24901913/props/mesh/sm0268_wallframe/SM_sm0268_wallframe"
+          },
+          {
+            "key": "DMC5|DMC5|character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh||",
+            "outcome": "<REItemOutcome.IMPORTED: 2>",
+            "asset": "/Game/RE2UEAcceptance/DMC5_24901913/character/player/pl0000_nero/pl0000_01_head/SK_pl0000_01"
+          }
+        ],
+        "value": 1.0
+      }
+    ]
+  },
+  "browser_visible_items": 16977,
+  "tests": [
+    {
+      "fullTestPath": "RE2UE.Formats.DMC5.Model",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "fullTestPath": "RE2UE.Formats.CurrentDD2Mesh",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "fullTestPath": "RE2UE.Import.DMC5.SavedLODs",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "local_evidence_directory": "F:\\Reverse\\REEngine\\DMC5\\24901913",
+  "sha256": {
+    "final-full.json": "9dc5cd0c926302e59afd33dfab261244c512fe1f2f599380f28d52bf7865a823",
+    "import.json": "c026f6ad5080461c4b3c7709d4de27b039a45aec254d96ab3ba45b29db560d90",
+    "rhi-reload.json": "3d2afbe80cdac1f2f2c48e994e8ee5043abb7a3d4c478af6a504505cc8bcb2d8",
+    "triangles.json": "94a686700389e66342fc1e92cea0e57dc903faf4bb9d9def3139537df206a9d4",
+    "formal-check.json": "9b574ed28dfd58e5019f2052c23ad307b3a5814e453d7b67e77440e39ece1b50",
+    "ordinary-editor.json": "4bb52c6f93a02356c2e29d586ee8dbebe09b254debebc83656e1771c9ede17c2",
+    "ordinary-restart.json": "2e2f5ba2140658611c550b3613347006cb158c799ef84db15474a390ea768c6d",
+    "saved-final/index.json": "66843a4e701ab87fcd739daee8fd4ca622608e84680ab57e67e894d24ef7ecf5",
+    "nero-lookdev.png": "d93461a3a8a9a1acf571bb72b867bd8cc64381546f23b01d68db18e77063d4e7",
+    "orientation-import.json": "722ad859d7440123649d0772c5e6dc6d74f8d2a7b382d63922664b20b87c6c5b",
+    "orientation-front.json": "d8ead44b22b7e62dd1921ce213e161ac038edcded414e307485f7c19c52b534d",
+    "orientation-front.png": "b3cbe10fdee631dfc8771bba213f2fb87e6ee538df4126746fc08d7741b20c9f"
+  },
+  "orientation": {
+    "directory": "/Game/RE2UEAcceptance/DMC5_Orientation24901913",
+    "import": {
+      "pid": 12456,
+      "rows": [
+        {
+          "key": "DMC5|DMC5|character/player/pl0000_nero/pl0000_body/pl0000.mesh||",
+          "asset": "/Game/RE2UEAcceptance/DMC5_Orientation24901913/character/player/pl0000_nero/pl0000_body/SK_pl0000",
+          "outcome": "<REItemOutcome.IMPORTED: 2>"
+        },
+        {
+          "key": "DMC5|DMC5|character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh||",
+          "asset": "/Game/RE2UEAcceptance/DMC5_Orientation24901913/character/player/pl0000_nero/pl0000_01_head/SK_pl0000_01",
+          "outcome": "<REItemOutcome.IMPORTED: 2>"
+        },
+        {
+          "key": "DMC5|DMC5|character/player/pl0000_nero/pl0000_03_hair/pl0000_03.mesh||",
+          "asset": "/Game/RE2UEAcceptance/DMC5_Orientation24901913/character/player/pl0000_nero/pl0000_03_hair/SK_pl0000_03",
+          "outcome": "<REItemOutcome.IMPORTED: 2>"
+        },
+        {
+          "key": "DMC5|DMC5|character/player/pl0000_nero/pl0000_07_bandagearm/pl0000_07.mesh||",
+          "asset": "/Game/RE2UEAcceptance/DMC5_Orientation24901913/character/player/pl0000_nero/pl0000_07_bandagearm/SK_pl0000_07",
+          "outcome": "<REItemOutcome.IMPORTED: 2>"
+        }
+      ]
+    },
+    "reload": {
+      "pid": 25752,
+      "meshes": {
+        "pl0000_body": {
+          "center": [
+            271.21349716186523,
+            6.523454666137695,
+            96.68212726712227
+          ],
+          "extent": [
+            54.26951217651367,
+            27.88279914855957,
+            96.76602336764336
+          ],
+          "materials": [
+            "m_coat",
+            "m_glove",
+            "m_handL",
+            "m_leg",
+            "m_body",
+            "m_hood",
+            "m_corduroy"
+          ]
+        },
+        "pl0000_01_head": {
+          "center": [
+            259.7937421798706,
+            2.540131092071533,
+            172.2884979248047
+          ],
+          "extent": [
+            12.95250415802002,
+            11.818641185760498,
+            17.841110229492188
+          ],
+          "materials": [
+            "m_head",
+            "m_eyelash",
+            "m_eyebrow",
+            "m_eyeshadow",
+            "m_eyewet",
+            "m_eyeduct",
+            "m_teeth",
+            "m_eyeouter",
+            "m_eye",
+            "m_beard"
+          ]
+        },
+        "pl0000_03_hair": {
+          "center": [
+            259.97798585891724,
+            2.6387224197387695,
+            181.77464294433594
+          ],
+          "extent": [
+            10.933855533599854,
+            13.507855415344238,
+            12.458480834960938
+          ],
+          "materials": [
+            "m_hair"
+          ]
+        },
+        "pl0000_07_bandagearm": {
+          "center": [
+            222.37338638305664,
+            -1.6470987796783447,
+            135.98147583007812
+          ],
+          "extent": [
+            9.862171173095703,
+            7.595869779586792,
+            8.63031005859375
+          ],
+          "materials": [
+            "m_bandage"
+          ]
+        }
+      },
+      "camera": [
+        271.21349716186523,
+        175.86399555951357,
+        130.68212726712227
+      ]
+    },
+    "thumbnail_comparison_count": 2
+  }
+}
