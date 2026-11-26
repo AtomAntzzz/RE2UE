@@ -64,7 +64,7 @@ void SRETaskResults::Construct(const FArguments& Args)
 			]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0,8)[SAssignNew(Progress, SProgressBar)]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0,0,0,10)[SAssignNew(Message, STextBlock).AutoWrapText(true)]
-			+ SVerticalBox::Slot().FillHeight(1)
+			+ SVerticalBox::Slot().FillContentHeight(0.f, 1.f)
 			[
 				SAssignNew(List, SListView<FRowIndex>)
 				.ListItemsSource(&Rows).SelectionMode(ESelectionMode::None)

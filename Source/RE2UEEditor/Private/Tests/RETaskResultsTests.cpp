@@ -26,6 +26,8 @@ class FRETaskResultsCaptureCommand : public IAutomationLatentCommand
 	FString Directory;
 	int32 Frames = 0;
 	int32 Shot = 0;
+	float CollapsedListHeight = 0.f;
+	float ExpandedListHeight = 0.f;
 
 public:
 	FRETaskResultsCaptureCommand(FAutomationTestBase* InTest, TSharedRef<SWindow> InWindow,
@@ -48,22 +50,57 @@ public:
 		if (!Test->TestTrue(TEXT("Capture native task results pixels"), FSlateApplication::Get().TakeScreenshot(Window, Pixels, Size))) return true;
 		TArray64<uint8> PNG;
 		FImageUtils::PNGCompressImageArray(Size.X, Size.Y, Pixels, PNG);
-		const TCHAR* Names[] = {TEXT("task-results-collapsed.png"), TEXT("task-results-expanded.png"), TEXT("task-results-cancelled.png")};
+		const TCHAR* Names[] = {TEXT("task-results-collapsed.png"), TEXT("task-results-last-open.png"),
+			TEXT("task-results-last-closed.png"), TEXT("task-results-expanded.png"), TEXT("task-results-cancelled.png"),
+			TEXT("task-results-small-window.png")};
 		const FString Path = Directory / Names[Shot];
 		if (!Test->TestTrue(TEXT("Write task results PNG"), FFileHelper::SaveArrayToFile(PNG, *Path))) return true;
 		Test->AddInfo(FString::Printf(TEXT("Slate capture: %s (%d x %d)"), *Path, Size.X, Size.Y));
-		if (++Shot == 3) return true;
-		if (Shot == 1)
+		const float ListHeight = Results->List->GetCachedGeometry().GetLocalSize().Y;
+		Test->AddInfo(FString::Printf(TEXT("%s: list height %.1f"), Names[Shot], ListHeight));
+		if (Shot <= 2)
 		{
-			Results->Expanded.Add(0);
-			Results->List->RebuildList();
+			const auto Last = Results->List->WidgetFromItem(Results->Rows.Last());
+			if (!Test->TestTrue(TEXT("Last row is present"), Last.IsValid())) return true;
+			auto Area = StaticCastSharedPtr<SExpandableArea>(Last->GetContent());
+			if (Shot == 0)
+			{
+				CollapsedListHeight = ListHeight;
+				Area->SetExpanded(true);
+			}
+			else if (Shot == 1)
+			{
+				ExpandedListHeight = ListHeight;
+				Test->TestTrue(TEXT("Last row expansion moves the footer down"), ListHeight > CollapsedListHeight + 1.f);
+				Area->SetExpanded(false);
+			}
+			else
+			{
+				Test->TestTrue(TEXT("Last row collapse releases its list space"), ListHeight < ExpandedListHeight - 1.f);
+				Test->TestTrue(TEXT("Collapsed rows recover their original layout"), FMath::IsNearlyEqual(ListHeight, CollapsedListHeight, 1.f));
+				const auto First = Results->List->WidgetFromItem(Results->Rows[0]);
+				StaticCastSharedPtr<SExpandableArea>(First->GetContent())->SetExpanded(true);
+			}
 		}
-		else
+		else if (Shot == 3)
 		{
 			Results->CancelButton->SimulateClick();
 			Test->TestTrue(TEXT("Cancel button invokes bound request"), Results->GetTask.Execute().bCancelRequested);
 			Test->TestFalse(TEXT("Clicked button is disabled"), Results->CancelButton->IsEnabled());
 		}
+		else if (Shot == 4)
+		{
+			Window->Resize(FVector2D(640, 240));
+			Results->List->RequestScrollIntoView(Results->Rows.Last());
+		}
+		else
+		{
+			Test->TestTrue(TEXT("Overflowing list can scroll to the last row"), Results->List->GetScrollOffset() > 0.f);
+			const FGeometry& Footer = Results->CancelButton->GetCachedGeometry();
+			Test->TestTrue(TEXT("Footer fits inside reduced window"), Footer.GetLayoutBoundingRect().Bottom <= Results->GetCachedGeometry().GetLayoutBoundingRect().Bottom);
+			return true;
+		}
+		++Shot;
 		Frames = 0;
 		return false;
 	}
