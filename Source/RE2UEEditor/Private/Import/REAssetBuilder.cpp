@@ -2,6 +2,7 @@
 #include "REMeshBuilder.h"
 #include "REMaterialRoute.h"
 #include "REAnimationBuilder.h"
+#include "REOwnedChain.h"
 #include "REChainBuilder.h"
 #include "RESceneBuilder.h"
 #include "REMotfsmImporter.h"
@@ -918,6 +919,10 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	{
 		if (auto* Sequence = Cast<UAnimSequence>(Object))
 		{
+			if (Prepared.OwnedChain)
+			{
+				AttachOwnedChain(*Prepared.OwnedChain, Mesh, Request, Completed, Result);
+			}
 			Sequence->WaitOnExistingCompression();
 			if (!Sequence->IsCompressedDataValid())
 			{

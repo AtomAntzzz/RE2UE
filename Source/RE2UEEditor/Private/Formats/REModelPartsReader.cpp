@@ -22,14 +22,14 @@ namespace
 	{
 		TMap<uint64, FLayout> Types;
 		FString Error;
-		FSchema()
+		explicit FSchema(const TCHAR* Filename)
 		{
 			FString Text;
 			TSharedPtr<FJsonObject> Json;
-			const FString Path = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Config/RSZ/OnimushaModelParts.json");
+			const FString Path = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Config/RSZ") / Filename;
 			if (!FFileHelper::LoadFileToString(Text, *Path) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json))
 			{
-				Error = TEXT("Could not load exact Onimusha model-parts schema");
+				Error = TEXT("Could not load exact RSZ schema: ") + Path;
 				return;
 			}
 			for (const auto& Pair : Json->Values)
@@ -79,7 +79,7 @@ namespace
 		uint32 Count = 0;
 		bool bPfb = false;
 		FDocument(TConstArrayView<uint8> Bytes, const FString& Source, FString& Error) : R(Bytes, Source, Error) {}
-		bool Read(TConstArrayView<uint8> Bytes, const TCHAR* RequiredType = nullptr)
+		bool Read(TConstArrayView<uint8> Bytes, const TCHAR* RequiredType = nullptr, bool bChainOwner = false)
 		{
 			const uint32 Magic = R.Read<uint32>(0, TEXT("container magic"));
 			bPfb = Magic == 0x00424650;
@@ -114,7 +114,9 @@ namespace
 			{
 				return false;
 			}
-			static const FSchema Schema;
+			static const FSchema ModelPartsSchema(TEXT("OnimushaModelParts.json"));
+			static const FSchema OwnerSchema(TEXT("ChainOwners.json"));
+			const FSchema& Schema = bChainOwner ? OwnerSchema : ModelPartsSchema;
 			if (!Schema.Error.IsEmpty())
 			{
 				return R.Fail(TEXT("schema"), 0, *Schema.Error);
@@ -165,7 +167,7 @@ namespace
 				const FLayout* Layout = Schema.Types.Find((uint64(Type) << 32) | CRC);
 				if (!Layout)
 				{
-					return R.Fail(TEXT("exact schema"), Info + I * 8, *FString::Printf(TEXT("unsupported model-parts type %08x / CRC %08x"), Type, CRC));
+					return R.Fail(TEXT("exact schema"), Info + I * 8, *FString::Printf(TEXT("unsupported RSZ type %08x / CRC %08x"), Type, CRC));
 				}
 				auto& Instance = Instances[I];
 				Instance.Name = Layout->Name;
@@ -266,6 +268,67 @@ namespace
 		return Path;
 	}
 } // namespace
+
+bool RE2UE::ReadChainOwner(TConstArrayView<uint8> Bytes, const FString& Source, const FString& MeshResource, TArray<FString>& References, FString& Error, bool bChain2)
+{
+	FDocument D(Bytes, Source, Error);
+	const TCHAR* ChainType = bChain2 ? TEXT("via.motion.Chain2") : TEXT("via.motion.Chain");
+	if (!D.Read(Bytes, ChainType, true))
+	{
+		return false;
+	}
+	if (D.Instances.IsEmpty())
+	{
+		// This mesh is in the candidate's resource table, but it declares no chain component.
+		// Do not infer a universal default from a different prefab that does declare one.
+		References.AddUnique(FString());
+		return true;
+	}
+	const uint32 Count = D.R.Read<uint32>(4, TEXT("game-object count"));
+	if (!D.bPfb || !D.R.Range(56, Count, 12, TEXT("game-object table")))
+	{
+		return D.R.Fail(TEXT("owner"), 0, TEXT("expected PFB18 game objects"));
+	}
+	for (uint32 G = 0; G < Count; ++G)
+	{
+		const int32 First = D.R.Read<int32>(56 + G * 12, TEXT("object"));
+		const int32 Components = D.R.Read<int32>(64 + G * 12, TEXT("component count"));
+		if (First < 0 || Components < 0 || int64(First) + Components >= D.Objects.Num())
+		{
+			return D.R.Fail(TEXT("components"), 56 + G * 12, TEXT("invalid component range"));
+		}
+		int32 EnabledMeshes = 0;
+		bool bMatches = false, bExternalTarget = false;
+		TArray<FString> Chains;
+		for (int32 C = 1; C <= Components; ++C)
+		{
+			const FInstance& I = D.Instances[D.Objects[First + C]];
+			if (I.Name == TEXT("via.render.Mesh") && D.Scalar<uint8>(I, TEXT("Enabled")))
+			{
+				++EnabledMeshes;
+				if (Resource(I.Fields.FindChecked(I.Fields.Contains(TEXT("Mesh")) ? TEXT("Mesh") : TEXT("v2")).String) == Resource(MeshResource))
+				{
+					bMatches = true;
+					bExternalTarget |= D.Scalar<uint8>(I, TEXT("SharedSkeleton")) != 0;
+				}
+			}
+			if (I.Name == ChainType && D.Scalar<uint8>(I, TEXT("Enabled")))
+			{
+				Chains.Add(Resource(I.Fields.FindChecked(bChain2 ? TEXT("v4") : TEXT("ChainAsset")).String));
+				bExternalTarget |= D.Scalar<FGuid>(I, bChain2 ? TEXT("v29") : TEXT("ReduceParentObject")).IsValid();
+			}
+		}
+		if (bMatches)
+		{
+			if (EnabledMeshes != 1 || Chains.Num() > 1 || bExternalTarget)
+			{
+				return D.R.Fail(TEXT("chain owner"), 56 + G * 12, TEXT("multiple active components or external target on the mesh owner"));
+			}
+			References.AddUnique(Chains.IsEmpty() ? FString() : Chains[0]);
+		}
+	}
+	return D.R.Ok();
+}
 
 bool RE2UE::ReadModelPartsOwner(TConstArrayView<uint8> Bytes, const FString& Source, const FString& MeshResource, TArray<FString>& Infos, FString& Error)
 {

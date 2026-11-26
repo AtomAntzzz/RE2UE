@@ -1,0 +1,75 @@
+{
+  "engine": "UE 5.8 Win64, isolated ThumbHost, NullRHI",
+  "module": "UnrealEditor-RE2UEEditor-2637.dll",
+  "games": {
+    "ONIMUSHA": {
+      "inputs": {
+        "art/model/item/it0/it012_0017/it012_0017_00.mesh.260209350": "8a99658e7399031a1b6d3d3d49a4492bf085a6a7b004ec015ade9c2fa32f712e",
+        "art/model/item/it0/it012_0017/it012_0017_00.chain2.17": "d55cc2562731ecff9d2b111cdeea86682c704671ef11f34174ee3a5aa6a56333",
+        "gamedesign/action/enemy/em510/common/shell/shl_e510_010/shl_e510_010.pfb.18": "5999a66431e65374933e27cbfb3db6423d67ccd1fd442bd1f12f0d6a8f76f690"
+      },
+      "tests": [
+        {
+          "name": "RE2UE.OwnedChain.Import",
+          "report_utc": "2026.11.26-01.49.26",
+          "instance": "ATOMANT-002-56012",
+          "state": "Success",
+          "warnings": 2,
+          "errors": 0,
+          "report_sha256": "f98946972323a6208217a6badc0aacda792c5ec7cafaf0a176a9fdf6946116e7"
+        },
+        {
+          "name": "RE2UE.OwnedChain.Reload",
+          "report_utc": "2026.11.26-01.50.37",
+          "instance": "ATOMANT-002-1560",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0,
+          "report_sha256": "78f47088313f0a75f092fceb89aecae4f300c32a257285e1cad033091e6131d4"
+        }
+      ],
+      "mesh_package": "/Game/RE2UEAcceptance/OwnedChain/ONIMUSHA/C0D7440B48FC484705132C98636DA86D/SK_it012_0017_00",
+      "chain_outputs": {
+        "ABP_it012_0017_00.uasset": "56f8b35ce9fbdf4c11fad513345e1ccf947b47d7a681293a540d5bb1c6421c68",
+        "PA_it012_0017_00.uasset": "a914e81537f22cf75f270ebb386e7776c8e19982788746930a31e4479778b88b",
+        "SKEL_it012_0017_00.uasset": "d51e62955ba4a1aa5cce96b438315d6e068a24fb434bdb76b422c214b48b9d85",
+        "SK_it012_0017_00.uasset": "ffbe7b343945868272cd39b69c5a145e3fba4557804677cfd744d6b4ab3757fe"
+      }
+    },
+    "PRAGMATA": {
+      "inputs": {
+        "character/ch/ch09/ch0900/20/ch0900_20.mesh.251121828": "b25019bfb51f29299eaabf13ca3a662ee3aaec9b7a6152a2a388aadbef3605e2",
+        "character/ch/ch09/ch0900/20/ch0900_20_chain.chain.55": "5a6bcf955a8754639e541fa9b0634ea14ee6f9a0a22ef0fcb193c9684ab05b90",
+        "character/prefab/ch09000/ch09000_hair.pfb.18": "dc7f02bfa0f6df63d28e32735644f26982a1c378c19a06d530939a9d787abfee"
+      },
+      "tests": [
+        {
+          "name": "RE2UE.OwnedChain.Import",
+          "report_utc": "2026.11.26-01.49.25",
+          "instance": "ATOMANT-002-65148",
+          "state": "Success",
+          "warnings": 2,
+          "errors": 0,
+          "report_sha256": "438b92b144f6b85a3ab8f7ef72c66c49ce242c2bd5281870cb851a96767f68a0"
+        },
+        {
+          "name": "RE2UE.OwnedChain.Reload",
+          "report_utc": "2026.11.26-01.50.32",
+          "instance": "ATOMANT-002-66320",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0,
+          "report_sha256": "37088b4bd96fd215da394d6d95d88ad46e489b35c9e2291a3deb74e271b8c01b"
+        }
+      ],
+      "mesh_package": "/Game/RE2UEAcceptance/OwnedChain/PRAGMATA/E617963E4D2272E212D4999DFBA42DDC/SK_ch0900_20",
+      "chain_outputs": {
+        "ABP_ch0900_20_chain.uasset": "5a544e1a21485b9b896dce28db4da6ece74958cc10c51655e061fcfb15cb1a55",
+        "PA_ch0900_20_chain.uasset": "61e2d432dacdba7b14dc0f63a7f0e9ccf8090bda177e4bbbb7885e0ce696b37f",
+        "SKEL_ch0900_20.uasset": "de58edcab4efb207a3e4838b22c8b1c3f97836cb35b979e44ce1bfc81bf7005a",
+        "SK_ch0900_20.uasset": "d31ed9c489dab68aad94e58bba93129a073b00934d1752df272197333cf2a4c3"
+      }
+    }
+  },
+  "module_sha256": "8eea981b79b496759a3067a86e4aa89281fc1ca5a1d85ba946bb2a3cba316e2f"
+}

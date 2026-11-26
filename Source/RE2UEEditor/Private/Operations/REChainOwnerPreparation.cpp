@@ -1,0 +1,68 @@
+#include "REChainOwnerPreparation.h"
+#include "REMaterialResolver.h"
+#include "Formats/REModelPartsReader.h"
+#include "Misc/FileHelper.h"
+
+void RE2UE::PrepareOwnedChain(FREPreparedAsset& Out, const FREAssetLibrary& Library, const FRESourceBinding& Binding, FREMaterialResolver* Resolver)
+{
+	FREMaterialResolver Local(Binding.Root / TEXT("natives") / Binding.Platform, Library);
+	const TArray<FString> Owners = (Resolver ? *Resolver : Local).MeshOwners(Out.Source);
+	TArray<FString> References;
+	FString Error;
+	auto Report = [&](const FString& Path, const FString& Message)
+	{
+		Issue(Out.Result, TEXT("ChainOwnerUnresolved"), TEXT("Physics"), Path, Message,
+		    NSLOCTEXT("RE2UE", "ReviewSourceChainOwner", "Check the source prefab's mesh and chain components.").ToString(), false);
+	};
+	for (const FString& Path : Owners)
+	{
+		if (!Path.EndsWith(TEXT(".pfb.18")))
+		{
+			continue;
+		}
+		TArray<uint8> Bytes;
+		if (!FFileHelper::LoadFileToArray(Bytes, *Path))
+		{
+			Report(Path, NSLOCTEXT("RE2UE", "ChainOwnerUnreadable", "Could not read the mesh owner prefab.").ToString());
+			return;
+		}
+		Out.Files.Add({Path, Bytes.Num(), IFileManager::Get().GetTimeStamp(*Path)});
+		if (!ReadChainOwner(Bytes, Path, Out.LogicalPath, References, Error, Library.Game == TEXT("ONIMUSHA")))
+		{
+			Report(Path, Error);
+			return;
+		}
+	}
+	if (References.Num() > 1)
+	{
+		Report(Out.Source, NSLOCTEXT("RE2UE", "ChainOwnersDisagree", "Mesh owners specify different chain settings. Automatic physics assignment was skipped.").ToString());
+		return;
+	}
+	if (References.IsEmpty() || References[0].IsEmpty())
+	{
+		return;
+	}
+	FREAssetEntry Entry;
+	Entry.Key = Entry.Path = References[0];
+	Entry.Type = FPaths::GetExtension(Entry.Path);
+	if (Entry.Type != (Library.Game == TEXT("ONIMUSHA") ? TEXT("chain2") : TEXT("chain")) || Entry.Path.Contains(TEXT("..")) || Entry.Path.Contains(TEXT(":")) || Entry.Path.StartsWith(TEXT("/")))
+	{
+		Report(Entry.Path, NSLOCTEXT("RE2UE", "ChainOwnerInvalidResource", "The chain component has an unsupported resource path.").ToString());
+		return;
+	}
+	auto Chain = MakeShared<FREPreparedAsset>(Prepare(Library, Entry, Binding, true));
+	for (auto& Dependency : Chain->Result.Dependencies)
+	{
+		Dependency.bRequired = false;
+		Out.Result.Dependencies.Add(MoveTemp(Dependency));
+	}
+	Out.Files.Append(Chain->Files);
+	for (const auto& Detail : Chain->Result.Issues)
+	{
+		Issue(Out.Result, Detail.Code, Detail.Stage, Detail.Path, Detail.Message, Detail.Action, false);
+	}
+	if (Chain->Result.Outcome == EREItemOutcome::Validated)
+	{
+		Out.OwnedChain = MoveTemp(Chain);
+	}
+}

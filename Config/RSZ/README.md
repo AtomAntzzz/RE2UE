@@ -26,3 +26,7 @@ The format, sample SHA256 values and declared limitations are in [MOTFSM format 
 - DD2 与新 dump 的 `via.physics.SphereShape` 同一 CRC 使用不同的固定字段分组，但总存储相同；保留 DD2 已验证的字段表，没有替换已有支持。
 
 使用 `scripts/build_additional_scene_schema.py --sources Config/RSZ/AdditionalScenes.sources.json --dump-directory DUMPS --base-schema Config/RSZ/DD2Scene.json --profile GAME_SCENE_PROFILE.json [--profile ...] --output Config/RSZ/AdditionalScenes.json` 可重建。输入 profile 是实际 SCN 实例头得到的 type → CRC 列表；输入 dump 必须匹配已记录哈希。生成后用 `scripts/survey_scene_profiles.py` 和原生 Reader 测试复查同一集合。独立读取、原生读取、真实导入与重载分别见[本轮报告](../../docs/acceptance/2026-11-17-three-game-scene-chain.md)。
+
+## 模型所属 PFB18 的物理链（2026-11-26）
+
+`ChainOwners.json` 保存两款游戏实际拥有者中出现的 33 种精确 type/CRC 布局，只保留串行读取所需的字段元数据。鬼武者来自本目录 `AdditionalScenes.sources.json` 所列 `oniws-rsz-0.json`，PRAGMATA 来自同一清单的 `pragmata-c244f86.json`。原始文件的 SHA-256 与清单一致，沿用本目录 MIT 许可证。组件字段、完整源文件读取以及原生资产回归见[模型自动关联物理链](../../docs/acceptance/2026-11-26-mesh-chain-owners.md)。

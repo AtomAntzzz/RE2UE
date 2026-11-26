@@ -167,10 +167,16 @@ bool CompileChainAnimation(UAnimBlueprint* Asset, FString& Error)
 }
 
 bool RE2UE::CheckChainMesh(const FREChainFile& Chain, const USkeletalMesh* Mesh,
-    FString& Error, TArray<FString>& Warnings)
+    FString& Error, TArray<FString>& Warnings, bool bRequireAllGroups)
 {
     TArray<FBoundChain> Bound;
-    return BindGroups(Chain, Mesh, Bound, Error, Warnings);
+    if (!BindGroups(Chain, Mesh, Bound, Error, Warnings)) return false;
+    if (bRequireAllGroups && Bound.Num() != Chain.GroupCount)
+    {
+        Error = TEXT("Automatic assignment requires every source chain group to match the mesh");
+        return false;
+    }
+    return true;
 }
 
 bool RE2UE::BuildChainPhysics(UPhysicsAsset* Asset, USkeletalMesh* Mesh, const FREChainFile& Chain,

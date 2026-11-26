@@ -20,6 +20,7 @@ struct FREModelPart
 namespace RE2UE
 {
 	// PFB18 owner component association, not resource-table co-occurrence.
+	bool ReadChainOwner(TConstArrayView<uint8> Bytes, const FString& Source, const FString& MeshResource, TArray<FString>& References, FString& Error, bool bChain2 = true);
 	bool ReadModelPartsOwner(TConstArrayView<uint8> Bytes, const FString& Source, const FString& MeshResource, TArray<FString>& Infos, FString& Error);
 	bool ReadModelPartsInfo(TConstArrayView<uint8> Bytes, const FString& Source, FREModelPartsInfo& Out, FString& Error);
 	bool ReadModelPartDefinitions(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FREModelPart>& Out, FString& Error);

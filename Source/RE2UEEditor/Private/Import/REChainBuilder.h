@@ -9,7 +9,7 @@ class USkeletalMesh;
 namespace RE2UE
 {
 bool CheckChainMesh(const FREChainFile& Chain, const USkeletalMesh* Mesh,
-    FString& Error, TArray<FString>& Warnings);
+    FString& Error, TArray<FString>& Warnings, bool bRequireAllGroups = false);
 bool BuildChainPhysics(UPhysicsAsset* Asset, USkeletalMesh* Mesh, const FREChainFile& Chain,
     const FString& Source, FString& Error, TArray<FString>& Warnings);
 // Asset must be initialized by the native animation-blueprint factory/compiler.

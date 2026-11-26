@@ -60,6 +60,7 @@ struct FREPreparedAsset
 	TMap<int32, FString> MotionBankSources;
 	TMap<FString, FString> ExternalMotionSources;
 	FREChainFile Chain;
+	TSharedPtr<FREPreparedAsset> OwnedChain;
 	FREScene Scene;
 	TMap<FString, TSharedPtr<FREPreparedAsset>> SceneMeshes;
 	bool bAnimationMetadataOnly = false;

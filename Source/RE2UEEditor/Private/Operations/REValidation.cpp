@@ -1,6 +1,7 @@
 #include "REValidation.h"
 #include "REMaterialSurface.h"
 #include "REMaterialResolver.h"
+#include "REChainOwnerPreparation.h"
 #include "REModelPartsPreparation.h"
 #include "REScenePreparation.h"
 #include "RELocomotionPreparation.h"
@@ -639,6 +640,10 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	{
 		if (Entry.Type == TEXT("mesh"))
 		{
+			if (bDecode && !bSceneContext && Mode == EREMeshReadMode::Full && (Library.Game == TEXT("ONIMUSHA") || Library.Game == TEXT("PRAGMATA")) && !Out.Mesh.Bones.IsEmpty())
+			{
+				PrepareOwnedChain(Out, Library, Binding, MaterialResolver);
+			}
 			PrepareModelParts(Out, Library, Binding, MaterialResolver, bSceneContext);
 		}
 
