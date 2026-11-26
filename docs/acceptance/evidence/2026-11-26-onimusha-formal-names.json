@@ -1,0 +1,3565 @@
+[
+  {
+    "path": "art/model/character/ch0/ch001_00/00/ch001_00_00.mesh",
+    "enName": "Miyamoto Musashi · Light Kimono",
+    "zhName": "宫本武藏 · 轻装",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏",
+      "身体",
+      "Light Kimono",
+      "轻装",
+      "Outfit: Light Kimono 2",
+      "装束【轻装・贰】"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch001_00/00/ch001_00_00.mesh",
+      "body | gamedesign/system/catalogdata/playerbodypartslist_1st.user.3 | 7482 | gamedesign/action/player/_prefab/partslist/body/ch001_00_00.pfb.18 | Body | gamedesign/gui/costumechange/costumeitemdata.user.3 | 23169 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_23169 | 7d46941d-520d-4556-b30c-ef56c94b4d0a",
+      "body | gamedesign/system/catalogdata/playerbodypartslist_2nd.user.3 | 23035 | gamedesign/action/player/_prefab/partslist/body/ch001_00_00_ac.pfb.18 | Body | gamedesign/gui/costumechange/costumeitemdata.user.3 | 413 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_413 | d4c30c30-ce6b-4874-a92e-5d48f3cd8c94"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch001_00/01/ch001_00_01.mesh",
+    "enName": "Miyamoto Musashi · Haori",
+    "zhName": "宫本武藏 · 羽织",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Hellfire Haori",
+      "羽织【业火】",
+      "Moonlight Haori",
+      "羽织【白月】",
+      "Cloudbiter Haori",
+      "羽织【云龙】",
+      "Gauntlet-Hiding Haori",
+      "遮挡笼手的羽织",
+      "Striped Haori",
+      "羽织【条纹图案】",
+      "Fireman's Haori",
+      "羽织【火事场】",
+      "Velvet Haori",
+      "羽织【天鹅绒】",
+      "Morning Mist Haori",
+      "羽织【朝霞之舞】",
+      "Oni Haori",
+      "羽织【鬼事】",
+      "Master's Haori",
+      "羽织【达人羽织】",
+      "Striped Haori 2",
+      "羽织【条纹图案・贰】",
+      "Fireman's Haori 2",
+      "羽织【火事场・贰】",
+      "Velvet Haori 2",
+      "羽织【天鹅绒・贰】",
+      "Morning Mist Haori 2",
+      "羽织【朝霞之舞・贰】",
+      "Oni Haori 2",
+      "羽织【鬼事・贰】",
+      "Master's Haori 2",
+      "羽织【达人羽织・贰】",
+      "Gauntlet-Hiding Haori 2",
+      "羽织【遮挡笼手的羽织・贰】",
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏"
+    ],
+    "evidence": [
+      "cloak | gamedesign/system/_dlc/coat000000000001/catalogdata/playercloakpartslist_dlc012.user.3 | 16544 | gamedesign/action/player/_prefab/_dlc/coat000000000001/partslist/cloak/ch001_40_40.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 7749 | gamedesign/dataexcel/dlc/dlc_cloakskin00.user.3 | gamedesign/text/export/dlc/dlc_cloakskin00text.msg.23 | DLC_CloakSkin00Text_IT_7749 | fd5fcaeb-d22d-4457-ae54-42634616048e",
+      "cloak | gamedesign/system/_dlc/coat000000000001/catalogdata/playercloakpartslist_hq_dlc012.user.3 | 16544 | gamedesign/action/player/_prefab/_dlc/coat000000000001/partslist/cloak/ch001_40_40_hq.pfb.18 | ch001_40_40_HQ | gamedesign/gui/costumechange/costumeitemdata.user.3 | 7749 | gamedesign/dataexcel/dlc/dlc_cloakskin00.user.3 | gamedesign/text/export/dlc/dlc_cloakskin00text.msg.23 | DLC_CloakSkin00Text_IT_7749 | fd5fcaeb-d22d-4457-ae54-42634616048e",
+      "cloak | gamedesign/system/_dlc/coat000000000002/catalogdata/playercloakpartslist_dlc013.user.3 | 29098 | gamedesign/action/player/_prefab/_dlc/coat000000000002/partslist/cloak/ch001_40_41.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 23317 | gamedesign/dataexcel/dlc/dlc_cloakskin01.user.3 | gamedesign/text/export/dlc/dlc_cloakskin01text.msg.23 | DLC_CloakSkin01Text_IT_23317 | 8ddff0ed-4db9-44ab-83fc-2628eb98ebe6",
+      "cloak | gamedesign/system/_dlc/coat000000000002/catalogdata/playercloakpartslist_hq_dlc013.user.3 | 29098 | gamedesign/action/player/_prefab/_dlc/coat000000000002/partslist/cloak/ch001_40_41_hq.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 23317 | gamedesign/dataexcel/dlc/dlc_cloakskin01.user.3 | gamedesign/text/export/dlc/dlc_cloakskin01text.msg.23 | DLC_CloakSkin01Text_IT_23317 | 8ddff0ed-4db9-44ab-83fc-2628eb98ebe6",
+      "cloak | gamedesign/system/_dlc/coat000000000003/catalogdata/playercloakpartslist_dlc041.user.3 | 11350 | gamedesign/action/player/_prefab/_dlc/coat000000000003/partslist/cloak/ch001_40_05.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 415 | gamedesign/dataexcel/dlc/dlc_cloakskin02.user.3 | gamedesign/text/export/dlc/dlc_cloakskin02text.msg.23 | DLC_CloakSkin02Text_IT_415 | 365e5c20-cc69-4778-8a64-e6a431016091",
+      "cloak | gamedesign/system/_dlc/coat000000000003/catalogdata/playercloakpartslist_hq_dlc041.user.3 | 11350 | gamedesign/action/player/_prefab/_dlc/coat000000000003/partslist/cloak/ch001_40_05_hq.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 415 | gamedesign/dataexcel/dlc/dlc_cloakskin02.user.3 | gamedesign/text/export/dlc/dlc_cloakskin02text.msg.23 | DLC_CloakSkin02Text_IT_415 | 365e5c20-cc69-4778-8a64-e6a431016091",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_1st.user.3 | 19344 | gamedesign/action/player/_prefab/partslist/cloak/ch001_00_01.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 14370 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_14370 | e59880a9-1913-4d74-a815-9d1012e0d247",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_2nd.user.3 | 28949 | gamedesign/action/player/_prefab/partslist/cloak/ch001_40_00.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 8133 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_8133 | 0bf96c7c-c88c-4e85-8027-a220297fd1e7",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_2nd.user.3 | 21477 | gamedesign/action/player/_prefab/partslist/cloak/ch001_40_01.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 30505 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_30505 | 5fec67af-3062-4b44-a756-ea0cce9f3a05",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_2nd.user.3 | 3226 | gamedesign/action/player/_prefab/partslist/cloak/ch001_40_02.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 28160 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_28160 | c9dde689-bde5-4a27-bdf4-93c49bc74ed0",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_2nd.user.3 | 14722 | gamedesign/action/player/_prefab/partslist/cloak/ch001_40_03.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 13169 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_13169 | 77cde793-057a-4a52-aec9-a881ea2992bb",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_2nd.user.3 | 10586 | gamedesign/action/player/_prefab/partslist/cloak/ch001_40_04.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 9549 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_9549 | 852ec167-570d-4974-b382-5750aef5c2ae",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_2nd.user.3 | 10925 | gamedesign/action/player/_prefab/partslist/cloak/ch001_40_20.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 26655 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_26655 | 9dc82834-edc1-47ed-995f-630f8f278d38",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_2nd.user.3 | 26187 | gamedesign/action/player/_prefab/partslist/cloak/ch001_40_00_ac.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 30419 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_30419 | 0b0337a4-dd0a-4222-ae6c-15a646368db7",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_2nd.user.3 | 201 | gamedesign/action/player/_prefab/partslist/cloak/ch001_40_01_ac.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 16477 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_16477 | 8c300424-bef9-4190-ab3e-11a49736052c",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_2nd.user.3 | 19935 | gamedesign/action/player/_prefab/partslist/cloak/ch001_40_02_ac.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 31281 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_31281 | 28744397-8a1b-4466-a7ae-25e3fc20da9b",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_2nd.user.3 | 27507 | gamedesign/action/player/_prefab/partslist/cloak/ch001_40_03_ac.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 13810 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_13810 | b5e2b8ac-a8a3-4013-8827-79f124814fe6",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_2nd.user.3 | 16400 | gamedesign/action/player/_prefab/partslist/cloak/ch001_40_04_ac.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 18329 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_18329 | 3d96cdcf-07c3-4aad-9d37-12ba3387afe6",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_2nd.user.3 | 4433 | gamedesign/action/player/_prefab/partslist/cloak/ch001_40_20_ac.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 24318 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_24318 | 4c1ee457-c413-4c8a-ab3d-9391ed5df99c",
+      "cloak | gamedesign/system/catalogdata/playercloakpartslist_2nd.user.3 | 11297 | gamedesign/action/player/_prefab/partslist/cloak/ch001_40_21.pfb.18 | Cloak | gamedesign/gui/costumechange/costumeitemdata.user.3 | 28716 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_28716 | 9bae3b72-3483-47d0-8f1f-b1062707ace5"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch001_00/10/ch001_00_10.mesh",
+    "enName": "Miyamoto Musashi · Head",
+    "zhName": "宫本武藏 · 头部",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch001_00/10/ch001_00_10.mesh",
+      "head | gamedesign/system/catalogdata/playerheadpartslist_1st.user.3 | 25571 | gamedesign/action/player/_prefab/partslist/head/ch001_00_10.pfb.18 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch001_00/20/ch001_00_20.mesh",
+    "enName": "Miyamoto Musashi · Hair",
+    "zhName": "宫本武藏 · 头发",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch001_00/20/ch001_00_20.mesh",
+      "hair | gamedesign/system/catalogdata/playerhairpartslist_1st.user.3 | 1155 | gamedesign/action/player/_prefab/partslist/hair/ch001_00_20.pfb.18 | Hair"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch001_00/60/ch001_00_60.mesh",
+    "enName": "Miyamoto Musashi · Oni Gauntlet",
+    "zhName": "宫本武藏 · 鬼之笼手",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏",
+      "Oni Gauntlet",
+      "鬼之笼手"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch001_00/60/ch001_00_60.mesh",
+      "gauntlet | gamedesign/system/catalogdata/playergauntletpartslist_1st.user.3 | 7818 | gamedesign/action/player/_prefab/partslist/gauntlet/ch001_00_60.pfb.18 | Gauntlet | gamedesign/gui/costumechange/costumeitemdata.user.3 | 3314 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_3314 | a28a4211-6e97-4836-8fff-481dd209a487"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch001_01/00/ch001_01_00.mesh",
+    "enName": "Miyamoto Musashi · Outfit: Tasuki Sash",
+    "zhName": "宫本武藏 · 装束【束袖带】",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏",
+      "身体",
+      "Outfit: Tasuki Sash",
+      "装束【束袖带】"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch001_01/00/ch001_01_00.mesh",
+      "body | gamedesign/system/catalogdata/playerbodypartslist_1st.user.3 | 28284 | gamedesign/action/player/_prefab/partslist/body/ch001_01_00.pfb.18 | Body | gamedesign/gui/costumechange/costumeitemdata.user.3 | 5932 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_5932 | fca104d7-8a28-4976-9a88-8edb64916824"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch001_20/00/ch001_20_00.mesh",
+    "enName": "Miyamoto Musashi · Outfit: Panda Costume",
+    "zhName": "宫本武藏 · 装束【熊猫玩偶装】",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏",
+      "身体",
+      "Outfit: Panda Costume",
+      "装束【熊猫玩偶装】"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch001_20/00/ch001_20_00.mesh",
+      "body | gamedesign/system/catalogdata/playerbodypartslist_2nd.user.3 | 1505 | gamedesign/action/player/_prefab/partslist/body/ch001_20_00.pfb.18 | Body | gamedesign/gui/costumechange/costumeitemdata.user.3 | 14134 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_14134 | fb36808c-d842-49c0-9d3c-f2fd6fa4fca8"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch001_20/60/ch001_20_60.mesh",
+    "enName": "Miyamoto Musashi · Gauntlet (ch001_20_60)",
+    "zhName": "宫本武藏 · 笼手（ch001_20_60）",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏"
+    ],
+    "evidence": [
+      "gauntlet | gamedesign/system/catalogdata/playergauntletpartslist_2nd.user.3 | 17474 | gamedesign/action/player/_prefab/partslist/gauntlet/ch001_20_60.pfb.18 | Gauntlet"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch001_21/00/ch001_21_00.mesh",
+    "enName": "Miyamoto Musashi · Outfit: Warlord's Armor",
+    "zhName": "宫本武藏 · 装束【武者大铠】",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Outfit: Warlord's Armor",
+      "装束【武者大铠】",
+      "Outfit: Warlord's Armor 2",
+      "装束【武者大铠・贰】",
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏"
+    ],
+    "evidence": [
+      "body | gamedesign/system/catalogdata/playerbodypartslist_2nd.user.3 | 20993 | gamedesign/action/player/_prefab/partslist/body/ch001_21_00.pfb.18 | Body | gamedesign/gui/costumechange/costumeitemdata.user.3 | 24143 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_24143 | 356924ad-090e-43d8-acda-af5c5d6d757e",
+      "body | gamedesign/system/catalogdata/playerbodypartslist_2nd.user.3 | 16546 | gamedesign/action/player/_prefab/partslist/body/ch001_21_00_ac.pfb.18 | Body | gamedesign/gui/costumechange/costumeitemdata.user.3 | 28924 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_28924 | baba7df5-7870-4eba-a065-85d1a45c59d6"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch001_21/20/ch001_21_20.mesh",
+    "enName": "Miyamoto Musashi · Hair (ch001_21_20)",
+    "zhName": "宫本武藏 · 头发（ch001_21_20）",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏"
+    ],
+    "evidence": [
+      "hair | gamedesign/system/catalogdata/playerhairpartslist_2nd.user.3 | 17096 | gamedesign/action/player/_prefab/partslist/hair/ch001_21_20.pfb.18 | Hair",
+      "hair | gamedesign/system/catalogdata/playerhairpartslist_2nd.user.3 | 2365 | gamedesign/action/player/_prefab/partslist/hair/ch001_21_20_ac.pfb.18 | Hair"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch001_22/00/ch001_22_00.mesh",
+    "enName": "Miyamoto Musashi · Outfit: Master's Garb",
+    "zhName": "宫本武藏 · 装束【达人具足】",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Outfit: Master's Garb",
+      "装束【达人具足】",
+      "Outfit: Master's Garb 2",
+      "装束【达人具足・贰】",
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏"
+    ],
+    "evidence": [
+      "body | gamedesign/system/catalogdata/playerbodypartslist_2nd.user.3 | 16301 | gamedesign/action/player/_prefab/partslist/body/ch001_22_00.pfb.18 | Body | gamedesign/gui/costumechange/costumeitemdata.user.3 | 14381 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_14381 | 9893fd04-cdd5-40fe-8589-ab51a7eae552",
+      "body | gamedesign/system/catalogdata/playerbodypartslist_2nd.user.3 | 25770 | gamedesign/action/player/_prefab/partslist/body/ch001_22_00_ac.pfb.18 | Body | gamedesign/gui/costumechange/costumeitemdata.user.3 | 18152 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_18152 | bc3c81b2-90d1-4df3-ab46-49fd804ca8ec"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch001_23/00/ch001_23_00.mesh",
+    "enName": "Miyamoto Musashi · Outfit: Wataru-kun Costume",
+    "zhName": "宫本武藏 · 装束【月桥渡】",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Outfit: Wataru-kun Costume",
+      "装束【月桥渡】",
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏"
+    ],
+    "evidence": [
+      "body | gamedesign/system/catalogdata/playerbodypartslist_2nd.user.3 | 31144 | gamedesign/action/player/_prefab/partslist/body/ch001_23_00.pfb.18 | Body | gamedesign/gui/costumechange/costumeitemdata.user.3 | 32509 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_32509 | 8e60c624-e27d-47ad-ad75-24cd66ccf46b"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch001_23/60/ch001_23_60.mesh",
+    "enName": "Miyamoto Musashi · Gauntlet (ch001_23_60)",
+    "zhName": "宫本武藏 · 笼手（ch001_23_60）",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏"
+    ],
+    "evidence": [
+      "gauntlet | gamedesign/system/catalogdata/playergauntletpartslist_2nd.user.3 | 2052 | gamedesign/action/player/_prefab/partslist/gauntlet/ch001_23_60.pfb.18 | Gauntlet"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch001_32/60/ch001_32_60.mesh",
+    "enName": "Miyamoto Musashi · Oni Gauntlet: Crimson Lotus",
+    "zhName": "宫本武藏 · 鬼之笼手【红莲】",
+    "enCategory": "Characters/Miyamoto Musashi",
+    "zhCategory": "Characters/宫本武藏",
+    "aliases": [
+      "Oni Gauntlet: Crimson Lotus",
+      "鬼之笼手【红莲】",
+      "Miyamoto Musashi",
+      "宫本武藏",
+      "Musashi",
+      "Musashi Miyamoto",
+      "武藏"
+    ],
+    "evidence": [
+      "gauntlet | gamedesign/system/_dlc/gauntlet00000001/catalogdata/playergauntletpartslist_dlc016.user.3 | 18079 | gamedesign/action/player/_prefab/_dlc/gauntlet00000001/partslist/gauntlet/ch001_32_60.pfb.18 | Gauntlet | gamedesign/gui/costumechange/costumeitemdata.user.3 | 29243 | gamedesign/dataexcel/dlc/dlc_gauntletskin00.user.3 | gamedesign/text/export/dlc/dlc_gauntletskin00text.msg.23 | DLC_GauntletSkin00Text_IT_29243 | 80e3b7f3-161c-4427-9929-e02aac4dfdb0",
+      "gauntlet | gamedesign/system/_dlc/gauntlet00000001/catalogdata/playergauntletpartslist_hq_dlc016.user.3 | 18079 | gamedesign/action/player/_prefab/_dlc/gauntlet00000001/partslist/gauntlet/ch001_32_60_hq.pfb.18 | Gauntlet | gamedesign/gui/costumechange/costumeitemdata.user.3 | 29243 | gamedesign/dataexcel/dlc/dlc_gauntletskin00.user.3 | gamedesign/text/export/dlc/dlc_gauntletskin00text.msg.23 | DLC_GauntletSkin00Text_IT_29243 | 80e3b7f3-161c-4427-9929-e02aac4dfdb0"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch002_00/00/ch002_00_00.mesh",
+    "enName": "ch002_00_00.mesh",
+    "zhName": "ch002_00_00.mesh",
+    "enCategory": "Characters/Shizuka",
+    "zhCategory": "Characters/静御前",
+    "aliases": [
+      "Shizuka",
+      "静御前"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch002_00/00/ch002_00_00.mesh",
+      "pilot:art/model/character/ch0/ch002_00/00/ch002_00_00.mesh | gamedesign/system/catalogdata/npc002_00_00_partscataloglist_2nd.user.3 | gamedesign/action/npc/_prefab/parts/npc002/ch002_00_00.pfb.18 | 00"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch002_00/01/ch002_00_01.mesh",
+    "enName": "ch002_00_01.mesh",
+    "zhName": "ch002_00_01.mesh",
+    "enCategory": "Characters/Shizuka",
+    "zhCategory": "Characters/静御前",
+    "aliases": [
+      "Shizuka",
+      "静御前"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch002_00/00/ch002_00_00.mesh | gamedesign/system/catalogdata/npc002_00_01_partscataloglist_2nd.user.3 | gamedesign/action/npc/_prefab/parts/npc002/ch002_00_01.pfb.18 | 01"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch002_00/02/ch002_00_02.mesh",
+    "enName": "ch002_00_02.mesh",
+    "zhName": "ch002_00_02.mesh",
+    "enCategory": "Characters/Shizuka",
+    "zhCategory": "Characters/静御前",
+    "aliases": [
+      "Shizuka",
+      "静御前"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch002_00/00/ch002_00_00.mesh | gamedesign/system/catalogdata/npc002_00_02_partscataloglist_2nd.user.3 | gamedesign/action/npc/_prefab/parts/npc002/ch002_00_02.pfb.18 | 02"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch002_00/03/ch002_00_03.mesh",
+    "enName": "ch002_00_03.mesh",
+    "zhName": "ch002_00_03.mesh",
+    "enCategory": "Characters/Shizuka",
+    "zhCategory": "Characters/静御前",
+    "aliases": [
+      "Shizuka",
+      "静御前"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch002_00/00/ch002_00_00.mesh | gamedesign/system/catalogdata/npc002_00_03_partscataloglist_2nd.user.3 | gamedesign/action/npc/_prefab/parts/npc002/ch002_00_03.pfb.18 | 03"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch002_00/10/ch002_00_10.mesh",
+    "enName": "ch002_00_10.mesh",
+    "zhName": "ch002_00_10.mesh",
+    "enCategory": "Characters/Shizuka",
+    "zhCategory": "Characters/静御前",
+    "aliases": [
+      "Shizuka",
+      "静御前"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch002_00/00/ch002_00_00.mesh | gamedesign/system/_dlc/costume020000001/catalogdata/npc002_00_10_partscataloglist_dlc021.user.3 | gamedesign/action/npc/_prefab/parts/_dlc/costume020000001/ch002_31_10.pfb.18 | 10",
+      "pilot:art/model/character/ch0/ch002_00/00/ch002_00_00.mesh | gamedesign/system/_dlc/costume020000002/catalogdata/npc002_00_10_partscataloglist_dlc022.user.3 | gamedesign/action/npc/_prefab/parts/_dlc/costume020000002/ch002_32_10.pfb.18 | 10",
+      "pilot:art/model/character/ch0/ch002_00/00/ch002_00_00.mesh | gamedesign/system/_dlc/costume020000003/catalogdata/npc002_00_10_partscataloglist_dlc023.user.3 | gamedesign/action/npc/_prefab/parts/_dlc/costume020000003/ch002_33_10.pfb.18 | 10",
+      "pilot:art/model/character/ch0/ch002_00/00/ch002_00_00.mesh | gamedesign/system/_dlc/costume020000004/catalogdata/npc002_00_10_partscataloglist_dlc024.user.3 | gamedesign/action/npc/_prefab/parts/_dlc/costume020000004/ch002_30_10.pfb.18 | 10",
+      "pilot:art/model/character/ch0/ch002_00/00/ch002_00_00.mesh | gamedesign/system/catalogdata/npc002_00_10_partscataloglist_2nd.user.3 | gamedesign/action/npc/_prefab/parts/npc002/ch002_00_10.pfb.18 | 10"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch002_00/20/ch002_00_20.mesh",
+    "enName": "ch002_00_20.mesh",
+    "zhName": "ch002_00_20.mesh",
+    "enCategory": "Characters/Shizuka",
+    "zhCategory": "Characters/静御前",
+    "aliases": [
+      "Shizuka",
+      "静御前"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch002_00/00/ch002_00_00.mesh | gamedesign/system/catalogdata/npc002_00_10_partscataloglist_2nd.user.3 | gamedesign/action/npc/_prefab/parts/npc002/ch002_00_10.pfb.18 | 20"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch003_00/00/ch003_00_00.mesh",
+    "enName": "Ono no Takamura (ch003_00_00)",
+    "zhName": "小野篁（ch003_00_00）",
+    "enCategory": "Characters/Ono no Takamura",
+    "zhCategory": "Characters/小野篁",
+    "aliases": [
+      "Ono no Takamura",
+      "小野篁",
+      "Takamura"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch003_00/00/ch003_00_00.mesh",
+      "pilot:art/model/character/ch0/ch003_00/00/ch003_00_00.mesh | gamedesign/action/npc/_prefab/npc003_00.pfb.18 | 00"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch003_00/01/ch003_00_01.mesh",
+    "enName": "ch003_00_01.mesh",
+    "zhName": "ch003_00_01.mesh",
+    "enCategory": "Characters/Ono no Takamura",
+    "zhCategory": "Characters/小野篁",
+    "aliases": [
+      "Ono no Takamura",
+      "小野篁",
+      "Takamura"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch003_00/00/ch003_00_00.mesh | gamedesign/action/npc/_prefab/npc003_00.pfb.18 | 01"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch003_00/10/ch003_00_10.mesh",
+    "enName": "ch003_00_10.mesh",
+    "zhName": "ch003_00_10.mesh",
+    "enCategory": "Characters/Ono no Takamura",
+    "zhCategory": "Characters/小野篁",
+    "aliases": [
+      "Ono no Takamura",
+      "小野篁",
+      "Takamura"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch003_00/00/ch003_00_00.mesh | gamedesign/action/npc/_prefab/npc003_00.pfb.18 | 10"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch003_00/20/ch003_00_20.mesh",
+    "enName": "ch003_00_20.mesh",
+    "zhName": "ch003_00_20.mesh",
+    "enCategory": "Characters/Ono no Takamura",
+    "zhCategory": "Characters/小野篁",
+    "aliases": [
+      "Ono no Takamura",
+      "小野篁",
+      "Takamura"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch003_00/00/ch003_00_00.mesh | gamedesign/action/npc/_prefab/npc003_00.pfb.18 | 20"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch003_00/60/ch003_00_60.mesh",
+    "enName": "ch003_00_60.mesh",
+    "zhName": "ch003_00_60.mesh",
+    "enCategory": "Characters/Ono no Takamura",
+    "zhCategory": "Characters/小野篁",
+    "aliases": [
+      "Ono no Takamura",
+      "小野篁",
+      "Takamura"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch003_00/00/ch003_00_00.mesh | gamedesign/action/npc/_prefab/npc003_00.pfb.18 | 60"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch004_00/00/ch004_00_00.mesh",
+    "enName": "Izumo no Okuni (ch004_00_00)",
+    "zhName": "出云阿国（ch004_00_00）",
+    "enCategory": "Characters/Izumo no Okuni",
+    "zhCategory": "Characters/出云阿国",
+    "aliases": [
+      "Izumo no Okuni",
+      "出云阿国",
+      "Okuni"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch004_00/00/ch004_00_00.mesh",
+      "pilot:art/model/character/ch0/ch004_00/00/ch004_00_00.mesh | gamedesign/system/catalogdata/npc004_00_00_partscataloglist_1st.user.3 | gamedesign/action/npc/_prefab/parts/npc004/ch004_00_00.pfb.18 | 00"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch004_00/01/ch004_00_01.mesh",
+    "enName": "ch004_00_01.mesh",
+    "zhName": "ch004_00_01.mesh",
+    "enCategory": "Characters/Izumo no Okuni",
+    "zhCategory": "Characters/出云阿国",
+    "aliases": [
+      "Izumo no Okuni",
+      "出云阿国",
+      "Okuni"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch004_00/00/ch004_00_00.mesh | gamedesign/system/catalogdata/npc004_00_01_partscataloglist_1st.user.3 | gamedesign/action/npc/_prefab/parts/npc004/ch004_00_01.pfb.18 | 01"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch004_00/10/ch004_00_10.mesh",
+    "enName": "ch004_00_10.mesh",
+    "zhName": "ch004_00_10.mesh",
+    "enCategory": "Characters/Izumo no Okuni",
+    "zhCategory": "Characters/出云阿国",
+    "aliases": [
+      "Izumo no Okuni",
+      "出云阿国",
+      "Okuni"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch004_00/00/ch004_00_00.mesh | gamedesign/system/_dlc/costume010000001/catalogdata/npc004_00_10_partscataloglist_dlc017.user.3 | gamedesign/action/npc/_prefab/parts/_dlc/costume010000001/ch004_31_10.pfb.18 | 10",
+      "pilot:art/model/character/ch0/ch004_00/00/ch004_00_00.mesh | gamedesign/system/_dlc/costume010000002/catalogdata/npc004_00_10_partscataloglist_dlc018.user.3 | gamedesign/action/npc/_prefab/parts/_dlc/costume010000002/ch004_32_10.pfb.18 | 10",
+      "pilot:art/model/character/ch0/ch004_00/00/ch004_00_00.mesh | gamedesign/system/_dlc/costume010000003/catalogdata/npc004_00_10_partscataloglist_dlc019.user.3 | gamedesign/action/npc/_prefab/parts/_dlc/costume010000003/ch004_33_10.pfb.18 | 10",
+      "pilot:art/model/character/ch0/ch004_00/00/ch004_00_00.mesh | gamedesign/system/_dlc/costume010000004/catalogdata/npc004_00_10_partscataloglist_dlc020.user.3 | gamedesign/action/npc/_prefab/parts/_dlc/costume010000004/ch004_30_10.pfb.18 | 10",
+      "pilot:art/model/character/ch0/ch004_00/00/ch004_00_00.mesh | gamedesign/system/catalogdata/npc004_00_10_partscataloglist_1st.user.3 | gamedesign/action/npc/_prefab/parts/npc004/ch004_00_10.pfb.18 | 10"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch004_00/20/ch004_00_20.mesh",
+    "enName": "ch004_00_20.mesh",
+    "zhName": "ch004_00_20.mesh",
+    "enCategory": "Characters/Izumo no Okuni",
+    "zhCategory": "Characters/出云阿国",
+    "aliases": [
+      "Izumo no Okuni",
+      "出云阿国",
+      "Okuni"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch004_00/00/ch004_00_00.mesh | gamedesign/system/catalogdata/npc004_00_10_partscataloglist_1st.user.3 | gamedesign/action/npc/_prefab/parts/npc004/ch004_00_10.pfb.18 | 20"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch010_00/05/ch010_00_05.mesh",
+    "enName": "Minamoto no Yoshitsune · Body (Phase 1)",
+    "zhName": "源义经 · 身体（阶段1）",
+    "enCategory": "Enemies/Minamoto no Yoshitsune",
+    "zhCategory": "Enemies/源义经",
+    "aliases": [
+      "Minamoto no Yoshitsune",
+      "源义经",
+      "Body_Phase1"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_19022 | gamedesign/action/enemy/_prefab/archive/em514_00_archive.pfb.18 | Body_Phase1"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch010_00/10/ch010_00_10.mesh",
+    "enName": "Minamoto no Yoshitsune · Head (Phase 1)",
+    "zhName": "源义经 · 头部（阶段1）",
+    "enCategory": "Enemies/Minamoto no Yoshitsune",
+    "zhCategory": "Enemies/源义经",
+    "aliases": [
+      "Minamoto no Yoshitsune",
+      "源义经",
+      "Head_Phase1"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_19022 | gamedesign/action/enemy/_prefab/archive/em514_00_archive.pfb.18 | Head_Phase1"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch010_00/20/ch010_00_20.mesh",
+    "enName": "Minamoto no Yoshitsune · Hair (Phase 1)",
+    "zhName": "源义经 · 头发（阶段1）",
+    "enCategory": "Enemies/Minamoto no Yoshitsune",
+    "zhCategory": "Enemies/源义经",
+    "aliases": [
+      "Minamoto no Yoshitsune",
+      "源义经",
+      "Hair_Phase1"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_19022 | gamedesign/action/enemy/_prefab/archive/em514_00_archive.pfb.18 | Hair_Phase1"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch010_50/00/ch010_50_00.mesh",
+    "enName": "Minamoto no Yoshitsune · Body (Phase 2)",
+    "zhName": "源义经 · 身体（阶段2）",
+    "enCategory": "Enemies/Minamoto no Yoshitsune",
+    "zhCategory": "Enemies/源义经",
+    "aliases": [
+      "Minamoto no Yoshitsune",
+      "源义经",
+      "Body_Phase2"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_19022 | gamedesign/action/enemy/_prefab/archive/em514_00_archive.pfb.18 | Body_Phase2"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch010_50/10/ch010_50_10.mesh",
+    "enName": "Minamoto no Yoshitsune · Head (Phase 2)",
+    "zhName": "源义经 · 头部（阶段2）",
+    "enCategory": "Enemies/Minamoto no Yoshitsune",
+    "zhCategory": "Enemies/源义经",
+    "aliases": [
+      "Minamoto no Yoshitsune",
+      "源义经",
+      "Head_Phase2"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_19022 | gamedesign/action/enemy/_prefab/archive/em514_00_archive.pfb.18 | Head_Phase2"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch010_50/40/ch010_50_40.mesh",
+    "enName": "Minamoto no Yoshitsune · Helmet (Phase 2)",
+    "zhName": "源义经 · 头盔（阶段2）",
+    "enCategory": "Enemies/Minamoto no Yoshitsune",
+    "zhCategory": "Enemies/源义经",
+    "aliases": [
+      "Minamoto no Yoshitsune",
+      "源义经",
+      "Helm_Phase2"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_19022 | gamedesign/action/enemy/_prefab/archive/em514_00_archive.pfb.18 | Helm_Phase2"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch010_50/60/ch010_50_60.mesh",
+    "enName": "Minamoto no Yoshitsune · Gauntlet (Phase 2)",
+    "zhName": "源义经 · 笼手（阶段2）",
+    "enCategory": "Enemies/Minamoto no Yoshitsune",
+    "zhCategory": "Enemies/源义经",
+    "aliases": [
+      "Minamoto no Yoshitsune",
+      "源义经",
+      "Gauntlet_Phase2"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_19022 | gamedesign/action/enemy/_prefab/archive/em514_00_archive.pfb.18 | Gauntlet_Phase2"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch011_00/00/ch011_00_00.mesh",
+    "enName": "Benkei",
+    "zhName": "弁庆",
+    "enCategory": "Enemies/Benkei",
+    "zhCategory": "Enemies/弁庆",
+    "aliases": [
+      "Benkei",
+      "弁庆",
+      "UpperArmor"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch011_00/00/ch011_00_00.mesh",
+      "EnemyNameText_Name_1260438400 | gamedesign/action/enemy/_prefab/archive/em504_00_archive.pfb.18 | UpperArmor"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch011_00/01/ch011_00_01.mesh",
+    "enName": "Benkei · Upper Body",
+    "zhName": "弁庆 · 上身",
+    "enCategory": "Enemies/Benkei",
+    "zhCategory": "Enemies/弁庆",
+    "aliases": [
+      "Benkei",
+      "弁庆",
+      "UpperBody"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1260438400 | gamedesign/action/enemy/_prefab/archive/em504_00_archive.pfb.18 | UpperBody"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch011_00/07/ch011_00_07.mesh",
+    "enName": "Benkei · Lower Armor",
+    "zhName": "弁庆 · 下身铠甲",
+    "enCategory": "Enemies/Benkei",
+    "zhCategory": "Enemies/弁庆",
+    "aliases": [
+      "Benkei",
+      "弁庆",
+      "LowerArmor"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1260438400 | gamedesign/action/enemy/_prefab/archive/em504_00_archive.pfb.18 | LowerArmor"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch011_00/08/ch011_00_08.mesh",
+    "enName": "Benkei · Lower Body",
+    "zhName": "弁庆 · 下身",
+    "enCategory": "Enemies/Benkei",
+    "zhCategory": "Enemies/弁庆",
+    "aliases": [
+      "Benkei",
+      "弁庆",
+      "LowerBody"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1260438400 | gamedesign/action/enemy/_prefab/archive/em504_00_archive.pfb.18 | LowerBody"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch011_00/10/ch011_00_10.mesh",
+    "enName": "Benkei · Face",
+    "zhName": "弁庆 · 面部",
+    "enCategory": "Enemies/Benkei",
+    "zhCategory": "Enemies/弁庆",
+    "aliases": [
+      "Benkei",
+      "弁庆",
+      "Face"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1260438400 | gamedesign/action/enemy/_prefab/archive/em504_00_archive.pfb.18 | Face"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch011_00/11/ch011_00_11.mesh",
+    "enName": "Benkei · Head Armor",
+    "zhName": "弁庆 · 头甲",
+    "enCategory": "Enemies/Benkei",
+    "zhCategory": "Enemies/弁庆",
+    "aliases": [
+      "Benkei",
+      "弁庆",
+      "HeadArmor"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1260438400 | gamedesign/action/enemy/_prefab/archive/em504_00_archive.pfb.18 | HeadArmor"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch011_00/12/ch011_00_12.mesh",
+    "enName": "ch011_00_12.mesh",
+    "zhName": "ch011_00_12.mesh",
+    "enCategory": "Enemies/Benkei",
+    "zhCategory": "Enemies/弁庆",
+    "aliases": [
+      "Benkei",
+      "弁庆",
+      "HeadBody"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1260438400 | gamedesign/action/enemy/_prefab/archive/em504_00_archive.pfb.18 | HeadBody"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch011_00/40/ch011_00_40.mesh",
+    "enName": "ch011_00_40.mesh",
+    "zhName": "ch011_00_40.mesh",
+    "enCategory": "Enemies/Benkei",
+    "zhCategory": "Enemies/弁庆",
+    "aliases": [
+      "Benkei",
+      "弁庆",
+      "Armory"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1260438400 | gamedesign/action/enemy/_prefab/archive/em504_00_archive.pfb.18 | Armory"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch012_00/00/ch012_00_00.mesh",
+    "enName": "Dokyo · Clothing",
+    "zhName": "道狂 · 服装",
+    "enCategory": "Enemies/Dokyo",
+    "zhCategory": "Enemies/道狂",
+    "aliases": [
+      "Dokyo",
+      "道狂",
+      "Clothing "
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1886117504 | gamedesign/action/enemy/_prefab/archive/em510_00_archive.pfb.18 | Clothing "
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch012_00/01/ch012_00_01.mesh",
+    "enName": "Dokyo · Body",
+    "zhName": "道狂 · 身体",
+    "enCategory": "Enemies/Dokyo",
+    "zhCategory": "Enemies/道狂",
+    "aliases": [
+      "Dokyo",
+      "道狂",
+      "Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1886117504 | gamedesign/action/enemy/_prefab/archive/em510_00_archive.pfb.18 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch012_00/02/ch012_00_02.mesh",
+    "enName": "ch012_00_02.mesh",
+    "zhName": "ch012_00_02.mesh",
+    "enCategory": "Enemies/Dokyo",
+    "zhCategory": "Enemies/道狂",
+    "aliases": [
+      "Dokyo",
+      "道狂",
+      "Cradle"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1886117504 | gamedesign/action/enemy/_prefab/archive/em510_00_archive.pfb.18 | Cradle"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch012_00/10/ch012_00_10.mesh",
+    "enName": "Dokyo · Head",
+    "zhName": "道狂 · 头部",
+    "enCategory": "Enemies/Dokyo",
+    "zhCategory": "Enemies/道狂",
+    "aliases": [
+      "Dokyo",
+      "道狂",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1886117504 | gamedesign/action/enemy/_prefab/archive/em510_00_archive.pfb.18 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch031_00/00/ch031_00_00.mesh",
+    "enName": "Daidara",
+    "zhName": "大唾拉",
+    "enCategory": "Enemies/Daidara",
+    "zhCategory": "Enemies/大唾拉",
+    "aliases": [
+      "Daidara",
+      "大唾拉",
+      "Body"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch031_00/00/ch031_00_00.mesh",
+      "EnemyNameText_Name_2017884160 | gamedesign/action/enemy/_prefab/archive/em500_00_archive.pfb.18 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch031_00/01/ch031_00_01.mesh",
+    "enName": "Daidara · Upper Body",
+    "zhName": "大唾拉 · 上身",
+    "enCategory": "Enemies/Daidara",
+    "zhCategory": "Enemies/大唾拉",
+    "aliases": [
+      "Daidara",
+      "大唾拉",
+      "UpperBody"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_2017884160 | gamedesign/action/enemy/_prefab/archive/em500_00_archive.pfb.18 | UpperBody"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch031_00/02/ch031_00_02.mesh",
+    "enName": "Daidara · Lower Body",
+    "zhName": "大唾拉 · 下身",
+    "enCategory": "Enemies/Daidara",
+    "zhCategory": "Enemies/大唾拉",
+    "aliases": [
+      "Daidara",
+      "大唾拉",
+      "LowerBody"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_2017884160 | gamedesign/action/enemy/_prefab/archive/em500_00_archive.pfb.18 | LowerBody"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch031_00/31/ch031_00_31.mesh",
+    "enName": "Daidara · Head Armor",
+    "zhName": "大唾拉 · 头甲",
+    "enCategory": "Enemies/Daidara",
+    "zhCategory": "Enemies/大唾拉",
+    "aliases": [
+      "Daidara",
+      "大唾拉",
+      "ArmorHead"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_2017884160 | gamedesign/action/enemy/_prefab/archive/em500_00_archive.pfb.18 | ArmorHead"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch031_00/32/ch031_00_32.mesh",
+    "enName": "Daidara · Arm Armor",
+    "zhName": "大唾拉 · 臂甲",
+    "enCategory": "Enemies/Daidara",
+    "zhCategory": "Enemies/大唾拉",
+    "aliases": [
+      "Daidara",
+      "大唾拉",
+      "ArmorArm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_2017884160 | gamedesign/action/enemy/_prefab/archive/em500_00_archive.pfb.18 | ArmorArm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch031_00/33/ch031_00_33.mesh",
+    "enName": "Daidara · Left Leg Armor",
+    "zhName": "大唾拉 · 左腿甲",
+    "enCategory": "Enemies/Daidara",
+    "zhCategory": "Enemies/大唾拉",
+    "aliases": [
+      "Daidara",
+      "大唾拉",
+      "ArmorLeftLeg"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_2017884160 | gamedesign/action/enemy/_prefab/archive/em500_00_archive.pfb.18 | ArmorLeftLeg"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch031_00/34/ch031_00_34.mesh",
+    "enName": "Daidara · Right Leg Armor",
+    "zhName": "大唾拉 · 右腿甲",
+    "enCategory": "Enemies/Daidara",
+    "zhCategory": "Enemies/大唾拉",
+    "aliases": [
+      "Daidara",
+      "大唾拉",
+      "ArmorRightLeg"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_2017884160 | gamedesign/action/enemy/_prefab/archive/em500_00_archive.pfb.18 | ArmorRightLeg"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch031_00/39/ch031_00_39.mesh",
+    "enName": "ch031_00_39.mesh",
+    "zhName": "ch031_00_39.mesh",
+    "enCategory": "Enemies/Daidara",
+    "zhCategory": "Enemies/大唾拉",
+    "aliases": [
+      "Daidara",
+      "大唾拉",
+      "NoScarParts"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_2017884160 | gamedesign/action/enemy/_prefab/archive/em500_00_archive.pfb.18 | NoScarParts"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch033_00/00/ch033_00_00.mesh",
+    "enName": "Sasaki Ganryu",
+    "zhName": "佐佐木岩流",
+    "enCategory": "Enemies/Sasaki Ganryu",
+    "zhCategory": "Enemies/佐佐木岩流",
+    "aliases": [
+      "Sasaki Ganryu",
+      "佐佐木岩流",
+      "Ganryu",
+      "岩流",
+      "Sasaki Kojiro",
+      "佐佐木小次郎",
+      "Ganryu Sasaki",
+      "Body_Phase1"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch033_00/00/ch033_00_00.mesh",
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Body_Phase1"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch033_00/05/ch033_00_05.mesh",
+    "enName": "Sasaki Ganryu · Sleeve (Phase 1)",
+    "zhName": "佐佐木岩流 · 衣袖（阶段1）",
+    "enCategory": "Enemies/Sasaki Ganryu",
+    "zhCategory": "Enemies/佐佐木岩流",
+    "aliases": [
+      "Sasaki Ganryu",
+      "佐佐木岩流",
+      "Sleeve_Phase1",
+      "Ganryu",
+      "岩流",
+      "Sasaki Kojiro",
+      "佐佐木小次郎",
+      "Ganryu Sasaki"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Sleeve_Phase1"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch033_00/10/ch033_00_10.mesh",
+    "enName": "Sasaki Ganryu · Head",
+    "zhName": "佐佐木岩流 · 头部",
+    "enCategory": "Enemies/Sasaki Ganryu",
+    "zhCategory": "Enemies/佐佐木岩流",
+    "aliases": [
+      "Sasaki Ganryu",
+      "佐佐木岩流",
+      "Head_Phase1",
+      "Head_Phase2",
+      "Ganryu",
+      "岩流",
+      "Sasaki Kojiro",
+      "佐佐木小次郎",
+      "Ganryu Sasaki"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Head_Phase1",
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Head_Phase2"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch033_00/20/ch033_00_20.mesh",
+    "enName": "Sasaki Ganryu · Hair (Phase 1)",
+    "zhName": "佐佐木岩流 · 头发（阶段1）",
+    "enCategory": "Enemies/Sasaki Ganryu",
+    "zhCategory": "Enemies/佐佐木岩流",
+    "aliases": [
+      "Sasaki Ganryu",
+      "佐佐木岩流",
+      "Hair_Phase1",
+      "Ganryu",
+      "岩流",
+      "Sasaki Kojiro",
+      "佐佐木小次郎",
+      "Ganryu Sasaki"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Hair_Phase1"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch033_00/21/ch033_00_21.mesh",
+    "enName": "Sasaki Ganryu · Hair (Phase 2)",
+    "zhName": "佐佐木岩流 · 头发（阶段2）",
+    "enCategory": "Enemies/Sasaki Ganryu",
+    "zhCategory": "Enemies/佐佐木岩流",
+    "aliases": [
+      "Sasaki Ganryu",
+      "佐佐木岩流",
+      "Hair_Phase2",
+      "Ganryu",
+      "岩流",
+      "Sasaki Kojiro",
+      "佐佐木小次郎",
+      "Ganryu Sasaki"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Hair_Phase2"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch033_00/31/ch033_00_31.mesh",
+    "enName": "Sasaki Ganryu · Helmet",
+    "zhName": "佐佐木岩流 · 头盔",
+    "enCategory": "Enemies/Sasaki Ganryu",
+    "zhCategory": "Enemies/佐佐木岩流",
+    "aliases": [
+      "Sasaki Ganryu",
+      "佐佐木岩流",
+      "Helm",
+      "Ganryu",
+      "岩流",
+      "Sasaki Kojiro",
+      "佐佐木小次郎",
+      "Ganryu Sasaki"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Helm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch033_00/40/ch033_00_40.mesh",
+    "enName": "ch033_00_40.mesh",
+    "zhName": "ch033_00_40.mesh",
+    "enCategory": "Enemies/Sasaki Ganryu",
+    "zhCategory": "Enemies/佐佐木岩流",
+    "aliases": [
+      "Sasaki Ganryu",
+      "佐佐木岩流",
+      "Mant_Phase1",
+      "Ganryu",
+      "岩流",
+      "Sasaki Kojiro",
+      "佐佐木小次郎",
+      "Ganryu Sasaki"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Mant_Phase1"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch033_00/60/ch033_00_60.mesh",
+    "enName": "Sasaki Ganryu · Gauntlet",
+    "zhName": "佐佐木岩流 · 笼手",
+    "enCategory": "Enemies/Sasaki Ganryu",
+    "zhCategory": "Enemies/佐佐木岩流",
+    "aliases": [
+      "Sasaki Ganryu",
+      "佐佐木岩流",
+      "Gauntlet",
+      "Ganryu",
+      "岩流",
+      "Sasaki Kojiro",
+      "佐佐木小次郎",
+      "Ganryu Sasaki"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Gauntlet"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch033_50/00/ch033_50_00.mesh",
+    "enName": "Sasaki Ganryu · Body (Phase 2)",
+    "zhName": "佐佐木岩流 · 身体（阶段2）",
+    "enCategory": "Enemies/Sasaki Ganryu",
+    "zhCategory": "Enemies/佐佐木岩流",
+    "aliases": [
+      "Sasaki Ganryu",
+      "佐佐木岩流",
+      "Body_Phase2",
+      "Ganryu",
+      "岩流",
+      "Sasaki Kojiro",
+      "佐佐木小次郎",
+      "Ganryu Sasaki"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Body_Phase2"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch033_50/05/ch033_50_05.mesh",
+    "enName": "Sasaki Ganryu · Sleeve (Phase 2)",
+    "zhName": "佐佐木岩流 · 衣袖（阶段2）",
+    "enCategory": "Enemies/Sasaki Ganryu",
+    "zhCategory": "Enemies/佐佐木岩流",
+    "aliases": [
+      "Sasaki Ganryu",
+      "佐佐木岩流",
+      "Sleeve_Phase2",
+      "Ganryu",
+      "岩流",
+      "Sasaki Kojiro",
+      "佐佐木小次郎",
+      "Ganryu Sasaki"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Sleeve_Phase2"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch033_50/30/ch033_50_30.mesh",
+    "enName": "ch033_50_30.mesh",
+    "zhName": "ch033_50_30.mesh",
+    "enCategory": "Enemies/Sasaki Ganryu",
+    "zhCategory": "Enemies/佐佐木岩流",
+    "aliases": [
+      "Sasaki Ganryu",
+      "佐佐木岩流",
+      "Em503_00_SubUnit",
+      "Ganryu",
+      "岩流",
+      "Sasaki Kojiro",
+      "佐佐木小次郎",
+      "Ganryu Sasaki"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Em503_00_SubUnit"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch033_50/40/ch033_50_40.mesh",
+    "enName": "ch033_50_40.mesh",
+    "zhName": "ch033_50_40.mesh",
+    "enCategory": "Enemies/Sasaki Ganryu",
+    "zhCategory": "Enemies/佐佐木岩流",
+    "aliases": [
+      "Sasaki Ganryu",
+      "佐佐木岩流",
+      "Em503_00_Tentacle00",
+      "Em503_00_Tentacle01",
+      "Em503_00_Tentacle02",
+      "Em503_00_Tentacle03",
+      "Em503_00_Tentacle04",
+      "Em503_00_Tentacle05",
+      "Em503_00_Tentacle06",
+      "Em503_00_Tentacle07",
+      "Ganryu",
+      "岩流",
+      "Sasaki Kojiro",
+      "佐佐木小次郎",
+      "Ganryu Sasaki"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Em503_00_Tentacle00",
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Em503_00_Tentacle01",
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Em503_00_Tentacle02",
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Em503_00_Tentacle03",
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Em503_00_Tentacle04",
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Em503_00_Tentacle05",
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Em503_00_Tentacle06",
+      "EnemyNameText_Name_1724080000 | gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18 | Em503_00_Tentacle07"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch035_00/00/ch035_00_00.mesh",
+    "enName": "Rasho-gan",
+    "zhName": "罗掌愿",
+    "enCategory": "Enemies/Rasho-gan",
+    "zhCategory": "Enemies/罗掌愿",
+    "aliases": [
+      "Rasho-gan",
+      "罗掌愿",
+      "Body"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch035_00/00/ch035_00_00.mesh",
+      "EnemyNameText_Name_m748855104 | gamedesign/action/enemy/_prefab/archive/em502_00_archive.pfb.18 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch035_00/01/ch035_00_01.mesh",
+    "enName": "Rasho-gan · Lower Body",
+    "zhName": "罗掌愿 · 下身",
+    "enCategory": "Enemies/Rasho-gan",
+    "zhCategory": "Enemies/罗掌愿",
+    "aliases": [
+      "Rasho-gan",
+      "罗掌愿",
+      "LowerBody"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m748855104 | gamedesign/action/enemy/_prefab/archive/em502_00_archive.pfb.18 | LowerBody"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch035_00/02/ch035_00_02.mesh",
+    "enName": "Rasho-gan · Back Arm",
+    "zhName": "罗掌愿 · 背部手臂",
+    "enCategory": "Enemies/Rasho-gan",
+    "zhCategory": "Enemies/罗掌愿",
+    "aliases": [
+      "Rasho-gan",
+      "罗掌愿",
+      "BackArm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m748855104 | gamedesign/action/enemy/_prefab/archive/em502_00_archive.pfb.18 | BackArm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch035_00/10/ch035_00_10.mesh",
+    "enName": "Rasho-gan · Head",
+    "zhName": "罗掌愿 · 头部",
+    "enCategory": "Enemies/Rasho-gan",
+    "zhCategory": "Enemies/罗掌愿",
+    "aliases": [
+      "Rasho-gan",
+      "罗掌愿",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m748855104 | gamedesign/action/enemy/_prefab/archive/em502_00_archive.pfb.18 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch037_00/00/ch037_00_00.mesh",
+    "enName": "Greater Nue",
+    "zhName": "大鵺",
+    "enCategory": "Enemies/Greater Nue",
+    "zhCategory": "Enemies/大鵺",
+    "aliases": [
+      "Greater Nue",
+      "大鵺",
+      "Body"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch037_00/00/ch037_00_00.mesh",
+      "EnemyNameText_Name_1224034560 | gamedesign/action/enemy/_prefab/archive/em501_00_archive.pfb.18 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch037_00/03/ch037_00_03.mesh",
+    "enName": "Greater Nue · Foot",
+    "zhName": "大鵺 · 足部",
+    "enCategory": "Enemies/Greater Nue",
+    "zhCategory": "Enemies/大鵺",
+    "aliases": [
+      "Greater Nue",
+      "大鵺",
+      "Foot"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1224034560 | gamedesign/action/enemy/_prefab/archive/em501_00_archive.pfb.18 | Foot"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch037_00/10/ch037_00_10.mesh",
+    "enName": "Greater Nue · Head",
+    "zhName": "大鵺 · 头部",
+    "enCategory": "Enemies/Greater Nue",
+    "zhCategory": "Enemies/大鵺",
+    "aliases": [
+      "Greater Nue",
+      "大鵺",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1224034560 | gamedesign/action/enemy/_prefab/archive/em501_00_archive.pfb.18 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch037_00/15/ch037_00_15.mesh",
+    "enName": "Greater Nue · Inner Head",
+    "zhName": "大鵺 · 内部头颅",
+    "enCategory": "Enemies/Greater Nue",
+    "zhCategory": "Enemies/大鵺",
+    "aliases": [
+      "Greater Nue",
+      "大鵺",
+      "InnerHead"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1224034560 | gamedesign/action/enemy/_prefab/archive/em501_00_archive.pfb.18 | InnerHead"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch037_00/40/ch037_00_40.mesh",
+    "enName": "Greater Nue · Tail",
+    "zhName": "大鵺 · 尾巴",
+    "enCategory": "Enemies/Greater Nue",
+    "zhCategory": "Enemies/大鵺",
+    "aliases": [
+      "Greater Nue",
+      "大鵺",
+      "Tail"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1224034560 | gamedesign/action/enemy/_prefab/archive/em501_00_archive.pfb.18 | Tail"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch038_00/00/ch038_00_00.mesh",
+    "enName": "Ifuu · Body",
+    "zhName": "畏风 · 身体",
+    "enCategory": "Enemies/Ifuu",
+    "zhCategory": "Enemies/畏风",
+    "aliases": [
+      "Ifuu",
+      "畏风",
+      "Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1791083136 | gamedesign/action/enemy/_prefab/archive/em512_00_archive.pfb.18 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch038_00/01/ch038_00_01.mesh",
+    "enName": "Ifuu · Clothing",
+    "zhName": "畏风 · 服装",
+    "enCategory": "Enemies/Ifuu",
+    "zhCategory": "Enemies/畏风",
+    "aliases": [
+      "Ifuu",
+      "畏风",
+      "Wear"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1791083136 | gamedesign/action/enemy/_prefab/archive/em512_00_archive.pfb.18 | Wear"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch038_00/10/ch038_00_10.mesh",
+    "enName": "Ifuu · Face",
+    "zhName": "畏风 · 面部",
+    "enCategory": "Enemies/Ifuu",
+    "zhCategory": "Enemies/畏风",
+    "aliases": [
+      "Ifuu",
+      "畏风",
+      "Face"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1791083136 | gamedesign/action/enemy/_prefab/archive/em512_00_archive.pfb.18 | Face"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch038_00/11/ch038_00_11.mesh",
+    "enName": "Ifuu · Hair",
+    "zhName": "畏风 · 头发",
+    "enCategory": "Enemies/Ifuu",
+    "zhCategory": "Enemies/畏风",
+    "aliases": [
+      "Ifuu",
+      "畏风",
+      "Hair"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1791083136 | gamedesign/action/enemy/_prefab/archive/em512_00_archive.pfb.18 | Hair"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch039_00/00/ch039_00_00.mesh",
+    "enName": "Burai · Body",
+    "zhName": "抚雷 · 身体",
+    "enCategory": "Enemies/Burai",
+    "zhCategory": "Enemies/抚雷",
+    "aliases": [
+      "Burai",
+      "抚雷",
+      "Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m501476096 | gamedesign/action/enemy/_prefab/archive/em513_00_archive.pfb.18 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch039_00/01/ch039_00_01.mesh",
+    "enName": "Burai · Clothing",
+    "zhName": "抚雷 · 服装",
+    "enCategory": "Enemies/Burai",
+    "zhCategory": "Enemies/抚雷",
+    "aliases": [
+      "Burai",
+      "抚雷",
+      "Wear"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m501476096 | gamedesign/action/enemy/_prefab/archive/em513_00_archive.pfb.18 | Wear"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch039_00/10/ch039_00_10.mesh",
+    "enName": "Burai · Head",
+    "zhName": "抚雷 · 头部",
+    "enCategory": "Enemies/Burai",
+    "zhCategory": "Enemies/抚雷",
+    "aliases": [
+      "Burai",
+      "抚雷",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m501476096 | gamedesign/action/enemy/_prefab/archive/em513_00_archive.pfb.18 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch039_00/11/ch039_00_11.mesh",
+    "enName": "Burai · Hair",
+    "zhName": "抚雷 · 头发",
+    "enCategory": "Enemies/Burai",
+    "zhCategory": "Enemies/抚雷",
+    "aliases": [
+      "Burai",
+      "抚雷",
+      "Hair"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m501476096 | gamedesign/action/enemy/_prefab/archive/em513_00_archive.pfb.18 | Hair"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch040_00/00/ch040_00_00.mesh",
+    "enName": "Shuten Doji",
+    "zhName": "酒吞童子",
+    "enCategory": "Enemies/Shuten Doji",
+    "zhCategory": "Enemies/酒吞童子",
+    "aliases": [
+      "Shuten Doji",
+      "酒吞童子",
+      "UpperBody"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch040_00/00/ch040_00_00.mesh",
+      "EnemyNameText_Name_m1772407552 | gamedesign/action/enemy/_prefab/archive/em507_00_archive.pfb.18 | UpperBody"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch040_00/01/ch040_00_01.mesh",
+    "enName": "Shuten Doji · Upper Garment",
+    "zhName": "酒吞童子 · 上衣",
+    "enCategory": "Enemies/Shuten Doji",
+    "zhCategory": "Enemies/酒吞童子",
+    "aliases": [
+      "Shuten Doji",
+      "酒吞童子",
+      "UpperCloth"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1772407552 | gamedesign/action/enemy/_prefab/archive/em507_00_archive.pfb.18 | UpperCloth"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch040_00/02/ch040_00_02.mesh",
+    "enName": "Shuten Doji · Lower Body",
+    "zhName": "酒吞童子 · 下身",
+    "enCategory": "Enemies/Shuten Doji",
+    "zhCategory": "Enemies/酒吞童子",
+    "aliases": [
+      "Shuten Doji",
+      "酒吞童子",
+      "LowerBody"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1772407552 | gamedesign/action/enemy/_prefab/archive/em507_00_archive.pfb.18 | LowerBody"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch040_00/03/ch040_00_03.mesh",
+    "enName": "Shuten Doji · Left Arm",
+    "zhName": "酒吞童子 · 左臂",
+    "enCategory": "Enemies/Shuten Doji",
+    "zhCategory": "Enemies/酒吞童子",
+    "aliases": [
+      "Shuten Doji",
+      "酒吞童子",
+      "LeftArm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1772407552 | gamedesign/action/enemy/_prefab/archive/em507_00_archive.pfb.18 | LeftArm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch040_00/10/ch040_00_10.mesh",
+    "enName": "Shuten Doji · Head (ch040_00_10)",
+    "zhName": "酒吞童子 · 头部（ch040_00_10）",
+    "enCategory": "Enemies/Shuten Doji",
+    "zhCategory": "Enemies/酒吞童子",
+    "aliases": [
+      "Shuten Doji",
+      "酒吞童子",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1772407552 | gamedesign/action/enemy/_prefab/archive/em507_00_archive.pfb.18 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch040_00/20/ch040_00_20.mesh",
+    "enName": "Shuten Doji · Hair (ch040_00_20)",
+    "zhName": "酒吞童子 · 头发（ch040_00_20）",
+    "enCategory": "Enemies/Shuten Doji",
+    "zhCategory": "Enemies/酒吞童子",
+    "aliases": [
+      "Shuten Doji",
+      "酒吞童子",
+      "Hair"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1772407552 | gamedesign/action/enemy/_prefab/archive/em507_00_archive.pfb.18 | Hair"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch040_50/00/ch040_50_00.mesh",
+    "enName": "Shuten Doji · Body",
+    "zhName": "酒吞童子 · 身体",
+    "enCategory": "Enemies/Shuten Doji",
+    "zhCategory": "Enemies/酒吞童子",
+    "aliases": [
+      "Shuten Doji",
+      "酒吞童子",
+      "Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1772407552 | gamedesign/action/enemy/_prefab/archive/em507_00_archive.pfb.18 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch040_50/10/ch040_50_10.mesh",
+    "enName": "Shuten Doji · Head (ch040_50_10)",
+    "zhName": "酒吞童子 · 头部（ch040_50_10）",
+    "enCategory": "Enemies/Shuten Doji",
+    "zhCategory": "Enemies/酒吞童子",
+    "aliases": [
+      "Shuten Doji",
+      "酒吞童子",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1772407552 | gamedesign/action/enemy/_prefab/archive/em507_00_archive.pfb.18 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch040_50/20/ch040_50_20.mesh",
+    "enName": "Shuten Doji · Hair (ch040_50_20)",
+    "zhName": "酒吞童子 · 头发（ch040_50_20）",
+    "enCategory": "Enemies/Shuten Doji",
+    "zhCategory": "Enemies/酒吞童子",
+    "aliases": [
+      "Shuten Doji",
+      "酒吞童子",
+      "Hair"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1772407552 | gamedesign/action/enemy/_prefab/archive/em507_00_archive.pfb.18 | Hair"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch051_00/00/ch051_00_00.mesh",
+    "enName": "Dohatsu-ten",
+    "zhName": "怒伐天",
+    "enCategory": "Enemies/Dohatsu-ten",
+    "zhCategory": "Enemies/怒伐天",
+    "aliases": [
+      "Dohatsu-ten",
+      "怒伐天",
+      "Body"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch051_00/00/ch051_00_00.mesh",
+      "EnemyNameText_Name_206192912 | gamedesign/action/enemy/_prefab/archive/em301_00_archive.pfb.18 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch051_00/03/ch051_00_03.mesh",
+    "enName": "Dohatsu-ten · Left Arm",
+    "zhName": "怒伐天 · 左臂",
+    "enCategory": "Enemies/Dohatsu-ten",
+    "zhCategory": "Enemies/怒伐天",
+    "aliases": [
+      "Dohatsu-ten",
+      "怒伐天",
+      "L_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_206192912 | gamedesign/action/enemy/_prefab/archive/em301_00_archive.pfb.18 | L_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch051_00/05/ch051_00_05.mesh",
+    "enName": "Dohatsu-ten · Right Arm",
+    "zhName": "怒伐天 · 右臂",
+    "enCategory": "Enemies/Dohatsu-ten",
+    "zhCategory": "Enemies/怒伐天",
+    "aliases": [
+      "Dohatsu-ten",
+      "怒伐天",
+      "R_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_206192912 | gamedesign/action/enemy/_prefab/archive/em301_00_archive.pfb.18 | R_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch051_00/10/ch051_00_10.mesh",
+    "enName": "Dohatsu-ten · Head",
+    "zhName": "怒伐天 · 头部",
+    "enCategory": "Enemies/Dohatsu-ten",
+    "zhCategory": "Enemies/怒伐天",
+    "aliases": [
+      "Dohatsu-ten",
+      "怒伐天",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_206192912 | gamedesign/action/enemy/_prefab/archive/em301_00_archive.pfb.18 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch051_00/33/ch051_00_33.mesh",
+    "enName": "Dohatsu-ten · Left Loincloth",
+    "zhName": "怒伐天 · 左侧腰布",
+    "enCategory": "Enemies/Dohatsu-ten",
+    "zhCategory": "Enemies/怒伐天",
+    "aliases": [
+      "Dohatsu-ten",
+      "怒伐天",
+      "L_Loincloth"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_206192912 | gamedesign/action/enemy/_prefab/archive/em301_00_archive.pfb.18 | L_Loincloth"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch051_00/35/ch051_00_35.mesh",
+    "enName": "Dohatsu-ten · Right Loincloth",
+    "zhName": "怒伐天 · 右侧腰布",
+    "enCategory": "Enemies/Dohatsu-ten",
+    "zhCategory": "Enemies/怒伐天",
+    "aliases": [
+      "Dohatsu-ten",
+      "怒伐天",
+      "R_Loincloth"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_206192912 | gamedesign/action/enemy/_prefab/archive/em301_00_archive.pfb.18 | R_Loincloth"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch051_00/43/ch051_00_43.mesh",
+    "enName": "Dohatsu-ten · Left Wing",
+    "zhName": "怒伐天 · 左翼",
+    "enCategory": "Enemies/Dohatsu-ten",
+    "zhCategory": "Enemies/怒伐天",
+    "aliases": [
+      "Dohatsu-ten",
+      "怒伐天",
+      "L_Wing"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_206192912 | gamedesign/action/enemy/_prefab/archive/em301_00_archive.pfb.18 | L_Wing"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch051_00/45/ch051_00_45.mesh",
+    "enName": "Dohatsu-ten · Right Wing",
+    "zhName": "怒伐天 · 右翼",
+    "enCategory": "Enemies/Dohatsu-ten",
+    "zhCategory": "Enemies/怒伐天",
+    "aliases": [
+      "Dohatsu-ten",
+      "怒伐天",
+      "R_Wing"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_206192912 | gamedesign/action/enemy/_prefab/archive/em301_00_archive.pfb.18 | R_Wing"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch052_00/00/ch052_00_00.mesh",
+    "enName": "Byakue",
+    "zhName": "百秽",
+    "enCategory": "Enemies/Byakue",
+    "zhCategory": "Enemies/百秽",
+    "aliases": [
+      "Byakue",
+      "百秽",
+      "Body"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch052_00/00/ch052_00_00.mesh",
+      "EnemyNameText_Name_m942187968 | gamedesign/action/enemy/_prefab/archive/em300_00_archive.pfb.18 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch052_00/03/ch052_00_03.mesh",
+    "enName": "Byakue · Left Arm",
+    "zhName": "百秽 · 左臂",
+    "enCategory": "Enemies/Byakue",
+    "zhCategory": "Enemies/百秽",
+    "aliases": [
+      "Byakue",
+      "百秽",
+      "L_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m942187968 | gamedesign/action/enemy/_prefab/archive/em300_00_archive.pfb.18 | L_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch052_00/05/ch052_00_05.mesh",
+    "enName": "Byakue · Right Arm",
+    "zhName": "百秽 · 右臂",
+    "enCategory": "Enemies/Byakue",
+    "zhCategory": "Enemies/百秽",
+    "aliases": [
+      "Byakue",
+      "百秽",
+      "R_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m942187968 | gamedesign/action/enemy/_prefab/archive/em300_00_archive.pfb.18 | R_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch052_00/10/ch052_00_10.mesh",
+    "enName": "Byakue · Head",
+    "zhName": "百秽 · 头部",
+    "enCategory": "Enemies/Byakue",
+    "zhCategory": "Enemies/百秽",
+    "aliases": [
+      "Byakue",
+      "百秽",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m942187968 | gamedesign/action/enemy/_prefab/archive/em300_00_archive.pfb.18 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch052_00/20/ch052_00_20.mesh",
+    "enName": "Byakue · Hair",
+    "zhName": "百秽 · 头发",
+    "enCategory": "Enemies/Byakue",
+    "zhCategory": "Enemies/百秽",
+    "aliases": [
+      "Byakue",
+      "百秽",
+      "Hair"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m942187968 | gamedesign/action/enemy/_prefab/archive/em300_00_archive.pfb.18 | Hair"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch053_00/00/ch053_00_00.mesh",
+    "enName": "Nue",
+    "zhName": "鵺兽",
+    "enCategory": "Enemies/Nue",
+    "zhCategory": "Enemies/鵺兽",
+    "aliases": [
+      "Nue",
+      "鵺兽",
+      "Body"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch0/ch053_00/00/ch053_00_00.mesh",
+      "EnemyNameText_Name_m893473536 | gamedesign/action/enemy/_prefab/archive/em304_00_archive.pfb.18 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch053_00/03/ch053_00_03.mesh",
+    "enName": "Nue · Left Foreleg",
+    "zhName": "鵺兽 · 左前腿",
+    "enCategory": "Enemies/Nue",
+    "zhCategory": "Enemies/鵺兽",
+    "aliases": [
+      "Nue",
+      "鵺兽",
+      "FrontLeg_L"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m893473536 | gamedesign/action/enemy/_prefab/archive/em304_00_archive.pfb.18 | FrontLeg_L"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch053_00/05/ch053_00_05.mesh",
+    "enName": "Nue · Right Foreleg",
+    "zhName": "鵺兽 · 右前腿",
+    "enCategory": "Enemies/Nue",
+    "zhCategory": "Enemies/鵺兽",
+    "aliases": [
+      "Nue",
+      "鵺兽",
+      "FrontLeg_R"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m893473536 | gamedesign/action/enemy/_prefab/archive/em304_00_archive.pfb.18 | FrontLeg_R"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch053_00/07/ch053_00_07.mesh",
+    "enName": "Nue · Left Hind Leg",
+    "zhName": "鵺兽 · 左后腿",
+    "enCategory": "Enemies/Nue",
+    "zhCategory": "Enemies/鵺兽",
+    "aliases": [
+      "Nue",
+      "鵺兽",
+      "BackLeg_L"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m893473536 | gamedesign/action/enemy/_prefab/archive/em304_00_archive.pfb.18 | BackLeg_L"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch053_00/08/ch053_00_08.mesh",
+    "enName": "Nue · Right Hind Leg",
+    "zhName": "鵺兽 · 右后腿",
+    "enCategory": "Enemies/Nue",
+    "zhCategory": "Enemies/鵺兽",
+    "aliases": [
+      "Nue",
+      "鵺兽",
+      "BackLeg_R"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m893473536 | gamedesign/action/enemy/_prefab/archive/em304_00_archive.pfb.18 | BackLeg_R"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch053_00/40/ch053_00_40.mesh",
+    "enName": "Nue · Tail",
+    "zhName": "鵺兽 · 尾巴",
+    "enCategory": "Enemies/Nue",
+    "zhCategory": "Enemies/鵺兽",
+    "aliases": [
+      "Nue",
+      "鵺兽",
+      "Tail"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m893473536 | gamedesign/action/enemy/_prefab/archive/em304_00_archive.pfb.18 | Tail"
+    ]
+  },
+  {
+    "path": "art/model/character/ch0/ch053_00/42/ch053_00_42.mesh",
+    "enName": "Nue · Tail Head",
+    "zhName": "鵺兽 · 尾部头颅",
+    "enCategory": "Enemies/Nue",
+    "zhCategory": "Enemies/鵺兽",
+    "aliases": [
+      "Nue",
+      "鵺兽",
+      "TailHead"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m893473536 | gamedesign/action/enemy/_prefab/archive/em304_00_archive.pfb.18 | TailHead"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch100/02/01/ch100_02_01.mesh",
+    "enName": "Kogai · Hair",
+    "zhName": "蛊饲 · 头发",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Hair"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch100_02_01_g_montageparts.user.3 | f146c509-99df-4e60-b7fd-b7985bdfed31 | Hair"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch101/00/00/ch101_00_00.mesh",
+    "enName": "Hitotsume Gasa · Body",
+    "zhName": "一目笠 · 身体",
+    "enCategory": "Enemies/Hitotsume Gasa",
+    "zhCategory": "Enemies/一目笠",
+    "aliases": [
+      "Hitotsume Gasa",
+      "一目笠",
+      "Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_bow_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_bow_std_02.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_00_00_montageparts.user.3 | 9760d5fc-70be-44b8-933a-62d7b9e9b7e2 | Body",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_00_00_montageparts.user.3 | 9760d5fc-70be-44b8-933a-62d7b9e9b7e2 | Body",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_shield_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_shield_std_01.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_00_00_montageparts.user.3 | 9760d5fc-70be-44b8-933a-62d7b9e9b7e2 | Body",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/em101/50/data/param/em101_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_50/em101_50_costume_00_fix.user.3 | art/model/character/montage/montagedatas/em101_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em101_50/ch101_00_00_s_montageparts.user.3 | 783455ee-ad93-43bb-9438-3a11f454c11c | Body",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/em101/50/data/param/em101_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_50/em101_50_costume_01_fix.user.3 | art/model/character/montage/montagedatas/em101_50/costume_01.user.3 | art/model/character/montage/partsmodeldata/em101_50/ch101_00_00_s_montageparts.user.3 | 783455ee-ad93-43bb-9438-3a11f454c11c | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch101/00/03/ch101_00_03.mesh",
+    "enName": "Hitotsume Gasa · Left Arm",
+    "zhName": "一目笠 · 左臂",
+    "enCategory": "Enemies/Hitotsume Gasa",
+    "zhCategory": "Enemies/一目笠",
+    "aliases": [
+      "Hitotsume Gasa",
+      "一目笠",
+      "L_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_bow_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_bow_std_02.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_00_03_montageparts.user.3 | fa113cec-febe-4b30-830e-d813fb9d1025 | L_Arm",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_00_03_montageparts.user.3 | fa113cec-febe-4b30-830e-d813fb9d1025 | L_Arm",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_shield_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_shield_std_01.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_00_03_montageparts.user.3 | fa113cec-febe-4b30-830e-d813fb9d1025 | L_Arm",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/em101/50/data/param/em101_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_50/em101_50_costume_00_fix.user.3 | art/model/character/montage/montagedatas/em101_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em101_50/ch101_00_03_s_montageparts.user.3 | 7910b551-f92a-4286-baf0-db7f12b84d05 | L_Arm",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/em101/50/data/param/em101_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_50/em101_50_costume_01_fix.user.3 | art/model/character/montage/montagedatas/em101_50/costume_01.user.3 | art/model/character/montage/partsmodeldata/em101_50/ch101_00_03_s_montageparts.user.3 | 7910b551-f92a-4286-baf0-db7f12b84d05 | L_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch101/00/05/ch101_00_05.mesh",
+    "enName": "Hitotsume Gasa · Right Arm",
+    "zhName": "一目笠 · 右臂",
+    "enCategory": "Enemies/Hitotsume Gasa",
+    "zhCategory": "Enemies/一目笠",
+    "aliases": [
+      "Hitotsume Gasa",
+      "一目笠",
+      "R_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_bow_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_bow_std_02.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_00_05_montageparts.user.3 | cb1b6ac2-aa09-4504-8dd3-7bca606f06b6 | R_Arm",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_00_05_montageparts.user.3 | cb1b6ac2-aa09-4504-8dd3-7bca606f06b6 | R_Arm",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_shield_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_shield_std_01.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_00_05_montageparts.user.3 | cb1b6ac2-aa09-4504-8dd3-7bca606f06b6 | R_Arm",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/em101/50/data/param/em101_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_50/em101_50_costume_00_fix.user.3 | art/model/character/montage/montagedatas/em101_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em101_50/ch101_00_05_s_montageparts.user.3 | a2e3a3a3-f59b-441d-b842-addd4243546d | R_Arm",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/em101/50/data/param/em101_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_50/em101_50_costume_01_fix.user.3 | art/model/character/montage/montagedatas/em101_50/costume_01.user.3 | art/model/character/montage/partsmodeldata/em101_50/ch101_00_05_s_montageparts.user.3 | a2e3a3a3-f59b-441d-b842-addd4243546d | R_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch101/01/00/ch101_01_00.mesh",
+    "enName": "Hitotsume Gasa · Head (ch101_01_00)",
+    "zhName": "一目笠 · 头部（ch101_01_00）",
+    "enCategory": "Enemies/Hitotsume Gasa",
+    "zhCategory": "Enemies/一目笠",
+    "aliases": [
+      "Hitotsume Gasa",
+      "一目笠",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_shield_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_shield_std_01.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_01_00_montageparts.user.3 | 7122e2df-b589-400b-9680-2a6d0e7fd97d | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch101/01/01/ch101_01_01.mesh",
+    "enName": "Hitotsume Gasa · Head (ch101_01_01)",
+    "zhName": "一目笠 · 头部（ch101_01_01）",
+    "enCategory": "Enemies/Hitotsume Gasa",
+    "zhCategory": "Enemies/一目笠",
+    "aliases": [
+      "Hitotsume Gasa",
+      "一目笠",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_bow_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_bow_std_02.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_01_01_montageparts.user.3 | 7122e2df-b589-400b-9680-2a6d0e7fd97d | Head",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_01_01_montageparts.user.3 | 7122e2df-b589-400b-9680-2a6d0e7fd97d | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch101/20/00/ch101_20_00.mesh",
+    "enName": "Hitotsume Gasa · Upper Garment",
+    "zhName": "一目笠 · 上衣",
+    "enCategory": "Enemies/Hitotsume Gasa",
+    "zhCategory": "Enemies/一目笠",
+    "aliases": [
+      "Hitotsume Gasa",
+      "一目笠",
+      "Cloth_Tops"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_bow_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_bow_std_02.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_20_00_montageparts.user.3 | 748eb496-404e-4fba-a233-a87bbb9e4427 | Cloth_Tops",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_20_00_montageparts.user.3 | 748eb496-404e-4fba-a233-a87bbb9e4427 | Cloth_Tops",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em101_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_shield_fix.user.3 | art/model/character/montage/montagedatas/em101_00/em101_00_gallery_shield_std_01.user.3 | art/model/character/montage/partsmodeldata/em101_00/ch101_20_00_montageparts.user.3 | 748eb496-404e-4fba-a233-a87bbb9e4427 | Cloth_Tops",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/em101/50/data/param/em101_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_50/em101_50_costume_00_fix.user.3 | art/model/character/montage/montagedatas/em101_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em101_50/ch101_20_00_s_montageparts.user.3 | 6e5c76d5-1d1b-43bf-b49e-3cb34792da43 | Cloth_Tops",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/em101/50/data/param/em101_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_50/em101_50_costume_01_fix.user.3 | art/model/character/montage/montagedatas/em101_50/costume_01.user.3 | art/model/character/montage/partsmodeldata/em101_50/ch101_20_00_s_montageparts.user.3 | 6e5c76d5-1d1b-43bf-b49e-3cb34792da43 | Cloth_Tops"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch101_50/10/ch101_50_10.mesh",
+    "enName": "Hitotsume Gasa · Head (ch101_50_10)",
+    "zhName": "一目笠 · 头部（ch101_50_10）",
+    "enCategory": "Enemies/Hitotsume Gasa",
+    "zhCategory": "Enemies/一目笠",
+    "aliases": [
+      "Hitotsume Gasa",
+      "一目笠",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/em101/50/data/param/em101_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_50/em101_50_costume_00_fix.user.3 | art/model/character/montage/montagedatas/em101_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em101_50/ch101_50_10_montageparts.user.3 | eb1bb420-c0ad-48fb-b167-c9e4eacebab6 | Head",
+      "EnemyNameText_Name_m356608992 | gamedesign/action/enemy/_prefab/archive/em101_00_archive.pfb.18 | gamedesign/action/enemy/em101/50/data/param/em101_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em101_50/em101_50_costume_01_fix.user.3 | art/model/character/montage/montagedatas/em101_50/costume_01.user.3 | art/model/character/montage/partsmodeldata/em101_50/ch101_50_10_montageparts.user.3 | eb1bb420-c0ad-48fb-b167-c9e4eacebab6 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch102/00/00/ch102_00_00.mesh",
+    "enName": "Hitotsume Sho · Body",
+    "zhName": "一目将 · 身体",
+    "enCategory": "Enemies/Hitotsume Sho",
+    "zhCategory": "Enemies/一目将",
+    "aliases": [
+      "Hitotsume Sho",
+      "一目将",
+      "Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_14272 | gamedesign/action/enemy/_prefab/archive/em112_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em112_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em112_00/em112_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em112_00/em112_00_gallery_std.user.3 | art/model/character/montage/partsmodeldata/em112_00/ch102_00_00_montageparts.user.3 | 9167e645-ae33-4ce7-a47f-0ff3c24a2511 | Body",
+      "EnemyNameText_Name_14272 | gamedesign/action/enemy/_prefab/archive/em112_00_archive.pfb.18 | gamedesign/action/enemy/em112/50/data/param/em112_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em112_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em112_50/ch102_00_00_s_montageparts.user.3 | e7946108-27a4-40ec-8145-8494ff1a90e6 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch102/00/03/ch102_00_03.mesh",
+    "enName": "Hitotsume Sho · Left Arm",
+    "zhName": "一目将 · 左臂",
+    "enCategory": "Enemies/Hitotsume Sho",
+    "zhCategory": "Enemies/一目将",
+    "aliases": [
+      "Hitotsume Sho",
+      "一目将",
+      "L_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_14272 | gamedesign/action/enemy/_prefab/archive/em112_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em112_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em112_00/em112_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em112_00/em112_00_gallery_std.user.3 | art/model/character/montage/partsmodeldata/em112_00/ch102_00_03_montageparts.user.3 | a43eb9a4-1964-45aa-9b81-eb92348877e8 | L_Arm",
+      "EnemyNameText_Name_14272 | gamedesign/action/enemy/_prefab/archive/em112_00_archive.pfb.18 | gamedesign/action/enemy/em112/50/data/param/em112_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em112_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em112_50/ch102_00_03_s_montageparts.user.3 | 0782f8e2-569d-4835-a75c-fa3a7c5dde4b | L_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch102/00/05/ch102_00_05.mesh",
+    "enName": "Hitotsume Sho · Right Arm",
+    "zhName": "一目将 · 右臂",
+    "enCategory": "Enemies/Hitotsume Sho",
+    "zhCategory": "Enemies/一目将",
+    "aliases": [
+      "Hitotsume Sho",
+      "一目将",
+      "R_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_14272 | gamedesign/action/enemy/_prefab/archive/em112_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em112_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em112_00/em112_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em112_00/em112_00_gallery_std.user.3 | art/model/character/montage/partsmodeldata/em112_00/ch102_00_05_montageparts.user.3 | 5f671bf1-d356-47c4-b302-44fb7fa4b7d0 | R_Arm",
+      "EnemyNameText_Name_14272 | gamedesign/action/enemy/_prefab/archive/em112_00_archive.pfb.18 | gamedesign/action/enemy/em112/50/data/param/em112_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em112_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em112_50/ch102_00_05_s_montageparts.user.3 | 284e6062-21d5-47ec-8e10-3169c05e27e4 | R_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch102/01/00/ch102_01_00.mesh",
+    "enName": "Hitotsume Sho · Head (ch102_01_00)",
+    "zhName": "一目将 · 头部（ch102_01_00）",
+    "enCategory": "Enemies/Hitotsume Sho",
+    "zhCategory": "Enemies/一目将",
+    "aliases": [
+      "Hitotsume Sho",
+      "一目将",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_14272 | gamedesign/action/enemy/_prefab/archive/em112_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em112_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em112_00/em112_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em112_00/em112_00_gallery_std.user.3 | art/model/character/montage/partsmodeldata/em112_00/ch102_01_00_montageparts.user.3 | 0a81b8cc-e7f6-40a9-a32a-a74001f573f2 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch102/20/00/ch102_20_00.mesh",
+    "enName": "Hitotsume Sho · Lower Garment",
+    "zhName": "一目将 · 下装",
+    "enCategory": "Enemies/Hitotsume Sho",
+    "zhCategory": "Enemies/一目将",
+    "aliases": [
+      "Hitotsume Sho",
+      "一目将",
+      "Cloth_Bottoms"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_14272 | gamedesign/action/enemy/_prefab/archive/em112_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em112_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em112_00/em112_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em112_00/em112_00_gallery_std.user.3 | art/model/character/montage/partsmodeldata/em112_00/ch102_20_00_montageparts.user.3 | e08e06cf-5815-48bc-8cbd-9f1f45edbdba | Cloth_Bottoms",
+      "EnemyNameText_Name_14272 | gamedesign/action/enemy/_prefab/archive/em112_00_archive.pfb.18 | gamedesign/action/enemy/em112/50/data/param/em112_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em112_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em112_50/ch102_20_00_s_montageparts.user.3 | f46220df-43d4-4c87-88a2-46b82c72a20e | Cloth_Bottoms"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch102_50/10/ch102_50_10.mesh",
+    "enName": "Hitotsume Sho · Head (ch102_50_10)",
+    "zhName": "一目将 · 头部（ch102_50_10）",
+    "enCategory": "Enemies/Hitotsume Sho",
+    "zhCategory": "Enemies/一目将",
+    "aliases": [
+      "Hitotsume Sho",
+      "一目将",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_14272 | gamedesign/action/enemy/_prefab/archive/em112_00_archive.pfb.18 | gamedesign/action/enemy/em112/50/data/param/em112_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em112_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em112_50/ch102_50_10_montageparts.user.3 | 46142112-4996-429f-9db0-130e2222629b | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/00/00/ch105_00_00.mesh",
+    "enName": "Kogai · Body",
+    "zhName": "蛊饲 · 身体",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_00_00_montageparts.user.3 | 93eb3a41-070d-42e5-868f-808aa6c3bab2 | Body",
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_00_00_montageparts.user.3 | 93eb3a41-070d-42e5-868f-808aa6c3bab2 | Body",
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_00_00_montageparts.user.3 | 93eb3a41-070d-42e5-868f-808aa6c3bab2 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/00/03/ch105_00_03.mesh",
+    "enName": "Kogai · Left Arm",
+    "zhName": "蛊饲 · 左臂",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "L_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_00_03_montageparts.user.3 | 6d8500f5-648b-463a-9e6e-cffab41ccd27 | L_Arm",
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_00_03_montageparts.user.3 | 6d8500f5-648b-463a-9e6e-cffab41ccd27 | L_Arm",
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_00_03_montageparts.user.3 | 6d8500f5-648b-463a-9e6e-cffab41ccd27 | L_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/00/05/ch105_00_05.mesh",
+    "enName": "Kogai · Right Arm",
+    "zhName": "蛊饲 · 右臂",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "R_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_00_05_montageparts.user.3 | c51956b2-20ca-45d7-b27b-e9739926d7da | R_Arm",
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_00_05_montageparts.user.3 | c51956b2-20ca-45d7-b27b-e9739926d7da | R_Arm",
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_00_05_montageparts.user.3 | c51956b2-20ca-45d7-b27b-e9739926d7da | R_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/01/01/ch105_01_01.mesh",
+    "enName": "Kogai · Head (ch105_01_01)",
+    "zhName": "蛊饲 · 头部（ch105_01_01）",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_01_01_montageparts.user.3 | 4b949251-6342-4925-8003-182a42df00ab | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/01/13/ch105_01_13.mesh",
+    "enName": "Kogai · Head (ch105_01_13)",
+    "zhName": "蛊饲 · 头部（ch105_01_13）",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_01_13_montageparts.user.3 | 4b949251-6342-4925-8003-182a42df00ab | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/01/20/ch105_01_20.mesh",
+    "enName": "Kogai · Head (ch105_01_20)",
+    "zhName": "蛊饲 · 头部（ch105_01_20）",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_01_20_montageparts.user.3 | 4b949251-6342-4925-8003-182a42df00ab | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/07/00/ch105_07_00.mesh",
+    "enName": "ch105_07_00.mesh",
+    "zhName": "ch105_07_00.mesh",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Parasite_Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_07_00_montageparts.user.3 | 0db2c0a3-25b9-44ca-9c13-858e1253baf7 | Parasite_Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/07/10/ch105_07_10.mesh",
+    "enName": "ch105_07_10.mesh",
+    "zhName": "ch105_07_10.mesh",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Parasite_Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_07_10_montageparts.user.3 | ef15a2b9-3de9-4575-9857-98d7283c6058 | Parasite_Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/07/20/ch105_07_20.mesh",
+    "enName": "ch105_07_20.mesh",
+    "zhName": "ch105_07_20.mesh",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Parasite_Leg"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_07_20_montageparts.user.3 | 28222f9c-3340-4d39-aa6a-1e860e9cebbb | Parasite_Leg"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/09/30/ch105_09_30.mesh",
+    "enName": "Kogai · Mask",
+    "zhName": "蛊饲 · 面具",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Mask"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_09_30_montageparts.user.3 | 421e1a23-a571-48be-92b8-8548d00aab7c | Mask",
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_09_30_montageparts.user.3 | 421e1a23-a571-48be-92b8-8548d00aab7c | Mask"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/09/40/ch105_09_40.mesh",
+    "enName": "Kogai · Upper Body Bandages",
+    "zhName": "蛊饲 · 上身绷带",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Bandage_Tops"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_09_40_montageparts.user.3 | 742dfc2b-814f-497d-a914-5e002cbc19c7 | Bandage_Tops",
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_09_40_montageparts.user.3 | 742dfc2b-814f-497d-a914-5e002cbc19c7 | Bandage_Tops",
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_09_40_montageparts.user.3 | 742dfc2b-814f-497d-a914-5e002cbc19c7 | Bandage_Tops"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/10/00/ch105_10_00.mesh",
+    "enName": "Kogai · Upper Armor (ch105_10_00)",
+    "zhName": "蛊饲 · 上身铠甲（ch105_10_00）",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Armor_Tops"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_10_00_montageparts.user.3 | 21681135-15ba-4b81-a6e0-9d387d55dc42 | Armor_Tops"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/10/20/ch105_10_20.mesh",
+    "enName": "Kogai · Helmet (ch105_10_20)",
+    "zhName": "蛊饲 · 头盔（ch105_10_20）",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Helm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_10_20_montageparts.user.3 | 1821c8a4-aba7-4eb4-8dcb-8489e8b5c510 | Helm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/10/40/ch105_10_40.mesh",
+    "enName": "Kogai · Lower Armor",
+    "zhName": "蛊饲 · 下身铠甲",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Armor_Bottoms"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_10_40_montageparts.user.3 | 65dae25f-afa9-498d-99c2-cc680d7770d7 | Armor_Bottoms"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/10/41/ch105_10_41.mesh",
+    "enName": "ch105_10_41.mesh",
+    "zhName": "ch105_10_41.mesh",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Parasite_Armor_Bottoms"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_10_41_montageparts.user.3 | c08ccdb9-60f6-4aa9-be27-43b7caba4710 | Parasite_Armor_Bottoms"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/11/00/ch105_11_00.mesh",
+    "enName": "Kogai · Upper Armor (ch105_11_00)",
+    "zhName": "蛊饲 · 上身铠甲（ch105_11_00）",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Armor_Tops"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_11_00_montageparts.user.3 | 21681135-15ba-4b81-a6e0-9d387d55dc42 | Armor_Tops"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/11/20/ch105_11_20.mesh",
+    "enName": "Kogai · Lower Body Bandages",
+    "zhName": "蛊饲 · 下身绷带",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Bandage_Bottoms"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_11_20_montageparts.user.3 | 9f5d7dd0-a907-420a-96ff-1cb94de05d53 | Bandage_Bottoms"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/11/22/ch105_11_22.mesh",
+    "enName": "Kogai · Helmet (ch105_11_22)",
+    "zhName": "蛊饲 · 头盔（ch105_11_22）",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Helm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_11_22_montageparts.user.3 | 1821c8a4-aba7-4eb4-8dcb-8489e8b5c510 | Helm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/20/30/ch105_20_30.mesh",
+    "enName": "Kogai · Upper Garment",
+    "zhName": "蛊饲 · 上衣",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Cloth_Tops"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_20_30_montageparts.user.3 | 663b4176-a81b-4cc6-af83-c5ac24449b64 | Cloth_Tops"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch105/20/40/ch105_20_40.mesh",
+    "enName": "Kogai · Lower Garment",
+    "zhName": "蛊饲 · 下装",
+    "enCategory": "Enemies/Kogai",
+    "zhCategory": "Enemies/蛊饲",
+    "aliases": [
+      "Kogai",
+      "蛊饲",
+      "Cloth_Bottoms"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_20_40_montageparts.user.3 | 198c35c8-ea57-45df-b1d2-631292d185be | Cloth_Bottoms",
+      "EnemyNameText_Name_m1165847296 | gamedesign/action/enemy/_prefab/archive/em105_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em105_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em105_00/em105_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em105_00/ch105_20_40_montageparts.user.3 | 198c35c8-ea57-45df-b1d2-631292d185be | Cloth_Bottoms"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/00/01/ch106_00_01.mesh",
+    "enName": "Kogashira · Body",
+    "zhName": "蛊头 · 身体",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_01_montageparts.user.3 | a2676ab5-da82-4177-8b45-986e4d7eade6 | Body",
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_03.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_01_montageparts.user.3 | a2676ab5-da82-4177-8b45-986e4d7eade6 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/00/03/ch106_00_03.mesh",
+    "enName": "Kogashira · Left Arm",
+    "zhName": "蛊头 · 左臂",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "L_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_03_montageparts.user.3 | d73e637a-a626-4816-bee6-48fe28d11a54 | L_Arm",
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_03_montageparts.user.3 | d73e637a-a626-4816-bee6-48fe28d11a54 | L_Arm",
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_03_montageparts.user.3 | d73e637a-a626-4816-bee6-48fe28d11a54 | L_Arm",
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_03.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_03_montageparts.user.3 | d73e637a-a626-4816-bee6-48fe28d11a54 | L_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/00/05/ch106_00_05.mesh",
+    "enName": "Kogashira · Right Arm",
+    "zhName": "蛊头 · 右臂",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "R_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_05_montageparts.user.3 | 8d1a045f-4d03-423b-b351-8508f03cce93 | R_Arm",
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_05_montageparts.user.3 | 8d1a045f-4d03-423b-b351-8508f03cce93 | R_Arm",
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_05_montageparts.user.3 | 8d1a045f-4d03-423b-b351-8508f03cce93 | R_Arm",
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_03.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_05_montageparts.user.3 | 8d1a045f-4d03-423b-b351-8508f03cce93 | R_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/00/50/ch106_00_50.mesh",
+    "enName": "Kogashira · Head",
+    "zhName": "蛊头 · 头部",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_50_montageparts.user.3 | 9218ade9-9385-40a4-9f0a-029ff747da5c | Head",
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_50_montageparts.user.3 | 9218ade9-9385-40a4-9f0a-029ff747da5c | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/00/60/ch106_00_60.mesh",
+    "enName": "Kogashira · Leg",
+    "zhName": "蛊头 · 腿部",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "Leg"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_60_montageparts.user.3 | 0bed13ef-8b63-4ccd-b8b4-04455ed256a9 | Leg",
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_03.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_00_60_montageparts.user.3 | 0bed13ef-8b63-4ccd-b8b4-04455ed256a9 | Leg"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/07/00/ch106_07_00.mesh",
+    "enName": "ch106_07_00.mesh",
+    "zhName": "ch106_07_00.mesh",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "Parasite_Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_07_00_montageparts.user.3 | 23dbf7f3-40a3-463f-9860-932bed455ee1 | Parasite_Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/07/10/ch106_07_10.mesh",
+    "enName": "ch106_07_10.mesh",
+    "zhName": "ch106_07_10.mesh",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "Parasite_Back"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_07_10_montageparts.user.3 | 1207a736-af25-46eb-82d3-19907a6e1c75 | Parasite_Back"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/07/50/ch106_07_50.mesh",
+    "enName": "ch106_07_50.mesh",
+    "zhName": "ch106_07_50.mesh",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "Parasite_Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_07_50_montageparts.user.3 | f7b7e5b9-3a95-4bcf-b1b2-b42387aec592 | Parasite_Head",
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_03.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_07_50_montageparts.user.3 | f7b7e5b9-3a95-4bcf-b1b2-b42387aec592 | Parasite_Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/07/60/ch106_07_60.mesh",
+    "enName": "ch106_07_60.mesh",
+    "zhName": "ch106_07_60.mesh",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "Parasite_Leg"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_07_60_montageparts.user.3 | 52c2193e-449f-47d9-a043-57fcca445c3e | Parasite_Leg"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/10/00/ch106_10_00.mesh",
+    "enName": "Kogashira · Upper Armor",
+    "zhName": "蛊头 · 上身铠甲",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "Armor_Tops"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_10_00_montageparts.user.3 | c3578909-8637-4f30-a14f-aaea34fd154f | Armor_Tops",
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_10_00_montageparts.user.3 | c3578909-8637-4f30-a14f-aaea34fd154f | Armor_Tops"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/10/01/ch106_10_01.mesh",
+    "enName": "ch106_10_01.mesh",
+    "zhName": "ch106_10_01.mesh",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "Parasite_Armor_Tops"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_10_01_montageparts.user.3 | 27e863fb-67f2-4e49-baa0-885d4651abf0 | Parasite_Armor_Tops",
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_10_01_montageparts.user.3 | 27e863fb-67f2-4e49-baa0-885d4651abf0 | Parasite_Armor_Tops"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/10/20/ch106_10_20.mesh",
+    "enName": "Kogashira · Helmet",
+    "zhName": "蛊头 · 头盔",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "Helm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_10_20_montageparts.user.3 | a0ed3e25-f0cf-48ad-9708-1dba83fc38c8 | Helm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/10/21/ch106_10_21.mesh",
+    "enName": "ch106_10_21.mesh",
+    "zhName": "ch106_10_21.mesh",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "Parasite_Helm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_03.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_10_21_montageparts.user.3 | f6d87915-d404-4215-a453-999208aaaa62 | Parasite_Helm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/10/40/ch106_10_40.mesh",
+    "enName": "Kogashira · Lower Armor",
+    "zhName": "蛊头 · 下身铠甲",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "Armor_Bottoms"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_10_40_montageparts.user.3 | a76ff9e1-d056-4256-bb41-6d8e7cae65bf | Armor_Bottoms",
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_10_40_montageparts.user.3 | a76ff9e1-d056-4256-bb41-6d8e7cae65bf | Armor_Bottoms"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch106/10/41/ch106_10_41.mesh",
+    "enName": "ch106_10_41.mesh",
+    "zhName": "ch106_10_41.mesh",
+    "enCategory": "Enemies/Kogashira",
+    "zhCategory": "Enemies/蛊头",
+    "aliases": [
+      "Kogashira",
+      "蛊头",
+      "Parasite_Armor_Bottoms"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m985871680 | gamedesign/action/enemy/_prefab/archive/em106_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em106_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em106_00/em106_00_gallery_std_02.user.3 | art/model/character/montage/partsmodeldata/em106_00/ch106_10_41_montageparts.user.3 | c35e08c3-5614-43c0-80a6-d934a639144f | Parasite_Armor_Bottoms"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch108/00/00/ch108_00_00.mesh",
+    "enName": "Mohja · Body",
+    "zhName": "亡邪 · 身体",
+    "enCategory": "Enemies/Mohja",
+    "zhCategory": "Enemies/亡邪",
+    "aliases": [
+      "Mohja",
+      "亡邪",
+      "Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1516017024 | gamedesign/action/enemy/_prefab/archive/em108_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em108_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_std.user.3 | art/model/character/montage/partsmodeldata/em108_00/ch108_00_00_montageparts.user.3 | 18a10ad8-1e39-4064-a1db-a74254fdbd4e | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch108/00/03/ch108_00_03.mesh",
+    "enName": "Mohja · Left Arm",
+    "zhName": "亡邪 · 左臂",
+    "enCategory": "Enemies/Mohja",
+    "zhCategory": "Enemies/亡邪",
+    "aliases": [
+      "Mohja",
+      "亡邪",
+      "L_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1516017024 | gamedesign/action/enemy/_prefab/archive/em108_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em108_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_std.user.3 | art/model/character/montage/partsmodeldata/em108_00/ch108_00_03_montageparts.user.3 | 7aa24397-9bee-48d6-9a8e-a6cd0463a26f | L_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch108/00/05/ch108_00_05.mesh",
+    "enName": "Mohja · Right Arm",
+    "zhName": "亡邪 · 右臂",
+    "enCategory": "Enemies/Mohja",
+    "zhCategory": "Enemies/亡邪",
+    "aliases": [
+      "Mohja",
+      "亡邪",
+      "R_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1516017024 | gamedesign/action/enemy/_prefab/archive/em108_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em108_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_std.user.3 | art/model/character/montage/partsmodeldata/em108_00/ch108_00_05_montageparts.user.3 | 695d5943-f254-4cca-91b6-aecd74eb88e1 | R_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch108/01/00/ch108_01_00.mesh",
+    "enName": "Mohja · Head",
+    "zhName": "亡邪 · 头部",
+    "enCategory": "Enemies/Mohja",
+    "zhCategory": "Enemies/亡邪",
+    "aliases": [
+      "Mohja",
+      "亡邪",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1516017024 | gamedesign/action/enemy/_prefab/archive/em108_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em108_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_std.user.3 | art/model/character/montage/partsmodeldata/em108_00/ch108_01_00_montageparts.user.3 | 78186718-32f7-4363-a3c1-4a36d7482442 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch108/02/00/ch108_02_00.mesh",
+    "enName": "Mohja · Hair",
+    "zhName": "亡邪 · 头发",
+    "enCategory": "Enemies/Mohja",
+    "zhCategory": "Enemies/亡邪",
+    "aliases": [
+      "Mohja",
+      "亡邪",
+      "Hair"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1516017024 | gamedesign/action/enemy/_prefab/archive/em108_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em108_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_std.user.3 | art/model/character/montage/partsmodeldata/em108_00/ch108_02_00_montageparts.user.3 | 6579bfc0-52c1-45a0-bf09-0b4acc4c3d34 | Hair"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch108/09/40/ch108_09_40.mesh",
+    "enName": "Mohja · Lower Body Bandages",
+    "zhName": "亡邪 · 下身绷带",
+    "enCategory": "Enemies/Mohja",
+    "zhCategory": "Enemies/亡邪",
+    "aliases": [
+      "Mohja",
+      "亡邪",
+      "Bandage_Bottoms"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1516017024 | gamedesign/action/enemy/_prefab/archive/em108_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em108_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_std.user.3 | art/model/character/montage/partsmodeldata/em108_00/ch108_09_40_montageparts.user.3 | c7c86e7f-8610-41ba-bcd7-9d895d431af6 | Bandage_Bottoms"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch108/20/40/ch108_20_40.mesh",
+    "enName": "Mohja · Lower Garment",
+    "zhName": "亡邪 · 下装",
+    "enCategory": "Enemies/Mohja",
+    "zhCategory": "Enemies/亡邪",
+    "aliases": [
+      "Mohja",
+      "亡邪",
+      "Cloth_Bottoms"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1516017024 | gamedesign/action/enemy/_prefab/archive/em108_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em108_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_fix.user.3 | art/model/character/montage/montagedatas/em108_00/em108_00_gallery_std.user.3 | art/model/character/montage/partsmodeldata/em108_00/ch108_20_40_montageparts.user.3 | 807e0a87-e0e9-477c-a67c-032ad737c50e | Cloth_Bottoms"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch111_00/00/ch111_00_00.mesh",
+    "enName": "Kubi Akari",
+    "zhName": "首灯",
+    "enCategory": "Enemies/Kubi Akari",
+    "zhCategory": "Enemies/首灯",
+    "aliases": [
+      "Kubi Akari",
+      "首灯",
+      "Body"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch1/ch111_00/00/ch111_00_00.mesh",
+      "EnemyNameText_Name_m1616264192 | gamedesign/action/enemy/_prefab/archive/em102_00_archive.pfb.18 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch111_00/20/ch111_00_20.mesh",
+    "enName": "Kubi Akari · Hair (ch111_00_20)",
+    "zhName": "首灯 · 头发（ch111_00_20）",
+    "enCategory": "Enemies/Kubi Akari",
+    "zhCategory": "Enemies/首灯",
+    "aliases": [
+      "Kubi Akari",
+      "首灯",
+      "Hair_Normal"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1616264192 | gamedesign/action/enemy/_prefab/archive/em102_00_archive.pfb.18 | Hair_Normal"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch111_00/21/ch111_00_21.mesh",
+    "enName": "Kubi Akari · Hair (Soul Boost)",
+    "zhName": "首灯 · 头发（魂力强化）",
+    "enCategory": "Enemies/Kubi Akari",
+    "zhCategory": "Enemies/首灯",
+    "aliases": [
+      "Kubi Akari",
+      "首灯",
+      "Hair_Soul_Boost"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1616264192 | gamedesign/action/enemy/_prefab/archive/em102_00_archive.pfb.18 | Hair_Soul_Boost"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch111_50/00/ch111_50_00.mesh",
+    "enName": "Kubi Akari · Body",
+    "zhName": "首灯 · 身体",
+    "enCategory": "Enemies/Kubi Akari",
+    "zhCategory": "Enemies/首灯",
+    "aliases": [
+      "Kubi Akari",
+      "首灯",
+      "Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1616264192 | gamedesign/action/enemy/_prefab/archive/em102_00_archive.pfb.18 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch111_50/20/ch111_50_20.mesh",
+    "enName": "Kubi Akari · Hair (ch111_50_20)",
+    "zhName": "首灯 · 头发（ch111_50_20）",
+    "enCategory": "Enemies/Kubi Akari",
+    "zhCategory": "Enemies/首灯",
+    "aliases": [
+      "Kubi Akari",
+      "首灯",
+      "Hair_Normal"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m1616264192 | gamedesign/action/enemy/_prefab/archive/em102_00_archive.pfb.18 | Hair_Normal"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch112_00/00/ch112_00_00.mesh",
+    "enName": "Togemaru · Body",
+    "zhName": "棘丸 · 身体",
+    "enCategory": "Enemies/Togemaru",
+    "zhCategory": "Enemies/棘丸",
+    "aliases": [
+      "Togemaru",
+      "棘丸",
+      "Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_eventcos_00.user.3 | art/model/character/montage/montagedatas/em104_00/eventcos_00.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_00_montageparts.user.3 | bb2cf00a-bb9d-4d81-afea-17275e981fec | Body",
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_eventcos_01.user.3 | art/model/character/montage/montagedatas/em104_00/eventcos_01.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_00_montageparts.user.3 | bb2cf00a-bb9d-4d81-afea-17275e981fec | Body",
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_stdrandom.user.3 | art/model/character/montage/montagedatas/em104_00/costume00.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_00_montageparts.user.3 | bb2cf00a-bb9d-4d81-afea-17275e981fec | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch112_00/03/ch112_00_03.mesh",
+    "enName": "Togemaru · Left Arm",
+    "zhName": "棘丸 · 左臂",
+    "enCategory": "Enemies/Togemaru",
+    "zhCategory": "Enemies/棘丸",
+    "aliases": [
+      "Togemaru",
+      "棘丸",
+      "L_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_eventcos_00.user.3 | art/model/character/montage/montagedatas/em104_00/eventcos_00.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_03_montageparts.user.3 | 8a17ea1b-5ba0-4685-bdfd-0702b9b9192a | L_Arm",
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_eventcos_01.user.3 | art/model/character/montage/montagedatas/em104_00/eventcos_01.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_03_montageparts.user.3 | 8a17ea1b-5ba0-4685-bdfd-0702b9b9192a | L_Arm",
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_stdrandom.user.3 | art/model/character/montage/montagedatas/em104_00/costume00.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_03_montageparts.user.3 | 8a17ea1b-5ba0-4685-bdfd-0702b9b9192a | L_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch112_00/05/ch112_00_05.mesh",
+    "enName": "Togemaru · Right Arm",
+    "zhName": "棘丸 · 右臂",
+    "enCategory": "Enemies/Togemaru",
+    "zhCategory": "Enemies/棘丸",
+    "aliases": [
+      "Togemaru",
+      "棘丸",
+      "R_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_eventcos_00.user.3 | art/model/character/montage/montagedatas/em104_00/eventcos_00.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_05_montageparts.user.3 | 514222e2-5255-41e9-a3ea-99085886e139 | R_Arm",
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_eventcos_01.user.3 | art/model/character/montage/montagedatas/em104_00/eventcos_01.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_05_montageparts.user.3 | 514222e2-5255-41e9-a3ea-99085886e139 | R_Arm",
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_stdrandom.user.3 | art/model/character/montage/montagedatas/em104_00/costume00.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_05_montageparts.user.3 | 514222e2-5255-41e9-a3ea-99085886e139 | R_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch112_00/10/ch112_00_10.mesh",
+    "enName": "Togemaru · Head",
+    "zhName": "棘丸 · 头部",
+    "enCategory": "Enemies/Togemaru",
+    "zhCategory": "Enemies/棘丸",
+    "aliases": [
+      "Togemaru",
+      "棘丸",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_eventcos_00.user.3 | art/model/character/montage/montagedatas/em104_00/eventcos_00.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_10_montageparts.user.3 | e36e767c-0b72-4b49-9579-bb31c2933283 | Head",
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_eventcos_01.user.3 | art/model/character/montage/montagedatas/em104_00/eventcos_01.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_10_montageparts.user.3 | e36e767c-0b72-4b49-9579-bb31c2933283 | Head",
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_random.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_10_montageparts.user.3 | e36e767c-0b72-4b49-9579-bb31c2933283 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch112_00/30/ch112_00_30.mesh",
+    "enName": "Togemaru · Armor",
+    "zhName": "棘丸 · 铠甲",
+    "enCategory": "Enemies/Togemaru",
+    "zhCategory": "Enemies/棘丸",
+    "aliases": [
+      "Togemaru",
+      "棘丸",
+      "Armor"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_eventcos_00.user.3 | art/model/character/montage/montagedatas/em104_00/eventcos_00.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_30_montageparts.user.3 | ab605728-9e2f-4239-a53e-6ecfdfbe23ee | Armor",
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_eventcos_01.user.3 | art/model/character/montage/montagedatas/em104_00/eventcos_01.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_30_montageparts.user.3 | ab605728-9e2f-4239-a53e-6ecfdfbe23ee | Armor",
+      "EnemyNameText_Name_m644262464 | gamedesign/action/enemy/_prefab/archive/em104_00_archive.pfb.18 | gamedesign/action/enemy/em104/00/data/param/em104_00_mtncontainer.user.3 | art/model/character/montage/montagedatas/em104_00/em104_00_random.user.3 | art/model/character/montage/partsmodeldata/em104_00/ch112_00_30_montageparts.user.3 | ab605728-9e2f-4239-a53e-6ecfdfbe23ee | Armor"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch113_00/00/ch113_00_00.mesh",
+    "enName": "Oboro Garasu · Body",
+    "zhName": "胧乌 · 身体",
+    "enCategory": "Enemies/Oboro Garasu",
+    "zhCategory": "Enemies/胧乌",
+    "aliases": [
+      "Oboro Garasu",
+      "胧乌",
+      "Body"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em107_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em107_00/ch113_00_00_montageparts.user.3 | e1a3cac2-e489-4305-b679-6d29ea4d433f | Body",
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em107_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em107_00/ch113_00_00_montageparts.user.3 | e1a3cac2-e489-4305-b679-6d29ea4d433f | Body",
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/em107/50/data/param/em107_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_50/em107_50_costume_00_fix.user.3 | art/model/character/montage/montagedatas/em107_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em107_50/ch113_00_00_s_montageparts.user.3 | da9be183-4589-404d-8283-fa8e1803ad07 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch113_00/03/ch113_00_03.mesh",
+    "enName": "Oboro Garasu · Left Arm",
+    "zhName": "胧乌 · 左臂",
+    "enCategory": "Enemies/Oboro Garasu",
+    "zhCategory": "Enemies/胧乌",
+    "aliases": [
+      "Oboro Garasu",
+      "胧乌",
+      "L_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em107_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em107_00/ch113_00_03_montageparts.user.3 | 70cdb8ef-ec23-47c6-81d7-b0adbb639038 | L_Arm",
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em107_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em107_00/ch113_00_03_montageparts.user.3 | 70cdb8ef-ec23-47c6-81d7-b0adbb639038 | L_Arm",
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/em107/50/data/param/em107_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_50/em107_50_costume_00_fix.user.3 | art/model/character/montage/montagedatas/em107_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em107_50/ch113_00_03_s_montageparts.user.3 | e5bcca37-d54e-4a9e-a75e-9868ca2d8ceb | L_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch113_00/05/ch113_00_05.mesh",
+    "enName": "Oboro Garasu · Right Arm",
+    "zhName": "胧乌 · 右臂",
+    "enCategory": "Enemies/Oboro Garasu",
+    "zhCategory": "Enemies/胧乌",
+    "aliases": [
+      "Oboro Garasu",
+      "胧乌",
+      "R_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em107_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em107_00/ch113_00_05_montageparts.user.3 | 580c7da1-f942-40cf-873a-0ec886646584 | R_Arm",
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em107_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em107_00/ch113_00_05_montageparts.user.3 | 580c7da1-f942-40cf-873a-0ec886646584 | R_Arm",
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/em107/50/data/param/em107_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_50/em107_50_costume_00_fix.user.3 | art/model/character/montage/montagedatas/em107_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em107_50/ch113_00_05_s_montageparts.user.3 | 2b95fa45-10a5-4291-8e55-89279b7ad295 | R_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch113_00/10/ch113_00_10.mesh",
+    "enName": "Oboro Garasu · Mask (ch113_00_10)",
+    "zhName": "胧乌 · 面具（ch113_00_10）",
+    "enCategory": "Enemies/Oboro Garasu",
+    "zhCategory": "Enemies/胧乌",
+    "aliases": [
+      "Oboro Garasu",
+      "胧乌",
+      "Mask"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em107_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em107_00/ch113_00_10_montageparts.user.3 | c59dba14-7ead-4f2e-83fb-807f9120e3d6 | Mask",
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em107_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em107_00/ch113_00_10_montageparts.user.3 | c59dba14-7ead-4f2e-83fb-807f9120e3d6 | Mask"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch113_00/40/ch113_00_40.mesh",
+    "enName": "Oboro Garasu · Overcoat",
+    "zhName": "胧乌 · 外衣",
+    "enCategory": "Enemies/Oboro Garasu",
+    "zhCategory": "Enemies/胧乌",
+    "aliases": [
+      "Oboro Garasu",
+      "胧乌",
+      "Overcoat"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em107_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_std_00.user.3 | art/model/character/montage/partsmodeldata/em107_00/ch113_00_40_montageparts.user.3 | 2a73e116-a72f-46fd-a06b-65d04172ce07 | Overcoat",
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/archive/data/em107_00_archive_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_stdrandom.user.3 | art/model/character/montage/montagedatas/em107_00/em107_00_gallery_std_01.user.3 | art/model/character/montage/partsmodeldata/em107_00/ch113_00_40_montageparts.user.3 | 2a73e116-a72f-46fd-a06b-65d04172ce07 | Overcoat",
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/em107/50/data/param/em107_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_50/em107_50_costume_00_fix.user.3 | art/model/character/montage/montagedatas/em107_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em107_50/ch113_00_40_s_montageparts.user.3 | e1be989b-84df-48f7-a9b5-cbbf44fe8efe | Overcoat"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch113_50/10/ch113_50_10.mesh",
+    "enName": "Oboro Garasu · Mask (ch113_50_10)",
+    "zhName": "胧乌 · 面具（ch113_50_10）",
+    "enCategory": "Enemies/Oboro Garasu",
+    "zhCategory": "Enemies/胧乌",
+    "aliases": [
+      "Oboro Garasu",
+      "胧乌",
+      "Mask"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/em107/50/data/param/em107_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_50/em107_50_costume_00_fix.user.3 | art/model/character/montage/montagedatas/em107_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em107_50/ch113_50_10_montageparts.user.3 | 6ecfdf26-9ff6-4226-bc48-c5c3db143499 | Mask"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch113_50/20/ch113_50_20.mesh",
+    "enName": "Oboro Garasu · Hair",
+    "zhName": "胧乌 · 头发",
+    "enCategory": "Enemies/Oboro Garasu",
+    "zhCategory": "Enemies/胧乌",
+    "aliases": [
+      "Oboro Garasu",
+      "胧乌",
+      "Hair"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_553303552 | gamedesign/action/enemy/_prefab/archive/em107_00_archive.pfb.18 | gamedesign/action/enemy/em107/50/data/param/em107_50_mtncontainer.user.3 | art/model/character/montage/montagedatas/em107_50/em107_50_costume_00_fix.user.3 | art/model/character/montage/montagedatas/em107_50/costume_00.user.3 | art/model/character/montage/partsmodeldata/em107_50/ch113_50_20_montageparts.user.3 | ac8b8928-a0fc-4ac2-ad30-c97894e757de | Hair"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch114_00/00/ch114_00_00.mesh",
+    "enName": "Chijiko",
+    "zhName": "血儿固",
+    "enCategory": "Enemies/Chijiko",
+    "zhCategory": "Enemies/血儿固",
+    "aliases": [
+      "Chijiko",
+      "血儿固",
+      "OtherBody"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch1/ch114_00/00/ch114_00_00.mesh",
+      "EnemyNameText_Name_m102189408 | gamedesign/action/enemy/_prefab/archive/em110_00_archive.pfb.18 | OtherBody"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch114_00/01/ch114_00_01.mesh",
+    "enName": "Chijiko · Divided Body",
+    "zhName": "血儿固 · 分裂身体",
+    "enCategory": "Enemies/Chijiko",
+    "zhCategory": "Enemies/血儿固",
+    "aliases": [
+      "Chijiko",
+      "血儿固",
+      "DivisionBody"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m102189408 | gamedesign/action/enemy/_prefab/archive/em110_00_archive.pfb.18 | DivisionBody"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch114_00/40/ch114_00_40.mesh",
+    "enName": "Chijiko · Arm",
+    "zhName": "血儿固 · 手臂",
+    "enCategory": "Enemies/Chijiko",
+    "zhCategory": "Enemies/血儿固",
+    "aliases": [
+      "Chijiko",
+      "血儿固",
+      "LeftArm",
+      "RightArm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m102189408 | gamedesign/action/enemy/_prefab/archive/em110_00_archive.pfb.18 | LeftArm",
+      "EnemyNameText_Name_m102189408 | gamedesign/action/enemy/_prefab/archive/em110_00_archive.pfb.18 | RightArm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch114_00/45/ch114_00_45.mesh",
+    "enName": "ch114_00_45.mesh",
+    "zhName": "ch114_00_45.mesh",
+    "enCategory": "Enemies/Chijiko",
+    "zhCategory": "Enemies/血儿固",
+    "aliases": [
+      "Chijiko",
+      "血儿固",
+      "GrabObj"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m102189408 | gamedesign/action/enemy/_prefab/archive/em110_00_archive.pfb.18 | GrabObj"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch114_50/10/ch114_50_10.mesh",
+    "enName": "ch114_50_10.mesh",
+    "zhName": "ch114_50_10.mesh",
+    "enCategory": "Enemies/Chijiko",
+    "zhCategory": "Enemies/血儿固",
+    "aliases": [
+      "Chijiko",
+      "血儿固",
+      "VariantParts"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_m102189408 | gamedesign/action/enemy/_prefab/archive/em110_00_archive.pfb.18 | VariantParts"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch115_00/00/ch115_00_00.mesh",
+    "enName": "Hirehime",
+    "zhName": "鳍姬",
+    "enCategory": "Enemies/Hirehime",
+    "zhCategory": "Enemies/鳍姬",
+    "aliases": [
+      "Hirehime",
+      "鳍姬",
+      "Body"
+    ],
+    "evidence": [
+      "pilot:art/model/character/ch1/ch115_00/00/ch115_00_00.mesh",
+      "EnemyNameText_Name_1199370112 | gamedesign/action/enemy/_prefab/archive/em111_00_archive.pfb.18 | Body"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch115_00/03/ch115_00_03.mesh",
+    "enName": "Hirehime · Left Arm",
+    "zhName": "鳍姬 · 左臂",
+    "enCategory": "Enemies/Hirehime",
+    "zhCategory": "Enemies/鳍姬",
+    "aliases": [
+      "Hirehime",
+      "鳍姬",
+      "L_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1199370112 | gamedesign/action/enemy/_prefab/archive/em111_00_archive.pfb.18 | L_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch115_00/05/ch115_00_05.mesh",
+    "enName": "Hirehime · Right Arm",
+    "zhName": "鳍姬 · 右臂",
+    "enCategory": "Enemies/Hirehime",
+    "zhCategory": "Enemies/鳍姬",
+    "aliases": [
+      "Hirehime",
+      "鳍姬",
+      "R_Arm"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1199370112 | gamedesign/action/enemy/_prefab/archive/em111_00_archive.pfb.18 | R_Arm"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch115_00/10/ch115_00_10.mesh",
+    "enName": "Hirehime · Head",
+    "zhName": "鳍姬 · 头部",
+    "enCategory": "Enemies/Hirehime",
+    "zhCategory": "Enemies/鳍姬",
+    "aliases": [
+      "Hirehime",
+      "鳍姬",
+      "Head"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1199370112 | gamedesign/action/enemy/_prefab/archive/em111_00_archive.pfb.18 | Head"
+    ]
+  },
+  {
+    "path": "art/model/character/ch1/ch115_00/20/ch115_00_20.mesh",
+    "enName": "Hirehime · Hair",
+    "zhName": "鳍姬 · 头发",
+    "enCategory": "Enemies/Hirehime",
+    "zhCategory": "Enemies/鳍姬",
+    "aliases": [
+      "Hirehime",
+      "鳍姬",
+      "Hair"
+    ],
+    "evidence": [
+      "EnemyNameText_Name_1199370112 | gamedesign/action/enemy/_prefab/archive/em111_00_archive.pfb.18 | Hair"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0000/it000_0000_00.mesh",
+    "enName": "No Name · Blade",
+    "zhName": "无铭 · 刀身",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "No Name",
+      "Musashi",
+      "武藏",
+      "无铭",
+      "Blade",
+      "刀身"
+    ],
+    "evidence": [
+      "pilot:art/model/item/it0/it000_0000/it000_0000_00.mesh",
+      "weapon | gamedesign/system/catalogdata/playerweaponpartslist_1st.user.3 | 27540 | gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0000_00.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 17802 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_17802 | 918a9779-831f-4634-be34-934214c30eb4"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0000/it000_0000_10.mesh",
+    "enName": "No Name · Scabbard",
+    "zhName": "无铭 · 刀鞘",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "No Name",
+      "Musashi",
+      "武藏",
+      "无铭",
+      "Scabbard",
+      "刀鞘"
+    ],
+    "evidence": [
+      "pilot:art/model/item/it0/it000_0000/it000_0000_10.mesh",
+      "sheath | gamedesign/system/catalogdata/playersheathpartslist_1st.user.3 | 27540 | gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0000_10.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 17802 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_17802 | 918a9779-831f-4634-be34-934214c30eb4"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0110/it000_0110_00.mesh",
+    "enName": "Sword Appearance: Sakurahime · Blade",
+    "zhName": "刀装【樱姬】 · 刀身",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Sakurahime",
+      "刀装【樱姬】"
+    ],
+    "evidence": [
+      "weapon | gamedesign/system/catalogdata/playerweaponpartslist_2nd.user.3 | 27565 | gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0110_00.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 32699 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_32699 | 9550fafe-4666-4d9c-9304-db986339d3a4"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0110/it000_0110_10.mesh",
+    "enName": "Sword Appearance: Sakurahime · Scabbard",
+    "zhName": "刀装【樱姬】 · 刀鞘",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Sakurahime",
+      "刀装【樱姬】"
+    ],
+    "evidence": [
+      "sheath | gamedesign/system/catalogdata/playersheathpartslist_2nd.user.3 | 27565 | gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0110_10.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 32699 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_32699 | 9550fafe-4666-4d9c-9304-db986339d3a4"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0120/it000_0120_00.mesh",
+    "enName": "Sword Appearance: Shishioh · Blade",
+    "zhName": "刀装【狮子王】 · 刀身",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Shishioh",
+      "刀装【狮子王】"
+    ],
+    "evidence": [
+      "weapon | gamedesign/system/catalogdata/playerweaponpartslist_2nd.user.3 | 4014 | gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0120_00.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 8874 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_8874 | fbe681dc-7062-4eb7-be47-0b2eefdb09e1"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0120/it000_0120_10.mesh",
+    "enName": "Sword Appearance: Shishioh · Scabbard",
+    "zhName": "刀装【狮子王】 · 刀鞘",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Shishioh",
+      "刀装【狮子王】"
+    ],
+    "evidence": [
+      "sheath | gamedesign/system/catalogdata/playersheathpartslist_2nd.user.3 | 4014 | gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0120_10.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 8874 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_8874 | fbe681dc-7062-4eb7-be47-0b2eefdb09e1"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0130/it000_0130_00.mesh",
+    "enName": "Sword Appearance: Ura-giri · Blade",
+    "zhName": "刀装【温罗斩】 · 刀身",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Ura-giri",
+      "刀装【温罗斩】"
+    ],
+    "evidence": [
+      "weapon | gamedesign/system/catalogdata/playerweaponpartslist_2nd.user.3 | 32582 | gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0130_00.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 17135 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_17135 | 84396ca2-36f9-473b-bc9f-61642b52c203"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0130/it000_0130_10.mesh",
+    "enName": "Sword Appearance: Ura-giri · Scabbard",
+    "zhName": "刀装【温罗斩】 · 刀鞘",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Ura-giri",
+      "刀装【温罗斩】"
+    ],
+    "evidence": [
+      "sheath | gamedesign/system/catalogdata/playersheathpartslist_2nd.user.3 | 32582 | gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0130_10.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 17135 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_17135 | 84396ca2-36f9-473b-bc9f-61642b52c203"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0140/it000_0140_00.mesh",
+    "enName": "Sword Appearance: Mooncrossed · Blade",
+    "zhName": "刀装【渡月】 · 刀身",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Mooncrossed",
+      "刀装【渡月】"
+    ],
+    "evidence": [
+      "weapon | gamedesign/system/catalogdata/playerweaponpartslist_2nd.user.3 | 26639 | gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0140_00.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 22003 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_22003 | ad6ed76f-40c4-4e33-9bb5-825477d4fab8"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0140/it000_0140_10.mesh",
+    "enName": "Sword Appearance: Mooncrossed · Scabbard",
+    "zhName": "刀装【渡月】 · 刀鞘",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Mooncrossed",
+      "刀装【渡月】"
+    ],
+    "evidence": [
+      "sheath | gamedesign/system/catalogdata/playersheathpartslist_2nd.user.3 | 26639 | gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0140_10.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 22003 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_22003 | ad6ed76f-40c4-4e33-9bb5-825477d4fab8"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0150/it000_0150_00.mesh",
+    "enName": "Sword Appearance: Kikoku · Blade",
+    "zhName": "刀装【鬼哭】 · 刀身",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Kikoku",
+      "刀装【鬼哭】"
+    ],
+    "evidence": [
+      "weapon | gamedesign/system/catalogdata/playerweaponpartslist_2nd.user.3 | 7733 | gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0150_00.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 16965 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_16965 | 4c09ce6c-a715-452a-a76c-47d088936f0f"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0150/it000_0150_10.mesh",
+    "enName": "Sword Appearance: Kikoku · Scabbard",
+    "zhName": "刀装【鬼哭】 · 刀鞘",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Kikoku",
+      "刀装【鬼哭】"
+    ],
+    "evidence": [
+      "sheath | gamedesign/system/catalogdata/playersheathpartslist_2nd.user.3 | 7733 | gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0150_10.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 16965 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_16965 | 4c09ce6c-a715-452a-a76c-47d088936f0f"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0160/it000_0160_00.mesh",
+    "enName": "Sword Appearance: Myogo · Blade",
+    "zhName": "刀装【冥护】 · 刀身",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Myogo",
+      "刀装【冥护】"
+    ],
+    "evidence": [
+      "weapon | gamedesign/system/catalogdata/playerweaponpartslist_2nd.user.3 | 25847 | gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0160_00.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 27768 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_27768 | d4b3120c-234d-4a9a-a8e4-c6ffc23048d7"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0160/it000_0160_10.mesh",
+    "enName": "Sword Appearance: Myogo · Scabbard",
+    "zhName": "刀装【冥护】 · 刀鞘",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Myogo",
+      "刀装【冥护】"
+    ],
+    "evidence": [
+      "sheath | gamedesign/system/catalogdata/playersheathpartslist_2nd.user.3 | 25847 | gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0160_10.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 27768 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_27768 | d4b3120c-234d-4a9a-a8e4-c6ffc23048d7"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0170/it000_0170_00.mesh",
+    "enName": "Bishamon Sword · Blade",
+    "zhName": "毘沙门剑 · 刀身",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Bishamon Sword",
+      "毘沙门剑"
+    ],
+    "evidence": [
+      "weapon | gamedesign/system/catalogdata/playerweaponpartslist_2nd.user.3 | 11994 | gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0170_00.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 16820 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_16820 | 6a7970b6-fe6d-4b59-8f6b-ec0b43059918"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0170/it000_0170_10.mesh",
+    "enName": "Bishamon Sword · Scabbard",
+    "zhName": "毘沙门剑 · 刀鞘",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Bishamon Sword",
+      "毘沙门剑"
+    ],
+    "evidence": [
+      "sheath | gamedesign/system/catalogdata/playersheathpartslist_2nd.user.3 | 11994 | gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0170_10.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 16820 | gamedesign/dataexcel/itemdata.user.3 | gamedesign/text/export/gui/itemdatatext.msg.23 | ItemDataText_IT_16820 | 6a7970b6-fe6d-4b59-8f6b-ec0b43059918"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0210/it000_0210_00.mesh",
+    "enName": "Sword Appearance: Sealed Curse · Blade",
+    "zhName": "刀装【封咒】 · 刀身",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sealed Curse",
+      "Sword Appearance: Sealed Curse",
+      "DLC006",
+      "刀装【封咒】",
+      "Blade",
+      "刀身"
+    ],
+    "evidence": [
+      "pilot:art/model/item/it0/it000_0210/it000_0210_00.mesh",
+      "weapon | gamedesign/system/_dlc/sword00000000001/catalogdata/playerweaponpartslist_dlc006.user.3 | 2500 | gamedesign/gimmick/gm800/gm800_000_00/prefabparts/_dlc/sword00000000001/it000_0210_00.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 29992 | gamedesign/dataexcel/dlc/dlc_swordskin00.user.3 | gamedesign/text/export/dlc/dlc_swordskin00text.msg.23 | DLC_SwordSkin00Text_IT_29992 | ae98b54c-2208-44c0-8607-77b3e95613c6"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0210/it000_0210_10.mesh",
+    "enName": "Sword Appearance: Sealed Curse · Scabbard",
+    "zhName": "刀装【封咒】 · 刀鞘",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sealed Curse",
+      "Sword Appearance: Sealed Curse",
+      "DLC006",
+      "刀装【封咒】",
+      "Scabbard",
+      "刀鞘"
+    ],
+    "evidence": [
+      "pilot:art/model/item/it0/it000_0210/it000_0210_10.mesh",
+      "sheath | gamedesign/system/_dlc/sword00000000001/catalogdata/playersheathpartslist_dlc006.user.3 | 2500 | gamedesign/gimmick/gm800/gm800_001_00/prefabparts/_dlc/sword00000000001/it000_0210_10.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 29992 | gamedesign/dataexcel/dlc/dlc_swordskin00.user.3 | gamedesign/text/export/dlc/dlc_swordskin00text.msg.23 | DLC_SwordSkin00Text_IT_29992 | ae98b54c-2208-44c0-8607-77b3e95613c6"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0210/it000_0210_50.mesh",
+    "enName": "Sword Appearance: Sealed Curse · Blade (HQ)",
+    "zhName": "刀装【封咒】 · 刀身（高精度）",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Sealed Curse",
+      "刀装【封咒】"
+    ],
+    "evidence": [
+      "weapon | gamedesign/system/_dlc/sword00000000001/catalogdata/playerweaponpartslist_hq_dlc006.user.3 | 2500 | gamedesign/gimmick/gm800/gm800_000_00/prefabparts/_dlc/sword00000000001/it000_0210_00_hq.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 29992 | gamedesign/dataexcel/dlc/dlc_swordskin00.user.3 | gamedesign/text/export/dlc/dlc_swordskin00text.msg.23 | DLC_SwordSkin00Text_IT_29992 | ae98b54c-2208-44c0-8607-77b3e95613c6"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0210/it000_0210_60.mesh",
+    "enName": "Sword Appearance: Sealed Curse · Scabbard (HQ)",
+    "zhName": "刀装【封咒】 · 刀鞘（高精度）",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Sealed Curse",
+      "刀装【封咒】"
+    ],
+    "evidence": [
+      "sheath | gamedesign/system/_dlc/sword00000000001/catalogdata/playersheathpartslist_hq_dlc006.user.3 | 2500 | gamedesign/gimmick/gm800/gm800_001_00/prefabparts/_dlc/sword00000000001/it000_0210_10_hq.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 29992 | gamedesign/dataexcel/dlc/dlc_swordskin00.user.3 | gamedesign/text/export/dlc/dlc_swordskin00text.msg.23 | DLC_SwordSkin00Text_IT_29992 | ae98b54c-2208-44c0-8607-77b3e95613c6"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0230/it000_0230_10.mesh",
+    "enName": "Sword Appearance: Bamboo & Panda · Scabbard",
+    "zhName": "刀装【竹与熊猫】 · 刀鞘",
+    "enCategory": "Weapons/Swords",
+    "zhCategory": "Weapons/Swords",
+    "aliases": [
+      "Sword Appearance: Bamboo & Panda",
+      "刀装【竹与熊猫】"
+    ],
+    "evidence": [
+      "sheath | gamedesign/system/_dlc/sword00000000003/catalogdata/playersheathpartslist_dlc008.user.3 | 26323 | gamedesign/gimmick/gm800/gm800_001_00/prefabparts/_dlc/sword00000000003/it000_0230_10.pfb.18 | Mesh | gamedesign/gui/costumechange/costumeitemdata.user.3 | 28576 | gamedesign/dataexcel/dlc/dlc_swordskin02.user.3 | gamedesign/text/export/dlc/dlc_swordskin02text.msg.23 | DLC_SwordSkin02Text_IT_28576 | 30d491d2-b3f0-44fd-81e4-6d7cca562a1b"
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_2001/it000_2001_00.mesh",
+    "enName": "Default Player Bow (it000_2001)",
+    "zhName": "玩家默认弓（it000_2001）",
+    "enCategory": "Weapons/Bows",
+    "zhCategory": "Weapons/Bows",
+    "aliases": [],
+    "evidence": "pilot:art/model/item/it0/it000_2001/it000_2001_00.mesh"
+  },
+  {
+    "path": "art/model/item/it0/it000_2005/it000_2005_00.mesh",
+    "enName": "Warlord's Armor Bow (it000_2005)",
+    "zhName": "武者大铠配弓（it000_2005）",
+    "enCategory": "Weapons/Bows",
+    "zhCategory": "Weapons/Bows",
+    "aliases": [],
+    "evidence": "pilot:art/model/item/it0/it000_2005/it000_2005_00.mesh"
+  }
+]
