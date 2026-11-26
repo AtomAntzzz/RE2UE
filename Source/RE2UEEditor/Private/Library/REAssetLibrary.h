@@ -6,6 +6,11 @@ struct FREAssetEntry
 	FString Key, Path, DisplayName, Category, Tags, Platform, Language, Type;
 	// Empty in legacy catalogs: use the library-level declaration.
 	FString Version;
+	FString DisplayNameZhHans, CategoryZhHans, Aliases;
+	const FString& GetDisplayName() const;
+	const FString& GetDisplayCategory() const;
+	FString CatalogRow(bool bLocalized) const;
+	bool HasSameMetadata(const FREAssetEntry& Other) const;
 };
 
 struct FRELibraryQuery
@@ -75,6 +80,9 @@ public:
 	bool SourcePath(
 	    const FREAssetEntry& Entry, const FString& Root, const FString& Platform, FString& Out, FString& Error) const;
 	FString ThumbnailMember(const FREAssetEntry& Entry) const;
+	bool HasLocalizedMetadata() const;
+	static FString CatalogHeader(bool bLocalized);
+	FString GetDisplayDirectory(const FString& Path) const;
 	bool SaveCache(const FString& CachePath) const;
 	bool ReadCache(const FString& CachePath, FRELibraryWork* Work = nullptr);
 	static bool Install(const FString& Source,
@@ -86,4 +94,5 @@ public:
 private:
 	TMap<FString, TArray<TSharedPtr<FREAssetEntry>>> EntriesBySource;
 	TMap<FString, TArray<FString>> TextureLanguages;
+	TMap<FString, FString> DirectoryNamesZhHans;
 };

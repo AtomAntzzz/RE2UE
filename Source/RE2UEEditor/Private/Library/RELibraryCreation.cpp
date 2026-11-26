@@ -49,10 +49,11 @@ namespace
 
 	FString CatalogText(const FREAssetLibrary& Library)
 	{
-		FString Text = TEXT("File Path\tDisplay Name\tCategory (Forward Slash Separated)\tTags (Comma Separated)\tPlatform Extension\tLanguage Extension\tVersion\n");
+		const bool bLocalized = Library.HasLocalizedMetadata();
+		FString Text = FREAssetLibrary::CatalogHeader(bLocalized);
 		for (const TSharedPtr<FREAssetEntry>& Entry : Library.Entries)
 		{
-			Text += Entry->Path + TEXT("\t") + Entry->DisplayName + TEXT("\t") + Entry->Category + TEXT("\t") + Entry->Tags + TEXT("\t") + Entry->Platform + TEXT("\t") + Entry->Language + TEXT("\t") + Entry->Version + TEXT("\n");
+			Text += Entry->CatalogRow(bLocalized);
 		}
 		return Text;
 	}

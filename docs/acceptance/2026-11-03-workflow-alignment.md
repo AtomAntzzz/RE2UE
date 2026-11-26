@@ -94,3 +94,13 @@ UnrealEditor-Cmd.exe D:/Project/Game.uproject /Engine/Maps/Entry -unattended -Re
 UE 5.8 的 Window 菜单在内部以 `GetContent` 标识 Get Content 分组。RE Asset Browser 现与 Fab、Quixel Bridge 同组。Tools 中仍可打开同一个标签页，控制台命令为 `RE2UE.Open`。
 
 在隔离编辑器用 D3D12 生成实际关卡编辑器的 Window 菜单，核对该分组和条目数并目测截图。菜单内只有一个 RE Asset Browser 入口；从标签页已关闭的状态执行该菜单项，打开了内容为 `SREAssetBrowser` 的标签页。Tools 原分组中也查到了入口。自动化 `MenuCheck.WindowGetContent` 通过，0 个警告、0 个错误。G004 部署文件与本次受测模块哈希相同，重启编辑器后使用新位置。[Window 菜单实图](evidence/2026-11-25-window-get-content.png)
+
+## 2026-11-26 · 资源库的双语名称
+
+库作者可以在 TSV 的 `Version` 列后依次加上 `Display Name (zh-Hans)`、`Category (zh-Hans)`、`Aliases` 三列。使用这种表头时每行都要补足十列。没有译名或别名的格子留空。旧版六列目录和带版本的七列目录均可直接读取。
+
+`Display Name` 和 `Category` 保存原名。双语库在这两列放英文，中文分类填写同样层数的完整路径。例如英文 `Characters/Miyamoto Musashi` 对应 `Characters/宫本武藏`。同一个英文目录及其上级只能对应一套中文名。切换编辑器语言不改变目录筛选值、条目标识和游戏文件路径。
+
+搜索匹配中英文条目名、原始文件名和别名，多个别名用分号分隔。关闭资源路径搜索仍可按原始文件名查找。保存工作区、打包和导出差异都会保留双语字段；只改别名也能生成差异。没有任何双语数据的库仍按七列导出。旧索引会随下次读取库包重建。
+
+在独立 ThumbHost 工程用 UE 5.8 / Win64 / NullRHI 运行 `RE2UE.Library.Workspace.`，四项均通过，测试报告中警告和错误均为零。双语用例覆盖库作者创建、读取索引、同一库内切换简中与英文、关闭路径搜索后查询两种名称和原始文件名、别名编辑、工作区重载和重新打包。另三项覆盖旧六列目录、压缩差异基线和包更新后的工作区隔离。报告在本机 `Saved/Acceptance/2026-11-26-localized-catalog/report/index.json`。

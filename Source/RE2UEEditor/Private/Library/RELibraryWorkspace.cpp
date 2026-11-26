@@ -15,8 +15,6 @@
 
 namespace
 {
-	const TCHAR* CatalogHeader = TEXT("File Path\tDisplay Name\tCategory (Forward Slash Separated)\tTags (Comma Separated)\tPlatform Extension\tLanguage Extension\tVersion\n");
-
 	FString SourceCatalogDirectory(const FString& PackagePath)
 	{
 		// Match the package identity already used by the library index cache.
@@ -24,17 +22,13 @@ namespace
 			IFileManager::Get().FileSize(*PackagePath), IFileManager::Get().GetTimeStamp(*PackagePath).GetTicks());
 	}
 
-	FString CatalogRow(const FREAssetEntry& Entry)
-	{
-		return Entry.Path + TEXT("\t") + Entry.DisplayName + TEXT("\t") + Entry.Category + TEXT("\t") + Entry.Tags + TEXT("\t") + Entry.Platform + TEXT("\t") + Entry.Language + TEXT("\t") + Entry.Version + TEXT("\n");
-	}
-
 	bool SerializeCatalog(const FREAssetLibrary& Library, FString& Text, FString& Error)
 	{
-		Text = CatalogHeader;
+		const bool bLocalized = Library.HasLocalizedMetadata();
+		Text = FREAssetLibrary::CatalogHeader(bLocalized);
 		for (const TSharedPtr<FREAssetEntry>& Entry : Library.Entries)
 		{
-			for (const FString* Field : {&Entry->Path, &Entry->DisplayName, &Entry->Category, &Entry->Tags, &Entry->Platform, &Entry->Language, &Entry->Version})
+			for (const FString* Field : {&Entry->Path, &Entry->DisplayName, &Entry->Category, &Entry->Tags, &Entry->Platform, &Entry->Language, &Entry->Version, &Entry->DisplayNameZhHans, &Entry->CategoryZhHans, &Entry->Aliases})
 			{
 				if (Field->Contains(TEXT("\t")) || Field->Contains(TEXT("\r")) || Field->Contains(TEXT("\n")))
 				{
@@ -42,7 +36,7 @@ namespace
 					return false;
 				}
 			}
-			Text += CatalogRow(*Entry);
+			Text += Entry->CatalogRow(bLocalized);
 		}
 		return true;
 	}
@@ -276,13 +270,14 @@ bool FRELibraryWorkspace::ExportDiff(const FString& Destination, int32& ChangedC
 	{
 		return false;
 	}
-	FString Diff = CatalogHeader;
+	const bool bLocalized = Library.HasLocalizedMetadata() || Previous.HasLocalizedMetadata();
+	FString Diff = FREAssetLibrary::CatalogHeader(bLocalized);
 	for (const TSharedPtr<FREAssetEntry>& Entry : Library.Entries)
 	{
 		const TSharedPtr<FREAssetEntry>* Old = Previous.ByKey.Find(Entry->Key);
-		if (!Old || (*Old)->DisplayName != Entry->DisplayName || (*Old)->Category != Entry->Category || (*Old)->Tags != Entry->Tags)
+		if (!Old || !(*Old)->HasSameMetadata(*Entry))
 		{
-			Diff += CatalogRow(*Entry);
+			Diff += Entry->CatalogRow(bLocalized);
 			++ChangedCount;
 		}
 	}

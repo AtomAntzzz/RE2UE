@@ -11,6 +11,8 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Misc/ScopeExit.h"
+#include "Internationalization/Culture.h"
+#include "Internationalization/Internationalization.h"
 #include "Windows/WindowsHWrapper.h"
 #include "zstd.h"
 
@@ -259,5 +261,75 @@ bool FRELibraryWorkspaceSourceUpdateTest::RunTest(const FString&)
 	TestFalse(TEXT("Already-open old editor cannot mix old catalog with updated archive"), OldWorkspace.Package(Root / TEXT("wrong.reassetlib"), Error));
 	TestTrue(TEXT("Source-change failure explains reopening"), Error.Contains(TEXT("Reopen")));
 	TestFalse(TEXT("No mixed-source package is published"), IFileManager::Get().FileExists(*(Root / TEXT("wrong.reassetlib"))));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRELibraryLocalizedCatalogTest, "RE2UE.Library.Workspace.LocalizedCatalog",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRELibraryLocalizedCatalogTest::RunTest(const FString&)
+{
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/LocalizedCatalog") / FGuid::NewGuid().ToString();
+	IFileManager::Get().MakeDirectory(*Root, true);
+	ON_SCOPE_EXIT { IFileManager::Get().DeleteDirectory(*Root, false, true); };
+	FRELibraryCreationRequest Request;
+	Request.Name = TEXT("Localized fixture");
+	Request.Game = TEXT("TEST");
+	Request.Source = ERELibraryCreationSource::ListFile;
+	Request.SourcePath = Root / TEXT("source.list");
+	FFileHelper::SaveStringToFile(TEXT("natives/stm/models/ch123.mesh.1\nnatives/stm/models/other.mesh.1\n"), *Request.SourcePath);
+	FRELibraryCreationPreview Preview;
+	FString Error;
+	if (!TestTrue(TEXT("Preview source"), RE2UE::PreviewLibraryCreation(Request, Preview, Error))) { return false; }
+	const FString Folder = TEXT("Characters/Sasaki Kojiro");
+	const FString FolderZh = TEXT("Characters/佐佐木小次郎");
+	auto& Character = *Preview.Library.Entries[0];
+	Character.DisplayName = TEXT("Kojiro Body");
+	Character.DisplayNameZhHans = TEXT("小次郎 身体");
+	Character.Category = Folder / TEXT("Model");
+	Character.CategoryZhHans = FolderZh / TEXT("Model");
+	Character.Aliases = TEXT("佐佐木小次郎;Sasaki");
+	const FString Package = Root / TEXT("fixture.reassetlib");
+	if (!TestTrue(TEXT("Create localized package"), RE2UE::CreateLibraryPackage(Request, Preview, Package, Error))) { return false; }
+	FREAssetLibrary Library;
+	if (!TestTrue(TEXT("Read localized catalog"), Library.Load(Package, TEXT("fixture"), Error))) { return false; }
+	const FString CachePath = Package + TEXT(".index");
+	TestTrue(TEXT("Write cache"), Library.SaveCache(CachePath));
+	FREAssetLibrary Hot;
+	Hot.PackagePath = Package;
+	Hot.Id = Library.Id;
+	if (!TestTrue(TEXT("Read cache"), Hot.ReadCache(CachePath))) { return false; }
+	auto& I18n = FInternationalization::Get();
+	const FString PreviousLanguage = I18n.GetCurrentLanguage()->GetName();
+	ON_SCOPE_EXIT { I18n.SetCurrentLanguage(PreviousLanguage); };
+	for (const TCHAR* Language : {TEXT("zh-Hans"), TEXT("en"), TEXT("zh-CN")})
+	{
+		const bool bChinese = FString(Language).StartsWith(TEXT("zh"));
+		TestTrue(TEXT("Select editor language"), I18n.SetCurrentLanguage(Language));
+		TestEqual(TEXT("Displayed item name"), Hot.Entries[0]->GetDisplayName(), bChinese ? Character.DisplayNameZhHans : Character.DisplayName);
+		TestEqual(TEXT("Parent directory label"), Hot.GetDisplayDirectory(Folder), bChinese ? FolderZh : Folder);
+		TestEqual(TEXT("Canonical directory is stable"), Hot.Entries[0]->Category, Character.Category);
+		TestEqual(TEXT("Empty translation uses original name"), Hot.Entries[1]->GetDisplayName(), Hot.Entries[1]->DisplayName);
+		FRELibraryQuery Query;
+		Query.CatalogPath = Folder;
+		Query.bSearchAssetPaths = false;
+		for (const TCHAR* Search : {TEXT("ch123"), TEXT("小次郎 身体"), TEXT("佐佐木小次郎"), TEXT("Kojiro Body")})
+		{
+			Query.Search = Search;
+			TestEqual(TEXT("Name or alias matches ") + Query.Search, Hot.Query(Query).Num(), 1);
+		}
+	}
+	FRELibraryWorkspace Workspace;
+	if (!TestTrue(TEXT("Open localized workspace"), Workspace.Open(Hot, Error))) { return false; }
+	Workspace.GetLibrary().Entries[0]->Aliases += TEXT(";extra");
+	int32 Changed = 0;
+	TestTrue(TEXT("Alias-only edit produces a diff"), Workspace.ExportDiff(Root / TEXT("diff.zip"), Changed, Error));
+	TestEqual(TEXT("One alias changed"), Changed, 1);
+	TestTrue(TEXT("Apply saved localized workspace"), FRELibraryWorkspace::ApplySavedCatalog(Hot, Error));
+	TestEqual(TEXT("Alias survived workspace save"), Hot.Entries[0]->Aliases, Character.Aliases + TEXT(";extra"));
+	const FString Export = Root / TEXT("export.reassetlib");
+	if (!TestTrue(TEXT("Repackage localized workspace"), Workspace.Package(Export, Error))) { return false; }
+	FREAssetLibrary Reopened;
+	if (!TestTrue(TEXT("Read repacked catalog"), Reopened.Load(Export, Hot.Id, Error))) { return false; }
+	TestTrue(TEXT("All portable metadata preserved"), Hot.Entries[0]->HasSameMetadata(*Reopened.Entries[0]));
 	return true;
 }
