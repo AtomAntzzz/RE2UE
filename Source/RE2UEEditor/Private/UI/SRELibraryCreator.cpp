@@ -261,13 +261,13 @@ void SRELibraryCreator::Construct(const FArguments& Args)
 					[
 						SNew(SBox).WidthOverride(135).HAlign(HAlign_Right)
 						[
-							SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "CreatorFileTypes", "Browsable file types"))
+							SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "CreatorFileTypes", "Package file types"))
 						]
 					]
 					+ SHorizontalBox::Slot().FillWidth(1)
 					[
 						SNew(SEditableTextBox).Text_Lambda([this] { return FText::FromString(FString::Join(Request.FileTypeWhiteList, TEXT(", "))); })
-						.ToolTipText(NSLOCTEXT("RE2UE", "CreatorFileTypesTip", "Comma-separated extensions, for example mesh, motlist, chain, chain2, scn. All file types stay indexed for dependencies."))
+						.ToolTipText(NSLOCTEXT("RE2UE", "CreatorFileTypesTip", "Comma-separated extensions for the package preview. An empty list includes all types. The installed browser uses the project setting. All types stay indexed for dependencies."))
 						.OnTextCommitted_Lambda([this](const FText& Text, ETextCommit::Type)
 						{
 							TArray<FString> Types;
@@ -819,11 +819,9 @@ FReply SRELibraryCreator::StartCreation()
 			}
 		}
 		TSet<FString> ThumbnailNames;
-		for (const TSharedPtr<FREAssetEntry>& Entry : Preview.Library.Entries)
+		for (const TSharedPtr<FREAssetEntry>& Entry : Preview.Library.BrowseEntries)
 		{
-			// MOV records in existing catalog packages can be extraction-only and absent from the browse whitelist.
-			const auto& Types = Preview.Library.FileTypeWhiteList;
-			if (IsThumbnailType(Entry->Type) && (Entry->Type == TEXT("mov") || Types.IsEmpty() || Types.Contains(Entry->Type)))
+			if (IsThumbnailType(Entry->Type))
 			{
 				const FString Name = Preview.Library.ThumbnailMember(*Entry);
 				if (!ThumbnailNames.Contains(Name))

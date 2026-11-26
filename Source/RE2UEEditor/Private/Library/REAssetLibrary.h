@@ -69,6 +69,7 @@ public:
 	bool Load(const FString& Path, const FString& LibraryId, FString& Error, FRELibraryWork* Work = nullptr);
 	bool ParseCatalog(const FString& Text, FString& Error, FRELibraryWork* Work = nullptr);
 	TArray<TSharedPtr<FREAssetEntry>> Query(const FRELibraryQuery& Query) const;
+	void SetBrowseTypes(const TArray<FString>& Types, bool bIncludeAll = false);
 	bool ResolveVersion(const FREAssetEntry& Entry, FString& OutVersion, FString& Error) const;
 	const TArray<FString>* FindTextureAlternatives(const FREAssetEntry& PlainTexture, const FString& Version) const;
 	bool SourcePath(

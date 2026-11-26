@@ -8,6 +8,7 @@
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/Paths.h"
 #include "Settings/ContentBrowserSettings.h"
+#include "ISettingsModule.h"
 #include "HAL/PlatformProcess.h"
 #include "Framework/Application/SlateApplication.h"
 #include "ContentBrowserModule.h"
@@ -359,6 +360,13 @@ TSharedRef<SWidget> SREAssetBrowser::SortMenu()
 TSharedRef<SWidget> SREAssetBrowser::SettingsMenu()
 {
 	FMenuBuilder Menu(false, nullptr);
+
+	Menu.AddMenuEntry(NSLOCTEXT("UObjectDisplayNames", "RE2UEBrowserSettings:DefaultVisibleAssetTypes", "Default Visible Asset Types"),
+	    NSLOCTEXT("RE2UE", "OpenBrowserProjectSettings", "Choose the asset types shown in all libraries in this project."),
+	    FSlateIcon(), FUIAction(FExecuteAction::CreateLambda([]
+	    {
+		    FModuleManager::LoadModuleChecked<ISettingsModule>("Settings").ShowViewer("Project", "Plugins", "RE2UE");
+	    })));
 
 	Menu.BeginSection(TEXT("ViewType"), NSLOCTEXT("RE2UE", "ViewTypeHeading", "View Type"));
 	auto AddViewType = [this, &Menu](const FText& Label, const FText& ToolTip, EREAssetViewType Type)

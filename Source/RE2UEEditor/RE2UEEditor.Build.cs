@@ -9,7 +9,7 @@ public class RE2UEEditor : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new[]
 		{
 			"Slate", "SlateCore", "InputCore", "ToolMenus", "ToolWidgets", "Documentation", "ContentBrowser", "ContentBrowserData", "AssetRegistry",
-			"AssetTools", "PropertyEditor", "Projects", "Json", "JsonUtilities", "HTTP", "DesktopPlatform",
+			"AssetTools", "PropertyEditor", "Settings", "DeveloperSettings", "Projects", "Json", "JsonUtilities", "HTTP", "DesktopPlatform",
 			"FileUtilities", "ImageCore", "TextureFormat", "TextureFormatOodle", "RenderCore", "RHI",
 			"MeshDescription", "StaticMeshDescription", "SkeletalMeshDescription", "MeshBuilder", "AnimationCore",
 			"AnimGraph", "AnimGraphRuntime", "BlueprintGraph", "KismetCompiler", "PhysicsCore", "Chaos", "AgentGraphTools"

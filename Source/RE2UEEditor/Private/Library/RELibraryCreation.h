@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "REAssetLibrary.h"
+#include "RE2UEBrowserSettings.h"
 
 enum class ERELibraryCreationSource : uint8
 {
@@ -18,7 +19,7 @@ struct FRELibraryCreationRequest
 	ERELibraryCreationSource Source = ERELibraryCreationSource::ListFile;
 	// Optional flat directory of upstream <filename>-<path CRC32>.jp2 thumbnails.
 	FString ThumbnailDirectory;
-	TArray<FString> FileTypeWhiteList{TEXT("mesh"), TEXT("stmesh"), TEXT("chain"), TEXT("chain2"), TEXT("motlist"), TEXT("motbank"), TEXT("motfsm2"), TEXT("fsmv2"), TEXT("scn")};
+	TArray<FString> FileTypeWhiteList = GetDefault<URE2UEBrowserSettings>()->VisibleTypes();
 };
 
 struct FRELibraryCreationPreview

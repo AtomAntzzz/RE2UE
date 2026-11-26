@@ -48,6 +48,7 @@ public:
 
 private:
 	friend class FREBrowserInteractionTest;
+	friend class FRERealTaskWindowTest;
 	friend class FREBrowserSourcesTest;
 	friend class FREBrowserChromeLayoutTest;
 	friend class FREBrowserStartupTest;
@@ -141,6 +142,7 @@ private:
 	int32 HistoryIndex = INDEX_NONE;
 	TArray<FString> RecentPaths;
 	void SaveHistorySelection();
+	void PruneNavigationHistory(bool bCategoryRemoved);
 	void MoveHistory(int32 Delta);
 	void RememberPath();
 	TSharedRef<SWidget> PathMenu(const FString& Parent, bool bRecent);

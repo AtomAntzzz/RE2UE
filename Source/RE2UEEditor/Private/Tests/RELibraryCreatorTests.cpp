@@ -93,7 +93,7 @@ bool FRELibraryCreatorStateTest::RunTest(const FString&)
 	Creator->Request.Game = TEXT("TEST");
 	Creator->Request.Source = ERELibraryCreationSource::ListFile;
 	Creator->Request.SourcePath = Root / TEXT("source.list");
-	TestTrue(TEXT("Write source"), FFileHelper::SaveStringToFile(TEXT("natives/stm/a.mesh.240423143\nnatives/stm/b.chain.53\n"), *Creator->Request.SourcePath));
+	TestTrue(TEXT("Write source"), FFileHelper::SaveStringToFile(TEXT("natives/stm/a.mesh.240423143\nnatives/stm/b.mov.53\n"), *Creator->Request.SourcePath));
 	Creator->StartPreview();
 	Creator->Future.Wait();
 	Creator->Tick(FGeometry(), 0, 0);
@@ -104,7 +104,7 @@ bool FRELibraryCreatorStateTest::RunTest(const FString&)
 	}
 	TestEqual(TEXT("Preview displays browsable rows"), Creator->VisibleEntries.Num(), 2);
 	TestFalse(TEXT("List source cannot generate local thumbnails"), Creator->CanGenerateThumbnails());
-	Creator->Search = TEXT("b.chain");
+	Creator->Search = TEXT("b.mov");
 	Creator->RefreshEntries();
 	TestEqual(TEXT("Preview path search"), Creator->VisibleEntries.Num(), 1);
 	Creator->StartCreation();

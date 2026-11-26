@@ -1,4 +1,5 @@
 #include "SREAssetBrowser.h"
+#include "Library/RE2UEBrowserSettings.h"
 #include "Operations/RELocomotionPreparation.h"
 #include "Widgets/Layout/SExpandableArea.h"
 #include "RE2UELog.h"
@@ -58,6 +59,16 @@
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "Misc/PackageName.h"
 
+static bool IsStandaloneSkeleton(const FString& Type)
+{
+	return Type == TEXT("fbxskel") || Type == TEXT("refskel") || Type == TEXT("skeleton");
+}
+
+static bool UsesTypeIcon(const FString& Type)
+{
+	return Type == TEXT("folder") || IsStandaloneSkeleton(Type) || Type == TEXT("motfsm2") || Type == TEXT("fsmv2");
+}
+
 static FString LibraryDirectory()
 {
 	return FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Libraries");
@@ -89,6 +100,20 @@ private:
 // clang-format off
 void SREAssetBrowser::Construct(const FArguments&)
 {
+	GetMutableDefault<URE2UEBrowserSettings>()->OnSettingChanged().AddSPLambda(this, [this](UObject*, FPropertyChangedEvent&)
+	{
+		if (Library && !bShutdown)
+		{
+			Library->SetBrowseTypes(GetDefault<URE2UEBrowserSettings>()->VisibleTypes());
+			const bool bCategoryRemoved = !FilterQuery.CatalogPath.IsEmpty() && !Library->Directories.Contains(FilterQuery.CatalogPath);
+			if (bCategoryRemoved) FilterQuery.CatalogPath.Reset();
+			PruneNavigationHistory(bCategoryRemoved);
+			RecentPaths.RemoveAll([this](const FString& Path) { return !Path.IsEmpty() && !Library->Directories.Contains(Path); });
+			BuildTree();
+			BuildFilterOptions();
+			Refresh();
+		}
+	});
 	Collections.Load();
 	Thumbnails = MakeShared<FREThumbnailCache>();
 	bOverride = Operations()->GetOverridePreference();
@@ -538,6 +563,7 @@ void SREAssetBrowser::Tick(const FGeometry& Geometry, double, float)
 			             .ToString();
 			return;
 		}
+		Result.Library->SetBrowseTypes(GetDefault<URE2UEBrowserSettings>()->VisibleTypes());
 		const bool bSameLibrary = Library && Library->Id == Result.Library->Id;
 		const bool bCategoryRemoved = bSameLibrary && !FilterQuery.CatalogPath.IsEmpty() &&
 		                              !Result.Library->Directories.Contains(FilterQuery.CatalogPath);
@@ -587,27 +613,7 @@ void SREAssetBrowser::Tick(const FGeometry& Geometry, double, float)
 		}
 		else
 		{
-			for (int32 I = History.Num() - 1; I >= 0; --I)
-			{
-				if (!History[I].Path.IsEmpty() && !Library->Directories.Contains(History[I].Path))
-				{
-					History.RemoveAt(I);
-					if (I < HistoryIndex)
-					{
-						--HistoryIndex;
-					}
-				}
-			}
-			for (auto& H : History)
-			{
-				H.Selection.RemoveAll([this](const FString& Key) { return !Library->ByKey.Contains(Key); });
-			}
-			if (bCategoryRemoved)
-			{
-				History.SetNum(HistoryIndex);
-				History.Add({FilterQuery.CatalogPath, {}});
-				HistoryIndex = History.Num() - 1;
-			}
+			PruneNavigationHistory(bCategoryRemoved);
 		}
 		RecentPaths.RemoveAll(
 		    [this](const FString& Path) { return !Path.IsEmpty() && !Library->Directories.Contains(Path); });
@@ -773,6 +779,31 @@ void SREAssetBrowser::BuildTree()
 	}
 	SyncTreeSelection();
 	BuildCollectionTree();
+}
+
+void SREAssetBrowser::PruneNavigationHistory(bool bCategoryRemoved)
+{
+	for (int32 I = History.Num() - 1; I >= 0; --I)
+	{
+		if (!History[I].Path.IsEmpty() && !Library->Directories.Contains(History[I].Path))
+		{
+			History.RemoveAt(I);
+			if (I < HistoryIndex)
+			{
+				--HistoryIndex;
+			}
+		}
+	}
+	for (auto& H : History)
+	{
+		H.Selection.RemoveAll([this](const FString& Key) { return !Library->ByKey.Contains(Key); });
+	}
+	if (bCategoryRemoved)
+	{
+		History.SetNum(HistoryIndex);
+		History.Add({FilterQuery.CatalogPath, {}});
+		HistoryIndex = History.Num() - 1;
+	}
 }
 
 void SREAssetBrowser::Navigate(const FString& CatalogPath)
@@ -1144,10 +1175,12 @@ TSharedRef<SWidget> SREAssetBrowser::MakeColumnView()
 TSharedRef<ITableRow> SREAssetBrowser::MakeListRow(TSharedPtr<FREAssetEntry> Item, const TSharedRef<STableViewBase>& Owner)
 {
 	const bool bFolder = Item->Type == TEXT("folder");
-	auto Thumbnail = bFolder ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
+	auto Thumbnail = UsesTypeIcon(Item->Type) ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
 	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder                                                            ? TEXT("ContentBrowser.ListViewFolderIcon")
 	                                              : (Item->Type == TEXT("mesh") || Item->Type == TEXT("stmesh"))                                       ? TEXT("ClassIcon.StaticMesh")
 	                                              : Item->Type == TEXT("scn")                                        ? TEXT("ClassIcon.World")
+	                                              : IsStandaloneSkeleton(Item->Type)                                     ? TEXT("ClassIcon.Skeleton")
+	                                              : Item->Type == TEXT("mov")                                         ? TEXT("ClassIcon.MediaPlayer")
 	                                              : (Item->Type == TEXT("chain") || Item->Type == TEXT("chain2"))    ? TEXT("ClassIcon.PhysicsAsset")
 	                                              : (Item->Type == TEXT("motfsm2") || Item->Type == TEXT("fsmv2"))                                    ? TEXT("ClassIcon.AnimBlueprint")
 	                                              : (Item->Type == TEXT("motlist") || Item->Type == TEXT("motbank")) ? TEXT("ClassIcon.AnimSequence")
@@ -1204,10 +1237,12 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeColumnRow(TSharedPtr<FREAssetEntry> I
 TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, const TSharedRef<STableViewBase>& Owner)
 {
 	const bool bFolder = Item->Type == TEXT("folder");
-	auto Thumbnail = bFolder ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
+	auto Thumbnail = UsesTypeIcon(Item->Type) ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
 	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder ? TEXT("ContentBrowser.ListViewFolderIcon") :
 	    (Item->Type == TEXT("mesh") || Item->Type == TEXT("stmesh")) ? TEXT("ClassThumbnail.StaticMesh") :
 	    Item->Type == TEXT("scn") ? TEXT("ClassThumbnail.World") :
+	    IsStandaloneSkeleton(Item->Type) ? TEXT("ClassThumbnail.Skeleton") :
+	    Item->Type == TEXT("mov") ? TEXT("ClassThumbnail.MediaPlayer") :
 	    (Item->Type == TEXT("chain") || Item->Type == TEXT("chain2")) ? TEXT("ClassThumbnail.PhysicsAsset") :
 	    (Item->Type == TEXT("motfsm2") || Item->Type == TEXT("fsmv2")) ? TEXT("ClassThumbnail.AnimBlueprint") :
 	    (Item->Type == TEXT("motlist") || Item->Type == TEXT("motbank")) ? TEXT("ClassThumbnail.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));

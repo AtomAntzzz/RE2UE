@@ -489,16 +489,6 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 		// Validate duplicate source rows before applying generated folder names.
 		FString Inferred = RE2UE::InferLibraryCategory(Game, Entry->Path, Entry->Type, Entry->Category);
 		if (!Inferred.IsEmpty()) Entry->Category = MoveTemp(Inferred);
-		if (FileTypeWhiteList.IsEmpty() || FileTypeWhiteList.Contains(Entry->Type))
-		{
-			BrowseEntries.Add(Entry);
-			FString Parent = Entry->Category;
-			while (!Parent.IsEmpty() && !Directories.Contains(Parent))
-			{
-				Directories.Add(Parent);
-				Parent = FPaths::GetPath(Parent);
-			}
-		}
 		const FString Identity = SourceIdentity(*Entry);
 		Entry->Key = Id + TEXT("|") + Game + TEXT("|") + Identity;
 		const FString* Declared = Versions.Find(Entry->Type.ToUpper() + TEXT("_VERSION"));
@@ -513,7 +503,27 @@ bool FREAssetLibrary::ParseCatalog(const FString& Text, FString& Error, FRELibra
 		}
 		ByKey.Add(Entry->Key, Entry);
 	}
+	SetBrowseTypes(FileTypeWhiteList, FileTypeWhiteList.IsEmpty());
 	return true;
+}
+
+void FREAssetLibrary::SetBrowseTypes(const TArray<FString>& Types, bool bIncludeAll)
+{
+	BrowseEntries.Reset();
+	Directories.Reset();
+	for (const auto& Entry : Entries)
+	{
+		if (bIncludeAll || Types.Contains(Entry->Type))
+		{
+			BrowseEntries.Add(Entry);
+			FString Parent = Entry->Category;
+			while (!Parent.IsEmpty() && !Directories.Contains(Parent))
+			{
+				Directories.Add(Parent);
+				Parent = FPaths::GetPath(Parent);
+			}
+		}
+	}
 }
 
 TArray<TSharedPtr<FREAssetEntry>> FREAssetLibrary::Query(const FRELibraryQuery& Q) const

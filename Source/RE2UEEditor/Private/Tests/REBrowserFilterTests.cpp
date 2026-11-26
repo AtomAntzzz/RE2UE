@@ -1,5 +1,14 @@
 #include "Misc/AutomationTest.h"
 #include "UI/SREAssetBrowser.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Widgets/SWindow.h"
+#include "ImageUtils.h"
+#include "ISettingsModule.h"
+#include "Framework/Docking/TabManager.h"
+#include "Widgets/Docking/SDockTab.h"
+#include "Misc/FileHelper.h"
+#include "Library/RE2UEBrowserSettings.h"
+#include "UObject/UnrealType.h"
 #include "Framework/MultiBox/MultiBox.h"
 #include "Widgets/Text/STextBlock.h"
 #include "Widgets/SBoxPanel.h"
@@ -179,6 +188,82 @@ bool FREBrowserFiltersTest::RunTest(const FString&)
 		TestTrue(TEXT("Filter by selection accepts multiple asset types"), Actions[SelectionLabel].Execute());
 		TestEqual(TEXT("Selection filtering pins both types"), Browser->FilterChips->GetChildren()->Num(), 2);
 		TestEqual(TEXT("Selection filtering matches both types"), Browser->Visible.Num(), 2);
+	}
+	// Exercise a project settings edit with the original package whitelist still in place.
+	auto* Settings = GetMutableDefault<URE2UEBrowserSettings>();
+	const auto OriginalTypes = Settings->DefaultVisibleAssetTypes;
+	FPropertyChangedEvent Changed(FindFProperty<FProperty>(Settings->GetClass(), GET_MEMBER_NAME_CHECKED(URE2UEBrowserSettings, DefaultVisibleAssetTypes)));
+	for (auto& Group : Browser->FilterValues) Group.Reset();
+	Browser->ApplyFilters();
+	Browser->Library->FileTypeWhiteList = {TEXT("mesh")};
+	TestTrue(TEXT("Parse installed package with extraction-only movies"), Browser->Library->ParseCatalog(
+	    TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\n")
+	    TEXT("a.mesh\tMesh\tModels\t\t\t\nb.mov\tMovie\tVideos\t\t\t\nc.tex\tTexture\tTextures\t\t\t\n"), Error));
+	Settings->DefaultVisibleAssetTypes = {TEXT("mesh"), TEXT(" MOV ")};
+	Settings->OnSettingChanged().Broadcast(Settings, Changed);
+	TestEqual(TEXT("Existing browser shows model and formerly hidden movie"), Browser->Visible.Num(), 2);
+	TestTrue(TEXT("Movie category appears"), Browser->Library->Directories.Contains(TEXT("Videos")));
+	TestFalse(TEXT("Dependency-only folder stays hidden"), Browser->Library->Directories.Contains(TEXT("Textures")));
+	TestEqual(TEXT("Index still contains all dependency keys"), Browser->Library->ByKey.Num(), 3);
+	TestEqual(TEXT("Package whitelist stays intact"), Browser->Library->FileTypeWhiteList.Num(), 1);
+	Settings->DefaultVisibleAssetTypes.Reset();
+	Settings->OnSettingChanged().Broadcast(Settings, Changed);
+	TestTrue(TEXT("An explicitly empty project selection shows no assets"), Browser->Visible.IsEmpty());
+	Settings->DefaultVisibleAssetTypes = {TEXT("tex")};
+	Settings->OnSettingChanged().Broadcast(Settings, Changed);
+	TestEqual(TEXT("Texture opt-in updates the existing browser"), Browser->Visible.Num(), 1);
+	if (!Browser->Visible.IsEmpty()) TestEqual(TEXT("Texture row"), Browser->Visible[0]->Type, FString(TEXT("tex")));
+	Settings->DefaultVisibleAssetTypes = OriginalTypes;
+	Settings->OnSettingChanged().Broadcast(Settings, Changed);
+	// Optional real PRAGMATA fixture. Exercise the same package load and thumbnail cache used by the grid.
+	const FString Package = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_PRAGMATA_BROWSER_PACKAGE"));
+	if (!Package.IsEmpty())
+	{
+		Browser->LoadAssetLibrary(Package, false);
+		Browser->Loading.Wait();
+		Browser->Tick(FGeometry(), 0, 0);
+		Browser->FilterValues[0].Add(TEXT("mov"), true);
+		Browser->ApplyFilters();
+		Browser->SetViewType(EREAssetViewType::Grid);
+		TestEqual(TEXT("All PRAGMATA movies are visible"), Browser->Visible.Num(), 112);
+		TArray<TSharedPtr<FREThumbnail>> Thumbnails;
+		for (const auto& Entry : Browser->Visible)
+		{
+			Thumbnails.Add(Browser->Thumbnails->Request(Package, Browser->Library->ThumbnailMember(*Entry)));
+		}
+		const double Deadline = FPlatformTime::Seconds() + 60.0;
+		while (Thumbnails.ContainsByPredicate([](const auto& Item) { return !Item->Brush && Item->Error.IsEmpty(); })
+		    && FPlatformTime::Seconds() < Deadline)
+		{
+			Browser->Thumbnails->Tick();
+			FPlatformProcess::Sleep(0.005f);
+		}
+		TestFalse(TEXT("Every visible movie has a decoded Slate brush"), Thumbnails.ContainsByPredicate([](const auto& Item) { return !Item->Brush; }));
+		auto Window = SNew(SWindow).Title(FText::FromString(TEXT("RE Asset Browser — PRAGMATA"))).ClientSize(FVector2D(1060, 660))[Browser];
+		FSlateApplication::Get().AddWindow(Window);
+		FSlateApplication::Get().Tick();
+		auto Capture = [this](const TSharedRef<SWidget>& Widget, const TCHAR* File)
+		{
+			FSlateApplication::Get().Tick();
+			TArray<FColor> Pixels;
+			FIntVector Size;
+			if (TestTrue(TEXT("Capture actual Slate widget"), FSlateApplication::Get().TakeScreenshot(Widget, Pixels, Size)))
+			{
+				TArray64<uint8> Png;
+				FImageUtils::PNGCompressImageArray(Size.X, Size.Y, Pixels, Png);
+				TestTrue(TEXT("Save browser acceptance screenshot"), FFileHelper::SaveArrayToFile(Png, *(FPaths::ProjectSavedDir() / TEXT("RE2UE") / File)));
+			}
+		};
+		Capture(Window, TEXT("PragmataBrowserMovies.png"));
+		FModuleManager::LoadModuleChecked<ISettingsModule>("Settings").ShowViewer("Project", "Plugins", "RE2UE");
+		const auto SettingsTab = FGlobalTabmanager::Get()->FindExistingLiveTab(FTabId("ProjectSettings"));
+		if (TestTrue(TEXT("Project Settings opened"), SettingsTab.IsValid()))
+		{
+			Capture(SettingsTab->GetContent(), TEXT("DefaultVisibleAssetTypes.png"));
+			SettingsTab->RequestCloseTab();
+		}
+		AddInfo(Changed.Property->GetFullGroupName(false) + TEXT(" = ") + Changed.Property->GetDisplayNameText().ToString());
+		Window->RequestDestroyWindow();
 	}
 	Browser->Shutdown();
 	*GConfig->FindConfigFile(Config) = SavedSettings;
