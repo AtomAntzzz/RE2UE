@@ -23,7 +23,11 @@ static uint64 PartMaterialKey(const FRESubMesh& Sub)
 	return (uint64(uint32(Sub.PartId)) << 32) | uint32(Sub.Material);
 }
 
-static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, const FREMeshLOD& LOD, const TArray<FString>* BuildSlots = nullptr, const TMap<uint64, int32>* PartSlots = nullptr)
+static void FillDescription(FMeshDescription& Description,
+    const FREMesh& Mesh,
+    const FREMeshLOD& LOD,
+    const TArray<FString>& SlotNames,
+    const TMap<uint64, int32>* PartSlots = nullptr)
 {
 	FStaticMeshAttributes Attributes(Description);
 	Attributes.Register();
@@ -44,7 +48,7 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, 
 		Vertices.Add(Id);
 	}
 	TArray<FPolygonGroupID> Groups;
-	for (const auto& Name : BuildSlots ? *BuildSlots : Mesh.Materials)
+	for (const auto& Name : SlotNames)
 	{
 		const auto Id = Description.CreatePolygonGroup();
 		Slots[Id] = FName(Name);
@@ -52,6 +56,8 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, 
 	}
 	for (const auto& Sub : LOD.SubMeshes)
 	{
+		const int32 Slot = PartSlots ? PartSlots->FindChecked(PartMaterialKey(Sub)) : Sub.Material;
+		const FPolygonGroupID Group = Groups[Slot];
 		for (int32 I = 0; I < Sub.Indices.Num(); I += 3)
 		{
 			TArray<FVertexInstanceID, TInlineAllocator<3>> Corners;
@@ -72,7 +78,7 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, 
 					UVs.Set(Id, UV, V.UV[UV]);
 				}
 			}
-			Description.CreatePolygon(Groups[PartSlots ? PartSlots->FindChecked(PartMaterialKey(Sub)) : Sub.Material], Corners);
+			Description.CreatePolygon(Group, Corners);
 		}
 	}
 	if (!Mesh.Bones.IsEmpty())
@@ -102,22 +108,27 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, 
 	}
 }
 
+static void AddStaticMeshMaterials(UStaticMesh* Asset, const TArray<FString>& SlotNames, const TArray<UMaterialInterface*>& Materials)
+{
+	for (int32 I = 0; I < Materials.Num(); ++I)
+	{
+		const FName Slot(SlotNames[I]);
+		Asset->GetStaticMaterials().Emplace(Materials[I], Slot, Slot);
+	}
+}
+
 void RE2UE::BuildThumbnailMesh(UStaticMesh* Asset, const FREMesh& Mesh, const TArray<UMaterialInterface*>& Materials)
 {
 	const auto& LOD = Mesh.LODs[0];
 	FMeshDescription Description;
-	FillDescription(Description, Mesh, LOD);
+	FillDescription(Description, Mesh, LOD, Mesh.Materials);
 	if (LOD.bRecomputeNormals || LOD.bRecomputeTangents)
 	{
 		FStaticMeshOperations::ComputeTriangleTangentsAndNormals(Description);
 		const auto Flags = LOD.bRecomputeNormals ? EComputeNTBsFlags::Normals : EComputeNTBsFlags::Tangents;
 		FStaticMeshOperations::ComputeTangentsAndNormals(Description, Flags | EComputeNTBsFlags::UseMikkTSpace);
 	}
-	for (int32 I = 0; I < Materials.Num(); ++I)
-	{
-		const FName Slot(*Mesh.Materials[I]);
-		Asset->GetStaticMaterials().Emplace(Materials[I], Slot, Slot);
-	}
+	AddStaticMeshMaterials(Asset, Mesh.Materials, Materials);
 	// Only render buffers are needed for a one-frame transient mesh.
 	UStaticMesh::FBuildMeshDescriptionsParams Params;
 	Params.bFastBuild = true;
@@ -139,15 +150,12 @@ bool RE2UE::BuildStatic(UStaticMesh* Asset,
 	Asset->GetSectionInfoMap().Clear();
 	Asset->GetOriginalSectionInfoMap().Clear();
 	Asset->GetStaticMaterials().Reset();
-	for (int32 I = 0; I < Materials.Num(); ++I)
-	{
-		Asset->GetStaticMaterials().Emplace(Materials[I], FName(Mesh.Materials[I]), FName(Mesh.Materials[I]));
-	}
+	AddStaticMeshMaterials(Asset, Mesh.Materials, Materials);
 	for (int32 LODIndex = 0; LODIndex < Mesh.LODs.Num(); ++LODIndex)
 	{
 		const auto& LOD = Mesh.LODs[LODIndex];
 		FMeshDescription Description;
-		FillDescription(Description, Mesh, LOD);
+		FillDescription(Description, Mesh, LOD, Mesh.Materials);
 		Asset->CreateMeshDescription(LODIndex, MoveTemp(Description));
 		Asset->CommitMeshDescription(LODIndex);
 		auto& Model = Asset->GetSourceModel(LODIndex);
@@ -275,7 +283,7 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 		const auto& LOD = Mesh.LODs[LODIndex];
 		Asset->GetImportedModel()->LODModels.Add(new FSkeletalMeshLODModel());
 		FMeshDescription Description;
-		FillDescription(Description, Mesh, LOD, &BuildSlots, PartSlots.IsEmpty() ? nullptr : &PartSlots);
+		FillDescription(Description, Mesh, LOD, BuildSlots, PartSlots.IsEmpty() ? nullptr : &PartSlots);
 		Asset->CreateMeshDescription(LODIndex, MoveTemp(Description));
 		Asset->CommitMeshDescription(LODIndex);
 		auto* LODInfo = Asset->GetLODInfo(LODIndex);

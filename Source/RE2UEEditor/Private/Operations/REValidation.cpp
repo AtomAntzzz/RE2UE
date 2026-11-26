@@ -84,6 +84,11 @@ FString RE2UE::TargetPackage(const FREOperationRequest& Request, const FString& 
 	return Directory / (Prefix + ObjectTools::SanitizeObjectName(FPaths::GetBaseFilename(LogicalPath)));
 }
 
+FString RE2UE::MaterialTargetPackage(const FREOperationRequest& Request, const FString& LogicalPath, const FString& MaterialName)
+{
+	return TargetPackage(Request, FPaths::GetPath(LogicalPath) / (MaterialName + TEXT(".material")), TEXT("MI_"));
+}
+
 bool RE2UE::HasImportProfile(const FString& Game)
 {
 	return Game == TEXT("DD2") || Game == TEXT("ONIMUSHA") || Game == TEXT("MHWILDS") || Game == TEXT("PRAGMATA");
@@ -841,7 +846,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				continue;
 			}
 			Material.Data = *Found;
-			if (Reuse && Reuse->Materials.Contains(TargetPackage(Reuse->Request, FPaths::GetPath(Entry.Path) / (Name + TEXT(".material")), TEXT("MI_"))))
+			if (Reuse && Reuse->Materials.Contains(MaterialTargetPackage(Reuse->Request, Entry.Path, Name)))
 			{
 				FREDependencyInfo Dependency;
 				Dependency.Path = Name;

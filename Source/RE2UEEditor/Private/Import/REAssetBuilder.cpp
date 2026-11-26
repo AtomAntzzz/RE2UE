@@ -266,8 +266,7 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 				Out.Add({Package, Route.Name(), UMaterialInstanceConstant::StaticClass()});
 			}
 		}
-		FString Logical = FPaths::GetPath(Prepared.LogicalPath) / (M.Data.Name + TEXT(".material"));
-		Out.Add({TargetPackage(Request, Logical, TEXT("MI_")), Prepared.LogicalPath + TEXT("|") + M.Data.Name, UMaterialInstanceConstant::StaticClass()});
+		Out.Add({MaterialTargetPackage(Request, Prepared.LogicalPath, M.Data.Name), Prepared.LogicalPath + TEXT("|") + M.Data.Name, UMaterialInstanceConstant::StaticClass()});
 	}
 	if (Prepared.Type == TEXT("mesh") || Prepared.Type == TEXT("stmesh"))
 	{
@@ -294,7 +293,7 @@ void FREImportChanges::Cleanup(FREItemResult& Result) const
 		UObject* Owner = Referencers[Index];
 		Finder.FindReferences(Owner);
 		// A level owns its actors and components; their mesh references are not direct references of the UWorld.
-		ForEachObjectWithOuter(Owner, [&](UObject* Inner) { Finder.FindReferences(Inner); }, true);
+		ForEachObjectWithOuter(Owner, [&](UObject* Inner) { Finder.FindReferences(Inner); }, EGetObjectsFlags::IncludeNestedObjects);
 		for (UObject* Reference : References)
 		{
 			if (Created.Contains(Reference) && !Retained.Contains(Reference))
@@ -567,7 +566,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	}
 	for (const auto& M : Prepared.Materials)
 	{
-		if (M.bReuseExisting && !ExistingAsset(TargetPackage(Request, FPaths::GetPath(Prepared.LogicalPath) / (M.Data.Name + TEXT(".material")), TEXT("MI_"))))
+		if (M.bReuseExisting && !ExistingAsset(MaterialTargetPackage(Request, Prepared.LogicalPath, M.Data.Name)))
 		{
 			Issue(Result,
 			    TEXT("DependencyChanged"),
@@ -779,9 +778,9 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	for (const auto& M : Prepared.Materials)
 	{
 		Progress(NSLOCTEXT("RE2UE", "TaskStageMaterials", "Prepare material instances"), TaskStageMaterialsIndex++, Prepared.Materials.Num());
-		const FString Logical = FPaths::GetPath(Prepared.LogicalPath) / (M.Data.Name + TEXT(".material"));
+		const FString Package = MaterialTargetPackage(Request, Prepared.LogicalPath, M.Data.Name);
 		bool bWrite;
-		auto* Material = CastChecked<UMaterialInstanceConstant>(Acquire(TargetPackage(Request, Logical, TEXT("MI_")), UMaterialInstanceConstant::StaticClass(), bWrite));
+		auto* Material = CastChecked<UMaterialInstanceConstant>(Acquire(Package, UMaterialInstanceConstant::StaticClass(), bWrite));
 		Materials.Add(Material);
 		if (!bWrite)
 		{

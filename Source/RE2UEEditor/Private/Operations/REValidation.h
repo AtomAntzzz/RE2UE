@@ -91,6 +91,7 @@ namespace RE2UE
 	    EREMeshReadMode Mode = EREMeshReadMode::Full);
 	void Issue(FREItemResult& Result, const FString& Code, const FString& Stage, const FString& Path, const FString& Message, const FString& Action, bool bBlocking = true);
 	FString TargetPackage(const FREOperationRequest& Request, const FString& LogicalPath, const FString& Prefix);
+	FString MaterialTargetPackage(const FREOperationRequest& Request, const FString& LogicalPath, const FString& MaterialName);
 	inline FString TextureTargetPackage(const FREOperationRequest& Request, const FString& LogicalPath, bool bSRGB)
 	{
 		return TargetPackage(Request, LogicalPath, bSRGB ? TEXT("T_") : TEXT("T_Linear_"));
