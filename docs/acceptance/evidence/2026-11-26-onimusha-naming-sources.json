@@ -1,0 +1,516 @@
+{
+  "game": "ONIMUSHA",
+  "sourceBuild": "24769601",
+  "formalPackageSHA256": "b952cfac8488ef94aeb15746235020039bfa7f45cb170d66ff2ca1732a197b2b",
+  "pilotPackageSHA256": "f8753313ce087a14bbc1d50dbb3d23a1ad059ca7a4d2d47f32f2ccbb9dbcf976",
+  "sourceRoot": "F:/Reverse/REEngine/OnimushaWOTS/natives/stm",
+  "samples": [
+    {
+      "path": "art/model/character/ch0/ch001_00/00/ch001_00_00.mesh",
+      "category": "角色/宫本武藏",
+      "name": "宫本武藏 · 轻装",
+      "evidence": "玩家身体清单 playerbodypartslist_1st.user.3 的部件 7482 直接引用预制体 ch001_00_00.pfb.18，其网格字段指到本模型。装束表将物品 23169 对应到身体部件 7482；该物品记录的名称 GUID 7d46941d-520d-4556-b30c-ef56c94b4d0a 与 ItemDataText_IT_23169 相同，简中为“轻装”。",
+      "refs": [
+        "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "gamedesign/dataexcel/itemdata.user.3",
+        "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "gamedesign/system/catalogdata/playerbodypartslist_1st.user.3",
+        "gamedesign/dataexcel/enemy/plbtlmsginfo.user.3",
+        "gamedesign/dataexcel/gui/subtitlespeaker.user.3",
+        "gamedesign/text/export/gui/subtitlespeakertext.msg.23",
+        "gamedesign/action/player/_prefab/partslist/body/ch001_00_00.pfb.18"
+      ],
+      "tags": "Miyamoto Musashi,身体,Light Kimono",
+      "oldname": "ch001_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "9a1f15187b349bc67c1bb875c6db3d4e5d3c3d169f1e19fb8a249bdab0258e8d"
+    },
+    {
+      "path": "art/model/character/ch0/ch002_00/00/ch002_00_00.mesh",
+      "category": "角色/静御前",
+      "name": "ch002_00_00.mesh",
+      "evidence": "mono_npc002_00_s.user.3 首条发言记录 0xF0 的说话人编号 -482634688 与 SubtitleSpeakerText_Name_m482634688 相同。subtitlespeaker.user.3 的同一记录含该编号及 MSG 的 GUID（GUID 位于 0x3E30），简体中文为“静御前”。gamedesign/action/npc/_prefab/parts/npc002/ch002_00_00.pfb.18 直接引用 art/model/character/ch0/ch002_00/00/ch002_00_00.mesh。此处已核实角色归属，具体造型尚未核实，保留原名。",
+      "refs": [
+        "gamedesign/dataexcel/npc/mono_npc002_00_s.user.3",
+        "gamedesign/dataexcel/gui/subtitlespeaker.user.3",
+        "gamedesign/text/export/gui/subtitlespeakertext.msg.23",
+        "gamedesign/action/npc/_prefab/parts/npc002/ch002_00_00.pfb.18"
+      ],
+      "tags": "Shizuka,静御前",
+      "oldname": "ch002_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "1390f2a63a55a9b80759922255f13723996e62e002f257906c29a01af16fbc25"
+    },
+    {
+      "path": "art/model/character/ch0/ch003_00/00/ch003_00_00.mesh",
+      "category": "角色/小野篁",
+      "name": "小野篁（ch003_00_00）",
+      "evidence": "mono_npc003_00_s.user.3 首条发言记录 0x120 的说话人编号 69418768 与 SubtitleSpeakerText_Name_69418768 相同。subtitlespeaker.user.3 的同一记录含该编号及 MSG 的 GUID（GUID 位于 0x70F0），简体中文为“小野篁”。gamedesign/action/npc/_prefab/npc003_00.pfb.18 直接引用 art/model/character/ch0/ch003_00/00/ch003_00_00.mesh。",
+      "refs": [
+        "gamedesign/dataexcel/npc/mono_npc003_00_s.user.3",
+        "gamedesign/dataexcel/gui/subtitlespeaker.user.3",
+        "gamedesign/text/export/gui/subtitlespeakertext.msg.23",
+        "gamedesign/action/npc/_prefab/npc003_00.pfb.18"
+      ],
+      "tags": "Takamura",
+      "oldname": "ch003_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "b0ee063b1e4a97fbf3816e3c44b95f870780ec7b5fd13a01fbdc5b662928b6e5"
+    },
+    {
+      "path": "art/model/character/ch0/ch004_00/00/ch004_00_00.mesh",
+      "category": "角色/出云阿国",
+      "name": "出云阿国（ch004_00_00）",
+      "evidence": "mono_npc004_00_s.user.3 首条发言记录 0xF0 的说话人编号 -279578560 与 SubtitleSpeakerText_Name_m279578560 相同。subtitlespeaker.user.3 的同一记录含该编号及 MSG 的 GUID（GUID 位于 0x3F30），简体中文为“出云阿国”。gamedesign/action/npc/_prefab/parts/npc004/ch004_00_00.pfb.18 直接引用 art/model/character/ch0/ch004_00/00/ch004_00_00.mesh。",
+      "refs": [
+        "gamedesign/dataexcel/npc/mono_npc004_00_s.user.3",
+        "gamedesign/dataexcel/gui/subtitlespeaker.user.3",
+        "gamedesign/text/export/gui/subtitlespeakertext.msg.23",
+        "gamedesign/action/npc/_prefab/parts/npc004/ch004_00_00.pfb.18"
+      ],
+      "tags": "Okuni",
+      "oldname": "ch004_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "cb40b8d379f9670f136eb16747095103da249160cb7bfccc80be913f9fd37d52"
+    },
+    {
+      "path": "art/model/character/ch1/ch111_00/00/ch111_00_00.mesh",
+      "category": "敌人与对手",
+      "name": "首灯",
+      "evidence": "模型预览表 0x394 的名称编号 -1616264192 与 EnemyNameText_Name_m1616264192 匹配（简体中文“首灯”）。同一记录 0x3A0 的模型预览预制体路径为 GameDesign/Action/Enemy/_Prefab/Archive/Em102_00_Archive.pfb，其中直接引用 art/model/character/ch1/ch111_00/00/ch111_00_00.mesh。",
+      "refs": [
+        "gamedesign/gui/modelpreview/enemypreviewmodedata.user.3",
+        "gamedesign/text/export/enemy/enemynametext.msg.23",
+        "gamedesign/action/enemy/_prefab/archive/em102_00_archive.pfb.18"
+      ],
+      "tags": "Kubi Akari",
+      "oldname": "ch111_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "862a1fac1a8f6545425b47da48002b4f6cef0cc9c49cac54acae0a8f0a28ad5b"
+    },
+    {
+      "path": "art/model/character/ch1/ch114_00/00/ch114_00_00.mesh",
+      "category": "敌人与对手",
+      "name": "血儿固",
+      "evidence": "模型预览表 0x874 的名称编号 -102189408 与 EnemyNameText_Name_m102189408 匹配（简体中文“血儿固”）。同一记录 0x880 的模型预览预制体路径为 GameDesign/Action/Enemy/_Prefab/Archive/Em110_00_Archive.pfb，其中直接引用 art/model/character/ch1/ch114_00/00/ch114_00_00.mesh。",
+      "refs": [
+        "gamedesign/gui/modelpreview/enemypreviewmodedata.user.3",
+        "gamedesign/text/export/enemy/enemynametext.msg.23",
+        "gamedesign/action/enemy/_prefab/archive/em110_00_archive.pfb.18"
+      ],
+      "tags": "Chijiko",
+      "oldname": "ch114_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "814001b1a6dada4c45a840e0c05705f340d9bae8a2aad0c47f8031d18ff8654a"
+    },
+    {
+      "path": "art/model/character/ch1/ch115_00/00/ch115_00_00.mesh",
+      "category": "敌人与对手",
+      "name": "鳍姬",
+      "evidence": "模型预览表 0x944 的名称编号 1199370112 与 EnemyNameText_Name_1199370112 匹配（简体中文“鳍姬”）。同一记录 0x950 的模型预览预制体路径为 GameDesign/Action/Enemy/_Prefab/Archive/Em111_00_Archive.pfb，其中直接引用 art/model/character/ch1/ch115_00/00/ch115_00_00.mesh。",
+      "refs": [
+        "gamedesign/gui/modelpreview/enemypreviewmodedata.user.3",
+        "gamedesign/text/export/enemy/enemynametext.msg.23",
+        "gamedesign/action/enemy/_prefab/archive/em111_00_archive.pfb.18"
+      ],
+      "tags": "Hirehime",
+      "oldname": "ch115_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "44cc96048f034319ccdc5cea23ada01c090be66e7e00f3a07310fea000b8e39a"
+    },
+    {
+      "path": "art/model/character/ch0/ch052_00/00/ch052_00_00.mesh",
+      "category": "敌人与对手",
+      "name": "百秽",
+      "evidence": "模型预览表 0xAE4 的名称编号 -942187968 与 EnemyNameText_Name_m942187968 匹配（简体中文“百秽”）。同一记录 0xAF0 的模型预览预制体路径为 GameDesign/Action/Enemy/_Prefab/Archive/Em300_00_Archive.pfb，其中直接引用 art/model/character/ch0/ch052_00/00/ch052_00_00.mesh。",
+      "refs": [
+        "gamedesign/gui/modelpreview/enemypreviewmodedata.user.3",
+        "gamedesign/text/export/enemy/enemynametext.msg.23",
+        "gamedesign/action/enemy/_prefab/archive/em300_00_archive.pfb.18"
+      ],
+      "tags": "Byakue",
+      "oldname": "ch052_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "22c1cfcab5bd8275f542f1f881325ae73f175aa6511c45c8421ce76e0a3466e3"
+    },
+    {
+      "path": "art/model/character/ch0/ch051_00/00/ch051_00_00.mesh",
+      "category": "敌人与对手",
+      "name": "怒伐天",
+      "evidence": "模型预览表 0xBB4 的名称编号 206192912 与 EnemyNameText_Name_206192912 匹配（简体中文“怒伐天”）。同一记录 0xBC0 的模型预览预制体路径为 GameDesign/Action/Enemy/_Prefab/Archive/Em301_00_Archive.pfb，其中直接引用 art/model/character/ch0/ch051_00/00/ch051_00_00.mesh。",
+      "refs": [
+        "gamedesign/gui/modelpreview/enemypreviewmodedata.user.3",
+        "gamedesign/text/export/enemy/enemynametext.msg.23",
+        "gamedesign/action/enemy/_prefab/archive/em301_00_archive.pfb.18"
+      ],
+      "tags": "Dohatsu-ten",
+      "oldname": "ch051_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "86c5a8a2d5e7fbfc3737cc056a7f578efe7c3d12c03fc2c01ae1b0f4398c37b2"
+    },
+    {
+      "path": "art/model/character/ch0/ch053_00/00/ch053_00_00.mesh",
+      "category": "敌人与对手",
+      "name": "鵺兽",
+      "evidence": "模型预览表 0xC84 的名称编号 -893473536 与 EnemyNameText_Name_m893473536 匹配（简体中文“鵺兽”）。同一记录 0xC90 的模型预览预制体路径为 GameDesign/Action/Enemy/_Prefab/Archive/Em304_00_Archive.pfb，其中直接引用 art/model/character/ch0/ch053_00/00/ch053_00_00.mesh。",
+      "refs": [
+        "gamedesign/gui/modelpreview/enemypreviewmodedata.user.3",
+        "gamedesign/text/export/enemy/enemynametext.msg.23",
+        "gamedesign/action/enemy/_prefab/archive/em304_00_archive.pfb.18"
+      ],
+      "tags": "Nue",
+      "oldname": "ch053_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "a3f41e32b941085eacdb5d90222e7f7efa9f97383e61bf1dd71039e63f14f06d"
+    },
+    {
+      "path": "art/model/character/ch0/ch031_00/00/ch031_00_00.mesh",
+      "category": "敌人与对手",
+      "name": "大唾拉",
+      "evidence": "模型预览表 0xD54 的名称编号 2017884160 与 EnemyNameText_Name_2017884160 匹配（简体中文“大唾拉”）。同一记录 0xD60 的模型预览预制体路径为 GameDesign/Action/Enemy/_Prefab/Archive/Em500_00_Archive.pfb，其中直接引用 art/model/character/ch0/ch031_00/00/ch031_00_00.mesh。",
+      "refs": [
+        "gamedesign/gui/modelpreview/enemypreviewmodedata.user.3",
+        "gamedesign/text/export/enemy/enemynametext.msg.23",
+        "gamedesign/action/enemy/_prefab/archive/em500_00_archive.pfb.18"
+      ],
+      "tags": "Daidara",
+      "oldname": "ch031_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "25a55dd5241efde371914e9408371cf004758133034f2856f0fd7adb815ca9df"
+    },
+    {
+      "path": "art/model/character/ch0/ch037_00/00/ch037_00_00.mesh",
+      "category": "敌人与对手",
+      "name": "大鵺",
+      "evidence": "模型预览表 0xE24 的名称编号 1224034560 与 EnemyNameText_Name_1224034560 匹配（简体中文“大鵺”）。同一记录 0xE30 的模型预览预制体路径为 GameDesign/Action/Enemy/_Prefab/Archive/Em501_00_Archive.pfb，其中直接引用 art/model/character/ch0/ch037_00/00/ch037_00_00.mesh。",
+      "refs": [
+        "gamedesign/gui/modelpreview/enemypreviewmodedata.user.3",
+        "gamedesign/text/export/enemy/enemynametext.msg.23",
+        "gamedesign/action/enemy/_prefab/archive/em501_00_archive.pfb.18"
+      ],
+      "tags": "Greater Nue",
+      "oldname": "ch037_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "4cc1f3e343b596b6cf665af7668cc82d8b0007e9e1e817c260a230963cc8633f"
+    },
+    {
+      "path": "art/model/character/ch0/ch035_00/00/ch035_00_00.mesh",
+      "category": "敌人与对手",
+      "name": "罗掌愿",
+      "evidence": "模型预览表 0xEF4 的名称编号 -748855104 与 EnemyNameText_Name_m748855104 匹配（简体中文“罗掌愿”）。同一记录 0xF00 的模型预览预制体路径为 GameDesign/Action/Enemy/_Prefab/Archive/Em502_00_Archive.pfb，其中直接引用 art/model/character/ch0/ch035_00/00/ch035_00_00.mesh。",
+      "refs": [
+        "gamedesign/gui/modelpreview/enemypreviewmodedata.user.3",
+        "gamedesign/text/export/enemy/enemynametext.msg.23",
+        "gamedesign/action/enemy/_prefab/archive/em502_00_archive.pfb.18"
+      ],
+      "tags": "Rasho-gan",
+      "oldname": "ch035_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "c9aae933b0ca1050dade77530abecb3ce430d70c5ea3f77b1a4eeb05ce65555e"
+    },
+    {
+      "path": "art/model/character/ch0/ch033_00/00/ch033_00_00.mesh",
+      "category": "敌人与对手",
+      "name": "佐佐木岩流",
+      "evidence": "模型预览表 0xFC4 的名称编号 1724080000 与 EnemyNameText_Name_1724080000 匹配（简体中文“佐佐木岩流”）。同一记录 0xFD0 的模型预览预制体路径为 GameDesign/Action/Enemy/_Prefab/Archive/Em503_00_Archive.pfb，其中直接引用 art/model/character/ch0/ch033_00/00/ch033_00_00.mesh。",
+      "refs": [
+        "gamedesign/gui/modelpreview/enemypreviewmodedata.user.3",
+        "gamedesign/text/export/enemy/enemynametext.msg.23",
+        "gamedesign/action/enemy/_prefab/archive/em503_00_archive.pfb.18"
+      ],
+      "tags": "Sasaki Ganryu",
+      "oldname": "ch033_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "d5b7fd905e830f3bb87f621436f85f31693cd45d0c0445b90e621de734fa785c"
+    },
+    {
+      "path": "art/model/character/ch0/ch011_00/00/ch011_00_00.mesh",
+      "category": "敌人与对手",
+      "name": "弁庆",
+      "evidence": "模型预览表 0x1094 的名称编号 1260438400 与 EnemyNameText_Name_1260438400 匹配（简体中文“弁庆”）。同一记录 0x10A0 的模型预览预制体路径为 GameDesign/Action/Enemy/_Prefab/Archive/Em504_00_Archive.pfb，其中直接引用 art/model/character/ch0/ch011_00/00/ch011_00_00.mesh。",
+      "refs": [
+        "gamedesign/gui/modelpreview/enemypreviewmodedata.user.3",
+        "gamedesign/text/export/enemy/enemynametext.msg.23",
+        "gamedesign/action/enemy/_prefab/archive/em504_00_archive.pfb.18"
+      ],
+      "tags": "Benkei",
+      "oldname": "ch011_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "5fb2f318328ddfcd6834a78383829ea59d71bc7b46e326d1c15b4ea619d5bae6"
+    },
+    {
+      "path": "art/model/character/ch0/ch040_00/00/ch040_00_00.mesh",
+      "category": "敌人与对手",
+      "name": "酒吞童子",
+      "evidence": "模型预览表 0x1164 的名称编号 -1772407552 与 EnemyNameText_Name_m1772407552 匹配（简体中文“酒吞童子”）。同一记录 0x1170 的模型预览预制体路径为 GameDesign/Action/Enemy/_Prefab/Archive/Em507_00_Archive.pfb，其中直接引用 art/model/character/ch0/ch040_00/00/ch040_00_00.mesh。",
+      "refs": [
+        "gamedesign/gui/modelpreview/enemypreviewmodedata.user.3",
+        "gamedesign/text/export/enemy/enemynametext.msg.23",
+        "gamedesign/action/enemy/_prefab/archive/em507_00_archive.pfb.18"
+      ],
+      "tags": "Shuten Doji",
+      "oldname": "ch040_00_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "1e58d4dacd48c368df9a6562b5d003b74cb1818b80b6f671eb8f489df779ccc1"
+    },
+    {
+      "path": "art/model/character/ch0/ch001_00/10/ch001_00_10.mesh",
+      "category": "角色/宫本武藏",
+      "name": "宫本武藏 · 头部",
+      "evidence": "玩家部件槽 head 的预制体中，via.render.Mesh.v2 直接引用该模型。玩家身份见身体行。",
+      "refs": [
+        "gamedesign/action/player/_prefab/partslist/head/ch001_00_10.pfb.18",
+        "gamedesign/dataexcel/enemy/plbtlmsginfo.user.3"
+      ],
+      "tags": "Miyamoto Musashi,Musashi",
+      "oldname": "ch001_00_10.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "832560a184327860044e32887ceb7f622c622f288ea5cf565d9648ba40922ba7"
+    },
+    {
+      "path": "art/model/character/ch0/ch001_00/20/ch001_00_20.mesh",
+      "category": "角色/宫本武藏",
+      "name": "宫本武藏 · 头发",
+      "evidence": "玩家部件槽 hair 的预制体中，via.render.Mesh.v2 直接引用该模型。玩家身份见身体行。",
+      "refs": [
+        "gamedesign/action/player/_prefab/partslist/hair/ch001_00_20.pfb.18",
+        "gamedesign/dataexcel/enemy/plbtlmsginfo.user.3"
+      ],
+      "tags": "Miyamoto Musashi,Musashi",
+      "oldname": "ch001_00_20.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "131cc10401114ca1dfc19a577d9f7bf6dc4557e39ab5383c750cc90bea78bb79"
+    },
+    {
+      "path": "art/model/character/ch0/ch001_01/00/ch001_01_00.mesh",
+      "category": "角色/宫本武藏",
+      "name": "宫本武藏 · 装束【束袖带】",
+      "evidence": "玩家身体清单 playerbodypartslist_1st.user.3 的部件 28284 直接引用预制体 ch001_01_00.pfb.18，其网格字段指到本模型。装束表将物品 5932 对应到身体部件 28284；该物品记录的名称 GUID fca104d7-8a28-4976-9a88-8edb64916824 与 ItemDataText_IT_5932 相同，简中为“装束【束袖带】”。",
+      "refs": [
+        "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "gamedesign/dataexcel/itemdata.user.3",
+        "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "gamedesign/system/catalogdata/playerbodypartslist_1st.user.3",
+        "gamedesign/action/player/_prefab/partslist/body/ch001_01_00.pfb.18",
+        "gamedesign/dataexcel/enemy/plbtlmsginfo.user.3"
+      ],
+      "tags": "Miyamoto Musashi,身体,Outfit: Tasuki Sash",
+      "oldname": "ch001_01_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "b5b9dd93aef47535310c86f0ec9b8aa32392016be2bb2d3eb3af16bae6cd1ffd"
+    },
+    {
+      "path": "art/model/character/ch0/ch001_20/00/ch001_20_00.mesh",
+      "category": "角色/宫本武藏",
+      "name": "宫本武藏 · 装束【熊猫玩偶装】",
+      "evidence": "玩家身体清单 playerbodypartslist_2nd.user.3 的部件 1505 直接引用预制体 ch001_20_00.pfb.18，其网格字段指到本模型。装束表将物品 14134 对应到身体部件 1505；该物品记录的名称 GUID fb36808c-d842-49c0-9d3c-f2fd6fa4fca8 与 ItemDataText_IT_14134 相同，简中为“装束【熊猫玩偶装】”。",
+      "refs": [
+        "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "gamedesign/dataexcel/itemdata.user.3",
+        "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "gamedesign/system/catalogdata/playerbodypartslist_2nd.user.3",
+        "gamedesign/action/player/_prefab/partslist/body/ch001_20_00.pfb.18",
+        "gamedesign/dataexcel/enemy/plbtlmsginfo.user.3"
+      ],
+      "tags": "Miyamoto Musashi,身体,Outfit: Panda Costume",
+      "oldname": "ch001_20_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "5e32e53077ac88164c2fa3d883c2692c80515c8ba93dd4671353d4ee4268da33"
+    },
+    {
+      "path": "art/model/character/ch0/ch001_00/60/ch001_00_60.mesh",
+      "category": "角色/宫本武藏",
+      "name": "宫本武藏 · 鬼之笼手",
+      "evidence": "ItemDataText_IT_3314 的物品 GUID a28a4211-6e97-4836-8fff-481dd209a487 核对为鬼之笼手。装束表由 3314 指向 _PlayerGauntletID=7818，再从玩家笼手清单的同一 ID 找到对应预制体。玩家部件槽 gauntlet 的预制体中，via.render.Mesh.v2 直接引用该模型。玩家身份见身体行。",
+      "refs": [
+        "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "gamedesign/dataexcel/itemdata.user.3",
+        "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "gamedesign/system/catalogdata/playergauntletpartslist_1st.user.3",
+        "gamedesign/action/player/_prefab/partslist/gauntlet/ch001_00_60.pfb.18",
+        "gamedesign/dataexcel/enemy/plbtlmsginfo.user.3"
+      ],
+      "tags": "Miyamoto Musashi,Oni Gauntlet",
+      "oldname": "ch001_00_60.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Characters",
+      "thumbSha256": "cfdb3c189978b4c14c4d6bcf4a14dd92b347eb74a5a7e050c4d963b2136e5c03"
+    },
+    {
+      "path": "art/model/item/it0/it000_0000/it000_0000_00.mesh",
+      "category": "武器/佩刀",
+      "name": "无铭 · 刀身",
+      "evidence": "ItemDataText_IT_17802 对应游戏内物品「无铭」；_NameGuid 为 918a9779-831f-4634-be34-934214c30eb4。装束表将该物品映射到 _PlayerWeaponsID=27540。玩家装备清单 playerweaponpartslist_1st.user.3 中 _ID=27540 的 _PartsPrefab 指向该预制体。网格组件 v2 直接引用此模型。",
+      "refs": [
+        "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "gamedesign/dataexcel/itemdata.user.3",
+        "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "gamedesign/system/catalogdata/playerweaponpartslist_1st.user.3",
+        "gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0000_00.pfb.18"
+      ],
+      "tags": "No Name,Musashi,武藏",
+      "oldname": "it000_0000_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Items",
+      "thumbSha256": "42b8d9d5461595b3e7ff9d5593ccc6644e2b91a64b9a9fe9504628a51e801209"
+    },
+    {
+      "path": "art/model/item/it0/it000_0000/it000_0000_10.mesh",
+      "category": "武器/佩刀",
+      "name": "无铭 · 刀鞘",
+      "evidence": "ItemDataText_IT_17802 对应游戏内物品「无铭」；_NameGuid 为 918a9779-831f-4634-be34-934214c30eb4。装束表将该物品映射到 _PlayerWeaponsID=27540。玩家装备清单 playersheathpartslist_1st.user.3 中 _ID=27540 的 _PartsPrefab 指向该预制体。网格组件 v2 直接引用此模型。",
+      "refs": [
+        "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "gamedesign/dataexcel/itemdata.user.3",
+        "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "gamedesign/system/catalogdata/playersheathpartslist_1st.user.3",
+        "gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0000_10.pfb.18"
+      ],
+      "tags": "No Name,Musashi,武藏",
+      "oldname": "it000_0000_10.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Items",
+      "thumbSha256": "167f9ba41078cde0bf35c0b7cee40f45bcc96dc991f2cb9f5c3af6d9d5a16bc5"
+    },
+    {
+      "path": "art/model/item/it0/it000_2001/it000_2001_00.mesh",
+      "category": "武器/弓",
+      "name": "玩家默认弓（it000_2001）",
+      "evidence": "玩家装备清单 playerbowpartslist_1st.user.3 中 _ID=8226 的 _PartsPrefab 指向该预制体。网格组件 v2 直接引用此模型。玩家外观配置 _DefaultBowID 为 8226。",
+      "refs": [
+        "gamedesign/system/catalogdata/playerbowpartslist_1st.user.3",
+        "gamedesign/gimmick/gm800/gm800_100_01/prefabparts/it000_2001_00.pfb.18",
+        "gamedesign/action/player/data/common/playermodelvisualsettingparam.user.3"
+      ],
+      "tags": "",
+      "oldname": "it000_2001_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Items",
+      "thumbSha256": "ff819aab5c5512be8a444018f88a86cbe785c0307df759786d90e17eccb8188f"
+    },
+    {
+      "path": "art/model/item/it0/it000_2005/it000_2005_00.mesh",
+      "category": "武器/弓",
+      "name": "武者大铠配弓（it000_2005）",
+      "evidence": "玩家装备清单 playerbowpartslist_2nd.user.3 中 _ID=19761 的 _PartsPrefab 指向该预制体。网格组件 v2 直接引用此模型。玩家外观配置中，身体 ID 20993、16546 指定 FixBowID=19761；装束表及物品文本将其分别对应到装束【武者大铠】和装束【武者大铠・贰】。",
+      "refs": [
+        "gamedesign/system/catalogdata/playerbowpartslist_2nd.user.3",
+        "gamedesign/gimmick/gm800/gm800_100_01/prefabparts/it000_2005_00.pfb.18",
+        "gamedesign/action/player/data/common/playermodelvisualsettingparam.user.3",
+        "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "gamedesign/dataexcel/itemdata.user.3",
+        "gamedesign/text/export/gui/itemdatatext.msg.23"
+      ],
+      "tags": "",
+      "oldname": "it000_2005_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Items",
+      "thumbSha256": "d72821d67808320a75a6724f62a0d8d22b72aa113dfb637e289cae26ceb6618d"
+    },
+    {
+      "path": "art/model/item/it0/it000_0210/it000_0210_00.mesh",
+      "category": "武器/佩刀",
+      "name": "刀装【封咒】 · 刀身",
+      "evidence": "简中物品键 DLC_SwordSkin00Text_IT_29992 与 DLC 物品记录 _NameGuid 同为 ae98b54c-2208-44c0-8607-77b3e95613c6。装束表将物品 29992 映射到武器外观 2500。玩家装备清单 playerweaponpartslist_dlc006.user.3 中 _ID=2500 的 _PartsPrefab 指向该预制体。网格组件 v2 直接引用此模型。",
+      "refs": [
+        "gamedesign/text/export/dlc/dlc_swordskin00text.msg.23",
+        "gamedesign/dataexcel/dlc/dlc_swordskin00.user.3",
+        "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "gamedesign/system/_dlc/sword00000000001/catalogdata/playerweaponpartslist_dlc006.user.3",
+        "gamedesign/gimmick/gm800/gm800_000_00/prefabparts/_dlc/sword00000000001/it000_0210_00.pfb.18"
+      ],
+      "tags": "Sealed Curse,Sword Appearance: Sealed Curse,DLC006",
+      "oldname": "it000_0210_00.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Items",
+      "thumbSha256": "9cab07fab0898e80ac99e56c531ad6a5bec54648553fb668fb8d3fd8d8727b2a"
+    },
+    {
+      "path": "art/model/item/it0/it000_0210/it000_0210_10.mesh",
+      "category": "武器/佩刀",
+      "name": "刀装【封咒】 · 刀鞘",
+      "evidence": "简中物品键 DLC_SwordSkin00Text_IT_29992 与 DLC 物品记录 _NameGuid 同为 ae98b54c-2208-44c0-8607-77b3e95613c6。装束表将物品 29992 映射到武器外观 2500。玩家装备清单 playersheathpartslist_dlc006.user.3 中 _ID=2500 的 _PartsPrefab 指向该预制体。网格组件 v2 直接引用此模型。",
+      "refs": [
+        "gamedesign/text/export/dlc/dlc_swordskin00text.msg.23",
+        "gamedesign/dataexcel/dlc/dlc_swordskin00.user.3",
+        "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "gamedesign/system/_dlc/sword00000000001/catalogdata/playersheathpartslist_dlc006.user.3",
+        "gamedesign/gimmick/gm800/gm800_001_00/prefabparts/_dlc/sword00000000001/it000_0210_10.pfb.18"
+      ],
+      "tags": "Sealed Curse,Sword Appearance: Sealed Curse,DLC006",
+      "oldname": "it000_0210_10.mesh",
+      "oldcat": "",
+      "version": "260209350",
+      "oldbrowser": "Items",
+      "thumbSha256": "1ed230bf85b0ff66ba637dde3170e171a55e2c8eeb1590dce9ac8781b427cdac"
+    }
+  ],
+  "uiValidation": {
+    "test": "RE2UE.Pilot.Naming",
+    "state": "Success",
+    "completed": "2026.11.26-03.12.35",
+    "renderer": "D3D12",
+    "engine": "UE 5.8.4",
+    "browserLoads": 2,
+    "uniqueItemsPerLoad": 27,
+    "nonRootFolders": 9,
+    "visibleThumbnailsPerLoad": 27,
+    "sameResultFor": [
+      "宫本武藏 · 头部",
+      "ch001_00_10.mesh"
+    ],
+    "screenshots": {
+      "2026-11-26-onimusha-naming-category.png": "6241cc49e588c9dd07102d3d4c789c76b6be3f273bcd1cf4ffe8ad3b7b03142f",
+      "2026-11-26-onimusha-naming-chinese.png": "a47a391df1f2bf82b11acb7b08740d3bcb439379af00d8011d13839b2a360918",
+      "2026-11-26-onimusha-naming-overview.png": "64b7f6b332a9e4eab4345a75b96e8ab9bc1c558a42179a374b2fa10057a13b5b",
+      "2026-11-26-onimusha-naming-source.png": "17fdd776afed58e8980b6bfb2ad658fd64a1e37a5d7dc50c69b4e715a569bea4",
+      "2026-11-26-onimusha-naming-weapons.png": "5401a37ea60d815e338e3811e7ffb92def98abd0b7aa4828e1567ac2881bda68"
+    }
+  }
+}
