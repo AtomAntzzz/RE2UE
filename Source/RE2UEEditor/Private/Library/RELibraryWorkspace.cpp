@@ -230,8 +230,13 @@ bool FRELibraryWorkspace::Open(const FREAssetLibrary& Source, FString& Error)
 
 bool FRELibraryWorkspace::Save(FString& Error)
 {
-	Error.Reset();
 	FString Text;
+	return SaveCatalog(Text, Error);
+}
+
+bool FRELibraryWorkspace::SaveCatalog(FString& Text, FString& Error)
+{
+	Error.Reset();
 	if (!SerializeCatalog(Library, Text, Error))
 	{
 		return false;
@@ -241,13 +246,9 @@ bool FRELibraryWorkspace::Save(FString& Error)
 	Validated.Game = Library.Game;
 	Validated.Versions = Library.Versions;
 	Validated.FileTypeWhiteList = Library.FileTypeWhiteList;
-	if (!Validated.ParseCatalog(Text, Error) || !WriteText(CatalogPath(), Text, Error))
-	{
-		return false;
-	}
 	// Keep the editor model stable while Slate rows refer to its entries. Browser
 	// indexes are rebuilt from the saved TSV on the game thread's reload callback.
-	return true;
+	return Validated.ParseCatalog(Text, Error) && WriteText(CatalogPath(), Text, Error);
 }
 
 bool FRELibraryWorkspace::ExportDiff(const FString& Destination, int32& ChangedCount, FString& Error)
@@ -335,12 +336,8 @@ bool FRELibraryWorkspace::Package(const FString& Destination, FString& Error)
 		Error = NSLOCTEXT("RE2UE", "WorkspaceNewPackagePath", "Choose a new .reassetlib filename; existing packages are never replaced.").ToString();
 		return false;
 	}
-	if (!Save(Error))
-	{
-		return false;
-	}
 	FString Catalog;
-	if (!SerializeCatalog(Library, Catalog, Error))
+	if (!SaveCatalog(Catalog, Error))
 	{
 		return false;
 	}
@@ -367,16 +364,20 @@ bool FRELibraryWorkspace::Package(const FString& Destination, FString& Error)
 	}
 	const FString PackedMember = Library.Game / (TEXT("packedAssetCat_") + Library.Game + TEXT(".zst"));
 	TMap<FString, FString> LooseThumbnails;
+	const FString ThumbnailFolder = ThumbnailDirectory();
 	TArray<FString> LooseNames;
-	IFileManager::Get().FindFiles(LooseNames, *(ThumbnailDirectory() / TEXT("*.jp2")), true, false);
-	const TSet<FString> AvailableNames(LooseNames);
-	for (const TSharedPtr<FREAssetEntry>& Entry : Library.Entries)
+	IFileManager::Get().FindFiles(LooseNames, *(ThumbnailFolder / TEXT("*.jp2")), true, false);
+	if (!LooseNames.IsEmpty())
 	{
-		const FString Member = Library.ThumbnailMember(*Entry);
-		const FString Path = ThumbnailDirectory() / FPaths::GetCleanFilename(Member);
-		if (AvailableNames.Contains(FPaths::GetCleanFilename(Member)))
+		const TSet<FString> AvailableNames(LooseNames);
+		for (const TSharedPtr<FREAssetEntry>& Entry : Library.Entries)
 		{
-			LooseThumbnails.Add(Member, Path);
+			const FString Member = Library.ThumbnailMember(*Entry);
+			const FString Filename = FPaths::GetCleanFilename(Member);
+			if (AvailableNames.Contains(Filename))
+			{
+				LooseThumbnails.Add(Member, ThumbnailFolder / Filename);
+			}
 		}
 	}
 	TMap<FString, uint32> Checksums;

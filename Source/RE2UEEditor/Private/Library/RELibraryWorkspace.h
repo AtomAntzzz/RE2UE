@@ -21,6 +21,8 @@ public:
 	static bool ApplySavedCatalog(FREAssetLibrary& Library, FString& Error, bool* bSourceChanged = nullptr);
 
 private:
+	bool SaveCatalog(FString& Text, FString& Error);
+
 	FREAssetLibrary Library;
 	FString CatalogMember;
 	FString CatalogFolder;
