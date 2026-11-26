@@ -113,7 +113,17 @@ public:
 		Source.ImporterVersion = FREImportSource::CurrentImporterVersion - 1;
 		FJsonObjectConverter::UStructToJsonObjectString(Source, Json);
 		GConfig->SetString(*Target, TEXT("Source"), *Json, Mappings);
-		Test->TestEqual(TEXT("Previous LOD0-only importer requires reimport"), Browser->EntryPresentation(Key).Badge, FName(TEXT("Perforce.NotAtHeadRevision")));
+		Test->TestEqual(TEXT("Mesh built in the previous coordinate system requires reimport"), Browser->EntryPresentation(Key).Badge, FName(TEXT("Perforce.NotAtHeadRevision")));
+		Source.SourcePath = TEXT("fixture.motlist.1053.stm.en");
+		FJsonObjectConverter::UStructToJsonObjectString(Source, Json);
+		GConfig->SetString(*Target, TEXT("Source"), *Json, Mappings);
+		Test->TestTrue(TEXT("Previous animated pose requires reimport"), Service->GetMappingDetails(Key)[0].bNeedsRecheck);
+		Source.SourcePath = TEXT("fixture.mdf2.51");
+		Source.ImporterVersion = 2;
+		FJsonObjectConverter::UStructToJsonObjectString(Source, Json);
+		GConfig->SetString(*Target, TEXT("Source"), *Json, Mappings);
+		Test->TestFalse(TEXT("Current standalone material layout is unaffected by geometry conversion"), Service->GetMappingDetails(Key)[0].bNeedsRecheck);
+		Source.SourcePath = TEXT("fixture.mesh.260421070");
 		Source.ImporterVersion = FREImportSource::CurrentImporterVersion;
 		FJsonObjectConverter::UStructToJsonObjectString(Source, Json);
 		GConfig->SetString(*Target, TEXT("Source"), *Json, Mappings);

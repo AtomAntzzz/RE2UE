@@ -85,15 +85,15 @@ bool FREAnimationSamplingTest::RunTest(const FString&)
 	TestEqual(TEXT("Two frame intervals retain three keys"), Model->GetNumberOfKeys(), 3);
 	TestTrue(TEXT("Source duration retained"), FMath::IsNearlyEqual(Sequence->GetPlayLength(), 2. / 30., 1.e-6));
 	const FTransform Root = Model->EvaluateBoneTrackTransform(TEXT("root"), FFrameTime(1), EAnimInterpolationType::Linear);
-	TestTrue(TEXT("Position interpolates in source axes then converts metres to centimetres"), Root.GetTranslation().Equals(FVector(-200, 400, 300), 1.e-4));
+	TestTrue(TEXT("Position interpolates in source axes then converts metres to centimetres"), Root.GetTranslation().Equals(FVector(200, 400, 300), 1.e-4));
 	TestTrue(TEXT("Nonuniform scale follows the same axis permutation"), Root.GetScale3D().Equals(FVector(2, 4, 3), 1.e-4));
 	TestTrue(TEXT("Source Y rotation becomes UE Z rotation using shortest quaternion interpolation"),
-	    Root.GetRotation().Equals(FQuat(FVector::UpVector, UE_PI / 4), 1.e-4));
+	    Root.GetRotation().Equals(FQuat(FVector::UpVector, -UE_PI / 4), 1.e-4));
 	const FTransform Child = Model->EvaluateBoneTrackTransform(TEXT("child"), FFrameTime(1), EAnimInterpolationType::Linear);
 	TestTrue(TEXT("Missing channel uses source local default position"), Child.GetTranslation().Equals(FVector(0, 0, 100), 1.e-4));
 	TestTrue(TEXT("Missing scale uses source default scale"), Child.GetScale3D().Equals(FVector::OneVector));
 	const FTransform HalfFrame = Model->EvaluateBoneTrackTransform(TEXT("root"), FFrameTime(FFrameNumber(0), 0.5f), EAnimInterpolationType::Linear);
-	TestTrue(TEXT("Subframe evaluation interpolates stored keys"), HalfFrame.GetTranslation().Equals(FVector(-150, 350, 250), 1.e-4));
+	TestTrue(TEXT("Subframe evaluation interpolates stored keys"), HalfFrame.GetTranslation().Equals(FVector(150, 350, 250), 1.e-4));
 	Clip.Tracks.RemoveAt(1);
 	Clip.Bones.RemoveAt(1);
 	if (!TestTrue(TEXT("Reimport animation"), RE2UE::BuildAnimation(Sequence, Skeleton, Clip, TEXT("Fixture.motlist"), Error)))
@@ -122,7 +122,7 @@ bool FREAnimationDefaultPoseTest::RunTest(const FString&)
 		return false;
 	}
 	const FTransform Partial = Sequence->GetDataModel()->EvaluateBoneTrackTransform(TEXT("child"), FFrameTime(1), EAnimInterpolationType::Linear);
-	TestTrue(TEXT("Missing translation channel uses source default rather than mesh neutral pose"), Partial.GetTranslation().Equals(FVector(-100, 300, 200), 1.e-4));
+	TestTrue(TEXT("Missing translation channel uses source default rather than mesh neutral pose"), Partial.GetTranslation().Equals(FVector(100, 300, 200), 1.e-4));
 	TestTrue(TEXT("Missing scale channel uses source default rather than mesh neutral pose"), Partial.GetScale3D().Equals(FVector(2, 4, 3), 1.e-4));
 	Clip.Tracks.RemoveAt(1);
 	Clip.Bones[1].Rotation = FQuat4f(FVector3f(0, 1, 0), UE_PI / 2);
@@ -135,8 +135,8 @@ bool FREAnimationDefaultPoseTest::RunTest(const FString&)
 	for (int32 Frame : {0, 1, 2})
 	{
 		const FTransform Child = Sequence->GetDataModel()->EvaluateBoneTrackTransform(TEXT("child"), FFrameTime(Frame), EAnimInterpolationType::Linear);
-		TestTrue(TEXT("Unanimated bone keeps source default translation"), Child.GetTranslation().Equals(FVector(-100, 300, 200), 1.e-4));
-		TestTrue(TEXT("Unanimated bone keeps source default rotation"), Child.GetRotation().Equals(FQuat(FVector::UpVector, UE_PI / 2), 1.e-4));
+		TestTrue(TEXT("Unanimated bone keeps source default translation"), Child.GetTranslation().Equals(FVector(100, 300, 200), 1.e-4));
+		TestTrue(TEXT("Unanimated bone keeps source default rotation"), Child.GetRotation().Equals(FQuat(FVector::UpVector, -UE_PI / 2), 1.e-4));
 		TestTrue(TEXT("Unanimated bone keeps source default scale"), Child.GetScale3D().Equals(FVector(2, 4, 3), 1.e-4));
 	}
 	for (int32 Bone = 0; Bone < OriginalPose.Num(); ++Bone)
@@ -170,7 +170,7 @@ bool FREAnimationTimingTest::RunTest(const FString&)
 		return false;
 	}
 	const FTransform Last = Sequence->GetDataModel()->EvaluateBoneTrackTransform(TEXT("root"), FFrameTime(2), EAnimInterpolationType::Linear);
-	TestTrue(TEXT("Final UE key retains the source endpoint pose"), Last.GetTranslation().Equals(FVector(-250, 450, 350), 1.e-4));
+	TestTrue(TEXT("Final UE key retains the source endpoint pose"), Last.GetTranslation().Equals(FVector(250, 450, 350), 1.e-4));
 	Clip.EndFrame = 0;
 	Warnings.Reset();
 	TestTrue(TEXT("Constant source pose is accepted"), RE2UE::CheckAnimationSkeleton(Clip, Skeleton, Error, Warnings));
@@ -182,7 +182,7 @@ bool FREAnimationTimingTest::RunTest(const FString&)
 	}
 	TestEqual(TEXT("Constant pose uses one legal UE interval"), Sequence->GetDataModel()->GetNumberOfFrames(), 1);
 	const FTransform Constant = Sequence->GetDataModel()->EvaluateBoneTrackTransform(TEXT("root"), FFrameTime(1), EAnimInterpolationType::Linear);
-	TestTrue(TEXT("Constant endpoint duplicates time-zero source pose"), Constant.GetTranslation().Equals(FVector(-100, 300, 200), 1.e-4));
+	TestTrue(TEXT("Constant endpoint duplicates time-zero source pose"), Constant.GetTranslation().Equals(FVector(100, 300, 200), 1.e-4));
 	Sequence->WaitOnExistingCompression();
 	TestTrue(TEXT("Constant pose compiles for playback"), Sequence->IsCompressedDataValid());
 	return true;
@@ -306,14 +306,14 @@ bool FREAnimationCompressedPoseTest::RunTest(const FString&)
 		Context.bEnforceCompressedDataSampling = true;
 		Sequence->GetAnimationPose(PoseData, Context);
 		const FTransform& Root = Pose[FCompactPoseBoneIndex(0)];
-		TestTrue(TEXT("Compiled playback samples translation"), Root.GetTranslation().Equals(FVector(-200, 400, 300), 0.05));
-		TestTrue(TEXT("Compiled playback samples rotation"), Root.GetRotation().Equals(FQuat(FVector::UpVector, UE_PI / 4), 0.001));
+		TestTrue(TEXT("Compiled playback samples translation"), Root.GetTranslation().Equals(FVector(200, 400, 300), 0.05));
+		TestTrue(TEXT("Compiled playback samples rotation"), Root.GetRotation().Equals(FQuat(FVector::UpVector, -UE_PI / 4), 0.001));
 		TestTrue(TEXT("Compiled playback samples scale"), Root.GetScale3D().Equals(FVector(2, 4, 3), 0.001));
 		if (Asset == Skeleton)
 		{
 			const FTransform ChildComponent = Pose[FCompactPoseBoneIndex(1)] * Root;
 			TestTrue(TEXT("Compiled playback preserves unanimated source default pose instead of mesh neutral pose"),
-			    ChildComponent.GetTranslation().Equals(FVector(-200, 400, 900), 0.1));
+			    ChildComponent.GetTranslation().Equals(FVector(200, 400, 900), 0.1));
 		}
 	}
 	return true;

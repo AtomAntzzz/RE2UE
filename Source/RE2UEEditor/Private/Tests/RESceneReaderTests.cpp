@@ -42,11 +42,14 @@ bool FRESceneReaderTest::RunTest(const FString&)
 	TArray<uint8> Moved = Bytes;
 	const float Position[4] = {1, 2, 3, 0}, Scale[4] = {2, 3, 4, 0};
 	FMemory::Memcpy(Moved.GetData() + 544, Position, sizeof(Position));
+	const FQuat4f Rotation(FVector3f::YAxisVector, UE_PI / 2);
+	FMemory::Memcpy(Moved.GetData() + 560, &Rotation, sizeof(Rotation));
 	FMemory::Memcpy(Moved.GetData() + 576, Scale, sizeof(Scale));
 	TestTrue(TEXT("Changed transform"), RE2UE::ReadScene(Moved, Source, Scene, Error));
 	if (!Scene.Nodes.IsEmpty())
 	{
-		TestTrue(TEXT("Meters and coordinate basis"), Scene.Nodes[0].LocalTransform.GetTranslation().Equals(FVector(-100, 300, 200)));
+		TestTrue(TEXT("Meters and coordinate basis"), Scene.Nodes[0].LocalTransform.GetTranslation().Equals(FVector(100, 300, 200)));
+		TestTrue(TEXT("Source +Y rotation turns UE +X toward -Y"), Scene.Nodes[0].LocalTransform.GetRotation().RotateVector(FVector::XAxisVector).Equals(-FVector::YAxisVector, .0001));
 		TestTrue(TEXT("Scale axes"), Scene.Nodes[0].LocalTransform.GetScale3D().Equals(FVector(2, 4, 3)));
 	}
 	TArray<uint8> Invalid = Bytes;

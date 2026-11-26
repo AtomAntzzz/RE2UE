@@ -265,11 +265,10 @@ bool RE2UE::BuildChainPhysics(UPhysicsAsset* Asset, USkeletalMesh* Mesh, const F
             Joint.SetAngularSwing1Limit(Swing, Degrees);
             Joint.SetAngularSwing2Limit(Swing, Degrees);
             Joint.SetAngularTwistMotion(Node.AngleMode == 0 ? ACM_Free : ACM_Locked);
-            const FVector3f Q = ConvertDirectionToUE(FVector3f(Node.AngleLimitDirection.X, Node.AngleLimitDirection.Y, Node.AngleLimitDirection.Z));
             FQuat Orientation = FQuat::Identity;
             if (Node.AngleMode != 0)
             {
-                Orientation = FQuat(Q.X, Q.Y, Q.Z, Node.AngleLimitDirection.W);
+                Orientation = FQuat(ConvertRotationToUE(Node.AngleLimitDirection));
                 // The reader validates active source orientations before the conversion boundary.
                 Orientation.Normalize();
             }

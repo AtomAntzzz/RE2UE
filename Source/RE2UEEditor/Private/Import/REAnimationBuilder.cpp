@@ -11,10 +11,8 @@ namespace
 {
 FTransform ConvertLocal(const FVector3f& Translation, const FQuat4f& Rotation, const FVector3f& Scale)
 {
-	// The RECoordinates basis is a proper rotation (determinant +1), so it also
-	// transforms a quaternion's vector part. Keeping TRS separate preserves zero scales.
-	const FVector3f Axis = RE2UE::ConvertDirectionToUE(FVector3f(Rotation.X, Rotation.Y, Rotation.Z));
-	return FTransform(FQuat(Axis.X, Axis.Y, Axis.Z, Rotation.W),
+	// Keeping TRS separate preserves zero scales in animation keys.
+	return FTransform(FQuat(RE2UE::ConvertRotationToUE(Rotation)),
 	    FVector(RE2UE::ConvertPositionToUE(Translation)), FVector(Scale.X, Scale.Z, Scale.Y));
 }
 

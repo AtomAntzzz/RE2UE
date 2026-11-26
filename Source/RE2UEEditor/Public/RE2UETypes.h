@@ -62,7 +62,7 @@ USTRUCT(BlueprintType)
 struct RE2UEEDITOR_API FREImportSource
 {
 	GENERATED_BODY()
-	static constexpr int32 CurrentImporterVersion = 2;
+	static constexpr int32 CurrentImporterVersion = 3;
 	UPROPERTY(BlueprintReadOnly)
 	int32 ImporterVersion = 0;
 	UPROPERTY(BlueprintReadOnly)

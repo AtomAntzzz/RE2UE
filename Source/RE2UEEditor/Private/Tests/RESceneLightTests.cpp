@@ -60,7 +60,7 @@ bool FRESceneLightImportTest::RunTest(const FString&)
 	TestFalse(TEXT("Source disables shadows"), Lights[0]->CastShadows);
 	TestEqual(TEXT("Effective range in centimeters"), Lights[0]->AttenuationRadius, 19000.f);
 	TestTrue(TEXT("Source color"), Lights[0]->GetLightColor().Equals(FLinearColor(1.f, .2833333f, 0.f), .005f));
-	TestTrue(TEXT("Parent-relative location including source parent scale .63"), Lights[0]->GetComponentLocation().Equals(FVector(50547.8088, -25711.5997, 46770), .1));
+	TestTrue(TEXT("Parent-relative location including source parent scale .63"), Lights[0]->GetComponentLocation().Equals(FVector(-50547.8088, -25711.5997, 46770), .1));
 
 	// Synthetic variations of the real light exercise native units, HDR color and hierarchy visibility.
 	const FRESceneNode SourceNode = *Prepared.Scene.Nodes.FindByPredicate([](const FRESceneNode& N) { return !N.Lights.IsEmpty(); });

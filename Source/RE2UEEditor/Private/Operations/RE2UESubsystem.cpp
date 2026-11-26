@@ -494,9 +494,17 @@ TArray<FREImportMapping> URE2UESubsystem::GetMappingDetails(const FString& Key) 
 		}
 		GConfig->GetString(*Target, TEXT("ExpectedClass"), Mapping.ExpectedClass, MappingConfig());
 		GConfig->GetBool(*Target, TEXT("NeedsRecheck"), Mapping.bNeedsRecheck, MappingConfig());
-		if (Mapping.Source.SourcePath.Contains(TEXT(".mesh.")) || Mapping.Source.SourcePath.Contains(TEXT(".stmesh.")) || Mapping.Source.SourcePath.Contains(TEXT(".mdf2.")))
+		const FString Filename = FPaths::GetCleanFilename(Mapping.Source.SourcePath);
+		if (Filename.Contains(TEXT(".mesh.")) || Filename.Contains(TEXT(".stmesh.")) || Filename.Contains(TEXT(".scn.")) ||
+		    Filename.Contains(TEXT(".motlist.")) || Filename.Contains(TEXT(".motbank.")) || Filename.Contains(TEXT(".motfsm2.")) ||
+		    Filename.Contains(TEXT(".chain.")) || Filename.Contains(TEXT(".chain2.")))
 		{
 			Mapping.bNeedsRecheck |= Mapping.Source.ImporterVersion != FREImportSource::CurrentImporterVersion;
+		}
+		else if (Filename.Contains(TEXT(".mdf2.")))
+		{
+			// Version 2 introduced the current material layout. Version 3 changes spatial assets only.
+			Mapping.bNeedsRecheck |= Mapping.Source.ImporterVersion < 2;
 		}
 		FREItemResult Imported;
 		if (GConfig->GetString(*Target, TEXT("Result"), Json, MappingConfig()) && FJsonObjectConverter::JsonObjectStringToUStruct(Json, &Imported))

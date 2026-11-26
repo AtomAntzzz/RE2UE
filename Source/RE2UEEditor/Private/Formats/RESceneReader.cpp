@@ -1,4 +1,5 @@
 #include "RESceneReader.h"
+#include "Import/RECoordinates.h"
 #include "REBinaryReader.h"
 #include "Interfaces/IPluginManager.h"
 #include "Misc/FileHelper.h"
@@ -289,7 +290,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				{
 					return R.Fail(TEXT("transform"), Instance.Fields[0], TEXT("invalid transform values"));
 				}
-				Node->LocalTransform = FTransform(FQuat(-Q.X, Q.Z, Q.Y, Q.W).GetNormalized(), FVector(-P.X, P.Z, P.Y) * 100., FVector(S.X, S.Z, S.Y));
+				Node->LocalTransform = FTransform(FQuat(ConvertRotationToUE(Q)).GetNormalized(), ConvertPositionToUE(FVector(P)), FVector(S.X, S.Z, S.Y));
 				Node->bAbsoluteScale = R.Read<uint8>(Instance.Fields[5], TEXT("absolute scale")) != 0;
 				if (!Instance.Strings.FindChecked(3).IsEmpty())
 				{
@@ -341,7 +342,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 					// The dump calls this field v26. Treat it as a vector toward the sun in world space;
 					// its sign/space are inferred from DD2 samples, not a verified runtime API contract.
 					const FVector3f SourceDirection = R.Read<FVector3f>(Instance.Fields[LightField(26)], TEXT("light direction"));
-					Light.Direction = FVector(SourceDirection.X, -SourceDirection.Z, -SourceDirection.Y);
+					Light.Direction = -FVector(ConvertDirectionToUE(SourceDirection));
 					Light.SourceAngle = Float(27);
 					Light.bShadow = Flag(28);
 				}
@@ -437,7 +438,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 		{
 			return R.Fail(TEXT("universal offset"), Instance.Fields[6], TEXT("invalid position"));
 		}
-		Node->LocalTransform.SetTranslation(FVector(-P.X, P.Z, P.Y) * 100.);
+		Node->LocalTransform.SetTranslation(ConvertPositionToUE(P));
 	}
 	for (int32 I = 0; I < Scene.Nodes.Num(); ++I)
 	{

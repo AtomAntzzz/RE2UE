@@ -55,7 +55,7 @@ FREChainFile ChainFixture()
         Node.AngleLimitRad = UE_PI / 4;
         Node.AngleMode = 1;
         Node.CollisionShape = 1;
-        // Source local Y rotation becomes UE Z: the cone's X axis follows the segment (+Y).
+        // The reflected source +Y rotation turns the cone axis from UE +X to -Y.
         Node.AngleLimitDirection = FQuat4f(FVector3f(0, 1, 0), UE_PI / 2);
     }
     FREChainCollision& Collision = Chain.Collisions.AddDefaulted_GetRef();
@@ -113,12 +113,14 @@ bool FREChainPhysicsTest::RunTest(const FString&)
     TestEqual(TEXT("Both group nodes get a constraint"), Asset->ConstraintSetup.Num(), 2);
     const USkeletalBodySetup* Root = Asset->SkeletalBodySetups[Asset->FindBodyIndex(TEXT("root"))];
     TestTrue(TEXT("Parent remains animated"), Root->PhysicsType == PhysType_Kinematic);
-    TestTrue(TEXT("Source collision offset converts all axes and metres"), Root->AggGeom.SphereElems.Last().Center.Equals(FVector(-100, 300, 200)));
+    TestTrue(TEXT("Source collision offset converts all axes and metres"), Root->AggGeom.SphereElems.Last().Center.Equals(FVector(100, 300, 200)));
     TestEqual(TEXT("Source collision radius converts to centimetres"), Root->AggGeom.SphereElems.Last().Radius, 10.f);
     const USkeletalBodySetup* First = Asset->SkeletalBodySetups[Asset->FindBodyIndex(TEXT("chain_a"))];
     TestTrue(TEXT("Root chain bone itself simulates"), First->PhysicsType == PhysType_Simulated);
     TestTrue(TEXT("Segment uses target ref-pose geometry"), First->AggGeom.SphylElems[0].Center.Equals(FVector(0, 10, 0)));
     TestTrue(TEXT("Angular limit radians become degrees"), FMath::IsNearlyEqual(Asset->ConstraintSetup[0]->DefaultInstance.GetAngularSwing1Limit(), 45.f));
+    const FTransform Frame = Asset->ConstraintSetup[0]->DefaultInstance.GetRefFrame(EConstraintFrame::Frame1);
+    TestTrue(TEXT("Swing frame follows the converted source angle direction"), Frame.GetUnitAxis(EAxis::X).Equals(-FVector::YAxisVector, .0001));
     TestTrue(TEXT("Original mesh physics assignment stays unchanged"), Mesh->GetPhysicsAsset() == nullptr);
     TestEqual(TEXT("Lossless source metadata retained"), Asset->GetOutermost()->GetMetaData().GetValue(Asset, TEXT("RE2UE.Chain.SourceData")), Chain.SourceMetadataJson);
     TestTrue(TEXT("Rebuild succeeds"), RE2UE::BuildChainPhysics(Asset, Mesh, Chain, TEXT("Fixture.chain.54"), Error, Warnings));
@@ -160,7 +162,7 @@ bool FREChainAnimationTest::RunTest(const FString&)
     {
         TestTrue(TEXT("Physics asset is explicit"), RigidBodies[0]->Node.OverridePhysicsAsset == Physics);
         TestTrue(TEXT("Common source gravity overrides world gravity"), RigidBodies[0]->Node.bOverrideWorldGravity);
-        TestTrue(TEXT("Gravity axes and m/s2 convert to cm/s2"), RigidBodies[0]->Node.OverrideWorldGravity.Equals(FVector(-100, 300, -200)));
+        TestTrue(TEXT("Gravity axes and m/s2 convert to cm/s2"), RigidBodies[0]->Node.OverrideWorldGravity.Equals(FVector(100, 300, -200)));
     }
     TArray<UAnimGraphNode_LinkedInputPose*> Inputs;
     FBlueprintEditorUtils::GetAllNodesOfClass(Blueprint, Inputs);

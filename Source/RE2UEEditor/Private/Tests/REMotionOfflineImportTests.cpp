@@ -173,9 +173,9 @@ bool FREMotionOfflineImportTest::RunTest(const FString&)
 		return false;
 	}
 	// Independently calculated from the source XY24 bytes and their sparse times,
-	// including interpolation at frame 25, then RE(x,y,z)->UE(-x,z,y)*100.
+	// including interpolation at frame 25, then RE(x,y,z)->UE(x,z,y)*100.
 	const FVector ExpectedRoot[] = {
-	    FVector(-17.0695647513, 727.7522563934, 374.2420673370), FVector(-17.0695647513, 727.7522563934, -141.3505531308), FVector(-17.0695647513, 727.7522563934, -718.3787822723)};
+	    FVector(17.0695647513, 727.7522563934, 374.2420673370), FVector(17.0695647513, 727.7522563934, -141.3505531308), FVector(17.0695647513, 727.7522563934, -718.3787822723)};
 	TArray<TSharedPtr<FJsonValue>> Samples;
 	for (int32 Sample = 0; Sample < 3; ++Sample)
 	{
