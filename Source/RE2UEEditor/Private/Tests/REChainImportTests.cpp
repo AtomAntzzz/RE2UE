@@ -525,11 +525,13 @@ bool FREChainRuntimeTest::RunTest(const FString&)
         Component->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
         Component->bEnableUpdateRateOptimizations = false;
     }
-    // A component override executes the generated post-process without changing the saved mesh.
-    Simulated->SetOverridePostProcessAnimBP(Blueprint->GeneratedClass.Get());
+    // Mesh imports can already have the source chain assigned. Standalone chain imports need a component override.
+    if (Mesh->GetPostProcessAnimBlueprint() != Blueprint->GeneratedClass.Get())
+        Simulated->SetOverridePostProcessAnimBP(Blueprint->GeneratedClass.Get());
+    Control->SetDisablePostProcessBlueprint(true);
     if (!TestNotNull(TEXT("Generated post-process AnimInstance is running"), Simulated->GetPostProcessInstance())) return false;
     TestEqual(TEXT("Component instantiates the imported generated class"), Simulated->GetPostProcessInstance()->GetClass(), Blueprint->GeneratedClass.Get());
-    TestNull(TEXT("Control component has no simulation graph"), Control->GetPostProcessInstance());
+    TestTrue(TEXT("Control component does not evaluate post-process physics"), Control->GetDisablePostProcessBlueprint());
     TArray<FTransform> FirstPose, ControlFirstPose;
     TSet<int32> SimulatedBones, AnchorBones;
     int32 GravityEnabledBodies = 0;

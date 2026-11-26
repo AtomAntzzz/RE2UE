@@ -34,6 +34,18 @@
         "PA_it012_0017_00.uasset": "a914e81537f22cf75f270ebb386e7776c8e19982788746930a31e4479778b88b",
         "SKEL_it012_0017_00.uasset": "d51e62955ba4a1aa5cce96b438315d6e068a24fb434bdb76b422c214b48b9d85",
         "SK_it012_0017_00.uasset": "ffbe7b343945868272cd39b69c5a145e3fba4557804677cfd744d6b4ab3757fe"
+      },
+      "runtime": {
+        "simulation_steps": 120,
+        "fixed_delta_seconds": 0.01666666753590107,
+        "simulated_bones": 88,
+        "stimulus": "Both components: 5 cm radius XY circle during frames 0-60, then stationary through frame 120",
+        "max_simulated_translation_cm": 46.556702296523696,
+        "max_control_translation_cm": 0,
+        "kinematic_anchors": 30,
+        "max_anchor_drift_cm": 0,
+        "max_segment_length_error_cm": 0.0034519083354089615,
+        "module": "UnrealEditor-RE2UEEditor-2639.dll"
       }
     },
     "PRAGMATA": {
@@ -68,6 +80,18 @@
         "PA_ch0900_20_chain.uasset": "61e2d432dacdba7b14dc0f63a7f0e9ccf8090bda177e4bbbb7885e0ce696b37f",
         "SKEL_ch0900_20.uasset": "de58edcab4efb207a3e4838b22c8b1c3f97836cb35b979e44ce1bfc81bf7005a",
         "SK_ch0900_20.uasset": "d31ed9c489dab68aad94e58bba93129a073b00934d1752df272197333cf2a4c3"
+      },
+      "runtime": {
+        "simulation_steps": 120,
+        "fixed_delta_seconds": 0.01666666753590107,
+        "simulated_bones": 17,
+        "stimulus": "Stationary reference pose",
+        "max_simulated_translation_cm": 12.34647251174009,
+        "max_control_translation_cm": 0,
+        "kinematic_anchors": 3,
+        "max_anchor_drift_cm": 0,
+        "max_segment_length_error_cm": 0.01673131015333773,
+        "module": "UnrealEditor-RE2UEEditor-2639.dll"
       }
     }
   },
