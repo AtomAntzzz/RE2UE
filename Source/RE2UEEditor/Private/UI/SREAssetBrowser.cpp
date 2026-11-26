@@ -1402,14 +1402,14 @@ TSharedRef<SWidget> SREAssetBrowser::AddMenu()
 		Windows.Add(Window);
 		FSlateApplication::Get().AddWindow(Window);
 	})));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "InstallLocalLibraryPackage", "Install Local Library Package"), FText(), FSlateIcon(), FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::InstallLocal)));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "CreateNewAssetLibrary", "Create New Asset Library"), FText(), FSlateIcon(), FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::CreateLibrary)));
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "InstallLocalLibraryPackage", "Install Library Package…"), NSLOCTEXT("RE2UE", "UseAddToInstallAnExistingReassetlibPackage", "Install a .reassetlib file."), FSlateIcon(), FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::InstallLocal)));
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "CreateNewAssetLibrary", "Create Asset Library"), FText(), FSlateIcon(), FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::CreateLibrary)));
 	Menu.EndSection();
 	Menu.BeginSection(TEXT("MaintainLibrary"), NSLOCTEXT("RE2UE", "MaintainLibrary", "Library"));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "EditLibraryCatalog", "Edit / Save / Package Library"), FText(), FSlateIcon(), FUIAction(
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "EditLibraryCatalog", "Edit Library Catalog"), FText(), FSlateIcon(), FUIAction(
 		FExecuteAction::CreateSP(this, &SREAssetBrowser::EditLibrary),
 		FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid() && !Loading.IsValid(); })));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ManageLibraryThumbnails", "Render / Import Thumbnails"), FText(), FSlateIcon(), FUIAction(
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ManageLibraryThumbnails", "Manage Thumbnails"), FText(), FSlateIcon(), FUIAction(
 		FExecuteAction::CreateSP(this, &SREAssetBrowser::ManageThumbnails),
 		FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid() && !Loading.IsValid(); })));
 	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ReloadLibraryCatalog", "Reload Catalog and Thumbnails"), FText(), FSlateIcon(), FUIAction(
@@ -1437,7 +1437,7 @@ void SREAssetBrowser::CreateLibrary()
 		return;
 	}
 	const TSharedRef<SWindow> Window = SNew(SWindow)
-		.Title(NSLOCTEXT("RE2UE", "CreateNewAssetLibrary", "Create New Asset Library"))
+		.Title(NSLOCTEXT("RE2UE", "CreateNewAssetLibrary", "Create Asset Library"))
 		.ClientSize(FVector2D(900, 820)).SupportsMinimize(false).SupportsMaximize(true);
 	Window->SetContent(SNew(SRELibraryCreator)
 		.DestinationDirectory(LibraryDirectory())
@@ -1459,7 +1459,7 @@ void SREAssetBrowser::EditLibrary()
 		return;
 	}
 	const FString Path = Library->PackagePath;
-	const TSharedRef<SWindow> Window = SNew(SWindow).Title(NSLOCTEXT("RE2UE", "EditLibraryCatalogTitle", "Edit Library Catalog")).ClientSize(FVector2D(1100, 700));
+	const TSharedRef<SWindow> Window = SNew(SWindow).Title(FText::Format(NSLOCTEXT("RE2UE", "LibraryEditorTitle", "Edit Library Catalog — {0}"), FText::FromString(Library->Game))).ClientSize(FVector2D(1100, 700));
 	Window->SetContent(SNew(SRELibraryEditor)
 	        .Library(Library)
 	        .OnSaved(FSimpleDelegate::CreateSPLambda(this,
@@ -1488,7 +1488,7 @@ void SREAssetBrowser::ManageThumbnails()
 	}
 	const FRESourceBinding Binding = Operations()->GetBinding(BindingId);
 	const FString Path = Library->PackagePath;
-	const TSharedRef<SWindow> Window = SNew(SWindow).Title(NSLOCTEXT("RE2UE", "ManageLibraryThumbnails", "Render / Import Thumbnails")).ClientSize(FVector2D(900, 820));
+	const TSharedRef<SWindow> Window = SNew(SWindow).Title(NSLOCTEXT("RE2UE", "ManageLibraryThumbnails", "Manage Thumbnails")).ClientSize(FVector2D(900, 820));
 	Window->SetContent(SNew(SRELibraryCreator)
 	        .MaintenanceLibrary(Library)
 	        .MeshSourceRoot(Binding.Root)

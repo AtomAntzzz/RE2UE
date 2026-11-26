@@ -38,6 +38,7 @@ private:
 	EOperation Operation = EOperation::Idle;
 	bool bReady = false, bDirty = false, bWindowHooked = false, bCloseRequested = false;
 
+	bool CanEdit() const;
 	void RefreshEntries();
 	void MarkEdited();
 	FReply Start(EOperation Requested);

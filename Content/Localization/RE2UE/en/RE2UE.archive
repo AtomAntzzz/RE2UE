@@ -1186,15 +1186,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Click the + in the section header to create a collection."
-					},
-					"Translation": {
-						"Text": "Click the + in the section header to create a collection."
-					},
-					"Key": "CollectionsEmpty"
-				},
-				{
-					"Source": {
 						"Text": "Close without saving the catalog edits?"
 					},
 					"Translation": {
@@ -1375,21 +1366,21 @@
 				},
 				{
 					"Source": {
+						"Text": "Create Asset Library"
+					},
+					"Translation": {
+						"Text": "Create Asset Library"
+					},
+					"Key": "CreateNewAssetLibrary"
+				},
+				{
+					"Source": {
 						"Text": "Create Library"
 					},
 					"Translation": {
 						"Text": "Create Library"
 					},
 					"Key": "CreatorCreate"
-				},
-				{
-					"Source": {
-						"Text": "Create New Asset Library"
-					},
-					"Translation": {
-						"Text": "Create New Asset Library"
-					},
-					"Key": "CreateNewAssetLibrary"
 				},
 				{
 					"Source": {
@@ -1690,30 +1681,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Edit / Save / Package Library"
+						"Text": "Edit Library Catalog"
 					},
 					"Translation": {
-						"Text": "Edit / Save / Package Library"
+						"Text": "Edit Library Catalog"
 					},
 					"Key": "EditLibraryCatalog"
 				},
 				{
 					"Source": {
-						"Text": "Edit Library Catalog"
+						"Text": "Edit Library Catalog — {0}"
 					},
 					"Translation": {
-						"Text": "Edit Library Catalog"
+						"Text": "Edit Library Catalog — {0}"
 					},
-					"Key": "EditLibraryCatalogTitle"
-				},
-				{
-					"Source": {
-						"Text": "Edit names, categories and comma-separated tags. Save Changes writes the catalog; Package exports a new library and resets its diff baseline."
-					},
-					"Translation": {
-						"Text": "Edit names, categories and comma-separated tags. Save Changes writes the catalog; Package exports a new library and resets its diff baseline."
-					},
-					"Key": "LibraryEditorReady"
+					"Key": "LibraryEditorTitle"
 				},
 				{
 					"Source": {
@@ -1798,6 +1780,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Export Diff…"
+					},
+					"Translation": {
+						"Text": "Export Diff…"
+					},
+					"Key": "LibraryEditorDiff"
+				},
+				{
+					"Source": {
 						"Text": "Export library diff"
 					},
 					"Translation": {
@@ -1813,6 +1804,15 @@
 						"Text": "Export library package"
 					},
 					"Key": "LibraryEditorPackageDialog"
+				},
+				{
+					"Source": {
+						"Text": "Exports a new library and resets the baseline for future diffs."
+					},
+					"Translation": {
+						"Text": "Exports a new library and resets the baseline for future diffs."
+					},
+					"Key": "LibraryEditorReady"
 				},
 				{
 					"Source": {
@@ -2230,15 +2230,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Generate Library Diff"
-					},
-					"Translation": {
-						"Text": "Generate Library Diff"
-					},
-					"Key": "LibraryEditorDiff"
-				},
-				{
-					"Source": {
 						"Text": "Generate Missing"
 					},
 					"Translation": {
@@ -2518,12 +2509,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Install Local Library Package"
+						"Text": "Install Library Package…"
 					},
 					"Translation": {
-						"Text": "Install Local Library Package"
+						"Text": "Install Library Package…"
 					},
 					"Key": "InstallLocalLibraryPackage"
+				},
+				{
+					"Source": {
+						"Text": "Install a .reassetlib file."
+					},
+					"Translation": {
+						"Text": "Install a .reassetlib file."
+					},
+					"Key": "UseAddToInstallAnExistingReassetlibPackage"
 				},
 				{
 					"Source": {
@@ -2887,15 +2887,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Maintain Library — {0}"
-					},
-					"Translation": {
-						"Text": "Maintain Library — {0}"
-					},
-					"Key": "LibraryEditorTitle"
-				},
-				{
-					"Source": {
 						"Text": "Manage"
 					},
 					"Translation": {
@@ -2911,6 +2902,15 @@
 						"Text": "Manage Collections"
 					},
 					"Key": "ManageCollections"
+				},
+				{
+					"Source": {
+						"Text": "Manage Thumbnails"
+					},
+					"Translation": {
+						"Text": "Manage Thumbnails"
+					},
+					"Key": "ManageLibraryThumbnails"
 				},
 				{
 					"Source": {
@@ -3145,6 +3145,15 @@
 						"Text": "No catalog changes since the last package."
 					},
 					"Key": "WorkspaceNoDiff"
+				},
+				{
+					"Source": {
+						"Text": "No collections"
+					},
+					"Translation": {
+						"Text": "No collections"
+					},
+					"Key": "CollectionsEmpty"
 				},
 				{
 					"Source": {
@@ -3544,10 +3553,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Package Library"
+						"Text": "Package Library…"
 					},
 					"Translation": {
-						"Text": "Package Library"
+						"Text": "Package Library…"
 					},
 					"Key": "LibraryEditorPackage"
 				},
@@ -4021,15 +4030,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Render / Import Thumbnails"
-					},
-					"Translation": {
-						"Text": "Render / Import Thumbnails"
-					},
-					"Key": "ManageLibraryThumbnails"
-				},
-				{
-					"Source": {
 						"Text": "Repair the plugin content installation"
 					},
 					"Translation": {
@@ -4318,10 +4318,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Right click a folder to add it to your favorites."
+						"Text": "Right-click a folder to add it here."
 					},
 					"Translation": {
-						"Text": "Right click a folder to add it to your favorites."
+						"Text": "Right-click a folder to add it here."
 					},
 					"Key": "RightClickAFolderToAddItToYour"
 				},
@@ -4336,10 +4336,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Save Changes to Catalog"
+						"Text": "Save Changes"
 					},
 					"Translation": {
-						"Text": "Save Changes to Catalog"
+						"Text": "Save Changes"
 					},
 					"Key": "LibraryEditorSave"
 				},
@@ -4462,21 +4462,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Search all catalog records, including dependency files"
-					},
-					"Translation": {
-						"Text": "Search all catalog records, including dependency files"
-					},
-					"Key": "LibraryEditorSearch"
-				},
-				{
-					"Source": {
 						"Text": "Search asset libraries"
 					},
 					"Translation": {
 						"Text": "Search asset libraries"
 					},
 					"Key": "SearchAssetLibraries"
+				},
+				{
+					"Source": {
+						"Text": "Search catalog and dependencies"
+					},
+					"Translation": {
+						"Text": "Search catalog and dependencies"
+					},
+					"Key": "LibraryEditorSearch"
 				},
 				{
 					"Source": {
@@ -5728,15 +5728,6 @@
 						"Text": "Upstream library metadata is missing fields or outside the supported range"
 					},
 					"Key": "UpstreamLibraryMetadataIsMissingFieldsOrOutsideThe"
-				},
-				{
-					"Source": {
-						"Text": "Use Add to install an existing .reassetlib package"
-					},
-					"Translation": {
-						"Text": "Use Add to install an existing .reassetlib package"
-					},
-					"Key": "UseAddToInstallAnExistingReassetlibPackage"
 				},
 				{
 					"Source": {

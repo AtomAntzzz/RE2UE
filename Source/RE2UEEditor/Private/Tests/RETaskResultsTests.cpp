@@ -146,6 +146,7 @@ bool FRETaskResultsTest::RunTest(const FString&)
 	TestEqual(TEXT("Task button uses the localized Cancel label"), CancelLabel->GetText().ToString(),
 		NSLOCTEXT("RE2UE", "Cancel", "Cancel").ToString());
 	TestEqual(TEXT("Only request rows"), Widget->Rows.Num(), 4);
+	TestTrue(TEXT("Opening a running task expands its active item"), Widget->Expanded.Contains(Task.ActiveItem));
 	TestTrue(TEXT("Prepared item remains pending import"), Widget->ProcessedText->GetText().ToString().Contains(TEXT("2 / 4")));
 	TestTrue(TEXT("Warning visible on successful parent"), Widget->RowStatus(2).ToString().Contains(TEXT("1")));
 	TestTrue(TEXT("Real substage count"), Widget->Details(0).ToString().Contains(TEXT("3 / 8")));

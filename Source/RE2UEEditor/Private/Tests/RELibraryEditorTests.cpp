@@ -31,9 +31,11 @@ bool FRELibraryEditorSaveTest::RunTest(const FString&)
 		++SavedCount;
 		TestTrue(TEXT("Browser reloads saved catalog after callback"), FRELibraryWorkspace::ApplySavedCatalog(*Library, Error));
 	});
+	TestFalse(TEXT("Catalog controls are disabled while opening"), Editor->CanEdit());
 	Editor->Future.Wait();
 	Editor->Tick(FGeometry(), 0, 0);
-	TestTrue(TEXT("Editable workspace opens"), Editor->bReady);
+	TestTrue(TEXT("Catalog controls are enabled after opening"), Editor->CanEdit());
+	TestTrue(TEXT("Ready catalog has no persistent instructions"), Editor->Status.IsEmpty());
 	TestEqual(TEXT("Maintenance exposes hidden dependency records"), Editor->VisibleEntries.Num(), 2);
 	Editor->Search = TEXT("a.tex");
 	Editor->RefreshEntries();

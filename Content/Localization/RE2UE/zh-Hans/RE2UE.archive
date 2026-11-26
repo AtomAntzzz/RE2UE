@@ -1186,15 +1186,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Click the + in the section header to create a collection."
-					},
-					"Translation": {
-						"Text": "点击区域标题中的 + 创建集合。"
-					},
-					"Key": "CollectionsEmpty"
-				},
-				{
-					"Source": {
 						"Text": "Close without saving the catalog edits?"
 					},
 					"Translation": {
@@ -1375,21 +1366,21 @@
 				},
 				{
 					"Source": {
+						"Text": "Create Asset Library"
+					},
+					"Translation": {
+						"Text": "创建资产库"
+					},
+					"Key": "CreateNewAssetLibrary"
+				},
+				{
+					"Source": {
 						"Text": "Create Library"
 					},
 					"Translation": {
 						"Text": "创建资产库"
 					},
 					"Key": "CreatorCreate"
-				},
-				{
-					"Source": {
-						"Text": "Create New Asset Library"
-					},
-					"Translation": {
-						"Text": "创建新资产库"
-					},
-					"Key": "CreateNewAssetLibrary"
 				},
 				{
 					"Source": {
@@ -1690,30 +1681,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Edit / Save / Package Library"
+						"Text": "Edit Library Catalog"
 					},
 					"Translation": {
-						"Text": "编辑 / 保存 / 打包资产库"
+						"Text": "编辑库目录"
 					},
 					"Key": "EditLibraryCatalog"
 				},
 				{
 					"Source": {
-						"Text": "Edit Library Catalog"
+						"Text": "Edit Library Catalog — {0}"
 					},
 					"Translation": {
-						"Text": "编辑资产库目录"
+						"Text": "编辑库目录 — {0}"
 					},
-					"Key": "EditLibraryCatalogTitle"
-				},
-				{
-					"Source": {
-						"Text": "Edit names, categories and comma-separated tags. Save Changes writes the catalog; Package exports a new library and resets its diff baseline."
-					},
-					"Translation": {
-						"Text": "可编辑名称、分类和以逗号分隔的标签。“保存目录更改”会写入目录；“打包资产库”会导出新资产库并重置差异基线。"
-					},
-					"Key": "LibraryEditorReady"
+					"Key": "LibraryEditorTitle"
 				},
 				{
 					"Source": {
@@ -1798,6 +1780,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Export Diff…"
+					},
+					"Translation": {
+						"Text": "导出差异包…"
+					},
+					"Key": "LibraryEditorDiff"
+				},
+				{
+					"Source": {
 						"Text": "Export library diff"
 					},
 					"Translation": {
@@ -1813,6 +1804,15 @@
 						"Text": "导出资产库包"
 					},
 					"Key": "LibraryEditorPackageDialog"
+				},
+				{
+					"Source": {
+						"Text": "Exports a new library and resets the baseline for future diffs."
+					},
+					"Translation": {
+						"Text": "导出新库，并将其作为后续差异包的比较基准。"
+					},
+					"Key": "LibraryEditorReady"
 				},
 				{
 					"Source": {
@@ -2230,15 +2230,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Generate Library Diff"
-					},
-					"Translation": {
-						"Text": "生成资产库差异"
-					},
-					"Key": "LibraryEditorDiff"
-				},
-				{
-					"Source": {
 						"Text": "Generate Missing"
 					},
 					"Translation": {
@@ -2518,12 +2509,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Install Local Library Package"
+						"Text": "Install Library Package…"
 					},
 					"Translation": {
-						"Text": "安装本地库包"
+						"Text": "安装库包…"
 					},
 					"Key": "InstallLocalLibraryPackage"
+				},
+				{
+					"Source": {
+						"Text": "Install a .reassetlib file."
+					},
+					"Translation": {
+						"Text": "安装 .reassetlib 文件。"
+					},
+					"Key": "UseAddToInstallAnExistingReassetlibPackage"
 				},
 				{
 					"Source": {
@@ -2887,15 +2887,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Maintain Library — {0}"
-					},
-					"Translation": {
-						"Text": "维护资产库 — {0}"
-					},
-					"Key": "LibraryEditorTitle"
-				},
-				{
-					"Source": {
 						"Text": "Manage"
 					},
 					"Translation": {
@@ -2911,6 +2902,15 @@
 						"Text": "管理集合"
 					},
 					"Key": "ManageCollections"
+				},
+				{
+					"Source": {
+						"Text": "Manage Thumbnails"
+					},
+					"Translation": {
+						"Text": "管理缩略图"
+					},
+					"Key": "ManageLibraryThumbnails"
 				},
 				{
 					"Source": {
@@ -3145,6 +3145,15 @@
 						"Text": "自上次打包以来目录没有变化。"
 					},
 					"Key": "WorkspaceNoDiff"
+				},
+				{
+					"Source": {
+						"Text": "No collections"
+					},
+					"Translation": {
+						"Text": "暂无集合"
+					},
+					"Key": "CollectionsEmpty"
 				},
 				{
 					"Source": {
@@ -3544,10 +3553,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Package Library"
+						"Text": "Package Library…"
 					},
 					"Translation": {
-						"Text": "打包资产库"
+						"Text": "打包资产库…"
 					},
 					"Key": "LibraryEditorPackage"
 				},
@@ -4021,15 +4030,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Render / Import Thumbnails"
-					},
-					"Translation": {
-						"Text": "渲染 / 导入缩略图"
-					},
-					"Key": "ManageLibraryThumbnails"
-				},
-				{
-					"Source": {
 						"Text": "Repair the plugin content installation"
 					},
 					"Translation": {
@@ -4318,10 +4318,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Right click a folder to add it to your favorites."
+						"Text": "Right-click a folder to add it here."
 					},
 					"Translation": {
-						"Text": "右键点击文件夹以将其添加到收藏夹。"
+						"Text": "右键点击文件夹即可收藏。"
 					},
 					"Key": "RightClickAFolderToAddItToYour"
 				},
@@ -4336,10 +4336,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Save Changes to Catalog"
+						"Text": "Save Changes"
 					},
 					"Translation": {
-						"Text": "保存目录更改"
+						"Text": "保存更改"
 					},
 					"Key": "LibraryEditorSave"
 				},
@@ -4462,21 +4462,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Search all catalog records, including dependency files"
-					},
-					"Translation": {
-						"Text": "搜索所有目录记录，包括依赖文件"
-					},
-					"Key": "LibraryEditorSearch"
-				},
-				{
-					"Source": {
 						"Text": "Search asset libraries"
 					},
 					"Translation": {
 						"Text": "搜索资产库"
 					},
 					"Key": "SearchAssetLibraries"
+				},
+				{
+					"Source": {
+						"Text": "Search catalog and dependencies"
+					},
+					"Translation": {
+						"Text": "搜索目录和依赖文件"
+					},
+					"Key": "LibraryEditorSearch"
 				},
 				{
 					"Source": {
@@ -5728,15 +5728,6 @@
 						"Text": "上游库信息缺字段或超出支持范围"
 					},
 					"Key": "UpstreamLibraryMetadataIsMissingFieldsOrOutsideThe"
-				},
-				{
-					"Source": {
-						"Text": "Use Add to install an existing .reassetlib package"
-					},
-					"Translation": {
-						"Text": "使用“添加”安装现有 .reassetlib 库包"
-					},
-					"Key": "UseAddToInstallAnExistingReassetlibPackage"
 				},
 				{
 					"Source": {

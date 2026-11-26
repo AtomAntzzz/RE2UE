@@ -144,7 +144,7 @@ TSharedRef<SWidget> SREAssetBrowser::MakeSourceArea(bool bFavorites)
 				.Visibility_Lambda([this,bFavorites] { return bFavorites && Favorites.IsEmpty() ? EVisibility::Visible : EVisibility::Collapsed; })
 				[
 					SNew(STextBlock)
-					.Text(NSLOCTEXT("RE2UE", "RightClickAFolderToAddItToYour", "Right click a folder to add it to your favorites."))
+					.Text(NSLOCTEXT("RE2UE", "RightClickAFolderToAddItToYour", "Right-click a folder to add it here."))
 					.TextStyle(FAppStyle::Get(),TEXT("RichTextBlock.Italic"))
 					.AutoWrapText(true)
 					.Justification(ETextJustify::Center)
@@ -408,7 +408,7 @@ TSharedRef<SWidget> SREAssetBrowser::MakeCollectionArea()
 				.Text_Lambda([this]
 				{
 					return CollectionSearch.IsEmpty()
-					           ? NSLOCTEXT("RE2UE", "CollectionsEmpty", "Click the + in the section header to create a collection.")
+					           ? NSLOCTEXT("RE2UE", "CollectionsEmpty", "No collections")
 					           : NSLOCTEXT("RE2UE", "NoCollectionsFound", "No collections found.");
 				})
 				.AutoWrapText(true)

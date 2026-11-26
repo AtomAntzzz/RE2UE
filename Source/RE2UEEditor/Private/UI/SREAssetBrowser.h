@@ -179,7 +179,7 @@ private:
 	FRELibraryQuery FilterQuery;
 
 	// Task feedback and current source binding.
-	FString Status = NSLOCTEXT("RE2UE", "UseAddToInstallAnExistingReassetlibPackage", "Use Add to install an existing .reassetlib package").ToString();
+	FString Status;
 	FString BindingId;
 	FString LastTask;
 	FREOperationRequest LastRequest;

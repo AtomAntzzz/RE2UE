@@ -63,7 +63,8 @@ void SRELibraryEditor::Construct(const FArguments& Args)
 {
 	const bool bHasTranslations = Args._Library->HasLocalizedMetadata();
 	const FText NameLabel = NSLOCTEXT("RE2UE", "LibraryEditorName", "Display name");
-	const FText CategoryLabel = NSLOCTEXT("RE2UE", "LibraryEditorCategory", "Category / subcategory");
+	const FText CategoryLabel = NSLOCTEXT("RE2UE", "Category", "Category");
+	const FText CategoryTooltip = NSLOCTEXT("RE2UE", "LibraryEditorCategory", "Category / subcategory");
 	auto LanguageLabel = [](const FText& Field, const TCHAR* Language)
 	{
 		return FText::Join(FText::FromString(TEXT(" · ")), Field, FText::AsCultureInvariant(Language));
@@ -92,19 +93,15 @@ void SRELibraryEditor::Construct(const FArguments& Args)
 		SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight().Padding(8)
 		[
-			SNew(STextBlock).Text(FText::Format(NSLOCTEXT("RE2UE", "LibraryEditorTitle", "Maintain Library — {0}"), FText::FromString(Args._Library->Game)))
-		]
-		+ SVerticalBox::Slot().AutoHeight().Padding(8, 0, 8, 8)
-		[
 			SNew(SSearchBox)
-			.IsEnabled_Lambda([this] { return bReady && Operation == EOperation::Idle; })
-			.HintText(NSLOCTEXT("RE2UE", "LibraryEditorSearch", "Search all catalog records, including dependency files"))
+			.IsEnabled(this, &SRELibraryEditor::CanEdit)
+			.HintText(NSLOCTEXT("RE2UE", "LibraryEditorSearch", "Search catalog and dependencies"))
 			.OnTextChanged_Lambda([this](const FText& Text) { Search = Text.ToString(); RefreshEntries(); })
 		]
 		+ SVerticalBox::Slot().FillHeight(1).Padding(8, 0)
 		[
 			SAssignNew(EntryList, SListView<TSharedPtr<FREAssetEntry>>)
-			.IsEnabled_Lambda([this] { return bReady && Operation == EOperation::Idle; })
+			.IsEnabled(this, &SRELibraryEditor::CanEdit)
 			.ListItemsSource(&VisibleEntries)
 			.SelectionMode(ESelectionMode::None)
 			.OnGenerateRow(this, &SRELibraryEditor::MakeEntry)
@@ -114,9 +111,9 @@ void SRELibraryEditor::Construct(const FArguments& Args)
 				+ SHeaderRow::Column(TEXT("Path")).DefaultLabel(NSLOCTEXT("RE2UE", "LibraryEditorPath", "File / variant")).FillWidth(.4f)
 				+ SHeaderRow::Column(TEXT("Name")).DefaultLabel(bHasTranslations ? LanguageLabel(NameLabel, TEXT("en")) : NameLabel).FillWidth(.2f)
 				+ SHeaderRow::Column(TEXT("NameZhHans")).ShouldGenerateWidget(bHasTranslations).DefaultLabel(LanguageLabel(NameLabel, TEXT("zh-Hans"))).FillWidth(.2f)
-				+ SHeaderRow::Column(TEXT("Category")).DefaultLabel(bHasTranslations ? LanguageLabel(CategoryLabel, TEXT("en")) : CategoryLabel).FillWidth(.2f)
-				+ SHeaderRow::Column(TEXT("CategoryZhHans")).ShouldGenerateWidget(bHasTranslations).DefaultLabel(LanguageLabel(CategoryLabel, TEXT("zh-Hans"))).FillWidth(.2f)
-				+ SHeaderRow::Column(TEXT("Tags")).DefaultLabel(NSLOCTEXT("RE2UE", "LibraryEditorTags", "Tags (comma-separated)")).FillWidth(.2f)
+				+ SHeaderRow::Column(TEXT("Category")).DefaultLabel(bHasTranslations ? LanguageLabel(CategoryLabel, TEXT("en")) : CategoryLabel).DefaultTooltip(CategoryTooltip).FillWidth(.2f)
+				+ SHeaderRow::Column(TEXT("CategoryZhHans")).ShouldGenerateWidget(bHasTranslations).DefaultLabel(LanguageLabel(CategoryLabel, TEXT("zh-Hans"))).DefaultTooltip(CategoryTooltip).FillWidth(.2f)
+				+ SHeaderRow::Column(TEXT("Tags")).DefaultLabel(NSLOCTEXT("RE2UE", "Tags", "Tags")).DefaultTooltip(NSLOCTEXT("RE2UE", "LibraryEditorTags", "Tags (comma-separated)")).FillWidth(.2f)
 			)
 		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(8)
@@ -124,20 +121,21 @@ void SRELibraryEditor::Construct(const FArguments& Args)
 			SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 8, 0)
 			[
-				SNew(SButton).Text(NSLOCTEXT("RE2UE", "LibraryEditorSave", "Save Changes to Catalog"))
-				.IsEnabled_Lambda([this] { return bReady && Operation == EOperation::Idle; })
+				SNew(SButton).Text(NSLOCTEXT("RE2UE", "LibraryEditorSave", "Save Changes"))
+				.IsEnabled(this, &SRELibraryEditor::CanEdit)
 				.OnClicked_Lambda([this] { return Start(EOperation::Save); })
 			]
 			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 8, 0)
 			[
-				SNew(SButton).Text(NSLOCTEXT("RE2UE", "LibraryEditorDiff", "Generate Library Diff"))
-				.IsEnabled_Lambda([this] { return bReady && Operation == EOperation::Idle; })
+				SNew(SButton).Text(NSLOCTEXT("RE2UE", "LibraryEditorDiff", "Export Diff…"))
+				.IsEnabled(this, &SRELibraryEditor::CanEdit)
 				.OnClicked_Lambda([this] { return Start(EOperation::Diff); })
 			]
 			+ SHorizontalBox::Slot().AutoWidth()
 			[
-				SNew(SButton).Text(NSLOCTEXT("RE2UE", "LibraryEditorPackage", "Package Library"))
-				.IsEnabled_Lambda([this] { return bReady && Operation == EOperation::Idle; })
+				SNew(SButton).Text(NSLOCTEXT("RE2UE", "LibraryEditorPackage", "Package Library…"))
+				.ToolTipText(NSLOCTEXT("RE2UE", "LibraryEditorReady", "Exports a new library and resets the baseline for future diffs."))
+				.IsEnabled(this, &SRELibraryEditor::CanEdit)
 				.OnClicked_Lambda([this] { return Start(EOperation::Package); })
 			]
 			+ SHorizontalBox::Slot().FillWidth(1).HAlign(HAlign_Right)
@@ -172,6 +170,11 @@ void SRELibraryEditor::Construct(const FArguments& Args)
 	];
 }
 // clang-format on
+
+bool SRELibraryEditor::CanEdit() const
+{
+	return bReady && Operation == EOperation::Idle;
+}
 
 void SRELibraryEditor::RefreshEntries()
 {
@@ -268,7 +271,7 @@ void SRELibraryEditor::Tick(const FGeometry& Geometry, double Time, float DeltaT
 		if (Result.bSucceeded)
 		{
 			bDirty = false;
-			Status = Finished == EOperation::Open ? NSLOCTEXT("RE2UE", "LibraryEditorReady", "Edit names, categories and comma-separated tags. Save Changes writes the catalog; Package exports a new library and resets its diff baseline.") :
+			Status = Finished == EOperation::Open ? FText::GetEmpty() :
 				Finished == EOperation::Save ? NSLOCTEXT("RE2UE", "LibraryEditorSaved", "Saved catalog changes. The installed package is unchanged.") :
 				FText::Format(NSLOCTEXT("RE2UE", "LibraryEditorExported", "Saved: {0}"), FText::FromString(OutputPath));
 		}

@@ -38,14 +38,10 @@ void SRETaskResults::Construct(const FArguments& Args)
 {
 	GetTask = Args._OnGetTask;
 	bValidate = Args._Validate;
-	for (int32 I = 0; I < GetTask.Execute().Items.Num(); ++I)
+	const FRETaskResult& Task = GetTask.Execute();
+	for (int32 I = 0; I < Task.Items.Num(); ++I)
 	{
 		Rows.Add(MakeShared<int32>(I));
-	}
-	if (GetTask.Execute().ActiveItem != INDEX_NONE)
-	{
-		Expanded.Add(GetTask.Execute().ActiveItem);
-		bExpandFirstActive = false;
 	}
 	ChildSlot
 	[

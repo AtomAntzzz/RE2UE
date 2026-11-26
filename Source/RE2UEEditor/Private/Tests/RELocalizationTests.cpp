@@ -27,6 +27,12 @@ bool FREEditorLocalizationTest::RunTest(const FString&)
 		TestEqual(TEXT("Favorites label"),
 		    NSLOCTEXT("RE2UE", "Favorites", "Favorites").ToString(),
 		    FString(bChinese ? TEXT("收藏夹") : TEXT("Favorites")));
+		TestEqual(TEXT("Package action follows editor language"),
+		    NSLOCTEXT("RE2UE", "LibraryEditorPackage", "Package Library…").ToString(),
+		    FString(bChinese ? TEXT("打包资产库…") : TEXT("Package Library…")));
+		TestEqual(TEXT("Empty collections label follows editor language"),
+		    NSLOCTEXT("RE2UE", "CollectionsEmpty", "No collections").ToString(),
+		    FString(bChinese ? TEXT("暂无集合") : TEXT("No collections")));
 		FRELibraryCard Card;
 		FString Error;
 		TestFalse(TEXT("Malformed catalog rejected"), FRELibraryDownload::ReadMetadata(TEXT("<html>"), Card, Error));
