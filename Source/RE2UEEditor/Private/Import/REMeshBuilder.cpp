@@ -55,8 +55,8 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, 
 		for (int32 I = 0; I < Sub.Indices.Num(); I += 3)
 		{
 			TArray<FVertexInstanceID, TInlineAllocator<3>> Corners;
-			// UE computes geometric normals from cross(edge2,edge1); source uses the opposite winding.
-			for (int32 C : {0, 2, 1})
+			// The reflected basis makes source order front-facing in UE.
+			for (int32 C = 0; C < 3; ++C)
 			{
 				uint32 Index = Sub.Indices[I + C];
 				const auto& V = LOD.Vertices[Index];
@@ -64,7 +64,8 @@ static void FillDescription(FMeshDescription& Description, const FREMesh& Mesh, 
 				Corners.Add(Id);
 				Normals[Id] = RE2UE::ConvertDirectionToUE(V.Normal).GetSafeNormal();
 				Tangents[Id] = RE2UE::ConvertDirectionToUE(V.Tangent).GetSafeNormal();
-				Signs[Id] = -V.TangentSign;
+				// RE encodes the opposite UV-V direction. The basis reflection cancels that sign change.
+				Signs[Id] = V.TangentSign;
 				Colors[Id] = FVector4f(V.Color.R / 255.f, V.Color.G / 255.f, V.Color.B / 255.f, V.Color.A / 255.f);
 				for (int32 UV = 0; UV < LOD.UVChannels; ++UV)
 				{

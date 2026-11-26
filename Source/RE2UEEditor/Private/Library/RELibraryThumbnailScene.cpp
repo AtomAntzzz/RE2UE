@@ -128,7 +128,7 @@ bool FRELibraryThumbnailScene::AimAtLargestFace(const FREMeshLOD& LOD)
 		for (int32 I = 0; I < Sub.Indices.Num(); I += 3)
 		{
 			const FVector A = Position(Sub.Indices[I]);
-			const FVector Face = FVector::CrossProduct(Position(Sub.Indices[I + 1]) - A, Position(Sub.Indices[I + 2]) - A);
+			const FVector Face = FVector::CrossProduct(Position(Sub.Indices[I + 2]) - A, Position(Sub.Indices[I + 1]) - A);
 			if (Face.SizeSquared() > Normal.SizeSquared()) Normal = Face;
 		}
 	}

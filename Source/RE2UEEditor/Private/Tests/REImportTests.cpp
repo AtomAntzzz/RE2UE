@@ -44,7 +44,7 @@ bool FREGeometryBuildTest::RunTest(const FString&)
 		FBox3f Expected(ForceInit);
 		for (const auto& V : Mesh.LODs[0].Vertices)
 		{
-			Expected += FVector3f(-V.Position.X * 100.f, V.Position.Z * 100.f, V.Position.Y * 100.f);
+			Expected += FVector3f(V.Position.X * 100.f, V.Position.Z * 100.f, V.Position.Y * 100.f);
 		}
 		if (I == 0)
 		{
@@ -56,6 +56,8 @@ bool FREGeometryBuildTest::RunTest(const FString&)
 			}
 			TestTrue(
 			    TEXT("Static render triangles"), Asset->GetRenderData()->LODResources[0].GetNumTriangles() == 9199);
+			TestTrue(TEXT("Static bounds center uses source lateral position"),
+			    FVector3f(Asset->GetBounds().Origin).Equals(Expected.GetCenter(), .01f));
 			TestTrue(TEXT("Bounds calibrated in centimetres"),
 			    FVector3f(Asset->GetBounds().BoxExtent).Equals(Expected.GetExtent(), .01f));
 			TestEqual(TEXT("Four material slots"), Asset->GetStaticMaterials().Num(), 4);
@@ -79,6 +81,8 @@ bool FREGeometryBuildTest::RunTest(const FString&)
 				return false;
 			}
 			TestEqual(TEXT("Skeletal render triangles"), Render->LODRenderData[0].GetTotalFaces(), 4352u);
+			TestTrue(TEXT("Skeletal bounds center uses source lateral position"),
+			    FVector3f(Asset->GetImportedBounds().Origin).Equals(Expected.GetCenter(), .01f));
 			TestTrue(TEXT("Skeletal calibrated bounds"),
 			    FVector3f(Asset->GetImportedBounds().BoxExtent).Equals(Expected.GetExtent(), .01f));
 			TestTrue(TEXT("Native skeletal source"),

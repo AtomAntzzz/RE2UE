@@ -20,17 +20,17 @@ bool FRECoordinateAxesTest::RunTest(const FString&)
 	    RE2UE::ConvertDirectionToUE(FVector3f(0, 0, 1)), FVector3f(0, 1, 0));
 	TestEqual(TEXT("Source up remains UE +Z"),
 	    RE2UE::ConvertDirectionToUE(FVector3f(0, 1, 0)), FVector3f(0, 0, 1));
-	TestEqual(TEXT("Source +X becomes UE -X"),
-	    RE2UE::ConvertDirectionToUE(FVector3f(1, 0, 0)), FVector3f(-1, 0, 0));
-	TestEqual(TEXT("Asymmetric position is rotated and converted to centimetres"),
-	    RE2UE::ConvertPositionToUE(FVector3f(1, 2, 3)), FVector3f(-100, 300, 200));
+	TestEqual(TEXT("Source +X remains UE +X"),
+	    RE2UE::ConvertDirectionToUE(FVector3f(1, 0, 0)), FVector3f(1, 0, 0));
+	TestEqual(TEXT("Asymmetric position is converted to centimetres"),
+	    RE2UE::ConvertPositionToUE(FVector3f(1, 2, 3)), FVector3f(100, 300, 200));
 	TestEqual(TEXT("Directions are not scaled"),
-	    RE2UE::ConvertDirectionToUE(FVector3f(2, -3, 4)), FVector3f(-2, 4, -3));
+	    RE2UE::ConvertDirectionToUE(FVector3f(2, -3, 4)), FVector3f(2, 4, -3));
 	const FVector3f X = RE2UE::ConvertDirectionToUE(FVector3f(1, 0, 0));
 	const FVector3f Y = RE2UE::ConvertDirectionToUE(FVector3f(0, 1, 0));
 	const FVector3f Z = RE2UE::ConvertDirectionToUE(FVector3f(0, 0, 1));
-	TestEqual(TEXT("Basis preserves handedness and existing winding"),
-	    FVector3f::DotProduct(FVector3f::CrossProduct(X, Y), Z), 1.f);
+	TestEqual(TEXT("Basis changes handedness"),
+	    FVector3f::DotProduct(FVector3f::CrossProduct(X, Y), Z), -1.f);
 	return true;
 }
 
@@ -44,18 +44,23 @@ bool FRECoordinateBoneTransformTest::RunTest(const FString&)
 	    FPlane4f(4, 0, 0, 0), FPlane4f(1, 2, 3, 1));
 	const FTransform Bone = RE2UE::ConvertBoneTransformToUE(Source);
 	TestTrue(TEXT("Bone translation uses the vertex basis and centimetres"),
-	    Bone.GetTranslation().Equals(FVector(-100, 300, 200), 1.e-4));
-	TestTrue(TEXT("UE X rotates to +Y with source X scale"),
-	    Bone.TransformVector(FVector(1, 0, 0)).Equals(FVector(0, 2, 0), 1.e-4));
-	TestTrue(TEXT("UE Y rotates to -X with source Z scale"),
-	    Bone.TransformVector(FVector(0, 1, 0)).Equals(FVector(-4, 0, 0), 1.e-4));
+	    Bone.GetTranslation().Equals(FVector(100, 300, 200), 1.e-4));
+	TestTrue(TEXT("UE X rotates to -Y with source X scale"),
+	    Bone.TransformVector(FVector(1, 0, 0)).Equals(FVector(0, -2, 0), 1.e-4));
+	TestTrue(TEXT("UE Y rotates to +X with source Z scale"),
+	    Bone.TransformVector(FVector(0, 1, 0)).Equals(FVector(4, 0, 0), 1.e-4));
 	TestTrue(TEXT("UE Z keeps source Y scale"),
 	    Bone.TransformVector(FVector(0, 0, 1)).Equals(FVector(0, 0, 3), 1.e-4));
+	const FQuat4f Rotation(FVector3f(1, 2, 3).GetSafeNormal(), 0.8f);
+	const FVector3f Probe(3, -2, 5);
+	TestTrue(TEXT("Converted quaternion rotates vectors like the source transform"),
+	    RE2UE::ConvertRotationToUE(Rotation).RotateVector(RE2UE::ConvertDirectionToUE(Probe))
+	        .Equals(RE2UE::ConvertDirectionToUE(Rotation.RotateVector(Probe)), 1.e-4f));
 	// Source point (2,3,4) becomes (17,11,-1) after the source bone transform.
 	TestTrue(TEXT("Bone rotates, scales and translates a vertex in the corrected basis"),
-	    Bone.TransformPosition(FVector(-200, 400, 300)).Equals(FVector(-1700, -100, 1100), 1.e-3));
+	    Bone.TransformPosition(FVector(200, 400, 300)).Equals(FVector(1700, -100, 1100), 1.e-3));
 	TestTrue(TEXT("Inverse bind recovers the original converted vertex"),
-	    Bone.InverseTransformPosition(FVector(-1700, -100, 1100)).Equals(FVector(-200, 400, 300), 1.e-3));
+	    Bone.InverseTransformPosition(FVector(1700, -100, 1100)).Equals(FVector(200, 400, 300), 1.e-3));
 	return true;
 }
 
@@ -70,8 +75,8 @@ bool FRECoordinateMeshSkinningTest::RunTest(const FString&)
 	Source.Materials.Add(TEXT("Orientation"));
 	Source.LODs[0].Vertices.SetNum(3);
 	const FVector3f SourcePositions[] = {FVector3f(1, 2, 5), FVector3f(2, 2, 5), FVector3f(1, 3, 5)};
-	const FVector3f ExpectedPositions[] = {FVector3f(-100, 500, 200), FVector3f(-200, 500, 200), FVector3f(-100, 500, 300)};
-	const FVector3f ExpectedPosed[] = {FVector3f(-100, 500, 200), FVector3f(-100, 400, 200), FVector3f(-100, 500, 300)};
+	const FVector3f ExpectedPositions[] = {FVector3f(100, 500, 200), FVector3f(200, 500, 200), FVector3f(100, 500, 300)};
+	const FVector3f ExpectedPosed[] = {FVector3f(100, 500, 200), FVector3f(100, 400, 200), FVector3f(100, 500, 300)};
 	for (int32 I = 0; I < 3; ++I)
 	{
 		auto& Vertex = Source.LODs[0].Vertices[I];
@@ -82,7 +87,7 @@ bool FRECoordinateMeshSkinningTest::RunTest(const FString&)
 		{
 			UV = FVector2f::ZeroVector;
 		}
-		Vertex.UV[0] = FVector2f(I == 1 ? 1.f : 0.f, I == 2 ? 1.f : 0.f);
+		Vertex.UV[0] = FVector2f(I == 1 ? 1.f : 0.f, I == 2 ? -1.f : 0.f);
 		Vertex.Bones[0] = 1;
 		Vertex.Weights[0] = 1.f;
 	}
@@ -112,17 +117,19 @@ bool FRECoordinateMeshSkinningTest::RunTest(const FString&)
 	for (FVertexInstanceID Id : Description.VertexInstances().GetElementIDs())
 	{
 		TestEqual(TEXT("Static normal faces +Y"), Normals[Id], FVector3f(0, 1, 0));
-		TestEqual(TEXT("Static tangent follows the same rotation"), Tangents[Id], FVector3f(-1, 0, 0));
-		TestEqual(TEXT("Existing tangent sign convention is preserved"), Signs[Id], -1.f);
+		TestEqual(TEXT("Static tangent follows source +X"), Tangents[Id], FVector3f(1, 0, 0));
+		TestEqual(TEXT("RE tangent sign matches the reflected UE basis"), Signs[Id], 1.f);
+		TestEqual(TEXT("Increasing UV V points down the fixture"),
+		    FVector3f::CrossProduct(Normals[Id], Tangents[Id]) * Signs[Id], FVector3f(0, 0, -1));
 	}
 	const auto Corners = Description.GetTriangleVertexInstances(FTriangleID(0));
 	const FVector3f A = Positions[Description.GetVertexInstanceVertex(Corners[0])];
 	const FVector3f B = Positions[Description.GetVertexInstanceVertex(Corners[1])];
 	const FVector3f C = Positions[Description.GetVertexInstanceVertex(Corners[2])];
-	TestTrue(TEXT("UE geometric normal from reversed winding still faces +Y"),
+	TestTrue(TEXT("UE geometric normal from source vertex order faces +Y"),
 	    FVector3f::CrossProduct(C - A, B - A).GetSafeNormal().Equals(FVector3f(0, 1, 0)));
 	TestTrue(TEXT("Static bounds follow the corrected position basis"),
-	    StaticMesh->GetBounds().Origin.Equals(FVector(-150, 500, 250), 1.e-3));
+	    StaticMesh->GetBounds().Origin.Equals(FVector(150, 500, 250), 1.e-3));
 
 	FMatrix44f Root = FMatrix44f::Identity;
 	Root.SetOrigin(FVector3f(1, 2, 3));
@@ -139,11 +146,11 @@ bool FRECoordinateMeshSkinningTest::RunTest(const FString&)
 	}
 	const auto& Reference = SkeletalMesh->GetRefSkeleton().GetRefBonePose();
 	TestTrue(TEXT("Root reference translation matches the corrected basis"),
-	    Reference[0].GetTranslation().Equals(FVector(-100, 300, 200), 1.e-4));
+	    Reference[0].GetTranslation().Equals(FVector(100, 300, 200), 1.e-4));
 	TestTrue(TEXT("Child reference translation faces +Y"),
 	    Reference[1].GetTranslation().Equals(FVector(0, 200, 0), 1.e-4));
 	TestTrue(TEXT("Skeletal bounds match static bounds"),
-	    SkeletalMesh->GetImportedBounds().Origin.Equals(FVector(-150, 500, 250), 1.e-3));
+	    SkeletalMesh->GetImportedBounds().Origin.Equals(FVector(150, 500, 250), 1.e-3));
 
 	auto* Component = NewObject<UPoseableMeshComponent>();
 	Component->SetSkinnedAssetAndUpdate(SkeletalMesh);
