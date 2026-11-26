@@ -9,6 +9,31 @@
 #include "Misc/Paths.h"
 #include "Misc/ScopeExit.h"
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREStreamingTextureRowsTest, "RE2UE.Library.StreamingTextureRows",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREStreamingTextureRowsTest::RunTest(const FString&)
+{
+	FREAssetLibrary Library;
+	Library.Versions.Add(TEXT("TEX_VERSION"), TEXT("34"));
+	const FString Rows = FREAssetLibrary::CatalogHeader(false) +
+	    TEXT("\nstreaming/prop.tex\tHD\tPaired\t\t\t\t34")
+	    TEXT("\nprop.tex\tBody\tProps\t\t\t\t")
+	    TEXT("\nstreaming/prop.tex\tOlder\tOld\t\t\t\t30")
+	    TEXT("\nstreaming/prop.tex\tLocalized\tLocalized\t\t\tja\t34")
+	    TEXT("\nstreaming/only.tex\tOnly\tOnly\t\t\t\t34");
+	FString Error;
+	if (!TestTrue(TEXT("Open a legacy catalog with streaming rows"), Library.ParseCatalog(Rows, Error))) return false;
+	TestEqual(TEXT("All source records retained"), Library.Entries.Num(), 5);
+	Library.SetBrowseTypes({TEXT("tex")});
+	TestEqual(TEXT("Only the matching companion is hidden"), Library.Query({}).Num(), 4);
+	TestFalse(TEXT("Companion folder hidden"), Library.Directories.Contains(TEXT("Paired")));
+	TestTrue(TEXT("Base remains visible"), Library.Directories.Contains(TEXT("Props")));
+	TestTrue(TEXT("Different version remains visible"), Library.Directories.Contains(TEXT("Old")));
+	TestTrue(TEXT("Different language remains visible"), Library.Directories.Contains(TEXT("Localized")));
+	TestTrue(TEXT("Unpaired texture remains visible"), Library.Directories.Contains(TEXT("Only")));
+	return !HasAnyErrors();
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRELibrarySourceVersionsTest, "RE2UE.Library.SourceVersions",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FRELibrarySourceVersionsTest::RunTest(const FString&)

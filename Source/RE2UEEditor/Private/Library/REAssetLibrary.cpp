@@ -613,6 +613,24 @@ void FREAssetLibrary::SetBrowseTypes(const TArray<FString>& Types, bool bInclude
 	{
 		if (bIncludeAll || Types.Contains(Entry->Type))
 		{
+			// Older catalogs also list the high-resolution file used by the base TEX.
+			if (Entry->Type == TEXT("tex") && Entry->Path.StartsWith(TEXT("streaming/")))
+			{
+				FREAssetEntry Base = *Entry;
+				Base.Path.RemoveFromStart(TEXT("streaming/"));
+				if (const auto* Candidates = EntriesBySource.Find(SourceIdentity(Base)))
+				{
+					const FString DefaultVersion = Versions.FindRef(TEXT("TEX_VERSION"));
+					const FString& Version = Entry->Version.IsEmpty() ? DefaultVersion : Entry->Version;
+					if (Candidates->ContainsByPredicate([&](const auto& Candidate)
+					{
+						return (Candidate->Version.IsEmpty() ? DefaultVersion : Candidate->Version) == Version;
+					}))
+					{
+						continue;
+					}
+				}
+			}
 			BrowseEntries.Add(Entry);
 			FString Parent = Entry->Category;
 			while (!Parent.IsEmpty() && !Directories.Contains(Parent))
