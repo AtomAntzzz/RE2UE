@@ -62,7 +62,7 @@ struct FREJob
 	FRESourceBinding Binding;
 	TSharedPtr<FREAssetLibrary> Library;
 	FRETaskResult Result;
-	bool bImport = false, bStarted = false;
+	bool bImport = false;
 	FThreadSafeBool bCancel = false;
 	TFuture<TArray<FREPreparedAsset>> Preparing;
 	TArray<FREPreparedAsset> Prepared;
@@ -74,13 +74,9 @@ struct FREJob
 	TWeakObjectPtr<UWorld> World;
 	TWeakObjectPtr<ULevel> Level;
 
-	~FREJob()
+	bool IsActive() const
 	{
-		bCancel = true;
-		if (Preparing.IsValid())
-		{
-			Preparing.Wait();
-		}
+		return Result.State == ERETaskState::Preparing || Result.State == ERETaskState::Running;
 	}
 };
 
@@ -126,6 +122,7 @@ void URE2UESubsystem::Deinitialize()
 		});
 	}
 	FTSTicker::GetCoreTicker().RemoveTicker(Service->TickHandle);
+	// Signal every worker before waiting. Jobs stay owned by Service until all workers have stopped.
 	for (auto& Job : Service->Jobs)
 	{
 		Job->bCancel = true;
@@ -147,7 +144,7 @@ bool URE2UESubsystem::ShouldDisableCPUThrottling() const
 	// Keep the existing preparation/publication lifecycle moving without changing that preference.
 	return Service->Jobs.ContainsByPredicate([](const auto& Job)
 	{
-		return Job->Result.State == ERETaskState::Preparing || Job->Result.State == ERETaskState::Running || Job->Preparing.IsValid();
+		return Job->IsActive() || Job->Preparing.IsValid();
 	});
 }
 
@@ -345,15 +342,15 @@ FString URE2UESubsystem::Start(const FREOperationRequest& Request, bool bImport)
 	TSet<FString> Unique;
 	for (const FString& Key : Request.AssetKeys)
 	{
-		if (!Job->Library->ByKey.Contains(Key) || Unique.Contains(Key))
+		const TSharedPtr<FREAssetEntry>* Entry = Job->Library->ByKey.Find(Key);
+		bool bAlreadyRequested = false;
+		Unique.Add(Key, &bAlreadyRequested);
+		if (!Entry || bAlreadyRequested)
 		{
 			return Invalid(NSLOCTEXT("RE2UE", "EntryKeyIsMissingOrDuplicated", "Entry key is missing or duplicated: ").ToString() + Key);
 		}
-		Unique.Add(Key);
-		FREItemResult Item;
-		Item.Key = Key;
-		Job->Result.Items.Add(Item);
-		Job->Result.RequestPaths.Add(Job->Library->ByKey.FindChecked(Key)->Path);
+		Job->Result.Items.AddDefaulted_GetRef().Key = Key;
+		Job->Result.RequestPaths.Add((*Entry)->Path);
 	}
 	if (bImport && Request.bPlace)
 	{
@@ -398,7 +395,7 @@ bool URE2UESubsystem::CancelTask(const FString& Id)
 {
 	for (auto& Job : Service->Jobs)
 	{
-		if (Job->Result.Id == Id && (Job->Result.State == ERETaskState::Preparing || Job->Result.State == ERETaskState::Running))
+		if (Job->Result.Id == Id && Job->IsActive())
 		{
 			if (Job->Result.bCancelRequested)
 			{
@@ -570,12 +567,111 @@ static void AddMappingIssues(FREItemResult& Result, const TArray<FREImportMappin
 	}
 }
 
+// Override is off. When the target identifies a single compatible asset, keep it without reading the source.
+static void CheckExistingMainAsset(const FREAssetEntry& Entry, const RE2UE::FREPrepareReuse& Reuse, FREItemResult& Result)
+{
+	if (Entry.Type == TEXT("tex"))
+	{
+		const FString ColorTarget = RE2UE::TextureTargetPackage(Reuse.Request, Entry.Path, true);
+		const FString LinearTarget = RE2UE::TextureTargetPackage(Reuse.Request, Entry.Path, false);
+		const bool bHasColor = RE2UE::ExistingAsset(ColorTarget) != nullptr;
+		const bool bHasLinear = RE2UE::ExistingAsset(LinearTarget) != nullptr;
+		// If both usages exist, Prepare reads the header to select the matching usage.
+		if (bHasColor == bHasLinear)
+		{
+			return;
+		}
+		const FString& Target = bHasColor ? ColorTarget : LinearTarget;
+		if (!Reuse.Textures.Contains(Target))
+		{
+			return;
+		}
+		Result.MainAsset = Target;
+	}
+	else if (Entry.Type == TEXT("mesh") || Entry.Type == TEXT("stmesh"))
+	{
+		const TPair<FString, UClass*> Candidates[] = {
+		    {RE2UE::TargetPackage(Reuse.Request, Entry.Path, TEXT("SM_")), UStaticMesh::StaticClass()},
+		    {RE2UE::TargetPackage(Reuse.Request, Entry.Path, TEXT("SK_")), USkeletalMesh::StaticClass()}};
+		int32 NumExisting = 0;
+		for (const auto& Candidate : Candidates)
+		{
+			UObject* Existing = RE2UE::ExistingAsset(Candidate.Key);
+			if (!Existing)
+			{
+				continue;
+			}
+			++NumExisting;
+			if (Existing->GetClass() == Candidate.Value)
+			{
+				Result.MainAsset = Candidate.Key;
+			}
+			else
+			{
+				RE2UE::Issue(Result, TEXT("TypeConflict"), TEXT("Preflight"), Candidate.Key,
+				    NSLOCTEXT("RE2UE", "ADifferentAssetTypeAlreadyExistsAtTheTarget", "A different asset type already exists at the target").ToString(),
+				    NSLOCTEXT("RE2UE", "SelectAnotherFolder", "Select another folder").ToString());
+			}
+		}
+		if (NumExisting > 1)
+		{
+			RE2UE::Issue(Result, TEXT("AmbiguousTarget"), TEXT("Preflight"), Entry.Path,
+			    NSLOCTEXT("RE2UE", "BothStaticAndSkeletalMainAssetTargetsExist", "Both static and skeletal main asset targets exist").ToString(),
+			    NSLOCTEXT("RE2UE", "SelectAnotherImportFolderOrEnableOverrideToUpdate", "Select another import folder, or enable Override to update using the source type").ToString());
+			return;
+		}
+		if (Result.MainAsset.IsEmpty())
+		{
+			return;
+		}
+	}
+	else
+	{
+		return;
+	}
+
+	Result.Outcome = EREItemOutcome::Skipped;
+	RE2UE::Issue(Result, TEXT("KeptExisting"), TEXT("Import"), Result.MainAsset,
+	    NSLOCTEXT("RE2UE", "KeptTheExistingMainAssetWithoutReadingSourcesOr", "Kept the existing main asset without reading sources or dependencies").ToString(),
+	    NSLOCTEXT("RE2UE", "EnableOverrideToUpdateExistingAssets", "Enable Override to update existing assets").ToString(), false);
+	Result.Check = ERECheckState::Unchecked;
+}
+
+// Check the whole batch before writing its first asset. Each conflicting item gets its own diagnostic.
+static void CheckBatchTargetCollisions(FREJob& Job)
+{
+	TMap<FString, TPair<FString, int32>> Targets;
+	for (int32 Index = 0; Index < Job.Prepared.Num(); ++Index)
+	{
+		FREPreparedAsset& Prepared = Job.Prepared[Index];
+		if ((Job.bCancel && Index != Job.KeepOnCancel) || Prepared.Result.Outcome != EREItemOutcome::Validated)
+		{
+			continue;
+		}
+		for (const auto& Target : RE2UE::Targets(Prepared, Job.Request))
+		{
+			const auto* Previous = Targets.Find(Target.Package);
+			if (!Previous || Previous->Key == Target.Identity)
+			{
+				Targets.Add(Target.Package, {Target.Identity, Index});
+				continue;
+			}
+			for (FREItemResult* Result : {&Prepared.Result, &Job.Prepared[Previous->Value].Result})
+			{
+				RE2UE::Issue(*Result, TEXT("BatchTargetCollision"), TEXT("Preflight"), Target.Package,
+				    NSLOCTEXT("RE2UE", "DifferentSourcesInThisBatchMapToTheSame", "Different sources in this batch map to the same target").ToString(),
+				    NSLOCTEXT("RE2UE", "UseOriginalPathModeOrSeparateTargetFolders", "Use original-path mode or separate target folders").ToString());
+			}
+		}
+	}
+}
+
 bool URE2UESubsystem::Tick(float)
 {
 	TSharedPtr<FREJob> Job;
 	for (const auto& Candidate : Service->Jobs)
 	{
-		if (Candidate->Result.State == ERETaskState::Preparing || Candidate->Result.State == ERETaskState::Running)
+		if (Candidate->IsActive())
 		{
 			Job = Candidate;
 			break;
@@ -621,20 +717,20 @@ bool URE2UESubsystem::Tick(float)
 		Job->Prepared.Reset();
 		OnResultsChanged.Broadcast();
 	};
-	if (!Job->bStarted)
+	if (Job->Result.State == ERETaskState::Preparing && !Job->Preparing.IsValid())
 	{
 		if (Job->bCancel)
 		{
 			Finish(true);
 			return true;
 		}
-		Job->bStarted = true;
 		Job->Result.Phase = NSLOCTEXT("RE2UE", "PreparingReadingAndParsingSources", "Preparing: reading and parsing sources").ToString();
 		TArray<FREPreparedAsset> Seeds;
 		Seeds.SetNum(Job->Request.AssetKeys.Num());
 		RE2UE::FREPrepareReuse Reuse;
 		Reuse.Request = Job->Request;
-		if (Job->bImport && !Job->Request.bReplaceExisting)
+		const bool bKeepExisting = Job->bImport && !Job->Request.bReplaceExisting;
+		if (bKeepExisting)
 		{
 			TArray<FAssetData> Assets;
 			auto& Registry = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get();
@@ -672,81 +768,13 @@ bool URE2UESubsystem::Tick(float)
 					continue;
 				}
 			}
-			if (Job->bImport && !Job->Request.bReplaceExisting && Entry.Type == TEXT("tex"))
+			if (bKeepExisting)
 			{
-				const FString ColorTarget = RE2UE::TextureTargetPackage(Job->Request, Entry.Path, true);
-				const FString LinearTarget = RE2UE::TextureTargetPackage(Job->Request, Entry.Path, false);
-				UObject* Color = RE2UE::ExistingAsset(ColorTarget);
-				UObject* Linear = RE2UE::ExistingAsset(LinearTarget);
-				// Preserve the existing keep-without-reading-source contract when there
-				// is one texture. With both usages present, Prepare reads the header.
-				UObject* OnlyTexture = Color && !Linear ? Color : (Linear && !Color ? Linear : nullptr);
-				if (OnlyTexture && Reuse.Textures.Contains(Color ? ColorTarget : LinearTarget))
-				{
-					Seed.Result.MainAsset = Color ? ColorTarget : LinearTarget;
-					Seed.Result.Outcome = EREItemOutcome::Skipped;
-					RE2UE::Issue(Seed.Result,
-					    TEXT("KeptExisting"),
-					    TEXT("Import"),
-					    Seed.Result.MainAsset,
-					    NSLOCTEXT("RE2UE", "KeptTheExistingMainAssetWithoutReadingSourcesOr", "Kept the existing main asset without reading sources or dependencies").ToString(),
-					    NSLOCTEXT("RE2UE", "EnableOverrideToUpdateExistingAssets", "Enable Override to update existing assets").ToString(),
-					    false);
-					Seed.Result.Check = ERECheckState::Unchecked;
-					continue;
-				}
-			}
-			if (Job->bImport && !Job->Request.bReplaceExisting && (Entry.Type == TEXT("mesh") || Entry.Type == TEXT("stmesh")))
-			{
-				TArray<TPair<FString, UClass*>> Candidates;
-				Candidates.Emplace(RE2UE::TargetPackage(Job->Request, Entry.Path, TEXT("SM_")), UStaticMesh::StaticClass());
-				Candidates.Emplace(RE2UE::TargetPackage(Job->Request, Entry.Path, TEXT("SK_")), USkeletalMesh::StaticClass());
-				int32 Matches = 0;
-				for (const auto& Candidate : Candidates)
-				{
-					if (UObject* Existing = RE2UE::ExistingAsset(Candidate.Key))
-					{
-						++Matches;
-						if (Existing->GetClass() != Candidate.Value)
-						{
-							RE2UE::Issue(Seed.Result,
-							    TEXT("TypeConflict"),
-							    TEXT("Preflight"),
-							    Candidate.Key,
-							    NSLOCTEXT("RE2UE", "ADifferentAssetTypeAlreadyExistsAtTheTarget", "A different asset type already exists at the target").ToString(),
-							    NSLOCTEXT("RE2UE", "SelectAnotherFolder", "Select another folder").ToString());
-						}
-						else
-						{
-							Seed.Result.MainAsset = Candidate.Key;
-							Seed.Result.Outcome = EREItemOutcome::Skipped;
-						}
-					}
-				}
-				if (Matches > 1)
-				{
-					RE2UE::Issue(Seed.Result,
-					    TEXT("AmbiguousTarget"),
-					    TEXT("Preflight"),
-					    Entry.Path,
-					    NSLOCTEXT("RE2UE", "BothStaticAndSkeletalMainAssetTargetsExist", "Both static and skeletal main asset targets exist").ToString(),
-					    NSLOCTEXT("RE2UE", "SelectAnotherImportFolderOrEnableOverrideToUpdate", "Select another import folder, or enable Override to update using the source type").ToString());
-				}
-				if (Seed.Result.Outcome == EREItemOutcome::Skipped)
-				{
-					RE2UE::Issue(Seed.Result,
-					    TEXT("KeptExisting"),
-					    TEXT("Import"),
-					    Seed.Result.MainAsset,
-					    NSLOCTEXT("RE2UE", "KeptTheExistingMainAssetWithoutReadingSourcesOr", "Kept the existing main asset without reading sources or dependencies").ToString(),
-					    NSLOCTEXT("RE2UE", "EnableOverrideToUpdateExistingAssets", "Enable Override to update existing assets").ToString(),
-					    false);
-					Seed.Result.Check = ERECheckState::Unchecked;
-				}
+				CheckExistingMainAsset(Entry, Reuse, Seed.Result);
 			}
 		}
 		Job->Preparing = Async(EAsyncExecution::ThreadPool,
-		    [Job, Seeds = MoveTemp(Seeds), Reuse = MoveTemp(Reuse)]() mutable
+		    [Job, bKeepExisting, Seeds = MoveTemp(Seeds), Reuse = MoveTemp(Reuse)]() mutable
 		{
 			FREMaterialResolver MaterialResolver(Job->Binding.Root / TEXT("natives") / Job->Binding.Platform, *Job->Library);
 			for (int32 I = 0; I < Seeds.Num(); ++I)
@@ -762,7 +790,7 @@ bool URE2UESubsystem::Tick(float)
 					    *Job->Library->ByKey.FindChecked(Job->Request.AssetKeys[I]),
 					    Job->Binding,
 					    Job->bImport,
-					    Job->bImport && !Job->Request.bReplaceExisting ? &Reuse : nullptr,
+					    bKeepExisting ? &Reuse : nullptr,
 					    &MaterialResolver);
 					if (!Job->bImport)
 					{
@@ -863,40 +891,9 @@ bool URE2UESubsystem::Tick(float)
 				GConfig->SetArray(*Section, TEXT("Files"), Files, RE2UE::ValidationConfig(Job->Binding.Id));
 			}
 		}
-		// Preflight all target identities before writing the first object in a batch.
 		if (Job->bImport)
 		{
-			TMap<FString, TPair<FString, int32>> Targets;
-			for (int32 I = 0; I < Job->Prepared.Num(); ++I)
-			{
-				auto& P = Job->Prepared[I];
-				if ((Job->bCancel && I != Job->KeepOnCancel) || P.Result.Outcome != EREItemOutcome::Validated)
-				{
-					continue;
-				}
-				for (const auto& Target : RE2UE::Targets(P, Job->Request))
-				{
-					if (const auto* Old = Targets.Find(Target.Package); Old && Old->Key != Target.Identity)
-					{
-						RE2UE::Issue(P.Result,
-						    TEXT("BatchTargetCollision"),
-						    TEXT("Preflight"),
-						    Target.Package,
-						    NSLOCTEXT("RE2UE", "DifferentSourcesInThisBatchMapToTheSame", "Different sources in this batch map to the same target").ToString(),
-						    NSLOCTEXT("RE2UE", "UseOriginalPathModeOrSeparateTargetFolders", "Use original-path mode or separate target folders").ToString());
-						RE2UE::Issue(Job->Prepared[Old->Value].Result,
-						    TEXT("BatchTargetCollision"),
-						    TEXT("Preflight"),
-						    Target.Package,
-						    NSLOCTEXT("RE2UE", "DifferentSourcesInThisBatchMapToTheSame", "Different sources in this batch map to the same target").ToString(),
-						    NSLOCTEXT("RE2UE", "UseOriginalPathModeOrSeparateTargetFolders", "Use original-path mode or separate target folders").ToString());
-					}
-					else
-					{
-						Targets.Add(Target.Package, {Target.Identity, I});
-					}
-				}
-			}
+			CheckBatchTargetCollisions(*Job);
 		}
 		return true;
 	}
@@ -1089,12 +1086,58 @@ bool URE2UESubsystem::Tick(float)
 	Job->Result.Current = Job->Next;
 	// Validate cached the entire prepared batch above; Finish publishes that change once.
 	// Import still updates badges as each newly created asset becomes available.
-	if (Job->bImport) OnResultsChanged.Broadcast();
+	if (Job->bImport)
+	{
+		OnResultsChanged.Broadcast();
+	}
 	Job->Result.Progress = float(Job->Next) / Job->Prepared.Num();
 	return true;
 }
 
 #if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREKeepExistingTargetTest, "RE2UE.Tasks.KeepExistingTarget", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREKeepExistingTargetTest::RunTest(const FString&)
+{
+	RE2UE::FREPrepareReuse Reuse;
+	Reuse.Request.Mode = EREImportMode::Flat;
+	Reuse.Request.FlatTarget = TEXT("/Temp/RE2UE/") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	FREAssetEntry Entry;
+	Entry.Path = TEXT("props/test.mesh");
+	Entry.Type = TEXT("mesh");
+	auto Probe = [&]()
+	{
+		FREItemResult Result;
+		CheckExistingMainAsset(Entry, Reuse, Result);
+		return Result;
+	};
+	TestEqual(TEXT("A missing target continues to source preparation"), Probe().Outcome, EREItemOutcome::Pending);
+	const FString StaticTarget = RE2UE::TargetPackage(Reuse.Request, Entry.Path, TEXT("SM_"));
+	NewObject<UStaticMesh>(CreatePackage(*StaticTarget), *FPackageName::GetShortName(StaticTarget));
+	const FREItemResult Kept = Probe();
+	TestEqual(TEXT("One matching mesh is kept"), Kept.Outcome, EREItemOutcome::Skipped);
+	TestEqual(TEXT("The existing main package is recorded"), Kept.MainAsset, StaticTarget);
+	TestEqual(TEXT("Keeping does not validate the source"), Kept.Check, ERECheckState::Unchecked);
+
+	const FString SkeletalTarget = RE2UE::TargetPackage(Reuse.Request, Entry.Path, TEXT("SK_"));
+	NewObject<UTexture2D>(CreatePackage(*SkeletalTarget), *FPackageName::GetShortName(SkeletalTarget));
+	const FREItemResult Conflict = Probe();
+	TestEqual(TEXT("A conflicting target blocks import"), Conflict.Outcome, EREItemOutcome::Failed);
+	TestTrue(TEXT("Wrong class reported"), Conflict.Issues.ContainsByPredicate([](const FREIssue& Issue) { return Issue.Code == TEXT("TypeConflict"); }));
+	TestTrue(TEXT("Both mesh targets reported"), Conflict.Issues.ContainsByPredicate([](const FREIssue& Issue) { return Issue.Code == TEXT("AmbiguousTarget"); }));
+
+	Entry.Path = TEXT("props/test.tex");
+	Entry.Type = TEXT("tex");
+	const FString ColorTarget = RE2UE::TextureTargetPackage(Reuse.Request, Entry.Path, true);
+	const FString LinearTarget = RE2UE::TextureTargetPackage(Reuse.Request, Entry.Path, false);
+	NewObject<UTexture2D>(CreatePackage(*ColorTarget), *FPackageName::GetShortName(ColorTarget));
+	Reuse.Textures.Add(ColorTarget, ERETextureShape::Texture2D);
+	TestEqual(TEXT("One matching texture is kept"), Probe().Outcome, EREItemOutcome::Skipped);
+	NewObject<UTexture2D>(CreatePackage(*LinearTarget), *FPackageName::GetShortName(LinearTarget));
+	Reuse.Textures.Add(LinearTarget, ERETextureShape::Texture2D);
+	TestEqual(TEXT("Two texture usages require reading the source"), Probe().Outcome, EREItemOutcome::Pending);
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREValidationNotificationsTest, "RE2UE.Tasks.ValidationNotifications", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREValidationNotificationsTest::RunTest(const FString&)
 {
@@ -1106,7 +1149,6 @@ bool FREValidationNotificationsTest::RunTest(const FString&)
 		TStrongObjectPtr<URE2UESubsystem> Subsystem(NewObject<URE2UESubsystem>());
 		Subsystem->Service = MakeUnique<FRE2UEService>();
 		const auto Job = MakeShared<FREJob>();
-		Job->bStarted = true;
 		Job->bImport = bImport;
 		Job->Result.Id = TEXT("ValidationNotifications_") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
 		Job->Result.State = ERETaskState::Running;

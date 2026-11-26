@@ -1,6 +1,6 @@
 #include "Formats/REChainReader.h"
 #include "Formats/REBinaryReader.h"
-#include "Containers/StringConv.h"
+#include "Formats/REStringHash.h"
 #include "Dom/JsonObject.h"
 #include "Misc/Base64.h"
 #include "Serialization/JsonSerializer.h"
@@ -73,30 +73,7 @@ bool Nodes(FREBinaryReader& R, uint64 At, int32 Count, bool bChain2, TArray<FREC
 
 uint32 RE2UE::HashChainBoneName(const FString& Name)
 {
-	FTCHARToUTF16 Text(*Name);
-	const uint8* Data = reinterpret_cast<const uint8*>(Text.Get());
-	const int32 Length = Text.Length() * 2;
-	uint32 Hash = 0xffffffff;
-	auto Mix = [](uint32 Word)
-	{
-		Word *= 0xcc9e2d51;
-		Word = (Word << 15) | (Word >> 17);
-		return Word * 0x1b873593;
-	};
-	int32 I = 0;
-	for (; I + 4 <= Length; I += 4)
-	{
-		Hash ^= Mix(uint32(Data[I]) | uint32(Data[I + 1]) << 8 | uint32(Data[I + 2]) << 16 | uint32(Data[I + 3]) << 24);
-		Hash = (Hash << 13) | (Hash >> 19);
-		Hash = Hash * 5 + 0xe6546b64;
-	}
-	if (I < Length) Hash ^= Mix(uint32(Data[I]) | uint32(Data[I + 1]) << 8);
-	Hash ^= uint32(Length);
-	Hash ^= Hash >> 16;
-	Hash *= 0x85ebca6b;
-	Hash ^= Hash >> 13;
-	Hash *= 0xc2b2ae35;
-	return Hash ^ (Hash >> 16);
+	return HashUTF16(Name);
 }
 
 bool RE2UE::ReadChain(TConstArrayView<uint8> Bytes, const FString& Source, FREChainFile& Out, FString& Error)

@@ -1,6 +1,6 @@
 #include "Formats/REPakReader.h"
 #include "Formats/REBinaryReader.h"
-#include "Containers/StringConv.h"
+#include "Formats/REStringHash.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformFileManager.h"
 #include "Misc/Paths.h"
@@ -17,38 +17,6 @@ THIRD_PARTY_INCLUDES_END
 
 namespace
 {
-	uint32 HashUTF16(const FString& Text)
-	{
-		FTCHARToUTF16 UTF16(*Text);
-		const uint8* Bytes = reinterpret_cast<const uint8*>(UTF16.Get());
-		const int32 Length = UTF16.Length() * 2;
-		uint32 Hash = 0xffffffff;
-		auto Mix = [](uint32 Value)
-		{
-			Value *= 0xcc9e2d51;
-			Value = (Value << 15) | (Value >> 17);
-			return Value * 0x1b873593;
-		};
-		int32 Offset = 0;
-		for (; Offset + 4 <= Length; Offset += 4)
-		{
-			const uint32 Word = uint32(Bytes[Offset]) | (uint32(Bytes[Offset + 1]) << 8) | (uint32(Bytes[Offset + 2]) << 16) | (uint32(Bytes[Offset + 3]) << 24);
-			Hash ^= Mix(Word);
-			Hash = (Hash << 13) | (Hash >> 19);
-			Hash = Hash * 5 + 0xe6546b64;
-		}
-		if (Offset < Length)
-		{
-			Hash ^= Mix(uint32(Bytes[Offset]) | (uint32(Bytes[Offset + 1]) << 8));
-		}
-		Hash ^= uint32(Length);
-		Hash ^= Hash >> 16;
-		Hash *= 0x85ebca6b;
-		Hash ^= Hash >> 13;
-		Hash *= 0xc2b2ae35;
-		return Hash ^ (Hash >> 16);
-	}
-
 	bool DecryptDirectory(TArray<uint8>& Directory, const uint8* EncryptedKey, FString& Error)
 	{
 		// RE PAK's public 1024-bit RSA modulus; input/output integers are little endian.
@@ -429,7 +397,7 @@ namespace
 uint64 FREPakArchive::HashPath(const FString& ResourcePath)
 {
 	const FString Path = ResourcePath.Replace(TEXT("\\"), TEXT("/"));
-	return (uint64(HashUTF16(Path.ToLower())) << 32) | HashUTF16(Path.ToUpper());
+	return (uint64(RE2UE::HashUTF16(Path.ToLower())) << 32) | RE2UE::HashUTF16(Path.ToUpper());
 }
 
 bool FREPakArchive::ValidateResourcePath(const FString& ResourcePath, FString& Normalized, FString& Error)

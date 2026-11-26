@@ -160,31 +160,46 @@ bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 			Spans.Add({At, Stop});
 			const uint32 Vertices = R.Read<uint8>(At + 12, TEXT("vertex count")), Triangles = R.Read<uint8>(At + 13, TEXT("triangle count"));
 			const uint8 Material = R.Read<uint8>(At + 14, TEXT("material index"));
-			const uint32 F = R.Read<uint32>(At + 28, TEXT("cluster flags"));
-			const uint32 Mode = (F >> 12) & 3, Low = F & 65535;
+			const uint32 ClusterFlags = R.Read<uint32>(At + 28, TEXT("cluster flags"));
+			const uint32 PositionEncoding = (ClusterFlags >> 12) & 3;
+			const uint32 LowFlags = ClusterFlags & 0xffff;
 			const uint32 AttributeMask = bWilds ? 0xb0 : 0xd0;
-			if (!Vertices || !Triangles || !MaterialOrder.IsValidIndex(Material) || (Mode > 2 || (bWilds && Mode == 2)) || (Low & ~AttributeMask & ~0x3000u) != 0x100)
+			if (!Vertices || !Triangles || !MaterialOrder.IsValidIndex(Material) ||
+			    PositionEncoding > (bWilds ? 1u : 2u) || (LowFlags & ~AttributeMask & ~0x3000u) != 0x100)
+			{
 				return R.Fail(TEXT("cluster header"), At + 12, TEXT("unsupported attributes or invalid counts/material"));
+			}
 			uint64 Cursor = At + 32;
 			auto Take = [&](uint64 Size) -> uint64
 			{
-				const uint64 Offset = Cursor, Stored = (Size + 3) & ~uint64(3);
-				if (Cursor > Stop || Stored > Stop - Cursor) { R.Fail(TEXT("cluster attributes"), Cursor, TEXT("outside cluster")); return 0; }
+				const uint64 Offset = Cursor;
+				const uint64 Stored = Align(Size, uint64(4));
+				if (Cursor > Stop || Stored > Stop - Cursor)
+				{
+					R.Fail(TEXT("cluster attributes"), Cursor, TEXT("outside cluster"));
+					return 0;
+				}
 				for (uint64 P = Size; P < Stored; ++P)
-					if (R.Read<uint8>(Cursor + P, TEXT("attribute padding"))) { R.Fail(TEXT("attribute padding"), Cursor + P, TEXT("nonzero padding")); return 0; }
+				{
+					if (R.Read<uint8>(Cursor + P, TEXT("attribute padding")))
+					{
+						R.Fail(TEXT("attribute padding"), Cursor + P, TEXT("nonzero padding"));
+						return 0;
+					}
+				}
 				Cursor += Stored;
 				return Offset;
 			};
-			const uint32 PositionStride = Mode == 0 ? 6 : Mode == 1 ? 4 : 3;
+			const uint32 PositionStride = PositionEncoding == 0 ? 6 : PositionEncoding == 1 ? 4 : 3;
 			const uint64 Indices = Take(Triangles * 3), Positions = Take(Vertices * PositionStride);
 			Take(Vertices * PositionStride); // Source LOD morph positions; static rest geometry uses Positions.
 			const uint64 UVs = Take(Vertices * 4), Normals = Take(Vertices * 4);
-			Take(F & 0x80 ? 4 : Vertices * 4); // Wind data is retained in the source, not applied to static geometry.
-			const uint64 Colors = Take(F & 0x10 ? 4 : Vertices * 4);
-			Take(F & (bWilds ? 0x20 : 0x40) ? 6 : Vertices * 6);
+			Take(ClusterFlags & 0x80 ? 4 : Vertices * 4); // Wind data is retained in the source, not applied to static geometry.
+			const uint64 Colors = Take(ClusterFlags & 0x10 ? 4 : Vertices * 4);
+			Take(ClusterFlags & (bWilds ? 0x20 : 0x40) ? 6 : Vertices * 6);
 			if (!R.Ok()) return false;
 			if (Cursor != Stop) return R.Fail(TEXT("cluster attributes"), Cursor, TEXT("attribute sizes disagree with cluster extent"));
-			const double Step = FMath::Pow(2.0, int32(F >> 24) - 143), OriginStep = FMath::Pow(2.0, int32((F >> 16) & 255) - 143);
+			const double Step = FMath::Pow(2.0, int32(ClusterFlags >> 24) - 143), OriginStep = FMath::Pow(2.0, int32((ClusterFlags >> 16) & 255) - 143);
 			FVector3f Origin;
 			for (uint32 Axis = 0; Axis < 3; ++Axis)
 				Origin[Axis] = float(R.Read<float>(At + Axis * 4, TEXT("part center")) + (int32(R.Read<uint16>(At + 16 + Axis * 4, TEXT("cluster center"))) - 32768) * OriginStep);
@@ -197,11 +212,11 @@ bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 				FREVertex Vertex{};
 				for (FVector2f& UV : Vertex.UV) UV = FVector2f::ZeroVector;
 				const uint64 P = Positions + V * PositionStride;
-				const uint32 Word = Mode == 1 ? R.Read<uint32>(P, TEXT("packed position")) : 0;
+				const uint32 Word = PositionEncoding == 1 ? R.Read<uint32>(P, TEXT("packed position")) : 0;
 				for (uint32 Axis = 0; Axis < 3; ++Axis)
 				{
-					const int32 Q = Mode == 0 ? R.Read<uint16>(P + Axis * 2, TEXT("position")) - 32768 :
-					    Mode == 1 ? int32((Word >> (Axis * 10)) & 1023) - 512 : R.Read<uint8>(P + Axis, TEXT("position")) - 128;
+					const int32 Q = PositionEncoding == 0 ? R.Read<uint16>(P + Axis * 2, TEXT("position")) - 32768 :
+					    PositionEncoding == 1 ? int32((Word >> (Axis * 10)) & 1023) - 512 : R.Read<uint8>(P + Axis, TEXT("position")) - 128;
 					if (FMath::Abs(Q * Step) > (R.Read<uint16>(At + 18 + Axis * 4, TEXT("quantized half extent")) + 1.00001) * OriginStep)
 						return R.Fail(TEXT("position"), P, TEXT("outside quantized cluster bounds"));
 					Vertex.Position[Axis] = float(Origin[Axis] + Q * Step);
@@ -211,7 +226,7 @@ bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 				const FVector3f Bitangent = Directions[R.Read<uint8>(Normals + V * 4 + 1, TEXT("bitangent index"))];
 				Vertex.TangentSign = FVector3f::DotProduct(FVector3f::CrossProduct(Vertex.Normal, Vertex.Tangent), Bitangent) > 0 ? 1.f : -1.f;
 				Vertex.UV[0] = FVector2f(R.Half(UVs + V * 4, TEXT("UV")), R.Half(UVs + V * 4 + 2, TEXT("UV")));
-				const uint64 Color = Colors + (F & 0x10 ? 0 : V * 4);
+				const uint64 Color = Colors + (ClusterFlags & 0x10 ? 0 : V * 4);
 				Vertex.Color = FColor(R.Read<uint8>(Color, TEXT("color")), R.Read<uint8>(Color + 1, TEXT("color")), R.Read<uint8>(Color + 2, TEXT("color")), R.Read<uint8>(Color + 3, TEXT("color")));
 				if (Vertex.Position.ContainsNaN() || Vertex.UV[0].ContainsNaN()) return R.Fail(TEXT("vertex"), P, TEXT("non-finite position or UV"));
 				LOD.Vertices.Add(Vertex);
