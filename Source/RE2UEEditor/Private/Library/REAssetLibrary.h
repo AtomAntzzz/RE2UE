@@ -77,6 +77,7 @@ public:
 	void SetBrowseTypes(const TArray<FString>& Types, bool bIncludeAll = false);
 	bool ResolveVersion(const FREAssetEntry& Entry, FString& OutVersion, FString& Error) const;
 	const TArray<FString>* FindTextureAlternatives(const FREAssetEntry& PlainTexture, const FString& Version) const;
+	FString NativePlatform() const { return Game == TEXT("DMC5") ? TEXT("x64") : TEXT("stm"); }
 	bool SourcePath(
 	    const FREAssetEntry& Entry, const FString& Root, const FString& Platform, FString& Out, FString& Error) const;
 	FString ThumbnailMember(const FREAssetEntry& Entry) const;

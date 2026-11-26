@@ -937,7 +937,7 @@ void SRELibraryCreator::StartNextThumbnail()
 		Mdf.Path = FPaths::ChangeExtension(Entry.Path, Mdf.Type);
 		Mdf.Version.Reset();
 		FString MdfVersion;
-		const bool bLoadMaterials = Binding.Platform == TEXT("stm") && RE2UE::HasImportProfile(Binding.Game) && Preview.Library.ResolveVersion(Mdf, MdfVersion, Error);
+		const bool bLoadMaterials = Binding.Platform == Preview.Library.NativePlatform() && RE2UE::HasImportProfile(Binding.Game) && Preview.Library.ResolveVersion(Mdf, MdfVersion, Error);
 		if (bLoadMaterials && !ThumbnailMaterialResolver)
 		{
 			ThumbnailMaterialResolver = MakeShared<FREMaterialResolver>(Root / TEXT("natives") / Binding.Platform, Preview.Library);

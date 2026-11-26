@@ -2797,12 +2797,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Library, game or platform binding mismatch; an stm binding is required."
+						"Text": "Library, game or platform binding mismatch. Expected platform: {0}."
 					},
 					"Translation": {
-						"Text": "Library, game or platform binding mismatch; an stm binding is required."
+						"Text": "Library, game or platform binding mismatch. Expected platform: {0}."
 					},
-					"Key": "LibraryGamePlatformMismatch"
+					"Key": "LibraryNativePlatformMismatch"
 				},
 				{
 					"Source": {
@@ -6142,6 +6142,15 @@
 						"Text": "{0} recorded; use “View validation / dependency results” for the full list"
 					},
 					"Key": "DependencyCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+					},
+					"Translation": {
+						"Text": "{0} vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+					},
+					"Key": "ImplicitRootSkinning"
 				},
 				{
 					"Source": {

@@ -69,9 +69,10 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 		return false;
 	}
 	const uint32 Version = R.Read<uint32>(4, TEXT("version"));
+	const bool bLegacy11 = Version == 11;
 	const bool bChunkVersion = Version == 241106027 || Version == 251111100;
 	if (R.Read<uint32>(0, TEXT("magic")) != 0x00584554 ||
-	    (Version != DD2TexVersion && Version != CurrentDD2TexVersion && Version != 143221013 && !bChunkVersion))
+	    (Version != DD2TexVersion && Version != CurrentDD2TexVersion && Version != 143221013 && !bChunkVersion && !bLegacy11))
 	{
 		return R.Fail(TEXT("header"), 0, TEXT("unsupported TEX profile"));
 	}
@@ -79,10 +80,11 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	Texture.Width = R.Read<uint16>(8, TEXT("width"));
 	Texture.Height = R.Read<uint16>(10, TEXT("height"));
 	Texture.Depth = R.Read<uint16>(12, TEXT("depth"));
-	Texture.Images = R.Read<uint8>(14, TEXT("images"));
-	const uint8 TableBytes = R.Read<uint8>(15, TEXT("mip table size"));
+	Texture.Images = R.Read<uint8>(bLegacy11 ? 15 : 14, TEXT("images"));
+	const uint32 TableStart = bLegacy11 ? 32 : 40;
+	const uint32 TableBytes = bLegacy11 ? 16u * R.Read<uint8>(14, TEXT("mip count")) : R.Read<uint8>(15, TEXT("mip table size"));
 	const uint32 Marker = R.Read<uint32>(24, TEXT("cube marker"));
-	if (!Texture.Width || !Texture.Height || !Texture.Depth || !Texture.Images || !TableBytes || TableBytes % 16 || (Texture.Depth > 1 && Texture.Images > 1) || (Marker != 0 && Marker != 4))
+	if (!Texture.Width || !Texture.Height || !Texture.Depth || !Texture.Images || !TableBytes || TableBytes > 31 * 16 || TableBytes % 16 || (Texture.Depth > 1 && Texture.Images > 1) || (Marker != 0 && Marker != 4))
 	{
 		return R.Fail(TEXT("dimensions"), 8, TEXT("empty or unsupported texture shape"));
 	}
@@ -148,11 +150,11 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	default:
 		return R.Fail(TEXT("DXGI format"), 16, TEXT("unsupported texture encoding"));
 	}
-	if (!R.Range(40, TableBytes, Texture.Images, TEXT("mip table")))
+	if (!R.Range(TableStart, TableBytes, Texture.Images, TEXT("mip table")))
 	{
 		return false;
 	}
-	const uint64 TableEnd = 40 + uint64(TableBytes) * Texture.Images;
+	const uint64 TableEnd = TableStart + uint64(TableBytes) * Texture.Images;
 	const uint32 MipCount = TableBytes / 16;
 	uint32 SelectedMip = 0;
 	while (PreviewSize > 0 && SelectedMip + 1 < MipCount && (FMath::Max(Texture.Width, Texture.Height) >> (SelectedMip + 1)) >= PreviewSize)
@@ -166,7 +168,7 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	for (uint32 Record = 0; bChunkVersion && Record < RecordCount; ++Record)
 	{
 		const uint32 Mip = Record % MipCount;
-		const uint64 H = 40 + Record * 16;
+		const uint64 H = TableStart + Record * 16;
 		const uint64 Offset = R.Read<uint64>(H, TEXT("logical mip offset"));
 		const uint32 Size = R.Read<uint32>(H + 12, TEXT("logical mip size"));
 		if (Offset != LogicalEnd) return R.Fail(TEXT("logical mip offset"), H, TEXT("noncontiguous mip layout"));
@@ -187,7 +189,7 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	for (uint32 Record = 0; Record < RecordCount; ++Record)
 	{
 		const uint32 Mip = Record % MipCount, Image = Record / MipCount;
-		const uint64 Header = 40 + Record * 16;
+		const uint64 Header = TableStart + Record * 16;
 		const uint64 Offset = R.Read<uint64>(Header, TEXT("mip offset"));
 		const uint32 Pitch = R.Read<uint32>(Header + 8, TEXT("mip row pitch")),
 		             Size = R.Read<uint32>(Header + 12, TEXT("mip size"));

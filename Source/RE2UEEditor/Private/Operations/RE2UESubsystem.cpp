@@ -337,7 +337,7 @@ FString URE2UESubsystem::Start(const FREOperationRequest& Request, bool bImport)
 	{
 		Job->Binding.LibraryId = Request.LibraryId;
 		Job->Binding.Game = Job->Library->Game;
-		Job->Binding.Platform = TEXT("stm");
+		Job->Binding.Platform = Job->Library->NativePlatform();
 	}
 	TSet<FString> Unique;
 	for (const FString& Key : Request.AssetKeys)

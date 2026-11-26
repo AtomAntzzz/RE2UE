@@ -91,7 +91,7 @@ FString RE2UE::MaterialTargetPackage(const FREOperationRequest& Request, const F
 
 bool RE2UE::HasImportProfile(const FString& Game)
 {
-	return Game == TEXT("DD2") || Game == TEXT("ONIMUSHA") || Game == TEXT("MHWILDS") || Game == TEXT("PRAGMATA");
+	return Game == TEXT("DMC5") || Game == TEXT("DD2") || Game == TEXT("ONIMUSHA") || Game == TEXT("MHWILDS") || Game == TEXT("PRAGMATA");
 }
 
 FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
@@ -132,14 +132,15 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Block(TEXT("Unconfigured"), Entry.Path, NSLOCTEXT("RE2UE", "BindAnExistingExtractedFolder", "Bind an existing extracted folder").ToString());
 		return Out;
 	}
-	if (Binding.LibraryId != Library.Id || Binding.Game != Library.Game || Binding.Platform != TEXT("stm"))
+	if (Binding.LibraryId != Library.Id || Binding.Game != Library.Game || Binding.Platform != Library.NativePlatform())
 	{
 		Block(TEXT("BindingMismatch"),
 		    Binding.Root,
-		    NSLOCTEXT("RE2UE", "LibraryGamePlatformMismatch", "Library, game or platform binding mismatch; an stm binding is required.").ToString());
+		    FText::Format(NSLOCTEXT("RE2UE", "LibraryNativePlatformMismatch", "Library, game or platform binding mismatch. Expected platform: {0}."), FText::FromString(Library.NativePlatform())).ToString());
 		return Out;
 	}
-	if (!HasImportProfile(Library.Game))
+	const bool bDmc5ModelInput = Entry.Type == TEXT("mesh") || Entry.Type == TEXT("mdf2") || Entry.Type == TEXT("tex");
+	if (!HasImportProfile(Library.Game) || (Library.Game == TEXT("DMC5") && !bDmc5ModelInput))
 	{
 		Block(TEXT("UnsupportedProfile"), Entry.Path, NSLOCTEXT("RE2UE", "UnsupportedGameProfile", "This game's asset import profile has not been enabled.").ToString());
 		Out.Result.Check = ERECheckState::Unsupported;
@@ -505,7 +506,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		// External MESH LOD data is read by the geometry reader. Track its presence
 		// as well as its contents so adding or replacing a companion invalidates the cache.
 		FString StreamingMesh = Out.Source;
-		StreamingMesh.ReplaceInline(TEXT("/natives/stm/"), TEXT("/natives/stm/streaming/"));
+		const FString PlatformPrefix = TEXT("/natives/") + Binding.Platform + TEXT("/");
+		StreamingMesh.ReplaceInline(*PlatformPrefix, *(PlatformPrefix + TEXT("streaming/")));
 		FREFileStamp Stamp;
 		Stamp.Path = StreamingMesh;
 		Stamp.Size = IFileManager::Get().FileSize(*StreamingMesh);
@@ -523,6 +525,11 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	{
 		Issue(Out.Result, Code, TEXT("Material"), Path, Message.ToString(), NSLOCTEXT("RE2UE", "ReviewImportedAppearance", "Review the imported appearance in the Material Editor.").ToString(), false);
 	};
+	if (Out.Mesh.ImplicitRootVertices)
+	{
+		Warn(TEXT("ImplicitRootSkinning"), Out.Source,
+		    FText::Format(NSLOCTEXT("RE2UE", "ImplicitRootSkinning", "{0} vertices use the implicit root bone. Their animated deformation has not been verified against the game."), FText::AsNumber(Out.Mesh.ImplicitRootVertices)));
+	}
 	auto Texture = [&](const FString& Logical, bool bColor, const FString& Platform, const FString& Language) -> bool
 	{
 		const FString Identity = Logical.ToLower() + TEXT("|") + Platform + TEXT("|") + Language + (bColor ? TEXT("|color") : TEXT("|linear"));

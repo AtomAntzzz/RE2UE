@@ -21,9 +21,11 @@ bool RE2UE::ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<
 	}
 	// MDF51 has two observed layouts despite sharing its suffix and internal version.
 	// The first texture table follows the complete material record array in both.
+	const bool bMdf10 = FPaths::GetExtension(Source) == TEXT("10");
+	const uint32 TextureStride = bMdf10 ? 24 : 32;
 	const bool bMdf51 = FPaths::GetExtension(Source) == TEXT("51");
 	const uint16 Count = R.Read<uint16>(6, TEXT("material count"));
-	uint32 RecordSize = 100, PointerShift = 0, CountShift = 0;
+	uint32 RecordSize = bMdf10 ? 64 : 100, PointerShift = 0, CountShift = 0;
 	if (bMdf51 && Count)
 	{
 		if (!R.Range(16, 108, 1, TEXT("MDF51 layout"))) return false;
@@ -47,13 +49,13 @@ bool RE2UE::ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<
 		const uint64 H = 16 + I * RecordSize;
 		FREMaterial Material;
 		Material.Name = R.String(R.Read<uint64>(H, TEXT("material name pointer")), true, TEXT("material name"));
-		Material.Master = R.String(R.Read<uint64>(H + 84 + PointerShift, TEXT("master pointer")), true, TEXT("master path"));
-		Material.Flags = R.Read<uint32>(H + 40 + CountShift, TEXT("flags"));
+		Material.Master = R.String(R.Read<uint64>(H + (bMdf10 ? 56 : 84 + PointerShift), TEXT("master pointer")), true, TEXT("master path"));
+		Material.Flags = R.Read<uint32>(H + (bMdf10 ? 28 : 40 + CountShift), TEXT("flags"));
 		const uint32 Properties = R.Read<uint32>(H + 16, TEXT("property count")), Textures = R.Read<uint32>(H + 20 + CountShift, TEXT("texture count"));
-		const uint64 PropTable = R.Read<uint64>(H + 52 + PointerShift, TEXT("property table")), TexTable = R.Read<uint64>(H + 60 + PointerShift, TEXT("texture table")),
-		             PropData = R.Read<uint64>(H + 76 + PointerShift, TEXT("property data"));
+		const uint64 PropTable = R.Read<uint64>(H + (bMdf10 ? 32 : 52 + PointerShift), TEXT("property table")), TexTable = R.Read<uint64>(H + (bMdf10 ? 40 : 60 + PointerShift), TEXT("texture table")),
+		             PropData = R.Read<uint64>(H + (bMdf10 ? 48 : 76 + PointerShift), TEXT("property data"));
 		const uint32 PropSize = R.Read<uint32>(H + 12, TEXT("property data length"));
-		if (!R.Range(PropTable, Properties, 24, TEXT("properties")) || !R.Range(TexTable, Textures, 32, TEXT("textures")) || !R.Range(PropData, PropSize, 1, TEXT("property values")))
+		if (!R.Range(PropTable, Properties, 24, TEXT("properties")) || !R.Range(TexTable, Textures, TextureStride, TEXT("textures")) || !R.Range(PropData, PropSize, 1, TEXT("property values")))
 		{
 			return false;
 		}
@@ -61,8 +63,8 @@ bool RE2UE::ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<
 		{
 			const uint64 P = PropTable + J * 24;
 			FString Name = R.String(R.Read<uint64>(P, TEXT("property name pointer")), true, TEXT("property name"));
-			const uint32 Offset = R.Read<uint32>(P + 16, TEXT("property offset"));
-			const uint16 Floats = R.Read<uint16>(P + 20, TEXT("property length"));
+			const uint32 Offset = R.Read<uint32>(P + (bMdf10 ? 20 : 16), TEXT("property offset"));
+			const uint32 Floats = bMdf10 ? R.Read<uint32>(P + 16, TEXT("property length")) : R.Read<uint16>(P + 20, TEXT("property length"));
 			if (Offset > PropSize || Floats > (PropSize - Offset) / 4)
 			{
 				return R.Fail(TEXT("property values"), P, TEXT("outside material value block"));
@@ -81,7 +83,7 @@ bool RE2UE::ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<
 		}
 		for (uint32 J = 0; J < Textures && R.Ok(); ++J)
 		{
-			const uint64 P = TexTable + J * 32;
+			const uint64 P = TexTable + J * TextureStride;
 			FString Slot = R.String(R.Read<uint64>(P, TEXT("texture slot pointer")), true, TEXT("texture slot"));
 			FString Path = R.String(R.Read<uint64>(P + 16, TEXT("texture path pointer")), true, TEXT("texture path"));
 			Path.ReplaceInline(TEXT("\\"), TEXT("/"));

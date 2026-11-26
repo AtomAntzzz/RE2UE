@@ -1595,7 +1595,7 @@ void SREAssetBrowser::BindSource()
 	auto Binding = MakeShared<FRESourceBinding>(Operations()->GetBinding(BindingId));
 	Binding->LibraryId = Library->Id;
 	Binding->Game = Library->Game;
-	if (Binding->Platform.IsEmpty())Binding->Platform = TEXT("stm");
+	Binding->Platform = Library->NativePlatform();
 	if (Binding->ImportRoot.IsEmpty())Binding->ImportRoot = TEXT("/Game/") + Library->Game;
 
 	auto Window = SNew(SWindow)
@@ -1618,24 +1618,8 @@ void SREAssetBrowser::BindSource()
 			Value
 		]];
 	};
-	auto PlatformChoice = [Binding]() -> TSharedRef<SWidget>
-	{
-		return SNew(SComboButton).ButtonContent()
-			[
-				SNew(STextBlock).Text_Lambda([Binding] { return Binding->Platform == TEXT("stm") ? NSLOCTEXT("RE2UE", "SteamStm", "Steam (stm)") : FText::FromString(Binding->Platform); })
-			]
-			.OnGetMenuContent_Lambda([Binding]
-			{
-				FMenuBuilder Menu(true, nullptr);
-				Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "SteamStm", "Steam (stm)"), FText(), FSlateIcon(), FUIAction(
-					FExecuteAction::CreateLambda([Binding] { Binding->Platform = TEXT("stm"); }),
-					FCanExecuteAction(),
-					FIsActionChecked::CreateLambda([Binding] { return Binding->Platform == TEXT("stm"); })), NAME_None, EUserInterfaceActionType::RadioButton);
-				return Menu.MakeWidget();
-			});
-	};
 	Field(NSLOCTEXT("RE2UE", "Game", "Game"), SNew(STextBlock).Text(FText::FromString(Binding->Game + TEXT(" (") + Binding->LibraryId + TEXT(")"))));
-	Field(NSLOCTEXT("RE2UE", "Platform", "Platform"), PlatformChoice());
+	Field(NSLOCTEXT("RE2UE", "Platform", "Platform"), SNew(STextBlock).Text(Binding->Platform == TEXT("stm") ? NSLOCTEXT("RE2UE", "SteamStm", "Steam (stm)") : FText::FromString(Binding->Platform)));
 	Field(NSLOCTEXT("RE2UE", "GameExecutable", "Game EXE (optional for extracted files)"), SNew(SHorizontalBox)
 	+ SHorizontalBox::Slot().FillWidth(1)
 	[

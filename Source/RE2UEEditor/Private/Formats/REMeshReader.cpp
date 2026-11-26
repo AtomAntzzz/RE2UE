@@ -11,21 +11,22 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	// Vertex header: declarations=0, buffer=8, buffer bytes=24, indices=28, declaration count=32.
 	// LOD header: count=0, materials=1, index width=6, LOD0 pointer=64.
 	FREBinaryReader R(Bytes, Source, Error);
-	if (!R.Range(0, 144, 1, TEXT("MESH header")))
+	if (!R.Range(0, 12, 1, TEXT("MESH header")))
 	{
 		return false;
 	}
 	const uint32 Version = R.Read<uint32>(4, TEXT("version"));
+	const bool bDmc5 = Version == 386270720;
 	const bool bLegacyRE4 = Version == 220822879;
 	const bool bPackedBones = Version == 240704828 || Version == 250203152 || Version == 250707828;
 	const bool bCurrent = Version == 251205828 || bPackedBones;
 	const bool bPragmata = Version == 250707828;
 	const uint32 MainBufferStride = Version == 240704828 ? 64 : bPragmata ? 96 : 80;
-	if (R.Read<uint32>(0, TEXT("magic")) != 0x4853454d || (Version != 230517984 && !bLegacyRE4 && !bCurrent))
+	if (R.Read<uint32>(0, TEXT("magic")) != 0x4853454d || (Version != 230517984 && !bDmc5 && !bLegacyRE4 && !bCurrent))
 	{
 		return R.Fail(TEXT("MESH header"), 0, TEXT("unsupported MESH version"));
 	}
-	if (!R.Range(0, bCurrent ? 176 : bLegacyRE4 ? 168 : 144, 1, TEXT("MESH header")))
+	if (!R.Range(0, bCurrent ? 176 : bLegacyRE4 ? 168 : bDmc5 ? 128 : 144, 1, TEXT("MESH header")))
 	{
 		return false;
 	}
@@ -37,16 +38,23 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	const bool bThumbnail = Mode == EREMeshReadMode::StaticThumbnail;
 	int32 ReplacedUVs = 0, UnweightedVertices = 0;
 	// Current DD2, Wilds, Onimusha and PRAGMATA share the 176-byte top-level header.
-	const uint32 NameCount = bCurrent ? R.Read<uint16>(20, TEXT("name count")) : R.Read<uint32>(20, TEXT("name count"));
-	const uint64 Main = R.Read<uint64>(bCurrent ? 48 : 32, TEXT("LOD header"));
-	const uint64 BaseVB = R.Read<uint64>(bCurrent ? 88 : 72, TEXT("vertex header"));
-	const uint64 BoneHeader = R.Read<uint64>(bCurrent ? 120 : 104, TEXT("bone header"));
-	const uint64 MaterialIndices = R.Read<uint64>(bCurrent ? 128 : 112, TEXT("material names"));
-	const uint64 BoneIndices = R.Read<uint64>(bCurrent ? 136 : 120, TEXT("bone names"));
-	const uint64 Names = R.Read<uint64>(bCurrent ? 152 : bLegacyRE4 ? 144 : 136, TEXT("name table"));
-	const uint64 Occlusion = bCurrent ? R.Read<uint64>(64, TEXT("occlusion LOD")) : 0;
-	const bool bOcclusionOnly = bPragmata && !Main && Occlusion && !NameCount && !MaterialIndices && !BoneHeader;
-	if (!Main && !bOcclusionOnly) return R.Fail(TEXT("LOD header"), bCurrent ? 48 : 32, TEXT("missing main geometry"));
+	const uint32 NameCount = bDmc5 ? R.Read<uint16>(18, TEXT("name count")) : bCurrent ? R.Read<uint16>(20, TEXT("name count")) : R.Read<uint32>(20, TEXT("name count"));
+	struct FHeaderOffsets
+	{
+		uint8 Main, Vertex, Skeleton, MaterialNames, BoneNames, Names;
+	};
+	const FHeaderOffsets Header = bDmc5 ? FHeaderOffsets{24, 80, 48, 96, 104, 120} :
+	    bCurrent ? FHeaderOffsets{48, 88, 120, 128, 136, 152} :
+	    FHeaderOffsets{32, 72, 104, 112, 120, uint8(bLegacyRE4 ? 144 : 136)};
+	const uint64 Main = R.Read<uint64>(Header.Main, TEXT("LOD header"));
+	const uint64 BaseVB = R.Read<uint64>(Header.Vertex, TEXT("vertex header"));
+	const uint64 BoneHeader = R.Read<uint64>(Header.Skeleton, TEXT("bone header"));
+	const uint64 MaterialIndices = R.Read<uint64>(Header.MaterialNames, TEXT("material names"));
+	const uint64 BoneIndices = R.Read<uint64>(Header.BoneNames, TEXT("bone names"));
+	const uint64 Names = R.Read<uint64>(Header.Names, TEXT("name table"));
+	const uint64 Occlusion = bDmc5 ? R.Read<uint64>(40, TEXT("occlusion LOD")) : bCurrent ? R.Read<uint64>(64, TEXT("occlusion LOD")) : 0;
+	const bool bOcclusionOnly = (bPragmata || bDmc5) && !Main && Occlusion && !NameCount && !MaterialIndices && !BoneHeader;
+	if (!Main && !bOcclusionOnly) return R.Fail(TEXT("LOD header"), Header.Main, TEXT("missing main geometry"));
 	if (!R.Range(bOcclusionOnly ? Occlusion : Main, bOcclusionOnly ? 16 : 72, 1, TEXT("LOD header")) || !R.Range(BaseVB, 48, 1, TEXT("vertex header")) || !R.Range(Names, NameCount, 8, TEXT("name table")))
 	{
 		return false;
@@ -126,6 +134,17 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			Palette.Add(Index);
 		}
 	}
+	// DMC5's additional bone bound corresponds to the root after the stored palette.
+	const uint64 Bounds = bDmc5 ? R.Read<uint64>(72, TEXT("bone bounds")) : 0;
+	const bool bRootBone = bDmc5 && !Mesh.Bones.IsEmpty() && Mesh.Bones[0].Parent == INDEX_NONE;
+	bool bTrailingRoot = false;
+	if (bRootBone && Bounds)
+	{
+		const uint64 Count = R.Read<uint64>(Bounds, TEXT("bone bound count"));
+		const uint64 Table = R.Read<uint64>(Bounds + 8, TEXT("bone bound table"));
+		if (!R.Range(Table, Count, 32, TEXT("bone bounds"))) return false;
+		bTrailingRoot = Count == uint64(Palette.Num()) + 1;
+	}
 	struct FElement
 	{
 		uint16 Type, Stride;
@@ -135,7 +154,8 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	{
 		TArray<FElement> Elements;
 		uint64 ElementTable, VertexStart;
-		uint32 BufferSize, IndexRelative;
+		uint64 IndexData;
+		uint32 VertexBytes, IndexBytes;
 		uint16 ElementCount;
 		int32 UVChannels;
 		int64 ExtraWeightOffset = -1;
@@ -202,15 +222,19 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			Buffer.ElementCount = 1;
 		}
 		Buffer.VertexStart = bPragmataStream ? StreamStart : R.Read<uint64>(VB + 8, TEXT("vertex buffer"));
-		Buffer.BufferSize = R.Read<uint32>(VB + (bPragmataStream ? 8 : 24), TEXT("buffer length"));
-		Buffer.IndexRelative = R.Read<uint32>(VB + (bPragmataStream ? 12 : 28), TEXT("index offset"));
-		if (!R.Range(Buffer.ElementTable, Buffer.ElementCount, 8, TEXT("vertex elements")) || !Geometry.Range(Buffer.VertexStart, Buffer.BufferSize, 1, TEXT("vertex buffer")))
+		const uint32 FirstSize = R.Read<uint32>(VB + (bPragmataStream ? 8 : 24), TEXT("buffer length"));
+		const uint32 SecondSize = R.Read<uint32>(VB + (bPragmataStream ? 12 : 28), TEXT("index offset"));
+		// DMC5 stores two absolute buffer addresses and two independent lengths.
+		Buffer.VertexBytes = bDmc5 ? FirstSize : SecondSize;
+		Buffer.IndexData = bDmc5 ? R.Read<uint64>(VB + 16, TEXT("index buffer")) : Buffer.VertexStart + SecondSize;
+		if (!bDmc5 && SecondSize > FirstSize) return R.Fail(TEXT("index offset"), VB + 28, TEXT("outside buffer"));
+		Buffer.IndexBytes = bDmc5 ? SecondSize : FirstSize - SecondSize;
+		if (bDmc5 && (Buffer.IndexData < Buffer.VertexStart || Buffer.IndexData - Buffer.VertexStart < Buffer.VertexBytes))
+			return R.Fail(TEXT("index buffer"), VB + 16, TEXT("overlaps vertex buffer"));
+		if (!R.Range(Buffer.ElementTable, Buffer.ElementCount, 8, TEXT("vertex elements")) || !Geometry.Range(Buffer.VertexStart, Buffer.VertexBytes, 1, TEXT("vertex buffer")) ||
+		    !Geometry.Range(Buffer.IndexData, Buffer.IndexBytes, 1, TEXT("index buffer")))
 		{
 			return false;
-		}
-		if (Buffer.IndexRelative > Buffer.BufferSize)
-		{
-			return R.Fail(TEXT("index offset"), VB + 28, TEXT("outside buffer"));
 		}
 		const uint16 ExpectedStrides[] = {12, 8, 4, 4, 16, 4, 4, 16};
 		uint32 Types = 0;
@@ -235,14 +259,15 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 		Buffers.Add(BufferSlot, MoveTemp(Buffer));
 		return true;
 	};
-	if (!bOcclusionOnly && !R.Range(Main + 64, Mesh.SourceLODCount, 8, TEXT("LOD pointers"))) return false;
+	const uint64 LodPointers = bDmc5 && !bOcclusionOnly ? R.Read<uint64>(Main + 64, TEXT("LOD pointer table")) : Main + 64;
+	if (!bOcclusionOnly && !R.Range(LodPointers, Mesh.SourceLODCount, 8, TEXT("LOD pointers"))) return false;
 	const int32 LODCount = bThumbnail ? 1 : Mesh.SourceLODCount;
 	for (int32 LODIndex = 0; LODIndex < LODCount; ++LODIndex)
 	{
 		auto& MeshLOD = Mesh.LODs.AddDefaulted_GetRef();
 		MeshLOD.bRecomputeNormals = bOcclusionOnly;
 		MeshLOD.bRecomputeTangents = bOcclusionOnly;
-		const uint64 LOD = bOcclusionOnly ? Occlusion : R.Read<uint64>(Main + 64 + LODIndex * 8, TEXT("LOD"));
+		const uint64 LOD = bOcclusionOnly ? Occlusion : R.Read<uint64>(LodPointers + LODIndex * 8, TEXT("LOD"));
 		if (!R.Range(LOD, 16, 1, TEXT("LOD"))) return false;
 		const uint8 GroupCount = R.Read<uint8>(LOD, TEXT("group count"));
 		const uint64 Groups = R.Read<uint64>(LOD + 8, TEXT("group table"));
@@ -250,7 +275,7 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 		{
 			return R.Fail(TEXT("group table"), Groups, TEXT("empty or invalid LOD groups"));
 		}
-		const uint32 SubmeshStride = bCurrent ? 32 : bLegacyRE4 ? 24 : 28;
+		const uint32 SubmeshStride = bDmc5 ? 16 : bCurrent ? 32 : bLegacyRE4 ? 24 : 28;
 		const uint32 GeometryFieldOffset = bCurrent ? 8 : 4;
 		for (uint32 G = 0; G < GroupCount; ++G)
 		{
@@ -272,14 +297,13 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 				const uint64 P = Group + 16 + S * SubmeshStride;
 				FRESubMesh Sub;
 				Sub.PartId = R.Read<uint8>(Group, TEXT("part ID"));
-				Sub.Material = bCurrent ? R.Read<uint8>(P, TEXT("submesh material")) : R.Read<uint16>(P, TEXT("submesh material"));
+				Sub.Material = (bCurrent || bDmc5) ? R.Read<uint8>(P, TEXT("submesh material")) : R.Read<uint16>(P, TEXT("submesh material"));
 				const uint8 BufferSlot = bCurrent ? R.Read<uint8>(P + 2, TEXT("geometry buffer slot")) : 0;
 				if (!LoadBuffer(BufferSlot)) return false;
 				const auto& Buffer = Buffers.FindChecked(BufferSlot);
 				FREBinaryReader Geometry(BufferSlot ? TConstArrayView<uint8>(StreamingBytes) : Bytes, Buffer.Source, Error);
 				const auto& Elements = Buffer.Elements;
 				const uint64 VertexStart = Buffer.VertexStart;
-				const uint32 BufferSize = Buffer.BufferSize, IndexRelative = Buffer.IndexRelative;
 				MeshLOD.UVChannels = FMath::Max(MeshLOD.UVChannels, Buffer.UVChannels);
 				const uint32 IndexCount = R.Read<uint32>(P + GeometryFieldOffset, TEXT("index count"));
 				const uint32 IndexStart = R.Read<uint32>(P + GeometryFieldOffset + 4, TEXT("first index"));
@@ -293,7 +317,7 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 				Sub.VertexCount = int32(End - First);
 				for (const auto& E : Elements)
 				{
-					if (uint64(E.Offset) + End * E.Stride > IndexRelative)
+					if (uint64(E.Offset) + End * E.Stride > Buffer.VertexBytes)
 					{
 						return R.Fail(TEXT("vertex attribute"), VertexStart + E.Offset, TEXT("outside vertex region"));
 					}
@@ -386,6 +410,7 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 								}
 							}
 							float Sum = 0;
+							bool bUsedImplicitRoot = false;
 							const int32 InfluenceCount = bExtra ? 12 : bPackedBones ? 6 : 8;
 							for (int32 W = 0; W < InfluenceCount; ++W)
 							{
@@ -395,14 +420,29 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 								const uint16 Bone = bPackedBones ?
 								    (Geometry.Read<uint32>(BoneOffset, TEXT("weight bone")) >> ((W % 3) * 10)) & 1023 :
 								    Geometry.Read<uint8>(A + W, TEXT("weight bone"));
-								if (!Palette.IsValidIndex(Bone))
+								if (Bone == Palette.Num() && (bTrailingRoot || (bRootBone && !Bounds && Palette.IsEmpty())))
+								{
+									Vertex.Bones[W] = 0;
+									bUsedImplicitRoot = true;
+								}
+								else if (!Palette.IsValidIndex(Bone))
 								{
 									return Geometry.Fail(TEXT("weight bone"), A, TEXT("outside bone palette"));
 								}
-								Vertex.Bones[W] = Palette[Bone];
+								else Vertex.Bones[W] = Palette[Bone];
 								Vertex.Weights[W] = Weight / 255.f;
 								Sum += Vertex.Weights[W];
 							}
+							// The zero-weight rigid record repeats the same trailing root index eight times.
+							// Other zero sums remain invalid.
+							if (Sum == 0 && bTrailingRoot && Palette.Num() <= 255 &&
+							    Geometry.Read<uint64>(A, TEXT("rigid root indices")) == uint64(Palette.Num()) * 0x0101010101010101ull)
+							{
+								Vertex.Bones[0] = 0;
+								Vertex.Weights[0] = Sum = 1.f;
+								bUsedImplicitRoot = true;
+							}
+							if (bUsedImplicitRoot) ++Mesh.ImplicitRootVertices;
 							if (Sum <= 0 && !Palette.IsEmpty())
 							{
 								return Geometry.Fail(TEXT("weights"), A + 8, TEXT("unweighted skeletal vertex"));
@@ -422,13 +462,13 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 					MeshLOD.Vertices.Add(Vertex);
 				}
 				uint32 Width = bIndex32 ? 4 : 2;
-				if ((uint64(IndexStart) + IndexCount) * Width > BufferSize - IndexRelative)
+				if ((uint64(IndexStart) + IndexCount) * Width > Buffer.IndexBytes)
 				{
 					return R.Fail(TEXT("indices"), P + GeometryFieldOffset + 4, TEXT("outside index buffer"));
 				}
 				for (uint32 I = 0; I < IndexCount; ++I)
 				{
-					uint64 A = VertexStart + IndexRelative + (uint64(IndexStart) + I) * Width;
+					uint64 A = Buffer.IndexData + (uint64(IndexStart) + I) * Width;
 					uint32 Index = bIndex32 ? Geometry.Read<uint32>(A, TEXT("index")) : Geometry.Read<uint16>(A, TEXT("index"));
 					if (Index >= uint32(Sub.VertexCount))
 					{
@@ -447,7 +487,7 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	}
 	// Some rigid DD2 objects retain attachment bones but have no skin palette.
 	// Their vertex weights are zero; importing these as skeletal would invent skinning.
-	if (Palette.IsEmpty())
+	if (Palette.IsEmpty() && !Mesh.ImplicitRootVertices)
 	{
 		Mesh.Bones.Reset();
 	}

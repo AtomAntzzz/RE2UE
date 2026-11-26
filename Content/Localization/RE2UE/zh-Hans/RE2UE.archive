@@ -2797,12 +2797,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Library, game or platform binding mismatch; an stm binding is required."
+						"Text": "Library, game or platform binding mismatch. Expected platform: {0}."
 					},
 					"Translation": {
-						"Text": "库、游戏或平台绑定不一致；需要 stm 平台绑定。"
+						"Text": "资源库、游戏或平台绑定不匹配。需要的平台为 {0}。"
 					},
-					"Key": "LibraryGamePlatformMismatch"
+					"Key": "LibraryNativePlatformMismatch"
 				},
 				{
 					"Source": {
@@ -6142,6 +6142,15 @@
 						"Text": "已记录 {0} 项；完整清单见右键“查看检查 / 依赖结果”"
 					},
 					"Key": "DependencyCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+					},
+					"Translation": {
+						"Text": "{0} 个顶点使用隐含根骨骼。其动画形变尚待与游戏画面对照。"
+					},
+					"Key": "ImplicitRootSkinning"
 				},
 				{
 					"Source": {
