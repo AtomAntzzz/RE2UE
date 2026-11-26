@@ -1,0 +1,1893 @@
+[
+  {
+    "path": "art/model/item/it0/it000_0000/it000_0000_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "No Name · Blade (HQ)",
+    "zh": "无铭 · 刀身（高精度）",
+    "aliases": [
+      "No Name",
+      "无铭"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponpartslisthq_1st.user.3",
+        "partId": 27540,
+        "prefab": "gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0000_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 17802,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_17802",
+        "nameGuid": "918a9779-831f-4634-be34-934214c30eb4"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0000/it000_0000_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "No Name · Scabbard (HQ)",
+    "zh": "无铭 · 刀鞘（高精度）",
+    "aliases": [
+      "No Name",
+      "无铭"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathpartslisthq_1st.user.3",
+        "partId": 27540,
+        "prefab": "gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0000_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 17802,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_17802",
+        "nameGuid": "918a9779-831f-4634-be34-934214c30eb4"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0001/it000_0001_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "No Name · Secondary Blade",
+    "zh": "无铭 · 副刀刀身",
+    "aliases": [
+      "No Name",
+      "无铭"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslist_1st.user.3",
+        "partId": 27540,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0001_00.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 17802,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_17802",
+        "nameGuid": "918a9779-831f-4634-be34-934214c30eb4"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0001/it000_0001_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "No Name · Secondary Scabbard",
+    "zh": "无铭 · 副刀刀鞘",
+    "aliases": [
+      "No Name",
+      "无铭"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslist_1st.user.3",
+        "partId": 27540,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0001_10.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 17802,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_17802",
+        "nameGuid": "918a9779-831f-4634-be34-934214c30eb4"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0001/it000_0001_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "No Name · Secondary Blade (HQ)",
+    "zh": "无铭 · 副刀刀身（高精度）",
+    "aliases": [
+      "No Name",
+      "无铭"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslisthq_1st.user.3",
+        "partId": 27540,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0001_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 17802,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_17802",
+        "nameGuid": "918a9779-831f-4634-be34-934214c30eb4"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0001/it000_0001_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "No Name · Secondary Scabbard (HQ)",
+    "zh": "无铭 · 副刀刀鞘（高精度）",
+    "aliases": [
+      "No Name",
+      "无铭"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslisthq_1st.user.3",
+        "partId": 27540,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0001_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 17802,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_17802",
+        "nameGuid": "918a9779-831f-4634-be34-934214c30eb4"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0110/it000_0110_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Sakurahime · Blade (HQ)",
+    "zh": "刀装【樱姬】 · 刀身（高精度）",
+    "aliases": [
+      "Sword Appearance: Sakurahime",
+      "刀装【樱姬】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponpartslisthq_2nd.user.3",
+        "partId": 27565,
+        "prefab": "gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0110_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 32699,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_32699",
+        "nameGuid": "9550fafe-4666-4d9c-9304-db986339d3a4"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0110/it000_0110_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Sakurahime · Scabbard (HQ)",
+    "zh": "刀装【樱姬】 · 刀鞘（高精度）",
+    "aliases": [
+      "Sword Appearance: Sakurahime",
+      "刀装【樱姬】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathpartslisthq_2nd.user.3",
+        "partId": 27565,
+        "prefab": "gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0110_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 32699,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_32699",
+        "nameGuid": "9550fafe-4666-4d9c-9304-db986339d3a4"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0111/it000_0111_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Sakurahime · Secondary Blade",
+    "zh": "刀装【樱姬】 · 副刀刀身",
+    "aliases": [
+      "Sword Appearance: Sakurahime",
+      "刀装【樱姬】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslist_2nd.user.3",
+        "partId": 27565,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0111_00.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 32699,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_32699",
+        "nameGuid": "9550fafe-4666-4d9c-9304-db986339d3a4"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0111/it000_0111_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Sakurahime · Secondary Scabbard",
+    "zh": "刀装【樱姬】 · 副刀刀鞘",
+    "aliases": [
+      "Sword Appearance: Sakurahime",
+      "刀装【樱姬】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslist_2nd.user.3",
+        "partId": 27565,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0111_10.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 32699,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_32699",
+        "nameGuid": "9550fafe-4666-4d9c-9304-db986339d3a4"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0111/it000_0111_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Sakurahime · Secondary Blade (HQ)",
+    "zh": "刀装【樱姬】 · 副刀刀身（高精度）",
+    "aliases": [
+      "Sword Appearance: Sakurahime",
+      "刀装【樱姬】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslisthq_2nd.user.3",
+        "partId": 27565,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0111_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 32699,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_32699",
+        "nameGuid": "9550fafe-4666-4d9c-9304-db986339d3a4"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0111/it000_0111_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Sakurahime · Secondary Scabbard (HQ)",
+    "zh": "刀装【樱姬】 · 副刀刀鞘（高精度）",
+    "aliases": [
+      "Sword Appearance: Sakurahime",
+      "刀装【樱姬】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslisthq_2nd.user.3",
+        "partId": 27565,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0111_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 32699,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_32699",
+        "nameGuid": "9550fafe-4666-4d9c-9304-db986339d3a4"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0120/it000_0120_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Shishioh · Blade (HQ)",
+    "zh": "刀装【狮子王】 · 刀身（高精度）",
+    "aliases": [
+      "Sword Appearance: Shishioh",
+      "刀装【狮子王】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponpartslisthq_2nd.user.3",
+        "partId": 4014,
+        "prefab": "gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0120_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 8874,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_8874",
+        "nameGuid": "fbe681dc-7062-4eb7-be47-0b2eefdb09e1"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0120/it000_0120_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Shishioh · Scabbard (HQ)",
+    "zh": "刀装【狮子王】 · 刀鞘（高精度）",
+    "aliases": [
+      "Sword Appearance: Shishioh",
+      "刀装【狮子王】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathpartslisthq_2nd.user.3",
+        "partId": 4014,
+        "prefab": "gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0120_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 8874,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_8874",
+        "nameGuid": "fbe681dc-7062-4eb7-be47-0b2eefdb09e1"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0121/it000_0121_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Shishioh · Secondary Blade",
+    "zh": "刀装【狮子王】 · 副刀刀身",
+    "aliases": [
+      "Sword Appearance: Shishioh",
+      "刀装【狮子王】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslist_2nd.user.3",
+        "partId": 4014,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0121_00.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 8874,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_8874",
+        "nameGuid": "fbe681dc-7062-4eb7-be47-0b2eefdb09e1"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0121/it000_0121_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Shishioh · Secondary Scabbard",
+    "zh": "刀装【狮子王】 · 副刀刀鞘",
+    "aliases": [
+      "Sword Appearance: Shishioh",
+      "刀装【狮子王】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslist_2nd.user.3",
+        "partId": 4014,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0121_10.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 8874,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_8874",
+        "nameGuid": "fbe681dc-7062-4eb7-be47-0b2eefdb09e1"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0121/it000_0121_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Shishioh · Secondary Blade (HQ)",
+    "zh": "刀装【狮子王】 · 副刀刀身（高精度）",
+    "aliases": [
+      "Sword Appearance: Shishioh",
+      "刀装【狮子王】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslisthq_2nd.user.3",
+        "partId": 4014,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0121_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 8874,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_8874",
+        "nameGuid": "fbe681dc-7062-4eb7-be47-0b2eefdb09e1"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0121/it000_0121_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Shishioh · Secondary Scabbard (HQ)",
+    "zh": "刀装【狮子王】 · 副刀刀鞘（高精度）",
+    "aliases": [
+      "Sword Appearance: Shishioh",
+      "刀装【狮子王】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslisthq_2nd.user.3",
+        "partId": 4014,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0121_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 8874,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_8874",
+        "nameGuid": "fbe681dc-7062-4eb7-be47-0b2eefdb09e1"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0130/it000_0130_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Ura-giri · Blade (HQ)",
+    "zh": "刀装【温罗斩】 · 刀身（高精度）",
+    "aliases": [
+      "Sword Appearance: Ura-giri",
+      "刀装【温罗斩】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponpartslisthq_2nd.user.3",
+        "partId": 32582,
+        "prefab": "gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0130_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 17135,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_17135",
+        "nameGuid": "84396ca2-36f9-473b-bc9f-61642b52c203"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0130/it000_0130_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Ura-giri · Scabbard (HQ)",
+    "zh": "刀装【温罗斩】 · 刀鞘（高精度）",
+    "aliases": [
+      "Sword Appearance: Ura-giri",
+      "刀装【温罗斩】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathpartslisthq_2nd.user.3",
+        "partId": 32582,
+        "prefab": "gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0130_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 17135,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_17135",
+        "nameGuid": "84396ca2-36f9-473b-bc9f-61642b52c203"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0131/it000_0131_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Ura-giri · Secondary Blade",
+    "zh": "刀装【温罗斩】 · 副刀刀身",
+    "aliases": [
+      "Sword Appearance: Ura-giri",
+      "刀装【温罗斩】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslist_2nd.user.3",
+        "partId": 32582,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0131_00.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 17135,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_17135",
+        "nameGuid": "84396ca2-36f9-473b-bc9f-61642b52c203"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0131/it000_0131_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Ura-giri · Secondary Scabbard",
+    "zh": "刀装【温罗斩】 · 副刀刀鞘",
+    "aliases": [
+      "Sword Appearance: Ura-giri",
+      "刀装【温罗斩】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslist_2nd.user.3",
+        "partId": 32582,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0131_10.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 17135,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_17135",
+        "nameGuid": "84396ca2-36f9-473b-bc9f-61642b52c203"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0131/it000_0131_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Ura-giri · Secondary Blade (HQ)",
+    "zh": "刀装【温罗斩】 · 副刀刀身（高精度）",
+    "aliases": [
+      "Sword Appearance: Ura-giri",
+      "刀装【温罗斩】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslisthq_2nd.user.3",
+        "partId": 32582,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0131_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 17135,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_17135",
+        "nameGuid": "84396ca2-36f9-473b-bc9f-61642b52c203"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0131/it000_0131_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Ura-giri · Secondary Scabbard (HQ)",
+    "zh": "刀装【温罗斩】 · 副刀刀鞘（高精度）",
+    "aliases": [
+      "Sword Appearance: Ura-giri",
+      "刀装【温罗斩】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslisthq_2nd.user.3",
+        "partId": 32582,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0131_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 17135,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_17135",
+        "nameGuid": "84396ca2-36f9-473b-bc9f-61642b52c203"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0140/it000_0140_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Mooncrossed · Blade (HQ)",
+    "zh": "刀装【渡月】 · 刀身（高精度）",
+    "aliases": [
+      "Sword Appearance: Mooncrossed",
+      "刀装【渡月】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponpartslisthq_2nd.user.3",
+        "partId": 26639,
+        "prefab": "gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0140_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 22003,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_22003",
+        "nameGuid": "ad6ed76f-40c4-4e33-9bb5-825477d4fab8"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0140/it000_0140_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Mooncrossed · Scabbard (HQ)",
+    "zh": "刀装【渡月】 · 刀鞘（高精度）",
+    "aliases": [
+      "Sword Appearance: Mooncrossed",
+      "刀装【渡月】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathpartslisthq_2nd.user.3",
+        "partId": 26639,
+        "prefab": "gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0140_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 22003,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_22003",
+        "nameGuid": "ad6ed76f-40c4-4e33-9bb5-825477d4fab8"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0141/it000_0141_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Mooncrossed · Secondary Blade",
+    "zh": "刀装【渡月】 · 副刀刀身",
+    "aliases": [
+      "Sword Appearance: Mooncrossed",
+      "刀装【渡月】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslist_2nd.user.3",
+        "partId": 26639,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0141_00.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 22003,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_22003",
+        "nameGuid": "ad6ed76f-40c4-4e33-9bb5-825477d4fab8"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0141/it000_0141_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Mooncrossed · Secondary Scabbard",
+    "zh": "刀装【渡月】 · 副刀刀鞘",
+    "aliases": [
+      "Sword Appearance: Mooncrossed",
+      "刀装【渡月】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslist_2nd.user.3",
+        "partId": 26639,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0141_10.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 22003,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_22003",
+        "nameGuid": "ad6ed76f-40c4-4e33-9bb5-825477d4fab8"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0141/it000_0141_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Mooncrossed · Secondary Blade (HQ)",
+    "zh": "刀装【渡月】 · 副刀刀身（高精度）",
+    "aliases": [
+      "Sword Appearance: Mooncrossed",
+      "刀装【渡月】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslisthq_2nd.user.3",
+        "partId": 26639,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0141_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 22003,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_22003",
+        "nameGuid": "ad6ed76f-40c4-4e33-9bb5-825477d4fab8"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0141/it000_0141_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Mooncrossed · Secondary Scabbard (HQ)",
+    "zh": "刀装【渡月】 · 副刀刀鞘（高精度）",
+    "aliases": [
+      "Sword Appearance: Mooncrossed",
+      "刀装【渡月】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslisthq_2nd.user.3",
+        "partId": 26639,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0141_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 22003,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_22003",
+        "nameGuid": "ad6ed76f-40c4-4e33-9bb5-825477d4fab8"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0150/it000_0150_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Kikoku · Blade (HQ)",
+    "zh": "刀装【鬼哭】 · 刀身（高精度）",
+    "aliases": [
+      "Sword Appearance: Kikoku",
+      "刀装【鬼哭】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponpartslisthq_2nd.user.3",
+        "partId": 7733,
+        "prefab": "gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0150_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 16965,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_16965",
+        "nameGuid": "4c09ce6c-a715-452a-a76c-47d088936f0f"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0150/it000_0150_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Kikoku · Scabbard (HQ)",
+    "zh": "刀装【鬼哭】 · 刀鞘（高精度）",
+    "aliases": [
+      "Sword Appearance: Kikoku",
+      "刀装【鬼哭】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathpartslisthq_2nd.user.3",
+        "partId": 7733,
+        "prefab": "gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0150_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 16965,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_16965",
+        "nameGuid": "4c09ce6c-a715-452a-a76c-47d088936f0f"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0151/it000_0151_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Kikoku · Secondary Blade",
+    "zh": "刀装【鬼哭】 · 副刀刀身",
+    "aliases": [
+      "Sword Appearance: Kikoku",
+      "刀装【鬼哭】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslist_2nd.user.3",
+        "partId": 7733,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0151_00.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 16965,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_16965",
+        "nameGuid": "4c09ce6c-a715-452a-a76c-47d088936f0f"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0151/it000_0151_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Kikoku · Secondary Scabbard",
+    "zh": "刀装【鬼哭】 · 副刀刀鞘",
+    "aliases": [
+      "Sword Appearance: Kikoku",
+      "刀装【鬼哭】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslist_2nd.user.3",
+        "partId": 7733,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0151_10.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 16965,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_16965",
+        "nameGuid": "4c09ce6c-a715-452a-a76c-47d088936f0f"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0151/it000_0151_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Kikoku · Secondary Blade (HQ)",
+    "zh": "刀装【鬼哭】 · 副刀刀身（高精度）",
+    "aliases": [
+      "Sword Appearance: Kikoku",
+      "刀装【鬼哭】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslisthq_2nd.user.3",
+        "partId": 7733,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0151_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 16965,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_16965",
+        "nameGuid": "4c09ce6c-a715-452a-a76c-47d088936f0f"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0151/it000_0151_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Kikoku · Secondary Scabbard (HQ)",
+    "zh": "刀装【鬼哭】 · 副刀刀鞘（高精度）",
+    "aliases": [
+      "Sword Appearance: Kikoku",
+      "刀装【鬼哭】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslisthq_2nd.user.3",
+        "partId": 7733,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0151_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 16965,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_16965",
+        "nameGuid": "4c09ce6c-a715-452a-a76c-47d088936f0f"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0160/it000_0160_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Myogo · Blade (HQ)",
+    "zh": "刀装【冥护】 · 刀身（高精度）",
+    "aliases": [
+      "Sword Appearance: Myogo",
+      "刀装【冥护】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponpartslisthq_2nd.user.3",
+        "partId": 25847,
+        "prefab": "gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0160_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 27768,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_27768",
+        "nameGuid": "d4b3120c-234d-4a9a-a8e4-c6ffc23048d7"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0160/it000_0160_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Myogo · Scabbard (HQ)",
+    "zh": "刀装【冥护】 · 刀鞘（高精度）",
+    "aliases": [
+      "Sword Appearance: Myogo",
+      "刀装【冥护】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathpartslisthq_2nd.user.3",
+        "partId": 25847,
+        "prefab": "gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0160_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 27768,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_27768",
+        "nameGuid": "d4b3120c-234d-4a9a-a8e4-c6ffc23048d7"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0161/it000_0161_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Myogo · Secondary Blade",
+    "zh": "刀装【冥护】 · 副刀刀身",
+    "aliases": [
+      "Sword Appearance: Myogo",
+      "刀装【冥护】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslist_2nd.user.3",
+        "partId": 25847,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0161_00.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 27768,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_27768",
+        "nameGuid": "d4b3120c-234d-4a9a-a8e4-c6ffc23048d7"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0161/it000_0161_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Myogo · Secondary Scabbard",
+    "zh": "刀装【冥护】 · 副刀刀鞘",
+    "aliases": [
+      "Sword Appearance: Myogo",
+      "刀装【冥护】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslist_2nd.user.3",
+        "partId": 25847,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0161_10.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 27768,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_27768",
+        "nameGuid": "d4b3120c-234d-4a9a-a8e4-c6ffc23048d7"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0161/it000_0161_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Myogo · Secondary Blade (HQ)",
+    "zh": "刀装【冥护】 · 副刀刀身（高精度）",
+    "aliases": [
+      "Sword Appearance: Myogo",
+      "刀装【冥护】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslisthq_2nd.user.3",
+        "partId": 25847,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0161_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 27768,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_27768",
+        "nameGuid": "d4b3120c-234d-4a9a-a8e4-c6ffc23048d7"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0161/it000_0161_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Myogo · Secondary Scabbard (HQ)",
+    "zh": "刀装【冥护】 · 副刀刀鞘（高精度）",
+    "aliases": [
+      "Sword Appearance: Myogo",
+      "刀装【冥护】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslisthq_2nd.user.3",
+        "partId": 25847,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0161_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 27768,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_27768",
+        "nameGuid": "d4b3120c-234d-4a9a-a8e4-c6ffc23048d7"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0170/it000_0170_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Bishamon Sword · Blade (HQ)",
+    "zh": "毘沙门剑 · 刀身（高精度）",
+    "aliases": [
+      "Bishamon Sword",
+      "毘沙门剑"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponpartslisthq_2nd.user.3",
+        "partId": 11994,
+        "prefab": "gamedesign/gimmick/gm800/gm800_000_00/prefabparts/it000_0170_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 16820,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_16820",
+        "nameGuid": "6a7970b6-fe6d-4b59-8f6b-ec0b43059918"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0170/it000_0170_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Bishamon Sword · Scabbard (HQ)",
+    "zh": "毘沙门剑 · 刀鞘（高精度）",
+    "aliases": [
+      "Bishamon Sword",
+      "毘沙门剑"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathpartslisthq_2nd.user.3",
+        "partId": 11994,
+        "prefab": "gamedesign/gimmick/gm800/gm800_001_00/prefabparts/it000_0170_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 16820,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_16820",
+        "nameGuid": "6a7970b6-fe6d-4b59-8f6b-ec0b43059918"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0171/it000_0171_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "Bishamon Sword · Secondary Blade",
+    "zh": "毘沙门剑 · 副刀刀身",
+    "aliases": [
+      "Bishamon Sword",
+      "毘沙门剑"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslist_2nd.user.3",
+        "partId": 11994,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0171_00.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 16820,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_16820",
+        "nameGuid": "6a7970b6-fe6d-4b59-8f6b-ec0b43059918"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0171/it000_0171_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "Bishamon Sword · Secondary Scabbard",
+    "zh": "毘沙门剑 · 副刀刀鞘",
+    "aliases": [
+      "Bishamon Sword",
+      "毘沙门剑"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslist_2nd.user.3",
+        "partId": 11994,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0171_10.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 16820,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_16820",
+        "nameGuid": "6a7970b6-fe6d-4b59-8f6b-ec0b43059918"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0171/it000_0171_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Bishamon Sword · Secondary Blade (HQ)",
+    "zh": "毘沙门剑 · 副刀刀身（高精度）",
+    "aliases": [
+      "Bishamon Sword",
+      "毘沙门剑"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playerweaponsubpartslisthq_2nd.user.3",
+        "partId": 11994,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/it000_0171_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 16820,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_16820",
+        "nameGuid": "6a7970b6-fe6d-4b59-8f6b-ec0b43059918"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0171/it000_0171_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Bishamon Sword · Secondary Scabbard (HQ)",
+    "zh": "毘沙门剑 · 副刀刀鞘（高精度）",
+    "aliases": [
+      "Bishamon Sword",
+      "毘沙门剑"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/catalogdata/playersheathsubpartslisthq_2nd.user.3",
+        "partId": 11994,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/it000_0171_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 16820,
+        "itemTable": "gamedesign/dataexcel/itemdata.user.3",
+        "text": "gamedesign/text/export/gui/itemdatatext.msg.23",
+        "textKey": "ItemDataText_IT_16820",
+        "nameGuid": "6a7970b6-fe6d-4b59-8f6b-ec0b43059918"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0211/it000_0211_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Sealed Curse · Secondary Blade",
+    "zh": "刀装【封咒】 · 副刀刀身",
+    "aliases": [
+      "Sword Appearance: Sealed Curse",
+      "刀装【封咒】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/_dlc/sword00000000001/catalogdata/playerweaponsubpartslist_dlc006.user.3",
+        "partId": 2500,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/_dlc/sword00000000001/it000_0211_00.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 29992,
+        "itemTable": "gamedesign/dataexcel/dlc/dlc_swordskin00.user.3",
+        "text": "gamedesign/text/export/dlc/dlc_swordskin00text.msg.23",
+        "textKey": "DLC_SwordSkin00Text_IT_29992",
+        "nameGuid": "ae98b54c-2208-44c0-8607-77b3e95613c6"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0211/it000_0211_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Sealed Curse · Secondary Scabbard",
+    "zh": "刀装【封咒】 · 副刀刀鞘",
+    "aliases": [
+      "Sword Appearance: Sealed Curse",
+      "刀装【封咒】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/_dlc/sword00000000001/catalogdata/playersheathsubpartslist_dlc006.user.3",
+        "partId": 2500,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/_dlc/sword00000000001/it000_0211_10.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 29992,
+        "itemTable": "gamedesign/dataexcel/dlc/dlc_swordskin00.user.3",
+        "text": "gamedesign/text/export/dlc/dlc_swordskin00text.msg.23",
+        "textKey": "DLC_SwordSkin00Text_IT_29992",
+        "nameGuid": "ae98b54c-2208-44c0-8607-77b3e95613c6"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0211/it000_0211_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Sealed Curse · Secondary Blade (HQ)",
+    "zh": "刀装【封咒】 · 副刀刀身（高精度）",
+    "aliases": [
+      "Sword Appearance: Sealed Curse",
+      "刀装【封咒】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/_dlc/sword00000000001/catalogdata/playerweaponsubpartslist_hq_dlc006.user.3",
+        "partId": 2500,
+        "prefab": "gamedesign/gimmick/gm800/gm800_009_00/prefabparts/_dlc/sword00000000001/it000_0211_00_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 29992,
+        "itemTable": "gamedesign/dataexcel/dlc/dlc_swordskin00.user.3",
+        "text": "gamedesign/text/export/dlc/dlc_swordskin00text.msg.23",
+        "textKey": "DLC_SwordSkin00Text_IT_29992",
+        "nameGuid": "ae98b54c-2208-44c0-8607-77b3e95613c6"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_0211/it000_0211_60.mesh",
+    "category": "Weapons/Swords",
+    "en": "Sword Appearance: Sealed Curse · Secondary Scabbard (HQ)",
+    "zh": "刀装【封咒】 · 副刀刀鞘（高精度）",
+    "aliases": [
+      "Sword Appearance: Sealed Curse",
+      "刀装【封咒】"
+    ],
+    "evidence": [
+      {
+        "table": "gamedesign/system/_dlc/sword00000000001/catalogdata/playersheathsubpartslist_hq_dlc006.user.3",
+        "partId": 2500,
+        "prefab": "gamedesign/gimmick/gm800/gm800_010_00/prefabparts/_dlc/sword00000000001/it000_0211_10_hq.pfb.18",
+        "object": "Mesh",
+        "costumes": "gamedesign/gui/costumechange/costumeitemdata.user.3",
+        "itemId": 29992,
+        "itemTable": "gamedesign/dataexcel/dlc/dlc_swordskin00.user.3",
+        "text": "gamedesign/text/export/dlc/dlc_swordskin00text.msg.23",
+        "textKey": "DLC_SwordSkin00Text_IT_29992",
+        "nameGuid": "ae98b54c-2208-44c0-8607-77b3e95613c6"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_2011/it000_2011_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it000_2011_00.mesh",
+    "zh": "it000_2011_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it000_2011_00_souken_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_201_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_2011/it000_2011_01.mesh",
+    "category": "Weapons/Swords",
+    "en": "it000_2011_01.mesh",
+    "zh": "it000_2011_01.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it000_2011_01_souken_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_201_01.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_2013/it000_2013_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it000_2013_00.mesh",
+    "zh": "it000_2013_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it000_2013_00_katana_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_203_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it000_2013/it000_2013_01.mesh",
+    "category": "Weapons/Swords",
+    "en": "it000_2013_01.mesh",
+    "zh": "it000_2013_01.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it000_2013_01_katana_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_203_01.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it003_0000/it003_0000_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it003_0000_00.mesh",
+    "zh": "it003_0000_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it003_0000_00_Katana_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_020_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it003_0000/it003_0000_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "it003_0000_10.mesh",
+    "zh": "it003_0000_10.mesh",
+    "aliases": [
+      "刀鞘",
+      "Scabbard"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it003_0000_10_Saya_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_030_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it003_0001/it003_0001_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it003_0001_00.mesh",
+    "zh": "it003_0001_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it003_0001_00_Katana_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm401_032_03.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it010_0000/it010_0000_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it010_0000_00.mesh",
+    "zh": "it010_0000_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it010_0000_00_katana_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_034_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it010_0000/it010_0000_05.mesh",
+    "category": "Weapons/Swords",
+    "en": "it010_0000_05.mesh",
+    "zh": "it010_0000_05.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it010_0000_05_katana_Mat"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it010_0000/it010_0000_06.mesh",
+    "category": "Weapons/Swords",
+    "en": "it010_0000_06.mesh",
+    "zh": "it010_0000_06.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it010_0000_06_katana_Mat"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it010_0000/it010_0000_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "it010_0000_10.mesh",
+    "zh": "it010_0000_10.mesh",
+    "aliases": [
+      "刀鞘",
+      "Scabbard"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it010_0000_10_saya_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_035_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it010_2001/it010_2001_00.mesh",
+    "category": "Weapons/Bows",
+    "en": "it010_2001_00.mesh",
+    "zh": "it010_2001_00.mesh",
+    "aliases": [
+      "弓",
+      "Bow"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it010_2001_00_bow_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_045_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it011_1003/it011_1003_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it011_1003_00.mesh",
+    "zh": "it011_1003_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it011_1003_00_katana_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_015_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it021_0000/it021_0000_00.mesh",
+    "category": "Weapons/Bows",
+    "en": "it021_0000_00.mesh",
+    "zh": "it021_0000_00.mesh",
+    "aliases": [
+      "弓",
+      "Bow"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it021_0000_00_bow_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_028_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it033_0000/it033_0000_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it033_0000_00.mesh",
+    "zh": "it033_0000_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it033_0000_00_Sword_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_003_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it033_0001/it033_0001_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it033_0001_00.mesh",
+    "zh": "it033_0001_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it033_0001_00_Katana_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_003_01.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it033_0001/it033_0001_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "it033_0001_10.mesh",
+    "zh": "it033_0001_10.mesh",
+    "aliases": [
+      "刀鞘",
+      "Scabbard"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it033_0001_10_Saya_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_032_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it033_1000/it033_1000_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it033_1000_00.mesh",
+    "zh": "it033_1000_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it033_1000_00_EM_Sword_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_022_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it034_0000/it034_0000_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it034_0000_00.mesh",
+    "zh": "it034_0000_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it034_0000_00_katana_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_038_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it034_0000/it034_0000_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "it034_0000_10.mesh",
+    "zh": "it034_0000_10.mesh",
+    "aliases": [
+      "刀鞘",
+      "Scabbard"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it034_0000_10_saya_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_039_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it051_0000/it051_0000_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it051_0000_00.mesh",
+    "zh": "it051_0000_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it051_0000_00_katana_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_027_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it060_0000/it060_0000_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it060_0000_00.mesh",
+    "zh": "it060_0000_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it060_0000_00_koshirae_Mat",
+          "it060_0000_00_blade_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_000_01.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it060_0000/it060_0000_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "it060_0000_10.mesh",
+    "zh": "it060_0000_10.mesh",
+    "aliases": [
+      "刀鞘",
+      "Scabbard"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it060_0000_10_saya_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_001_01.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it060_0001/it060_0001_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it060_0001_00.mesh",
+    "zh": "it060_0001_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it060_0001_00_koshirae_Mat",
+          "it060_0001_00_blade_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_019_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it060_0001/it060_0001_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "it060_0001_10.mesh",
+    "zh": "it060_0001_10.mesh",
+    "aliases": [
+      "刀鞘",
+      "Scabbard"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it060_0001_10_saya_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_031_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it070_1000/it070_1000_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it070_1000_00.mesh",
+    "zh": "it070_1000_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it070_1000_00_koshirae_Mat",
+          "it070_1000_00_blade_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_036_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it070_1000/it070_1000_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "it070_1000_10.mesh",
+    "zh": "it070_1000_10.mesh",
+    "aliases": [
+      "刀鞘",
+      "Scabbard"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it070_1000_10_saya_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_037_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it070_1010/it070_1010_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it070_1010_00.mesh",
+    "zh": "it070_1010_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it070_1010_00_katana_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_024_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it070_1010/it070_1010_10.mesh",
+    "category": "Weapons/Swords",
+    "en": "it070_1010_10.mesh",
+    "zh": "it070_1010_10.mesh",
+    "aliases": [
+      "刀鞘",
+      "Scabbard"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it070_1010_10_saya_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_025_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it070_1010/it070_1010_50.mesh",
+    "category": "Weapons/Swords",
+    "en": "it070_1010_50.mesh",
+    "zh": "it070_1010_50.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it070_1010_50_katana_Mat"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it070_1011/it070_1011_00.mesh",
+    "category": "Weapons/Bows",
+    "en": "it070_1011_00.mesh",
+    "zh": "it070_1011_00.mesh",
+    "aliases": [
+      "弓",
+      "Bow"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it070_1011_00_Bow_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_005_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it070_1020/it070_1020_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it070_1020_00.mesh",
+    "zh": "it070_1020_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it070_1020_00_katana_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_044_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it070_1060/it070_1060_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it070_1060_00.mesh",
+    "zh": "it070_1060_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it070_1060_00_katana_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_043_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  },
+  {
+    "path": "art/model/item/it0/it070_1130/it070_1130_00.mesh",
+    "category": "Weapons/Swords",
+    "en": "it070_1130_00.mesh",
+    "zh": "it070_1130_00.mesh",
+    "aliases": [
+      "刀剑",
+      "Sword"
+    ],
+    "evidence": [
+      {
+        "materials": [
+          "it070_1130_00_katana_Mat"
+        ],
+        "prefab": "gamedesign/gimmick/_prefab/gm800_023_00.pfb.18",
+        "object": "Mesh"
+      }
+    ]
+  }
+]

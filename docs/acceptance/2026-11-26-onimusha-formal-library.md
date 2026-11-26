@@ -27,3 +27,19 @@
 本机保留[发布前的库包、索引、工作区及设置备份](F:/Reverse/REEngine/output/Onimusha-Formal-Bilingual/Backup)及[完整发布与测试记录](F:/Reverse/REEngine/output/Onimusha-Formal-Bilingual)。原包 SHA-256 为 `b952cfac8488ef94aeb15746235020039bfa7f45cb170d66ff2ca1732a197b2b`。若恢复本次发布前的版本，在编辑器关闭时将备份中的同名包及索引恢复到用户实际的 `%LOCALAPPDATA%/RE2UE/Libraries`。将 `G004-before-2026112603.modules` 恢复为 G004 插件 `Binaries/Win64/UnrealEditor.modules`，它指向保留的原 DLL `2026112602`。
 
 该命名方法已进入[交付标准 R27](../re-engine-games/delivery-standard.md)。本轮覆盖当前正式库内有身份依据的模型。其他游戏的词表、未收录的 DLC 和其余模型均未在这次发布中命名；已有 UE 资产无需重导。
+
+## 正式库武器归类复核
+
+同日更新后，86 个原归 Items 的网格进入武器目录。按模型条目计数如下。
+
+| 目录 | 更新前 | 更新后 |
+| --- | ---: | ---: |
+| Items | 539 | 453 |
+| Weapons/Swords | 21 | 104 |
+| Weapons/Bows | 2 | 5 |
+
+其中 52 件来自游戏的主刀、副刀和刀鞘部件表。按外观 ID 对应物品文本，按部件槽与实际预制体确认普通版和高精度版，最后核对网格路径。这些卡片获得中英文名称。另 31 件刀剑或刀鞘、3 件弓通过网格实际使用的材质槽与外形核实类型，沿用源文件名。单独出现 Blade 字样也可能是薙刀、长枪或斧的刃部，不能据此归入 Swords。
+
+在 UE 5.8 隔离工程加载与正式包相同的文件及缩略图，在中英文编辑器分别搜索“无铭”和“No Name”，都命中 8 件。G004 从实际安装目录读取全库，并从编辑器写出的索引逐项核对 86 个模型的分类和显示名。108,743 条源记录及 5,661 张预览均保留，源版本、收藏、项目设置、该库原验证缓存和导入映射已核对。此次按已有 R27 流程补齐分类，插件与导入格式未改动。场景道具和其他未确认类型的条目沿用原目录。
+
+[中文实拍](evidence/2026-11-26-onimusha-weapon-groups/zh-Hans-no-name.png) · [英文实拍](evidence/2026-11-26-onimusha-weapon-groups/en-no-name.png) · [86 件模型的分类依据](evidence/2026-11-26-onimusha-weapon-groups.json) · [安装核对结果](evidence/2026-11-26-onimusha-weapon-groups/installed.json) · [本次发布前备份](F:/Reverse/REEngine/output/Onimusha-Weapon-Groups/Backup)
