@@ -1977,13 +1977,18 @@ void SREAssetBrowser::ShowTask(const FString& Id, const FREOperationRequest& Req
 	const FText Header = FText::Format(NSLOCTEXT("RE2UE", "TaskHeader", "{0} · {1}"), FText::FromString(Request.LibraryId), Action);
 	auto Window = SNew(SWindow)
 		.Title(NSLOCTEXT("RE2UE", "RE2UETaskResults", "RE2UE Task Results"))
-		.SizingRule(ESizingRule::Autosized).SupportsMaximize(false).SupportsMinimize(false);
-	Window->SetContent(SNew(SBox).WidthOverride(860)
-	[
-		SNew(SRETaskResults).Header(Header).Validate(bValidate)
+		.ClientSize(FVector2D(720, 440)).SupportsMaximize(true).SupportsMinimize(true);
+	TSharedRef<SRETaskResults> Results = SNew(SRETaskResults).Header(Header).Validate(bValidate)
 		.OnGetTask_Lambda([Id]() -> const FRETaskResult& { return *Operations()->FindTask(Id); })
-		.OnCancel_Lambda([Id] { Operations()->CancelTask(Id); })
-	]);
+		.OnCancel_Lambda([Id] { Operations()->CancelTask(Id); });
+	Window->SetContent(Results);
+	Operations()->OnTaskStage.AddSPLambda(&Results.Get(), [Id, Widget = &Results.Get()](const FString& ChangedId)
+	{
+		if (Id == ChangedId)
+		{
+			Widget->PaintStage();
+		}
+	});
 	Windows.Add(Window);
 	FSlateApplication::Get().AddWindow(Window);
 }

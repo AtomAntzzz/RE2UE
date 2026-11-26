@@ -511,15 +511,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Assets with warnings that can still be imported. These are also included in the successful asset counts."
-					},
-					"Translation": {
-						"Text": "这些资产存在警告，但仍可导入；它们也计入成功资产数量。"
-					},
-					"Key": "TaskWarningsHelp"
-				},
-				{
-					"Source": {
 						"Text": "Assign the generated Animation Blueprint as the Skeletal Mesh's Post Process Anim Blueprint to enable simulation. Existing mesh settings have not been changed."
 					},
 					"Translation": {
@@ -610,15 +601,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Browsable file types"
-					},
-					"Translation": {
-						"Text": "可浏览文件类型"
-					},
-					"Key": "CreatorFileTypes"
-				},
-				{
-					"Source": {
 						"Text": "Browse and import RE assets"
 					},
 					"Translation": {
@@ -634,6 +616,15 @@
 						"Text": "浏览…"
 					},
 					"Key": "CreatorChooseSource"
+				},
+				{
+					"Source": {
+						"Text": "Build mesh"
+					},
+					"Translation": {
+						"Text": "构建模型"
+					},
+					"Key": "TaskStageMesh"
 				},
 				{
 					"Source": {
@@ -997,6 +988,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Check source and dependencies"
+					},
+					"Translation": {
+						"Text": "检查源文件与依赖"
+					},
+					"Key": "TaskStagePrepare"
+				},
+				{
+					"Source": {
+						"Text": "Check the source prefab's mesh and chain components."
+					},
+					"Translation": {
+						"Text": "核对源预制体的模型和物理链组件。"
+					},
+					"Key": "ReviewSourceChainOwner"
+				},
+				{
+					"Source": {
 						"Text": "Choose Asset List"
 					},
 					"Translation": {
@@ -1159,6 +1168,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose the asset types shown in all libraries in this project."
+					},
+					"Translation": {
+						"Text": "选择此项目所有资源库中显示的资源类型。"
+					},
+					"Key": "OpenBrowserProjectSettings"
+				},
+				{
+					"Source": {
 						"Text": "Choose the extracted natives directory or its parent to generate asset thumbnails."
 					},
 					"Translation": {
@@ -1240,10 +1258,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Comma-separated extensions, for example mesh, chain, chain2, pfb. All file types stay indexed for dependencies."
+						"Text": "Comma-separated extensions for the package preview. An empty list includes all types. The installed browser uses the project setting. All types stay indexed for dependencies."
 					},
 					"Translation": {
-						"Text": "以逗号分隔的扩展名，例如 mesh、chain、chain2、pfb。所有文件类型仍会建立依赖索引。"
+						"Text": "用逗号分隔库包预览的扩展名。留空会包含所有类型。安装后的浏览器使用项目设置。所有类型仍可作为依赖导入。"
 					},
 					"Key": "CreatorFileTypesTip"
 				},
@@ -1318,6 +1336,15 @@
 						"Text": "无法读取场景依赖“{0}”。"
 					},
 					"Key": "SceneDependencyReadFailed"
+				},
+				{
+					"Source": {
+						"Text": "Could not read the mesh owner prefab."
+					},
+					"Translation": {
+						"Text": "无法读取模型所属的预制体。"
+					},
+					"Key": "ChainOwnerUnreadable"
 				},
 				{
 					"Source": {
@@ -2338,15 +2365,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Import Log"
-					},
-					"Translation": {
-						"Text": "导入日志"
-					},
-					"Key": "ImportLog"
-				},
-				{
-					"Source": {
 						"Text": "Import Options"
 					},
 					"Translation": {
@@ -2398,6 +2416,24 @@
 						"Text": "暂不支持导入此类型"
 					},
 					"Key": "ImportIsNotSupportedForThisType"
+				},
+				{
+					"Source": {
+						"Text": "Import prepared asset"
+					},
+					"Translation": {
+						"Text": "导入已准备的资源"
+					},
+					"Key": "TaskStageImport"
+				},
+				{
+					"Source": {
+						"Text": "Import to Project"
+					},
+					"Translation": {
+						"Text": "导入到项目"
+					},
+					"Key": "TaskImportToProject"
 				},
 				{
 					"Source": {
@@ -2650,6 +2686,15 @@
 						"Text": "保留已有主资产；未读取来源或依赖"
 					},
 					"Key": "KeptTheExistingMainAssetWithoutReadingSourcesOr"
+				},
+				{
+					"Source": {
+						"Text": "Kept the mesh's existing physics and post-process assignments."
+					},
+					"Translation": {
+						"Text": "已保留模型现有的物理资产和后处理动画设置。"
+					},
+					"Key": "KeptMeshPhysics"
 				},
 				{
 					"Source": {
@@ -2920,6 +2965,15 @@
 						"Text": "模型"
 					},
 					"Key": "ExtractKindMesh"
+				},
+				{
+					"Source": {
+						"Text": "Mesh owners specify different chain settings. Automatic physics assignment was skipped."
+					},
+					"Translation": {
+						"Text": "多个模型拥有者指定了不同的物理链设置，已跳过自动指派。"
+					},
+					"Key": "ChainOwnersDisagree"
 				},
 				{
 					"Source": {
@@ -3517,6 +3571,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Package file types"
+					},
+					"Translation": {
+						"Text": "库包文件类型"
+					},
+					"Key": "CreatorFileTypes"
+				},
+				{
+					"Source": {
 						"Text": "Parsing and import are not supported for this type"
 					},
 					"Translation": {
@@ -3541,6 +3604,15 @@
 						"Text": "待处理"
 					},
 					"Key": "OutcomePending"
+				},
+				{
+					"Source": {
+						"Text": "Physics assignment skipped because {0} already exists."
+					},
+					"Translation": {
+						"Text": "目标资产 {0} 已存在，已跳过物理指派。"
+					},
+					"Key": "ChainTargetOccupied"
 				},
 				{
 					"Source": {
@@ -3577,6 +3649,33 @@
 						"Text": "Pragmata"
 					},
 					"Key": "CreatorGamePRAG"
+				},
+				{
+					"Source": {
+						"Text": "Prepare animation sequences"
+					},
+					"Translation": {
+						"Text": "准备动画序列"
+					},
+					"Key": "TaskStageAnimations"
+				},
+				{
+					"Source": {
+						"Text": "Prepare material instances"
+					},
+					"Translation": {
+						"Text": "准备材质实例"
+					},
+					"Key": "TaskStageMaterials"
+				},
+				{
+					"Source": {
+						"Text": "Prepare textures"
+					},
+					"Translation": {
+						"Text": "准备贴图"
+					},
+					"Key": "TaskStageTextures"
 				},
 				{
 					"Source": {
@@ -3658,6 +3757,15 @@
 						"Text": "请先预览此资产库，再创建资产库包。"
 					},
 					"Key": "CreationNeedsPreview"
+				},
+				{
+					"Source": {
+						"Text": "Processed {0} / {1}"
+					},
+					"Translation": {
+						"Text": "已处理 {0} / {1}"
+					},
+					"Key": "TaskProcessed"
 				},
 				{
 					"Source": {
@@ -4243,6 +4351,15 @@
 						"Text": "保存目录更改"
 					},
 					"Key": "LibraryEditorSave"
+				},
+				{
+					"Source": {
+						"Text": "Save asset packages"
+					},
+					"Translation": {
+						"Text": "保存资产包"
+					},
+					"Key": "TaskStageSave"
 				},
 				{
 					"Source": {
@@ -5119,6 +5236,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The chain component has an unsupported resource path."
+					},
+					"Translation": {
+						"Text": "物理链组件的资源路径不受支持。"
+					},
+					"Key": "ChainOwnerInvalidResource"
+				},
+				{
+					"Source": {
 						"Text": "The editor did not return a rendered thumbnail"
 					},
 					"Translation": {
@@ -5725,18 +5851,9 @@
 						"Text": "Validated"
 					},
 					"Translation": {
-						"Text": "已检查"
+						"Text": ""
 					},
 					"Key": "OutcomeValidated"
-				},
-				{
-					"Source": {
-						"Text": "Validation Log"
-					},
-					"Translation": {
-						"Text": "验证日志"
-					},
-					"Key": "ValidationLog"
 				},
 				{
 					"Source": {
@@ -5857,15 +5974,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Warnings"
-					},
-					"Translation": {
-						"Text": "有警告"
-					},
-					"Key": "TaskWarnings"
-				},
-				{
-					"Source": {
 						"Text": "Water retains source base color and opacity. Depth-color textures, normal sequences, foam, flow and runtime ripple textures are not reproduced; source depth units are unverified."
 					},
 					"Translation": {
@@ -5938,21 +6046,21 @@
 				},
 				{
 					"Source": {
+						"Text": "{0}   {1} / {2}"
+					},
+					"Translation": {
+						"Text": "{0}   {1} / {2}"
+					},
+					"Key": "TaskStageCount"
+				},
+				{
+					"Source": {
 						"Text": "{0} ({1} processed)"
 					},
 					"Translation": {
 						"Text": "{0}（已处理 {1} 项）"
 					},
 					"Key": "CreatorWorking"
-				},
-				{
-					"Source": {
-						"Text": "{0} / {1}"
-					},
-					"Translation": {
-						"Text": "{0} / {1}"
-					},
-					"Key": "TaskFraction"
 				},
 				{
 					"Source": {
@@ -5971,6 +6079,15 @@
 						"Text": "{0} 个 RE 资产"
 					},
 					"Key": "DragAssetCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} active · {1} waiting"
+					},
+					"Translation": {
+						"Text": "正在处理 {0} 项 · 等待 {1} 项"
+					},
+					"Key": "TaskQueueStatus"
 				},
 				{
 					"Source": {
@@ -6073,6 +6190,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} · {1} {1}|plural(one=warning,other=warnings)"
+					},
+					"Translation": {
+						"Text": "{0} · {1} 条警告"
+					},
+					"Key": "TaskRowWarnings"
+				},
+				{
+					"Source": {
 						"Text": "{0} · {1} · {2}\n  {3}\n"
 					},
 					"Translation": {
@@ -6118,15 +6244,6 @@
 				},
 				{
 					"Source": {
-						"Text": "{0}: assets / total assets in this task"
-					},
-					"Translation": {
-						"Text": "{0}：资产数量 / 此任务的资产总数"
-					},
-					"Key": "TaskCountHelp"
-				},
-				{
-					"Source": {
 						"Text": "{0}: {1}"
 					},
 					"Translation": {
@@ -6160,6 +6277,34 @@
 						"Text": "{0}：未重建 {1} 个源组件，已保留其场景节点。"
 					},
 					"Key": "UnsupportedSceneComponentCount"
+				}
+			]
+		},
+		{
+			"Namespace": "UObjectDisplayNames",
+			"Children": [
+				{
+					"Source": {
+						"Text": "Default Visible Asset Types"
+					},
+					"Translation": {
+						"Text": "默认可见资源类型"
+					},
+					"Key": "RE2UEBrowserSettings:DefaultVisibleAssetTypes"
+				}
+			]
+		},
+		{
+			"Namespace": "UObjectToolTips",
+			"Children": [
+				{
+					"Source": {
+						"Text": "File extensions shown in every RE asset library in this project. Hidden types remain available to import dependencies."
+					},
+					"Translation": {
+						"Text": "此项目中所有 RE 资源库显示的文件扩展名。隐藏类型仍可作为依赖导入。"
+					},
+					"Key": "RE2UEBrowserSettings:DefaultVisibleAssetTypes"
 				}
 			]
 		}

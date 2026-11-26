@@ -511,15 +511,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Assets with warnings that can still be imported. These are also included in the successful asset counts."
-					},
-					"Translation": {
-						"Text": "Assets with warnings that can still be imported. These are also included in the successful asset counts."
-					},
-					"Key": "TaskWarningsHelp"
-				},
-				{
-					"Source": {
 						"Text": "Assign the generated Animation Blueprint as the Skeletal Mesh's Post Process Anim Blueprint to enable simulation. Existing mesh settings have not been changed."
 					},
 					"Translation": {
@@ -610,15 +601,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Browsable file types"
-					},
-					"Translation": {
-						"Text": "Browsable file types"
-					},
-					"Key": "CreatorFileTypes"
-				},
-				{
-					"Source": {
 						"Text": "Browse and import RE assets"
 					},
 					"Translation": {
@@ -634,6 +616,15 @@
 						"Text": "Browse…"
 					},
 					"Key": "CreatorChooseSource"
+				},
+				{
+					"Source": {
+						"Text": "Build mesh"
+					},
+					"Translation": {
+						"Text": "Build mesh"
+					},
+					"Key": "TaskStageMesh"
 				},
 				{
 					"Source": {
@@ -997,6 +988,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Check source and dependencies"
+					},
+					"Translation": {
+						"Text": "Check source and dependencies"
+					},
+					"Key": "TaskStagePrepare"
+				},
+				{
+					"Source": {
+						"Text": "Check the source prefab's mesh and chain components."
+					},
+					"Translation": {
+						"Text": "Check the source prefab's mesh and chain components."
+					},
+					"Key": "ReviewSourceChainOwner"
+				},
+				{
+					"Source": {
 						"Text": "Choose Asset List"
 					},
 					"Translation": {
@@ -1159,6 +1168,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose the asset types shown in all libraries in this project."
+					},
+					"Translation": {
+						"Text": "Choose the asset types shown in all libraries in this project."
+					},
+					"Key": "OpenBrowserProjectSettings"
+				},
+				{
+					"Source": {
 						"Text": "Choose the extracted natives directory or its parent to generate asset thumbnails."
 					},
 					"Translation": {
@@ -1240,10 +1258,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Comma-separated extensions, for example mesh, motlist, chain, chain2, scn. All file types stay indexed for dependencies."
+						"Text": "Comma-separated extensions for the package preview. An empty list includes all types. The installed browser uses the project setting. All types stay indexed for dependencies."
 					},
 					"Translation": {
-						"Text": "Comma-separated extensions, for example mesh, motlist, chain, chain2, scn. All file types stay indexed for dependencies."
+						"Text": "Comma-separated extensions for the package preview. An empty list includes all types. The installed browser uses the project setting. All types stay indexed for dependencies."
 					},
 					"Key": "CreatorFileTypesTip"
 				},
@@ -1318,6 +1336,15 @@
 						"Text": "Could not read scene dependency '{0}'."
 					},
 					"Key": "SceneDependencyReadFailed"
+				},
+				{
+					"Source": {
+						"Text": "Could not read the mesh owner prefab."
+					},
+					"Translation": {
+						"Text": "Could not read the mesh owner prefab."
+					},
+					"Key": "ChainOwnerUnreadable"
 				},
 				{
 					"Source": {
@@ -2338,15 +2365,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Import Log"
-					},
-					"Translation": {
-						"Text": "Import Log"
-					},
-					"Key": "ImportLog"
-				},
-				{
-					"Source": {
 						"Text": "Import Options"
 					},
 					"Translation": {
@@ -2398,6 +2416,24 @@
 						"Text": "Import is not supported for this type"
 					},
 					"Key": "ImportIsNotSupportedForThisType"
+				},
+				{
+					"Source": {
+						"Text": "Import prepared asset"
+					},
+					"Translation": {
+						"Text": "Import prepared asset"
+					},
+					"Key": "TaskStageImport"
+				},
+				{
+					"Source": {
+						"Text": "Import to Project"
+					},
+					"Translation": {
+						"Text": "Import to Project"
+					},
+					"Key": "TaskImportToProject"
 				},
 				{
 					"Source": {
@@ -2650,6 +2686,15 @@
 						"Text": "Kept the existing main asset without reading sources or dependencies"
 					},
 					"Key": "KeptTheExistingMainAssetWithoutReadingSourcesOr"
+				},
+				{
+					"Source": {
+						"Text": "Kept the mesh's existing physics and post-process assignments."
+					},
+					"Translation": {
+						"Text": "Kept the mesh's existing physics and post-process assignments."
+					},
+					"Key": "KeptMeshPhysics"
 				},
 				{
 					"Source": {
@@ -2920,6 +2965,15 @@
 						"Text": "Mesh"
 					},
 					"Key": "ExtractKindMesh"
+				},
+				{
+					"Source": {
+						"Text": "Mesh owners specify different chain settings. Automatic physics assignment was skipped."
+					},
+					"Translation": {
+						"Text": "Mesh owners specify different chain settings. Automatic physics assignment was skipped."
+					},
+					"Key": "ChainOwnersDisagree"
 				},
 				{
 					"Source": {
@@ -3517,6 +3571,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Package file types"
+					},
+					"Translation": {
+						"Text": "Package file types"
+					},
+					"Key": "CreatorFileTypes"
+				},
+				{
+					"Source": {
 						"Text": "Parsing and import are not supported for this type"
 					},
 					"Translation": {
@@ -3541,6 +3604,15 @@
 						"Text": "Pending"
 					},
 					"Key": "OutcomePending"
+				},
+				{
+					"Source": {
+						"Text": "Physics assignment skipped because {0} already exists."
+					},
+					"Translation": {
+						"Text": "Physics assignment skipped because {0} already exists."
+					},
+					"Key": "ChainTargetOccupied"
 				},
 				{
 					"Source": {
@@ -3577,6 +3649,33 @@
 						"Text": "Pragmata"
 					},
 					"Key": "CreatorGamePRAG"
+				},
+				{
+					"Source": {
+						"Text": "Prepare animation sequences"
+					},
+					"Translation": {
+						"Text": "Prepare animation sequences"
+					},
+					"Key": "TaskStageAnimations"
+				},
+				{
+					"Source": {
+						"Text": "Prepare material instances"
+					},
+					"Translation": {
+						"Text": "Prepare material instances"
+					},
+					"Key": "TaskStageMaterials"
+				},
+				{
+					"Source": {
+						"Text": "Prepare textures"
+					},
+					"Translation": {
+						"Text": "Prepare textures"
+					},
+					"Key": "TaskStageTextures"
 				},
 				{
 					"Source": {
@@ -3658,6 +3757,15 @@
 						"Text": "Preview this library before creating its package."
 					},
 					"Key": "CreationNeedsPreview"
+				},
+				{
+					"Source": {
+						"Text": "Processed {0} / {1}"
+					},
+					"Translation": {
+						"Text": "Processed {0} / {1}"
+					},
+					"Key": "TaskProcessed"
 				},
 				{
 					"Source": {
@@ -4243,6 +4351,15 @@
 						"Text": "Save Changes to Catalog"
 					},
 					"Key": "LibraryEditorSave"
+				},
+				{
+					"Source": {
+						"Text": "Save asset packages"
+					},
+					"Translation": {
+						"Text": "Save asset packages"
+					},
+					"Key": "TaskStageSave"
 				},
 				{
 					"Source": {
@@ -5119,6 +5236,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The chain component has an unsupported resource path."
+					},
+					"Translation": {
+						"Text": "The chain component has an unsupported resource path."
+					},
+					"Key": "ChainOwnerInvalidResource"
+				},
+				{
+					"Source": {
 						"Text": "The editor did not return a rendered thumbnail"
 					},
 					"Translation": {
@@ -5731,15 +5857,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Validation Log"
-					},
-					"Translation": {
-						"Text": "Validation Log"
-					},
-					"Key": "ValidationLog"
-				},
-				{
-					"Source": {
 						"Text": "Validation blocked"
 					},
 					"Translation": {
@@ -5857,15 +5974,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Warnings"
-					},
-					"Translation": {
-						"Text": "Warnings"
-					},
-					"Key": "TaskWarnings"
-				},
-				{
-					"Source": {
 						"Text": "Water retains source base color and opacity. Depth-color textures, normal sequences, foam, flow and runtime ripple textures are not reproduced; source depth units are unverified."
 					},
 					"Translation": {
@@ -5938,21 +6046,21 @@
 				},
 				{
 					"Source": {
+						"Text": "{0}   {1} / {2}"
+					},
+					"Translation": {
+						"Text": "{0}   {1} / {2}"
+					},
+					"Key": "TaskStageCount"
+				},
+				{
+					"Source": {
 						"Text": "{0} ({1} processed)"
 					},
 					"Translation": {
 						"Text": "{0} ({1} processed)"
 					},
 					"Key": "CreatorWorking"
-				},
-				{
-					"Source": {
-						"Text": "{0} / {1}"
-					},
-					"Translation": {
-						"Text": "{0} / {1}"
-					},
-					"Key": "TaskFraction"
 				},
 				{
 					"Source": {
@@ -5971,6 +6079,15 @@
 						"Text": "{0} RE assets"
 					},
 					"Key": "DragAssetCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} active · {1} waiting"
+					},
+					"Translation": {
+						"Text": "{0} active · {1} waiting"
+					},
+					"Key": "TaskQueueStatus"
 				},
 				{
 					"Source": {
@@ -6073,6 +6190,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} · {1} {1}|plural(one=warning,other=warnings)"
+					},
+					"Translation": {
+						"Text": "{0} · {1} {1}|plural(one=warning,other=warnings)"
+					},
+					"Key": "TaskRowWarnings"
+				},
+				{
+					"Source": {
 						"Text": "{0} · {1} · {2}\n  {3}\n"
 					},
 					"Translation": {
@@ -6118,15 +6244,6 @@
 				},
 				{
 					"Source": {
-						"Text": "{0}: assets / total assets in this task"
-					},
-					"Translation": {
-						"Text": "{0}: assets / total assets in this task"
-					},
-					"Key": "TaskCountHelp"
-				},
-				{
-					"Source": {
 						"Text": "{0}: {1}"
 					},
 					"Translation": {
@@ -6160,6 +6277,34 @@
 						"Text": "{0}: {1} source components are not recreated. Their scene nodes are retained."
 					},
 					"Key": "UnsupportedSceneComponentCount"
+				}
+			]
+		},
+		{
+			"Namespace": "UObjectDisplayNames",
+			"Children": [
+				{
+					"Source": {
+						"Text": "Default Visible Asset Types"
+					},
+					"Translation": {
+						"Text": "Default Visible Asset Types"
+					},
+					"Key": "RE2UEBrowserSettings:DefaultVisibleAssetTypes"
+				}
+			]
+		},
+		{
+			"Namespace": "UObjectToolTips",
+			"Children": [
+				{
+					"Source": {
+						"Text": "File extensions shown in every RE asset library in this project. Hidden types remain available to import dependencies."
+					},
+					"Translation": {
+						"Text": "File extensions shown in every RE asset library in this project. Hidden types remain available to import dependencies."
+					},
+					"Key": "RE2UEBrowserSettings:DefaultVisibleAssetTypes"
 				}
 			]
 		}

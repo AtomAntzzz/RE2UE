@@ -27,5 +27,6 @@ namespace RE2UE
 	    const FREOperationRequest& Request,
 	    TSet<FString>& CompletedDependencies,
 	    FREItemResult& Result,
-	    FREImportChanges* SceneChanges = nullptr);
+	    FREImportChanges* SceneChanges = nullptr,
+	    TFunctionRef<void(FText, int32, int32)> Progress = [](FText, int32, int32) {});
 } // namespace RE2UE

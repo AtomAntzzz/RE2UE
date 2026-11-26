@@ -40,6 +40,8 @@ public:
 	TArray<FREImportMapping> GetMappingDetails(const FString& AssetKey) const;
 	DECLARE_MULTICAST_DELEGATE(FOnResultsChanged);
 	FOnResultsChanged OnResultsChanged;
+	DECLARE_MULTICAST_DELEGATE_OneParam(FOnTaskStage, const FString&);
+	FOnTaskStage OnTaskStage;
 	void RegisterLibrary(TSharedPtr<FREAssetLibrary> Library);
 	TSet<FString> GetKnownAvailableKeys(const FString& BindingId) const;
 	void InvalidateLibrary(const FString& LibraryId);

@@ -357,7 +357,7 @@ void FREImportChanges::Cleanup(FREItemResult& Result) const
 	}
 }
 
-bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& Completed, FREItemResult& Result, FREImportChanges* SceneChanges)
+bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& Completed, FREItemResult& Result, FREImportChanges* SceneChanges, TFunctionRef<void(FText, int32, int32)> Progress)
 {
 	if (Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || (IsPlayerLocomotionBank(Prepared.LogicalPath) && !Request.LocomotionTargetMesh.IsEmpty()))
 	{
@@ -743,8 +743,10 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		return false;
 	};
 	TMap<FString, UTexture*> Textures;
+	int32 TaskStageTexturesIndex = 0;
 	for (const auto& T : Prepared.Textures)
 	{
+		Progress(NSLOCTEXT("RE2UE", "TaskStageTextures", "Prepare textures"), TaskStageTexturesIndex++, Prepared.Textures.Num());
 		const FString Package = TextureTargetPackage(Request, T.LogicalPath, T.bSRGB);
 		bool bWrite;
 		auto* Texture = CastChecked<UTexture>(Acquire(Package, TextureClass(T.Shape), bWrite));
@@ -773,8 +775,10 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		Texture->MarkPackageDirty();
 	}
 	TArray<UMaterialInterface*> Materials;
+	int32 TaskStageMaterialsIndex = 0;
 	for (const auto& M : Prepared.Materials)
 	{
+		Progress(NSLOCTEXT("RE2UE", "TaskStageMaterials", "Prepare material instances"), TaskStageMaterialsIndex++, Prepared.Materials.Num());
 		const FString Logical = FPaths::GetPath(Prepared.LogicalPath) / (M.Data.Name + TEXT(".material"));
 		bool bWrite;
 		auto* Material = CastChecked<UMaterialInstanceConstant>(Acquire(TargetPackage(Request, Logical, TEXT("MI_")), UMaterialInstanceConstant::StaticClass(), bWrite));
@@ -866,8 +870,10 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 				    "Source motion trees, variables, joint maps and unbound curves are preserved for inspection. Runtime rules are not executed. Unbound curves lack a verified source hierarchy/default pose and are not playable AnimSequence assets.");
 			}
 		}
+		int32 TaskStageAnimationsIndex = 0;
 		for (const auto& Clip : Prepared.Motions.Clips)
 		{
+			Progress(NSLOCTEXT("RE2UE", "TaskStageAnimations", "Prepare animation sequences"), TaskStageAnimationsIndex++, Prepared.Motions.Clips.Num());
 			const FString Package = TargetPackage(Request, MotionLogicalPath(Prepared, Clip), TEXT("A_"));
 			bool bWrite;
 			auto* Sequence = CastChecked<UAnimSequence>(Acquire(Package, UAnimSequence::StaticClass(), bWrite));
@@ -893,6 +899,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	}
 	if (Prepared.Type == TEXT("mesh") || Prepared.Type == TEXT("stmesh"))
 	{
+		Progress(NSLOCTEXT("RE2UE", "TaskStageMesh", "Build mesh"), 0, 1);
 		FString Error;
 		bool bWrite;
 		if (Prepared.Mesh.Bones.IsEmpty())
@@ -912,17 +919,19 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			{
 				return Fail(MainPackage, Error);
 			}
-		}
-	}
-	FAssetCompilingManager::Get().FinishCompilationForObjects(ToSave);
-	for (UObject* Object : ToSave)
-	{
-		if (auto* Sequence = Cast<UAnimSequence>(Object))
-		{
 			if (Prepared.OwnedChain)
 			{
 				AttachOwnedChain(*Prepared.OwnedChain, Mesh, Request, Completed, Result);
 			}
+		}
+	}
+	FAssetCompilingManager::Get().FinishCompilationForObjects(ToSave);
+	int32 TaskStageSaveIndex = 0;
+	for (UObject* Object : ToSave)
+	{
+		Progress(NSLOCTEXT("RE2UE", "TaskStageSave", "Save asset packages"), TaskStageSaveIndex++, ToSave.Num());
+		if (auto* Sequence = Cast<UAnimSequence>(Object))
+		{
 			Sequence->WaitOnExistingCompression();
 			if (!Sequence->IsCompressedDataValid())
 			{

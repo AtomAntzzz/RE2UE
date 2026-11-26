@@ -1,6 +1,9 @@
 #include "Misc/AutomationTest.h"
 #include "UI/SRETaskResults.h"
-#include "Widgets/Input/SMultiLineEditableTextBox.h"
+#include "UI/SREAssetBrowser.h"
+#include "RE2UESubsystem.h"
+#include "Editor.h"
+#include "HAL/PlatformProcess.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Layout/SExpandableArea.h"
 #include "Widgets/Text/STextBlock.h"
@@ -19,15 +22,15 @@ class FRETaskResultsCaptureCommand : public IAutomationLatentCommand
 {
 	FAutomationTestBase* Test;
 	TSharedRef<SWindow> Window;
-	TSharedRef<SExpandableArea> LogArea;
+	TSharedRef<SRETaskResults> Results;
 	FString Directory;
 	int32 Frames = 0;
-	bool bExpanded = false;
+	int32 Shot = 0;
 
 public:
 	FRETaskResultsCaptureCommand(FAutomationTestBase* InTest, TSharedRef<SWindow> InWindow,
-		TSharedRef<SExpandableArea> InLogArea, const FString& InDirectory)
-		: Test(InTest), Window(InWindow), LogArea(InLogArea), Directory(InDirectory)
+		TSharedRef<SRETaskResults> InResults, const FString& InDirectory)
+		: Test(InTest), Window(InWindow), Results(InResults), Directory(InDirectory)
 	{
 	}
 
@@ -45,12 +48,22 @@ public:
 		if (!Test->TestTrue(TEXT("Capture native task results pixels"), FSlateApplication::Get().TakeScreenshot(Window, Pixels, Size))) return true;
 		TArray64<uint8> PNG;
 		FImageUtils::PNGCompressImageArray(Size.X, Size.Y, Pixels, PNG);
-		const FString Path = Directory / (bExpanded ? TEXT("task-results-expanded.png") : TEXT("task-results-collapsed.png"));
+		const TCHAR* Names[] = {TEXT("task-results-collapsed.png"), TEXT("task-results-expanded.png"), TEXT("task-results-cancelled.png")};
+		const FString Path = Directory / Names[Shot];
 		if (!Test->TestTrue(TEXT("Write task results PNG"), FFileHelper::SaveArrayToFile(PNG, *Path))) return true;
 		Test->AddInfo(FString::Printf(TEXT("Slate capture: %s (%d x %d)"), *Path, Size.X, Size.Y));
-		if (bExpanded) return true;
-		LogArea->SetExpanded(true);
-		bExpanded = true;
+		if (++Shot == 3) return true;
+		if (Shot == 1)
+		{
+			Results->Expanded.Add(0);
+			Results->List->RebuildList();
+		}
+		else
+		{
+			Results->CancelButton->SimulateClick();
+			Test->TestTrue(TEXT("Cancel button invokes bound request"), Results->GetTask.Execute().bCancelRequested);
+			Test->TestFalse(TEXT("Clicked button is disabled"), Results->CancelButton->IsEnabled());
+		}
 		Frames = 0;
 		return false;
 	}
@@ -59,73 +72,56 @@ public:
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRETaskResultsTest, "RE2UE.UI.TaskResults", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FRETaskResultsTest::RunTest(const FString&)
 {
-	FRETaskResult Queued;
-	Queued.Total = 20;
-	auto QueuedWidget = SNew(SRETaskResults)
-		.Validate(true)
-		.OnGetTask_Lambda([&Queued]() -> const FRETaskResult& { return Queued; })
-		.OnCancel(FSimpleDelegate::CreateLambda([] {}));
-	TestEqual(TEXT("All requested assets are pending before results are published"), QueuedWidget->CountTexts[4]->GetText().ToString(), FString(TEXT("20 / 20")));
-	Queued.Current = 7;
-	QueuedWidget->Refresh(0, 0);
-	TestEqual(TEXT("Preparation progress alone does not claim validated assets"), QueuedWidget->CountTexts[4]->GetText().ToString(), FString(TEXT("20 / 20")));
-	Queued.Items.SetNum(20);
-	Queued.Items[0].Outcome = EREItemOutcome::Validated;
-	Queued.State = ERETaskState::Running;
-	// The state change must publish results even if Current has not changed.
-	QueuedWidget->Refresh(0, 0);
-	TestEqual(TEXT("Publishing prepared results updates pending count"), QueuedWidget->CountTexts[4]->GetText().ToString(), FString(TEXT("19 / 20")));
-	TestEqual(TEXT("Publishing prepared results updates ready count"), QueuedWidget->CountTexts[0]->GetText().ToString(), FString(TEXT("1 / 20")));
-
-	// A warning must remain ready; failed/cancelled items must never inflate readiness.
-	FRETaskResult Task;
-	Task.Total = 5;
-	Task.Items.SetNum(5);
-	Task.Items[0].Outcome = EREItemOutcome::Validated;
-	Task.Items[0].Check = ERECheckState::Passed;
-	Task.Items[1].Key = TEXT("warning.mesh");
-	Task.Items[1].Outcome = EREItemOutcome::Validated;
-	Task.Items[1].Check = ERECheckState::Warning;
-	FREIssue Issue;
-	Issue.Message = TEXT("Missing optional material");
-	Task.Items[1].Issues.Add(Issue);
-	Task.Items[2].Outcome = EREItemOutcome::Failed;
-	Task.Items[3].Outcome = EREItemOutcome::Cancelled;
-	auto Widget = SNew(SRETaskResults)
-		.Validate(true)
-		.OnGetTask_Lambda([&Task]() -> const FRETaskResult& { return Task; })
-		.OnCancel(FSimpleDelegate::CreateLambda([] {}));
-	TestFalse(TEXT("Detailed log starts collapsed"), Widget->LogArea->IsExpanded());
-	TestTrue(TEXT("Collapsed log is not built"), Widget->LogText->GetText().IsEmpty());
-	TestEqual(TEXT("Warning is included in ready assets"), Widget->CountTexts[0]->GetText().ToString(), FString(TEXT("2 / 5")));
-	TestEqual(TEXT("Warning is also reported separately"), Widget->CountTexts[2]->GetText().ToString(), FString(TEXT("1 / 5")));
-	TestEqual(TEXT("Failed asset is reported"), Widget->CountTexts[3]->GetText().ToString(), FString(TEXT("1 / 5")));
-	TestEqual(TEXT("Unprocessed asset remains pending"), Widget->CountTexts[4]->GetText().ToString(), FString(TEXT("1 / 5")));
-	TestEqual(TEXT("Cancelled asset is separate"), Widget->CountTexts[5]->GetText().ToString(), FString(TEXT("1 / 5")));
-	Widget->LogArea->SetExpanded(true);
-	TestTrue(TEXT("Expanding shows diagnostic details"), Widget->LogText->GetText().ToString().Contains(Issue.Message));
-	Widget->LogArea->SetExpanded(false);
-	Task.Items[4].Outcome = EREItemOutcome::Validated;
-	Task.Items[4].Key = TEXT("finished.mesh");
-	Task.State = ERETaskState::Completed;
-	TestEqual(TEXT("Completed task stops refreshing"), Widget->Refresh(0, 0), EActiveTimerReturnType::Stop);
-	TestEqual(TEXT("Finished result updates ready count"), Widget->CountTexts[0]->GetText().ToString(), FString(TEXT("3 / 5")));
-	TestFalse(TEXT("Completed task cannot be cancelled"), Widget->CancelButton->IsEnabled());
-	TestFalse(TEXT("Collapsed log avoids rebuilding on completion"), Widget->LogText->GetText().ToString().Contains(TEXT("finished.mesh")));
-	Widget->LogArea->SetExpanded(true);
-	TestTrue(TEXT("Reopening completed log shows latest results"), Widget->LogText->GetText().ToString().Contains(TEXT("finished.mesh")));
-
-	// Validation-ready items are still pending during an import task.
+	auto Fixture = MakeShared<FRETaskResult>();
+	auto& Task = *Fixture;
 	Task.State = ERETaskState::Running;
-	Task.Items[0].Outcome = EREItemOutcome::Imported;
-	Task.Items[1].Outcome = EREItemOutcome::Skipped;
-	auto Import = SNew(SRETaskResults)
-		.Validate(false)
-		.OnGetTask_Lambda([&Task]() -> const FRETaskResult& { return Task; })
-		.OnCancel(FSimpleDelegate::CreateLambda([] {}));
-	TestEqual(TEXT("Import counts only imported assets"), Import->CountTexts[0]->GetText().ToString(), FString(TEXT("1 / 5")));
-	TestEqual(TEXT("Skipped assets are separate"), Import->CountTexts[1]->GetText().ToString(), FString(TEXT("1 / 5")));
-	TestEqual(TEXT("Prepared assets remain pending import"), Import->CountTexts[4]->GetText().ToString(), FString(TEXT("1 / 5")));
+	Task.Total = 4;
+	Task.Current = 3;
+	Task.Items.SetNum(4);
+	Task.RequestPaths = {TEXT("character/ch001_00_10.mesh"), TEXT("motion/plc_basemove.motlist"),
+		TEXT("character/ch031_00_70_B.mesh"), TEXT("scene/evc0406_chara.scn")};
+	Task.Items[0].Outcome = EREItemOutcome::Validated;
+	Task.ActiveItem = 0;
+	Task.Stages.Add(0, {{NSLOCTEXT("RE2UE", "TaskStagePrepare", "Check source and dependencies"),1,1},
+		{NSLOCTEXT("RE2UE", "TaskStageMaterials", "Prepare material instances"),3,8}});
+	FREDependencyInfo Dependency;
+	Dependency.Path = TEXT("character/body_alb.tex");
+	Dependency.bAvailable = Dependency.bChecked = true;
+	Task.Items[0].Dependencies.Add(Dependency);
+	Task.Items[1].Outcome = EREItemOutcome::Imported;
+	Task.Items[2].Outcome = EREItemOutcome::Imported;
+	Task.Items[2].Check = ERECheckState::Warning;
+	Task.Items[2].Issues.AddDefaulted_GetRef().Code = TEXT("KeptExisting");
+	Task.Items[2].Issues.AddDefaulted_GetRef().Code = TEXT("ModelPartsContextChecked");
+	Task.Items[2].Issues.AddDefaulted_GetRef().Message = TEXT("Missing optional material");
+	auto Widget = SNew(SRETaskResults)
+		.Header(FText::FromString(TEXT("ONI · /Game/Characters"))).Validate(false)
+		.OnGetTask_Lambda([Fixture]() -> const FRETaskResult& { return *Fixture; })
+		.OnCancel_Lambda([Fixture]
+		{
+			Fixture->bCancelRequested = true;
+			Fixture->Items[3].Outcome = EREItemOutcome::Cancelled;
+			Fixture->Message = NSLOCTEXT("RE2UE", "CancellingMainAssetsAlreadyBeingSavedWillFinishFirst", "Cancelling; main assets already being saved will finish first").ToString();
+		});
+	TestEqual(TEXT("Only request rows"), Widget->Rows.Num(), 4);
+	TestTrue(TEXT("Prepared item remains pending import"), Widget->ProcessedText->GetText().ToString().Contains(TEXT("2 / 4")));
+	TestTrue(TEXT("Warning visible on successful parent"), Widget->RowStatus(2).ToString().Contains(TEXT("1")));
+	TestTrue(TEXT("Real substage count"), Widget->Details(0).ToString().Contains(TEXT("3 / 8")));
+	TestTrue(TEXT("Dependency appears under owner"), Widget->Details(0).ToString().Contains(Dependency.Path));
+	TestTrue(TEXT("Issue detail appears under owner"), Widget->Details(2).ToString().Contains(TEXT("Missing optional material")));
+	TestTrue(TEXT("Remaining item can be cancelled"), Widget->CancelButton->IsEnabled());
+	Task.bCancelRequested = true;
+	Widget->Refresh(0, 0);
+	TestFalse(TEXT("Cancel cannot be requested twice"), Widget->CancelButton->IsEnabled());
+	Task.bCancelRequested = false;
+	Task.Items[3].Outcome = EREItemOutcome::Cancelled;
+	Widget->Refresh(0, 0);
+	TestTrue(TEXT("Cancelled row is resolved without completing current item"), Widget->ProcessedText->GetText().ToString().Contains(TEXT("3 / 4")));
+	auto Validate = SNew(SRETaskResults).Validate(true)
+		.OnGetTask_Lambda([Fixture]() -> const FRETaskResult& { return *Fixture; });
+	TestTrue(TEXT("Validated is final for verification"), Validate->ProcessedText->GetText().ToString().Contains(TEXT("4 / 4")));
+	Task.Items[3].Outcome = EREItemOutcome::Pending;
+	Widget->Refresh(0, 0);
 
 	const FString CaptureDirectory = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_UI_CAPTURE_DIR"));
 	if (!CaptureDirectory.IsEmpty())
@@ -136,35 +132,101 @@ bool FRETaskResultsTest::RunTest(const FString&)
 			return true;
 		}
 		if (!TestTrue(TEXT("Create Slate capture directory"), IFileManager::Get().MakeDirectory(*CaptureDirectory, true))) return false;
-		auto CaptureTask = MakeShared<FRETaskResult>();
-		CaptureTask->State = ERETaskState::Completed;
-		CaptureTask->Progress = 1;
-		CaptureTask->Current = CaptureTask->Total = 20;
-		CaptureTask->Message = NSLOCTEXT("RE2UE", "Completed", "Completed").ToString();
-		for (int32 Index = 0; Index < 20; ++Index)
-		{
-			FREItemResult Item;
-			Item.Key = FString::Printf(TEXT("environment/props/validation_fixture_%02d.mesh"), Index + 1);
-			Item.Source = ERESourceState::Available;
-			Item.Outcome = EREItemOutcome::Validated;
-			Item.Check = Index < 3 ? ERECheckState::Warning : ERECheckState::Passed;
-			if (Index < 3) Item.Issues.Add(Issue);
-			CaptureTask->Items.Add(MoveTemp(Item));
-		}
-		auto CaptureWidget = SNew(SRETaskResults)
-			.Header(FText::Format(NSLOCTEXT("RE2UE", "TaskHeader", "{0} · {1}"), FText::FromString(TEXT("DD2")), NSLOCTEXT("RE2UE", "Validate", "Validate")))
-			.Validate(true)
-			.OnGetTask_Lambda([CaptureTask]() -> const FRETaskResult& { return *CaptureTask; })
-			.OnCancel(FSimpleDelegate::CreateLambda([] {}));
 		auto Window = SNew(SWindow)
 			.Title(NSLOCTEXT("RE2UE", "RE2UETaskResults", "RE2UE Task Results"))
-			.SizingRule(ESizingRule::Autosized).SupportsMaximize(false).SupportsMinimize(false)
+			.ClientSize(FVector2D(720, 440)).SupportsMaximize(false).SupportsMinimize(false)
 			.FocusWhenFirstShown(false).ActivationPolicy(EWindowActivationPolicy::Never)
 			[
-				SNew(SBox).WidthOverride(860)[CaptureWidget]
+				Widget
 			];
+		Widget->Expanded.Reset();
 		FSlateApplication::Get().AddWindow(Window);
-		ADD_LATENT_AUTOMATION_COMMAND(FRETaskResultsCaptureCommand(this, Window, CaptureWidget->LogArea.ToSharedRef(), CaptureDirectory));
+		ADD_LATENT_AUTOMATION_COMMAND(FRETaskResultsCaptureCommand(this, Window, Widget, CaptureDirectory));
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRERealTaskWindowTest, "RE2UE.UI.OnimushaTaskCapture", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRERealTaskWindowTest::RunTest(const FString&)
+{
+	const FString Directory = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_UI_CAPTURE_DIR"));
+	if (Directory.IsEmpty() || GUsingNullRHI)
+	{
+		AddInfo(TEXT("Real import screenshot requires RE2UE_UI_CAPTURE_DIR and a graphics RHI."));
+		return true;
+	}
+	auto* Service = GEditor->GetEditorSubsystem<URE2UESubsystem>();
+	const FString Game = TEXT("ONIMUSHA");
+	const FString Path = TEXT("art/model/character/ch0/ch001_00/10/ch001_00_10.mesh");
+	const FString Package = FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Libraries/ONIMUSHA.reassetlib");
+	auto Library = MakeShared<FREAssetLibrary>();
+	FString Error;
+	if (!TestTrue(TEXT("Load installed Onimusha library"), Library->Load(Package, Game, Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	const auto* Entry = Library->Entries.FindByPredicate([&](const auto& Item){ return Item->Path.Equals(Path, ESearchCase::IgnoreCase); });
+	if (!TestNotNull(TEXT("Find real head mesh in catalog"), Entry)) return false;
+	Service->RegisterLibrary(Library);
+	FREOperationRequest Request;
+	Request.BindingId = Request.LibraryId = Game;
+	Request.ImportRoot = TEXT("/Game/RE2UEAcceptance/TaskWindow_") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	Request.AssetKeys.Add((*Entry)->Key);
+	auto Browser = SNew(SREAssetBrowser);
+	const FString Id = Service->StartImport(Request);
+	Browser->ShowTask(Id, Request, false);
+	auto Window = Browser->Windows.Last().Pin().ToSharedRef();
+	const double Deadline = FPlatformTime::Seconds() + 180;
+	FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared<FFunctionLatentCommand>([this, Service, Browser, Window, Id, Directory, Deadline, FirstTerminal = 0.]() mutable
+	{
+		const auto& Task = *Service->FindTask(Id);
+		if (Task.State == ERETaskState::Preparing || Task.State == ERETaskState::Running)
+		{
+			if (FPlatformTime::Seconds() < Deadline) return false;
+			Service->CancelTask(Id);
+			AddError(TEXT("Timed out waiting for real Onimusha import"));
+		}
+		if (FirstTerminal == 0.)
+		{
+			FirstTerminal = FPlatformTime::Seconds();
+			return false;
+		}
+		if (FPlatformTime::Seconds() - FirstTerminal < .5) return false;
+		const bool bImported = Task.Items.Num() == 1 && Task.Items[0].Outcome == EREItemOutcome::Imported;
+		TestTrue(TEXT("Real source imported through task service"), bImported);
+		if (bImported)
+		{
+			AddInfo(Task.Items[0].MainAsset);
+			const auto* Stages = Task.Stages.Find(0);
+			TestTrue(TEXT("Real preparation, materials, mesh and package save reported"), Stages && Stages->Num() >= 4);
+			if (Stages)
+			{
+				for (const auto& Stage : *Stages)
+				{
+					AddInfo(FString::Printf(TEXT("%s %d/%d"), *Stage.Label.ToString(), Stage.Done, Stage.Total));
+					TestEqual(TEXT("Completed stage reached actual total"), Stage.Done, Stage.Total);
+				}
+			}
+		}
+		else
+		{
+			AddError(Task.Message);
+			for (const auto& Item : Task.Items)
+			{
+				for (const auto& Issue : Item.Issues) AddInfo(Issue.Message);
+			}
+		}
+		TArray<FColor> Pixels;
+		FIntVector Size;
+		if (TestTrue(TEXT("Capture actual browser task window"), FSlateApplication::Get().TakeScreenshot(Window, Pixels, Size)))
+		{
+			TArray64<uint8> PNG;
+			FImageUtils::PNGCompressImageArray(Size.X, Size.Y, Pixels, PNG);
+			TestTrue(TEXT("Write actual task window PNG"), FFileHelper::SaveArrayToFile(PNG, *(Directory / TEXT("task-results-onimusha.png"))));
+		}
+		Window->RequestDestroyWindow();
+		return true;
+	}));
 	return true;
 }

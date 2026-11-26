@@ -224,6 +224,14 @@ struct RE2UEEDITOR_API FREItemResult
 	TMap<FString, FString> UsedVersions;
 };
 
+// In-memory execution evidence for the task window. Catalog and mapping caches store item results separately.
+struct FRETaskStage
+{
+	FText Label;
+	int32 Done = 0;
+	int32 Total = 0;
+};
+
 USTRUCT(BlueprintType)
 struct RE2UEEDITOR_API FRETaskResult
 {
@@ -234,6 +242,10 @@ struct RE2UEEDITOR_API FRETaskResult
 	ERETaskState State = ERETaskState::Preparing;
 	UPROPERTY(BlueprintReadOnly)
 	float Progress = 0;
+	TArray<FString> RequestPaths;
+	TMap<int32, TArray<FRETaskStage>> Stages;
+	int32 ActiveItem = INDEX_NONE;
+	bool bCancelRequested = false;
 	UPROPERTY(BlueprintReadOnly)
 	FString Message;
 	UPROPERTY(BlueprintReadOnly)

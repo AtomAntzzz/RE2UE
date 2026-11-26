@@ -68,6 +68,8 @@ struct FREJob
 	TArray<FREPreparedAsset> Prepared;
 	int32 Next = 0;
 	TAtomic<int32> PreparedCount{0};
+	TAtomic<int32> ReadingIndex{INDEX_NONE};
+	int32 KeepOnCancel = INDEX_NONE;
 	TSet<FString> CompletedDependencies;
 	TWeakObjectPtr<UWorld> World;
 	TWeakObjectPtr<ULevel> Level;
@@ -351,6 +353,7 @@ FString URE2UESubsystem::Start(const FREOperationRequest& Request, bool bImport)
 		FREItemResult Item;
 		Item.Key = Key;
 		Job->Result.Items.Add(Item);
+		Job->Result.RequestPaths.Add(Job->Library->ByKey.FindChecked(Key)->Path);
 	}
 	if (bImport && Request.bPlace)
 	{
@@ -397,7 +400,20 @@ bool URE2UESubsystem::CancelTask(const FString& Id)
 	{
 		if (Job->Result.Id == Id && (Job->Result.State == ERETaskState::Preparing || Job->Result.State == ERETaskState::Running))
 		{
+			if (Job->Result.bCancelRequested)
+			{
+				return true;
+			}
 			Job->bCancel = true;
+			Job->Result.bCancelRequested = true;
+			Job->KeepOnCancel = Job->Preparing.IsValid() ? Job->ReadingIndex.Load() : Job->Result.ActiveItem;
+			for (int32 I = Job->Next; I < Job->Result.Items.Num(); ++I)
+			{
+				if (I != Job->KeepOnCancel)
+				{
+					Job->Result.Items[I].Outcome = EREItemOutcome::Cancelled;
+				}
+			}
 			Job->Result.Message = NSLOCTEXT("RE2UE", "CancellingMainAssetsAlreadyBeingSavedWillFinishFirst", "Cancelling; main assets already being saved will finish first").ToString();
 			return true;
 		}
@@ -565,6 +581,7 @@ bool URE2UESubsystem::Tick(float)
 	{
 		Job->Result.State = bCancelled ? ERETaskState::Cancelled : ERETaskState::Completed;
 		Job->Result.Progress = 1;
+		Job->Result.ActiveItem = INDEX_NONE;
 		Job->Result.Phase = bCancelled ? NSLOCTEXT("RE2UE", "Cancelled", "Cancelled").ToString() : NSLOCTEXT("RE2UE", "Completed", "Completed").ToString();
 		Job->Result.Current = Job->Next;
 		int32 Imported = 0, Skipped = 0, Failed = 0, Validated = 0, Cancelled = 0;
@@ -726,6 +743,7 @@ bool URE2UESubsystem::Tick(float)
 			FREMaterialResolver MaterialResolver(Job->Binding.Root / TEXT("natives") / Job->Binding.Platform, *Job->Library);
 			for (int32 I = 0; I < Seeds.Num(); ++I)
 			{
+				Job->ReadingIndex = I;
 				if (Job->bCancel)
 				{
 					break;
@@ -770,6 +788,7 @@ bool URE2UESubsystem::Tick(float)
 				}
 				Job->PreparedCount = I + 1;
 			}
+			Job->ReadingIndex = INDEX_NONE;
 			return Seeds;
 		});
 		return true;
@@ -778,6 +797,7 @@ bool URE2UESubsystem::Tick(float)
 	{
 		if (!Job->Preparing.IsReady())
 		{
+			Job->Result.ActiveItem = Job->ReadingIndex.Load();
 			Job->Result.Current = Job->PreparedCount.Load();
 			Job->Result.Progress = float(Job->Result.Current) / Job->Result.Total;
 			Job->Result.Message = FString::Printf(TEXT("%s · %d / %d"), *Job->Result.Phase, Job->Result.Current, Job->Result.Total);
@@ -787,18 +807,29 @@ bool URE2UESubsystem::Tick(float)
 		for (int32 I = 0; I < Job->Prepared.Num(); ++I)
 		{
 			Job->Result.Items[I] = Job->Prepared[I].Result;
+			// The request is resolved only after game-thread publication, including mapping checks.
+			Job->Result.Items[I].Outcome = EREItemOutcome::Pending;
+			if (I < Job->PreparedCount.Load())
+			{
+				Job->Result.Stages.FindOrAdd(I).Add({NSLOCTEXT("RE2UE", "TaskStagePrepare", "Check source and dependencies"), 1, 1});
+			}
 		}
+		Job->Result.ActiveItem = INDEX_NONE;
 		if (Job->bCancel)
 		{
-			for (auto& Item : Job->Result.Items)
+			for (int32 I = 0; I < Job->Result.Items.Num(); ++I)
 			{
-				if (Item.Outcome == EREItemOutcome::Validated)
+				if (I != Job->KeepOnCancel || I >= Job->PreparedCount.Load())
 				{
-					Item.Outcome = EREItemOutcome::Cancelled;
+					Job->Result.Items[I].Outcome = EREItemOutcome::Cancelled;
 				}
 			}
-			Finish(true);
-			return true;
+			if (Job->KeepOnCancel == INDEX_NONE || Job->KeepOnCancel >= Job->PreparedCount.Load())
+			{
+				Finish(true);
+				return true;
+			}
+			Job->Next = Job->KeepOnCancel;
 		}
 		Job->Result.State = ERETaskState::Running;
 		Job->Result.Phase = Job->bImport ? NSLOCTEXT("RE2UE", "CreatingAndSavingAssets", "Creating and saving assets").ToString()
@@ -831,7 +862,7 @@ bool URE2UESubsystem::Tick(float)
 			for (int32 I = 0; I < Job->Prepared.Num(); ++I)
 			{
 				auto& P = Job->Prepared[I];
-				if (P.Result.Outcome != EREItemOutcome::Validated)
+				if ((Job->bCancel && I != Job->KeepOnCancel) || P.Result.Outcome != EREItemOutcome::Validated)
 				{
 					continue;
 				}
@@ -861,11 +892,11 @@ bool URE2UESubsystem::Tick(float)
 		}
 		return true;
 	}
-	if (Job->bCancel)
+	if (Job->bCancel && Job->Next != Job->KeepOnCancel)
 	{
 		for (int32 I = Job->Next; I < Job->Result.Items.Num(); ++I)
 		{
-			if (Job->Result.Items[I].Outcome == EREItemOutcome::Validated)
+			if (Job->Result.Items[I].Outcome == EREItemOutcome::Validated || Job->Result.Items[I].Outcome == EREItemOutcome::Pending)
 			{
 				Job->Result.Items[I].Outcome = EREItemOutcome::Cancelled;
 			}
@@ -895,7 +926,30 @@ bool URE2UESubsystem::Tick(float)
 				}
 			}
 		}
-		RE2UE::ImportPrepared(Prepared, Job->Request, Job->CompletedDependencies, Result);
+		Job->Result.ActiveItem = Job->Next;
+		const auto RecordStage = [&](FText Label, int32 Done, int32 Total)
+		{
+			auto& Stages = Job->Result.Stages.FindOrAdd(Job->Next);
+			if (Stages.IsEmpty() || !Stages.Last().Label.IdenticalTo(Label))
+			{
+				if (!Stages.IsEmpty())
+				{
+					Stages.Last().Done = Stages.Last().Total;
+				}
+				Stages.Add({Label, Done, Total});
+			}
+			else
+			{
+				Stages.Last().Done = Done;
+			}
+			OnTaskStage.Broadcast(Job->Result.Id);
+		};
+		RecordStage(NSLOCTEXT("RE2UE", "TaskStageImport", "Import prepared asset"), 0, 1);
+		if (RE2UE::ImportPrepared(Prepared, Job->Request, Job->CompletedDependencies, Result, nullptr, RecordStage))
+		{
+			auto& Last = Job->Result.Stages.FindChecked(Job->Next).Last();
+			Last.Done = Last.Total;
+		}
 	}
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Imported)
 	{
@@ -1019,6 +1073,7 @@ bool URE2UESubsystem::Tick(float)
 	{
 		AddMappingIssues(Result, GetMappingDetails(Result.Key));
 	}
+	Job->Result.ActiveItem = INDEX_NONE;
 	Job->Result.Items[Job->Next] = MoveTemp(Result);
 	// Animation keys are no longer needed after this item's result is published.
 	Prepared.Motions = FREMotionList();
@@ -1035,9 +1090,10 @@ bool URE2UESubsystem::Tick(float)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREValidationNotificationsTest, "RE2UE.Tasks.ValidationNotifications", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREValidationNotificationsTest::RunTest(const FString&)
 {
-	for (int32 Case = 0; Case < 3; ++Case)
+	for (int32 Case = 0; Case < 4; ++Case)
 	{
-		const bool bImport = Case == 2;
+		const bool bImport = Case >= 2;
+		const bool bCancelDuringItem = Case == 3;
 		const bool bCancelAfterFirst = Case == 1;
 		TStrongObjectPtr<URE2UESubsystem> Subsystem(NewObject<URE2UESubsystem>());
 		Subsystem->Service = MakeUnique<FRE2UEService>();
@@ -1055,13 +1111,29 @@ bool FREValidationNotificationsTest::RunTest(const FString&)
 			// Failed import publication tests the notification path without creating an asset.
 			Job->Prepared[I].Result.Outcome = bImport ? EREItemOutcome::Failed : EREItemOutcome::Validated;
 		}
+		if (bCancelDuringItem)
+		{
+			// An empty MDF deterministically fails its own preflight after the cancel request.
+			// The next item must be cancelled, while the active item must publish its real outcome.
+			Job->Prepared[0].Type = TEXT("mdf2");
+			Job->Prepared[0].Result.Outcome = EREItemOutcome::Validated;
+			Subsystem->OnTaskStage.AddLambda([&](const FString& Id)
+			{
+				TestTrue(TEXT("Cancel at actual import boundary"), Subsystem->CancelTask(Id));
+				TestEqual(TEXT("Waiting item immediately resolves as cancelled"), Job->Result.Items[1].Outcome, EREItemOutcome::Cancelled);
+			});
+		}
 		Subsystem->Service->Jobs.Add(Job);
 		int32 Notifications = 0;
 		Subsystem->OnResultsChanged.AddLambda([&Notifications] { ++Notifications; });
 		Subsystem->Tick(0);
 		TestEqual(TEXT("Per-item progress still advances"), Job->Result.Current, 1);
 		TestEqual(TEXT("Only imports notify after the first item"), Notifications, bImport ? 1 : 0);
-		if (bCancelAfterFirst)
+		if (bCancelDuringItem)
+		{
+			TestEqual(TEXT("Current item retains its real result"), Job->Result.Items[0].Outcome, EREItemOutcome::Failed);
+		}
+		else if (bCancelAfterFirst)
 		{
 			Job->bCancel = true;
 		}
@@ -1072,8 +1144,8 @@ bool FREValidationNotificationsTest::RunTest(const FString&)
 			TestEqual(TEXT("Only imports notify after the second item"), Notifications, bImport ? 2 : 0);
 		}
 		Subsystem->Tick(0);
-		TestTrue(TEXT("Terminal state preserves cancellation/completion"), Job->Result.State == (bCancelAfterFirst ? ERETaskState::Cancelled : ERETaskState::Completed));
-		TestEqual(TEXT("Finish emits one final change notification"), Notifications, bImport ? 3 : 1);
+		TestTrue(TEXT("Terminal state preserves cancellation/completion"), Job->Result.State == ((bCancelAfterFirst || bCancelDuringItem) ? ERETaskState::Cancelled : ERETaskState::Completed));
+		TestEqual(TEXT("Finish emits one final change notification"), Notifications, bCancelDuringItem ? 2 : (bImport ? 3 : 1));
 	}
 	return true;
 }
