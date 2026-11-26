@@ -1,0 +1,77 @@
+{
+  "total": 7496,
+  "namedVerified": 11,
+  "protectedWorkspaceJP2": 11762,
+  "games": {
+    "PRAGMATA": {
+      "publishedDecoded": 5902,
+      "identicalBytesToOld": 9,
+      "namedVerified": 8,
+      "retainedWorkspaceJP2": 7306,
+      "packageSHA256": "5620486168e931bc9ae9be88b5b6927f55b2f457baf1f3ef64b482e61d91bcab"
+    },
+    "ONIMUSHA": {
+      "publishedDecoded": 1594,
+      "identicalBytesToOld": 0,
+      "namedVerified": 3,
+      "retainedWorkspaceJP2": 4067,
+      "packageSHA256": "fd5329172866e552c89d9a4deb9eac7245d98bbcc2667f6be3bd944bbc379567"
+    },
+    "MHWILDS": {
+      "retainedWorkspaceJP2": 389,
+      "packageSHA256": "4f483aad41054c3526e4ffb8e70fa86e720940e6a053cea6a0d838c2064d3a9b"
+    },
+    "DD2": {
+      "retainedWorkspaceJP2": 0,
+      "packageSHA256": "fb7b693a9b0631a0b1520248ec10f38ccccceb06c01e7799aa7403b8c1ac4395"
+    }
+  },
+  "renderDLL": "79F342746EAB043DA5BD946F4C80660F35FD64C75E38B6CCA6A4F3317DEEF343",
+  "verifiedPackageOverride": {
+    "game": "PRAGMATA",
+    "path": "environment/sm/sm2x/sm26/sm26_008/sm26_008_09.mesh",
+    "workspaceJP2": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\PRAGMATA.reassetlib.workspace\\Thumbnails\\sm26_008_09.mesh-3316047106.jp2",
+    "original": "14fc64a3f2a0a891ac9728e40e124e6ed9c5240296b268f1d00ac410fdb7847a",
+    "originalBytes": 16371,
+    "new": "d35dee7bdde5aaca31f58697b1174df78984da41b7964ba575168d2e3244628b",
+    "backup": "F:\\Reverse\\REEngine\\output\\RE2UE-PropMaterials\\thumb-refresh\\backup\\PRAGMATA\\sm26_008_09.mesh-3316047106.jp2",
+    "proof": "docs/acceptance/evidence/2026-11-18-three-game-library-ui.json:84",
+    "sourceLOD0Changed": true
+  },
+  "g004EditorReadback": {
+    "pid": 25420,
+    "module": "UnrealEditor-RE2UEEditor-2026112702.dll",
+    "currentImages": {
+      "PRAGMATA": 5902,
+      "ONIMUSHA": 1594
+    },
+    "unchangedPackages": [
+      "PRAGMATA",
+      "ONIMUSHA",
+      "MHWILDS",
+      "DD2"
+    ]
+  },
+  "g004LoadedModule": {
+    "tests": [
+      {
+        "fullTestPath": "RE2UE.Mesh.MPLY.MaterialNameIndex",
+        "state": "Success"
+      },
+      {
+        "fullTestPath": "RE2UE.ThumbnailRender.Orientation",
+        "state": "Success"
+      }
+    ],
+    "sha256": "2246925D6AD08D5CA1C1F812467A296898E1BAA6977DE9399D587D7A47009FB1",
+    "pid": 72216,
+    "loaded": "F:\\UEProject\\G004\\Plugins\\RE2UE\\Binaries\\Win64\\UnrealEditor-RE2UEEditor-2026112702.dll",
+    "exit": 0
+  },
+  "localManifests": [
+    "thumb-refresh/published.json",
+    "thumb-refresh/packaged-local-override.json",
+    "thumb-refresh/verified.json",
+    "g004-thumbnail-reread.json"
+  ]
+}
