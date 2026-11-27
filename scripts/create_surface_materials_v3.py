@@ -601,9 +601,9 @@ def create_surface(family, functions, textures, scratch):
                 'A': g.op('DotProduct', inputs={'A': delta, 'B': delta})})
             face = runpy.run_path(str(Path(__file__).with_name('onimusha_face_graph.py')))[
                 'build_face_inputs'](g, functions, textures, uv0, view_ts, distance_squared_m)
-            for name, value in face.items():
-                if name != 'SourceCavity':
-                    roots[name] = g.switch('UseOnimushaFace', roots[name], value)
+            for root, value in face.items():
+                if root != 'SourceCavity':
+                    roots[root] = g.switch('UseOnimushaFace', roots[root], value)
             limitations.append('PL_Face neutral atlas/MicroSkin/static sweat inputs; non-zero source wrinkle controls are diagnosed and retained as a neutral approximation. Source cavity is not substituted for AO. Native scattering does not reproduce SSSChannel/distance/FOV lighting; runtime state and expression drivers are not executed.')
 
         if family == 'Layered':
@@ -645,8 +645,8 @@ def create_surface(family, functions, textures, scratch):
             roots['Normal'] = g.op('Normalize', inputs={'Input': channel(broken, 'Normal')})
             prag = runpy.run_path(str(Path(__file__).with_name('pragmata_lymo_graph.py')))[
                 'build_inputs'](g, functions, textures, uv0, uv1)
-            for name, value in prag.items():
-                roots[name] = g.switch('UsePragLymo', roots[name], value)
+            for root, value in prag.items():
+                roots[root] = g.switch('UsePragLymo', roots[root], value)
             limitations.append('LDOA/vertex or LYMO B/R/G texture layers; height masks, dirt/wear response and world projection remain unsupported.')
             limitations.append('The three exact PRAG Dirt masters opt into source wear-weighted layers, unique alpha color, dirt and independent UV selectors. Source cavity/debug coloring and lighting remain separate limitations.')
 
