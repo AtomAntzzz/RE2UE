@@ -1,6 +1,7 @@
 #include "REExtractionDependencies.h"
 #include "Formats/REDependencyReader.h"
 #include "Formats/REModelPartsReader.h"
+#include "Formats/RESceneReader.h"
 #include "Formats/REMotbankReader.h"
 #include "Formats/REMotlistReader.h"
 #include "Formats/REMotfsmReader.h"
@@ -76,7 +77,7 @@ namespace
 			TArray<FString> Containers;
 			for (const FREPakExtractItem& Item : Plan.Items)
 			{
-				if (Item.ResourcePath.Contains(TEXT(".motbank.")) || Item.ResourcePath.Contains(TEXT(".motfsm2.")) || Item.ResourcePath.Contains(TEXT(".fsmv2.")) || Item.ResourcePath.Contains(TEXT(".motlist.")) || IsSceneContainer(Item.ResourcePath) || (Library.Game == TEXT("ONIMUSHA") && Item.ResourcePath.EndsWith(TEXT(".user.3"))))
+				if (Item.ResourcePath.EndsWith(TEXT(".mot.65")) || Item.ResourcePath.Contains(TEXT(".motbank.")) || Item.ResourcePath.Contains(TEXT(".motfsm2.")) || Item.ResourcePath.Contains(TEXT(".fsmv2.")) || Item.ResourcePath.Contains(TEXT(".motlist.")) || IsSceneContainer(Item.ResourcePath) || (Library.Game == TEXT("ONIMUSHA") && Item.ResourcePath.EndsWith(TEXT(".user.3"))))
 				{
 					Containers.AddUnique(Item.ResourcePath);
 				}
@@ -177,6 +178,17 @@ namespace
 						continue;
 					}
 					for (const auto& Action : List.ExternalActions) References.AddUnique(Action.ResourcePath);
+					References.Append(RE2UE::MotionJointMapPaths(List));
+				}
+				else if (Source.EndsWith(TEXT(".mot.65")))
+				{
+					FREMotionClip Clip;
+					if (!RE2UE::ReadMot(Bytes, Source, Clip, ContainerError))
+					{
+						Plan.Issues.Add({Source, FString(), ContainerError});
+						continue;
+					}
+					if (!Clip.JointMapPath.IsEmpty()) References.Add(Clip.JointMapPath.ToLower());
 				}
 				else
 				{
@@ -247,7 +259,7 @@ namespace
 					IndexPath(Resource);
 					if (IsMdf(Resource)) MaterialsToExpand.Add(Resource);
 					if ((Type == TEXT("mesh") || Type == TEXT("stmesh")) && !bAlreadySeen) Meshes.Add({Resource, {}, {}});
-					if (Type == TEXT("motbank") || Type == TEXT("motfsm2") || Type == TEXT("fsmv2") || Type == TEXT("motlist") || Type == TEXT("scn") || Type == TEXT("pfb") || (Library.Game == TEXT("ONIMUSHA") && Type == TEXT("user")))
+					if (Resource.EndsWith(TEXT(".mot.65")) || Type == TEXT("motbank") || Type == TEXT("motfsm2") || Type == TEXT("fsmv2") || Type == TEXT("motlist") || Type == TEXT("scn") || Type == TEXT("pfb") || (Library.Game == TEXT("ONIMUSHA") && Type == TEXT("user")))
 					{
 						Containers.AddUnique(Resource);
 					}
@@ -317,7 +329,12 @@ namespace
 			TMap<FString, int32> Unresolved;
 			for (int32 I = 0; I < Meshes.Num(); ++I)
 			{
-				if (Meshes[I].Candidates.IsEmpty() && !Meshes[I].Names.IsEmpty())
+				const auto& Mesh = Meshes[I];
+				// A standalone DMC5 model with competing sibling MDFs needs its renderer owners on disk.
+				const FString Exact = FPaths::GetBaseFilename(FPaths::GetBaseFilename(Mesh.Path, false), false) + TEXT(".mdf2.");
+				const bool bCompeting = Library.Game == TEXT("DMC5") && Mesh.Candidates.Num() > 1 &&
+				    !Mesh.Candidates.ContainsByPredicate([&](const FString& Path) { return Path.StartsWith(Exact); });
+				if ((Mesh.Candidates.IsEmpty() || bCompeting) && !Mesh.Names.IsEmpty())
 				{
 					Unresolved.Add(Meshes[I].Path, I);
 				}
@@ -539,6 +556,8 @@ namespace
 		}
 		bool ScanAssociations(const TMap<FString, int32>& Unresolved)
 		{
+			TMap<int32, TArray<FString>> RendererCandidates;
+			TSet<int32> IncompleteRenderers;
 			TArray<FString> Sources = ResourceFiles.Array();
 			Sources.Sort();
 			for (const FString& Source : Sources)
@@ -589,6 +608,40 @@ namespace
 						Candidates.AddUnique(Prefix + Reference + TEXT(".") + Version);
 					}
 				}
+				if (Library.Game == TEXT("DMC5"))
+				{
+					if (MatchingMeshes.IsEmpty()) continue;
+					FREScene Container;
+					if (!RE2UE::ReadScene(Bytes, Source, Container, ReadError))
+					{
+						Plan.Issues.Add({Source, FString(), ReadError});
+						for (int32 Index : MatchingMeshes) IncompleteRenderers.Add(Index);
+						continue;
+					}
+					for (const FRESceneNode& Node : Container.Nodes)
+					{
+						for (const FRESceneMesh& Renderer : Node.Meshes)
+						{
+							if (Renderer.Mesh.IsEmpty()) continue;
+							for (int32 Index : MatchingMeshes)
+							{
+								const auto& Mesh = Meshes[Index];
+								if (!Mesh.Path.StartsWith(Prefix + Renderer.Mesh + TEXT("."))) continue;
+								const FString* Assigned = Candidates.FindByPredicate([&](const FString& Path)
+								{
+									return !Renderer.Material.IsEmpty() && Path.StartsWith(Prefix + Renderer.Material + TEXT("."));
+								});
+								if (Assigned && Archives.Find(*Assigned) && Matches(*Assigned, Mesh.Names))
+									RendererCandidates.FindOrAdd(Index).AddUnique(*Assigned);
+								else
+									IncompleteRenderers.Add(Index);
+							}
+						}
+					}
+					Add(Source, FString::JoinBy(MatchingMeshes, TEXT(", "), [&](int32 I) { return Meshes[I].Path; }),
+					    NSLOCTEXT("RE2UE", "ExtractKindReferences", "Resource references").ToString(), false);
+					continue;
+				}
 				bool bUsed = false;
 				for (int32 Index : MatchingMeshes)
 				{
@@ -613,6 +666,11 @@ namespace
 					    NSLOCTEXT("RE2UE", "ExtractKindReferences", "Resource references").ToString(),
 					    false);
 				}
+			}
+			for (auto& Pair : RendererCandidates)
+			{
+				if (!IncompleteRenderers.Contains(Pair.Key)) Meshes[Pair.Key].Candidates = MoveTemp(Pair.Value);
+				else for (const FString& Path : Pair.Value) Meshes[Pair.Key].Candidates.AddUnique(Path);
 			}
 			return true;
 		}

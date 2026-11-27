@@ -1195,12 +1195,12 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeListRow(TSharedPtr<FREAssetEntry> Ite
 	auto Thumbnail = UsesTypeIcon(Item->Type) ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
 	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder                                                            ? TEXT("ContentBrowser.ListViewFolderIcon")
 	                                              : (Item->Type == TEXT("mesh") || Item->Type == TEXT("stmesh"))                                       ? TEXT("ClassIcon.StaticMesh")
-	                                              : Item->Type == TEXT("scn")                                        ? TEXT("ClassIcon.World")
+	                                              : (Item->Type == TEXT("scn") || Item->Type == TEXT("pfb"))          ? TEXT("ClassIcon.World")
 	                                              : IsStandaloneSkeleton(Item->Type)                                     ? TEXT("ClassIcon.Skeleton")
 	                                              : Item->Type == TEXT("mov")                                         ? TEXT("ClassIcon.MediaPlayer")
 	                                              : (Item->Type == TEXT("chain") || Item->Type == TEXT("chain2"))    ? TEXT("ClassIcon.PhysicsAsset")
 	                                              : (Item->Type == TEXT("motfsm2") || Item->Type == TEXT("fsmv2"))                                    ? TEXT("ClassIcon.AnimBlueprint")
-	                                              : (Item->Type == TEXT("motlist") || Item->Type == TEXT("motbank")) ? TEXT("ClassIcon.AnimSequence")
+	                                              : (Item->Type == TEXT("mot") || Item->Type == TEXT("motlist") || Item->Type == TEXT("motbank")) ? TEXT("ClassIcon.AnimSequence")
 	                                                                                                                 : TEXT("ContentBrowser.ColumnViewAssetIcon"));
 	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner).Padding(FMargin(2.f)).OnDragDetected(this, &SREAssetBrowser::BeginDrag);
 	Row->SetContent(
@@ -1257,12 +1257,12 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
 	auto Thumbnail = UsesTypeIcon(Item->Type) ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
 	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder ? TEXT("ContentBrowser.ListViewFolderIcon") :
 	    (Item->Type == TEXT("mesh") || Item->Type == TEXT("stmesh")) ? TEXT("ClassThumbnail.StaticMesh") :
-	    Item->Type == TEXT("scn") ? TEXT("ClassThumbnail.World") :
+	    (Item->Type == TEXT("scn") || Item->Type == TEXT("pfb")) ? TEXT("ClassThumbnail.World") :
 	    IsStandaloneSkeleton(Item->Type) ? TEXT("ClassThumbnail.Skeleton") :
 	    Item->Type == TEXT("mov") ? TEXT("ClassThumbnail.MediaPlayer") :
 	    (Item->Type == TEXT("chain") || Item->Type == TEXT("chain2")) ? TEXT("ClassThumbnail.PhysicsAsset") :
 	    (Item->Type == TEXT("motfsm2") || Item->Type == TEXT("fsmv2")) ? TEXT("ClassThumbnail.AnimBlueprint") :
-	    (Item->Type == TEXT("motlist") || Item->Type == TEXT("motbank")) ? TEXT("ClassThumbnail.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
+	    (Item->Type == TEXT("mot") || Item->Type == TEXT("motlist") || Item->Type == TEXT("motbank")) ? TEXT("ClassThumbnail.AnimSequence") : TEXT("ContentBrowser.ColumnViewAssetIcon"));
 	auto Row = SNew(STableRow<TSharedPtr<FREAssetEntry>>, Owner)
 		.Style(FSlateStyleRegistry::FindSlateStyle(TEXT("ContentBrowser")),TEXT("ContentBrowser.AssetListView.TileTableRow"))
 		.Padding(FMargin(1, 1, 0, 1))
@@ -1835,7 +1835,7 @@ void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 	const bool bHasAnimations = Request.AssetKeys.ContainsByPredicate([this](const FString& Key)
 	{
 		const auto* Entry = Library->ByKey.Find(Key);
-		return Entry && ((*Entry)->Type == TEXT("motlist") || (*Entry)->Type == TEXT("motbank"));
+		return Entry && ((*Entry)->Type == TEXT("mot") || (*Entry)->Type == TEXT("motlist") || (*Entry)->Type == TEXT("motbank"));
 	});
 	const bool bHasMotionFsm = Request.AssetKeys.ContainsByPredicate([this](const FString& Key)
 	{

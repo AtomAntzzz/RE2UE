@@ -794,18 +794,14 @@ bool URE2UESubsystem::Tick(float)
 					    &MaterialResolver);
 					if (!Job->bImport)
 					{
-						// Validation publishes diagnostics and file stamps only. Keeping
-						// every decoded model here makes a whole-library check retain
-						// the geometry of the entire game until the task finishes.
-						Seeds[I].Mesh = FREMesh();
-						Seeds[I].Motions = FREMotionList();
-						Seeds[I].Chain = FREChainFile();
-						Seeds[I].Scene = FREScene();
-						Seeds[I].SceneMeshes.Empty();
-						Seeds[I].Materials.Empty();
-						Seeds[I].Textures.Empty();
+						// Validation needs only status and source stamps after each file.
+						// Release parsed graphs, scene hierarchies and curves before preparing the next item.
+						FREPreparedAsset Validated;
+						Validated.Result = MoveTemp(Seeds[I].Result);
+						Validated.Files = MoveTemp(Seeds[I].Files);
+						Seeds[I] = MoveTemp(Validated);
 					}
-					else if (Seeds[I].Type == TEXT("motlist") || Seeds[I].Type == TEXT("motbank"))
+					else if (Seeds[I].Type == TEXT("mot") || Seeds[I].Type == TEXT("motlist") || Seeds[I].Type == TEXT("motbank"))
 					{
 						// Keep identities for batch collision checks, not every decoded curve.
 						// Import reloads the unchanged file one container at a time.
@@ -818,6 +814,10 @@ bool URE2UESubsystem::Tick(float)
 						for (auto& Clip : Seeds[I].Motions.UnboundActions)
 						{
 							Clip.Tracks.Empty();
+						}
+						for (auto& Empty : Seeds[I].Motions.EmptyActions)
+						{
+							Empty.Deformation.Reset();
 						}
 						Seeds[I].bAnimationMetadataOnly = true;
 					}
@@ -917,7 +917,7 @@ bool URE2UESubsystem::Tick(float)
 	auto& Prepared = Job->Prepared[Job->Next];
 	FREItemResult Result = Prepared.Result;
 	const bool bMultipleOutputs =
-	    Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
+	    Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
 	TSet<FString> KeptTargets;
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Validated)
 	{

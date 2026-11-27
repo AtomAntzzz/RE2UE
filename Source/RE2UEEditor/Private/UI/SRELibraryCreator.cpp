@@ -78,7 +78,7 @@ namespace
 	bool IsThumbnailType(const FString& Type)
 	{
 		return Type == TEXT("mesh") || Type == TEXT("stmesh") || Type == TEXT("scn") ||
-		    Type == TEXT("motlist") || Type == TEXT("motbank") || Type == TEXT("mov");
+		    Type == TEXT("mot") || Type == TEXT("motlist") || Type == TEXT("motbank") || Type == TEXT("mov");
 	}
 
 	bool SaveThumbnailPixels(TArray<FColor>& Pixels, const FString& Output, FRELibraryWork& Work, FString& Error)

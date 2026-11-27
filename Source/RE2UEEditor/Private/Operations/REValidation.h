@@ -52,6 +52,7 @@ struct FREPreparedAsset
 	FREMotionList Motions;
 	FREMotionBank MotionBank;
 	TSharedPtr<FJsonObject> MotionUserVariables, MotionJointMap;
+	TMap<FString, TSharedPtr<FJsonObject>> ClipJointMaps;
 	FREMotionFsm MotionFsm;
 	TMap<FName, int32> LocomotionRoles;
 	TArray<FREMotionClip> PlayerLocomotionClips;
@@ -71,6 +72,7 @@ struct FREPreparedAsset
 
 namespace RE2UE
 {
+	bool ReadStandaloneMotion(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionList& List, FString& Error);
 	void ResolveExternalMotionActions(FREMotionList& List, TFunctionRef<bool(const FString&, TArray<uint8>&, FString&)> Load);
 	struct FREPrepareReuse
 	{

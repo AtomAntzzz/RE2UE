@@ -237,7 +237,7 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 		Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("ABP_")), Prepared.Source + TEXT("|postprocess"), UAnimBlueprint::StaticClass()});
 		return Out;
 	}
-	if (Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank"))
+	if (Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank"))
 	{
 		if (HasMotionSourceData(Prepared))
 		{
@@ -396,7 +396,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	}
 	USkeleton* AnimationSkeleton = nullptr;
 	TSharedPtr<FJsonObject> MotionSourceJson;
-	if (Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank"))
+	if (Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank"))
 	{
 		const bool bHadPlayableClips = !Prepared.Motions.Clips.IsEmpty();
 		AnimationSkeleton = Request.AnimationSkeleton.IsEmpty() ? nullptr : LoadObject<USkeleton>(nullptr, *Request.AnimationSkeleton);
@@ -490,6 +490,10 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			else if (!FFileHelper::LoadFileToArray(Bytes, *Prepared.Source))
 			{
 				Error = NSLOCTEXT("RE2UE", "CouldNotReadTheSourceFile", "Could not read the source file").ToString();
+			}
+			else if (Prepared.Type == TEXT("mot"))
+			{
+				Prepared.bAnimationMetadataOnly = !ReadStandaloneMotion(Bytes, Prepared.Source, Prepared.Motions, Error);
 			}
 			else if (ReadMotlist(Bytes, Prepared.Source, Prepared.Motions, Error))
 			{
@@ -648,7 +652,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		}
 	}
 	const FString MainPackage = Plan.Last().Package;
-	const bool bMultipleOutputs = Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("mdf2") || bChain;
+	const bool bMultipleOutputs = Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("mdf2") || bChain;
 	const bool bAllOutputsExist =
 	    !bMultipleOutputs || !Plan.ContainsByPredicate([](const FREAssetTarget& Target) { return !ExistingAsset(Target.Package) || !FPackageName::DoesPackageExist(Target.Package); });
 	if (!Request.bReplaceExisting && ExistingAsset(MainPackage) && bAllOutputsExist)
@@ -854,7 +858,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		    NSLOCTEXT("RE2UE", "ReviewChainSimulation", "Preview the generated Physics Asset and Animation Blueprint, and adjust the simulation for your character.").ToString(),
 		    false);
 	}
-	if (Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank"))
+	if (Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank"))
 	{
 		if (HasMotionSourceData(Prepared))
 		{

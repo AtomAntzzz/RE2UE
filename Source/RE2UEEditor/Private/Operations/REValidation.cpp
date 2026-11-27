@@ -13,6 +13,44 @@
 #include "HAL/FileManager.h"
 #include "ObjectTools.h"
 
+static void AppendSourceMotion(FREMotionList& List, FREMotionClip Clip, const FString& Source)
+{
+	if (Clip.Tracks.IsEmpty())
+	{
+		FREMotionEmptyAction Empty;
+		Empty.BankEntryIndex = Clip.BankEntryIndex;
+		Empty.MotlistSource = Clip.MotlistSource;
+		Empty.SlotIndex = Clip.SlotIndex;
+		Empty.MotionId = Clip.MotionId;
+		Empty.Name = MoveTemp(Clip.Name);
+		Empty.BoneCount = Clip.SourceBoneCount;
+		Empty.FrameRate = Clip.FrameRate;
+		Empty.EndFrame = Clip.EndFrame;
+		Empty.JointMapPath = MoveTemp(Clip.JointMapPath);
+		Empty.Deformation = MoveTemp(Clip.Deformation);
+		List.EmptyActions.Add(MoveTemp(Empty));
+	}
+	else if (Clip.Bones.IsEmpty() || Clip.bAmbiguousSourcePaths)
+	{
+		List.Diagnostics.Add({Clip.SlotIndex, Source + (Clip.bAmbiguousSourcePaths ? TEXT(": several source curves share one bone path") : TEXT(": decoded curves have no source hierarchy/default pose"))});
+		List.UnboundActions.Add(MoveTemp(Clip));
+	}
+	else List.Clips.Add(MoveTemp(Clip));
+}
+
+bool RE2UE::ReadStandaloneMotion(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionList& List, FString& Error)
+{
+	FREMotionClip Clip;
+	if (!ReadMot(Bytes, Source, Clip, Error)) return false;
+	List = {};
+	List.Name = Clip.Name;
+	List.SlotCount = 1;
+	Clip.SlotIndex = 0;
+	Clip.MotlistSource = Source;
+	AppendSourceMotion(List, MoveTemp(Clip), Source);
+	return true;
+}
+
 void RE2UE::ResolveExternalMotionActions(FREMotionList& List, TFunctionRef<bool(const FString&, TArray<uint8>&, FString&)> Load)
 {
 	for (const FREMotionExternalAction& Action : List.ExternalActions)
@@ -29,25 +67,7 @@ void RE2UE::ResolveExternalMotionActions(FREMotionList& List, TFunctionRef<bool(
 		Clip.MotlistSource = Action.MotlistSource;
 		Clip.SlotIndex = Action.SlotIndex;
 		Clip.MotionId = Action.MotionId;
-		if (Clip.Tracks.IsEmpty())
-		{
-			FREMotionEmptyAction Empty;
-			Empty.BankEntryIndex = Clip.BankEntryIndex;
-			Empty.MotlistSource = Clip.MotlistSource;
-			Empty.SlotIndex = Clip.SlotIndex;
-			Empty.MotionId = Clip.MotionId;
-			Empty.Name = MoveTemp(Clip.Name);
-			Empty.BoneCount = Clip.SourceBoneCount;
-			Empty.FrameRate = Clip.FrameRate;
-			Empty.EndFrame = Clip.EndFrame;
-			List.EmptyActions.Add(MoveTemp(Empty));
-		}
-		else if (Clip.Bones.IsEmpty())
-		{
-			List.UnboundActions.Add(MoveTemp(Clip));
-			List.Diagnostics.Add({Action.SlotIndex, Action.ResourcePath + TEXT(": decoded curves have no source hierarchy/default pose")});
-		}
-		else List.Clips.Add(MoveTemp(Clip));
+		AppendSourceMotion(List, MoveTemp(Clip), Action.ResourcePath);
 	}
 }
 
@@ -121,7 +141,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		    NSLOCTEXT("RE2UE", "FixTheSourceOrBindingThenValidateAgain", "Fix the source or binding, then validate again").ToString(),
 		    !bOptionalDependency);
 	};
-	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("stmesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && Entry.Type != TEXT("motlist") && Entry.Type != TEXT("motbank") && Entry.Type != TEXT("chain") &&
+	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("stmesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && (Entry.Type != TEXT("mot") || Library.Game != TEXT("DMC5")) && Entry.Type != TEXT("motlist") && Entry.Type != TEXT("motbank") && Entry.Type != TEXT("chain") &&
 	    Entry.Type != TEXT("chain2") && Out.Type != TEXT("scn") && Entry.Type != TEXT("motfsm2") && Entry.Type != TEXT("fsmv2"))
 	{
 		Block(TEXT("UnsupportedType"), Entry.Path, NSLOCTEXT("RE2UE", "ThisResourceTypeIsNotSupportedInTheFirst", "This resource type is not supported in the first pass").ToString());
@@ -141,8 +161,9 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		    FText::Format(NSLOCTEXT("RE2UE", "LibraryNativePlatformMismatch", "Library, game or platform binding mismatch. Expected platform: {0}."), FText::FromString(Library.NativePlatform())).ToString());
 		return Out;
 	}
-	const bool bDmc5ModelInput = Out.Type == TEXT("scn") || Entry.Type == TEXT("mesh") || Entry.Type == TEXT("mdf2") || Entry.Type == TEXT("tex");
-	if (!HasImportProfile(Library.Game) || (Library.Game == TEXT("DMC5") && !bDmc5ModelInput))
+	const bool bDmc5Input = Entry.Type == TEXT("mesh") || Entry.Type == TEXT("mdf2") || Entry.Type == TEXT("tex") || Entry.Type == TEXT("chain") ||
+	    Entry.Type == TEXT("mot") || Entry.Type == TEXT("motbank") || Entry.Type == TEXT("motlist") || Out.Type == TEXT("scn") || Entry.Type == TEXT("motfsm2") || Entry.Type == TEXT("fsmv2");
+	if (!HasImportProfile(Library.Game) || (Library.Game == TEXT("DMC5") && !bDmc5Input))
 	{
 		Block(TEXT("UnsupportedProfile"), Entry.Path, NSLOCTEXT("RE2UE", "UnsupportedGameProfile", "This game's asset import profile has not been enabled.").ToString());
 		Out.Result.Check = ERECheckState::Unsupported;
@@ -208,6 +229,12 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		{
 			Block(TEXT("InvalidMotfsm"), Out.Source, Error);
 			return Out;
+		}
+		for (uint32 Id : Out.MotionFsm.UnresolvedTransitionMaps)
+		{
+			Issue(Out.Result, TEXT("MissingSourceTransitionMap"), TEXT("Validate"), Out.Source,
+			    FString::Printf(TEXT("Source transition map 0x%08x is absent from the motion container."), Id),
+			    TEXT("Inspect the retained source graph before assigning blend parameters."), false);
 		}
 		TSet<FString> References(Out.MotionFsm.ResourcePaths);
 		for (const auto& Node : Out.MotionFsm.Nodes)
@@ -285,9 +312,11 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		    TEXT("MotionFsmGameLogic"),
 		    TEXT("Animation"),
 		    Out.Source,
-		    NSLOCTEXT("RE2UE",
+		    (Library.Game == TEXT("DMC5")
+		            ? NSLOCTEXT("RE2UE", "Dmc5GraphSourceBehavior", "The source graph preserves nodes, conditions, actions and variables. In-game action code is not executed. Import Nero's player motion bank to generate the movement example.")
+		            : NSLOCTEXT("RE2UE",
 		        "MotionFsmGameLogic",
-		        "Source nodes and conditions are preserved. Game action code and MTRE behavior are not executed. The ch00 profile generates an editable UE approximation, including ground movement, weapon stance and jumping.")
+		        "Source nodes and conditions are preserved. Game action code and MTRE behavior are not executed. The ch00 profile generates an editable UE approximation, including ground movement, weapon stance and jumping."))
 		        .ToString(),
 		    NSLOCTEXT("RE2UE", "ReviewMotionFsm", "Review the source data and tune the generated animation blueprint for your character.").ToString(),
 		    false);
@@ -463,7 +492,12 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		    NSLOCTEXT("RE2UE", "ReviewAnimationSkeletonBinding", "Review the source and target skeletons. Automatic retargeting is not applied.").ToString(),
 		    false);
 	}
-	if (Entry.Type == TEXT("motlist") || Entry.Type == TEXT("motbank"))
+	if (Entry.Type == TEXT("mot") && !ReadStandaloneMotion(Bytes, Out.Source, Out.Motions, Error))
+	{
+		Block(TEXT("InvalidMot"), Out.Source, Error);
+		return Out;
+	}
+	if (Entry.Type == TEXT("mot") || Entry.Type == TEXT("motlist") || Entry.Type == TEXT("motbank"))
 	{
 		if (Entry.Type == TEXT("motlist") && !ReadMotlist(Bytes, Out.Source, Out.Motions, Error))
 		{
@@ -471,6 +505,24 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			return Out;
 		}
 		if (Entry.Type == TEXT("motlist")) ResolveExternalMotionActions(Out.Motions, ReadExternalMotion);
+		bOptionalDependency = true;
+		for (const FString& Path : MotionJointMapPaths(Out.Motions))
+		{
+			FREAssetEntry Dependency;
+			Dependency.Path = Path;
+			Dependency.Type = TEXT("jmap");
+			FString Physical;
+			if (!Library.SourcePath(Dependency, Binding.Root, Binding.Platform, Physical, Error))
+			{
+				Block(TEXT("SourcePath"), Path, Error);
+				continue;
+			}
+			if (!Read(Physical, Bytes)) continue;
+			TSharedPtr<FJsonObject> Parsed;
+			if (ReadMotionJointMap(Bytes, Physical, Parsed, Error)) Out.ClipJointMaps.Add(Path, MoveTemp(Parsed));
+			else Block(TEXT("InvalidMotionMetadata"), Physical, Error);
+		}
+		bOptionalDependency = false;
 		for (const auto& Diagnostic : Out.Motions.Diagnostics)
 		{
 			Issue(Out.Result,
@@ -654,7 +706,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	{
 		if (Entry.Type == TEXT("mesh"))
 		{
-			if (bDecode && !bSceneContext && Mode == EREMeshReadMode::Full && (Library.Game == TEXT("ONIMUSHA") || Library.Game == TEXT("PRAGMATA")) && !Out.Mesh.Bones.IsEmpty())
+			if (bDecode && !bSceneContext && Mode == EREMeshReadMode::Full && (Library.Game == TEXT("DMC5") || Library.Game == TEXT("ONIMUSHA") || Library.Game == TEXT("PRAGMATA")) && !Out.Mesh.Bones.IsEmpty())
 			{
 				PrepareOwnedChain(Out, Library, Binding, MaterialResolver);
 			}
