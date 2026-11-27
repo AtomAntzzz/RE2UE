@@ -1,0 +1,1145 @@
+{
+  "method": "G004 UE5.8 D3D12, 800x600. A pixel counts when the largest channel difference exceeds 4 of 255. On/off/on repeated with unchanged camera and light. Fixed review illumination in imported owner world.",
+  "cases": [
+    {
+      "label": "瀑布 · 整个道具关卡",
+      "capture_mode": "lit",
+      "source_on_off_pixels": 103626,
+      "source_on_repeat_pixels": 0,
+      "pixel_count": 480000,
+      "mean_max_channel_delta": 11.214989583333333,
+      "max_delta": 177,
+      "delta_bbox": [
+        103,
+        0,
+        800,
+        600
+      ],
+      "display_crop": [
+        0,
+        0,
+        800,
+        600
+      ],
+      "camera": {
+        "pos": [
+          1240.4622580401226,
+          4248.32397737005,
+          908.5731608072916
+        ],
+        "target": [
+          1104.0501708984375,
+          4414.5068359375,
+          896.5731608072916
+        ]
+      },
+      "capture_files": [
+        {
+          "name": "water5-water-4-lit-on.png",
+          "sha256": "0804fcd017a20a374ffdffd87dae94aad79978fc9fb6df8ccac87c106650c51c"
+        },
+        {
+          "name": "water5-water-4-lit-off.png",
+          "sha256": "6591ea5c34cb568b98fb3643a810075c04e3ffd4899bd0aa8d6265a1732b3c32"
+        },
+        {
+          "name": "water5-water-4-lit-repeat.png",
+          "sha256": "37eeb2b88974062442364489d8bde316be6dc699c3700defccb3ec2d1b569fcd"
+        }
+      ],
+      "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/L_l16_01_start_propslarge",
+      "actor": "sm0175_waterfall_Change",
+      "mesh": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/SM_sm0175_waterfall.SM_sm0175_waterfall",
+      "toggle": {
+        "parameter": "Opacity",
+        "source_values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "off_value": 0
+      },
+      "probe": null
+    },
+    {
+      "label": "瀑布 · 隔离源几何与衬底",
+      "capture_mode": "lit",
+      "source_on_off_pixels": 234395,
+      "source_on_repeat_pixels": 0,
+      "pixel_count": 480000,
+      "mean_max_channel_delta": 108.57970625,
+      "max_delta": 255,
+      "delta_bbox": [
+        381,
+        0,
+        800,
+        600
+      ],
+      "display_crop": [
+        0,
+        0,
+        800,
+        600
+      ],
+      "camera": [
+        1437.3689464596466,
+        4008.444088144255,
+        413.6076965332031
+      ],
+      "capture_files": [
+        {
+          "name": "water3-water-2-lit-on.png",
+          "sha256": "350dc8a4772f0e6c8750fe7092453acc17f308b86b08fadffda50430b0498f43"
+        },
+        {
+          "name": "water3-water-2-lit-off.png",
+          "sha256": "034d0f2b0a80d6ca4cc03703e788ecf18207329e46798552e5bfd983f17bbe29"
+        },
+        {
+          "name": "water3-water-2-lit-repeat.png",
+          "sha256": "69f197ff42549a47a461b285f8c31e557feef1c730abd7437c7dd1a65a199678"
+        }
+      ],
+      "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/L_l16_01_start_propslarge",
+      "actor": "sm0175_waterfall_Change",
+      "mesh": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/SM_sm0175_waterfall.SM_sm0175_waterfall",
+      "toggle": {
+        "parameter": "Opacity",
+        "source_values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "off_value": 0
+      },
+      "probe": null
+    },
+    {
+      "label": "地面贴花 · 源场景",
+      "capture_mode": "lit",
+      "source_on_off_pixels": 9333,
+      "source_on_repeat_pixels": 0,
+      "pixel_count": 480000,
+      "mean_max_channel_delta": 0.6689208333333333,
+      "max_delta": 110,
+      "delta_bbox": [
+        25,
+        111,
+        651,
+        599
+      ],
+      "display_crop": [
+        0,
+        53,
+        800,
+        599
+      ],
+      "camera": [
+        27946.696622004645,
+        -6185.137446533552,
+        808.716835836909
+      ],
+      "capture_files": [
+        {
+          "name": "owner2-decal-2-lit-on.png",
+          "sha256": "b75208e912bcfba4000b9e876dbb709c1b17e14acb9a9a55e6caf8aa913704c2"
+        },
+        {
+          "name": "owner2-decal-2-lit-off.png",
+          "sha256": "4071ab5e17273c94278d5aeada2d36d0010c8f11b1edf6a09fa01f1d19bb8b6c"
+        },
+        {
+          "name": "owner2-decal-2-lit-repeat.png",
+          "sha256": "89fe06bcc1a167bb9341a81a24147aef5da9a45888c1bde951ed85da0dafee50"
+        }
+      ],
+      "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/L_l05_12_floor",
+      "actor": "l05_12_floor",
+      "mesh": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/SceneAssets/environments/location/location05/l05_12_floor/Bindings/149b3128745c4c310367d5f81695ec04/SM_l05_12_floor.SM_l05_12_floor",
+      "toggle": {
+        "parameter": "Opacity",
+        "source_values": [
+          1.0
+        ],
+        "off_value": 0
+      },
+      "probe": null
+    },
+    {
+      "label": "同一接收面 · 基础色",
+      "capture_mode": "base",
+      "source_on_off_pixels": 6271,
+      "source_on_repeat_pixels": 0,
+      "pixel_count": 480000,
+      "mean_max_channel_delta": 0.25616666666666665,
+      "max_delta": 72,
+      "delta_bbox": [
+        236,
+        235,
+        489,
+        582
+      ],
+      "display_crop": [
+        67,
+        211,
+        657,
+        599
+      ],
+      "camera": [
+        27946.696622004645,
+        -6185.137446533552,
+        808.716835836909
+      ],
+      "capture_files": [
+        {
+          "name": "owner2-decal-2-base-on.png",
+          "sha256": "722588447f8f336075e376cf3a91d43d45113c67b68de18777d82efd992ec29a"
+        },
+        {
+          "name": "owner2-decal-2-base-off.png",
+          "sha256": "2594f435c9f4f4c1242efbc801f376f6157312006edad73af25f2bbc72436cef"
+        },
+        {
+          "name": "owner2-decal-2-base-repeat.png",
+          "sha256": "722588447f8f336075e376cf3a91d43d45113c67b68de18777d82efd992ec29a"
+        }
+      ],
+      "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/L_l05_12_floor",
+      "actor": "l05_12_floor",
+      "mesh": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/SceneAssets/environments/location/location05/l05_12_floor/Bindings/149b3128745c4c310367d5f81695ec04/SM_l05_12_floor.SM_l05_12_floor",
+      "toggle": {
+        "parameter": "Opacity",
+        "source_values": [
+          1.0
+        ],
+        "off_value": 0
+      },
+      "probe": null
+    },
+    {
+      "label": "原生投影器 · 另加对照",
+      "capture_mode": "lit",
+      "source_on_off_pixels": 4712,
+      "source_on_repeat_pixels": 0,
+      "pixel_count": 480000,
+      "mean_max_channel_delta": 0.47251666666666664,
+      "max_delta": 124,
+      "delta_bbox": [
+        69,
+        34,
+        548,
+        563
+      ],
+      "display_crop": [
+        0,
+        2,
+        800,
+        594
+      ],
+      "camera": [
+        27946.696622004645,
+        -6185.137446533552,
+        808.716835836909
+      ],
+      "capture_files": [
+        {
+          "name": "project-decal-2-lit-on.png",
+          "sha256": "881477aaca8a202d88ac31b50bab3e6eb7f3d4d99e40242adaa0bcfc962ec6a3"
+        },
+        {
+          "name": "project-decal-2-lit-off.png",
+          "sha256": "6834153fcbc335b1334dda677a6aad1cc56152007472ae7bf8c4daaacbd41681"
+        },
+        {
+          "name": "project-decal-2-lit-repeat.png",
+          "sha256": "881477aaca8a202d88ac31b50bab3e6eb7f3d4d99e40242adaa0bcfc962ec6a3"
+        }
+      ],
+      "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/L_l05_12_floor",
+      "actor": "l05_12_floor",
+      "mesh": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/SceneAssets/environments/location/location05/l05_12_floor/Bindings/149b3128745c4c310367d5f81695ec04/SM_l05_12_floor.SM_l05_12_floor",
+      "toggle": {
+        "parameter": "Opacity",
+        "source_values": [
+          1.0
+        ],
+        "off_value": 0
+      },
+      "probe": {
+        "location": [
+          26990.188151041664,
+          -6782.955240885416,
+          -4167.95263671875
+        ],
+        "size": [
+          110,
+          410,
+          410
+        ],
+        "receiver": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/L_l05_12_floor.L_l05_12_floor:PersistentLevel.RE_Node_0.Mesh_0"
+      }
+    },
+    {
+      "label": "武器弹体 · 激活效果",
+      "capture_mode": "lit",
+      "source_on_off_pixels": 269556,
+      "source_on_repeat_pixels": 0,
+      "pixel_count": 480000,
+      "mean_max_channel_delta": 118.86112708333333,
+      "max_delta": 240,
+      "delta_bbox": [
+        60,
+        12,
+        723,
+        600
+      ],
+      "display_crop": [
+        0,
+        0,
+        800,
+        600
+      ],
+      "camera": [
+        1.426825499534607,
+        -12.632411587238312,
+        10.432900178432465
+      ],
+      "capture_files": [
+        {
+          "name": "owner2-emissive-0-lit-on.png",
+          "sha256": "54edfcf77c4dd773fa89a9cc3007689c2e7da98ae2acf117722506a7a1aa69b7"
+        },
+        {
+          "name": "owner2-emissive-0-lit-off.png",
+          "sha256": "c51fb9239a1e0e1268b6fce03d187168b666dc84e943c2bbb1627906e31121c6"
+        },
+        {
+          "name": "owner2-emissive-0-lit-repeat.png",
+          "sha256": "045c8b771067f36c507efb12ca862dbef36e95ce30056dd32f7fc4d2286d26e4"
+        }
+      ],
+      "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/emissive/L_shl01_010_orbgatling",
+      "actor": "shl01_010_orbgatling",
+      "mesh": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/emissive/SceneAssets/character/shell/shl01_010/Bindings/f101d3ddfaa9a451cfaa40fd2ec6ded9/SM_shl01_010_00.SM_shl01_010_00",
+      "toggle": {
+        "parameter": "EmissiveStrength",
+        "source_values": [
+          70.0
+        ],
+        "off_value": 0
+      },
+      "probe": null
+    }
+  ],
+  "source_owners": {
+    "decal": {
+      "owner": "scene/location/location05/environments/l05_12_floor.scn",
+      "owner_sha256": "17869ea6ae4f1eccd96050a9c814abe3bba8f345f8b69051b657a9a42b97fe8b",
+      "model": "l05_12_floor/l05_12_floor.mesh",
+      "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/L_l05_12_floor",
+      "issues": {
+        "ApproximateMaterial": 2,
+        "UnsupportedSceneComponent": 5
+      },
+      "reload": {
+        "owner": "scene/location/location05/environments/l05_12_floor.scn",
+        "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/L_l05_12_floor",
+        "pid": 69100,
+        "source_actor": "l05_12_floor",
+        "component": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/L_l05_12_floor.L_l05_12_floor:PersistentLevel.RE_Node_0.Mesh_0",
+        "mesh": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/SceneAssets/environments/location/location05/l05_12_floor/Bindings/149b3128745c4c310367d5f81695ec04/SM_l05_12_floor.SM_l05_12_floor",
+        "material_slots": [
+          "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/SceneAssets/environments/location/location05/l05_12_floor/Bindings/149b3128745c4c310367d5f81695ec04/MI_m02_pavement05_mat.MI_m02_pavement05_mat"
+        ],
+        "matched_components": 1,
+        "actor_hidden_in_editor": false,
+        "component_visible": true,
+        "bounds_center": [
+          26782.705078125,
+          -2797.869140625,
+          -4419.269287109375
+        ],
+        "bounds_extent": [
+          8550.962890625,
+          4571.9765625,
+          359.357666015625
+        ],
+        "actor_hidden_in_game": false,
+        "component_hidden_in_game": false,
+        "section_focus": {
+          "world_center": [
+            26990.188151041664,
+            -6782.955240885416,
+            -4212.95263671875
+          ],
+          "radius": 2391.2711774074564,
+          "triangles": 62
+        },
+        "switch": {
+          "parameter": "Opacity",
+          "source_values": [
+            1.0
+          ],
+          "off_value": 0
+        },
+        "cameras": [
+          [
+            27229.31526878241,
+            -10489.425565866974,
+            -1702.1179004409205
+          ],
+          [
+            23642.408502671227,
+            -5348.192534440942,
+            -3136.8806068853946
+          ],
+          [
+            27946.696622004645,
+            -6185.137446533552,
+            808.716835836909
+          ]
+        ]
+      }
+    },
+    "emissive": {
+      "owner": "prefab/character/player/shell/shl01_010_orbgatling.pfb",
+      "owner_sha256": "a29ee714f85ad61334e036917aaa03b110482cc9f56204591111bebd70e61c71",
+      "model": "shl01_010/shl01_010_00.mesh",
+      "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/emissive/L_shl01_010_orbgatling",
+      "issues": {
+        "SurfaceApproximation": 2,
+        "ApproximateMaterial": 1,
+        "UnsupportedSceneComponent": 9
+      },
+      "reload": {
+        "owner": "prefab/character/player/shell/shl01_010_orbgatling.pfb",
+        "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/emissive/L_shl01_010_orbgatling",
+        "pid": 69100,
+        "source_actor": "shl01_010_orbgatling",
+        "component": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/emissive/L_shl01_010_orbgatling.L_shl01_010_orbgatling:PersistentLevel.RE_Node_0.Mesh_0",
+        "mesh": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/emissive/SceneAssets/character/shell/shl01_010/Bindings/f101d3ddfaa9a451cfaa40fd2ec6ded9/SM_shl01_010_00.SM_shl01_010_00",
+        "material_slots": [
+          "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/emissive/SceneAssets/character/shell/shl01_010/Bindings/f101d3ddfaa9a451cfaa40fd2ec6ded9/MI_m000.MI_m000"
+        ],
+        "matched_components": 1,
+        "actor_hidden_in_editor": false,
+        "component_visible": false,
+        "bounds_center": [
+          0.4482913017272949,
+          2.5348684787750244,
+          0.15829110145568848
+        ],
+        "bounds_extent": [
+          7.05686616897583,
+          9.78534197807312,
+          7.475153684616089
+        ],
+        "actor_hidden_in_game": false,
+        "component_hidden_in_game": false,
+        "switch": {
+          "parameter": "EmissiveStrength",
+          "source_values": [
+            70.0
+          ],
+          "off_value": 0
+        },
+        "cameras": [
+          [
+            1.426825499534607,
+            -12.632411587238312,
+            10.432900178432465
+          ],
+          [
+            -13.251187467575072,
+            8.406073665618896,
+            4.561694991588593
+          ],
+          [
+            4.362428092956543,
+            4.981203973293304,
+            20.707509255409242
+          ]
+        ]
+      }
+    },
+    "water": {
+      "owner": "scene/location/location16/environments/props/l16_01_start_propslarge.scn",
+      "owner_sha256": "5882f088635ce26a6358247e83bb6527d98fb1bf2b12fa2b39292070119b3511",
+      "model": "sm0175_waterfall/sm0175_waterfall.mesh",
+      "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/L_l16_01_start_propslarge",
+      "issues": {
+        "ApproximateMaterial": 68,
+        "DefaultOpacity": 1,
+        "SurfaceApproximation": 6,
+        "UnsupportedSceneComponent": 35
+      },
+      "reload": {
+        "owner": "scene/location/location16/environments/props/l16_01_start_propslarge.scn",
+        "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/L_l16_01_start_propslarge",
+        "pid": 69100,
+        "source_actor": "sm0175_waterfall_Change",
+        "component": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/L_l16_01_start_propslarge.L_l16_01_start_propslarge:PersistentLevel.RE_Node_1218.Mesh_0",
+        "mesh": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/SM_sm0175_waterfall.SM_sm0175_waterfall",
+        "material_slots": [
+          "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/MI_sm0175_waterfall_A_Mat.MI_sm0175_waterfall_A_Mat",
+          "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/MI_sm0175_waterfall_B_Mat.MI_sm0175_waterfall_B_Mat",
+          "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/MI_sm0175_waterfall_C_Mat.MI_sm0175_waterfall_C_Mat"
+        ],
+        "matched_components": 8,
+        "actor_hidden_in_editor": false,
+        "component_visible": true,
+        "bounds_center": [
+          796.7306213378906,
+          4289.014892578125,
+          1421.4541473388672
+        ],
+        "bounds_extent": [
+          339.2812194824219,
+          348.395263671875,
+          1754.4713897705078
+        ],
+        "actor_hidden_in_game": false,
+        "component_hidden_in_game": false,
+        "section_focus": {
+          "world_center": [
+            1104.0501708984375,
+            4414.5068359375,
+            413.6076965332031
+          ],
+          "radius": 656.6824304875037,
+          "triangles": 5888
+        },
+        "switch": {
+          "parameter": "Opacity",
+          "source_values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "off_value": 0
+        },
+        "cameras": [
+          [
+            645.7368545017749,
+            4972.843114153212,
+            413.6076965332031
+          ],
+          [
+            1562.3634872951002,
+            3856.1705577217886,
+            413.6076965332031
+          ],
+          [
+            1301.0549000446886,
+            5202.525752522504,
+            479.2759395819535
+          ]
+        ]
+      }
+    }
+  },
+  "water_combined": {
+    "owner": "scene/location/location16/environments/props/l16_01_start_propslarge.scn",
+    "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/L_l16_01_start_propslarge",
+    "pid": 38684,
+    "source_actor": "sm0175_waterfall_Change",
+    "component": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/L_l16_01_start_propslarge.L_l16_01_start_propslarge:PersistentLevel.RE_Node_1218.Mesh_0",
+    "mesh": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/SM_sm0175_waterfall.SM_sm0175_waterfall",
+    "material_slots": [
+      "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/MI_sm0175_waterfall_A_Mat.MI_sm0175_waterfall_A_Mat",
+      "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/MI_sm0175_waterfall_B_Mat.MI_sm0175_waterfall_B_Mat",
+      "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/MI_sm0175_waterfall_C_Mat.MI_sm0175_waterfall_C_Mat"
+    ],
+    "matched_components": 8,
+    "actor_hidden_in_editor": false,
+    "component_visible": true,
+    "bounds_center": [
+      796.7306213378906,
+      4289.014892578125,
+      1421.4541473388672
+    ],
+    "bounds_extent": [
+      339.2812194824219,
+      348.395263671875,
+      1754.4713897705078
+    ],
+    "actor_hidden_in_game": false,
+    "component_hidden_in_game": false,
+    "section_focus": {
+      "world_center": [
+        1104.0501708984375,
+        4414.5068359375,
+        413.6076965332031
+      ],
+      "radius": 656.6824304875037,
+      "triangles": 5888
+    },
+    "all_water_draws": 48,
+    "switch": {
+      "parameter": "Opacity",
+      "source_values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "off_value": 0
+    },
+    "cameras": [
+      {
+        "pos": [
+          1240.4622580401226,
+          4248.32397737005,
+          425.6076965332031
+        ],
+        "target": [
+          1104.0501708984375,
+          4414.5068359375,
+          413.6076965332031
+        ]
+      },
+      {
+        "pos": [
+          967.6380837567524,
+          4580.68969450495,
+          425.6076965332031
+        ],
+        "target": [
+          1104.0501708984375,
+          4414.5068359375,
+          413.6076965332031
+        ]
+      },
+      {
+        "pos": [
+          493.5764086175633,
+          4340.030057565896,
+          589.6310373942057
+        ],
+        "target": [
+          666.1397094726562,
+          4468.275553385416,
+          577.6310373942057
+        ]
+      },
+      {
+        "pos": [
+          838.7030103277492,
+          4596.521049204936,
+          589.6310373942057
+        ],
+        "target": [
+          666.1397094726562,
+          4468.275553385416,
+          577.6310373942057
+        ]
+      },
+      {
+        "pos": [
+          1240.4622580401226,
+          4248.32397737005,
+          908.5731608072916
+        ],
+        "target": [
+          1104.0501708984375,
+          4414.5068359375,
+          896.5731608072916
+        ]
+      },
+      {
+        "pos": [
+          967.6380837567524,
+          4580.68969450495,
+          908.5731608072916
+        ],
+        "target": [
+          1104.0501708984375,
+          4414.5068359375,
+          896.5731608072916
+        ]
+      },
+      {
+        "pos": [
+          501.8695604730321,
+          4328.871040638813,
+          908.5731404622395
+        ],
+        "target": [
+          674.432861328125,
+          4457.116536458333,
+          896.5731404622395
+        ]
+      },
+      {
+        "pos": [
+          846.9961621832178,
+          4585.362032277853,
+          908.5731404622395
+        ],
+        "target": [
+          674.432861328125,
+          4457.116536458333,
+          896.5731404622395
+        ]
+      },
+      {
+        "pos": [
+          1240.4622580401226,
+          4248.32397737005,
+          1355.1202799479165
+        ],
+        "target": [
+          1104.0501708984375,
+          4414.5068359375,
+          1343.1202799479165
+        ]
+      },
+      {
+        "pos": [
+          967.6380837567524,
+          4580.68969450495,
+          1355.1202799479165
+        ],
+        "target": [
+          1104.0501708984375,
+          4414.5068359375,
+          1343.1202799479165
+        ]
+      },
+      {
+        "pos": [
+          501.8695604730321,
+          4328.871040638813,
+          1491.8299153645833
+        ],
+        "target": [
+          674.432861328125,
+          4457.116536458333,
+          1479.8299153645833
+        ]
+      },
+      {
+        "pos": [
+          846.9961621832178,
+          4585.362032277853,
+          1491.8299153645833
+        ],
+        "target": [
+          674.432861328125,
+          4457.116536458333,
+          1479.8299153645833
+        ]
+      }
+    ]
+  },
+  "all_water_cameras": [
+    {
+      "index": 0,
+      "on_off": 10491,
+      "off_repeat": 0,
+      "on_repeat": 0,
+      "second_on_off": 10491
+    },
+    {
+      "index": 1,
+      "on_off": 0,
+      "off_repeat": 0,
+      "on_repeat": 0,
+      "second_on_off": 0
+    },
+    {
+      "index": 2,
+      "on_off": 42899,
+      "off_repeat": 0,
+      "on_repeat": 0,
+      "second_on_off": 42899
+    },
+    {
+      "index": 3,
+      "on_off": 0,
+      "off_repeat": 0,
+      "on_repeat": 0,
+      "second_on_off": 0
+    },
+    {
+      "index": 4,
+      "on_off": 103626,
+      "off_repeat": 0,
+      "on_repeat": 0,
+      "second_on_off": 103626
+    },
+    {
+      "index": 5,
+      "on_off": 0,
+      "off_repeat": 0,
+      "on_repeat": 0,
+      "second_on_off": 0
+    },
+    {
+      "index": 6,
+      "on_off": 221360,
+      "off_repeat": 0,
+      "on_repeat": 0,
+      "second_on_off": 221360
+    },
+    {
+      "index": 7,
+      "on_off": 0,
+      "off_repeat": 0,
+      "on_repeat": 0,
+      "second_on_off": 0
+    },
+    {
+      "index": 8,
+      "on_off": 19595,
+      "off_repeat": 0,
+      "on_repeat": 0,
+      "second_on_off": 19595
+    },
+    {
+      "index": 9,
+      "on_off": 23,
+      "off_repeat": 0,
+      "on_repeat": 0,
+      "second_on_off": 23
+    },
+    {
+      "index": 10,
+      "on_off": 502,
+      "off_repeat": 0,
+      "on_repeat": 0,
+      "second_on_off": 502
+    },
+    {
+      "index": 11,
+      "on_off": 350,
+      "off_repeat": 0,
+      "on_repeat": 0,
+      "second_on_off": 350
+    }
+  ],
+  "water_isolation": {
+    "owner": "scene/location/location16/environments/props/l16_01_start_propslarge.scn",
+    "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/L_l16_01_start_propslarge",
+    "pid": 67108,
+    "source_actor": "sm0175_waterfall_Change",
+    "component": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/L_l16_01_start_propslarge.L_l16_01_start_propslarge:PersistentLevel.RE_Node_1218.Mesh_0",
+    "mesh": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/SM_sm0175_waterfall.SM_sm0175_waterfall",
+    "material_slots": [
+      "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/MI_sm0175_waterfall_A_Mat.MI_sm0175_waterfall_A_Mat",
+      "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/MI_sm0175_waterfall_B_Mat.MI_sm0175_waterfall_B_Mat",
+      "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/water/SceneAssets/props/mesh/sm0175_waterfall/Bindings/ad4177363f8109b661a3fc8676bdd7b2/MI_sm0175_waterfall_C_Mat.MI_sm0175_waterfall_C_Mat"
+    ],
+    "matched_components": 8,
+    "actor_hidden_in_editor": false,
+    "component_visible": true,
+    "bounds_center": [
+      796.7306213378906,
+      4289.014892578125,
+      1421.4541473388672
+    ],
+    "bounds_extent": [
+      339.2812194824219,
+      348.395263671875,
+      1754.4713897705078
+    ],
+    "actor_hidden_in_game": false,
+    "component_hidden_in_game": false,
+    "section_focus": {
+      "world_center": [
+        1104.0501708984375,
+        4414.5068359375,
+        413.6076965332031
+      ],
+      "radius": 656.6824304875037,
+      "triangles": 5888
+    },
+    "all_water_draws": 48,
+    "switch": {
+      "parameter": "Opacity",
+      "source_values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "off_value": 0
+    },
+    "cameras": [
+      [
+        770.7313953372284,
+        4820.569583730745,
+        413.6076965332031
+      ],
+      [
+        1437.3689464596466,
+        4008.444088144255,
+        413.6076965332031
+      ],
+      [
+        1437.3689464596466,
+        4008.444088144255,
+        413.6076965332031
+      ],
+      [
+        770.7313953372284,
+        4820.569583730745,
+        413.6076965332031
+      ]
+    ],
+    "isolated_cameras": [
+      2,
+      3
+    ]
+  },
+  "decal_projection": {
+    "owner": "scene/location/location05/environments/l05_12_floor.scn",
+    "map": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/L_l05_12_floor",
+    "pid": 64952,
+    "source_actor": "l05_12_floor",
+    "component": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/L_l05_12_floor.L_l05_12_floor:PersistentLevel.RE_Node_0.Mesh_0",
+    "mesh": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/SceneAssets/environments/location/location05/l05_12_floor/Bindings/149b3128745c4c310367d5f81695ec04/SM_l05_12_floor.SM_l05_12_floor",
+    "material_slots": [
+      "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/SceneAssets/environments/location/location05/l05_12_floor/Bindings/149b3128745c4c310367d5f81695ec04/MI_m02_pavement05_mat.MI_m02_pavement05_mat"
+    ],
+    "matched_components": 1,
+    "actor_hidden_in_editor": false,
+    "component_visible": true,
+    "bounds_center": [
+      26782.705078125,
+      -2797.869140625,
+      -4419.269287109375
+    ],
+    "bounds_extent": [
+      8550.962890625,
+      4571.9765625,
+      359.357666015625
+    ],
+    "actor_hidden_in_game": false,
+    "component_hidden_in_game": false,
+    "section_focus": {
+      "world_center": [
+        26990.188151041664,
+        -6782.955240885416,
+        -4212.95263671875
+      ],
+      "radius": 2391.2711774074564,
+      "triangles": 62
+    },
+    "switch": {
+      "parameter": "Opacity",
+      "source_values": [
+        1.0
+      ],
+      "off_value": 0
+    },
+    "cameras": [
+      [
+        27229.31526878241,
+        -10489.425565866974,
+        -1702.1179004409205
+      ],
+      [
+        23642.408502671227,
+        -5348.192534440942,
+        -3136.8806068853946
+      ],
+      [
+        27946.696622004645,
+        -6185.137446533552,
+        808.716835836909
+      ]
+    ],
+    "projector": {
+      "location": [
+        26990.188151041664,
+        -6782.955240885416,
+        -4167.95263671875
+      ],
+      "size": [
+        110,
+        410,
+        410
+      ],
+      "receiver": "/Game/RE2UEAcceptance/DMC5_Material24901913/Owners/decal/L_l05_12_floor.L_l05_12_floor:PersistentLevel.RE_Node_0.Mesh_0"
+    }
+  }
+}
