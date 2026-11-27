@@ -8,23 +8,26 @@
 bool RE2UE::ReadMotionTree(TConstArrayView<uint8> Bytes, const FString& Source, TSharedPtr<FJsonObject>& Out, FString& Error)
 {
 	FREBinaryReader R(Bytes, Source, Error);
-	if (!R.Range(0, 88, 1, TEXT("MTRE header")))
+	const bool bVersion4 = R.Read<uint32>(0, TEXT("version")) == 4;
+	const uint32 HeaderTail = bVersion4 ? 64 : 72;
+	if (!R.Range(0, HeaderTail + 16, 1, TEXT("MTRE header")))
 	{
 		return false;
 	}
 	const uint32 Version = R.Read<uint32>(0, TEXT("version"));
-	if ((Version != 21 && Version != 22 && Version != 28) || R.Read<uint32>(4, TEXT("magic")) != 0x6572746d)
+	if ((Version != 4 && Version != 21 && Version != 22 && Version != 28) || R.Read<uint32>(4, TEXT("magic")) != 0x6572746d)
 	{
-		return R.Fail(TEXT("MTRE header"), 0, TEXT("expected MTRE 21, 22 or 28"));
+		return R.Fail(TEXT("MTRE header"), 0, TEXT("expected MTRE 4, 21, 22 or 28"));
 	}
 	const uint64 NodesAt = R.Read<uint64>(32, TEXT("nodes"));
 	const uint64 LinksAt = R.Read<uint64>(40, TEXT("links"));
 	const uint64 NameAt = R.Read<uint64>(48, TEXT("name"));
 	const uint64 IndicesAt = R.Read<uint64>(56, TEXT("indices"));
-	const uint64 RemapsAt = R.Read<uint64>(64, TEXT("motion remaps"));
-	const uint16 NodeCount = R.Read<uint16>(72, TEXT("node count"));
-	const uint16 LinkCount = R.Read<uint16>(74, TEXT("link count"));
-	if (!R.Range(NodesAt, NodeCount, 48, TEXT("nodes")) || !R.Range(LinksAt, LinkCount, 40, TEXT("links")))
+	const uint64 RemapsAt = bVersion4 ? 0 : R.Read<uint64>(64, TEXT("motion remaps"));
+	const uint16 NodeCount = R.Read<uint16>(HeaderTail, TEXT("node count"));
+	const uint16 LinkCount = R.Read<uint16>(HeaderTail + 2, TEXT("link count"));
+	const uint32 NodeStride = bVersion4 ? 56 : 48;
+	if (!R.Range(NodesAt, NodeCount, NodeStride, TEXT("nodes")) || !R.Range(LinksAt, LinkCount, 40, TEXT("links")))
 	{
 		return false;
 	}
@@ -41,17 +44,18 @@ bool RE2UE::ReadMotionTree(TConstArrayView<uint8> Bytes, const FString& Source, 
 	const TCHAR* Counts[] = {TEXT("unknownCount1"), TEXT("unknownCount2"), TEXT("basicMotionCount"), TEXT("expandedMotionCount")};
 	for (int32 I = 0; I < 4; ++I)
 	{
-		Root->SetNumberField(Counts[I], R.Read<uint16>(76 + I * 2, Counts[I]));
+		Root->SetNumberField(Counts[I], R.Read<uint16>(HeaderTail + 4 + I * 2, Counts[I]));
 	}
-	Root->SetNumberField(TEXT("headerTail"), R.Read<uint32>(84, TEXT("header tail")));
+	Root->SetNumberField(TEXT("headerTail"), R.Read<uint32>(HeaderTail + 12, TEXT("header tail")));
 	TArray<TSharedPtr<FJsonValue>> Nodes;
-	uint64 TypeAt = NodesAt + uint64(NodeCount) * 48;
+	uint64 TypeAt = NodesAt + uint64(NodeCount) * NodeStride;
 	for (uint32 I = 0; I < NodeCount && R.Ok(); ++I)
 	{
-		const uint64 At = NodesAt + I * 48;
+		const uint64 Start = NodesAt + I * NodeStride;
+		const uint64 At = Start + (bVersion4 ? 8 : 0);
 		auto Node = MakeShared<FJsonObject>();
 		Node->SetStringField(TEXT("name"), R.String(R.Read<uint64>(At, TEXT("node name")), true, TEXT("node name")));
-		const FString Type = R.String(TypeAt, false, TEXT("node type"));
+		const FString Type = R.String(bVersion4 ? R.Read<uint64>(Start, TEXT("class name")) : TypeAt, false, TEXT("node type"));
 		TypeAt += uint64(Type.Len()) + 1;
 		Node->SetStringField(TEXT("typeName"), Type);
 		Node->SetNumberField(TEXT("fullTypeHash"), R.Read<uint32>(At + 32, TEXT("full type hash")));
@@ -64,7 +68,8 @@ bool RE2UE::ReadMotionTree(TConstArrayView<uint8> Bytes, const FString& Source, 
 		const uint64 TagsAt = R.Read<uint64>(At + 8, TEXT("tags"));
 		const uint64 TagDataAt = R.Read<uint64>(At + 16, TEXT("tag values"));
 		const uint64 ParamsAt = R.Read<uint64>(At + 24, TEXT("parameters"));
-		if (!R.Range(TagsAt, TagCount, 8, TEXT("tags")) || !R.Range(TagDataAt, TagCount, 4, TEXT("tag values")) || !R.Range(ParamsAt, ParamCount, 16, TEXT("parameters")))
+		const uint32 ParamStride = bVersion4 ? 24 : 16;
+		if (!R.Range(TagsAt, TagCount, 8, TEXT("tags")) || !R.Range(TagDataAt, TagCount, 4, TEXT("tag values")) || !R.Range(ParamsAt, ParamCount, ParamStride, TEXT("parameters")))
 		{
 			return false;
 		}
@@ -78,11 +83,12 @@ bool RE2UE::ReadMotionTree(TConstArrayView<uint8> Bytes, const FString& Source, 
 		Node->SetArrayField(TEXT("tagValues"), TagValues);
 		for (uint32 J = 0; J < ParamCount && R.Ok(); ++J)
 		{
-			const uint64 P = ParamsAt + J * 16;
+			const uint64 P = ParamsAt + J * ParamStride + (bVersion4 ? 8 : 0);
 			const uint32 Kind = R.Read<uint32>(P, TEXT("parameter type"));
 			const uint32 Hash = R.Read<uint32>(P + 4, TEXT("parameter hash"));
 			const uint64 Bits = R.Read<uint64>(P + 8, TEXT("parameter value"));
 			auto Param = MakeShared<FJsonObject>();
+			if (bVersion4) Param->SetStringField(TEXT("name"), R.String(R.Read<uint64>(P - 8, TEXT("parameter name")), false, TEXT("parameter name")));
 			Param->SetNumberField(TEXT("type"), Kind);
 			Param->SetNumberField(TEXT("hash"), Hash);
 			Param->SetStringField(TEXT("raw"), FString::Printf(TEXT("%016llx"), Bits));
@@ -160,11 +166,12 @@ bool RE2UE::ReadMotionTree(TConstArrayView<uint8> Bytes, const FString& Source, 
 	TArray<TSharedPtr<FJsonValue>> Indices, Remaps;
 	if (IndicesAt)
 	{
-		if (RemapsAt < IndicesAt || (RemapsAt - IndicesAt) % 4 || !R.Range(IndicesAt, RemapsAt - IndicesAt, 1, TEXT("index pairs")))
+		const uint64 End = bVersion4 ? IndicesAt + 4 * uint64(R.Read<uint16>(72, TEXT("index count"))) : RemapsAt;
+		if (End < IndicesAt || (End - IndicesAt) % 4 || !R.Range(IndicesAt, End - IndicesAt, 1, TEXT("index pairs")))
 		{
 			return R.Fail(TEXT("index pairs"), IndicesAt, TEXT("invalid table extent"));
 		}
-		for (uint64 P = IndicesAt; P < RemapsAt; P += 4)
+		for (uint64 P = IndicesAt; P < End; P += 4)
 		{
 			TArray<TSharedPtr<FJsonValue>> Pair = {MakeShared<FJsonValueNumber>(R.Read<int16>(P, TEXT("index source"))), MakeShared<FJsonValueNumber>(R.Read<int16>(P + 2, TEXT("index target")))};
 			Indices.Add(MakeShared<FJsonValueArray>(Pair));

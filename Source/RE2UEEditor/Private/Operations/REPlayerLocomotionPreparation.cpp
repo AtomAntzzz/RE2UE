@@ -4,7 +4,8 @@
 
 bool RE2UE::IsPlayerLocomotionBank(const FString& LogicalPath)
 {
-	return LogicalPath.Equals(TEXT("character/animation/ch/ch00/ch0000/motbank/ch0000_emp.motbank"), ESearchCase::IgnoreCase) ||
+	return LogicalPath.Equals(TEXT("animation/player/pl0000/pl0000.motbank"), ESearchCase::IgnoreCase) ||
+	    LogicalPath.Equals(TEXT("character/animation/ch/ch00/ch0000/motbank/ch0000_emp.motbank"), ESearchCase::IgnoreCase) ||
 	    LogicalPath.Equals(TEXT("motion/player/common/common.motbank"), ESearchCase::IgnoreCase);
 }
 
@@ -42,6 +43,7 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 	const bool bCommonBank = Out.LogicalPath.Equals(TEXT("motion/player/common/common.motbank"), ESearchCase::IgnoreCase);
 	const bool bOnimusha = bCommonBank && Version == TEXT("1036");
 	const bool bMHW = bCommonBank && Version == TEXT("992");
+	const bool bDmc5 = Out.LogicalPath.Equals(TEXT("animation/player/pl0000/pl0000.motbank"), ESearchCase::IgnoreCase) && Version == TEXT("85");
 	FString NormalPath, WeaponPath, DirectionPath, CarrierPath;
 	if (bPragmata)
 	{
@@ -49,6 +51,13 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 		NormalPath = Root + TEXT("ch0000_general.motlist");
 		WeaponPath = Root + TEXT("ch0000_wp0000h.motlist");
 		CarrierPath = Root + TEXT("ch0000_damage.motlist");
+	}
+	else if (bDmc5)
+	{
+		const FString Root = TEXT("animation/player/pl0000/motlist/");
+		NormalPath = Root + TEXT("pl0000_move.motlist");
+		WeaponPath = Root + TEXT("pl0000_rq.motlist");
+		DirectionPath = Root + TEXT("pl0000_basic.motlist");
 	}
 	else if (bOnimusha)
 	{
@@ -210,7 +219,33 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 	    {TEXT("WeaponDash"), 25, 0},
 	    {TEXT("WeaponTurnLeft"), 33, 1},
 	    {TEXT("WeaponTurnRight"), 35, 1}};
-	const TConstArrayView<FRole> Roles = bPragmata ? MakeArrayView(PragmataRoles) : bOnimusha ? MakeArrayView(OnimushaRoles) : MakeArrayView(MHWRoles);
+	const FRole Dmc5Roles[] = {
+	    {TEXT("Idle"), 0, 2},
+	    {TEXT("Walk"), 0, 0},
+	    {TEXT("Start"), 10, 0},
+	    {TEXT("Stop"), 20, 0},
+	    {TEXT("Run"), 1000, 0},
+	    {TEXT("Dash"), 2000, 0},
+	    {TEXT("TurnLeft"), 8000, 0},
+	    {TEXT("TurnRight"), 8010, 0},
+	    {TEXT("Jump"), 1000, 2},
+	    {TEXT("Fall"), 1010, 2},
+	    {TEXT("Land"), 1020, 2},
+	    {TEXT("WalkForward"), 0, 0},
+	    {TEXT("WalkBackward"), 3200, 0},
+	    {TEXT("WalkLeft"), 3100, 0},
+	    {TEXT("WalkRight"), 3300, 0},
+	    {TEXT("RunForward"), 1000, 0},
+	    {TEXT("RunBackward"), 3200, 0},
+	    {TEXT("RunLeft"), 3100, 0},
+	    {TEXT("RunRight"), 3300, 0},
+	    {TEXT("WeaponIdle"), 0, 1},
+	    {TEXT("WeaponWalk"), 2010, 1},
+	    {TEXT("WeaponRun"), 2110, 1},
+	    {TEXT("WeaponDash"), 2000, 0},
+	    {TEXT("WeaponTurnLeft"), 8000, 0},
+	    {TEXT("WeaponTurnRight"), 8010, 0}};
+	const TConstArrayView<FRole> Roles = bDmc5 ? MakeArrayView(Dmc5Roles) : bPragmata ? MakeArrayView(PragmataRoles) : bOnimusha ? MakeArrayView(OnimushaRoles) : MakeArrayView(MHWRoles);
 	for (const auto& Role : Roles)
 	{
 		const TOptional<FVector2f> Range = Role.EndFrame < 0 ? TOptional<FVector2f>() : TOptional<FVector2f>(FVector2f(Role.StartFrame, Role.EndFrame));
@@ -219,7 +254,11 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 			return;
 		}
 	}
-	if (bPragmata)
+	if (bDmc5)
+	{
+		Out.PlayerLocomotionNotes = TEXT("Nero movement uses pl0000_move, pl0000_basic and Red Queen pl0000_rq. Sideways and backward running reuse the matching strafe loops. CharacterMovement controls speed, facing and vertical motion. Weapon stance uses the Red Queen upper body; no weapon prop or game action code is executed.");
+	}
+	else if (bPragmata)
 	{
 		Out.PlayerLocomotionNotes = TEXT(
 		    "PRAGMATA ch0000 UE approximation from named source motion IDs. Eight directional lower-body motions come from the wp0000H stance; normal movement uses those real directional poses. Weapon dash/start/stop share normal motions. CharacterMovement drives translation and clips lock root motion. Source game action code, MTRE evaluation, weapons and companion behavior are not translated. Missing source identities are supplied only by the explicit ch0000_damage source carrier; target reference poses are not substituted.");

@@ -42,12 +42,16 @@ struct FREMotionClip
 	FString MotlistSource;
 	int32 SlotIndex = INDEX_NONE;
 	uint32 MotionId = 0;
+	TArray<uint8> LegacyIdRecord;
+	FString JointMapPath;
+	TSharedPtr<FJsonObject> Deformation;
 	FString Name;
 	float FrameRate = 0;
 	float EndFrame = 0;
 	uint16 SourceBoneCount = 0;
 	// An owned MOT table with repeated names on distinct branches needs its original indexed data.
 	TArray<uint8> IndexedBranchSource;
+	bool bAmbiguousSourcePaths = false;
 	TArray<FREMotionBone> Bones;
 	TArray<FREMotionTrack> Tracks;
 	// Optional UE import sampling interval. Original source timing and keys stay intact.
@@ -69,6 +73,9 @@ struct FREMotionEmptyAction
 	FString MotlistSource;
 	int32 SlotIndex = INDEX_NONE;
 	uint32 MotionId = 0;
+	TArray<uint8> LegacyIdRecord;
+	FString JointMapPath;
+	TSharedPtr<FJsonObject> Deformation;
 	FString Name;
 	uint16 BoneCount = 0;
 	float FrameRate = 0;
@@ -119,6 +126,7 @@ namespace RE2UE
 {
 	// Resolve unbound curves using their own container's default pose and explicitly
 	// selected source carriers. Target mesh/Skeleton poses never participate.
+	TArray<FString> MotionJointMapPaths(const FREMotionList& List);
 	bool BindMotionSourceRig(FREMotionClip& Clip, const FREMotionClip& DefaultPose, TConstArrayView<FREMotionClip> Carriers, FString& Error);
 	// Standalone MOT: absent source bones remain unbound; callers retain container identity.
 	bool ReadMot(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionClip& Out, FString& Error);

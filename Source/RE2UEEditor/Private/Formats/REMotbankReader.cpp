@@ -5,23 +5,25 @@
 bool RE2UE::ReadMotbank(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionBank& Out, FString& Error)
 {
 	FREBinaryReader Reader(Bytes, Source, Error);
-	if (!Reader.Range(0, 44, 1, TEXT("MOTBANK header")))
+	const uint32 Version = Reader.Read<uint32>(0, TEXT("version"));
+	const uint32 HeaderSize = Version == 1 ? 36 : 44;
+	if (!Reader.Range(0, HeaderSize, 1, TEXT("MOTBANK header")))
 	{
 		return false;
 	}
-	if (Reader.Read<uint32>(0, TEXT("version")) != 4 || Reader.Read<uint32>(4, TEXT("magic")) != 0x6b6e626d)
+	if ((Version != 1 && Version != 4) || Reader.Read<uint32>(4, TEXT("magic")) != 0x6b6e626d)
 	{
-		return Reader.Fail(TEXT("MOTBANK header"), 0, TEXT("expected MOTBANK 4"));
+		return Reader.Fail(TEXT("MOTBANK header"), 0, TEXT("expected MOTBANK 1 or 4"));
 	}
 	const uint64 Table = Reader.Read<uint64>(16, TEXT("entry table"));
-	const uint32 Count = Reader.Read<uint32>(40, TEXT("entry count"));
-	if ((Count && Table < 44) || !Reader.Range(Table, Count, 24, TEXT("entry table")))
+	const uint32 Count = Reader.Read<uint32>(HeaderSize - 4, TEXT("entry count"));
+	if ((Count && Table < HeaderSize) || !Reader.Range(Table, Count, 24, TEXT("entry table")))
 	{
 		return Reader.Fail(TEXT("entry table"), 16, TEXT("invalid entry table"));
 	}
 	auto Path = [&](uint64 Offset, const TCHAR* Extension, FString& Value, FString& RawValue) -> bool
 	{
-		if (Offset < 44)
+		if (Offset < HeaderSize)
 		{
 			return Reader.Fail(TEXT("resource path"), Offset, TEXT("path overlaps header"));
 		}
@@ -46,8 +48,9 @@ bool RE2UE::ReadMotbank(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 		return true;
 	};
 	FREMotionBank Parsed;
+	Parsed.Version = Version;
 	const uint64 Uvar = Reader.Read<uint64>(24, TEXT("UVAR path"));
-	const uint64 Jmap = Reader.Read<uint64>(32, TEXT("JMAP path"));
+	const uint64 Jmap = Version == 1 ? 0 : Reader.Read<uint64>(32, TEXT("JMAP path"));
 	if (Uvar && !Path(Uvar, TEXT(".uvar"), Parsed.UserVariables, Parsed.RawUserVariables))
 	{
 		return false;

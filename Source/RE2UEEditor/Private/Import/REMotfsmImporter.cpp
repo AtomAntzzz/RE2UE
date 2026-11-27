@@ -109,6 +109,7 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 	{
 		return Fail(TEXT("PlayerLocomotionSource"), Prepared.Source, Prepared.PlayerLocomotionError.IsEmpty() ? TEXT("No player locomotion roles were prepared") : Prepared.PlayerLocomotionError);
 	}
+	const FName WeaponLayerBone = Prepared.LogicalPath.Equals(TEXT("animation/player/pl0000/pl0000.motbank"), ESearchCase::IgnoreCase) ? FName(TEXT("Stomach")) : FName(TEXT("Spine_0"));
 	USkeletalMesh* Mesh = nullptr;
 	if (bProfile)
 	{
@@ -119,9 +120,9 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 			    Request.LocomotionTargetMesh,
 			    NSLOCTEXT("RE2UE", "SelectLocomotionMesh", "Select the imported ch00 Skeletal Mesh for the locomotion profile.").ToString());
 		}
-		if (Mesh->GetRefSkeleton().FindBoneIndex(TEXT("Spine_0")) == INDEX_NONE)
+		if (Mesh->GetRefSkeleton().FindBoneIndex(WeaponLayerBone) == INDEX_NONE)
 		{
-			return Fail(TEXT("LocomotionLayerBoneMissing"), Request.LocomotionTargetMesh, TEXT("The locomotion weapon layer requires Spine_0 in the target mesh"));
+			return Fail(TEXT("LocomotionLayerBoneMissing"), Request.LocomotionTargetMesh, FString::Printf(TEXT("The locomotion weapon layer requires %s in the target mesh"), *WeaponLayerBone.ToString()));
 		}
 		if (!Request.AnimationSkeleton.IsEmpty() && LoadObject<USkeleton>(nullptr, *Request.AnimationSkeleton) != Mesh->GetSkeleton())
 		{
@@ -255,7 +256,7 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 		FLocomotionBuildInput Input;
 		Input.Mesh = Mesh;
 		Input.PackagePath = LocomotionDirectory(Prepared, Request);
-		Input.WeaponLayerBone = TEXT("Spine_0");
+		Input.WeaponLayerBone = WeaponLayerBone;
 		TArray<UAnimSequence*> Sequences;
 		for (int32 I = 0; I < Clips.Num(); ++I)
 		{

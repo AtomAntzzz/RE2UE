@@ -5,7 +5,7 @@
 
 bool RE2UE::HasMotionSourceData(const FREPreparedAsset& P)
 {
-	return P.Type == TEXT("motbank") || P.Motions.bHasIndexedBranchSources || !P.Motions.NullSlots.IsEmpty() ||
+	return (!P.Motions.Clips.IsEmpty() && (!P.Motions.Clips[0].LegacyIdRecord.IsEmpty() || !P.Motions.Clips[0].JointMapPath.IsEmpty())) || P.Type == TEXT("motbank") || P.Motions.bHasIndexedBranchSources || !P.Motions.NullSlots.IsEmpty() ||
 	    (P.Type == TEXT("motlist") && P.Motions.SlotCount == P.Motions.EmptySlotCount && P.Motions.Diagnostics.IsEmpty()) || !P.Motions.Trees.IsEmpty() || !P.Motions.EmptyActions.IsEmpty() || !P.Motions.UnboundActions.IsEmpty() || !P.Motions.ExternalActions.IsEmpty();
 }
 
@@ -33,6 +33,7 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 	Root->SetArrayField(TEXT("nullSlots"), NullSlots);
 	if (P.Type == TEXT("motbank"))
 	{
+		if (P.MotionBank.Version == 1) Root->SetNumberField(TEXT("bankVersion"), 1);
 		Root->SetStringField(TEXT("userVariablesPath"), P.MotionBank.UserVariables);
 		Root->SetStringField(TEXT("jointMapPath"), P.MotionBank.JointMap);
 		Root->SetStringField(TEXT("rawUserVariablesPath"), P.MotionBank.RawUserVariables);
@@ -55,15 +56,29 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 			Row->SetStringField(TEXT("rawPath"), Entry.RawPath);
 			// MOTBANK4 stores signed BankID and unsigned BankType in the first word.
 			// Keep exact words as hex; JSON numbers cannot preserve all uint64 values.
-			Row->SetNumberField(TEXT("bankId"), int32(uint32(Entry.Identity)));
-			Row->SetNumberField(TEXT("bankType"), uint32(Entry.Identity >> 32));
+			if (P.MotionBank.Version == 1)
+			{
+				Row->SetNumberField(TEXT("identityLow"), uint32(Entry.Identity));
+				Row->SetNumberField(TEXT("identityHigh"), uint32(Entry.Identity >> 32));
+			}
+			else
+			{
+				Row->SetNumberField(TEXT("bankId"), int32(uint32(Entry.Identity)));
+				Row->SetNumberField(TEXT("bankType"), uint32(Entry.Identity >> 32));
+			}
 			Row->SetStringField(TEXT("identity"), FString::Printf(TEXT("%016llx"), Entry.Identity));
 			Row->SetStringField(TEXT("typeMaskBits"), FString::Printf(TEXT("%016llx"), Entry.Attributes));
 			Entries.Add(MakeShared<FJsonValueObject>(Row));
 		}
 		Root->SetArrayField(TEXT("entries"), Entries);
 	}
-	TArray<TSharedPtr<FJsonValue>> Trees, Empty, Clips, Unbound, Diagnostics, External;
+	if (!P.ClipJointMaps.IsEmpty())
+	{
+		auto Maps = MakeShared<FJsonObject>();
+		for (const auto& Pair : P.ClipJointMaps) Maps->SetObjectField(Pair.Key, Pair.Value);
+		Root->SetObjectField(TEXT("clipJointMaps"), Maps);
+	}
+	TArray<TSharedPtr<FJsonValue>> Trees, Empty, Deformations, Clips, Unbound, Diagnostics, External;
 	for (const auto& Action : P.Motions.ExternalActions)
 	{
 		auto Row = MakeShared<FJsonObject>();
@@ -87,11 +102,18 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 		Row->SetStringField(TEXT("motlistSource"), Action.MotlistSource);
 		Row->SetNumberField(TEXT("slotIndex"), Action.SlotIndex);
 		Row->SetNumberField(TEXT("motionId"), Action.MotionId);
+		if (!Action.JointMapPath.IsEmpty()) Row->SetStringField(TEXT("jointMapPath"), Action.JointMapPath);
+		if (!Action.LegacyIdRecord.IsEmpty()) Row->SetStringField(TEXT("idRecord"), BytesToHex(Action.LegacyIdRecord.GetData(), Action.LegacyIdRecord.Num()));
 		Row->SetStringField(TEXT("name"), Action.Name);
 		Row->SetNumberField(TEXT("boneCount"), Action.BoneCount);
 		Row->SetNumberField(TEXT("frameRate"), Action.FrameRate);
 		Row->SetNumberField(TEXT("endFrame"), Action.EndFrame);
-		Empty.Add(MakeShared<FJsonValueObject>(Row));
+		if (Action.Deformation)
+		{
+			Row->SetObjectField(TEXT("deformation"), Action.Deformation);
+			Deformations.Add(MakeShared<FJsonValueObject>(Row));
+		}
+		else Empty.Add(MakeShared<FJsonValueObject>(Row));
 	}
 	auto Identity = [](const FREMotionClip& Clip)
 	{
@@ -100,6 +122,8 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 		Row->SetStringField(TEXT("motlistSource"), Clip.MotlistSource);
 		Row->SetNumberField(TEXT("slotIndex"), Clip.SlotIndex);
 		Row->SetNumberField(TEXT("motionId"), Clip.MotionId);
+		if (!Clip.JointMapPath.IsEmpty()) Row->SetStringField(TEXT("jointMapPath"), Clip.JointMapPath);
+		if (!Clip.LegacyIdRecord.IsEmpty()) Row->SetStringField(TEXT("idRecord"), BytesToHex(Clip.LegacyIdRecord.GetData(), Clip.LegacyIdRecord.Num()));
 		Row->SetStringField(TEXT("name"), Clip.Name);
 		Row->SetNumberField(TEXT("sourceBoneCount"), Clip.SourceBoneCount);
 		Row->SetNumberField(TEXT("frameRate"), Clip.FrameRate);
@@ -147,7 +171,12 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 	for (const auto& Clip : P.Motions.UnboundActions)
 	{
 		auto Row = Identity(Clip);
-		Row->SetBoolField(TEXT("hasHierarchyAndDefaultPose"), false);
+		Row->SetBoolField(TEXT("hasHierarchyAndDefaultPose"), !Clip.Bones.IsEmpty());
+		if (Clip.bAmbiguousSourcePaths)
+		{
+			Row->SetBoolField(TEXT("ambiguousSourcePaths"), true);
+			Row->SetStringField(TEXT("indexedBranchMotBase64"), FBase64::Encode(Clip.IndexedBranchSource));
+		}
 		Row->SetStringField(TEXT("coordinateSpace"), TEXT("source local RE axes and units"));
 		TArray<TSharedPtr<FJsonValue>> Tracks;
 		for (const auto& Track : Clip.Tracks)
@@ -193,6 +222,7 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 	}
 	Root->SetArrayField(TEXT("trees"), Trees);
 	Root->SetArrayField(TEXT("emptyActions"), Empty);
+	if (!Deformations.IsEmpty()) Root->SetArrayField(TEXT("deformationActions"), Deformations);
 	Root->SetArrayField(TEXT("boundClips"), Clips);
 	Root->SetArrayField(TEXT("unboundActions"), Unbound);
 	Root->SetArrayField(TEXT("diagnostics"), Diagnostics);

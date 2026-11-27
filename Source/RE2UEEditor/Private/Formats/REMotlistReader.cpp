@@ -4,6 +4,7 @@
 #include "REPakReader.h"
 #include "Dom/JsonObject.h"
 #include "Misc/Crc.h"
+#include "Misc/Base64.h"
 
 namespace
 {
@@ -39,18 +40,28 @@ namespace
 
 	// Formats are selected from observed MOT932/973/993 descriptors, independently
 	// decoded from their byte layout. Unsupported formats reject their action.
-	bool ReadChannel(FREBinaryReader& R, uint32 Descriptor, int32 Kind, float EndFrame, FREMotionTrack& Track)
+	bool ReadChannel(FREBinaryReader& R, uint64 Descriptor, bool bMot65, int32 Kind, float EndFrame, FREMotionTrack& Track)
 	{
-		if (!R.Range(Descriptor, 20, 1, TEXT("track descriptor")))
+		if (!R.Range(Descriptor, bMot65 ? 40 : 20, 1, TEXT("track descriptor")))
 		{
 			return false;
 		}
 		const uint32 Flags = R.Read<uint32>(Descriptor, TEXT("track flags"));
 		const uint32 Count = R.Read<uint32>(Descriptor + 4, TEXT("key count"));
-		const uint32 Times = R.Read<uint32>(Descriptor + 8, TEXT("key times"));
-		const uint32 Values = R.Read<uint32>(Descriptor + 12, TEXT("key values"));
-		const uint32 Unpack = R.Read<uint32>(Descriptor + 16, TEXT("unpack coefficients"));
-		const uint32 Codec = Flags & 0xff000;
+		const uint64 Times = bMot65 ? R.Read<uint64>(Descriptor + 16, TEXT("Times")) : R.Read<uint32>(Descriptor + 8, TEXT("key times"));
+		const uint64 Values = bMot65 ? R.Read<uint64>(Descriptor + 24, TEXT("Values")) : R.Read<uint32>(Descriptor + 12, TEXT("key values"));
+		const uint64 Unpack = bMot65 ? R.Read<uint64>(Descriptor + 32, TEXT("Unpack")) : R.Read<uint32>(Descriptor + 16, TEXT("unpack coefficients"));
+		uint32 Codec = Flags & 0xff000;
+		if (bMot65)
+		{
+			// MOT65 assigns different IDs to the same bit layouts as newer MOTs.
+			if (Codec >= 0x31000 && Codec <= 0x34000) Codec += 0x10000;
+			else if (Kind == 1 && Codec == 0xb0000) Codec = 0xc0000;
+			else if (Kind == 1 && Codec == 0x30000) Codec = 0x40000;
+			else if (Kind == 1 && Codec == 0x70000) Codec = 0x80000;
+			else if (!(Kind != 1 && Codec == 0) && !(Kind == 2 && Codec == 0x24000) && !(Codec >= 0x21000 && Codec <= 0x23000))
+				return R.Fail(TEXT("value codec"), Descriptor, TEXT("unsupported MOT65 channel encoding"));
+		}
 		const uint32 TimeClass = Flags >> 20;
 		const bool bRotation = Kind == 1;
 		if ((Flags & 0xfff) != uint32(bRotation ? 0x112 : 0xf2) || (TimeClass != 2 && TimeClass != 4 && TimeClass != 5))
@@ -365,7 +376,8 @@ namespace
 	bool ReadBones(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FREMotionBone>& Bones, bool& bIndexedBranches, FString& Error)
 	{
 		FREBinaryReader R(Bytes, Source, Error);
-		if (!R.Range(0, 0x7a, 1, TEXT("MOT header")))
+		const bool bMot65 = R.Read<uint32>(0, TEXT("version")) == 65;
+		if (!R.Range(0, bMot65 ? 0x74 : 0x7a, 1, TEXT("MOT header")))
 		{
 			return false;
 		}
@@ -380,7 +392,7 @@ namespace
 		}
 		const uint64 Table = R.Read<uint64>(Descriptor, TEXT("bone table"));
 		const uint64 Count = R.Read<uint64>(Descriptor + 8, TEXT("bone count"));
-		if (Count != R.Read<uint16>(0x70, TEXT("declared bones")) || !R.Range(Table, Count, 80, TEXT("bone table")))
+		if (Count != R.Read<uint16>(bMot65 ? 0x68 : 0x70, TEXT("declared bones")) || !R.Range(Table, Count, 80, TEXT("bone table")))
 		{
 			return R.Fail(TEXT("bone table"), Descriptor, TEXT("invalid count"));
 		}
@@ -408,7 +420,9 @@ namespace
 			{
 				return false;
 			}
-			if (R.Read<uint32>(At + 64, TEXT("bone index")) != I || B.Name.IsEmpty())
+			// Some MOT65 facial rigs have zero row indices. Their group hashes still identify unique source bones.
+			const uint32 Index = R.Read<uint32>(At + 64, TEXT("bone index"));
+			if ((Index != I && !(bMot65 && Index == 0)) || B.Name.IsEmpty())
 			{
 				return R.Fail(TEXT("bone identity"), At, TEXT("invalid index or empty name"));
 			}
@@ -427,7 +441,7 @@ namespace
 				}
 				const int32 SameParent = Bones.IndexOfByPredicate([&](const FREMotionBone& Other)
 				{ return Other.Hash == B.Hash && Other.ParentIndex == B.ParentIndex; });
-				if (SameParent != INDEX_NONE)
+				if (SameParent != INDEX_NONE && !bMot65)
 				{
 					const FREMotionBone& Existing = Bones[SameParent];
 					if (B.Translation != Existing.Translation || B.Rotation != Existing.Rotation)
@@ -454,16 +468,17 @@ namespace
 	bool ReadClip(TConstArrayView<uint8> Bytes, const FString& Source, const TArray<TArray<FREMotionBone>>& Skeletons, FREMotionClip& Clip, FString& Error)
 	{
 		FREBinaryReader R(Bytes, Source, Error);
-		if (!R.Range(0, 0x7a, 1, TEXT("MOT header")))
+		const bool bMot65 = R.Read<uint32>(0, TEXT("version")) == 65;
+		if (!R.Range(0, bMot65 ? 0x74 : 0x7a, 1, TEXT("MOT header")))
 		{
 			return false;
 		}
-		Clip.Name = R.String(R.Read<uint64>(0x58, TEXT("action name")), true, TEXT("action name"));
-		Clip.EndFrame = R.Read<float>(0x60, TEXT("end frame"));
-		Clip.FrameRate = R.Read<uint16>(0x78, TEXT("frame rate"));
-		const uint16 BoneCount = R.Read<uint16>(0x70, TEXT("bone count"));
+		Clip.Name = R.String(R.Read<uint64>(bMot65 ? 0x50 : 0x58, TEXT("action name")), true, TEXT("action name"));
+		Clip.EndFrame = R.Read<float>(bMot65 ? 0x58 : 0x60, TEXT("end frame"));
+		Clip.FrameRate = R.Read<uint16>(bMot65 ? 0x6e : 0x78, TEXT("frame rate"));
+		const uint16 BoneCount = R.Read<uint16>(bMot65 ? 0x68 : 0x70, TEXT("bone count"));
 		Clip.SourceBoneCount = BoneCount;
-		const uint16 GroupCount = R.Read<uint16>(0x72, TEXT("bone clip count"));
+		const uint16 GroupCount = R.Read<uint16>(bMot65 ? 0x6a : 0x72, TEXT("bone clip count"));
 		const uint64 Groups = R.Read<uint64>(0x18, TEXT("bone clip table"));
 		if (!R.Ok())
 		{
@@ -473,7 +488,57 @@ namespace
 		{
 			return R.Fail(TEXT("MOT header"), 0x60, TEXT("invalid bone count or timing"));
 		}
-		if (!R.Range(Groups, GroupCount, 12, TEXT("bone clip table")))
+		if (bMot65)
+		{
+			const uint16 Mode = R.Read<uint16>(0x72, TEXT("MOT65 payload kind"));
+			const uint64 Payload = R.Read<uint64>(0x38, TEXT("MOT65 payload"));
+			if (Mode == 1)
+			{
+				if (GroupCount || !Payload || !R.Range(Payload, 66, 1, TEXT("deformation header")))
+					return R.Fail(TEXT("deformation header"), Payload, TEXT("missing header or mixed skeletal curves"));
+				const uint32 Rows = R.Read<uint32>(Payload + 48, TEXT("deformation joints"));
+				const uint32 Frames = R.Read<uint32>(Payload + 52, TEXT("deformation frames"));
+				const uint64 Hashes = R.Read<uint64>(Payload + 40, TEXT("deformation hashes"));
+				if (!R.Range(Hashes, Rows, 4, TEXT("deformation hashes"))) return false;
+				auto Data = MakeShared<FJsonObject>();
+				Data->SetNumberField(TEXT("jointCount"), Rows);
+				Data->SetNumberField(TEXT("frameCount"), Frames);
+				Data->SetNumberField(TEXT("frameRate"), R.Read<uint32>(Payload + 56, TEXT("deformation frame rate")));
+				Data->SetNumberField(TEXT("jointHashOffset"), Hashes);
+				TArray<TSharedPtr<FJsonValue>> Streams;
+				for (uint32 I = 0; I < 2; ++I)
+				{
+					const uint64 Values = R.Read<uint64>(Payload + I * 8, TEXT("deformation stream"));
+					const uint64 Coeffs = R.Read<uint64>(Payload + 16 + I * 8, TEXT("deformation coefficients"));
+					const uint8 PackedFlag = R.Read<uint8>(Payload + 64 + I, TEXT("quantization flag"));
+					const uint32 Width = PackedFlag ? 6 : (I == 0 ? 12 : 16);
+					if (PackedFlag > 1 || bool(PackedFlag) != bool(Coeffs) || !Values || !R.Range(Values, uint64(Rows) * Frames, Width, TEXT("deformation samples")) ||
+						(Coeffs && !R.Range(Coeffs, Rows, 24, TEXT("deformation coefficients")))) return R.Fail(TEXT("deformation stream"), Values, TEXT("invalid stream layout"));
+					auto Stream = MakeShared<FJsonObject>();
+					Stream->SetNumberField(TEXT("sampleOffset"), Values);
+					Stream->SetNumberField(TEXT("sampleWidth"), Width);
+					Stream->SetNumberField(TEXT("coefficientsOffset"), Coeffs);
+					Streams.Add(MakeShared<FJsonValueObject>(Stream));
+				}
+				Data->SetArrayField(TEXT("streams"), Streams);
+				Data->SetStringField(TEXT("sourceMotBase64"), FBase64::Encode(Bytes.GetData(), Bytes.Num()));
+				Clip.Deformation = MoveTemp(Data);
+			}
+			else if (Mode != 0)
+			{
+				return R.Fail(TEXT("MOT65 payload kind"), 0x72, TEXT("unknown payload kind"));
+			}
+			else if (Payload)
+			{
+				const FString Path = R.String(Payload, true, TEXT("clip JMAP path"));
+				FString Normalized;
+				if (!R.Ok() || !FREPakArchive::ValidateResourcePath(Path, Normalized, Error) || !Path.EndsWith(TEXT(".jmap")))
+					return R.Fail(TEXT("clip JMAP path"), Payload, TEXT("invalid JMAP resource path"));
+				Clip.JointMapPath = Path;
+			}
+		}
+		const uint32 GroupStride = bMot65 ? 24 : 12;
+		if (!R.Range(Groups, GroupCount, GroupStride, TEXT("bone clip table")))
 		{
 			return false;
 		}
@@ -505,7 +570,7 @@ namespace
 				bool bMatches = true;
 				for (uint16 I = 0; I < GroupCount; ++I)
 				{
-					bMatches &= Hashes.Contains(R.Read<uint32>(Groups + I * 12 + 4, TEXT("bone clip hash")));
+					bMatches &= Hashes.Contains(R.Read<uint32>(Groups + I * GroupStride + 4, TEXT("bone clip hash")));
 				}
 				if (!bMatches)
 				{
@@ -542,15 +607,15 @@ namespace
 		TSet<uint32> AnimatedIdentities;
 		for (uint16 I = 0; I < GroupCount; ++I)
 		{
-			const uint64 At = Groups + I * 12;
+			const uint64 At = Groups + I * GroupStride;
 			const uint16 Bone = R.Read<uint16>(At, TEXT("bone clip index"));
 			const uint16 Mask = R.Read<uint16>(At + 2, TEXT("component mask"));
 			const uint32 Hash = R.Read<uint32>(At + 4, TEXT("bone clip hash"));
-			uint32 Descriptor = R.Read<uint32>(At + 8, TEXT("track descriptor"));
+			uint64 Descriptor = bMot65 ? R.Read<uint64>(At + 16, TEXT("MOT65 track descriptor")) : R.Read<uint32>(At + 8, TEXT("track descriptor"));
 			const int32* Mapped = HashToBone.Find(Hash);
 			const uint32 Identity = bIndexedBranches ? Bone : Hash;
 			if ((bIndexedBranches && (!Clip.Bones.IsValidIndex(Bone) || Clip.Bones[Bone].Hash != Hash)) ||
-			    Bone >= BoneCount || (Selected && !Mapped) || AnimatedIdentities.Contains(Identity) || (Mask & ~7) != 0xff00 || !(Mask & 7))
+			    Bone >= BoneCount || (Selected && !Mapped) || AnimatedIdentities.Contains(Identity) || (Mask & ~7) != (bMot65 ? 0 : 0xff00) || !(Mask & 7))
 			{
 				return R.Fail(TEXT("bone clip"), At, TEXT("invalid identity or component mask"));
 			}
@@ -565,13 +630,29 @@ namespace
 				{
 					continue;
 				}
-				if (!ReadChannel(R, Descriptor, Kind, Clip.EndFrame, Track))
+				if (!ReadChannel(R, Descriptor, bMot65, Kind, Clip.EndFrame, Track))
 				{
 					return false;
 				}
-				Descriptor += 20;
+				Descriptor += bMot65 ? 40 : 20;
 			}
 			Clip.Tracks.Add(MoveTemp(Track));
+		}
+		// In MOT65 some shape channels have identical names and parent paths but
+		// separate indexed curves. No unique UE skeleton binding exists.
+		if (bMot65 && bIndexedBranches)
+		{
+			TSet<TPair<uint32, int32>> Paths;
+			for (const auto& Bone : Clip.Bones)
+			{
+				const TPair<uint32, int32> Key(Bone.Hash, Bone.ParentIndex);
+				if (Paths.Contains(Key))
+				{
+					Clip.bAmbiguousSourcePaths = true;
+					break;
+				}
+				Paths.Add(Key);
+			}
 		}
 		return R.Ok();
 	}
@@ -585,9 +666,9 @@ bool RE2UE::ReadMot(TConstArrayView<uint8> Bytes, const FString& Source, FREMoti
 		return false;
 	}
 	const uint32 Version = R.Read<uint32>(0, TEXT("version"));
-	if ((Version != 932 && Version != 973 && Version != 993) || R.Read<uint32>(4, TEXT("magic")) != 0x20746f6d)
+	if ((Version != 65 && Version != 932 && Version != 973 && Version != 993) || R.Read<uint32>(4, TEXT("magic")) != 0x20746f6d)
 	{
-		return R.Fail(TEXT("MOT header"), 0, TEXT("expected MOT 932, 973 or 993"));
+		return R.Fail(TEXT("MOT header"), 0, TEXT("expected MOT 65, 932, 973 or 993"));
 	}
 	FREMotionClip Clip;
 	Clip.MotlistSource = Source;
@@ -602,20 +683,21 @@ bool RE2UE::ReadMot(TConstArrayView<uint8> Bytes, const FString& Source, FREMoti
 bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionList& Out, FString& Error)
 {
 	FREBinaryReader R(Bytes, Source, Error);
-	if (!R.Range(0, 0x3c, 1, TEXT("MOTLIST header")))
+	if (!R.Range(0, 0x34, 1, TEXT("MOTLIST header")))
 	{
 		return false;
 	}
 	const uint32 Version = R.Read<uint32>(0, TEXT("version"));
-	const uint32 MotVersion = Version == 992 ? 932 : Version == 1036 ? 973 : 993;
-	if ((Version != 992 && Version != 1036 && Version != 1057) || R.Read<uint32>(4, TEXT("magic")) != 0x74736c6d)
+	const uint32 MotVersion = Version == 85 ? 65 : Version == 992 ? 932 : Version == 1036 ? 973 : 993;
+	if ((Version != 85 && Version != 992 && Version != 1036 && Version != 1057) || R.Read<uint32>(4, TEXT("magic")) != 0x74736c6d)
 	{
-		return R.Fail(TEXT("MOTLIST header"), 0, TEXT("expected MOTLIST 992, 1036 or 1057"));
+		return R.Fail(TEXT("MOTLIST header"), 0, TEXT("expected MOTLIST 85, 992, 1036 or 1057"));
 	}
 	const uint64 Pointers = R.Read<uint64>(0x10, TEXT("pointer table"));
 	const uint64 Ids = R.Read<uint64>(0x18, TEXT("motion id table"));
-	const uint32 Count = R.Read<uint32>(Version == 992 ? 0x30 : 0x38, TEXT("slot count"));
-	if (!R.Range(Pointers, Count, 8, TEXT("pointer table")) || !R.Range(Ids, Count, 72, TEXT("motion id table")))
+	const uint32 Count = R.Read<uint32>(Version <= 992 ? 0x30 : 0x38, TEXT("slot count"));
+	const uint32 IdStride = Version == 85 ? 24 : 72;
+	if (!R.Range(Pointers, Count, 8, TEXT("pointer table")) || !R.Range(Ids, Count, IdStride, TEXT("motion id table")))
 	{
 		return false;
 	}
@@ -659,16 +741,18 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 	}
 	for (int32 I = 0; I < Slots.Num(); ++I)
 	{
+		const uint64 Record = Ids + uint64(I) * IdStride;
+		const uint32 MotionId = Version == 85 ? R.Read<uint16>(Record + 8, TEXT("motion id")) : R.Read<uint32>(Record + 8, TEXT("motion id"));
+		const uint16 SlotFlags = R.Read<uint16>(Record + (Version == 85 ? 10 : 20), TEXT("slot flags"));
 		if (!Slots[I])
 		{
 			++List.EmptySlotCount;
-			const uint64 Record = Ids + uint64(I) * 72;
 			FREMotionNullSlot Null;
 			Null.MotlistSource = Source;
 			Null.SlotIndex = I;
-			Null.MotionId = R.Read<uint32>(Record + 8, TEXT("null motion id"));
-			Null.SlotFlags = R.Read<uint16>(Record + 20, TEXT("null slot flags"));
-			Null.IdRecord.Append(Bytes.GetData() + Record, 72);
+			Null.MotionId = MotionId;
+			Null.SlotFlags = SlotFlags;
+			Null.IdRecord.Append(Bytes.GetData() + Record, IdStride);
 			List.NullSlots.Add(MoveTemp(Null));
 			continue;
 		}
@@ -676,7 +760,8 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 		FREMotionClip Clip;
 		Clip.MotlistSource = Source;
 		Clip.SlotIndex = I;
-		Clip.MotionId = R.Read<uint32>(Ids + uint64(I) * 72 + 8, TEXT("motion id"));
+		Clip.MotionId = MotionId;
+		if (Version == 85) Clip.LegacyIdRecord.Append(Bytes.GetData() + Record, IdStride);
 		const auto* Action = Actions.Find(Slots[I]);
 		const FString Context = FString::Printf(TEXT("%s slot %d"), *Source, I);
 		if (!Action)
@@ -689,13 +774,13 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 			if (!A.Range(0, 8, 1, TEXT("action header")))
 			{
 			}
-			else if (R.Read<uint16>(Ids + uint64(I) * 72 + 20, TEXT("slot flags")) & 0x800)
+			else if (Version != 85 && (SlotFlags & 0x800))
 			{
 				FREMotionExternalAction External;
 				External.MotlistSource = Source;
 				External.SlotIndex = I;
 				External.MotionId = Clip.MotionId;
-				External.SlotFlags = R.Read<uint16>(Ids + uint64(I) * 72 + 20, TEXT("slot flags"));
+				External.SlotFlags = SlotFlags;
 				External.ReferenceType = A.Read<uint32>(0, TEXT("reference type"));
 				const FString Path = A.String(4, true, TEXT("external MOT path"));
 				if (A.Ok() && External.ReferenceType == 1 && FREPakArchive::ValidateResourcePath(Path, External.ResourcePath, ClipError))
@@ -708,12 +793,13 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 					ClipError = Context + TEXT(": unsupported external action reference");
 				}
 			}
-			else if ((A.Read<uint32>(0, TEXT("version")) == 21 || A.Read<uint32>(0, TEXT("version")) == 22 || A.Read<uint32>(0, TEXT("version")) == 28) &&
+			else if (((Version == 85 && A.Read<uint32>(0, TEXT("version")) == 4) || A.Read<uint32>(0, TEXT("version")) == 21 || A.Read<uint32>(0, TEXT("version")) == 22 || A.Read<uint32>(0, TEXT("version")) == 28) &&
 			         A.Read<uint32>(4, TEXT("magic")) == 0x6572746d)
 			{
 				TSharedPtr<FJsonObject> Tree;
 				if (ReadMotionTree(*Action, Context, Tree, ClipError))
 				{
+					if (Version == 85) Tree->SetStringField(TEXT("idRecord"), BytesToHex(Bytes.GetData() + Record, IdStride));
 					Tree->SetNumberField(TEXT("slotIndex"), I);
 					Tree->SetNumberField(TEXT("motionId"), Clip.MotionId);
 					Tree->SetStringField(TEXT("motlistSource"), Source);
@@ -736,16 +822,19 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 					Empty.MotlistSource = Source;
 					Empty.SlotIndex = I;
 					Empty.MotionId = Clip.MotionId;
+					Empty.LegacyIdRecord = MoveTemp(Clip.LegacyIdRecord);
+					Empty.JointMapPath = MoveTemp(Clip.JointMapPath);
+					Empty.Deformation = MoveTemp(Clip.Deformation);
 					Empty.Name = MoveTemp(Clip.Name);
 					Empty.BoneCount = Clip.SourceBoneCount;
 					Empty.FrameRate = Clip.FrameRate;
 					Empty.EndFrame = Clip.EndFrame;
 					List.EmptyActions.Add(MoveTemp(Empty));
 				}
-				else if (Clip.Bones.IsEmpty())
+				else if (Clip.Bones.IsEmpty() || Clip.bAmbiguousSourcePaths)
 				{
+					ClipError = Context + (Clip.bAmbiguousSourcePaths ? TEXT(": BindingRequired: multiple indexed curves share the same source bone path") : TEXT(": BindingRequired: source curves decoded; no matching bone table/default pose in container"));
 					List.UnboundActions.Add(MoveTemp(Clip));
-					ClipError = Context + TEXT(": BindingRequired: source curves decoded; no matching bone table/default pose in container");
 				}
 				else
 				{
@@ -761,4 +850,20 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 	}
 	Out = MoveTemp(List);
 	return R.Ok();
+}
+
+TArray<FString> RE2UE::MotionJointMapPaths(const FREMotionList& List)
+{
+	TArray<FString> Paths;
+	auto Collect = [&](const auto& Actions)
+	{
+		for (const auto& Action : Actions)
+		{
+			if (!Action.JointMapPath.IsEmpty()) Paths.AddUnique(Action.JointMapPath.ToLower());
+		}
+	};
+	Collect(List.Clips);
+	Collect(List.UnboundActions);
+	Collect(List.EmptyActions);
+	return Paths;
 }

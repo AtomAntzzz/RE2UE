@@ -15,6 +15,7 @@ struct FREMotionBank
 	FString UserVariables, JointMap;
 	FString RawUserVariables, RawJointMap;
 	TArray<FREMotionBankEntry> Entries;
+	uint32 Version = 0;
 };
 
 namespace RE2UE
