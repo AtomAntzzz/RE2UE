@@ -33,6 +33,9 @@ bool FREEditorLocalizationTest::RunTest(const FString&)
 		TestEqual(TEXT("Empty collections label follows editor language"),
 		    NSLOCTEXT("RE2UE", "CollectionsEmpty", "No collections").ToString(),
 		    FString(bChinese ? TEXT("暂无集合") : TEXT("No collections")));
+		TestEqual(TEXT("Collection write failure shows the destination in the editor language"),
+		    FText::Format(NSLOCTEXT("RE2UE", "CollectionsCannotSave", "Could not save collections to {0}."), FText::FromString(TEXT("Collections.json"))).ToString(),
+		    FString(bChinese ? TEXT("无法将集合保存到 Collections.json。") : TEXT("Could not save collections to Collections.json.")));
 		FRELibraryCard Card;
 		FString Error;
 		TestFalse(TEXT("Malformed catalog rejected"), FRELibraryDownload::ReadMetadata(TEXT("<html>"), Card, Error));

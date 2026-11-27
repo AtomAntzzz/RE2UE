@@ -21,6 +21,24 @@ bool FREMaterialSurfaceTest::RunTest(const FString&)
 	TestEqual(TEXT("ATOC AO uses B"), Feather.Vectors.FindChecked(TEXT("MaskAOChannel")), FLinearColor(0, 0, 1, 0));
 	TestEqual(TEXT("AO selects secondary UV independently"), Feather.Scalars.FindChecked(TEXT("UseAOUV1")), 1.f);
 
+	FREPreparedMaterial ConstantMetal;
+	ConstantMetal.Data.Parameters.Add(TEXT("Metallic"), {.8f});
+	ConstantMetal.Data.Parameters.Add(TEXT("OcclusionMap_UseSecondaryUV"), {1});
+	TestFalse(TEXT("An unused AO selector does not report a missing channel"), RE2UE::DescribeSurface(ConstantMetal, 1));
+	FREItemResult ConstantResult;
+	RE2UE::FinalizeMaterialInputs(ConstantMetal, ConstantResult);
+	TestEqual(TEXT("A textureless material retains its authored metallic value"), ConstantMetal.Scalars.FindChecked(TEXT("Metallic")), .8f);
+	TestFalse(TEXT("An ordinary material requires no hair alpha override"), ConstantMetal.Scalars.Contains(TEXT("UseWildsHairAlpha")));
+
+	FREPreparedMaterial Swapped;
+	Swapped.Data.Master = TEXT("MaterialShader/MasterMaterial/Master/Environment/Env_1Layer_Dirt.mmtr");
+	Swapped.Data.Textures.Add(TEXT("LayerMaskOcclusionMap"), TEXT("mask.tex"));
+	Swapped.Data.Parameters = {{TEXT("UV_Switch"), {1}}, {TEXT("LayerMask_Use_SecondaryUV"), {1}}, {TEXT("Occlusion_Use_SecondaryUV"), {1}}};
+	TestFalse(TEXT("A swapped UV1 selector resolves to UV0"), RE2UE::DescribeSurface(Swapped, 1));
+	Swapped.Data.Parameters[TEXT("LayerMask_Use_SecondaryUV")] = {0};
+	TestTrue(TEXT("A swapped UV0 selector requires UV1"), RE2UE::DescribeSurface(Swapped, 1));
+	TestEqual(TEXT("The fallback UV is UV0"), Swapped.Scalars.FindChecked(TEXT("PragMaskUV")), 0.f);
+
 	FREPreparedMaterial Grass;
 	Grass.Data.Master = TEXT("MaterialShader/Master/Env_SwingGrass.mmtr");
 	Grass.Data.Flags = 3;
@@ -383,7 +401,7 @@ bool FREObservedShaderProfilesTest::RunTest(const FString&)
 	RE2UE::DescribeSurface(WildsSurface, 2);
 	TestEqual(TEXT("Observed MHW Base_simple NRRO uses source octahedral normal"), WildsSurface.Scalars.FindChecked(TEXT("UseSourceOctNormal")), 1.f);
 	TestEqual(TEXT("Observed MHW NRRO AO uses its independent UV1 selector"), WildsSurface.Scalars.FindChecked(TEXT("UseAOUV1")), 1.f);
-	RE2UE::DescribeSurface(WildsSurface, 1);
+	TestTrue(TEXT("An active Wilds AO UV1 request reports a missing channel"), RE2UE::DescribeSurface(WildsSurface, 1));
 	TestEqual(TEXT("Actual one-UV mesh still constrains its material selection"), WildsSurface.Scalars.FindChecked(TEXT("UseAOUV1")), 0.f);
 
 	FREPreparedMaterial VolumeDecal;
@@ -512,6 +530,7 @@ bool FREObservedHairCoverageTest::RunTest(const FString&)
 	TestEqual(TEXT("One-UV mesh constrains coverage AO sampling"), Hair.Scalars.FindChecked(TEXT("UseAOUV1")), 0.f);
 	FREItemResult Missing;
 	RE2UE::FinalizeMaterialInputs(Hair, Missing);
+	TestTrue(TEXT("Missing active coverage inputs report the disabled effect"), Missing.Issues.ContainsByPredicate([](const FREIssue& I) { return I.Code == TEXT("MissingSurfaceEffect"); }));
 	TestEqual(TEXT("Missing alpha inputs disable complete coverage equation"), Hair.Scalars.FindChecked(TEXT("UseWildsHairAlpha")), 0.f);
 	return true;
 }

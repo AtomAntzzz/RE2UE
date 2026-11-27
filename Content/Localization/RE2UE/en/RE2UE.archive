@@ -808,6 +808,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Cannot read collections from {0}. Repair the file and reopen the browser to edit collections."
+					},
+					"Translation": {
+						"Text": "Cannot read collections from {0}. Repair the file and reopen the browser to edit collections."
+					},
+					"Key": "CollectionsCannotLoad"
+				},
+				{
+					"Source": {
 						"Text": "Cannot read model file"
 					},
 					"Translation": {
@@ -1336,6 +1345,15 @@
 						"Text": "Could not read the source file"
 					},
 					"Key": "CouldNotReadTheSourceFile"
+				},
+				{
+					"Source": {
+						"Text": "Could not save collections to {0}."
+					},
+					"Translation": {
+						"Text": "Could not save collections to {0}."
+					},
+					"Key": "CollectionsCannotSave"
 				},
 				{
 					"Source": {
@@ -2299,6 +2317,15 @@
 						"Text": "HTTP file streaming is unavailable"
 					},
 					"Key": "HTTPFileStreamingIsUnavailable"
+				},
+				{
+					"Source": {
+						"Text": "Hair alpha shaping requires the base, packed normal and mask textures. The incomplete effect was disabled."
+					},
+					"Translation": {
+						"Text": "Hair alpha shaping requires the base, packed normal and mask textures. The incomplete effect was disabled."
+					},
+					"Key": "MissingWildsHairAlphaInput"
 				},
 				{
 					"Source": {
@@ -3865,6 +3892,15 @@
 						"Text": "Provide the exact sweat mask to restore this modulation."
 					},
 					"Key": "OnimushaFaceRestoreSweatAction"
+				},
+				{
+					"Source": {
+						"Text": "Provide the source motions for this player locomotion profile."
+					},
+					"Translation": {
+						"Text": "Provide the source motions for this player locomotion profile."
+					},
+					"Key": "RestorePlayerLocomotionProfile"
 				},
 				{
 					"Source": {
@@ -5521,6 +5557,15 @@
 						"Text": "The {0} input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
 					},
 					"Key": "MissingExtraSurfaceInput"
+				},
+				{
+					"Source": {
+						"Text": "This collection no longer exists."
+					},
+					"Translation": {
+						"Text": "This collection no longer exists."
+					},
+					"Key": "CollectionMissing"
 				},
 				{
 					"Source": {

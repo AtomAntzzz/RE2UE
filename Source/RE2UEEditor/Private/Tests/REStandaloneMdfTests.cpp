@@ -94,6 +94,7 @@ bool FREStandaloneMdfUVTest::RunTest(const FString&)
 	const auto Prepared = RE2UE::Prepare(Library, Entry, Binding, false);
 	if (Prepared.Result.Outcome != EREItemOutcome::Validated)
 		for (const auto& Issue : Prepared.Result.Issues) AddInfo(Issue.Code + TEXT(": ") + Issue.Message);
+	TestEqual(TEXT("The standalone MDF is recorded once"), Prepared.Files.FilterByPredicate([&](const FREFileStamp& File) { return File.Path == Prepared.Source; }).Num(), 1);
 	TestEqual(TEXT("Independent MDF preparation is valid"), Prepared.Result.Outcome, EREItemOutcome::Validated);
 	if (!TestEqual(TEXT("One source material"), Prepared.Materials.Num(), 1)) return false;
 	TestEqual(TEXT("UV1 source reference survives without inventing a mesh layout"), Prepared.Materials[0].Scalars.FindChecked(TEXT("UseBaseUV1")), 1.f);

@@ -9,7 +9,7 @@ bool RE2UE::IsPlayerLocomotionBank(const FString& LogicalPath)
 	    LogicalPath.Equals(TEXT("motion/player/common/common.motbank"), ESearchCase::IgnoreCase);
 }
 
-void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary& Library, const FRESourceBinding& Binding)
+void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary& Library, const FRESourceBinding& Binding, bool bRequired)
 {
 	FString& Error = Out.PlayerLocomotionError;
 	auto Read = [&](const FString& Logical, FREMotionList& List)
@@ -27,6 +27,7 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 		Out.Files.Add(Stamp);
 		FREDependencyInfo Dependency;
 		Dependency.Path = Source;
+		Dependency.bRequired = bRequired;
 		Dependency.bChecked = true;
 		Dependency.bAvailable = Stamp.Size >= 0;
 		Out.Result.Dependencies.Add(Dependency);

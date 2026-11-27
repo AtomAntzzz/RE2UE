@@ -1,6 +1,7 @@
 #include "Operations/REValidation.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/Paths.h"
+#include "Misc/ScopeExit.h"
 #include "REMotbankFixture.h"
 #include "Misc/FileHelper.h"
 #include "HAL/FileManager.h"
@@ -34,6 +35,26 @@ bool FREMotbankSourceTest::RunTest(const FString&)
 	const auto Prepared = RE2UE::Prepare(Library, Entry, Binding, false);
 	TestEqual(TEXT("MOTBANK reaches source validation"), Prepared.Result.Source, ERESourceState::Missing);
 	TestFalse(TEXT("MOTBANK is supported"), Prepared.Result.Check == ERECheckState::Unsupported);
+
+	Library.Game = Binding.Game = TEXT("MHWILDS");
+	Library.Versions.Add(TEXT("MOTLIST_VERSION"), TEXT("992"));
+	Binding.Root = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("RE2UE/MissingPlayerProfile") / FGuid::NewGuid().ToString(EGuidFormats::Digits));
+	ON_SCOPE_EXIT { IFileManager::Get().DeleteDirectory(*Binding.Root, false, true); };
+	Entry.Key = Entry.Path = TEXT("motion/player/common/common.motbank");
+	const FString BankPath = Binding.Root / TEXT("natives/stm") / (Entry.Path + TEXT(".4"));
+	IFileManager::Get().MakeDirectory(*FPaths::GetPath(BankPath), true);
+	if (!TestTrue(TEXT("Write a readable bank without its player profile"), FFileHelper::SaveArrayToFile(REMotbankTest::Bank({}), *BankPath))) return false;
+	for (bool bRequired : {false, true})
+	{
+		const auto Asset = RE2UE::Prepare(Library, Entry, Binding, false, nullptr, nullptr, FString(), false, EREMeshReadMode::Full, bRequired);
+		TestEqual(TEXT("Only requesting player locomotion blocks on a missing role source"), Asset.Result.Outcome, bRequired ? EREItemOutcome::Failed : EREItemOutcome::Validated);
+		TestEqual(TEXT("A bank without a movement target remains usable"), Asset.Result.Check, bRequired ? ERECheckState::Blocked : ERECheckState::Warning);
+		TestTrue(TEXT("Both outcomes identify the missing profile"), Asset.Result.Issues.ContainsByPredicate([](const FREIssue& I) { return I.Code == TEXT("PlayerLocomotionSource"); }));
+		const auto* Missing = Asset.Result.Dependencies.FindByPredicate([](const FREDependencyInfo& D) { return D.Path.EndsWith(TEXT("plc_basemove.motlist.992")); });
+		if (!TestNotNull(TEXT("The first missing profile source is recorded"), Missing)) return false;
+		TestEqual(TEXT("Role dependency follows the requested output"), Missing->bRequired, bRequired);
+	}
+
 	return true;
 }
 

@@ -91,7 +91,8 @@ namespace RE2UE
 	    FREMaterialResolver* MaterialResolver = nullptr,
 	    const FString& ExplicitMdf = FString(),
 	    bool bSceneContext = false,
-	    EREMeshReadMode Mode = EREMeshReadMode::Full);
+	    EREMeshReadMode Mode = EREMeshReadMode::Full,
+	    bool bRequirePlayerProfile = false);
 	void Issue(FREItemResult& Result, const FString& Code, const FString& Stage, const FString& Path, const FString& Message, const FString& Action, bool bBlocking = true);
 	FString TargetPackage(const FREOperationRequest& Request, const FString& LogicalPath, const FString& Prefix);
 	FString MaterialTargetPackage(const FREOperationRequest& Request, const FString& LogicalPath, const FString& MaterialName);

@@ -122,7 +122,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
     FREMaterialResolver* MaterialResolver,
     const FString& ExplicitMdf,
     bool bSceneContext,
-    EREMeshReadMode Mode)
+    EREMeshReadMode Mode,
+    bool bRequirePlayerProfile)
 {
 	FREPreparedAsset Out;
 	Out.Result.Key = Entry.Key;
@@ -175,7 +176,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Block(TEXT("SourcePath"), Entry.Path, Error);
 		return Out;
 	}
-	auto Read = [&](const FString& Path, TArray<uint8>& Bytes) -> bool
+	auto RecordSource = [&](const FString& Path, const FString& Type, TArray<uint8>* Data = nullptr) -> bool
 	{
 		FREFileStamp Stamp;
 		Stamp.Path = Path;
@@ -197,23 +198,22 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			    NSLOCTEXT("RE2UE", "TheSpecifiedFileVersionIsMissingOtherVersionsWill", "The specified file version is missing; other versions will not be used automatically").ToString());
 			return false;
 		}
-		if (!FFileHelper::LoadFileToArray(Bytes, *Path))
+		if (Data && !FFileHelper::LoadFileToArray(*Data, *Path))
 		{
 			Block(TEXT("ReadFailed"), Path, NSLOCTEXT("RE2UE", "CouldNotReadTheSourceFile", "Could not read the source file").ToString());
 			return false;
 		}
-		for (const auto& Version : Library.Versions)
-		{
-			const FString Extension = Version.Key.LeftChop(8).ToLower();
-			if (Path.Contains(TEXT(".") + Extension + TEXT(".") + Version.Value))
-			{
-				Out.Result.UsedVersions.Add(Version.Key, Version.Value);
-			}
-		}
+		// Paths are produced by SourcePath or matched to it during sibling selection.
+		// The version follows the resource extension, before any platform and language suffixes.
+		FString Version;
+		FPaths::GetCleanFilename(Path).Split(TEXT(".") + Type + TEXT("."), nullptr, &Version, ESearchCase::IgnoreCase, ESearchDir::FromEnd);
+		int32 End;
+		if (Version.FindChar(TEXT('.'), End)) Version.LeftInline(End);
+		Out.Result.UsedVersions.Add(Type.ToUpper() + TEXT("_VERSION"), Version);
 		return true;
 	};
 	TArray<uint8> Bytes;
-	if (!Read(Out.Source, Bytes))
+	if (!RecordSource(Out.Source, Entry.Type, &Bytes))
 	{
 		Out.Result.Source = ERESourceState::Missing;
 		return Out;
@@ -380,7 +380,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Out.ExternalMotionSources.Add(Resource, Source);
 		const bool bPreviousOptional = bOptionalDependency;
 		bOptionalDependency = true;
-		const bool bLoaded = Read(Source, Data);
+		const bool bLoaded = RecordSource(Source, Motion.Type, &Data);
 		bOptionalDependency = bPreviousOptional;
 		if (!bLoaded) ReadError = TEXT("external MOT source unavailable: ") + Source;
 		return bLoaded;
@@ -405,7 +405,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				continue;
 			}
 			FREMotionList List;
-			if (!Read(Source, Bytes))
+			if (!RecordSource(Source, Child.Type, &Bytes))
 			{
 				continue;
 			}
@@ -468,7 +468,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			FString Source;
 			if (Library.SourcePath(Dependency, Binding.Root, Binding.Platform, Source, Error))
 			{
-				if (Read(Source, Bytes))
+				if (RecordSource(Source, Dependency.Type, &Bytes))
 				{
 					const bool bParsed =
 					    Dependency.Type == TEXT("uvar") ? ReadMotionUserVariables(Bytes, Source, Out.MotionUserVariables, Error) : ReadMotionJointMap(Bytes, Source, Out.MotionJointMap, Error);
@@ -483,7 +483,16 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				Block(TEXT("SourcePath"), Path, Error);
 			}
 		}
-		if (IsPlayerLocomotionBank(Out.LogicalPath)) PreparePlayerLocomotion(Out, Library, Binding);
+		if (IsPlayerLocomotionBank(Out.LogicalPath))
+		{
+			PreparePlayerLocomotion(Out, Library, Binding, bRequirePlayerProfile);
+			if (!Out.PlayerLocomotionError.IsEmpty())
+			{
+				Issue(Out.Result, TEXT("PlayerLocomotionSource"), TEXT("Animation"), Out.Source, Out.PlayerLocomotionError,
+				    NSLOCTEXT("RE2UE", "RestorePlayerLocomotionProfile", "Provide the source motions for this player locomotion profile.").ToString(), bRequirePlayerProfile);
+				if (bRequirePlayerProfile) return Out;
+			}
+		}
 		bOptionalDependency = false;
 		Issue(Out.Result,
 		    TEXT("MotbankRuntimeSemantics"),
@@ -518,7 +527,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				Block(TEXT("SourcePath"), Path, Error);
 				continue;
 			}
-			if (!Read(Physical, Bytes)) continue;
+			if (!RecordSource(Physical, Dependency.Type, &Bytes)) continue;
 			TSharedPtr<FJsonObject> Parsed;
 			if (ReadMotionJointMap(Bytes, Physical, Parsed, Error)) Out.ClipJointMaps.Add(Path, MoveTemp(Parsed));
 			else Block(TEXT("InvalidMotionMetadata"), Physical, Error);
@@ -600,7 +609,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Warn(TEXT("ImplicitRootSkinning"), Out.Source,
 		    FText::Format(NSLOCTEXT("RE2UE", "ImplicitRootSkinning", "{0} vertices use the implicit root bone. Their animated deformation has not been verified against the game."), FText::AsNumber(Out.Mesh.ImplicitRootVertices)));
 	}
-	auto Texture = [&](const FString& Logical, bool bColor, const FString& Platform, const FString& Language) -> bool
+	auto Texture = [&](const FString& Logical, bool bColor, const FString& Platform, const FString& Language, FRETexture* ParsedBase = nullptr) -> bool
 	{
 		const FString Identity = Logical.ToLower() + TEXT("|") + Platform + TEXT("|") + Language + (bColor ? TEXT("|color") : TEXT("|linear"));
 		for (const auto& Existing : Out.Textures)
@@ -624,7 +633,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				Block(TEXT("SourcePath"), Logical, Error);
 				return false;
 			}
-			if (!Read(Target, Bytes)) return false;
+			if (!RecordSource(Target, TexEntry.Type, &Bytes)) return false;
 			// All 103 RTEX.4 files in build 24901913 are 64-byte render-target descriptors.
 			static constexpr uint8 TargetHeader[] = {'R', 'T', 'E', 'X', 4, 0, 0, 0};
 			if (Bytes.Num() != 64 || FMemory::Memcmp(Bytes.GetData(), TargetHeader, sizeof(TargetHeader)) != 0)
@@ -652,18 +661,28 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			Warn(TEXT("KeptDependency"), Logical, NSLOCTEXT("RE2UE", "ReusedTextureSourceUnchecked", "An existing texture will be reused. Its source was not checked."));
 			return true;
 		}
-		if (!Library.ResolveVersion(TexEntry, TexEntry.Version, Error) || !Library.SourcePath(TexEntry, Binding.Root, Binding.Platform, Prepared.BaseSource, Error))
+		if (!Library.ResolveVersion(TexEntry, TexEntry.Version, Error))
+		{
+			Block(TEXT("SourcePath"), Logical, Error);
+			return false;
+		}
+		if (ParsedBase) Prepared.BaseSource = Out.Source;
+		else if (!Library.SourcePath(TexEntry, Binding.Root, Binding.Platform, Prepared.BaseSource, Error))
 		{
 			Block(TEXT("SourcePath"), Logical, Error);
 			return false;
 		}
 		FRETexture Selected;
-		if (!Read(Prepared.BaseSource, Bytes))
+		const int32 PreviewSize = Mode == EREMeshReadMode::StaticThumbnail ? 512 : 0;
+		if (ParsedBase)
+		{
+			Selected = MoveTemp(*ParsedBase);
+		}
+		else if (!RecordSource(Prepared.BaseSource, TexEntry.Type, &Bytes))
 		{
 			return false;
 		}
-		const int32 PreviewSize = Mode == EREMeshReadMode::StaticThumbnail ? 512 : 0;
-		if (!ReadTex(Bytes, Prepared.BaseSource, Selected, Error, PreviewSize))
+		else if (!ReadTex(Bytes, Prepared.BaseSource, Selected, Error, PreviewSize))
 		{
 			Block(TEXT("InvalidTexture"), Prepared.BaseSource, Error);
 			return false;
@@ -683,7 +702,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		const bool bNeedStreaming = !PreviewSize || FMath::Max(Selected.Width, Selected.Height) < PreviewSize;
 		if (bNeedStreaming && IFileManager::Get().FileExists(*Streaming))
 		{
-			if (Read(Streaming, Bytes))
+			if (RecordSource(Streaming, TexEntry.Type, &Bytes))
 			{
 				if (!ReadTex(Bytes, Streaming, High, Error, PreviewSize))
 				{
@@ -728,12 +747,12 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	if (Entry.Type == TEXT("tex"))
 	{
 		FRETexture Header;
-		if (!ReadTex(Bytes, Out.Source, Header, Error))
+		if (!ReadTex(Bytes, Out.Source, Header, Error, Mode == EREMeshReadMode::StaticThumbnail ? 512 : 0))
 		{
 			Block(TEXT("InvalidTexture"), Out.Source, Error);
 			return Out;
 		}
-		if (!Texture(Entry.Path, Header.bSRGB, Entry.Platform, Entry.Language))
+		if (!Texture(Entry.Path, Header.bSRGB, Entry.Platform, Entry.Language, &Header))
 		{
 			return Out;
 		}
@@ -782,7 +801,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		}
 		const bool bUnassignedDmc5Mesh = Library.Game == TEXT("DMC5") && Entry.Type == TEXT("mesh") && ExplicitMdf.IsEmpty();
 		const FString MissingCandidate = bUnassignedDmc5Mesh && !IFileManager::Get().FileExists(*MdfSource) ? MdfSource : FString();
-		if (MissingCandidate.IsEmpty() && Read(MdfSource, Bytes))
+		if (MissingCandidate.IsEmpty() && (Entry.Type == TEXT("mdf2") || RecordSource(MdfSource, TEXT("mdf2"), &Bytes)))
 		{
 			if (!ReadMdf(Bytes, MdfSource, Materials, Error))
 			{
@@ -816,7 +835,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				Candidates.Sort();
 				FString BestSource = MdfSource;
 				int32 BestPrefix = 0;
-				const FString MeshName = FPaths::GetCleanFilename(Out.Source);
+				const FString MeshName = FPaths::GetCleanFilename(Out.LogicalPath);
+				const FString MeshStem = FPaths::GetBaseFilename(MeshName);
 				for (const FString& Candidate : Candidates)
 				{
 					const FString Path = Directory / Candidate;
@@ -824,10 +844,30 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 					{
 						continue;
 					}
+					FString CandidateStem;
+					if (!Candidate.Split(TEXT(".mdf2."), &CandidateStem, nullptr, ESearchCase::IgnoreCase, ESearchDir::FromEnd)) continue;
+					FREAssetEntry Sibling;
+					Sibling.Type = TEXT("mdf2");
+					Sibling.Path = FPaths::GetPath(Entry.Path) / (CandidateStem + TEXT(".mdf2"));
+					Sibling.Platform = Entry.Platform;
+					Sibling.Language = Entry.Language;
+					FString Expected, CandidateError;
+					if (!Library.SourcePath(Sibling, Binding.Root, Binding.Platform, Expected, CandidateError))
+					{
+						Warn(TEXT("MaterialAssociationRead"), Path, FText::FromString(CandidateError));
+						continue;
+					}
+					if (!Expected.Equals(Path, ESearchCase::IgnoreCase)) continue;
 					TArray<uint8> CandidateBytes;
 					TArray<FREMaterial> CandidateMaterials;
-					if (!FFileHelper::LoadFileToArray(CandidateBytes, *Path) || !ReadMdf(CandidateBytes, Path, CandidateMaterials, Error))
+					if (!FFileHelper::LoadFileToArray(CandidateBytes, *Path))
 					{
+						Warn(TEXT("MaterialAssociationRead"), Path, NSLOCTEXT("RE2UE", "CouldNotReadTheSourceFile", "Could not read the source file"));
+						continue;
+					}
+					if (!ReadMdf(CandidateBytes, Path, CandidateMaterials, CandidateError))
+					{
+						Warn(TEXT("MaterialAssociationRead"), Path, FText::FromString(CandidateError));
 						continue;
 					}
 					const int32 Count = Matches(CandidateMaterials);
@@ -836,8 +876,6 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 						const bool bGeneric = Name.StartsWith(TEXT("lambert")) || Name.StartsWith(TEXT("blinn")) || Name.StartsWith(TEXT("Material")) || Name == TEXT("sg_aggregate_mat");
 						return !bGeneric && CandidateMaterials.ContainsByPredicate([&](const FREMaterial& M) { return M.Name == Name; });
 					});
-					const FString MeshStem = FPaths::GetBaseFilename(FPaths::GetBaseFilename(Out.Source));
-					const FString CandidateStem = FPaths::GetBaseFilename(FPaths::GetBaseFilename(Candidate));
 					if (!bSpecificMatch && CandidateStem != MeshStem && !CandidateStem.StartsWith(MeshStem + TEXT("_")))
 					{
 						continue;
@@ -874,7 +912,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				if (BestSource != MdfSource && Matches(Materials) > 0)
 				{
 					MdfSource = BestSource;
-					Read(MdfSource, Bytes);
+					RecordSource(MdfSource, TEXT("mdf2"));
 					Warn(TEXT("SharedMaterialFile"), MdfSource, NSLOCTEXT("RE2UE", "SharedMaterialFileMatched", "A material file in the same folder was matched by material name."));
 				}
 			}
@@ -899,7 +937,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				}
 				for (const FString& Source : Sources)
 				{
-					Read(Source, Bytes);
+					RecordSource(Source, TEXT("mdf2"));
 					Warn(TEXT("RelatedMaterialFile"),
 					    Source,
 					    NSLOCTEXT("RE2UE", "RelatedMaterialFileMatched", "A material definition was matched through a scene or prefab resource reference and the mesh's material names."));
@@ -922,7 +960,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			{
 				if (Matches(Materials) < Out.Mesh.Materials.Num())
 				{
-					Read(MissingCandidate, Bytes);
+					RecordSource(MissingCandidate, TEXT("mdf2"), &Bytes);
 				}
 				else
 				{
@@ -970,33 +1008,15 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				Warn(TEXT("KeptDependency"), Name, NSLOCTEXT("RE2UE", "ReusedMaterialSourceUnchecked", "An existing material will be reused. Its dependencies were not checked."));
 				continue;
 			}
-			DescribeSurface(Material, UVChannels);
+			const bool bMissingSecondaryUV = DescribeSurface(Material, UVChannels);
 			for (const FString& Message : Material.SurfaceWarnings)
 			{
 				Warn(TEXT("SurfaceApproximation"), Name, FText::FromString(Message));
 			}
-			if (UVChannels < 2)
+			if (bMissingSecondaryUV)
 			{
-				for (const TCHAR* UVParameter : {TEXT("BaseLayer_UseSecondaryUV"),
-				         TEXT("BaseDielectricMap_UseSecondaryUV"),
-				         TEXT("OcclusionMap_UseSecondaryUV"),
-				         TEXT("Occlusion_UseSecondaryUV"),
-				         TEXT("LayerMaterial_UseSecndaryUV"),
-				         TEXT("DetailMap_UseSecondaryUV"),
-				         TEXT("MaskMap_UseSecondaryUV"),
-				         TEXT("Layer1_UseSecondaryUV"),
-				         TEXT("LDOAMap_UseSecondaryUV"),
-				         TEXT("TipGradation_Use_SecondaryUV")})
-				{
-					const auto* Value = Found->Parameters.Find(UVParameter);
-					if (Value && Value->Num() == 1 && (*Value)[0] > .5f)
-					{
-						Warn(TEXT("MissingSecondaryUV"),
-						    Name,
-						    NSLOCTEXT("RE2UE", "MissingSurfaceSecondaryUV", "This material requests a second UV channel, but the mesh has only one. The first UV channel will be used."));
-						break;
-					}
-				}
+				Warn(TEXT("MissingSecondaryUV"), Name,
+				    NSLOCTEXT("RE2UE", "MissingSurfaceSecondaryUV", "This material requests a second UV channel, but the mesh has only one. The first UV channel will be used."));
 			}
 			auto BindTexture = [&](const FString& Slot, FString& Destination, bool bColor)
 			{

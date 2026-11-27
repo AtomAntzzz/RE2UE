@@ -808,6 +808,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Cannot read collections from {0}. Repair the file and reopen the browser to edit collections."
+					},
+					"Translation": {
+						"Text": "无法读取集合文件 {0}。请修复该文件并重新打开资源浏览器，再编辑集合。"
+					},
+					"Key": "CollectionsCannotLoad"
+				},
+				{
+					"Source": {
 						"Text": "Cannot read model file"
 					},
 					"Translation": {
@@ -1336,6 +1345,15 @@
 						"Text": "无法读取源文件"
 					},
 					"Key": "CouldNotReadTheSourceFile"
+				},
+				{
+					"Source": {
+						"Text": "Could not save collections to {0}."
+					},
+					"Translation": {
+						"Text": "无法将集合保存到 {0}。"
+					},
+					"Key": "CollectionsCannotSave"
 				},
 				{
 					"Source": {
@@ -2299,6 +2317,15 @@
 						"Text": "HTTP 文件流不可用"
 					},
 					"Key": "HTTPFileStreamingIsUnavailable"
+				},
+				{
+					"Source": {
+						"Text": "Hair alpha shaping requires the base, packed normal and mask textures. The incomplete effect was disabled."
+					},
+					"Translation": {
+						"Text": "头发透明度效果需要基础贴图、打包法线贴图和遮罩贴图。因贴图不全，已关闭此效果。"
+					},
+					"Key": "MissingWildsHairAlphaInput"
 				},
 				{
 					"Source": {
@@ -3865,6 +3892,15 @@
 						"Text": "提供对应的汗液遮罩以恢复此调节。"
 					},
 					"Key": "OnimushaFaceRestoreSweatAction"
+				},
+				{
+					"Source": {
+						"Text": "Provide the source motions for this player locomotion profile."
+					},
+					"Translation": {
+						"Text": "请提供此玩家移动配置所需的源动画。"
+					},
+					"Key": "RestorePlayerLocomotionProfile"
 				},
 				{
 					"Source": {
@@ -5521,6 +5557,15 @@
 						"Text": "无法读取或解码 {0} 输入，已关闭其表面效果；材质仍可导入。"
 					},
 					"Key": "MissingExtraSurfaceInput"
+				},
+				{
+					"Source": {
+						"Text": "This collection no longer exists."
+					},
+					"Translation": {
+						"Text": "此集合已不存在。"
+					},
+					"Key": "CollectionMissing"
 				},
 				{
 					"Source": {

@@ -271,6 +271,20 @@ bool FRESiblingMaterialAmbiguityTest::RunTest(const FString&)
 	TestTrue(TEXT("Write first equally ranked sibling"), SaveMdf(First, {A}));
 	TestTrue(TEXT("Write conflicting equally ranked sibling"), SaveMdf(Second, {B}));
 	auto HasAmbiguity = [](const FREPreparedAsset& Asset) { return Asset.Result.Issues.ContainsByPredicate([](const FREIssue& Issue) { return Issue.Code == TEXT("AmbiguousMaterial"); }); };
+	FREAssetLibrary OverrideLibrary = Library;
+	OverrideLibrary.Versions[TEXT("MDF2_VERSION")] = TEXT("40");
+	FString OverrideError;
+	const FString SiblingCatalog = TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\tVersion\n")
+	    TEXT("environment/props/sm8x/sm80/sm80_253/sm80_253_01.mdf2\tAssigned\t\t\t\t\t51\n");
+	if (!TestTrue(TEXT("Parse the sibling MDF override"), OverrideLibrary.ParseCatalog(SiblingCatalog, OverrideError))) return false;
+	const auto VersionedSibling = RE2UE::Prepare(OverrideLibrary, Entry, Binding, false);
+	TestEqual(TEXT("Report the selected MDF version instead of the global default"), VersionedSibling.Result.UsedVersions.FindRef(TEXT("MDF2_VERSION")), FString(TEXT("51")));
+	TestFalse(TEXT("A sibling with the wrong version cannot cause slot ambiguity"), HasAmbiguity(VersionedSibling));
+	TestTrue(TEXT("Record the eligible per-entry material file"), VersionedSibling.Files.ContainsByPredicate([&](const FREFileStamp& File) { return File.Path == First; }));
+	if (!TestEqual(TEXT("Recovered one slot from the declared sibling"), VersionedSibling.Materials.Num(), 1)) return false;
+	const auto* Authored = VersionedSibling.Materials[0].Data.Parameters.Find(TEXT("Roughness"));
+	if (!TestNotNull(TEXT("Recovered the eligible material's authored roughness"), Authored)) return false;
+	TestEqual(TEXT("Use the override material's value"), (*Authored)[0], .2f);
 	auto Ambiguous = RE2UE::Prepare(Library, Entry, Binding, false);
 	TestTrue(TEXT("Equal-score conflicting siblings are reported"), HasAmbiguity(Ambiguous));
 	if (!TestEqual(TEXT("Mesh slot remains present"), Ambiguous.Materials.Num(), 1))

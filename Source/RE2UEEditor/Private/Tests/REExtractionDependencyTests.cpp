@@ -427,11 +427,17 @@ bool FREExtractionCandidateTest::RunTest(const FString&)
 	const FString Prefab = Prefix + TEXT("prefab/bridge.pfb.18");
 	const FString First = Prefix + TEXT("variants/first.mdf2.51");
 	const FString Second = Prefix + TEXT("variants/second.mdf2.51");
+	const FString QualifiedMesh = Prefix + TEXT("qualified/object.mesh.260421070.stm.en");
+	const FString QualifiedMdf = Prefix + TEXT("qualified/assigned.mdf2.51.stm.en");
+	const FString WrongVersion = Prefix + TEXT("qualified/unrelated.mdf2.51.stm.en");
 	const FREMaterial Stone = DependencyMaterial(TEXT("stone"));
 	const FREMaterial Wood = DependencyMaterial(TEXT("wood"));
 	FREMaterial Variant = Stone;
 	Variant.Master = TEXT("MaterialShader/Master/Env_Variant.mmtr");
 	const TMap<FString, TArray<uint8>> Resources{{Sibling, DependencyMesh({Stone.Name, Wood.Name})},
+	    {QualifiedMesh, DependencyMesh({Stone.Name})},
+	    {QualifiedMdf, DependencyMdf({Stone})},
+	    {WrongVersion, DependencyMdf({Variant})},
 	    {Complete, DependencyMdf({Stone, Wood})},
 	    {Partial, DependencyMdf({Stone})},
 	    {Female, DependencyMesh({TEXT("armor")})},
@@ -492,6 +498,18 @@ bool FREExtractionCandidateTest::RunTest(const FString&)
 	TestTrue(TEXT("Supplement-only material candidates are discovered"), HasDependency(Plan, EquivalentFirst) && HasDependency(Plan, EquivalentSecond));
 	TestEqual(TEXT("Only differing complete candidates are ambiguous"), Report.AmbiguousMeshes, 1);
 	TestEqual(TEXT("All six meshes have material candidates"), Report.UnresolvedMeshes, 0);
+
+	// The sibling overrides the library's default for this platform and language.
+	Library.Versions[TEXT("MDF2_VERSION")] = TEXT("40");
+	const FString Catalog = TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\tVersion\n")
+	    TEXT("qualified/object.mesh\tObject\tTests\t\tstm\ten\t260421070\n")
+	    TEXT("qualified/assigned.mdf2\tAssigned\tTests\t\tstm\ten\t51\n");
+	if (!TestTrue(TEXT("Parse qualified catalog entries"), Library.ParseCatalog(Catalog, Error)) ||
+	    !TestTrue(TEXT("Select a platform and language qualified mesh"), Archives.MakePlan({QualifiedMesh}, Plan, Error))) return false;
+	TestTrue(TEXT("Expand qualified dependencies"), RE2UE::AddExtractionDependencies(Archives, Library, Binding, {WrongVersion}, Plan, State, Report, Error));
+	TestTrue(TEXT("The qualified per-entry MDF version is eligible"), HasDependency(Plan, QualifiedMdf));
+	TestFalse(TEXT("An undeclared qualified version cannot compete for the slot"), HasDependency(Plan, WrongVersion));
+
 	return true;
 }
 

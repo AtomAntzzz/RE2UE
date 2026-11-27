@@ -1,4 +1,5 @@
 #include "RE2UESubsystem.h"
+#include "RELocomotionPreparation.h"
 #include "REValidation.h"
 #include "REValidationCache.h"
 #include "REMaterialResolver.h"
@@ -56,7 +57,7 @@ static FString BindingSignature(const FRESourceBinding& B, const FREAssetLibrary
 {
 	return B.LibraryId + TEXT("|") + B.Game + TEXT("|") + B.Platform + TEXT("|") + B.Root + TEXT("|") + L.Revision + TEXT("|") +
 	       FString::Printf(TEXT("%lld|%lld|%s"), IFileManager::Get().FileSize(*L.PackagePath), IFileManager::Get().GetTimeStamp(*L.PackagePath).GetTicks(),
-	           L.Game == TEXT("DMC5") ? TEXT("dmc5-r34") : TEXT("parser6"));
+	           L.Game == TEXT("DMC5") ? TEXT("dmc5-r35") : TEXT("parser7"));
 }
 
 // Multiple editor processes can import into different folders of the same project.
@@ -831,7 +832,7 @@ bool URE2UESubsystem::Tick(float)
 			const auto& Entry = *Job->Library->ByKey.FindChecked(Job->Request.AssetKeys[I]);
 			auto& Seed = Seeds[I];
 			Seed.Result.Key = Entry.Key;
-			if (!Job->bImport && !Job->Request.bRecheck)
+			if (!Job->bImport && !Job->Request.bRecheck && (Job->Request.LocomotionTargetMesh.IsEmpty() || !RE2UE::IsPlayerLocomotionBank(Entry.Path)))
 			{
 				auto Cached = GetEntryStatus(Job->Binding.Id, Entry.Key);
 				if (Cached.Check != ERECheckState::Unchecked && !Cached.Issues.ContainsByPredicate([](const auto& Issue)
@@ -891,7 +892,7 @@ bool URE2UESubsystem::Tick(float)
 					    Job->Binding,
 					    Job->bImport,
 					    bKeepExisting ? &Reuse : nullptr,
-					    &MaterialResolver);
+					    &MaterialResolver, FString(), false, EREMeshReadMode::Full, !Job->Request.LocomotionTargetMesh.IsEmpty());
 					if (!Job->bImport)
 					{
 						// Validation needs only status and source stamps after each file.
@@ -978,6 +979,8 @@ bool URE2UESubsystem::Tick(float)
 		{
 			if (!Prepared.Files.IsEmpty() || Prepared.Result.Check == ERECheckState::Unsupported)
 			{
+				// The shared source cache contains only request-independent results.
+				if (!Job->Request.LocomotionTargetMesh.IsEmpty() && RE2UE::IsPlayerLocomotionBank(Job->Library->ByKey.FindChecked(Prepared.Result.Key)->Path)) continue;
 				const FString Section = CacheSection(Job->Binding.Id, Prepared.Result.Key);
 				Job->ChangedValidationSections.Add(Section);
 				FString Json;

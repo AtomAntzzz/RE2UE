@@ -6,7 +6,7 @@ bool RE2UE::IsWildsItemSurface(const FREMaterial& Material)
 	return Material.Master.Equals(TEXT("MaterialShader/Variation/Base_ATOS_FX_SecEmit_VEmit_Detail_ColLayer_VFXwe.mmtr"), ESearchCase::IgnoreCase);
 }
 
-void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
+bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 {
 	const FREMaterial& D = M.Data;
 	const FString Master = FPaths::GetBaseFilename(D.Master);
@@ -29,7 +29,17 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 			M.SurfaceWarnings.Add(FText::Format(NSLOCTEXT("RE2UE", "UnsupportedSurfaceUVSelection", "{0} = {1} is not a UV0/UV1 selection. V3 uses UV0; the original value is retained in source metadata."), FText::FromString(Name), FText::AsNumber(Value)).ToString());
 			return 0.f;
 		}
-		return UVChannels > 1 ? Value : 0.f;
+		return Value;
+	};
+	// Selectors may be overwritten by a more specific material family. Resolve the mesh layout
+	// after the last assignment, including any UV swap applied by the source shader.
+	TSet<FName> SecondarySelectors;
+	auto SetUV = [&](FName Key, float Value, bool bUsed = true)
+	{
+		M.Scalars.Add(Key, UVChannels > 1 ? Value : 0.f);
+		if (UVChannels > 1) return;
+		if (Value == 1.f && bUsed) SecondarySelectors.Add(Key);
+		else SecondarySelectors.Remove(Key);
 	};
 	auto FirstSlot = [&](std::initializer_list<const TCHAR*> Names)
 	{
@@ -204,7 +214,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	M.Scalars.Add(TEXT("UseMaskAO"), bATOC || bATOS || bOcclusion ? 1.f : 0.f);
 	M.Vectors.Add(TEXT("MaskAOChannel"), bOcclusion ? FLinearColor(1, 0, 0, 0) : FLinearColor(0, 0, 1, 0));
 	M.Scalars.Add(TEXT("UsePackedAO"), M.NormalSlot.Contains(TEXT("Occlusion")) ? 1.f : 0.f);
-	M.Scalars.Add(TEXT("UseAOUV1"), UV(D.Parameters.Contains(TEXT("OcclusionMap_UseSecondaryUV")) ? TEXT("OcclusionMap_UseSecondaryUV") : TEXT("Occlusion_UseSecondaryUV")));
+	SetUV(TEXT("UseAOUV1"), UV(D.Parameters.Contains(TEXT("OcclusionMap_UseSecondaryUV")) ? TEXT("OcclusionMap_UseSecondaryUV") : TEXT("Occlusion_UseSecondaryUV")), M.Scalars.FindRef(TEXT("UseMaskAO")) > 0 || M.Scalars.FindRef(TEXT("UsePackedAO")) > 0);
 	// Observed PRAG PS_GBuffer uses G/A signed-square octahedral normals in
 	// both the primary NRRC and these families' NRRC foundation/extra layers.
 	const bool bPragEnvironmentNormal =
@@ -226,7 +236,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		// MHW PS_GBuffer: NRRO G/A signed-square octahedral normal; B AO
 		// may use UV1 independently of the base/normal texture coordinates.
 		M.Scalars.Add(TEXT("UseSourceOctNormal"), 1);
-		M.Scalars.Add(TEXT("UseAOUV1"), UV(TEXT("UseAOSecondaryUV")));
+		SetUV(TEXT("UseAOUV1"), UV(TEXT("UseAOSecondaryUV")), M.Scalars.FindRef(TEXT("UseMaskAO")) > 0 || M.Scalars.FindRef(TEXT("UsePackedAO")) > 0);
 	}
 
 	// Subsurface and foliage are native approximations, not a claim of RE shader equivalence.
@@ -321,12 +331,13 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		Tiling.A = Scalar(TEXT("Stitch_V_offset"), 0);
 	}
 	M.Vectors.Add(TEXT("UVTilingOffset"), Tiling);
-	M.Scalars.Add(TEXT("UseUV1"), UV(D.Parameters.Contains(TEXT("BaseLayer_UseSecondaryUV")) ? TEXT("BaseLayer_UseSecondaryUV") : TEXT("BaseDielectricMap_UseSecondaryUV")));
+	const float DefaultUV = UV(D.Parameters.Contains(TEXT("BaseLayer_UseSecondaryUV")) ? TEXT("BaseLayer_UseSecondaryUV") : TEXT("BaseDielectricMap_UseSecondaryUV"));
+	SetUV(TEXT("UseUV1"), DefaultUV, !M.NormalSlot.IsEmpty() || !M.MaskSlot.IsEmpty() || !M.EmissiveSlot.IsEmpty());
 	M.Vectors.Add(TEXT("BaseUVTilingOffset"), Tiling);
-	M.Scalars.Add(TEXT("UseBaseUV1"), M.Scalars.FindChecked(TEXT("UseUV1")));
+	SetUV(TEXT("UseBaseUV1"), DefaultUV, !M.BaseSlot.IsEmpty());
 	if (M.BaseSlot == TEXT("BaseDielectricMap_LM"))
 	{
-		M.Scalars.Add(TEXT("UseBaseUV1"), UV(TEXT("LayerMaterial_UseSecndaryUV")));
+		SetUV(TEXT("UseBaseUV1"), UV(TEXT("LayerMaterial_UseSecndaryUV")), !M.BaseSlot.IsEmpty());
 		if (const auto* V = D.Parameters.Find(TEXT("LayerMaterial_Tiling_Offset")); V && V->Num() == 4)
 		{
 			M.Vectors.Add(TEXT("BaseUVTilingOffset"), FLinearColor((*V)[0], (*V)[1], (*V)[2], (*V)[3]));
@@ -403,8 +414,8 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 			M.Parent = TEXT("M_DD2SurfaceV3_Layered");
 			M.ExtraTextureSlots.Add(TEXT("SourceDetailMaskMap"), TEXT("DetailMaskMap"));
 			M.Scalars.Add(TEXT("UseSourceDetail"), 1);
-			M.Scalars.Add(TEXT("UseSourceDetailUV1"), bOnimushaDetail ? UV(TEXT("Use_DetailUVChange")) : 0);
-			M.Scalars.Add(TEXT("UseSourceDetailMaskUV1"), bOnimushaDetail ? UV(TEXT("Use_DetailUVChange")) : UV(TEXT("Use_SecodaryUV_DetailMask")));
+			SetUV(TEXT("UseSourceDetailUV1"), bOnimushaDetail ? UV(TEXT("Use_DetailUVChange")) : 0);
+			SetUV(TEXT("UseSourceDetailMaskUV1"), bOnimushaDetail ? UV(TEXT("Use_DetailUVChange")) : UV(TEXT("Use_SecodaryUV_DetailMask")));
 			M.Vectors.Add(TEXT("SourceDetailMaskUVTilingOffset"), bOnimushaDetail ? FLinearColor(Scalar(TEXT("DetailMask_Tiling_x"), 1), Scalar(TEXT("DetailMask_Tiling_y"), 1), 0, 0) : FLinearColor(1, 1, 0, 0));
 			M.Scalars.Add(TEXT("SourceDetailModulate"), bWildsDetail ? Scalar(TEXT("ModulateColor"), 0) : Scalar(TEXT("Detail_All_ColorOverlay"), 0));
 			if (bWildsDetail) M.Scalars.Add(TEXT("UseSourceOctNormal"), 1);
@@ -436,10 +447,10 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		M.Vectors.Add(TEXT("UVTilingOffset"), FLinearColor(TileA.R, TileA.G, 0, 0));
 		M.Vectors.Add(TEXT("BaseUVTilingOffset"), FLinearColor(TileA.R, TileA.G, 0, 0));
 		M.Vectors.Add(TEXT("LayerUVTilingOffset"), FLinearColor(TileB.R, TileB.G, 0, 0));
-		M.Scalars.Add(TEXT("UseUV1"), UV(TEXT("MatA_UseSecondaryUV")));
-		M.Scalars.Add(TEXT("UseBaseUV1"), UV(TEXT("MatA_UseSecondaryUV")));
-		M.Scalars.Add(TEXT("UseLayerUV1"), UV(TEXT("MatB_UseSecondaryUV")));
-		M.Scalars.Add(TEXT("UseLayerMaskUV1"), UV(TEXT("Mask_UseSecondaryUV")));
+		SetUV(TEXT("UseUV1"), UV(TEXT("MatA_UseSecondaryUV")), !M.NormalSlot.IsEmpty() || !M.MaskSlot.IsEmpty() || !M.EmissiveSlot.IsEmpty());
+		SetUV(TEXT("UseBaseUV1"), UV(TEXT("MatA_UseSecondaryUV")), !M.BaseSlot.IsEmpty());
+		SetUV(TEXT("UseLayerUV1"), UV(TEXT("MatB_UseSecondaryUV")), M.Scalars.FindRef(TEXT("UseLayer")) > 0 || M.Scalars.FindRef(TEXT("UseLayerMaskOcclusion")) > 0);
+		SetUV(TEXT("UseLayerMaskUV1"), UV(TEXT("Mask_UseSecondaryUV")), M.Scalars.FindRef(TEXT("UseLayer")) > 0 || M.Scalars.FindRef(TEXT("UseLayerMaskOcclusion")) > 0);
 	}
 	if (bLayered)
 	{
@@ -458,8 +469,8 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 			M.Scalars.Add(TEXT("UseLayer"), 0);
 			M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "MissingLayerBlendInput", "The second layer has neither the selected vertex-color mask nor a supported LDOA texture. Layer blending is disabled.").ToString());
 		}
-		M.Scalars.Add(TEXT("UseLayerUV1"), UV(TEXT("Layer1_UseSecondaryUV")));
-		M.Scalars.Add(TEXT("UseLayerMaskUV1"), UV(TEXT("LDOAMap_UseSecondaryUV")));
+		SetUV(TEXT("UseLayerUV1"), UV(TEXT("Layer1_UseSecondaryUV")), M.Scalars.FindRef(TEXT("UseLayer")) > 0 || M.Scalars.FindRef(TEXT("UseLayerMaskOcclusion")) > 0);
+		SetUV(TEXT("UseLayerMaskUV1"), UV(TEXT("LDOAMap_UseSecondaryUV")), M.Scalars.FindRef(TEXT("UseLayer")) > 0 || M.Scalars.FindRef(TEXT("UseLayerMaskOcclusion")) > 0);
 		FLinearColor LayerUV = Vector(TEXT("UV_Tiling_Offset1"), FLinearColor(1, 1, 0, 0));
 		LayerUV.R *= Scalar(TEXT("UV_Tiling1"), 1);
 		LayerUV.G *= Scalar(TEXT("UV_Tiling1"), 1);
@@ -478,15 +489,15 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	{
 		M.Parent = TEXT("M_DD2SurfaceV3_Layered");
 		M.ExtraTextureSlots.Add(TEXT("LayerMaskMap"), TEXT("LayerMaskOcclusionMap"));
-		M.Scalars.Add(TEXT("UseLayerMaskUV1"), UV(TEXT("LayerMask_Use_SecondaryUV")));
+		SetUV(TEXT("UseLayerMaskUV1"), UV(TEXT("LayerMask_Use_SecondaryUV")));
 		M.Scalars.Add(TEXT("UseLayerMaskOcclusion"), 1);
 		M.Scalars.Add(TEXT("UseLayerVertexColor"), 0);
 		M.Scalars.Add(TEXT("LayerBlend"), 1);
 		M.Vectors.Add(TEXT("LayerMaskUVTilingOffset"), FLinearColor(1, 1, 0, 0));
 		// Without a unique surface, the foundation is the opaque base, not a blue-mask blend over white.
 		const float BaseUV = UV(bLymoUniqueBase ? TEXT("LayerMask_Use_SecondaryUV") : TEXT("BaseLayer_Use_SecondaryUV"));
-		M.Scalars.Add(TEXT("UseUV1"), BaseUV);
-		M.Scalars.Add(TEXT("UseBaseUV1"), BaseUV);
+		SetUV(TEXT("UseUV1"), BaseUV);
+		SetUV(TEXT("UseBaseUV1"), BaseUV);
 		const FLinearColor BaseTransform = bLymoUniqueBase ? FLinearColor(1, 1, 0, 0) : Tiling;
 		M.Vectors.Add(TEXT("UVTilingOffset"), BaseTransform);
 		M.Vectors.Add(TEXT("BaseUVTilingOffset"), BaseTransform);
@@ -496,7 +507,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 			M.ExtraTextureSlots.Add(TEXT("LayerFoundationBaseMap"), TEXT("BaseDielectricMapBase"));
 			M.ExtraSRGBTextures.Add(TEXT("LayerFoundationBaseMap"));
 			M.ExtraTextureSlots.Add(TEXT("LayerFoundationPackedMap"), TEXT("NormalRoughnessCavityMapBase"));
-			M.Scalars.Add(TEXT("UseLayerFoundationUV1"), UV(TEXT("BaseLayer_Use_SecondaryUV")));
+			SetUV(TEXT("UseLayerFoundationUV1"), UV(TEXT("BaseLayer_Use_SecondaryUV")));
 			M.Vectors.Add(TEXT("LayerFoundationUVTilingOffset"), Tiling);
 			M.Vectors.Add(TEXT("LayerFoundationBaseColor"), Color);
 			M.Scalars.Add(TEXT("LayerFoundationRoughness"), Scalar(TEXT("Roughness"), 1));
@@ -513,7 +524,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 			M.ExtraTextureSlots.Add(FName(*(Prefix + TEXT("BaseMap"))), Base);
 			M.ExtraSRGBTextures.Add(FName(*(Prefix + TEXT("BaseMap"))));
 			M.ExtraTextureSlots.Add(FName(*(Prefix + TEXT("PackedMap"))), Packed);
-			M.Scalars.Add(FName(*(TEXT("Use") + Prefix + TEXT("UV1"))), UV(TEXT("ExtraLayer_Use_SecondaryUV")));
+			SetUV(FName(*(TEXT("Use") + Prefix + TEXT("UV1"))), UV(TEXT("ExtraLayer_Use_SecondaryUV")));
 			FLinearColor Transform = Vector(*(TEXT("UV_Tiling_Offset") + Suffix), FLinearColor(1, 1, 0, 0));
 			Transform.R *= Scalar(*(TEXT("UV_Tiling") + Suffix), 1);
 			Transform.G *= Scalar(*(TEXT("UV_Tiling") + Suffix), 1);
@@ -531,6 +542,8 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	if (bPragTwoLayer || bPragCommonSingle || D.Master.Equals(TEXT("MaterialShader/MasterMaterial/Master/Environment/Env_1Layer_Dirt.mmtr"), ESearchCase::IgnoreCase))
 	{
 		M.Parent = TEXT("M_DD2SurfaceV3_Layered");
+		// This graph replaces the generic layered UV selections.
+		SecondarySelectors.Reset();
 		M.Scalars.Add(TEXT("UsePragLymo"), 1);
 		M.Scalars.Add(TEXT("PragLymoTwoLayer"), bPragTwoLayer ? 1 : 0);
 		M.Scalars.Add(TEXT("PragLymoCommonSingle"), bPragCommonSingle ? 1 : 0);
@@ -552,13 +565,13 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		// These PS_GBuffer programs distinguish tile texture selectors from mask/color selectors.
 		const float Swap = UV(TEXT("UV_Switch"));
 		auto SwappedUV = [&](const TCHAR* Name) { const float S=UV(Name); return S+Swap*(1-2*S); };
-		M.Scalars.Add(TEXT("PragFoundationUV"),UV(TEXT("BaseLayer_Use_SecondaryUV")));
-		M.Scalars.Add(TEXT("PragLayerUV"),UV(TEXT("ExtraLayer_Use_SecondaryUV")));
-		M.Scalars.Add(TEXT("PragMaskUV"),SwappedUV(TEXT("LayerMask_Use_SecondaryUV")));
-		M.Scalars.Add(TEXT("PragOcclusionUV"),SwappedUV(TEXT("Occlusion_Use_SecondaryUV")));
-		M.Scalars.Add(TEXT("PragUniqueUV"),SwappedUV(TEXT("MaterialColor_Use_SecondaryUV")));
-		M.Scalars.Add(TEXT("PragWearUV"),SwappedUV(TEXT("ExtraLayer_Use_SecondaryUV")));
-		M.Scalars.Add(TEXT("PragDirtUV"),UV(TEXT("DirtMap_Use_SecondaryUV")));
+		SetUV(TEXT("PragFoundationUV"), UV(TEXT("BaseLayer_Use_SecondaryUV")));
+		SetUV(TEXT("PragLayerUV"), UV(TEXT("ExtraLayer_Use_SecondaryUV")), bPragTwoLayer);
+		SetUV(TEXT("PragMaskUV"), SwappedUV(TEXT("LayerMask_Use_SecondaryUV")));
+		SetUV(TEXT("PragOcclusionUV"), SwappedUV(TEXT("Occlusion_Use_SecondaryUV")));
+		SetUV(TEXT("PragUniqueUV"), SwappedUV(TEXT("MaterialColor_Use_SecondaryUV")), (bPragCommonSingle || bPragTwoLayer) && !M.BaseSlot.IsEmpty());
+		SetUV(TEXT("PragWearUV"), SwappedUV(TEXT("ExtraLayer_Use_SecondaryUV")), bPragTwoLayer && D.Textures.Contains(TEXT("WearMap1")));
+		SetUV(TEXT("PragDirtUV"), UV(TEXT("DirtMap_Use_SecondaryUV")), D.Textures.Contains(TEXT("DirtWearMap")));
 		auto SourceUV = [&](const TCHAR* Target,const TCHAR* Tile,const TCHAR* Transform,const TCHAR* Advanced,bool bTileTexture)
 		{
 			const float T=Scalar(Tile,1), A=Scalar(Advanced,0); const FLinearColor V=Vector(Transform,FLinearColor(1,1,0,0));
@@ -592,7 +605,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		M.ExtraTextureSlots.Add(TEXT("DetailMap"), TEXT("DetailMap"));
 		M.Scalars.Add(TEXT("DetailNormalStrength"), DetailNormal);
 		M.Scalars.Add(TEXT("DetailRoughnessStrength"), DetailRoughness);
-		M.Scalars.Add(TEXT("UseDetailUV1"), UV(TEXT("DetailMap_UseSecondaryUV")));
+		SetUV(TEXT("UseDetailUV1"), UV(TEXT("DetailMap_UseSecondaryUV")));
 		FLinearColor DetailUV = Vector(TEXT("DetailMap_Tiling_Offset"), FLinearColor(1, 1, 0, 0));
 		DetailUV.R *= Scalar(TEXT("BaseDetail_TilingScale"), 1);
 		DetailUV.G *= Scalar(TEXT("BaseDetail_TilingScale"), 1);
@@ -602,7 +615,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		if (bDetailMask)
 		{
 			M.ExtraTextureSlots.Add(TEXT("DetailMaskMap"), TEXT("MaskMap"));
-			M.Scalars.Add(TEXT("UseDetailMaskUV1"), UV(TEXT("MaskMap_UseSecondaryUV")));
+			SetUV(TEXT("UseDetailMaskUV1"), UV(TEXT("MaskMap_UseSecondaryUV")));
 			M.Vectors.Add(TEXT("DetailMaskUVTilingOffset"), FLinearColor(1, 1, 0, 0));
 		}
 		if (Scalar(TEXT("DetailMap_Rotation"), 0) != 0)
@@ -642,14 +655,14 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		M.Vectors.Add(TEXT("HairRootColor"), Vector(TEXT("Color_Base"), Color));
 		M.Vectors.Add(TEXT("HairTipColor"), Vector(TEXT("Color_Tip"), Color));
 		M.Scalars.Add(TEXT("HairTipOpacity"), Scalar(TEXT("Color_Tip_Opacity"), 0));
-		M.Scalars.Add(TEXT("UseHairTipUV1"), UV(TEXT("TipGradation_Use_SecondaryUV")));
+		SetUV(TEXT("UseHairTipUV1"), UV(TEXT("TipGradation_Use_SecondaryUV")));
 		const bool bWildsHairAlpha = Family(TEXT("Base_ATOS_VFX_Hair_NoPDO"));
 		M.Scalars.Add(TEXT("UseWildsHairAlpha"), bWildsHairAlpha ? 1.f : 0.f);
 		if (bWildsHairAlpha)
 		{
 			// Observed source shadow shader: AlphaAdjust, AO coverage and smooth view-edge fade precede AlphaTest_Ref.
 			M.Scalars.Add(TEXT("UseWildsHairDefaultAlpha"), Scalar(TEXT("Use_DefaultAlpha"), 0) > 0 ? 1.f : 0.f);
-			M.Scalars.Add(TEXT("UseAOUV1"), UV(TEXT("UseAOSecondaryUV")));
+			SetUV(TEXT("UseAOUV1"), UV(TEXT("UseAOSecondaryUV")), M.Scalars.FindRef(TEXT("UseMaskAO")) > 0 || M.Scalars.FindRef(TEXT("UsePackedAO")) > 0);
 			for (const auto& Pair : {TPair<const TCHAR*, const TCHAR*>(TEXT("AlphaAdjust"), TEXT("WildsHairAlphaAdjust")),
 			         {TEXT("OcclusionParam"), TEXT("WildsHairOcclusion")}, {TEXT("AO_Fade_Alpha"), TEXT("WildsHairAOFadeAlpha")},
 			         {TEXT("EdgeFade"), TEXT("WildsHairEdgeFade")}, {TEXT("EdgeWidth"), TEXT("WildsHairEdgeWidth")}})
@@ -819,6 +832,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	{
 		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "ApproximateVFXSurface", "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced.").ToString());
 	}
+	return !SecondarySelectors.IsEmpty();
 }
 
 void RE2UE::FinalizeMaterialInputs(FREPreparedMaterial& Material, FREItemResult& Result)
@@ -933,16 +947,20 @@ void RE2UE::FinalizeMaterialInputs(FREPreparedMaterial& Material, FREItemResult&
 		Warn(TEXT("MissingSurfaceEffect"), Material.Data.Name,
 		    FText::Format(NSLOCTEXT("RE2UE", "MissingExtraSurfaceInput", "The {0} input could not be read or decoded. Its surface effect is disabled; the material can still be imported."), FText::FromString(Extra.Value)));
 	}
-	if (Material.BaseTexture.IsEmpty() || Material.NormalTexture.IsEmpty() || Material.MaskTexture.IsEmpty())
+	if (Material.Scalars.FindRef(TEXT("UseWildsHairAlpha")) > 0 && (Material.BaseTexture.IsEmpty() || Material.NormalTexture.IsEmpty() || Material.MaskTexture.IsEmpty()))
 	{
 		Material.Scalars.Add(TEXT("UseWildsHairAlpha"), 0);
+		Warn(TEXT("MissingSurfaceEffect"), Material.Data.Name, NSLOCTEXT("RE2UE", "MissingWildsHairAlphaInput", "Hair alpha shaping requires the base, packed normal and mask textures. The incomplete effect was disabled."));
 	}
 	if (Material.BaseTexture.IsEmpty())
 	{
 		Material.Scalars.Add(TEXT("UseBaseMap"), 0);
 		Material.Scalars.Add(TEXT("UseBaseOpacity"), 0);
-		Material.Scalars.Add(TEXT("MetallicFromBase"), 0);
-		Material.Scalars.Add(TEXT("Metallic"), 0);
+		if (Material.Scalars.FindRef(TEXT("MetallicFromBase")) > 0)
+		{
+			Material.Scalars.Add(TEXT("MetallicFromBase"), 0);
+			Material.Scalars.Add(TEXT("Metallic"), 0);
+		}
 	}
 	if (Material.NormalTexture.IsEmpty())
 	{

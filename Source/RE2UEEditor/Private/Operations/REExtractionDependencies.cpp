@@ -48,6 +48,7 @@ namespace
 			{
 				return false;
 			}
+			TMap<FString, const FREAssetEntry*> QualifiedMaterials;
 			for (const auto& Entry : Library.Entries)
 			{
 				if (Cancelled())
@@ -62,6 +63,12 @@ namespace
 				FPaths::MakePathRelativeTo(Path, *(Binding.Root / TEXT("")));
 				Path.ToLowerInline();
 				Catalog.Add(Path);
+				if (Entry->Type == TEXT("mdf2") && (!Entry->Platform.IsEmpty() || !Entry->Language.IsEmpty()))
+				{
+					FString Qualifiers;
+					Path.Mid(Prefix.Len() + Entry->Path.Len() + 1).Split(TEXT("."), nullptr, &Qualifiers);
+					QualifiedMaterials.Add(Entry->Path.ToLower() + TEXT("|") + Qualifiers, Entry.Get());
+				}
 				IndexPath(Path);
 			}
 			for (const FString& Path : SupplementPaths)
@@ -279,7 +286,41 @@ namespace
 					Plan.Issues.Add({Mesh.Path, FString(), MeshError});
 					continue;
 				}
-				const FString Stem = FPaths::ChangeExtension(FPaths::ChangeExtension(Mesh.Path, TEXT("")), TEXT(""));
+				const FString MeshMarker = Mesh.Path.Contains(TEXT(".stmesh.")) ? TEXT(".stmesh.") : TEXT(".mesh.");
+				FString Stem, MeshSuffix;
+				Mesh.Path.Split(MeshMarker, &Stem, &MeshSuffix, ESearchCase::IgnoreCase, ESearchDir::FromEnd);
+				FString Qualifiers;
+				MeshSuffix.Split(TEXT("."), nullptr, &Qualifiers);
+				auto MaterialPath = [&](const FString& Logical, FString& Physical, FString& PathError)
+				{
+					FREAssetEntry Ref;
+					Ref.Type = TEXT("mdf2");
+					Ref.Path = Logical;
+					if (!Qualifiers.IsEmpty())
+					{
+						if (const auto* Known = QualifiedMaterials.Find(Logical + TEXT("|") + Qualifiers))
+						{
+							Ref.Platform = (*Known)->Platform;
+							Ref.Language = (*Known)->Language;
+						}
+						else
+						{
+							// This qualified sibling has no catalog entry. Only the library declaration applies.
+							const FString* Declared = Library.Versions.Find(TEXT("MDF2_VERSION"));
+							if (!Declared)
+							{
+								PathError = TEXT("No declared version for mdf2");
+								return false;
+							}
+							Ref.Version = *Declared;
+						}
+					}
+					FString Version;
+					if (!Library.ResolveVersion(Ref, Version, PathError)) return false;
+					Physical = Prefix + Logical + TEXT(".") + Version;
+					if (!Qualifiers.IsEmpty()) Physical += TEXT(".") + Qualifiers;
+					return true;
+				};
 				TArray<FString> Candidates;
 				TArray<FString> CandidatePaths;
 				for (const TCHAR* Suffix : {TEXT(""), TEXT("_mat"), TEXT("_v00"), TEXT("_00"), TEXT("_01"), TEXT("_02"), TEXT("_03"), TEXT("_a")})
@@ -293,11 +334,8 @@ namespace
 				}
 				for (const FString& Path : CandidatePaths)
 				{
-					FREAssetEntry Entry;
-					Entry.Path = Path;
-					Entry.Type = TEXT("mdf2");
-					FString Version, VersionError;
-					if (Library.ResolveVersion(Entry, Version, VersionError)) Candidates.Add(Prefix + Path + TEXT(".") + Version);
+					FString Physical, VersionError;
+					if (MaterialPath(Path, Physical, VersionError)) Candidates.Add(Physical);
 					else Plan.Issues.Add({Path, FString(), VersionError});
 				}
 				if (const TArray<FString>* Nearby = MaterialsByFolder.Find(FPaths::GetPath(Mesh.Path)))
@@ -310,7 +348,11 @@ namespace
 						// Match import's sibling eligibility: generic names alone do not identify a material.
 						if (bSpecificName || CandidateStem == Stem || CandidateStem.StartsWith(Stem + TEXT("_")))
 						{
-							Candidates.Add(Candidate);
+							FString Expected, PathError;
+							if (!MaterialPath(CandidateStem.Mid(Prefix.Len()) + TEXT(".mdf2"), Expected, PathError))
+								Plan.Issues.Add({Candidate, FString(), PathError});
+							else if (Candidate == Expected)
+								Candidates.AddUnique(Candidate);
 						}
 					}
 				}
@@ -331,7 +373,8 @@ namespace
 			{
 				const auto& Mesh = Meshes[I];
 				// A standalone DMC5 model with competing sibling MDFs needs its renderer owners on disk.
-				const FString Exact = FPaths::GetBaseFilename(FPaths::GetBaseFilename(Mesh.Path, false), false) + TEXT(".mdf2.");
+				const int32 MeshExtension = FMath::Max(Mesh.Path.Find(TEXT(".mesh."), ESearchCase::IgnoreCase, ESearchDir::FromEnd), Mesh.Path.Find(TEXT(".stmesh."), ESearchCase::IgnoreCase, ESearchDir::FromEnd));
+				const FString Exact = Mesh.Path.Left(MeshExtension) + TEXT(".mdf2.");
 				const bool bCompeting = Library.Game == TEXT("DMC5") && Mesh.Candidates.Num() > 1 &&
 				    !Mesh.Candidates.ContainsByPredicate([&](const FString& Path) { return Path.StartsWith(Exact); });
 				if ((Mesh.Candidates.IsEmpty() || bCompeting) && !Mesh.Names.IsEmpty())
@@ -450,7 +493,8 @@ namespace
 		}
 		static bool IsMdf(const FString& Path)
 		{
-			return Path.EndsWith(TEXT(".mdf2.10")) || Path.EndsWith(TEXT(".mdf2.32")) || Path.EndsWith(TEXT(".mdf2.40")) || Path.EndsWith(TEXT(".mdf2.45")) || Path.EndsWith(TEXT(".mdf2.51"));
+			// The MDF reader validates the version and reports unsupported input.
+			return FPaths::GetCleanFilename(Path).Contains(TEXT(".mdf2."));
 		}
 		void IndexPath(const FString& Path)
 		{
