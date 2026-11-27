@@ -1,0 +1,492 @@
+{
+  "build": 24901913,
+  "appId": 601150,
+  "exeVersion": "1.0.0.8",
+  "packageSHA256": "d19ab500b68db66d3e502dbc4e759a4e6aae12b3a628a374116af5fa91b01aec",
+  "physicalLibrary": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\DMC5.reassetlib",
+  "sourceRoot": "F:/Reverse/REEngine/DMC5/24901913/ModelSources",
+  "catalog": {
+    "rows": 60573,
+    "models": 5065,
+    "folders": 95,
+    "localizedLabels": 139,
+    "sourceBasenames": 4926,
+    "modelCategories": {
+      "Development": 6,
+      "Enemies": 188,
+      "Interface": 116,
+      "Items": 73,
+      "Props": 3460,
+      "Characters": 134,
+      "Effects": 208,
+      "Weapons": 71,
+      "Environments": 771,
+      "Events": 5,
+      "Lighting": 24,
+      "Engine": 2,
+      "Systems": 7
+    },
+    "modelPreviews": 5065,
+    "extraPreviews": 6,
+    "formalTypes": [
+      "chain",
+      "mesh",
+      "chain2",
+      "mot",
+      "motlist",
+      "motbank",
+      "motfsm2",
+      "fsmv2",
+      "pfb",
+      "scn",
+      "mdf2",
+      "tex",
+      "mov"
+    ],
+    "selectedPaths": {
+      "character/enemy/em0000/em0000.mesh": [
+        "Hell Caina",
+        "Enemies/Hell Caina",
+        "地狱该隐",
+        "Enemies/地狱该隐",
+        "em0000.mesh;Hell Caina;地狱该隐",
+        "animation/enemy/em0000/motfsm/em0000_hell_caina.motfsm2.31"
+      ],
+      "character/item/it1048_bluerose_bullet_a/it1048.mesh": [
+        "Blue Rose Bullet A",
+        "Items/Ammunition",
+        "湛蓝玫瑰子弹 A",
+        "Items/Ammunition",
+        "it1048.mesh",
+        "character/item/it1048_bluerose_bullet_a/it1048.mesh"
+      ],
+      "character/player/pl0000_nero/pl0000_11_head_event/pl0000_11.mesh": [
+        "Nero · Cutscene Head",
+        "Characters/Nero",
+        "尼禄 · 过场头部",
+        "Characters/尼禄",
+        "pl0000_11.mesh;Nero;尼禄",
+        "character/player/pl0000_nero/pl0000_11_head_event/pl0000_11.mesh"
+      ],
+      "character/player/pl0000_nero/pl0000_11_head_event/pl0000_11_light.mesh": [
+        "Nero · Cutscene Head",
+        "Characters/Nero",
+        "尼禄 · 过场头部",
+        "Characters/尼禄",
+        "pl0000_11_light.mesh;Nero;尼禄",
+        "character/player/pl0000_nero/pl0000_11_head_event/pl0000_11_light.mesh"
+      ],
+      "character/weapon/wp00_001/wp00_001.mesh": [
+        "Red Queen",
+        "Weapons/Swords",
+        "绯红女皇",
+        "Weapons/Swords",
+        "wp00_001.mesh;Red Queen;绯红女皇",
+        "scene/menu/gallery/viewer/modelviewer/weapon/wp00_001_viewer_redqueen.scn.19"
+      ]
+    }
+  },
+  "pak": {
+    "archives": 22,
+    "outputs": 55,
+    "bytes": 557314865,
+    "largest": 511767053,
+    "overwrite": true,
+    "cancelCompleted": 1,
+    "cancelRequested": 55
+  },
+  "userEditorTests": {
+    "RE2UE.Pak.RealGameWorkflow": "Success",
+    "RE2UE.UI.BrowserStartup": "Success",
+    "RE2UE.UI.GameExtractorActualGames": "Success",
+    "RE2UE.UI.GameExtractorSelectionAndOutput": "Success",
+    "RE2UE.DMC5.Fsm.ReferencedArchives": "Success",
+    "RE2UE.Import.FailedBuildCleanup": "Success",
+    "RE2UE.Pak.DependencyFailuresAndRepeat": "Success",
+    "RE2UE.Native.BrowserNavigationAndZoom": "Success",
+    "RE2UE.UI.BrowserFilters": "Success",
+    "RE2UE.UI.BrowserSources": "Success",
+    "RE2UE.UI.BrowserStatus": "Success",
+    "RE2UE.DMC5.Browser.DropAndPlace": "Success",
+    "RE2UE.Library.Workspace.LocalizedCatalog": "Success",
+    "RE2UE.Library.Workspace.PackedBaseline": "Success",
+    "RE2UE.Library.Workspace.RoundTrip": "Success",
+    "RE2UE.Library.Workspace.SourceUpdate": "Success",
+    "RE2UE.Native.DropTargets": "Success",
+    "RE2UE.Operations.ValidationCacheMigration": "Success",
+    "RE2UE.Operations.ValidationConcurrentSave": "Success"
+  },
+  "graphs": {
+    "knownLayouts": 2285,
+    "sources": {
+      "motfsm2.31": 181,
+      "fsmv2.30": 1982
+    },
+    "nodes": {
+      "motfsm2.31": 17150,
+      "fsmv2.30": 12762
+    },
+    "validated": 2163,
+    "issues": {
+      "MotionFsmGameLogic": 2163,
+      "MissingSourceTransitionMap": 12
+    },
+    "references": {
+      "referenced": 211,
+      "found": 211,
+      "notInAnyPak": []
+    },
+    "imported": [
+      {
+        "key": "DMC5|DMC5|animation/enemy/em0000/motfsm/em0000_hell_caina.motfsm2||",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          "MotionFsmGameLogic"
+        ],
+        "asset": "/Game/RE2UEAcceptance/DMC5_24901913_Graphs/animation/enemy/em0000/motfsm/FSM_em0000_hell_caina.FSM_em0000_hell_caina",
+        "sha256": "6b872a8b9512814cfd55ed791207584f311a5d38d54fd46fd969beaabe80d5d8",
+        "nodes": 101,
+        "missing": []
+      },
+      {
+        "key": "DMC5|DMC5|animation/player/pl0100/motfsm/pl0100.motfsm2||",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          "MissingSourceTransitionMap",
+          "MissingSourceTransitionMap",
+          "MissingSourceTransitionMap",
+          "MissingSourceTransitionMap",
+          "MissingSourceTransitionMap",
+          "MissingSourceTransitionMap",
+          "MotionFsmGameLogic"
+        ],
+        "asset": "/Game/RE2UEAcceptance/DMC5_24901913_Graphs/animation/player/pl0100/motfsm/FSM_pl0100.FSM_pl0100",
+        "sha256": "e797590d074abbebbc499e3c6a6354731c1498266db1deb7bdfdd5d4d7c3532d",
+        "nodes": 1558,
+        "missing": [
+          4012098982,
+          51099242,
+          3403544490,
+          3519236762,
+          2978782939,
+          88783000
+        ]
+      },
+      {
+        "key": "DMC5|DMC5|ai/enemy/em0601/m07_triggeringamevoice_neroandv.fsmv2||",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          "MotionFsmGameLogic"
+        ],
+        "asset": "/Game/RE2UEAcceptance/DMC5_24901913_Graphs/ai/enemy/em0601/FSM_m07_triggeringamevoice_neroandv.FSM_m07_triggeringamevoice_neroandv",
+        "sha256": "c0b4a128419b28cf0c628f28a877c326102bfcae3deac145777d512db661ed01",
+        "nodes": 15,
+        "missing": []
+      }
+    ],
+    "reloaded": {
+      "pid": 23840,
+      "rows": [
+        {
+          "asset": "/Game/RE2UEAcceptance/DMC5_24901913_Graphs/animation/enemy/em0000/motfsm/FSM_em0000_hell_caina.FSM_em0000_hell_caina",
+          "sha256": "6b872a8b9512814cfd55ed791207584f311a5d38d54fd46fd969beaabe80d5d8",
+          "nodes": 101
+        },
+        {
+          "asset": "/Game/RE2UEAcceptance/DMC5_24901913_Graphs/animation/player/pl0100/motfsm/FSM_pl0100.FSM_pl0100",
+          "sha256": "e797590d074abbebbc499e3c6a6354731c1498266db1deb7bdfdd5d4d7c3532d",
+          "nodes": 1558
+        },
+        {
+          "asset": "/Game/RE2UEAcceptance/DMC5_24901913_Graphs/ai/enemy/em0601/FSM_m07_triggeringamevoice_neroandv.FSM_m07_triggeringamevoice_neroandv",
+          "sha256": "c0b4a128419b28cf0c628f28a877c326102bfcae3deac145777d512db661ed01",
+          "nodes": 15
+        }
+      ],
+      "complete": true
+    },
+    "crossGame": {
+      "RE2UE.MotionFsm.InlineStruct": "Success",
+      "RE2UE.MotionFsm.Reader": "Success",
+      "RE2UE.MotionFsm.SchemaVariant": "Success",
+      "RE2UE.MotionFsm.Survey": "Success",
+      "RE2UE.MotionFsm.VariableSections": "Success"
+    }
+  },
+  "taskCancellation": {
+    "pid": 75648,
+    "total": 72,
+    "active": 8,
+    "cancelled": 71,
+    "validated": 1,
+    "actual": [
+      "DMC5|DMC5|animation/enemy/em0100/motfsm/em0100_empusa_scout.motfsm2||"
+    ],
+    "status": "<RETaskState.CANCELLED: 3>",
+    "phase": "Cancelled"
+  },
+  "projectVisibleEntries": 41266,
+  "savedLibrary": {
+    "package": {
+      "pid": 44740,
+      "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\DMC5.reassetlib",
+      "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\DMC5.reassetlib",
+      "redirected": false,
+      "file_id": 26177172834833914,
+      "size": 151384786,
+      "types": [
+        "chain",
+        "mesh",
+        "chain2",
+        "mot",
+        "motlist",
+        "motbank",
+        "motfsm2",
+        "fsmv2",
+        "pfb",
+        "scn",
+        "mdf2",
+        "tex",
+        "mov"
+      ],
+      "game_info": "DMC5/GameInfo_DMC5.json",
+      "game_info_sha256": "b3089d3f8e894633be529c78ec9ade0826940185995db4b055d2bd2a0f7ad6cf"
+    },
+    "sha256": "d19ab500b68db66d3e502dbc4e759a4e6aae12b3a628a374116af5fa91b01aec",
+    "backup": "F:\\Reverse\\REEngine\\DMC5\\24901913\\Formal\\Catalog-final.reassetlib"
+  },
+  "publishedDependencies": {
+    "file": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\ExtractionCatalogs\\a59c5cd39d47882ee3bb086ce9638191.json",
+    "generated": 881,
+    "previous": 0,
+    "installed": 881
+  },
+  "importFailureIsolation": {
+    "pid": 22988,
+    "results": [
+      {
+        "override": true,
+        "rows": [
+          {
+            "key": "DMC5|DMC5|props/mesh/sm1390_l08_royalisland/sm1390_l08_royalisland.mesh||",
+            "outcome": "<REItemOutcome.FAILED: 4>",
+            "assets": [],
+            "issues": [
+              {
+                "code": "InvalidMesh",
+                "message": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/props/mesh/sm1390_l08_royalisland/sm1390_l08_royalisland.mesh.1808282334: UV at offset 0x51728: non-finite UV"
+              }
+            ]
+          },
+          {
+            "key": "DMC5|DMC5|animation/enemy/em0000/motfsm/em0000_hell_caina.motfsm2||",
+            "outcome": "<REItemOutcome.IMPORTED: 2>",
+            "assets": [
+              "/Game/RE2UEAcceptance/DMC5_Failure24901913/animation/enemy/em0000/motfsm/FSM_em0000_hell_caina"
+            ],
+            "issues": [
+              {
+                "code": "MotionFsmGameLogic",
+                "message": "The source graph preserves nodes, conditions, actions and variables. In-game action code is not executed. Import Nero's player motion bank to generate the movement example."
+              }
+            ]
+          }
+        ],
+        "onDisk": [
+          "/Game/RE2UEAcceptance/DMC5_Failure24901913/animation/enemy/em0000/motfsm/FSM_em0000_hell_caina.FSM_em0000_hell_caina"
+        ]
+      },
+      {
+        "override": false,
+        "rows": [
+          {
+            "key": "DMC5|DMC5|props/mesh/sm1390_l08_royalisland/sm1390_l08_royalisland.mesh||",
+            "outcome": "<REItemOutcome.FAILED: 4>",
+            "assets": [],
+            "issues": [
+              {
+                "code": "InvalidMesh",
+                "message": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/props/mesh/sm1390_l08_royalisland/sm1390_l08_royalisland.mesh.1808282334: UV at offset 0x51728: non-finite UV"
+              }
+            ]
+          },
+          {
+            "key": "DMC5|DMC5|animation/enemy/em0000/motfsm/em0000_hell_caina.motfsm2||",
+            "outcome": "<REItemOutcome.SKIPPED: 3>",
+            "assets": [
+              "/Game/RE2UEAcceptance/DMC5_Failure24901913/animation/enemy/em0000/motfsm/FSM_em0000_hell_caina"
+            ],
+            "issues": [
+              {
+                "code": "MotionFsmGameLogic",
+                "message": "The source graph preserves nodes, conditions, actions and variables. In-game action code is not executed. Import Nero's player motion bank to generate the movement example."
+              }
+            ]
+          }
+        ],
+        "onDisk": [
+          "/Game/RE2UEAcceptance/DMC5_Failure24901913/animation/enemy/em0000/motfsm/FSM_em0000_hell_caina.FSM_em0000_hell_caina"
+        ]
+      }
+    ]
+  },
+  "specialMotions": {
+    "import": {
+      "pid": 64916,
+      "rows": [
+        {
+          "asset": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/enemy/em5801_09/motlist/ML_em5801_09_attack",
+          "sha": "492891c5966143acdd8be8a9130a9e447d9dbdb600c381e9d6df1cd8564a03b6",
+          "boundPath": "animation/enemy/em5801_09/em5801_09_blade_blendshape.jmap",
+          "sourceBones": 2,
+          "maskGroups": 2,
+          "actions": 6,
+          "extraJoints": 4
+        },
+        {
+          "asset": "/Game/RE2UEAcceptance/DMC5_Motion24901913/event/gimmick/m06_150c/motion/ML_sm1186_beforedown_13",
+          "sha": "aed1c3079527161ebe3703b03450c44788a21ab248624e72a7e98eb81eb2917d",
+          "bytes": 6752,
+          "shapeRows": 4,
+          "shapeFrames": 131,
+          "shapeRate": 60
+        }
+      ]
+    },
+    "reload": {
+      "pid": 66660,
+      "rows": [
+        {
+          "asset": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/enemy/em5801_09/motlist/ML_em5801_09_attack",
+          "sha": "492891c5966143acdd8be8a9130a9e447d9dbdb600c381e9d6df1cd8564a03b6",
+          "boundPath": "animation/enemy/em5801_09/em5801_09_blade_blendshape.jmap",
+          "sourceBones": 2,
+          "maskGroups": 2,
+          "actions": 6,
+          "extraJoints": 4
+        },
+        {
+          "asset": "/Game/RE2UEAcceptance/DMC5_Motion24901913/event/gimmick/m06_150c/motion/ML_sm1186_beforedown_13",
+          "sha": "aed1c3079527161ebe3703b03450c44788a21ab248624e72a7e98eb81eb2917d",
+          "bytes": 6752,
+          "shapeRows": 4,
+          "shapeFrames": 131,
+          "shapeRate": 60
+        }
+      ]
+    }
+  },
+  "cinematicNero": {
+    "import": {
+      "pid": 73888,
+      "level": "/Game/RE2UEAcceptance/DMC5_CinematicNero24901913/NeroDevilArm",
+      "rows": [
+        {
+          "key": "DMC5|DMC5|character/player/pl0000_nero/pl0000_body/pl0000.mesh||",
+          "asset": "/Game/RE2UEAcceptance/DMC5_CinematicNero24901913/character/player/pl0000_nero/pl0000_body/SK_pl0000",
+          "outcome": "<REItemOutcome.IMPORTED: 2>"
+        },
+        {
+          "key": "DMC5|DMC5|character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh||",
+          "asset": "/Game/RE2UEAcceptance/DMC5_CinematicNero24901913/character/player/pl0000_nero/pl0000_01_head/SK_pl0000_01",
+          "outcome": "<REItemOutcome.IMPORTED: 2>"
+        },
+        {
+          "key": "DMC5|DMC5|character/player/pl0000_nero/pl0000_03_hair/pl0000_03.mesh||",
+          "asset": "/Game/RE2UEAcceptance/DMC5_CinematicNero24901913/character/player/pl0000_nero/pl0000_03_hair/SK_pl0000_03",
+          "outcome": "<REItemOutcome.IMPORTED: 2>"
+        },
+        {
+          "key": "DMC5|DMC5|character/player/pl0000_nero/pl0000_05_devilarm/pl0000_05.mesh||",
+          "asset": "/Game/RE2UEAcceptance/DMC5_CinematicNero24901913/character/player/pl0000_nero/pl0000_05_devilarm/SK_pl0000_05",
+          "outcome": "<REItemOutcome.IMPORTED: 2>"
+        }
+      ]
+    },
+    "reload": {
+      "pid": 74932,
+      "camera": [
+        288.0,
+        186.0,
+        126.0
+      ],
+      "target": [
+        260.0,
+        0.0,
+        126.0
+      ],
+      "level": "/Game/RE2UEAcceptance/DMC5_CinematicNero24901913/NeroDevilArm"
+    },
+    "movieFrameSeconds": 38.4
+  },
+  "concurrentMapping": {
+    "first": {
+      "pid": 34876,
+      "target": "/Game/RE2UEAcceptance/DMC5_Records24901913_a/animation/enemy/em0000/motfsm/FSM_em0000_hell_caina",
+      "baseline": [],
+      "message": "Imported 1 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 0"
+    },
+    "second": {
+      "pid": 52320,
+      "target": "/Game/RE2UEAcceptance/DMC5_Records24901913_b/animation/enemy/em0000/motfsm/FSM_em0000_hell_caina",
+      "baseline": [],
+      "message": "Imported 1 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 0"
+    },
+    "freshProcess": {
+      "pid": 13352,
+      "rows": {
+        "/Game/RE2UEAcceptance/DMC5_Records24901913_a/animation/enemy/em0000/motfsm/FSM_em0000_hell_caina": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/animation/enemy/em0000/motfsm/em0000_hell_caina.motfsm2.31",
+        "/Game/RE2UEAcceptance/DMC5_Records24901913_b/animation/enemy/em0000/motfsm/FSM_em0000_hell_caina": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/animation/enemy/em0000/motfsm/em0000_hell_caina.motfsm2.31"
+      }
+    }
+  },
+  "libraryPython": {
+    "run": 4,
+    "skips": 0,
+    "success": true,
+    "log": "test_empty_whitelist_remains_unrestricted (test_library_runtime.LibraryRuntimeTests.test_empty_whitelist_remains_unrestricted) ... ok\ntest_preserves_members_and_backup_and_noop (test_library_runtime.LibraryRuntimeTests.test_preserves_members_and_backup_and_noop) ... ok\ntest_redirected_library_cannot_write (test_library_runtime.LibraryRuntimeTests.test_redirected_library_cannot_write) ... ok\ntest_wrong_process_cannot_write (test_library_runtime.LibraryRuntimeTests.test_wrong_process_cannot_write) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.023s\n\nOK\n"
+  },
+  "standaloneValidate": {
+    "tex": {
+      "primary": 11348,
+      "pid": 76208,
+      "seconds": 209.35899999999674,
+      "outcomes": {
+        "<REItemOutcome.VALIDATED: 1>": 11348
+      },
+      "issueOccurrences": {},
+      "affectedFiles": {}
+    },
+    "mdf2": {
+      "primary": 6031,
+      "pid": 65572,
+      "seconds": 406.64100000000326,
+      "outcomes": {
+        "<REItemOutcome.VALIDATED: 1>": 6031
+      },
+      "issueOccurrences": {
+        "DefaultMaterialSlot": 502,
+        "DefaultOpacity": 667,
+        "ApproximateMaterial": 6031,
+        "SurfaceApproximation": 1364,
+        "IncompatibleTextureShape": 2,
+        "RuntimeRenderTarget": 28
+      },
+      "affectedFiles": {
+        "DefaultMaterialSlot": 329,
+        "DefaultOpacity": 306,
+        "ApproximateMaterial": 6031,
+        "SurfaceApproximation": 619,
+        "IncompatibleTextureShape": 2,
+        "RuntimeRenderTarget": 15
+      }
+    }
+  },
+  "verifiedCodeCommit": "0c2691c",
+  "runtimeModule": "UnrealEditor-RE2UEEditor-DMC5-verify18.dll",
+  "loadedDemo": {
+    "editorPID": 18080,
+    "level": "/Game/RE2UEAcceptance/DMC5_Player24901913/L_NeroMovement",
+    "log": "delivered-editor.log"
+  }
+}

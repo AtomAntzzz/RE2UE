@@ -4,6 +4,8 @@ UE 5.8 / Win64 编辑器插件：浏览 `.reassetlib` 索引和缩略图，从�
 
 当前 DD2 接入包括普通 MESH / MPLY 全部源 LOD、V3 材质与 MR/MI 继承、MOTLIST / MOTBANK 骨骼动画、MOTFSM2 源状态图与 ch00 移动配置、CHAIN/CHAIN2 初步物理，以及带层级、模型和近似灯光的 SCN 独立关卡。另支持库浏览、PAK 提取与创建库。各功能的版本、实测范围和未还原项见 [DD2 当前覆盖记录](docs/re-engine-games/dd2-support.md)；不代表其他游戏或原游戏效果完整还原。
 
+《鬼泣 5》Steam build 24901913 支持从 x64 游戏包提取模型、材质、纹理、动作、物理链、预制体和场景，并在 G004 打开尼禄移动演示关卡。真实样本、旧资产更新方式和源文件限制见 [DMC5 支持页](docs/re-engine-games/dmc5-support.md)。
+
 开发和继续接入时先读 [AGENTS.md](AGENTS.md)，按任务进入对应资料。首轮范围与过程保留在 [历史实施记录](docs/implementation-progress.md) 中，不作为当前功能清单。
 
 要求接入一款新游戏时，默认以 [新游戏交付标准](docs/re-engine-games/delivery-standard.md) 为最低范围：至少覆盖当前 DD2 的全部适用能力和验证深度，不能只做 mesh 后称整款游戏接入完成。后续新增格式或深化已有格式支持，必须同步提升该标准。历史要求与范围演进见 [DD2 跨对话盘点](docs/acceptance/2026-11-13-dd2-delivery-baseline.md)。
