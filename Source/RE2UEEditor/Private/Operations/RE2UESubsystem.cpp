@@ -24,6 +24,8 @@
 #include "Components/StaticMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Editor.h"
+#include "HAL/PlatformMutex.h"
+#include "Misc/SecureHash.h"
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 #include "UObject/StrongObjectPtr.h"
@@ -53,8 +55,76 @@ static bool IsTargetDirectory(const FString& Path)
 static FString BindingSignature(const FRESourceBinding& B, const FREAssetLibrary& L)
 {
 	return B.LibraryId + TEXT("|") + B.Game + TEXT("|") + B.Platform + TEXT("|") + B.Root + TEXT("|") + L.Revision + TEXT("|") +
-	       FString::Printf(TEXT("%lld|%lld|parser6"), IFileManager::Get().FileSize(*L.PackagePath), IFileManager::Get().GetTimeStamp(*L.PackagePath).GetTicks());
+	       FString::Printf(TEXT("%lld|%lld|%s"), IFileManager::Get().FileSize(*L.PackagePath), IFileManager::Get().GetTimeStamp(*L.PackagePath).GetTicks(),
+	           L.Game == TEXT("DMC5") ? TEXT("dmc5-r34") : TEXT("parser6"));
 }
+
+// Multiple editor processes can import into different folders of the same project.
+// Keep only this task's edits and merge them with the latest on-disk mappings.
+struct FREMappingChanges
+{
+	FConfigFile Fields;
+	TMap<FString, TArray<FString>> AddedTargets;
+
+	void Set(const FString& Section, const TCHAR* Key, const FString& Value)
+	{
+		Fields.SetString(*Section, Key, *Value);
+		GConfig->SetString(*Section, Key, *Value, MappingConfig());
+	}
+	void AddTargets(const FString& SourceKey, const TArray<FString>& NewTargets)
+	{
+		auto& Added = AddedTargets.FindOrAdd(SourceKey);
+		TArray<FString> Paths;
+		GConfig->GetArray(*SourceKey, TEXT("Targets"), Paths, MappingConfig());
+		for (const FString& Target : NewTargets)
+		{
+			Added.AddUnique(Target);
+			Paths.AddUnique(Target);
+		}
+		GConfig->SetArray(*SourceKey, TEXT("Targets"), Paths, MappingConfig());
+	}
+	bool Publish()
+	{
+		if (Fields.IsEmpty() && AddedTargets.IsEmpty())
+		{
+			return true;
+		}
+		const FString Path = MappingConfig();
+		const FString Identity = FPaths::ConvertRelativePathToFull(Path).ToLower();
+		const UE::FPlatformSystemWideMutex WriteLock(TEXT("RE2UEMappings-") + FMD5::HashAnsiString(*Identity), FTimespan::FromSeconds(60));
+		if (!WriteLock.IsValid())
+		{
+			return false;
+		}
+		FConfigFile Disk;
+		Disk.Read(Path);
+		for (const auto& Section : Fields)
+		{
+			for (const auto& Value : Section.Value)
+			{
+				Disk.SetString(*Section.Key, *Value.Key.ToString(), *Value.Value.GetValue());
+			}
+		}
+		for (const auto& Pair : AddedTargets)
+		{
+			TArray<FString> Paths;
+			Disk.GetArray(*Pair.Key, TEXT("Targets"), Paths);
+			for (const FString& Target : Pair.Value)
+			{
+				Paths.AddUnique(Target);
+			}
+			Disk.SetArray(*Pair.Key, TEXT("Targets"), Paths);
+		}
+		Disk.NoSave = false;
+		if (!Disk.Write(Path))
+		{
+			return false;
+		}
+		Disk.NoSave = true;
+		*GConfig->FindConfigFile(Path) = MoveTemp(Disk);
+        return true;
+	}
+};
 
 struct FREJob
 {
@@ -62,6 +132,8 @@ struct FREJob
 	FRESourceBinding Binding;
 	TSharedPtr<FREAssetLibrary> Library;
 	FRETaskResult Result;
+	FREMappingChanges Mappings;
+	TArray<FString> ChangedValidationSections;
 	bool bImport = false;
 	FThreadSafeBool bCancel = false;
 	TFuture<TArray<FREPreparedAsset>> Preparing;
@@ -102,7 +174,7 @@ void URE2UESubsystem::Initialize(FSubsystemCollectionBase& C)
 	{
 		FConfigFile File;
 		File.Read(Path);
-		File.NoSave = false;
+		File.NoSave = Path == MappingConfig();
 		GConfig->Add(Path, File);
 		IFileManager::Get().MakeDirectory(*FPaths::GetPath(Path), true);
 	}
@@ -254,7 +326,10 @@ void URE2UESubsystem::InvalidateLibrary(const FString& LibraryId)
 		}
 		// Save once per binding; keep the migration marker and other libraries.
 		Validation->Dirty = true;
-		Validation->Write(Path);
+		if (!RE2UE::SaveValidation(Binding, {}, true))
+		{
+			UE_LOG(LogTemp, Warning, TEXT("Could not save invalidated RE2UE validation records for %s"), *Binding);
+		}
 	}
 	OnResultsChanged.Broadcast();
 }
@@ -704,7 +779,8 @@ bool URE2UESubsystem::Tick(float)
 		Job->Result.Message =
 		    FText::Format(NSLOCTEXT("RE2UE", "TaskCountSummary", "Imported {0} · Validated {1} · Skipped {2} · Failed {3} · Cancelled {4}"), Imported, Validated, Skipped, Failed, Cancelled)
 		        .ToString();
-		if (!GConfig->FindConfigFile(RE2UE::ValidationConfig(Job->Binding.Id))->Write(RE2UE::ValidationConfig(Job->Binding.Id)) || !GConfig->FindConfigFile(MappingConfig())->Write(MappingConfig()))
+		const bool bSavedMappings = Job->Mappings.Publish();
+		if (!RE2UE::SaveValidation(Job->Binding.Id, Job->ChangedValidationSections) || !bSavedMappings)
 		{
 			Job->Result.Message += NSLOCTEXT("RE2UE", "FailedToSaveValidationOrMappingRecords", "; failed to save validation or mapping records").ToString();
 		}
@@ -771,6 +847,30 @@ bool URE2UESubsystem::Tick(float)
 			if (bKeepExisting)
 			{
 				CheckExistingMainAsset(Entry, Reuse, Seed.Result);
+				if (Seed.Result.Outcome == EREItemOutcome::Skipped && Job->Library->Game == TEXT("DMC5") && Entry.Type == TEXT("mesh"))
+				{
+					// Old mappings predate shadow outputs. Inspect the bound source once when it is available.
+					FString Shadow, Source, Error;
+					bool bPrepare = false;
+					if (GConfig->GetString(*Seed.Result.MainAsset, TEXT("DMC5ShadowTarget"), Shadow, MappingConfig()))
+					{
+						if (Shadow != TEXT("None"))
+						{
+							auto* Existing = RE2UE::ExistingAsset(Shadow);
+							bPrepare = !Existing || Existing->GetClass() != RE2UE::ExistingAsset(Seed.Result.MainAsset)->GetClass() || !FPackageName::DoesPackageExist(Shadow);
+							if (!bPrepare) Seed.Result.Assets = {Seed.Result.MainAsset, Shadow};
+						}
+					}
+					else if (Job->Library->SourcePath(Entry, Job->Binding.Root, Job->Binding.Platform, Source, Error))
+					{
+						bPrepare = IFileManager::Get().FileExists(*Source);
+					}
+					if (bPrepare)
+					{
+						Seed.Result = {};
+						Seed.Result.Key = Entry.Key;
+					}
+				}
 			}
 		}
 		Job->Preparing = Async(EAsyncExecution::ThreadPool,
@@ -831,30 +931,6 @@ bool URE2UESubsystem::Tick(float)
 	}
 	if (Job->Preparing.IsValid())
 	{
-				if (Seed.Result.Outcome == EREItemOutcome::Skipped && Job->Library->Game == TEXT("DMC5") && Entry.Type == TEXT("mesh"))
-				{
-					// Old mappings predate shadow outputs. Inspect the bound source once when it is available.
-					FString Shadow, Source, Error;
-					bool bPrepare = false;
-					if (GConfig->GetString(*Seed.Result.MainAsset, TEXT("DMC5ShadowTarget"), Shadow, MappingConfig()))
-					{
-						if (Shadow != TEXT("None"))
-						{
-							auto* Existing = RE2UE::ExistingAsset(Shadow);
-							bPrepare = !Existing || Existing->GetClass() != RE2UE::ExistingAsset(Seed.Result.MainAsset)->GetClass() || !FPackageName::DoesPackageExist(Shadow);
-							if (!bPrepare) Seed.Result.Assets = {Seed.Result.MainAsset, Shadow};
-						}
-					}
-					else if (Job->Library->SourcePath(Entry, Job->Binding.Root, Job->Binding.Platform, Source, Error))
-					{
-						bPrepare = IFileManager::Get().FileExists(*Source);
-					}
-					if (bPrepare)
-					{
-						Seed.Result = {};
-						Seed.Result.Key = Entry.Key;
-					}
-				}
 		if (!Job->Preparing.IsReady())
 		{
 			Job->Result.ActiveItem = Job->ReadingIndex.Load();
@@ -903,6 +979,7 @@ bool URE2UESubsystem::Tick(float)
 			if (!Prepared.Files.IsEmpty() || Prepared.Result.Check == ERECheckState::Unsupported)
 			{
 				const FString Section = CacheSection(Job->Binding.Id, Prepared.Result.Key);
+				Job->ChangedValidationSections.Add(Section);
 				FString Json;
 				FJsonObjectConverter::UStructToJsonObjectString(Prepared.Result, Json, 0, 0, 0, nullptr, false);
 				GConfig->SetString(*Section, TEXT("Signature"), *BindingSignature(Job->Binding, *Job->Library), RE2UE::ValidationConfig(Job->Binding.Id));
@@ -980,6 +1057,12 @@ bool URE2UESubsystem::Tick(float)
 			Last.Done = Last.Total;
 		}
 	}
+	const FString ShadowTarget = Prepared.ShadowMesh ? RE2UE::TargetPackage(Job->Request, Prepared.LogicalPath, TEXT("SH_")) : FString();
+	if (Job->bImport && Job->Library->Game == TEXT("DMC5") && Prepared.Type == TEXT("mesh") &&
+	    (Result.Outcome == EREItemOutcome::Imported || Result.Outcome == EREItemOutcome::Skipped))
+	{
+		Job->Mappings.Set(Result.MainAsset, TEXT("DMC5ShadowTarget"), ShadowTarget.IsEmpty() ? TEXT("None") : *ShadowTarget);
+	}
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Imported)
 	{
 		TArray<FString> MainTargets = bMultipleOutputs ? Result.Assets : TArray<FString>{Result.MainAsset};
@@ -1003,7 +1086,6 @@ bool URE2UESubsystem::Tick(float)
 		FJsonObjectConverter::UStructToJsonObjectString(Source, SourceJson, 0, 0, 0, nullptr, false);
 		for (const FString& Target : MainTargets)
 		{
-			Paths.AddUnique(Target);
 			// Keeping an old output does not verify its contents or repair an earlier
 			// failed Override. Preserve its provenance and NeedsRecheck flag.
 			if (KeptTargets.Contains(Target))
@@ -1018,20 +1100,20 @@ bool URE2UESubsystem::Tick(float)
 			}
 			FString ResultJson;
 			FJsonObjectConverter::UStructToJsonObjectString(Recorded, ResultJson, 0, 0, 0, nullptr, false);
-			GConfig->SetString(*Target, TEXT("Result"), *ResultJson, MappingConfig());
-			GConfig->SetString(*Target, TEXT("Request"), *RequestJson, MappingConfig());
-			GConfig->SetString(*Target, TEXT("Source"), *SourceJson, MappingConfig());
+			Job->Mappings.Set(Target, TEXT("Result"), ResultJson);
+			Job->Mappings.Set(Target, TEXT("Request"), RequestJson);
+			Job->Mappings.Set(Target, TEXT("Source"), SourceJson);
 			const auto Asset =
 			    FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get().GetAssetByObjectPath(FSoftObjectPath(Target + TEXT(".") + FPackageName::GetShortName(Target)));
-			GConfig->SetString(*Target, TEXT("ExpectedClass"), *Asset.AssetClassPath.ToString(), MappingConfig());
-			GConfig->SetBool(*Target, TEXT("NeedsRecheck"), false, MappingConfig());
+			Job->Mappings.Set(Target, TEXT("ExpectedClass"), Asset.AssetClassPath.ToString());
+			Job->Mappings.Set(Target, TEXT("NeedsRecheck"), TEXT("False"));
 		}
-		GConfig->SetArray(*Result.Key, TEXT("Targets"), Paths, MappingConfig());
+		Job->Mappings.AddTargets(Result.Key, MainTargets);
 		if (Job->Request.bReplaceExisting)
 		{
 			for (const auto& Target : Result.Assets)
 			{
-				GConfig->SetBool(*Target, TEXT("NeedsRecheck"), false, MappingConfig());
+				Job->Mappings.Set(Target, TEXT("NeedsRecheck"), TEXT("False"));
 			}
 		}
 	}
@@ -1039,15 +1121,9 @@ bool URE2UESubsystem::Tick(float)
 	{
 		if (Job->Request.bReplaceExisting)
 		{
-	const FString ShadowTarget = Prepared.ShadowMesh ? RE2UE::TargetPackage(Job->Request, Prepared.LogicalPath, TEXT("SH_")) : FString();
-	if (Job->bImport && Job->Library->Game == TEXT("DMC5") && Prepared.Type == TEXT("mesh") &&
-	    (Result.Outcome == EREItemOutcome::Imported || Result.Outcome == EREItemOutcome::Skipped))
-	{
-		Job->Mappings.Set(Result.MainAsset, TEXT("DMC5ShadowTarget"), ShadowTarget.IsEmpty() ? TEXT("None") : *ShadowTarget);
-	}
 			for (const auto& Target : RE2UE::Targets(Prepared, Job->Request))
 			{
-				GConfig->SetBool(*Target.Package, TEXT("NeedsRecheck"), true, MappingConfig());
+				Job->Mappings.Set(Target.Package, TEXT("NeedsRecheck"), TEXT("True"));
 			}
 		}
 		// Repairing a missing dependency may touch a kept graph even with Override off.
@@ -1055,7 +1131,7 @@ bool URE2UESubsystem::Tick(float)
 		{
 			if (Issue.Code == TEXT("ModifiedNotRolledBack"))
 			{
-				GConfig->SetBool(*FPackageName::ObjectPathToPackageName(Issue.Path), TEXT("NeedsRecheck"), true, MappingConfig());
+				Job->Mappings.Set(FPackageName::ObjectPathToPackageName(Issue.Path), TEXT("NeedsRecheck"), TEXT("True"));
 			}
 		}
 	}

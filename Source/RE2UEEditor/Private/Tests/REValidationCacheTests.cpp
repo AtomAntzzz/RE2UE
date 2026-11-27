@@ -65,3 +65,31 @@ bool FREValidationCacheMigrationTest::RunTest(const FString&)
 	}
 	return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREValidationConcurrentSaveTest, "RE2UE.Operations.ValidationConcurrentSave", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREValidationConcurrentSaveTest::RunTest(const FString&)
+{
+	const FString Binding = TEXT("ConcurrentSave_") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	const FString Path = RE2UE::ValidationConfig(Binding);
+	const FString LocalSection = Binding + TEXT("|new");
+	const FString OtherSection = Binding + TEXT("|other-editor");
+	GConfig->SetString(*LocalSection, TEXT("Result"), TEXT("Local"), Path);
+
+	FConfigFile OtherEditor;
+	OtherEditor.SetString(*OtherSection, TEXT("Result"), TEXT("Other"));
+	OtherEditor.NoSave = false;
+	if (!TestTrue(TEXT("Second editor saves its checked entry"), OtherEditor.Write(Path)))
+	{
+		return false;
+	}
+	TestTrue(TEXT("Publish local changes to the current disk revision"), RE2UE::SaveValidation(Binding, {LocalSection}));
+
+	FConfigFile Saved;
+	Saved.Read(Path);
+	FString Found;
+	TestTrue(TEXT("Persisted the local entry"), Saved.GetString(*LocalSection, TEXT("Result"), Found) && Found == TEXT("Local"));
+	TestTrue(TEXT("Retained the other editor entry"), Saved.GetString(*OtherSection, TEXT("Result"), Found) && Found == TEXT("Other"));
+	GConfig->Remove(Path);
+	IFileManager::Get().Delete(*Path);
+	return true;
+}

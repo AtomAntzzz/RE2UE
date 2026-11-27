@@ -2,6 +2,9 @@
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/SecureHash.h"
 #include "HAL/FileManager.h"
+#include "HAL/PlatformMutex.h"
+
+static TMap<FString, FDateTime> LoadedRevisions;
 
 FString RE2UE::ValidationConfig(const FString& BindingId, const FString& Directory)
 {
@@ -46,7 +49,60 @@ FString RE2UE::ValidationConfig(const FString& BindingId, const FString& Directo
 		}
 		File.NoSave = false;
 		GConfig->Add(Path, File);
+		LoadedRevisions.Add(Path, IFileManager::Get().GetTimeStamp(*Path));
 		IFileManager::Get().MakeDirectory(*FPaths::GetPath(Path), true);
 	}
 	return Path;
+}
+
+bool RE2UE::SaveValidation(const FString& BindingId, const TArray<FString>& ChangedSections, bool bInvalidate)
+{
+	if (!bInvalidate && ChangedSections.IsEmpty())
+	{
+		return true;
+	}
+	const FString Path = ValidationConfig(BindingId);
+	const FString Identity = FPaths::ConvertRelativePathToFull(Path).ToLower();
+	const UE::FPlatformSystemWideMutex WriteLock(TEXT("RE2UEValidation-") + FMD5::HashAnsiString(*Identity), FTimespan::FromSeconds(60));
+	if (!WriteLock.IsValid())
+	{
+		return false;
+	}
+	FConfigFile& Current = *GConfig->FindConfigFile(Path);
+	const FDateTime Revision = IFileManager::Get().GetTimeStamp(*Path);
+	if (LoadedRevisions.FindRef(Path) != Revision)
+	{
+		FConfigFile Latest;
+		Latest.Read(Path);
+		if (bInvalidate)
+		{
+			const FString Prefix = BindingId + TEXT("|");
+			TArray<FString> Existing;
+			Latest.GetKeys(Existing);
+			for (const FString& Section : Existing)
+			{
+				if (Section.StartsWith(Prefix))
+				{
+					Latest.Remove(Section);
+				}
+			}
+		}
+		else
+		{
+			for (const FString& Section : ChangedSections)
+			{
+				Latest.Add(Section, *Current.FindSection(Section));
+			}
+		}
+		Latest.SetString(TEXT("__RE2UEValidation__"), TEXT("Binding"), *BindingId);
+		Latest.Dirty = true;
+		Latest.NoSave = false;
+		Current = MoveTemp(Latest);
+	}
+	if (!Current.Write(Path))
+	{
+		return false;
+	}
+	LoadedRevisions.Add(Path, IFileManager::Get().GetTimeStamp(*Path));
+	return true;
 }
