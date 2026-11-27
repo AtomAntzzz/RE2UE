@@ -73,6 +73,14 @@ bool FREChainBoundaryTest::RunTest(const FString&)
 		TArray<uint8> Original;
 		FBase64::Decode(Metadata->GetStringField(TEXT("sourceBytesBase64")), Original);
 		TestTrue(TEXT("Unknown source fields are preserved losslessly"), Original == B);
+		if (bChain2)
+		{
+			auto Invalid = B;
+			Put<uint64>(Invalid, 64, Invalid.Num());
+			TestFalse(TEXT("Reject out-of-file chain2 LOD path"), RE2UE::ReadChain(Invalid, TEXT("fixture"), File, Error));
+			TestTrue(TEXT("LOD path failure publishes no groups"), File.Groups.IsEmpty());
+			TestTrue(TEXT("Diagnose LOD path"), Error.Contains(TEXT("LOD path")));
+		}
 		const int32 Second = 0x180 + (bChain2 ? 104 : 120);
 		Put<uint64>(B, Second + (bChain2 ? 0 : 8), MAX_uint64);
 		TestTrue(TEXT("Damaged node pointer does not discard independent group"), RE2UE::ReadChain(B, TEXT("bad node pointer"), File, Error));

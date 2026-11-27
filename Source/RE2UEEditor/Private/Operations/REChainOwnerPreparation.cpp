@@ -16,10 +16,11 @@ void RE2UE::PrepareOwnedChain(FREPreparedAsset& Out, const FREAssetLibrary& Libr
 		Issue(Out.Result, TEXT("ChainOwnerUnresolved"), TEXT("Physics"), Path, Message,
 		    NSLOCTEXT("RE2UE", "ReviewSourceChainOwner", "Check the source prefab's mesh and chain components.").ToString(), false);
 	};
+	const bool bDmc5 = Library.Game == TEXT("DMC5");
 	for (const FString& Path : Owners)
 	{
-		const bool bDmc5 = Library.Game == TEXT("DMC5");
-		if (!Path.EndsWith(bDmc5 ? TEXT(".pfb.16") : TEXT(".pfb.18")))
+		const bool bPrefab = bDmc5 ? Path.EndsWith(TEXT(".pfb.16")) || Path.EndsWith(TEXT(".pfb.16.x64")) : Path.EndsWith(TEXT(".pfb.18"));
+		if (!bPrefab)
 		{
 			continue;
 		}

@@ -116,7 +116,12 @@ bool RE2UE::ReadChain(TConstArrayView<uint8> Bytes, const FString& Source, FRECh
 	if (bCompactHeader)
 	{
 		const uint64 Lod = R.Read<uint64>(64, TEXT("chain2 LOD path offset"));
-		if (Lod) { R.String(Lod, true, TEXT("chain2 LOD path")); Diagnostic(INDEX_NONE, TEXT("Chain2 LOD selection is retained in source metadata; simulation uses the authored chains.")); }
+		if (Lod)
+		{
+			R.String(Lod, true, TEXT("chain2 LOD path"));
+			if (!R.Ok()) return false;
+			Diagnostic(INDEX_NONE, TEXT("Chain2 LOD selection is retained in source metadata; simulation uses the authored chains."));
+		}
 	}
 	if (File.bChain2 && R.Read<uint64>(bCompactHeader ? 40 : 56, TEXT("free links"))) Diagnostic(INDEX_NONE, TEXT("Free links retained in source metadata; native conversion is unsupported."));
 	for (int32 I = 0; I < SettingCount; ++I)

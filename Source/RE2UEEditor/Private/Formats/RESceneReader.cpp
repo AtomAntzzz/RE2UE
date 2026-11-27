@@ -150,8 +150,11 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	};
 	const uint32 ExternalStride = bDmc5 ? 24 : 16;
 	const uint64 Info = Relative(24), Data = Relative(32), External = Relative(40);
-	if (!R.Range(Base + 48, ObjectCount, 4, TEXT("object IDs")) || !R.Range(Info, InstanceCount, 8, TEXT("instance info")) || !R.Range(External, ExternalCount, ExternalStride, TEXT("external data")) ||
-	    InstanceCount == 0)
+	if (InstanceCount == 0)
+	{
+		return R.Fail(TEXT("instance count"), Base + 12, TEXT("empty RSZ instance table"));
+	}
+	if (!R.Range(Base + 48, ObjectCount, 4, TEXT("object IDs")) || !R.Range(Info, InstanceCount, 8, TEXT("instance info")) || !R.Range(External, ExternalCount, ExternalStride, TEXT("external data")))
 	{
 		return false;
 	}

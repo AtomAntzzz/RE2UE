@@ -1,5 +1,6 @@
 #include "Import/REAssetBuilder.h"
 #include "Import/REOwnedChain.h"
+#include "Operations/REChainOwnerPreparation.h"
 #include "Import/REChainBuilder.h"
 #include "Formats/REModelPartsReader.h"
 #include "Animation/AnimBlueprint.h"
@@ -9,6 +10,36 @@
 #include "Misc/FileHelper.h"
 #include "Misc/ScopeExit.h"
 #include "PhysicsEngine/PhysicsAsset.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREDmc5PlatformChainOwnerTest, "RE2UE.OwnedChain.DMC5PlatformSuffix", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREDmc5PlatformChainOwnerTest::RunTest(const FString&)
+{
+	const FString Source = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_DMC5_ROOT")) / TEXT("natives/x64");
+	const FString Mesh = TEXT("character/enemy/em0200/em0200.mesh");
+	const FString Chain = TEXT("character/enemy/em0200/em0200.chain.21");
+	const FString Owner = TEXT("prefab/character/enemy/em0200_riot.pfb.16");
+	const FString Root = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/OwnedChain") / FGuid::NewGuid().ToString());
+	ON_SCOPE_EXIT { IFileManager::Get().DeleteDirectory(*Root, false, true); };
+	const FString Native = Root / TEXT("natives/x64");
+	const FString OwnerPath = Native / TEXT("owner.pfb.16.x64");
+	IFileManager::Get().MakeDirectory(*FPaths::GetPath(Native / Chain), true);
+	if (!TestTrue(TEXT("Copy owner with platform suffix"), IFileManager::Get().Copy(*OwnerPath, *(Source / Owner)) == COPY_OK) ||
+	    !TestTrue(TEXT("Copy chain declared by the owner"), IFileManager::Get().Copy(*(Native / Chain), *(Source / Chain)) == COPY_OK)) return false;
+	FREAssetLibrary Library;
+	Library.Id = Library.Game = TEXT("DMC5");
+	Library.Versions.Add(TEXT("CHAIN_VERSION"), TEXT("21"));
+	FRESourceBinding Binding;
+	Binding.LibraryId = Binding.Game = Library.Game;
+	Binding.Platform = TEXT("x64");
+	Binding.Root = Root;
+	FREPreparedAsset Prepared;
+	Prepared.LogicalPath = Mesh;
+	Prepared.Source = (Native / Mesh) + TEXT(".1808282334");
+	RE2UE::PrepareOwnedChain(Prepared, Library, Binding, nullptr);
+	if (!TestTrue(TEXT("Platform-suffixed prefab binds its mesh's chain"), Prepared.OwnedChain.IsValid())) return false;
+	TestEqual(TEXT("Resolved the explicit chain"), Prepared.OwnedChain->Source, Native / Chain);
+	return true;
+}
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREOwnedChainImportTest, "RE2UE.OwnedChain.Import", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREOwnedChainImportTest::RunTest(const FString&)

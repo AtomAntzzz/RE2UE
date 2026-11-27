@@ -183,6 +183,23 @@ bool FREPixelReferenceTest::RunTest(const FString&)
 	return TestTrue(TEXT("All channels within 1/255"), MaxDifference <= 1);
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREMdfVersionTest, "RE2UE.Formats.MdfVersion", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREMdfVersionTest::RunTest(const FString&)
+{
+	TArray<uint8> Bytes;
+	Bytes.SetNumZeroed(80); // 16-byte header and one 64-byte MDF10 material record.
+	FMemory::Memcpy(Bytes.GetData(), "MDF", 3);
+	Bytes[4] = Bytes[6] = 1;
+	Bytes[16] = Bytes[72] = 78; // Empty UTF16 name and master path.
+	TArray<FREMaterial> Materials;
+	FString Error;
+	TestTrue(TEXT("MDF10 layout with trailing platform and language"), RE2UE::ReadMdf(Bytes, TEXT("item.mdf2.10.x64.en"), Materials, Error));
+	Bytes[6] = 0;
+	TestFalse(TEXT("Reject unknown version even for an empty table"), RE2UE::ReadMdf(Bytes, TEXT("item.mdf2.23.stm"), Materials, Error));
+	TestTrue(TEXT("Report unsupported source version"), Error.Contains(TEXT("23")));
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREMdfTexTest,
     "RE2UE.Formats.MaterialAndTexture",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)

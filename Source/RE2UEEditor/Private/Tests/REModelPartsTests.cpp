@@ -93,6 +93,10 @@ bool FREModelPartsRealTest::RunTest(const FString&)
 	{
 		return false;
 	}
+	Unrelated.Reset();
+	TestFalse(TEXT("USER with no manager cannot stand in for a model-parts owner"), RE2UE::ReadModelPartsOwner(Bytes, Owner, MeshPath, Unrelated, Error));
+	TestFalse(TEXT("USER with no chain cannot stand in for a chain owner"), RE2UE::ReadChainOwner(Bytes, Owner, MeshPath, Unrelated, Error));
+	TestTrue(TEXT("Wrong container contributes no owner evidence"), Unrelated.IsEmpty());
 	Dependencies.Reset();
 	TestTrue(TEXT("USER extraction follows exact external definitions"), RE2UE::ReadModelPartsDependencies(Bytes, Mpi, Dependencies, Error));
 	TestEqual(TEXT("One definitions dependency"), Dependencies.Num(), 1);

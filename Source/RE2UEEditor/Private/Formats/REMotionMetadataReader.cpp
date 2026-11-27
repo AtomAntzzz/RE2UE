@@ -380,7 +380,7 @@ bool RE2UE::ReadMotionJointMap(TConstArrayView<uint8> Bytes, const FString& Sour
 	const uint64 SymmetryAt = 56;
 	const uint64 SkeletonAt = 104;
 	const uint32 MirrorStride = 3;
-	if (!R.Range(0, 1, AttributesAt + 8, TEXT("JMAP header")))
+	if (!R.Range(0, 1, Version == 26 ? 112 : AttributesAt + 8, TEXT("JMAP header")))
 	{
 		return false;
 	}
@@ -584,7 +584,7 @@ bool RE2UE::ReadMotionJointMap(TConstArrayView<uint8> Bytes, const FString& Sour
 				continue;
 			}
 			uint64 End = Bytes.Num();
-			for (uint64 OtherAt = 16; OtherAt <= 80; OtherAt += 8)
+			for (uint64 OtherAt : {16, 24, 32, 40, 48, 56, 64, 80})
 			{
 				const uint64 Other = R.Read<uint64>(OtherAt, TEXT("extension boundary"));
 				if (Other > Start)

@@ -61,6 +61,12 @@ bool FRESceneReaderTest::RunTest(const FString&)
 	Invalid.SetNum(Bytes.Num() - 8);
 	TestFalse(TEXT("Reject truncated instance"), RE2UE::ReadScene(Invalid, Source, Scene, Error));
 	Invalid = Bytes;
+	uint64 RszOffset;
+	FMemory::Memcpy(&RszOffset, Bytes.GetData() + 56, sizeof(RszOffset));
+	FMemory::Memzero(Invalid.GetData() + RszOffset + 12, sizeof(uint32));
+	TestFalse(TEXT("Reject empty RSZ instance table"), RE2UE::ReadScene(Invalid, Source, Scene, Error));
+	TestTrue(TEXT("Diagnose the instance count"), Error.Contains(TEXT("instance count")));
+	Invalid = Bytes;
 	const uint64 Huge = MAX_uint64;
 	FMemory::Memcpy(Invalid.GetData() + 56, &Huge, 8);
 	TestFalse(TEXT("Reject out of range RSZ offset"), RE2UE::ReadScene(Invalid, Source, Scene, Error));

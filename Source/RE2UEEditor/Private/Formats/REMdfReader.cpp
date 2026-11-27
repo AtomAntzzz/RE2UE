@@ -17,15 +17,22 @@ bool RE2UE::ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<
 	}
 	if (R.Read<uint32>(0, TEXT("magic")) != 0x0046444d || R.Read<uint16>(4, TEXT("version")) != 1)
 	{
-		return R.Fail(TEXT("header"), 0, TEXT("unsupported MDF40 profile"));
+		return R.Fail(TEXT("header"), 0, TEXT("expected MDF magic and internal version 1"));
 	}
-	// MDF51 has two observed layouts despite sharing its suffix and internal version.
-	// The first texture table follows the complete material record array in both.
-	const bool bMdf10 = FPaths::GetExtension(Source) == TEXT("10");
+	// The source may include platform and language extensions after the MDF version.
+	FString Version;
+	FPaths::GetCleanFilename(Source).Split(TEXT(".mdf2."), nullptr, &Version, ESearchCase::IgnoreCase, ESearchDir::FromEnd);
+	int32 End;
+	if (Version.FindChar(TEXT('.'), End)) Version.LeftInline(End);
+	const bool bMdf10 = Version == TEXT("10"), bMdf51 = Version == TEXT("51");
+	if (!bMdf10 && !bMdf51 && Version != TEXT("32") && Version != TEXT("40") && Version != TEXT("45"))
+	{
+		return R.Fail(TEXT("MDF version"), 0, TEXT("expected .mdf2.10, .32, .40, .45 or .51"));
+	}
 	const uint32 TextureStride = bMdf10 ? 24 : 32;
-	const bool bMdf51 = FPaths::GetExtension(Source) == TEXT("51");
 	const uint16 Count = R.Read<uint16>(6, TEXT("material count"));
 	uint32 RecordSize = bMdf10 ? 64 : 100, PointerShift = 0, CountShift = 0;
+	// The first texture table identifies which of the two observed MDF51 record sizes is present.
 	if (bMdf51 && Count)
 	{
 		if (!R.Range(16, 108, 1, TEXT("MDF51 layout"))) return false;

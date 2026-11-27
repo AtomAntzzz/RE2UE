@@ -96,6 +96,28 @@ bool FREMotionMetadataSurveyTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREJmap26SectionsTest, "RE2UE.MotionMetadata.Jmap26Sections", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREJmap26SectionsTest::RunTest(const FString&)
+{
+	TArray<uint8> Bytes;
+	Bytes.SetNumZeroed(148);
+	Bytes[0] = 26;
+	FMemory::Memcpy(Bytes.GetData() + 4, "jmap", 4);
+	Bytes[24] = 112; // Empty 32-byte expression table.
+	Bytes[40] = 144; // Extension occupies the last four bytes.
+	Bytes[72] = 146; // Reserved header data happens to point into the extension.
+	FMemory::Memcpy(Bytes.GetData() + 144, "\x10\x20\x30\x40", 4);
+	TSharedPtr<FJsonObject> Out;
+	FString Error;
+	if (!TestTrue(TEXT("Read JMAP26 extension"), RE2UE::ReadMotionJointMap(Bytes, TEXT("fixture.jmap.26"), Out, Error))) return false;
+	const auto& Sections = Out->GetArrayField(TEXT("uninterpreted_sections"));
+	if (!TestEqual(TEXT("One extension"), Sections.Num(), 1)) return false;
+	TestEqual(TEXT("Reserved data does not truncate the section"), Sections[0]->AsObject()->GetStringField(TEXT("data")), FString(TEXT("10203040")));
+	TestFalse(TEXT("Reject truncated fixed header"), RE2UE::ReadMotionJointMap(MakeArrayView(Bytes).Left(111), TEXT("fixture.jmap.26"), Out, Error));
+	TestTrue(TEXT("Report the header boundary"), Error.Contains(TEXT("JMAP header")));
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREMotionMetadataBoundaryTest, "RE2UE.MotionMetadata.Boundaries", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREMotionMetadataBoundaryTest::RunTest(const FString&)
 {

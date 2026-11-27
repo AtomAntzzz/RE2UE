@@ -277,6 +277,10 @@ bool RE2UE::ReadChainOwner(TConstArrayView<uint8> Bytes, const FString& Source, 
 	{
 		return false;
 	}
+	if (!D.bPfb)
+	{
+		return D.R.Fail(TEXT("owner"), 0, TEXT("expected PFB18 game objects"));
+	}
 	if (D.Instances.IsEmpty())
 	{
 		// This mesh is in the candidate's resource table, but it declares no chain component.
@@ -285,9 +289,9 @@ bool RE2UE::ReadChainOwner(TConstArrayView<uint8> Bytes, const FString& Source, 
 		return true;
 	}
 	const uint32 Count = D.R.Read<uint32>(4, TEXT("game-object count"));
-	if (!D.bPfb || !D.R.Range(56, Count, 12, TEXT("game-object table")))
+	if (!D.R.Range(56, Count, 12, TEXT("game-object table")))
 	{
-		return D.R.Fail(TEXT("owner"), 0, TEXT("expected PFB18 game objects"));
+		return false;
 	}
 	for (uint32 G = 0; G < Count; ++G)
 	{
@@ -338,13 +342,13 @@ bool RE2UE::ReadModelPartsOwner(TConstArrayView<uint8> Bytes, const FString& Sou
 	{
 		return false;
 	}
-	if (D.Instances.IsEmpty())
-	{
-		return true;
-	}
 	if (!D.bPfb)
 	{
 		return D.R.Fail(TEXT("owner"), 0, TEXT("only PFB18 model-parts owners supported"));
+	}
+	if (D.Instances.IsEmpty())
+	{
+		return true;
 	}
 	const uint32 N = D.R.Read<uint32>(4, TEXT("game-object count"));
 	if (!D.R.Range(56, N, 12, TEXT("game-object table")))
