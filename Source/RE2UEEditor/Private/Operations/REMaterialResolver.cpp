@@ -71,7 +71,7 @@ void FREMaterialResolver::BuildIndex()
 	// DD2 sample profiles: PFB18 and SCN21 share resource count at +8 and
 	// resource table at +32. Their RSZ offsets are +48 and +56 respectively.
 	TArray<FString> Files;
-	IFileManager::Get().FindFilesRecursive(Files, *Root, TEXT("*.pfb.18"), true, false);
+	IFileManager::Get().FindFilesRecursive(Files, *Root, Library.Game == TEXT("DMC5") ? TEXT("*.pfb.16") : TEXT("*.pfb.18"), true, false);
 	IFileManager::Get().FindFilesRecursive(Files, *Root, TEXT("*.scn.21"), true, false, false);
 	Files.Sort();
 	for (const FString& Path : Files)
@@ -83,7 +83,8 @@ void FREMaterialResolver::BuildIndex()
 void FREMaterialResolver::IndexResources(const FString& Path, bool bScene)
 {
 	TUniquePtr<FArchive> File(IFileManager::Get().CreateFileReader(*Path));
-	const int32 HeaderSize = bScene ? 64 : 56;
+	const bool bPfb16 = Path.EndsWith(TEXT(".pfb.16"));
+	const int32 HeaderSize = bScene ? 64 : (bPfb16 ? 40 : 56);
 	if (!File || File->TotalSize() < HeaderSize)
 	{
 		Diagnostics.Add(Path + TEXT(": cannot read resource header"));
@@ -95,7 +96,7 @@ void FREMaterialResolver::IndexResources(const FString& Path, bool bScene)
 	FString Error;
 	FREBinaryReader Header(Bytes, Path, Error);
 	const uint32 Magic = Header.Read<uint32>(0, TEXT("magic"));
-	const uint64 MetadataEnd = Header.Read<uint64>(bScene ? 56 : 48, TEXT("RSZ offset"));
+	const uint64 MetadataEnd = Header.Read<uint64>(HeaderSize - 8, TEXT("RSZ offset"));
 	if (File->IsError() || Magic != (bScene ? 0x004e4353u : 0x00424650u) || MetadataEnd < uint64(HeaderSize) || MetadataEnd > uint64(File->TotalSize()) || MetadataEnd > MAX_int32)
 	{
 		Diagnostics.Add(Path + TEXT(": invalid resource header or metadata extent"));
@@ -120,6 +121,12 @@ void FREMaterialResolver::IndexResources(const FString& Path, bool bScene)
 	{
 		if ((Resource.EndsWith(TEXT(".mesh")) || Resource.EndsWith(TEXT(".stmesh"))) && RelativeResource(Resource))
 			Owners.FindOrAdd(Resource).AddUnique(Path);
+	}
+
+	if (bPfb16)
+	{
+		// DMC5 material selection is handled separately. Here the prefab indexes chain owners.
+		return;
 	}
 
 	TArray<FString> Meshes, Materials;

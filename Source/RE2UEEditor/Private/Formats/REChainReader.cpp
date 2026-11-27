@@ -7,7 +7,7 @@
 
 namespace
 {
-// CHAIN55 and CHAIN2 13/15/17 layouts checked against real source files and
+// CHAIN21 is documented by NSACloud/RE-Chain-Editor (54ed5d4). CHAIN55 and CHAIN2 13/15/17 layouts checked against real source files and
 // REE-Lib Chain2File.cs (9fe1901). Version 17 removes two header pointers and adds chain2lod.
 bool Table(FREBinaryReader& R, uint64 Offset, uint64 Count, uint64 Stride, const TCHAR* Name)
 {
@@ -32,9 +32,10 @@ FQuat4f Quaternion(FREBinaryReader& R, uint64 At, const TCHAR* Name)
 	return FQuat4f(Number(R, At, Name), Number(R, At + 4, Name), Number(R, At + 8, Name), Number(R, At + 12, Name));
 }
 
-bool Nodes(FREBinaryReader& R, uint64 At, int32 Count, bool bChain2, TArray<FREChainNode>& Out)
+bool Nodes(FREBinaryReader& R, uint64 At, int32 Count, const FREChainFile& File, TArray<FREChainNode>& Out)
 {
-	const uint64 Stride = bChain2 ? 96 : 80;
+	const bool bChain21 = File.Version == 21;
+	const uint64 Stride = File.bChain2 ? 96 : (bChain21 ? 64 : 80);
 	if (!Table(R, At, Count, Stride, TEXT("nodes"))) return false;
 	for (int32 I = 0; I < Count; ++I)
 	{
@@ -53,11 +54,11 @@ bool Nodes(FREBinaryReader& R, uint64 At, int32 Count, bool bChain2, TArray<FREC
 		N.CollisionShape = R.Read<uint8>(P + 61, TEXT("node shape"));
 		N.AttachType = R.Read<uint8>(P + 62, TEXT("attach type"));
 		N.RotationType = R.Read<uint8>(P + 63, TEXT("rotation type"));
-		const uint64 Jiggle = R.Read<uint64>(P + 64, TEXT("jiggle offset"));
+		const uint64 Jiggle = bChain21 ? 0 : R.Read<uint64>(P + 64, TEXT("jiggle offset"));
 		N.bHasJiggle = Jiggle != 0;
 		if (Jiggle) R.Range(Jiggle, 1, 72, TEXT("jiggle data"));
-		N.GravityCoefficient = Number(R, P + 72, TEXT("gravity coefficient"));
-		if (bChain2)
+		N.GravityCoefficient = bChain21 ? 1.f : Number(R, P + 72, TEXT("gravity coefficient"));
+		if (File.bChain2)
 		{
 			N.JointHash = R.Read<uint32>(P + 76, TEXT("joint hash"));
 			N.BasePosition = Vector(R, P + 80, TEXT("node base position"));
@@ -80,31 +81,34 @@ bool RE2UE::ReadChain(TConstArrayView<uint8> Bytes, const FString& Source, FRECh
 {
 	Out = FREChainFile();
 	FREBinaryReader R(Bytes, Source, Error);
-	if (!R.Range(0, 1, 112, TEXT("chain header"))) return false;
+	if (!R.Range(0, 1, 8, TEXT("chain signature"))) return false;
 	FREChainFile File;
 	File.Version = R.Read<uint32>(0, TEXT("version"));
 	const uint32 Magic = R.Read<uint32>(4, TEXT("magic"));
 	File.bChain2 = Magic == 0x326e6863;
 	if (Magic != 0x6e616863 && !File.bChain2) return R.Fail(TEXT("magic"), 4, TEXT("not a chain or chain2 file"));
-	if (File.bChain2 ? (File.Version != 13 && File.Version != 15 && File.Version != 17) : File.Version != 55)
-		return R.Fail(TEXT("version"), 0, TEXT("supported layouts: chain.55 and chain2.13/15/17"));
+	if (File.bChain2 ? (File.Version != 13 && File.Version != 15 && File.Version != 17) : (File.Version != 21 && File.Version != 55))
+		return R.Fail(TEXT("version"), 0, TEXT("supported layouts: chain.21/55 and chain2.13/15/17"));
+	const bool bChain21 = File.Version == 21;
+	if (!R.Range(0, 1, bChain21 ? 104 : 112, TEXT("chain header"))) return false;
 	const bool bCompactHeader = File.bChain2 && File.Version == 17;
-	const uint64 SettingsAt = R.Read<uint64>(bCompactHeader ? 48 : 64, TEXT("settings offset"));
+	const uint64 SettingsAt = R.Read<uint64>(bCompactHeader ? 48 : (bChain21 ? 56 : 64), TEXT("settings offset"));
 	const uint64 CollisionsAt = R.Read<uint64>(bCompactHeader ? 16 : 24, TEXT("collisions offset"));
 	const uint64 GroupsAt = R.Read<uint64>(bCompactHeader ? 24 : 40, TEXT("groups offset"));
 	const uint64 LinksAt = R.Read<uint64>(bCompactHeader ? 32 : 48, TEXT("links offset"));
-	const uint64 WindAt = R.Read<uint64>(bCompactHeader ? 56 : 72, TEXT("wind offset"));
-	const uint64 Counts = bCompactHeader ? 72 : 80;
+	const uint64 WindAt = R.Read<uint64>(bCompactHeader ? 56 : (bChain21 ? 64 : 72), TEXT("wind offset"));
+	const uint64 Counts = (bCompactHeader || bChain21) ? 72 : 80;
 	File.GroupCount = R.Read<uint8>(Counts, TEXT("group count"));
 	const int32 SettingCount = R.Read<uint8>(Counts + 1, TEXT("settings count"));
 	const int32 CollisionCount = R.Read<uint8>(Counts + 2, TEXT("collision count"));
 	const int32 WindCount = R.Read<uint8>(Counts + 3, TEXT("wind count"));
 	const int32 LinkCount = R.Read<uint8>(Counts + 4, TEXT("link count"));
-	const int32 SettingsStride = File.bChain2 ? 184 : 176;
-	const int32 GroupStride = File.bChain2 ? 104 : 120;
+	const int32 SettingsStride = File.bChain2 ? 184 : (bChain21 ? 128 : 176);
+	const int32 GroupStride = File.bChain2 ? 104 : (bChain21 ? 48 : 120);
+	const int32 CollisionStride = bChain21 ? 56 : 80;
 	const int32 LinkStride = File.bChain2 ? 40 : 32;
 	if (!Table(R, SettingsAt, SettingCount, SettingsStride, TEXT("settings")) || !Table(R, GroupsAt, File.GroupCount, GroupStride, TEXT("groups")) ||
-	    !Table(R, CollisionsAt, CollisionCount, 80, TEXT("collisions")) || !Table(R, LinksAt, LinkCount, LinkStride, TEXT("links")) ||
+	    !Table(R, CollisionsAt, CollisionCount, CollisionStride, TEXT("collisions")) || !Table(R, LinksAt, LinkCount, LinkStride, TEXT("links")) ||
 	    !Table(R, WindAt, WindCount, 184, TEXT("wind settings"))) return false;
 	auto Diagnostic = [&](int32 GroupIndex, FString Message) { File.Diagnostics.Add({GroupIndex, MoveTemp(Message)}); };
 	if (WindCount) Diagnostic(INDEX_NONE, TEXT("Wind settings retained in source metadata; native wind solver equivalence is unsupported."));
@@ -124,10 +128,10 @@ bool RE2UE::ReadChain(TConstArrayView<uint8> Bytes, const FString& Source, FRECh
 		Setting.Id = S.Read<uint32>(P + (File.bChain2 ? 8 : 24), TEXT("setting id"));
 		Setting.Gravity = Vector(S, P + (File.bChain2 ? 16 : 32), TEXT("gravity"));
 		Setting.Damping = Number(S, P + (File.bChain2 ? 32 : 56), TEXT("damping"));
-		Setting.SpringForce = Number(S, P + (File.bChain2 ? 64 : 88), TEXT("spring force"));
-		Setting.Friction = Number(S, P + (File.bChain2 ? 84 : 124), TEXT("friction"));
+		Setting.SpringForce = Number(S, P + (File.bChain2 ? 64 : (bChain21 ? 68 : 88)), TEXT("spring force"));
+		Setting.Friction = Number(S, P + (File.bChain2 ? 84 : (bChain21 ? 84 : 124)), TEXT("friction"));
 		Setting.ChainType = File.bChain2 ? 0 : S.Read<uint8>(P + 28, TEXT("chain type"));
-		Setting.SpringCalcType = S.Read<uint8>(P + (File.bChain2 ? 13 : 100), TEXT("spring mode"));
+		if (!bChain21) Setting.SpringCalcType = S.Read<uint8>(P + (File.bChain2 ? 13 : 100), TEXT("spring mode"));
 		const uint64 Filter = S.Read<uint64>(P, TEXT("filter path offset"));
 		if (Filter) S.String(Filter, true, TEXT("filter path"));
 		if (File.bChain2) Table(S, S.Read<uint64>(P + 168, TEXT("settings subdata offset")), S.Read<uint32>(P + 136, TEXT("settings subdata count")), 16, TEXT("settings subdata"));
@@ -148,8 +152,11 @@ bool RE2UE::ReadChain(TConstArrayView<uint8> Bytes, const FString& Source, FRECh
 		Group.WindId = G.Read<int8>(P + (File.bChain2 ? 15 : 23), TEXT("wind id"));
 		Group.TerminateBoneHash = G.Read<uint32>(P + (File.bChain2 ? 88 : 24), TEXT("terminal hash"));
 		Group.AttrFlags = G.Read<uint32>(P + (File.bChain2 ? 68 : 28), TEXT("group flags"));
-		Group.AngleLimitDirectionMode = G.Read<uint8>(P + (File.bChain2 ? 61 : 93), TEXT("angle direction mode"));
-		Group.SubGroupCount = G.Read<uint16>(P + (File.bChain2 ? 62 : 94), TEXT("subgroup count"));
+		if (!bChain21)
+		{
+			Group.AngleLimitDirectionMode = G.Read<uint8>(P + (File.bChain2 ? 61 : 93), TEXT("angle direction mode"));
+			Group.SubGroupCount = G.Read<uint16>(P + (File.bChain2 ? 62 : 94), TEXT("subgroup count"));
+		}
 		if (!File.bChain2)
 		{
 			const uint64 NameAt = G.Read<uint64>(P, TEXT("terminal name offset"));
@@ -159,14 +166,14 @@ bool RE2UE::ReadChain(TConstArrayView<uint8> Bytes, const FString& Source, FRECh
 		}
 		if (!Count) G.Fail(TEXT("group"), P, TEXT("empty node chain"));
 		if (!File.Settings.ContainsByPredicate([&](const FREChainSettings& Setting) { return int64(Setting.Id) == Group.SettingId; })) G.Fail(TEXT("setting id"), P, TEXT("missing or invalid setting"));
-		Nodes(G, G.Read<uint64>(P + (File.bChain2 ? 0 : 8), TEXT("node offset")), Count, File.bChain2, Group.Nodes);
-		const uint64 SubAt = G.Read<uint64>(P + (File.bChain2 ? 80 : 112), TEXT("subgroup offset"));
+		Nodes(G, G.Read<uint64>(P + (File.bChain2 ? 0 : 8), TEXT("node offset")), Count, File, Group.Nodes);
+		const uint64 SubAt = bChain21 ? 0 : G.Read<uint64>(P + (File.bChain2 ? 80 : 112), TEXT("subgroup offset"));
 		if (Table(G, SubAt, Group.SubGroupCount, 16, TEXT("subgroups")))
 		{
 			for (int32 J = 0; J < Group.SubGroupCount && G.Ok(); ++J)
 			{
 				TArray<FREChainNode> SubNodes;
-				Nodes(G, G.Read<uint64>(SubAt + J * 16, TEXT("subgroup node offset")), Count, File.bChain2, SubNodes);
+				Nodes(G, G.Read<uint64>(SubAt + J * 16, TEXT("subgroup node offset")), Count, File, SubNodes);
 			}
 		}
 		if (!G.Ok()) { Diagnostic(I, MoveTemp(RecordError)); continue; }
@@ -179,19 +186,19 @@ bool RE2UE::ReadChain(TConstArrayView<uint8> Bytes, const FString& Source, FRECh
 	{
 		FString RecordError;
 		FREBinaryReader C(Bytes, Source, RecordError);
-		const uint64 P = CollisionsAt + I * 80;
+		const uint64 P = CollisionsAt + I * CollisionStride;
 		FREChainCollision Collision;
 		Collision.Index = I;
 		Collision.Position = Vector(C, P + 8, TEXT("collision position"));
 		Collision.PairPosition = Vector(C, P + 20, TEXT("collision pair position"));
-		Collision.Rotation = Quaternion(C, P + 32, TEXT("collision rotation"));
-		Collision.JointHash = C.Read<uint32>(P + 52, TEXT("collision joint"));
-		Collision.PairJointHash = C.Read<uint32>(P + 56, TEXT("collision pair joint"));
-		Collision.Radius = Number(C, P + 60, TEXT("collision radius"));
-		Collision.EndRadius = Number(C, P + 64, TEXT("collision end radius"));
-		Collision.Shape = C.Read<uint8>(P + 72, TEXT("collision shape"));
-		Collision.SubDataCount = C.Read<uint16>(P + 74, TEXT("collision subdata count"));
-		Collision.CollisionFilterFlags = C.Read<int32>(P + 76, TEXT("collision filter"));
+		if (!bChain21) Collision.Rotation = Quaternion(C, P + 32, TEXT("collision rotation"));
+		Collision.JointHash = C.Read<uint32>(P + (bChain21 ? 32 : 52), TEXT("collision joint"));
+		Collision.PairJointHash = C.Read<uint32>(P + (bChain21 ? 36 : 56), TEXT("collision pair joint"));
+		Collision.Radius = Number(C, P + (bChain21 ? 40 : 60), TEXT("collision radius"));
+		Collision.EndRadius = bChain21 ? Collision.Radius : Number(C, P + 64, TEXT("collision end radius"));
+		Collision.Shape = C.Read<uint8>(P + (bChain21 ? 48 : 72), TEXT("collision shape"));
+		Collision.SubDataCount = C.Read<uint16>(P + (bChain21 ? 50 : 74), TEXT("collision subdata count"));
+		Collision.CollisionFilterFlags = C.Read<int32>(P + (bChain21 ? 52 : 76), TEXT("collision filter"));
 		if (Collision.SubDataCount) Table(C, C.Read<uint64>(P, TEXT("collision subdata offset")), Collision.SubDataCount, 64, TEXT("collision subdata"));
 		if (Collision.Radius < 0 || Collision.EndRadius < 0) C.Fail(TEXT("collision"), P, TEXT("negative radius"));
 		if (!C.Ok()) { Diagnostic(INDEX_NONE, FString::Printf(TEXT("Collision %d: %s"), I, *RecordError)); continue; }

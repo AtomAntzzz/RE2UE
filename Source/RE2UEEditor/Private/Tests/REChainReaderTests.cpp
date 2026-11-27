@@ -126,6 +126,43 @@ bool FREChainBoundaryTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREChain21BoundaryTest, "RE2UE.Formats.Chain21Boundaries", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREChain21BoundaryTest::RunTest(const FString&)
+{
+	using namespace ChainReaderTest;
+	TArray<uint8> Bytes;
+	Bytes.SetNumZeroed(104);
+	Put<uint32>(Bytes, 0, 21);
+	Put<uint32>(Bytes, 4, 0x6e616863);
+	FREChainFile File;
+	FString Error;
+	TestTrue(TEXT("CHAIN21 metadata-only header is 104 bytes"), RE2UE::ReadChain(Bytes, TEXT("header"), File, Error));
+	Bytes.SetNum(103);
+	TestFalse(TEXT("Truncated CHAIN21 header"), RE2UE::ReadChain(Bytes, TEXT("header"), File, Error));
+
+	constexpr int32 Settings = 104, Groups = Settings + 128, Nodes = Groups + 48;
+	Bytes.SetNumZeroed(Nodes + 2 * 64);
+	Put<uint64>(Bytes, 56, Settings);
+	Put<uint64>(Bytes, 40, Groups);
+	Put<uint8>(Bytes, 72, 1);
+	Put<uint8>(Bytes, 73, 1);
+	Put<uint64>(Bytes, Groups + 8, Nodes);
+	Put<uint8>(Bytes, Groups + 20, 2);
+	Put<float>(Bytes, Nodes + 64 + 32, .125f);
+	if (!TestTrue(TEXT("Last CHAIN21 node ends at EOF"), RE2UE::ReadChain(Bytes, TEXT("nodes"), File, Error)) ||
+	    !TestEqual(TEXT("Valid source group"), File.Groups.Num(), 1) ||
+	    !TestEqual(TEXT("Two 64-byte nodes"), File.Groups[0].Nodes.Num(), 2))
+	{
+		return false;
+	}
+	TestEqual(TEXT("Second node radius"), File.Groups[0].Nodes[1].CollisionRadius, .125f);
+	TestEqual(TEXT("Settings gravity applies without a per-node multiplier field"), File.Groups[0].Nodes[1].GravityCoefficient, 1.f);
+	Bytes.Pop();
+	TestTrue(TEXT("Truncated group is isolated"), RE2UE::ReadChain(Bytes, TEXT("short nodes"), File, Error));
+	TestEqual(TEXT("Incomplete node table rejected"), File.Groups.Num(), 0);
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREChainOracleTest, "RE2UE.Formats.ChainSourceOracle", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREChainOracleTest::RunTest(const FString&)
 {
@@ -137,6 +174,8 @@ bool FREChainOracleTest::RunTest(const FString&)
 	if (!TestTrue(TEXT("Read source oracle"), FFileHelper::LoadFileToString(Json, *OraclePath))) return false;
 	TSharedPtr<FJsonObject> Root;
 	if (!TestTrue(TEXT("Decode source oracle"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Root))) return false;
+	const bool bDMC5 = Root->HasField(TEXT("game")) && Root->GetStringField(TEXT("game")) == TEXT("DMC5");
+	int32 MissingSettings = 0;
 	int32 FileCount = 0, GroupCount = 0, NodeCount = 0, SettingCount = 0, CollisionCount = 0, LinkCount = 0;
 	for (const TSharedPtr<FJsonValue>& Value : Root->GetArrayField(TEXT("files")))
 	{
@@ -151,7 +190,7 @@ bool FREChainOracleTest::RunTest(const FString&)
 		const auto& Groups = Expected->GetArrayField(TEXT("groups"));
 		const auto& Collisions = Expected->GetArrayField(TEXT("collisions"));
 		const auto& Links = Expected->GetArrayField(TEXT("links"));
-		if (!TestEqual(*Path, File.Settings.Num(), Settings.Num()) || !TestEqual(*Path, File.Groups.Num(), Groups.Num()) ||
+		if (!TestEqual(*Path, File.Settings.Num(), Settings.Num()) || !TestEqual(*Path, File.GroupCount, Groups.Num()) ||
 		    !TestEqual(*Path, File.Collisions.Num(), Collisions.Num()) || !TestEqual(*Path, File.Links.Num(), Links.Num())) return false;
 		auto EqualNumber = [&](double Actual, const TSharedPtr<FJsonObject>& E, const TCHAR* Field)
 		{
@@ -164,10 +203,23 @@ bool FREChainOracleTest::RunTest(const FString&)
 			EqualNumber(S.Id, E, TEXT("id")); EqualNumber(S.Gravity.X, E, TEXT("gravityX")); EqualNumber(S.Gravity.Y, E, TEXT("gravityY")); EqualNumber(S.Gravity.Z, E, TEXT("gravityZ"));
 			EqualNumber(S.Damping, E, TEXT("damping")); EqualNumber(S.SpringForce, E, TEXT("springForce")); EqualNumber(S.Friction, E, TEXT("friction"));
 		}
+		int32 ValidGroups = 0;
 		for (int32 I = 0; I < Groups.Num(); ++I)
 		{
 			const auto E = Groups[I]->AsObject();
-			const FREChainGroup& G = File.Groups[I];
+			const int32 SettingId = int32(E->GetNumberField(TEXT("settingID")));
+			if (!File.Settings.ContainsByPredicate([&](const FREChainSettings& S) { return SettingId == int64(S.Id); }))
+			{
+				TestTrue(*Path, File.Diagnostics.ContainsByPredicate([&](const FREChainDiagnostic& D) {
+					return D.GroupIndex == I && D.Message.Contains(TEXT("missing or invalid setting"));
+				}));
+				++MissingSettings;
+				continue;
+			}
+			const auto* Decoded = File.Groups.FindByPredicate([&](const FREChainGroup& G) { return G.Index == I; });
+			if (!TestNotNull(*Path, Decoded)) return false;
+			++ValidGroups;
+			const FREChainGroup& G = *Decoded;
 			EqualNumber(G.SettingId, E, TEXT("settingID")); EqualNumber(G.TerminateBoneHash, E, TEXT("terminateNodeNameHash"));
 			if (!File.bChain2) TestEqual(*Path, G.TerminateBoneName, E->GetStringField(TEXT("terminateNodeName")));
 			const auto& Nodes = E->GetArrayField(TEXT("nodeList"));
@@ -185,13 +237,14 @@ bool FREChainOracleTest::RunTest(const FString&)
 			}
 			NodeCount += G.Nodes.Num();
 		}
+		TestEqual(*Path, File.Groups.Num(), ValidGroups);
 		for (int32 I = 0; I < Collisions.Num(); ++I)
 		{
 			const auto E = Collisions[I]->AsObject(); const FREChainCollision& C = File.Collisions[I];
 			EqualNumber(C.JointHash, E, TEXT("jointNameHash")); EqualNumber(C.PairJointHash, E, TEXT("pairJointNameHash")); EqualNumber(C.Shape, E, TEXT("chainCollisionShape"));
 			EqualNumber(C.Position.X, E, TEXT("posX")); EqualNumber(C.Position.Y, E, TEXT("posY")); EqualNumber(C.Position.Z, E, TEXT("posZ"));
 			EqualNumber(C.PairPosition.X, E, TEXT("pairPosX")); EqualNumber(C.PairPosition.Y, E, TEXT("pairPosY")); EqualNumber(C.PairPosition.Z, E, TEXT("pairPosZ"));
-			EqualNumber(C.Radius, E, TEXT("radius")); EqualNumber(C.EndRadius, E, TEXT("endRadius"));
+			EqualNumber(C.Radius, E, TEXT("radius")); EqualNumber(C.EndRadius, E, File.Version == 21 ? TEXT("radius") : TEXT("endRadius"));
 		}
 		for (int32 I = 0; I < Links.Num(); ++I)
 		{
@@ -202,12 +255,13 @@ bool FREChainOracleTest::RunTest(const FString&)
 		++FileCount; GroupCount += Groups.Num(); SettingCount += Settings.Num(); CollisionCount += Collisions.Num(); LinkCount += Links.Num();
 	}
 	TestEqual(TEXT("No independent oracle failures"), Root->GetArrayField(TEXT("failures")).Num(), 0);
-	TestEqual(TEXT("Whole DD2 source corpus"), FileCount, 368);
-	TestEqual(TEXT("Source settings"), SettingCount, 455);
-	TestEqual(TEXT("Source groups"), GroupCount, 1137);
-	TestEqual(TEXT("Source nodes"), NodeCount, 3689);
-	TestEqual(TEXT("Source collisions"), CollisionCount, 54);
-	TestEqual(TEXT("Source links"), LinkCount, 119);
+	TestEqual(TEXT("Groups excluded with source setting IDs absent from the settings table"), MissingSettings, bDMC5 ? 25 : 0);
+	TestEqual(TEXT("Whole source corpus"), FileCount, bDMC5 ? 199 : 368);
+	TestEqual(TEXT("Source settings"), SettingCount, bDMC5 ? 515 : 455);
+	TestEqual(TEXT("Source groups"), GroupCount, bDMC5 ? 1664 : 1137);
+	TestEqual(TEXT("Source nodes"), NodeCount, bDMC5 ? 6346 : 3689);
+	TestEqual(TEXT("Source collisions"), CollisionCount, bDMC5 ? 457 : 54);
+	TestEqual(TEXT("Source links"), LinkCount, bDMC5 ? 360 : 119);
 	AddInfo(FString::Printf(TEXT("Compared %d files, %d settings, %d groups, %d nodes, %d collisions, %d links against independent source decoding."), FileCount, SettingCount, GroupCount, NodeCount, CollisionCount, LinkCount));
 	return true;
 }

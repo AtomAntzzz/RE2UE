@@ -227,6 +227,16 @@ bool FREChainCaptureFixtureTest::RunTest(const FString&)
         if (!CheckNativeChain(*this, Mesh, Physics, Blueprint)) return false;
         // These native arrays are not Python-reflected in UE 5.8. Capture the
         // successfully imported state here, then compare it after a fresh reload.
+        TArray<TSharedPtr<FJsonValue>> Shapes;
+        for (const USkeletalBodySetup* Body : Physics->SkeletalBodySetups)
+        {
+            auto Geometry = MakeShared<FJsonObject>();
+            Geometry->SetStringField(TEXT("bone"), Body->BoneName.ToString());
+            Geometry->SetNumberField(TEXT("spheres"), Body->AggGeom.SphereElems.Num());
+            Geometry->SetNumberField(TEXT("capsules"), Body->AggGeom.SphylElems.Num());
+            Shapes.Add(MakeShared<FJsonValueObject>(Geometry));
+        }
+        Fixture->SetArrayField(TEXT("body_shapes"), Shapes);
         Fixture->SetNumberField(TEXT("bodies"), Physics->SkeletalBodySetups.Num());
         Fixture->SetNumberField(TEXT("constraints"), Physics->ConstraintSetup.Num());
         AddInfo(FString::Printf(TEXT("Captured native chain: %s, %d bodies, %d constraints"), *Physics->GetPathName(), Physics->SkeletalBodySetups.Num(), Physics->ConstraintSetup.Num()));

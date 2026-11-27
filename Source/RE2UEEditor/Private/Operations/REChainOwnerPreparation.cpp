@@ -1,6 +1,8 @@
 #include "REChainOwnerPreparation.h"
+#include "Algo/Count.h"
 #include "REMaterialResolver.h"
 #include "Formats/REModelPartsReader.h"
+#include "Formats/RESceneReader.h"
 #include "Misc/FileHelper.h"
 
 void RE2UE::PrepareOwnedChain(FREPreparedAsset& Out, const FREAssetLibrary& Library, const FRESourceBinding& Binding, FREMaterialResolver* Resolver)
@@ -16,7 +18,8 @@ void RE2UE::PrepareOwnedChain(FREPreparedAsset& Out, const FREAssetLibrary& Libr
 	};
 	for (const FString& Path : Owners)
 	{
-		if (!Path.EndsWith(TEXT(".pfb.18")))
+		const bool bDmc5 = Library.Game == TEXT("DMC5");
+		if (!Path.EndsWith(bDmc5 ? TEXT(".pfb.16") : TEXT(".pfb.18")))
 		{
 			continue;
 		}
@@ -27,7 +30,29 @@ void RE2UE::PrepareOwnedChain(FREPreparedAsset& Out, const FREAssetLibrary& Libr
 			return;
 		}
 		Out.Files.Add({Path, Bytes.Num(), IFileManager::Get().GetTimeStamp(*Path)});
-		if (!ReadChainOwner(Bytes, Path, Out.LogicalPath, References, Error, Library.Game == TEXT("ONIMUSHA")))
+		if (bDmc5)
+		{
+			FREScene Prefab;
+			if (!ReadScene(Bytes, Path, Prefab, Error))
+			{
+				Report(Path, Error);
+				return;
+			}
+			for (const FRESceneNode& Node : Prefab.Nodes)
+			{
+				if (!Node.Meshes.ContainsByPredicate([&](const FRESceneMesh& Mesh) { return Mesh.bVisible && Mesh.Mesh.Equals(Out.LogicalPath, ESearchCase::IgnoreCase); }))
+				{
+					continue;
+				}
+				if (Algo::CountIf(Node.Meshes, [](const FRESceneMesh& Mesh) { return Mesh.bVisible; }) > 1 || Node.EnabledChains.Num() > 1)
+				{
+					Report(Path, TEXT("Multiple enabled mesh or chain components on the mesh owner."));
+					return;
+				}
+				References.AddUnique(Node.EnabledChains.IsEmpty() ? FString() : Node.EnabledChains[0]);
+			}
+		}
+		else if (!ReadChainOwner(Bytes, Path, Out.LogicalPath, References, Error, Library.Game == TEXT("ONIMUSHA")))
 		{
 			Report(Path, Error);
 			return;

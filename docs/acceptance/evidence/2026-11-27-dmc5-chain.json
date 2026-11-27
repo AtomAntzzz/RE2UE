@@ -1,0 +1,3696 @@
+{
+ "game": "DMC5",
+ "build": 24901913,
+ "oracle_commit": "54ed5d41a6360511b4b314c80e9b459032b32688",
+ "totals": {
+  "files": 199,
+  "empty": 0,
+  "groups": 1664,
+  "nodes": 6400,
+  "collisions": 457,
+  "settings": 515,
+  "links": 360,
+  "wind": 486
+ },
+ "per_file": [
+  {
+   "path": "character/enemy/em0000/em0000_preset0.chain",
+   "sha256": "e08ca63bdcfcfdfb63ebd743682c84bd7ece2448fe412251e51cd7441444db0f",
+   "settings": 2,
+   "groups": 23,
+   "nodes": 119,
+   "invalid_setting_groups": [],
+   "colliders": 4,
+   "links": 13,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 25,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0000/em0000_preset1.chain",
+   "sha256": "57a9cd2f9d12223eb617ad0286e0a7ad0a4d05010b4b8407691a3e9d7b16fed6",
+   "settings": 2,
+   "groups": 13,
+   "nodes": 68,
+   "invalid_setting_groups": [],
+   "colliders": 4,
+   "links": 13,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 22,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0000/em0000_preset2.chain",
+   "sha256": "2ccabd6867abb5f0f5a9e37ebee0ec3ad6ac48468f893146e351cdb4808a5183",
+   "settings": 2,
+   "groups": 12,
+   "nodes": 63,
+   "invalid_setting_groups": [],
+   "colliders": 4,
+   "links": 13,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 24,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0000/em0000_preset3.chain",
+   "sha256": "163d2675fd4922ec584300d7d03a7c8b19f374742977fde75652d1ffe6113e06",
+   "settings": 2,
+   "groups": 13,
+   "nodes": 70,
+   "invalid_setting_groups": [],
+   "colliders": 4,
+   "links": 13,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 23,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0000/em0000_preset4.chain",
+   "sha256": "5ce837605742861c2be32fc9158338894be77c8e69740140cfb8235f01c419dd",
+   "settings": 2,
+   "groups": 16,
+   "nodes": 84,
+   "invalid_setting_groups": [],
+   "colliders": 4,
+   "links": 13,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 24,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0001/em0001.chain",
+   "sha256": "651e72174ede541a48293843eab5d3717b5c27591e413621d385bb5467612bae",
+   "settings": 2,
+   "groups": 3,
+   "nodes": 12,
+   "invalid_setting_groups": [],
+   "colliders": 7,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0002/em0002.chain",
+   "sha256": "49548d579664095e62507a25b2007f82bca87bbccfef09de1de9dcd1191da2cd",
+   "settings": 2,
+   "groups": 12,
+   "nodes": 72,
+   "invalid_setting_groups": [],
+   "colliders": 7,
+   "links": 8,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 20,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0100/em0100.chain",
+   "sha256": "6636615cac79b5c5f97273d7c678671cdd1d90bc9576a41fb1a04eebb08d5a56",
+   "settings": 2,
+   "groups": 1,
+   "nodes": 2,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0101/em0101.chain",
+   "sha256": "8f73665894d5640132311a05117cc70920f7391593accb91c348c89c7a518327",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 2,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0200/em0200.chain",
+   "sha256": "e76e91f6f8a67109743052150f3b11f4d822f95b7a8a8d3771dd34d2313297c6",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 4,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0201/em0201.chain",
+   "sha256": "823959af8e673491d8cfd5ed6ab8ef6a50e1c2bba4e60a07edd5de6df67223bb",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 4,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0202/em0202.chain",
+   "sha256": "c28afa196c43413738a86e0f48ed3d0334c0ff16513b1d6fa9c0fad24688302c",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 4,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0300/em0300.chain",
+   "sha256": "97f5e85b12193f8791bc2b7b909d48bd966842e4bbc38efeda37d5403ff54df5",
+   "settings": 11,
+   "groups": 25,
+   "nodes": 61,
+   "invalid_setting_groups": [],
+   "colliders": 8,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 4,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0301/em0301_chian.chain",
+   "sha256": "eb6cbb65dfac5314e36b260b22116d17604748a4a05065087c6f6ce431f0126e",
+   "settings": 10,
+   "groups": 21,
+   "nodes": 57,
+   "invalid_setting_groups": [],
+   "colliders": 6,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 4,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0400/em0400.chain",
+   "sha256": "3fe78bf23490a82961955745831026022fc396379c8347712ae722b670947dad",
+   "settings": 4,
+   "groups": 5,
+   "nodes": 16,
+   "invalid_setting_groups": [],
+   "colliders": 4,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 4,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0400/em0400_00/em0400_00.chain",
+   "sha256": "68a78aafb9e9016fc46d9e09bde6ad673bb864ed094b64a6370e17578de8be9e",
+   "settings": 2,
+   "groups": 4,
+   "nodes": 28,
+   "invalid_setting_groups": [],
+   "colliders": 4,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 5,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0500/em0500.chain",
+   "sha256": "1099631a9c253e5a6bfc847c242bc0e6362e219759b6202940d0e54468427552",
+   "settings": 2,
+   "groups": 4,
+   "nodes": 10,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0500/em0500_00/em0500_00.chain",
+   "sha256": "a8fe1a0605d8277473a5bf22197b06243ef79176b7a12d6d155776656f99f9e1",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 3,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0500/em0500_03/em0500_03.chain",
+   "sha256": "d5704d0b0c9a122c41b472aab747de47e5bb9e0c0f2ec68a492682198cb0e41d",
+   "settings": 7,
+   "groups": 7,
+   "nodes": 21,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 8,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0600/em0600_proto.chain",
+   "sha256": "ae0a2186d5b3bf8bae522b5dc5f6dfb4f88388d773347a7f34b76e6f87dae84e",
+   "settings": 1,
+   "groups": 5,
+   "nodes": 35,
+   "invalid_setting_groups": [],
+   "colliders": 9,
+   "links": 4,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 5,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0600/em0600_scudo.chain",
+   "sha256": "ba87e4b230710ed84bca0965fbd919ea43ea632a23cc738e8683b72babf44dae",
+   "settings": 1,
+   "groups": 5,
+   "nodes": 25,
+   "invalid_setting_groups": [],
+   "colliders": 8,
+   "links": 4,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 10,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0601/em0601_proto.chain",
+   "sha256": "6cc8c399985077f15c7f0e073172465daf5fa04ab3c13294408ef5ceffaaa9cf",
+   "settings": 2,
+   "groups": 5,
+   "nodes": 35,
+   "invalid_setting_groups": [],
+   "colliders": 9,
+   "links": 4,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 10,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0700/em0700.chain",
+   "sha256": "6ba428eccfd22e51b2253840d30c040aa4d85a6ef93f1398d23fbb75893fbcf9",
+   "settings": 2,
+   "groups": 7,
+   "nodes": 39,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0800/em0800.chain",
+   "sha256": "3e16fd6f899ef2c02d4822844479eab29a5faf57e34256e910c8076e5a9c6681",
+   "settings": 2,
+   "groups": 9,
+   "nodes": 31,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 10,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em0801/em0801.chain",
+   "sha256": "0207d5119f02ca6b521fefbedf623461d644dc988153ca593796c0c2b5716884",
+   "settings": 2,
+   "groups": 9,
+   "nodes": 31,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 10,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em1000_01/em1000_01.chain",
+   "sha256": "f68e677f57a5ad1736fef19334d706c4e092056b1c27b0b6606543fd2f76ac63",
+   "settings": 5,
+   "groups": 18,
+   "nodes": 48,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 3,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5000/em5000.chain",
+   "sha256": "d5e86bee66255b6a7e625ea0662608d5492b3f57f9bbe5d6bd6eb8dc3753ba52",
+   "settings": 29,
+   "groups": 25,
+   "nodes": 59,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5100/em5100.chain",
+   "sha256": "fe13c4ce1bfad79d9bb4dd77379828a822da8ca8cd535cf7c4eec9fbe83d13c4",
+   "settings": 4,
+   "groups": 8,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 5,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5100/em5100_00.chain",
+   "sha256": "18a2a2158aff771202e5a62d0918076d63326443c5a6b8d8df2c4ec6a17b87e8",
+   "settings": 5,
+   "groups": 7,
+   "nodes": 16,
+   "invalid_setting_groups": [],
+   "colliders": 1,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 3,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5300/em5300.chain",
+   "sha256": "c71ec511f339e7aab0168e83bcd7748f4e1086283f5d800ac9dc6cc127f509b6",
+   "settings": 3,
+   "groups": 7,
+   "nodes": 18,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5300/em5300_01.chain",
+   "sha256": "36fa7f29abda7b14fd264def4e141257cf3ac5a86e662fe63c4a950be9cb6574",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 2,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5300/em5300_02.chain",
+   "sha256": "55ec0c64c83d59361e54316829ea4021c22d01818ea6706725c678462dfe3e2d",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 2,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5400/em5400.chain",
+   "sha256": "ab53dd9f1c0f2187a027b222f52e144fc340380b1a9794d6296ac3d8a48142f5",
+   "settings": 2,
+   "groups": 34,
+   "nodes": 68,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5400/em5400_04.chain",
+   "sha256": "2333d51bda0910ef66de78248a68c5dc1c86ce23e477bf43833a166ccd4a8940",
+   "settings": 3,
+   "groups": 6,
+   "nodes": 12,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 3,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5500/em5500.chain",
+   "sha256": "136cc93e45e82f4d72dc5068766511ea439e0ddafa2d3b9d7f602778e7a5d291",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 5,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5500/em5500_00.chain",
+   "sha256": "2683ac2e90f1cdc50812ff9d881c9ef0e2d57bcec17b85f64583bf3965daf187",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 16,
+   "invalid_setting_groups": [],
+   "colliders": 4,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5501/em5501_01.chain",
+   "sha256": "2db136bf3ac8d6c071d10c94e45a1a8997a54df14ecb77f8f602ab9c8d1033d6",
+   "settings": 1,
+   "groups": 5,
+   "nodes": 35,
+   "invalid_setting_groups": [],
+   "colliders": 7,
+   "links": 4,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 5,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5600/em5600_00.chain",
+   "sha256": "03b26e4225fac6d625c46506f9dad6f9a7a7a09d2f433a280f0963c23e62fa5c",
+   "settings": 5,
+   "groups": 17,
+   "nodes": 34,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 6,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5700/em5700.chain",
+   "sha256": "db2ceeb9ee2607f97b4d64360e93b6cfe0069564a2e968311ab23e5890b06832",
+   "settings": 4,
+   "groups": 18,
+   "nodes": 52,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5700/em5700_01.chain",
+   "sha256": "91e842379f16e5a5068b0b643dc083d519755edbf076b5a9c567df564d33b153",
+   "settings": 3,
+   "groups": 4,
+   "nodes": 32,
+   "invalid_setting_groups": [],
+   "colliders": 10,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 5,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5801/em5801.chain",
+   "sha256": "54d663d5c14300b8d81a838f6c2b6192bfee003e3a869d04dec7a5fab8ddef48",
+   "settings": 1,
+   "groups": 3,
+   "nodes": 6,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5802/em5802.chain",
+   "sha256": "2c5fb28ef0f4e156e318b120797f2a7507fc1dd07b94654fc756e2cb338c7df8",
+   "settings": 3,
+   "groups": 6,
+   "nodes": 18,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5901/em5901_00.chain",
+   "sha256": "13e4d4e35ee3f165ac744c322842045c31ffe51b0cad8f5c351df52ece582897",
+   "settings": 2,
+   "groups": 36,
+   "nodes": 167,
+   "invalid_setting_groups": [],
+   "colliders": 13,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5901/em5901_01.chain",
+   "sha256": "e1e6f2e8419abcff1bb0a2f818535b8bbdd7e99728be32fdd397daca8bec8524",
+   "settings": 3,
+   "groups": 3,
+   "nodes": 33,
+   "invalid_setting_groups": [],
+   "colliders": 13,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/enemy/em5901/em5901_02.chain",
+   "sha256": "9b5d8ccaf22034419058f4d26c44d3f6959546b7ba05569a1ca52f7e8f7eb87b",
+   "settings": 3,
+   "groups": 3,
+   "nodes": 33,
+   "invalid_setting_groups": [],
+   "colliders": 13,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/item/it2001_hell_vine/em1000_01.chain",
+   "sha256": "f68e677f57a5ad1736fef19334d706c4e092056b1c27b0b6606543fd2f76ac63",
+   "settings": 5,
+   "groups": 18,
+   "nodes": 48,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 3,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0000_nero/pl0000_03_hair/pl0000_03_hair.chain",
+   "sha256": "e8c32eed4cd02dc9f66034d36a5428aaed0aa970c58037e5ff9788ec11825cba",
+   "settings": 3,
+   "groups": 3,
+   "nodes": 6,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 7,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 9,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0000_nero/pl0000_body/pl0000.chain",
+   "sha256": "ad9fd1f8e9f3b66a3a7525a9dc7c7399328eaa52a7bc208af1ac03654e7045c5",
+   "settings": 2,
+   "groups": 18,
+   "nodes": 81,
+   "invalid_setting_groups": [],
+   "colliders": 10,
+   "links": 13,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 17,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0010_nero_majin/pl0010_03_hair/pl0010_03_hair.chain",
+   "sha256": "946046c6cbab54e9633e3f137df4e0196bb68657d390ef0cc62e229f234c5595",
+   "settings": 1,
+   "groups": 12,
+   "nodes": 60,
+   "invalid_setting_groups": [],
+   "colliders": 6,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0010_nero_majin/pl0010_06_wingr/pl0010_06_wingr.chain",
+   "sha256": "213b15f0577d1d51bb8943dfb9d7e327e80d36cd6842efbe50be3ace71a5b0b5",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 7,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0010_nero_majin/pl0010_07_wingl/pl0010_07_wingl.chain",
+   "sha256": "979cf5d1659a834bb7dd971cec3d245deb7276b8159e98b76fd0983563adedb8",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 7,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0100_dante/pl0100_03_hair/pl0100_03_hair.chain",
+   "sha256": "33c1ce47e3cfab58aad74e7b70e4b88c31fa95d74276a1bcf78b0b7f11104d46",
+   "settings": 1,
+   "groups": 14,
+   "nodes": 50,
+   "invalid_setting_groups": [],
+   "colliders": 3,
+   "links": 7,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 8,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0100_dante/pl0100_13_hair/pl0100_13.chain",
+   "sha256": "563cca21ff8ce5b2df9a324ad647a16d2c9ba03a19819075c2085289e79a144b",
+   "settings": 3,
+   "groups": 3,
+   "nodes": 6,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0100_dante/pl0100_body/pl0100.chain",
+   "sha256": "2848ee9568f4f44ad75f6720402226fa2e5193bd5a84c52fe6394be2d3d4e6c2",
+   "settings": 2,
+   "groups": 20,
+   "nodes": 78,
+   "invalid_setting_groups": [
+    0,
+    1,
+    2,
+    3,
+    16,
+    17,
+    18,
+    19
+   ],
+   "colliders": 10,
+   "links": 13,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 24,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0110_dante_majin/pl0110_05_wingclose/pl0110_05.chain",
+   "sha256": "2f62e6d9c15eb78dbd1ff900b14bb531eb9b183387322ecaeb03eab5189a8ff4",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 16,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0120_dante_shinmajin/pl0120_04_wingopen/pl0120_04.chain",
+   "sha256": "bfa929fdd86579e874476c75a3b0cc923ea01aa2fec36b625790fa91a404e57f",
+   "settings": 1,
+   "groups": 20,
+   "nodes": 60,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 21,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0120_dante_shinmajin/pl0120_04_wingopen/pl0120_05.chain",
+   "sha256": "bd87bf29cac71776348eb61456cf5ca541061ea8be6c80dee6d6b9bf61cd7512",
+   "settings": 1,
+   "groups": 16,
+   "nodes": 52,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 5,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0130_dante_dirt/pl0130_03_hair/pl0130_03_hair.chain",
+   "sha256": "a87d1d2398931c0b578c332f67c81b26f3e4f2732fd739b7be748f8a1a93f46b",
+   "settings": 1,
+   "groups": 14,
+   "nodes": 50,
+   "invalid_setting_groups": [],
+   "colliders": 4,
+   "links": 7,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 16,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0200_v/pl0200_03_hair/pl0200_03.chain",
+   "sha256": "d8cd9fe04ff3293fd7c1faf4cf1490033eb27f7fe7ef75ba8a442a17b2fa0fcb",
+   "settings": 6,
+   "groups": 14,
+   "nodes": 50,
+   "invalid_setting_groups": [],
+   "colliders": 3,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 12,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0200_v/pl0200_13_hair/pl0200_13.chain",
+   "sha256": "e3780259c0ced33ccb750a9be3fcedb6e8eb1b51027c8d6838bac04aacb18f67",
+   "settings": 6,
+   "groups": 10,
+   "nodes": 40,
+   "invalid_setting_groups": [],
+   "colliders": 3,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 11,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0200_v/pl0200_body/pl0200.chain",
+   "sha256": "60c47475e9a37c2fdd989941959971724b2903f57f11078996693b3e8cc2762b",
+   "settings": 3,
+   "groups": 19,
+   "nodes": 84,
+   "invalid_setting_groups": [],
+   "colliders": 8,
+   "links": 8,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 16,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0300_vergil/pl0300_03_hair/pl0300_03.chain",
+   "sha256": "563cca21ff8ce5b2df9a324ad647a16d2c9ba03a19819075c2085289e79a144b",
+   "settings": 3,
+   "groups": 3,
+   "nodes": 6,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0300_vergil/pl0300_body/pl0300.chain",
+   "sha256": "a4bb8a00f99e70dddf28f9616b3051983e4f478ce1b3feab04dd712d747e0291",
+   "settings": 12,
+   "groups": 22,
+   "nodes": 99,
+   "invalid_setting_groups": [],
+   "colliders": 11,
+   "links": 11,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 20,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0310_vergil_majin/pl0310_04_wingopen/pl0310_04.chain",
+   "sha256": "1b09b6ef51c87beb4509371b6e6e00d23a5cb034aa8452ba08846e06de4134c7",
+   "settings": 2,
+   "groups": 20,
+   "nodes": 56,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 21,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0310_vergil_majin/pl0310_05_wingclose/pl0310_05.chain",
+   "sha256": "da55e9a51ea3e179136868d0f6c6c9977598ee5c14c41843b178fab5bdcca67c",
+   "settings": 1,
+   "groups": 8,
+   "nodes": 32,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 9,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0310_vergil_majin/pl0310_06_tail/pl0310_06.chain",
+   "sha256": "89f79000e053a8e9e0bae3a0d20abad8ea0a524c3f088f1339e0767238e8f5fa",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 9,
+   "invalid_setting_groups": [],
+   "colliders": 1,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0310_vergil_majin/pl0310_body/pl0310.chain",
+   "sha256": "382000fae286884699838d0d83f6d48e3dc229754e032b8517fc0ea862cde265",
+   "settings": 2,
+   "groups": 4,
+   "nodes": 14,
+   "invalid_setting_groups": [],
+   "colliders": 1,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 3,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0400_nico/pl0400_03_hair/pl0400_03.chain",
+   "sha256": "83f4b1a1d1491f994d9e6f39acf3f7b703274ca702a6d3862c35337c455705b3",
+   "settings": 1,
+   "groups": 14,
+   "nodes": 70,
+   "invalid_setting_groups": [],
+   "colliders": 9,
+   "links": 1,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 8,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0400_nico/pl0400_body/pl0400.chain",
+   "sha256": "d3dca0b1151c9facb8a8f75c1f5cc9ffb0dd74889d85c5e7e1808b66d12c06b6",
+   "settings": 5,
+   "groups": 22,
+   "nodes": 48,
+   "invalid_setting_groups": [],
+   "colliders": 1,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 3,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0500_lady/pl0500_03_hair/pl0500_03.chain",
+   "sha256": "e9cc3ae02708860007cc1ff530d85a08e8309c83b8541a3e5fdcbd00d985e18b",
+   "settings": 1,
+   "groups": 10,
+   "nodes": 40,
+   "invalid_setting_groups": [],
+   "colliders": 3,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0500_lady/pl0500_13_hair/pl0500_13.chain",
+   "sha256": "e9cc3ae02708860007cc1ff530d85a08e8309c83b8541a3e5fdcbd00d985e18b",
+   "settings": 1,
+   "groups": 10,
+   "nodes": 40,
+   "invalid_setting_groups": [],
+   "colliders": 3,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0500_lady/pl0500_body/pl0500.chain",
+   "sha256": "910693f8458061334da847a9e336f1adc62cca076026d72f3be46508dc6fe249",
+   "settings": 3,
+   "groups": 38,
+   "nodes": 110,
+   "invalid_setting_groups": [],
+   "colliders": 6,
+   "links": 11,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 12,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0520_lady_overall/pl0520_body/pl0520.chain",
+   "sha256": "5a9fb9dc2118b63129fee8e7fe6ffeb97919371c06a11d5e33fa404600a3141e",
+   "settings": 5,
+   "groups": 14,
+   "nodes": 28,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 9,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0600_trish/pl0600_03_hair/pl0600_03.chain",
+   "sha256": "64b332b413ce94719b6a5a9d1b003dc5b551319f5cace9d53d5972383a52623c",
+   "settings": 1,
+   "groups": 13,
+   "nodes": 89,
+   "invalid_setting_groups": [],
+   "colliders": 10,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 6,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0600_trish/pl0600_body/pl0600.chain",
+   "sha256": "19322f23b637e601d30de0db0760091a3ccf7c3b437a7b43f9db53ade1cff0a0",
+   "settings": 3,
+   "groups": 8,
+   "nodes": 16,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/player/pl0620_eva/pl0620_03_hair/pl0620_03.chain",
+   "sha256": "0440b584579d7b302f2e2a12bb30bb91f1fbe3694b318a6b23691126f161f07d",
+   "settings": 1,
+   "groups": 15,
+   "nodes": 98,
+   "invalid_setting_groups": [],
+   "colliders": 10,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 6,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/weapon/wp00_004/wp00_004.chain",
+   "sha256": "e25a71463d0c83faab9ad9945a58ebdbd7c6f5a6bd2e23b81aabd1399b60ff56",
+   "settings": 1,
+   "groups": 3,
+   "nodes": 6,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/weapon/wp00_015/wp00_015_01.chain",
+   "sha256": "1246b634a58d5331b0ed5df8f9b86889bddc3fd545ef7f91cd02fdb557821b02",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 6,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/weapon/wp00_015/wp00_015_02.chain",
+   "sha256": "fdca24c1fb01db8e23913f77888fd6ee78213d9d72d6ccd0b92ecdf8e88d2164",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 5,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/weapon/wp00_015/wp00_015_03.chain",
+   "sha256": "6a37e43747f5a99fe35c0a49d7974431d671b84336ed39cb54943f92d3380771",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 6,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/weapon/wp00_022/wp00_022.chain",
+   "sha256": "671b5fbae85cfd5a6ad2ff813e04d5cac7955ddafc31b4048a149040cae1c118",
+   "settings": 3,
+   "groups": 24,
+   "nodes": 48,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/weapon/wp01_007/wp01_007_00.chain",
+   "sha256": "ffdc265cb589e85fb47da48a990d26c9697f340b93d7fd0064ba5534605b0dcd",
+   "settings": 1,
+   "groups": 3,
+   "nodes": 18,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 6,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/weapon/wp01_009/wp01_009_03.chain",
+   "sha256": "17899421057b176c7abb77d1087069b75e460eec5cf82819608e5b5e0d27c0dc",
+   "settings": 3,
+   "groups": 1,
+   "nodes": 3,
+   "invalid_setting_groups": [],
+   "colliders": 6,
+   "links": 11,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 18,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/weapon/wp01_010/wp01_010_01.chain",
+   "sha256": "3bdc99ae9d4b9b46e43ba4671034ff2e721fb847053d279e324c89888dbcff21",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 10,
+   "invalid_setting_groups": [],
+   "colliders": 1,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/weapon/wp01_010/wp01_010_02.chain",
+   "sha256": "a70e4eeedfeee766117bd004ddd216f75c40b72989bba7450ea48c70b08650a0",
+   "settings": 2,
+   "groups": 3,
+   "nodes": 12,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "character/weapon/wp03_000/wp03_000.chain",
+   "sha256": "3731c2c2783daf2a378bc7e25a444284adfe350aa9f657f14ff3c1c31fb78a27",
+   "settings": 2,
+   "groups": 2,
+   "nodes": 14,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "event/mission02/m02_400/chain/em5000_m02_event.chain",
+   "sha256": "8fc920e532b2cb7c0680dff85d7181db1f36fd0a33171334bebf9d1f5f8fa9e3",
+   "settings": 29,
+   "groups": 24,
+   "nodes": 51,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "event/mission63/m63_100c/chain/pl0000_03_hair_title.chain",
+   "sha256": "bf6ce7f56f7600d7a25d740f05ecd7e958f9222de0009df52e0014187a73f98b",
+   "settings": 3,
+   "groups": 3,
+   "nodes": 6,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 7,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 9,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "event/mission63/m63_100c/chain/pl0000_title.chain",
+   "sha256": "e7dd678ee6a896dd412ae1b3294b9af5b1b564b17cfadf002d9cfc94746dac29",
+   "settings": 2,
+   "groups": 19,
+   "nodes": 84,
+   "invalid_setting_groups": [],
+   "colliders": 10,
+   "links": 13,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 15,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "event/mission63/m63_100c/chain/pl0100_03_hair_title.chain",
+   "sha256": "71d8b9abbcd8db59f2e1cfa2019a7ebb273b382f2dd4a3ea3a0f26858e69a0f6",
+   "settings": 1,
+   "groups": 14,
+   "nodes": 50,
+   "invalid_setting_groups": [],
+   "colliders": 3,
+   "links": 7,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 8,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "event/mission63/m63_100c/chain/pl0100_title.chain",
+   "sha256": "12357efef7e69e616df4d23b03ab60dbb2c5c47e1fb398d7d19542f113daa9ff",
+   "settings": 2,
+   "groups": 20,
+   "nodes": 78,
+   "invalid_setting_groups": [
+    0,
+    1,
+    2,
+    3,
+    16,
+    17,
+    18,
+    19
+   ],
+   "colliders": 10,
+   "links": 13,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 22,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "event/mission63/m63_100c/chain/pl0200_03_title.chain",
+   "sha256": "3c46c08d9911f4c34d83b76d5f9cffa37fbfa3e82a9ae56bf02e940b3a0387c0",
+   "settings": 1,
+   "groups": 14,
+   "nodes": 50,
+   "invalid_setting_groups": [],
+   "colliders": 3,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 12,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "event/mission63/m63_100c/chain/pl0200_title.chain",
+   "sha256": "d61dc4ae77e9e7c33991d71bf38e75ad97c27418b8b0cc1a32e1a33c6262ae82",
+   "settings": 4,
+   "groups": 19,
+   "nodes": 84,
+   "invalid_setting_groups": [],
+   "colliders": 9,
+   "links": 8,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 13,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/em0001_viewer.chain",
+   "sha256": "e37a0ea1fbcf4c9a4108ff0156451f11c1092701e1b83d8575f1864abe2abf52",
+   "settings": 2,
+   "groups": 3,
+   "nodes": 12,
+   "invalid_setting_groups": [],
+   "colliders": 7,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/em5000_viewer.chain",
+   "sha256": "eaf32a9d89ca7a7de7cc9cf9379efe809fc190347d4f98f8da93577a551d1ade",
+   "settings": 29,
+   "groups": 25,
+   "nodes": 59,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/em5500_00_viewer.chain",
+   "sha256": "2683ac2e90f1cdc50812ff9d881c9ef0e2d57bcec17b85f64583bf3965daf187",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 16,
+   "invalid_setting_groups": [],
+   "colliders": 4,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/em5500_viewer.chain",
+   "sha256": "136cc93e45e82f4d72dc5068766511ea439e0ddafa2d3b9d7f602778e7a5d291",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 5,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/em5501_01_ride_viewer.chain",
+   "sha256": "44b013b3f5ac60403c6c89603c95d117c53ccb336b963cf78c298a36d6a0e972",
+   "settings": 1,
+   "groups": 5,
+   "nodes": 35,
+   "invalid_setting_groups": [],
+   "colliders": 7,
+   "links": 4,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 5,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/em5501_01_viewer.chain",
+   "sha256": "2db136bf3ac8d6c071d10c94e45a1a8997a54df14ecb77f8f602ab9c8d1033d6",
+   "settings": 1,
+   "groups": 5,
+   "nodes": 35,
+   "invalid_setting_groups": [],
+   "colliders": 7,
+   "links": 4,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 5,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/em5901_00_viewer.chain",
+   "sha256": "e2ab804226e68bd429be05a24826ed4a3f44fe075c5bdfaff9087e48b1fd2fd9",
+   "settings": 2,
+   "groups": 36,
+   "nodes": 167,
+   "invalid_setting_groups": [],
+   "colliders": 15,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/em5901_01_viewer.chain",
+   "sha256": "2cb9b4ffeaf9abfe72312720566c0a550985b223e9fc82e3cd420200492b95c7",
+   "settings": 3,
+   "groups": 3,
+   "nodes": 33,
+   "invalid_setting_groups": [],
+   "colliders": 13,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/em5901_02_viewer.chain",
+   "sha256": "9b5d8ccaf22034419058f4d26c44d3f6959546b7ba05569a1ca52f7e8f7eb87b",
+   "settings": 3,
+   "groups": 3,
+   "nodes": 33,
+   "invalid_setting_groups": [],
+   "colliders": 13,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0000_03_hair_viewer.chain",
+   "sha256": "2fc117472de7989f3ff3259671945cdc29b1a2db163890b6c65c6338e77735eb",
+   "settings": 3,
+   "groups": 3,
+   "nodes": 6,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 7,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 9,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0000_viewer.chain",
+   "sha256": "b24b84bea468dc8664ada6d3251d5e70e01d13b74e436de60820efb596114061",
+   "settings": 2,
+   "groups": 19,
+   "nodes": 84,
+   "invalid_setting_groups": [],
+   "colliders": 10,
+   "links": 13,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 17,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0010_03_hair_viewer.chain",
+   "sha256": "946046c6cbab54e9633e3f137df4e0196bb68657d390ef0cc62e229f234c5595",
+   "settings": 1,
+   "groups": 12,
+   "nodes": 60,
+   "invalid_setting_groups": [],
+   "colliders": 6,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0010_06_wingr_viewer.chain",
+   "sha256": "213b15f0577d1d51bb8943dfb9d7e327e80d36cd6842efbe50be3ace71a5b0b5",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 7,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0010_07_wingl_viewer.chain",
+   "sha256": "979cf5d1659a834bb7dd971cec3d245deb7276b8159e98b76fd0983563adedb8",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 7,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0100_03_hair_viewer.chain",
+   "sha256": "33c1ce47e3cfab58aad74e7b70e4b88c31fa95d74276a1bcf78b0b7f11104d46",
+   "settings": 1,
+   "groups": 14,
+   "nodes": 50,
+   "invalid_setting_groups": [],
+   "colliders": 3,
+   "links": 7,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 8,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0100_viewer.chain",
+   "sha256": "5a639e09ae7605e3ba18ab96919ae733de644d35736334574f63a812d7f229b2",
+   "settings": 2,
+   "groups": 20,
+   "nodes": 78,
+   "invalid_setting_groups": [
+    0,
+    1,
+    2,
+    3,
+    16,
+    17,
+    18,
+    19
+   ],
+   "colliders": 10,
+   "links": 13,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 24,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0110_05_viewer.chain",
+   "sha256": "2f62e6d9c15eb78dbd1ff900b14bb531eb9b183387322ecaeb03eab5189a8ff4",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 16,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0120_05_viewer.chain",
+   "sha256": "bd87bf29cac71776348eb61456cf5ca541061ea8be6c80dee6d6b9bf61cd7512",
+   "settings": 1,
+   "groups": 16,
+   "nodes": 52,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 5,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0130_03_hair_viewer.chain",
+   "sha256": "a87d1d2398931c0b578c332f67c81b26f3e4f2732fd739b7be748f8a1a93f46b",
+   "settings": 1,
+   "groups": 14,
+   "nodes": 50,
+   "invalid_setting_groups": [],
+   "colliders": 4,
+   "links": 7,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 16,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0200_03_viewer.chain",
+   "sha256": "d8cd9fe04ff3293fd7c1faf4cf1490033eb27f7fe7ef75ba8a442a17b2fa0fcb",
+   "settings": 6,
+   "groups": 14,
+   "nodes": 50,
+   "invalid_setting_groups": [],
+   "colliders": 3,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 12,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0200_viewer.chain",
+   "sha256": "7769f000074d246514166ae4d040c7d514e155b8517219f202306d1f8083b9ec",
+   "settings": 3,
+   "groups": 19,
+   "nodes": 84,
+   "invalid_setting_groups": [],
+   "colliders": 8,
+   "links": 8,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 14,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0300_03_viewer.chain",
+   "sha256": "563cca21ff8ce5b2df9a324ad647a16d2c9ba03a19819075c2085289e79a144b",
+   "settings": 3,
+   "groups": 3,
+   "nodes": 6,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0300_viewer.chain",
+   "sha256": "c91cc7401927448011a9750dae19ed1fe73951f33a85ce7ee3efa684954725a4",
+   "settings": 3,
+   "groups": 22,
+   "nodes": 99,
+   "invalid_setting_groups": [],
+   "colliders": 11,
+   "links": 11,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 18,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0400_03_viewer.chain",
+   "sha256": "a05017daf2b1552a1bb3e7944ec181328e184d2bdfeaa023638122a0d26bf962",
+   "settings": 1,
+   "groups": 14,
+   "nodes": 70,
+   "invalid_setting_groups": [],
+   "colliders": 9,
+   "links": 1,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 8,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0400_03_weldinghair_viewer.chain",
+   "sha256": "9914ade9a2067c8261488abd3972e5af8e4c87249cc42c79cbc154b4e90ed519",
+   "settings": 1,
+   "groups": 14,
+   "nodes": 70,
+   "invalid_setting_groups": [],
+   "colliders": 9,
+   "links": 1,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 8,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0400_viewer.chain",
+   "sha256": "d3dca0b1151c9facb8a8f75c1f5cc9ffb0dd74889d85c5e7e1808b66d12c06b6",
+   "settings": 5,
+   "groups": 22,
+   "nodes": 48,
+   "invalid_setting_groups": [],
+   "colliders": 1,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 3,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0500_03_viewer.chain",
+   "sha256": "285d0572ea8cc024b535d29af47c806758bcc372ccd4e31aa17c2fdd8a40b8f1",
+   "settings": 1,
+   "groups": 10,
+   "nodes": 40,
+   "invalid_setting_groups": [],
+   "colliders": 3,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0500_viewer.chain",
+   "sha256": "910693f8458061334da847a9e336f1adc62cca076026d72f3be46508dc6fe249",
+   "settings": 3,
+   "groups": 38,
+   "nodes": 110,
+   "invalid_setting_groups": [],
+   "colliders": 6,
+   "links": 11,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 12,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0520_viewer.chain",
+   "sha256": "5a9fb9dc2118b63129fee8e7fe6ffeb97919371c06a11d5e33fa404600a3141e",
+   "settings": 5,
+   "groups": 14,
+   "nodes": 28,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 9,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0600_03_viewer.chain",
+   "sha256": "4e30fcee76893e7c6acef17e41b3fcc7292eb97eb794c5cfa6250f2ac1c98ce9",
+   "settings": 1,
+   "groups": 13,
+   "nodes": 89,
+   "invalid_setting_groups": [],
+   "colliders": 10,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 6,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0600_viewer.chain",
+   "sha256": "19322f23b637e601d30de0db0760091a3ccf7c3b437a7b43f9db53ade1cff0a0",
+   "settings": 3,
+   "groups": 8,
+   "nodes": 16,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/pl0620_03_viewer.chain",
+   "sha256": "8571eda4f4b70d5edbfbfea83d4705de6118c007c211f0406b5c2e8e0e3e785c",
+   "settings": 1,
+   "groups": 15,
+   "nodes": 98,
+   "invalid_setting_groups": [],
+   "colliders": 10,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 6,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "prefab/menu/gallery/viewer/chain/wp03_000_viewer.chain",
+   "sha256": "471e2982bd5ef1b4f1800260a3e8e4c33b166773b28e61fa8e59f546b402562b",
+   "settings": 2,
+   "groups": 2,
+   "nodes": 14,
+   "invalid_setting_groups": [],
+   "colliders": 1,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0048_balloon/sm0048_ballon.chain",
+   "sha256": "f58e19ee4899c51471e75e4f4ffed802b22b48f2118c2a6fc211f7b2d6b531d5",
+   "settings": 1,
+   "groups": 7,
+   "nodes": 41,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0050_flaga_01/sm0050_flaga_01.chain",
+   "sha256": "a93ad4e6df2247cec578e124a74a23e197b383b731b988a9c85c64de78c55911",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 10,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 1,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0089_qliphothcolumna/sm0089_qliphothcolumna_chain.chain",
+   "sha256": "5535da1f3f22e57bb6e0c1ea7d858b8e0b33aa6bbee85229e436cdb3c1d9db50",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0089_qliphothcolumna/sm0089_qliphothcolumna_chain_01.chain",
+   "sha256": "66d8d73069ee3aaa81856c85eac42db3bd036eea29ec899b50c153d8ab0c226c",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0089_qliphothcolumna/sm0089_qliphothcolumna_chain_02.chain",
+   "sha256": "cbf821669435d5f744db08bb50a729aa4cf70c04fca178a10ed5d3a52de8a452",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0089_qliphothcolumna/sm0089_qliphothcolumna_chain_03.chain",
+   "sha256": "e6b74e3f20d38c4ca7b0db11a92a5179fff2e6ab134213a755bd9bdd7435dc5a",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0089_qliphothcolumna/sm0089_qliphothcolumna_chain_04.chain",
+   "sha256": "97271facec4b9723881d15aa55cd2883cbed4fbdd08bd54d84d6c08ab317752e",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0089_qliphothcolumna_01/sm0089_qliphothcolumna_01_chain.chain",
+   "sha256": "e5a84eb8029fa6b0c840cecc52e6bb20f0adfb0ed7026fa7fe9ee3fbb5db4478",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 18,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0089_qliphothcolumna_01/sm0089_qliphothcolumna_01_chain_01.chain",
+   "sha256": "c1c77120cd24d19c5163b3e46f3b8267d86da5277a9d290d00dd42df95748286",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 18,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0089_qliphothcolumna_01/sm0089_qliphothcolumna_01_chain_02.chain",
+   "sha256": "ba909d2e95548c5d708fb95713274d58571f5545490e6dfc259437e386fb675a",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 18,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0089_qliphothcolumna_01/sm0089_qliphothcolumna_01_chain_03.chain",
+   "sha256": "c6d17328c5b5bc39d7421bf420814304d4f244c6e42016a56b06dd7799871ade",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 18,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0089_qliphothcolumna_01/sm0089_qliphothcolumna_01_chain_04.chain",
+   "sha256": "39ef8af53d2853e7834e422567f01d0f1c3e3817726238bd32c2e0812023d051",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 18,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0098_chandeliera/sm0098_chandeliera.chain",
+   "sha256": "92d3295326113472d460337d55e37a505d4c2db0d7ed8d4b6848bb6607a2c188",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 2,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_16/sm0163_deadpeoplea_16.chain",
+   "sha256": "36296bfe4fa81fcf6cd34c8aac67c3905b2fc7f3f08fc921daf277b443b47427",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 3,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_17/sm0163_deadpeoplea_17.chain",
+   "sha256": "8103c96b6ee20dffd353f43015f793cf33717ea67d49dd40280d087fa85e56a3",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 3,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_18/sm0163_deadpeoplea_18.chain",
+   "sha256": "454836621b6869fc597a102d78d09a16d2a88fb1e3d9e50b02dc519ca9daf885",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 3,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_19/sm0163_deadpeoplea_19.chain",
+   "sha256": "5e0224d482edf66dd8616ac56033ba5da39a6a2eddc4be1f988482a440d22220",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 3,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_20/sm0163_deadpeoplea_20.chain",
+   "sha256": "a9675cb2ca52d5a4aa53ca07df99573a61c4cbf15f092c0184b9e4a49dd0d471",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 3,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_21/sm0163_deadpeoplea_21.chain",
+   "sha256": "60cf14022fe0108823f745e12606c66c24eb07b2ffda90963327e75bbbeceb8c",
+   "settings": 1,
+   "groups": 3,
+   "nodes": 11,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_22/sm0163_deadpeoplea_22.chain",
+   "sha256": "7fd098b0e8686b6398b444903b2ec0564f8691ac582af66f31c7a66738ede2d4",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 4,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_23/sm0163_deadpeoplea_23.chain",
+   "sha256": "688fb6fc17a87774f66e260599fe72a3feeec5633f2a7b7ab4259f47f67ba161",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 8,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_29_02/sm0163_deadpeoplea_29.chain",
+   "sha256": "37b466cc5208cbd35c2cb67fdd103cb9f52eadc4097bc0dfd5f36083c8ba438e",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 3,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_30_02/sm0163_deadpeoplea_30.chain",
+   "sha256": "c2b50124cd9ef0e3bb4e87d5166bf68822c439a0c4663eb7c5f7f3d07ca90749",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 6,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_31_02/sm0163_deadpeoplea_31.chain",
+   "sha256": "36296bfe4fa81fcf6cd34c8aac67c3905b2fc7f3f08fc921daf277b443b47427",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 3,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_32_02/sm0163_deadpeoplea_32_chain.chain",
+   "sha256": "9200db8e29f9f1075cc897a3408cde253e89fbbd8639b82930594208561d1d1f",
+   "settings": 1,
+   "groups": 3,
+   "nodes": 9,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_33_02/sm0163_deadpeoplea_33_02_chain.chain",
+   "sha256": "99ba4279aa5c1f3e150435a31a6693873bf1bad65204d5579da95b21010e0ac7",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 9,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0163_deadpeoplea_34_02/sm0163_deadpeoplea_34_02.chain",
+   "sha256": "af120f52f051ea7b6343850dd86c40705daa14fcea6a56693e5520dc0d2986ed",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 7,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0281_hotelwindowb/sm0281_hotelwindowb.chain",
+   "sha256": "fe987369d9444861395f045a6a1c8f4ec3de20cccfe68f5471bf4bad62f51ef2",
+   "settings": 2,
+   "groups": 4,
+   "nodes": 16,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0281_hotelwindowb/sm0281_hotelwindowb_wind_1.chain",
+   "sha256": "bf87595525524a16b547077aea58181d17a4be40ca39d389d513742b7b0694ed",
+   "settings": 2,
+   "groups": 4,
+   "nodes": 16,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0281_hotelwindowb_01/sm0281_hotelwindowb_01.chain",
+   "sha256": "3242efb14ee5cc3f3973440e6e8d1e3dcc0d40b03e86a3d9150d2dd530de9218",
+   "settings": 2,
+   "groups": 4,
+   "nodes": 14,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0281_hotelwindowb_02/sm0281_hotelwindowb_02.chain",
+   "sha256": "0f203e44443554551973684d9ae794599036f08ad29829205726fa0f58c0d2af",
+   "settings": 2,
+   "groups": 4,
+   "nodes": 12,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0281_hotelwindowb_02/sm0281_hotelwindowb_02_wind_1.chain",
+   "sha256": "01e273dc1f8ae95e7b1f25416ebcaae8f2382f14746e4e07ce79e8103e460b61",
+   "settings": 2,
+   "groups": 4,
+   "nodes": 12,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0282_hotelwindowc/sm0282_hotelwindowc.chain",
+   "sha256": "f027f83f419833e8fa6b6dfe79c0b6bf1511b8c12a5e63e753a0014ed43277ea",
+   "settings": 2,
+   "groups": 4,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0282_hotelwindowc/sm0282_hotelwindowc_wind_0.chain",
+   "sha256": "642a0cd086b5c8efa0a9bfa9f99dd5b7d7b82cd4d4d7e4ccf06d9c1a74090fcf",
+   "settings": 2,
+   "groups": 4,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0282_hotelwindowc/sm0282_hotelwindowc_wind_1.chain",
+   "sha256": "77d6f5856fed1bb074188e9148d786aa746e725bc4cc01a5cdc69f72af73589f",
+   "settings": 2,
+   "groups": 4,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0282_hotelwindowc/sm0282_hotelwindowc_wind_2.chain",
+   "sha256": "0c3fce375365319db84a4b8cdb069c094e49931e7b003c7da9c93a1bf963e89b",
+   "settings": 2,
+   "groups": 4,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0302_flag/sm0302_flag.chain",
+   "sha256": "f11cb1dac3daa322447c0e054fa5d980d560c61270ba34dbe432a8007c28a75f",
+   "settings": 1,
+   "groups": 5,
+   "nodes": 26,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 3,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0302_flag/sm0302_flag_wind_1.chain",
+   "sha256": "25407dc605646507743c7c0b637e3b9634050056f83ccfaa5d3b021152a7617f",
+   "settings": 1,
+   "groups": 5,
+   "nodes": 26,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 3,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0302_flag/sm0302_flag_wind_2.chain",
+   "sha256": "0337a679832f4ce1b8da20be39692f6d5ef09161c513210901c70b98569c560f",
+   "settings": 1,
+   "groups": 5,
+   "nodes": 26,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 3,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0302_flag_01/sm0302_flag_01.chain",
+   "sha256": "e7b125847b0b61fe6e16d9d5c8a983b52e882ffa304c6273f6f3471df8c34844",
+   "settings": 1,
+   "groups": 5,
+   "nodes": 21,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 3,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0311_trafficsigna/sm0311_trafficsigna.chain",
+   "sha256": "a986dbb6f39444fa8ebf8460790d17330ae93d18d90bed51425f5aa494223de9",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 2,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0381_nhb/sm0381_nhb.chain",
+   "sha256": "3e235aa9882e478608628adbe39db6f2008fbfe689b536eeff686fab17e85fef",
+   "settings": 2,
+   "groups": 11,
+   "nodes": 74,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0381_nhb/sm0381_nhb_get.chain",
+   "sha256": "62e93798881aa9b309c0d1b55ec6248e930cce68e198d93ad945d9fa25976d68",
+   "settings": 2,
+   "groups": 5,
+   "nodes": 32,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0439_deadrosea/sm0439_deardrosea.chain",
+   "sha256": "3f0e79b0de2b652d1a0e960516f30001fe5a7afe6c98ddd0fb631251b4434720",
+   "settings": 1,
+   "groups": 5,
+   "nodes": 10,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0464_ticketgate/sm0464_ticketgate.chain",
+   "sha256": "58df24f242f34328a71a6a5de0236dbabd2ea31f78feefffa4657f1f2fde0268",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 2,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0464_ticketgate_01/sm0464_ticketgate_01.chain",
+   "sha256": "df9102932b32e16be7d3a50127ef3fe0f158b1634806b24574015b045101d0e1",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 4,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0541_minelaunchera/sm0541_minelaunchera.chain",
+   "sha256": "b3b02db0dff0fc970658c60a01f5165707883c8fc0db9cc9cef8f9d75bcd4f43",
+   "settings": 2,
+   "groups": 2,
+   "nodes": 6,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0601_librarychandelier/sm0601_librarychandelier.chain",
+   "sha256": "b18248d26904e4f0d9d6a7d81f0d6b52fa3164ed2ee43bd179a347f4316e34fd",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 3,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0737_churchtowera_14/sm737_churchtowera_14.chain",
+   "sha256": "6610b2d89bc37b110b17a9d21e788353a07c22e52cf4ed0b7dafdfdd85093b9d",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 2,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0738_demoncurtaina/sm0738_demoncurtaina.chain",
+   "sha256": "4cd4c7fad9c46511af3b76b390b1b12a8dce84bc66014966409ce6d6613799bb",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 7,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0875_l12breakwall/sm0875_l12breakwall.chain",
+   "sha256": "05099f69c2e0b49a29f94a51ebd929684fa5a3967299cc7172c4f90700550fbe",
+   "settings": 4,
+   "groups": 33,
+   "nodes": 66,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0993_summonedtable/sm0993_summonedtable.chain",
+   "sha256": "1c9ae8cba233ba9bfe3e5448b2ca30e7ca7ffffea82d7e07dfe53e831d64b619",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 4,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm0993_summonedtable_03/sm0993_summonedtable_03.chain",
+   "sha256": "21573f50ebdfb3f66bc3ce3b1364cb7e5b8f230113709c143e5831f417702f3f",
+   "settings": 1,
+   "groups": 2,
+   "nodes": 4,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm1012_deadskin/sm1012_deadskin.chain",
+   "sha256": "51290fcb6122377692f924412dd7d6cc596dc3e568f4a44cfe4f8afb19252676",
+   "settings": 2,
+   "groups": 3,
+   "nodes": 22,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 1,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 5,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm1012_deadskin_01/sm1012_deadskin_01.chain",
+   "sha256": "2ffd5ded515324e1b446042b533c65e1953baf3bd619be5962befab2934415cc",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 7,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm1042_brokencablea_boss/sm1042_brokencablea_boss.chain",
+   "sha256": "db0d990c8a6d8cf97dd38e7e12b22ad1dbf46d1d1d9bca5701f40725036805e2",
+   "settings": 6,
+   "groups": 9,
+   "nodes": 32,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 5,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm1083_weightfloor_b_01/sm1083_weightfloor_b_01_level.chain",
+   "sha256": "e97a70672f0d5d7b93ff545d91f471e2ebc2fd6d6d19510f40a2628517bc6ed1",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 4,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm1083_weightfloor_c/level/sm1083_weightfloor_c_level.chain",
+   "sha256": "3dd7e5c4661449abc419ff15722490a2f0d15ac7c73b331a1fe5f4ca571711b0",
+   "settings": 1,
+   "groups": 3,
+   "nodes": 18,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm1158_unfoldceilingset/sm1158_unfoldceilingset_chain.chain",
+   "sha256": "1475508d9c0d171387167944d2040d3d1ddf916b63b9747fdedf8a3fadce505f",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm1158_unfoldceilingset/sm1158_unfoldceilingset_chain_01.chain",
+   "sha256": "2596ef499eafb8a96840ae8e132495c8bf8825f3d2ca3a79bc3224d72891ede0",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm1158_unfoldceilingset/sm1158_unfoldceilingset_chain_02.chain",
+   "sha256": "5826ed91683959046a08eec1a94b597f1cbbc5f890bf7e42f21fc0d53e3daeb8",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm1158_unfoldceilingset/sm1158_unfoldceilingset_chain_03.chain",
+   "sha256": "51c8c4a8bd40e8b2f65cc77ad215078b6e3a48fb0cadb16fb54a6f45f9e60140",
+   "settings": 1,
+   "groups": 4,
+   "nodes": 20,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 2,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 7,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm1392_makijunucleus/sm1392_makijunucleus.chain",
+   "sha256": "0644e93ccd2dffe4b4d4c61c4cd702970ecd7fa5919ee178f04370bfd3ce5691",
+   "settings": 4,
+   "groups": 12,
+   "nodes": 27,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm1592_empusaflower/sm1592_empusaflower.chain",
+   "sha256": "551d003e4efb63c2434770f411b6284b1b6d0d88f1dfbcec85f79737d522b3f2",
+   "settings": 2,
+   "groups": 7,
+   "nodes": 21,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm7000_trailer_event/sm7000_trailer_event.chain",
+   "sha256": "84be7087248daf0f226fd08854f49a519d1b240fb54b74ba709b19bb12c0382f",
+   "settings": 12,
+   "groups": 23,
+   "nodes": 73,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 6,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 11,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm7000_trailer_event/sm7000_trailer_event_emissive.chain",
+   "sha256": "2fd53b6e0dda401c8c63ce33fddb9757d8398ad00ec7c17247dd74fcd6ec8c6e",
+   "settings": 24,
+   "groups": 37,
+   "nodes": 108,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 3,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 6,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm9003_balloon/sm9003_balloon_chain.chain",
+   "sha256": "fdde1dcc26056056df3b05e3e313b9d22b4642f88e1985663e5a897b62a00b37",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 6,
+   "invalid_setting_groups": [
+    0
+   ],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.FAILED: 4>",
+   "issues": {
+    "ChainDiagnostic": 2,
+    "NoChainGroups": 1
+   }
+  },
+  {
+   "path": "props/mesh/sm9003_balloon_01/sm9003_balloon_01.chain",
+   "sha256": "a524441efa937243ebff140337534f123a07c0292ed9532edf154bc673845f73",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 6,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "vfx/mesh/cha_cloth/aura00/mesh_03_cloth_aura00_00_00.chain",
+   "sha256": "d39eb39927c56cdad5998134050d727c841adc2282984dbb70c730c6a9277ce6",
+   "settings": 4,
+   "groups": 1,
+   "nodes": 10,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "vfx/mesh/cha_cloth/drop00_02/chain_capcom_liquid_drop00_02.chain",
+   "sha256": "b43cf7ee331ce0f716c44c58ca82ae4986f522ec3ef973754ec76d055b489954",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 11,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "vfx/mesh/cha_liquid/splash00/chain_capcom_liquid_splash00_00.chain",
+   "sha256": "1868373e5814ed65ba83383d09b0cf243777ef7856bfb1a84b96444ef394dee8",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 4,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "vfx/mesh/cha_liquid/splash01/chain_capcom_liquid_splash01_00.chain",
+   "sha256": "1868373e5814ed65ba83383d09b0cf243777ef7856bfb1a84b96444ef394dee8",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 4,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  },
+  {
+   "path": "vfx/mesh/cha_liquid/splash02/chain_capcom_liquid_splash02_00.chain",
+   "sha256": "1868373e5814ed65ba83383d09b0cf243777ef7856bfb1a84b96444ef394dee8",
+   "settings": 1,
+   "groups": 1,
+   "nodes": 4,
+   "invalid_setting_groups": [],
+   "colliders": 0,
+   "links": 0,
+   "validate": "<REItemOutcome.VALIDATED: 1>",
+   "issues": {
+    "ChainDiagnostic": 1,
+    "ChainNativeApproximation": 1
+   }
+  }
+ ],
+ "owner_source_survey": {
+  "prefabs": 3794,
+  "prefabs_with_same_object_mesh_and_chain": 159,
+  "objects_with_both_component_types": 337,
+  "distinct_meshes_with_active_chain": 95,
+  "mesh_sources_with_one_agreed_chain": 75,
+  "all_groups_match_reference_skeleton": 57
+ },
+ "manual_em0200": {
+  "source": {
+   "mesh": "character/enemy/em0200/em0200",
+   "n_bones": 122,
+   "terminal": "Tail09",
+   "nodes": [
+    "Tail06",
+    "Tail07",
+    "Tail08",
+    "Tail09"
+   ],
+   "anchor": "Tail05",
+   "source_gravity": [
+    0.0,
+    9.800000190734863,
+    0.0
+   ]
+  },
+  "task": [
+   {
+    "path": "DMC5|DMC5|character/enemy/em0200/em0200.chain||",
+    "outcome": "<REItemOutcome.IMPORTED: 2>",
+    "asset": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Chain/ABP_em0200",
+    "issues": [
+     [
+      "ChainNativeApproximation",
+      "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import."
+     ],
+     [
+      "ChainBindingWarning",
+      "Mapped 1/1 chain groups. Native Chaos approximation: segment capsules, symmetric swing cones with locked twist (free-angle mode stays free), UE default mass/damping. RE spring/friction, wind, filters, jiggle, subgroups and links remain source metadata; chain self-collision is disabled."
+     ],
+     [
+      "ChainSetup",
+      "Assign the generated Animation Blueprint as the Skeletal Mesh's Post Process Anim Blueprint to enable simulation. Existing mesh settings have not been changed."
+     ]
+    ]
+   }
+  ],
+  "manifest": {
+   "fixtures": [
+    {
+     "source": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/character/enemy/em0200/em0200.chain.21",
+     "mesh": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Mesh/SK_em0200",
+     "physics": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Chain/PA_em0200.PA_em0200",
+     "blueprint": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Chain/ABP_em0200",
+     "bodies": 5,
+     "constraints": 4
+    }
+   ]
+  },
+  "reload": {
+   "reloaded_fixtures": 1
+  },
+  "runtime": {
+   "mesh": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Mesh/SK_em0200.SK_em0200",
+   "blueprint": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Chain/ABP_em0200.ABP_em0200",
+   "physics": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Chain/PA_em0200.PA_em0200",
+   "simulation_steps": 120,
+   "fixed_delta_seconds": 0.01666666753590107,
+   "simulated_bones": 4,
+   "stimulus": "Stationary reference pose",
+   "measurement_space": "Component space; common actor motion is excluded from movement/control/anchor metrics",
+   "gravity_enabled_simulated_bodies": 4,
+   "source_gravity_metadata": "X=0.000 Y=0.000 Z=980.000",
+   "blueprint_overrides_gravity": true,
+   "blueprint_gravity_cm_s2": "X=0.000 Y=0.000 Z=980.000",
+   "max_simulated_translation_cm": 210.45584595043158,
+   "max_simulated_rotation_rad": 3.047293781282743,
+   "max_control_translation_cm": 0,
+   "max_control_rotation_rad": 4.2146848510894035e-08,
+   "stability_acceptance_limit_cm": 1,
+   "kinematic_anchors": 1,
+   "max_anchor_drift_cm": 0,
+   "max_segment_length_error_cm": 0.016543131701084235,
+   "constrained_segments": [
+    {
+     "child": "Tail06",
+     "parent": "Tail05",
+     "reference_length_cm": 35.99999767372811,
+     "maximum_length_error_cm": 0.01143011017082074
+    },
+    {
+     "child": "Tail07",
+     "parent": "Tail06",
+     "reference_length_cm": 35.99999752212335,
+     "maximum_length_error_cm": 0.004329714248150651
+    },
+    {
+     "child": "Tail08",
+     "parent": "Tail07",
+     "reference_length_cm": 35.99999832278173,
+     "maximum_length_error_cm": 0.016543131701084235
+    },
+    {
+     "child": "Tail09",
+     "parent": "Tail08",
+     "reference_length_cm": 37.99999937333941,
+     "maximum_length_error_cm": 2.2304294333252983e-05
+    }
+   ]
+  }
+ },
+ "automated_tests": {
+  "dd2oracle": {
+   "succeeded": 1,
+   "succeededWithWarnings": 0,
+   "failed": 0,
+   "notRun": 0
+  },
+  "oracle": {
+   "succeeded": 1,
+   "succeededWithWarnings": 0,
+   "failed": 0,
+   "notRun": 0
+  },
+  "capture": {
+   "succeeded": 1,
+   "succeededWithWarnings": 0,
+   "failed": 0,
+   "notRun": 0
+  },
+  "reload": {
+   "succeeded": 1,
+   "succeededWithWarnings": 0,
+   "failed": 0,
+   "notRun": 0
+  },
+  "runtime": {
+   "succeeded": 1,
+   "succeededWithWarnings": 0,
+   "failed": 0,
+   "notRun": 0
+  },
+  "owner-capture": {
+   "succeeded": 1,
+   "succeededWithWarnings": 0,
+   "failed": 0,
+   "notRun": 0
+  },
+  "owner-runtime": {
+   "succeeded": 1,
+   "succeededWithWarnings": 0,
+   "failed": 0,
+   "notRun": 0
+  },
+  "colliders-capture": {
+   "succeeded": 1,
+   "succeededWithWarnings": 0,
+   "failed": 0,
+   "notRun": 0
+  },
+  "dmc5bounds": {
+   "succeeded": 1,
+   "succeededWithWarnings": 0,
+   "failed": 0,
+   "notRun": 0
+  }
+ },
+ "owner_conflict_em0100": {
+  "asset": "/Game/RE2UEAcceptance/DMC5_Chain24901913/ConflictingOwners/SK_em0100.SK_em0100",
+  "outcome": "<REItemOutcome.IMPORTED: 2>",
+  "issues": [
+   [
+    "ChainOwnerUnresolved",
+    "Mesh owners specify different chain settings. Automatic physics assignment was skipped."
+   ],
+   [
+    "ApproximateMaterial",
+    "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+   ]
+  ],
+  "physics": false,
+  "post_process": false
+ },
+ "em0600_source_and_native_shapes": {
+  "expected": {
+   "Hip": {
+    "capsules": 1
+   },
+   "L_Thigh": {
+    "capsules": 1
+   },
+   "L_Shin": {
+    "spheres": 1,
+    "capsules": 1
+   },
+   "R_Thigh": {
+    "capsules": 1
+   },
+   "R_Shin": {
+    "spheres": 1,
+    "capsules": 1
+   },
+   "Stomach": {
+    "capsules": 1
+   }
+  },
+  "captured": {
+   "Hip": {
+    "bone": "Hip",
+    "spheres": 0,
+    "capsules": 1
+   },
+   "L_Thigh": {
+    "bone": "L_Thigh",
+    "spheres": 0,
+    "capsules": 1
+   },
+   "L_Shin": {
+    "bone": "L_Shin",
+    "spheres": 1,
+    "capsules": 1
+   },
+   "R_Thigh": {
+    "bone": "R_Thigh",
+    "spheres": 0,
+    "capsules": 1
+   },
+   "R_Shin": {
+    "bone": "R_Shin",
+    "spheres": 1,
+    "capsules": 1
+   },
+   "Stomach": {
+    "bone": "Stomach",
+    "spheres": 0,
+    "capsules": 1
+   }
+  }
+ },
+ "owned_em0200": {
+  "task": [
+   {
+    "outcome": "<REItemOutcome.IMPORTED: 2>",
+    "asset": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Owner/SK_em0200",
+    "issues": [
+     [
+      "ChainNativeApproximation",
+      "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import."
+     ],
+     [
+      "ApproximateMaterial",
+      "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+     ],
+     [
+      "ChainBindingWarning",
+      "Mapped 1/1 chain groups. Native Chaos approximation: segment capsules, symmetric swing cones with locked twist (free-angle mode stays free), UE default mass/damping. RE spring/friction, wind, filters, jiggle, subgroups and links remain source metadata; chain self-collision is disabled."
+     ]
+    ]
+   },
+   {
+    "outcome": "<REItemOutcome.IMPORTED: 2>",
+    "asset": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Owner/SK_em0200",
+    "issues": [
+     [
+      "ChainNativeApproximation",
+      "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import."
+     ],
+     [
+      "ApproximateMaterial",
+      "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+     ],
+     [
+      "KeptMeshPhysics",
+      "Kept the mesh's existing physics and post-process assignments."
+     ]
+    ]
+   }
+  ],
+  "reload": {
+   "pid": 47660,
+   "mesh": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Owner/SK_em0200.SK_em0200",
+   "physics": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Owner/PA_em0200.PA_em0200",
+   "blueprint": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Owner/ABP_em0200"
+  },
+  "real-import-manifest": {
+   "fixtures": [
+    {
+     "source": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/character/enemy/em0200/em0200.chain.21",
+     "mesh": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Owner/SK_em0200.SK_em0200",
+     "physics": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Owner/PA_em0200.PA_em0200",
+     "blueprint": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Owner/ABP_em0200",
+     "bodies": 5,
+     "constraints": 4
+    }
+   ]
+  },
+  "runtime-postprocess": {
+   "mesh": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Owner/SK_em0200.SK_em0200",
+   "blueprint": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Owner/ABP_em0200.ABP_em0200",
+   "physics": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Owner/PA_em0200.PA_em0200",
+   "simulation_steps": 120,
+   "fixed_delta_seconds": 0.01666666753590107,
+   "simulated_bones": 4,
+   "stimulus": "Stationary reference pose",
+   "measurement_space": "Component space; common actor motion is excluded from movement/control/anchor metrics",
+   "gravity_enabled_simulated_bodies": 4,
+   "source_gravity_metadata": "X=0.000 Y=0.000 Z=980.000",
+   "blueprint_overrides_gravity": true,
+   "blueprint_gravity_cm_s2": "X=0.000 Y=0.000 Z=980.000",
+   "max_simulated_translation_cm": 210.45584595043158,
+   "max_simulated_rotation_rad": 3.047293781282743,
+   "max_control_translation_cm": 0,
+   "max_control_rotation_rad": 4.2146848510894035e-08,
+   "stability_acceptance_limit_cm": 1,
+   "kinematic_anchors": 1,
+   "max_anchor_drift_cm": 0,
+   "max_segment_length_error_cm": 0.016543131701084235,
+   "constrained_segments": [
+    {
+     "child": "Tail06",
+     "parent": "Tail05",
+     "reference_length_cm": 35.99999767372811,
+     "maximum_length_error_cm": 0.01143011017082074
+    },
+    {
+     "child": "Tail07",
+     "parent": "Tail06",
+     "reference_length_cm": 35.99999752212335,
+     "maximum_length_error_cm": 0.004329714248150651
+    },
+    {
+     "child": "Tail08",
+     "parent": "Tail07",
+     "reference_length_cm": 35.99999832278173,
+     "maximum_length_error_cm": 0.016543131701084235
+    },
+    {
+     "child": "Tail09",
+     "parent": "Tail08",
+     "reference_length_cm": 37.99999937333941,
+     "maximum_length_error_cm": 2.2304294333252983e-05
+    }
+   ]
+  }
+ },
+ "owned_em0600": {
+  "task": [
+   {
+    "outcome": "<REItemOutcome.IMPORTED: 2>",
+    "asset": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Colliders/SK_em0600",
+    "issues": [
+     [
+      "ChainDiagnostic",
+      "Wind settings retained in source metadata; native wind solver equivalence is unsupported."
+     ],
+     [
+      "ChainDiagnostic",
+      "Non-cone/hinge angle mode or non-sphere/capsule node shape requires approximation; original values retained."
+     ],
+     [
+      "ChainDiagnostic",
+      "Non-cone/hinge angle mode or non-sphere/capsule node shape requires approximation; original values retained."
+     ],
+     [
+      "ChainDiagnostic",
+      "Non-cone/hinge angle mode or non-sphere/capsule node shape requires approximation; original values retained."
+     ],
+     [
+      "ChainDiagnostic",
+      "Non-cone/hinge angle mode or non-sphere/capsule node shape requires approximation; original values retained."
+     ],
+     [
+      "ChainDiagnostic",
+      "Non-cone/hinge angle mode or non-sphere/capsule node shape requires approximation; original values retained."
+     ],
+     [
+      "ChainDiagnostic",
+      "Link 0 retained; cross-group solver equivalence is unsupported."
+     ],
+     [
+      "ChainDiagnostic",
+      "Link 1 retained; cross-group solver equivalence is unsupported."
+     ],
+     [
+      "ChainDiagnostic",
+      "Link 2 retained; cross-group solver equivalence is unsupported."
+     ],
+     [
+      "ChainDiagnostic",
+      "Link 3 retained; cross-group solver equivalence is unsupported."
+     ],
+     [
+      "ChainNativeApproximation",
+      "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import."
+     ],
+     [
+      "DefaultOpacity",
+      "No supported opacity mask is available. The material will be imported as opaque."
+     ],
+     [
+      "ApproximateMaterial",
+      "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+     ],
+     [
+      "ChainBindingWarning",
+      "Collision 1: capsule endpoint follows the first bone using the target reference pose"
+     ],
+     [
+      "ChainBindingWarning",
+      "Collision 3: capsule endpoint follows the first bone using the target reference pose"
+     ],
+     [
+      "ChainBindingWarning",
+      "Collision 4: capsule endpoint follows the first bone using the target reference pose"
+     ],
+     [
+      "ChainBindingWarning",
+      "Collision 6: capsule endpoint follows the first bone using the target reference pose"
+     ],
+     [
+      "ChainBindingWarning",
+      "Mapped 5/5 chain groups. Native Chaos approximation: segment capsules, symmetric swing cones with locked twist (free-angle mode stays free), UE default mass/damping. RE spring/friction, wind, filters, jiggle, subgroups and links remain source metadata; chain self-collision is disabled."
+     ],
+     [
+      "ChainBindingWarning",
+      "Zero-radius nodes use a 0.1 cm simulation proxy to provide non-degenerate native inertia"
+     ]
+    ]
+   },
+   {
+    "outcome": "<REItemOutcome.IMPORTED: 2>",
+    "asset": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Colliders/SK_em0600",
+    "issues": [
+     [
+      "ChainDiagnostic",
+      "Wind settings retained in source metadata; native wind solver equivalence is unsupported."
+     ],
+     [
+      "ChainDiagnostic",
+      "Non-cone/hinge angle mode or non-sphere/capsule node shape requires approximation; original values retained."
+     ],
+     [
+      "ChainDiagnostic",
+      "Non-cone/hinge angle mode or non-sphere/capsule node shape requires approximation; original values retained."
+     ],
+     [
+      "ChainDiagnostic",
+      "Non-cone/hinge angle mode or non-sphere/capsule node shape requires approximation; original values retained."
+     ],
+     [
+      "ChainDiagnostic",
+      "Non-cone/hinge angle mode or non-sphere/capsule node shape requires approximation; original values retained."
+     ],
+     [
+      "ChainDiagnostic",
+      "Non-cone/hinge angle mode or non-sphere/capsule node shape requires approximation; original values retained."
+     ],
+     [
+      "ChainDiagnostic",
+      "Link 0 retained; cross-group solver equivalence is unsupported."
+     ],
+     [
+      "ChainDiagnostic",
+      "Link 1 retained; cross-group solver equivalence is unsupported."
+     ],
+     [
+      "ChainDiagnostic",
+      "Link 2 retained; cross-group solver equivalence is unsupported."
+     ],
+     [
+      "ChainDiagnostic",
+      "Link 3 retained; cross-group solver equivalence is unsupported."
+     ],
+     [
+      "ChainNativeApproximation",
+      "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import."
+     ],
+     [
+      "DefaultOpacity",
+      "No supported opacity mask is available. The material will be imported as opaque."
+     ],
+     [
+      "ApproximateMaterial",
+      "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+     ],
+     [
+      "KeptMeshPhysics",
+      "Kept the mesh's existing physics and post-process assignments."
+     ]
+    ]
+   }
+  ],
+  "reload": {
+   "pid": 41700,
+   "mesh": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Colliders/SK_em0600.SK_em0600",
+   "physics": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Colliders/PA_em0600_scudo.PA_em0600_scudo",
+   "blueprint": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Colliders/ABP_em0600_scudo"
+  },
+  "real-import-manifest": {
+   "fixtures": [
+    {
+     "source": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/character/enemy/em0600/em0600_scudo.chain.21",
+     "mesh": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Colliders/SK_em0600.SK_em0600",
+     "physics": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Colliders/PA_em0600_scudo.PA_em0600_scudo",
+     "blueprint": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Colliders/ABP_em0600_scudo",
+     "body_shapes": [
+      {
+       "bone": "WaistCloth_00_start",
+       "spheres": 1,
+       "capsules": 0
+      },
+      {
+       "bone": "WaistCloth_00_00",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_00_01",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_00_02",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_00_03",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_00_end",
+       "spheres": 1,
+       "capsules": 0
+      },
+      {
+       "bone": "WaistCloth_01_start",
+       "spheres": 1,
+       "capsules": 0
+      },
+      {
+       "bone": "WaistCloth_01_00",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_01_01",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_01_02",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_01_03",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_01_end",
+       "spheres": 1,
+       "capsules": 0
+      },
+      {
+       "bone": "WaistCloth_02_start",
+       "spheres": 1,
+       "capsules": 0
+      },
+      {
+       "bone": "WaistCloth_02_00",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_02_01",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_02_02",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_02_03",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_02_end",
+       "spheres": 1,
+       "capsules": 0
+      },
+      {
+       "bone": "WaistCloth_03_start",
+       "spheres": 1,
+       "capsules": 0
+      },
+      {
+       "bone": "WaistCloth_03_00",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_03_01",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_03_02",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_03_03",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_03_end",
+       "spheres": 1,
+       "capsules": 0
+      },
+      {
+       "bone": "WaistCloth_04_start",
+       "spheres": 1,
+       "capsules": 0
+      },
+      {
+       "bone": "WaistCloth_04_00",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_04_01",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_04_02",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_04_03",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "WaistCloth_04_end",
+       "spheres": 1,
+       "capsules": 0
+      },
+      {
+       "bone": "Hip",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "L_Thigh",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "L_Shin",
+       "spheres": 1,
+       "capsules": 1
+      },
+      {
+       "bone": "R_Thigh",
+       "spheres": 0,
+       "capsules": 1
+      },
+      {
+       "bone": "R_Shin",
+       "spheres": 1,
+       "capsules": 1
+      },
+      {
+       "bone": "Stomach",
+       "spheres": 0,
+       "capsules": 1
+      }
+     ],
+     "bodies": 36,
+     "constraints": 25
+    }
+   ]
+  }
+ }
+}
