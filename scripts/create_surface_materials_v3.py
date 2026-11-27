@@ -628,6 +628,13 @@ def create_surface(family, functions, textures, scratch):
                 weight = channel(layer_mask_sample, mask_channel)
                 if prefix == 'Layer':
                     weight = g.switch('UseLayerVertexColor', weight, channel(g.op('VertexColor'), 'R'))
+                    # DMC5 Env_MaterialBlend uses RGB normals, roughness/metal in their respective alphas.
+                    dmc_mask = lerp(g, weight, channel(layer_mask_sample, 'A'), g.param('Dmc5UseDissolveAlpha', 0))
+                    dmc_mask = g.op('SmoothStep', inputs={'Min': g.op('Constant', r=.01), 'Max': g.op('Constant', r=.99), 'Value': dmc_mask})
+                    weight = g.switch('UseDmc5MaterialBlend', weight, dmc_mask)
+                    layer_normal = g.switch('UseDmc5MaterialBlend', layer_normal, channel(layer_decoded, 'RGB'))
+                    layer_roughness = g.switch('UseDmc5MaterialBlend', layer_roughness, mul(g, channel(layer_packed, 'A'), g.param('LayerRoughness', 1)))
+                    layer_metallic = g.switch('UseDmc5MaterialBlend', layer_metallic, mul(g, channel(layer_base, 'A'), g.param('LayerMetallic', 1)))
                 weight = mul(g, weight, g.param('LayerBlend', 1))
                 layer_attributes = g.op('MakeMaterialAttributes', inputs={**roots, 'BaseColor': layer_base_color,
                                          'Normal': layer_normal, 'Roughness': layer_roughness, 'Metallic': layer_metallic})

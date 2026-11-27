@@ -1,0 +1,3220 @@
+{
+  "build": 24901913,
+  "engine": "UE 5.8 G004 D3D12 SM6",
+  "source_mdf": 6031,
+  "source_materials": 21700,
+  "source_masters": 793,
+  "source_routing": {
+    "Decal": {
+      "materials": 191,
+      "mdf": 145,
+      "modes": {
+        "translucent": 191
+      },
+      "masters": {
+        "MasterMaterial/Master/Env_Decal.mmtr": 181,
+        "MasterMaterial/Master/Env_Decal_DissolveSphere.mmtr": 5,
+        "MasterMaterial/Master/Env_Decal_InvisibleArea.mmtr": 5
+      }
+    },
+    "Eye": {
+      "materials": 48,
+      "mdf": 30,
+      "modes": {
+        "masked": 17,
+        "opaque": 31
+      },
+      "masters": {
+        "MasterMaterial/Master/Character_EyeParallax.mmtr": 15,
+        "MasterMaterial/Master/Character_Eye_FakeSphere.mmtr": 9,
+        "MasterMaterial/Master/Character_Eye_FakeSphere_BPDeath.mmtr": 4,
+        "MasterMaterial/Master/Character_Eye_FakeSphere_InvisibleArea.mmtr": 6,
+        "MasterMaterial/Master/Character_Eye_FakeSphere_InvisibleArea_BPDeath.mmtr": 3,
+        "MasterMaterial/Master/Character_Eye_FakeSphere_InvisibleArea_Todome.mmtr": 3,
+        "MasterMaterial/Master/Character_Eye_FakeSphere_M14_Statue.mmtr": 2,
+        "MasterMaterial/Master/Character_Eye_FakeSphere_TodomeSphereMask.mmtr": 6
+      }
+    },
+    "Foliage": {
+      "materials": 1,
+      "mdf": 1,
+      "modes": {
+        "masked": 1
+      },
+      "masters": {
+        "MasterMaterial/Master/Env_Swing.mmtr": 1
+      }
+    },
+    "Hair": {
+      "materials": 264,
+      "mdf": 256,
+      "modes": {
+        "masked": 255,
+        "opaque": 9
+      },
+      "masters": {
+        "MasterMaterial/Master/Character_Hair.mmtr": 136,
+        "MasterMaterial/Master/Character_Hair_Fire.mmtr": 11,
+        "MasterMaterial/Master/Character_Hair_Ice.mmtr": 11,
+        "MasterMaterial/Master/Character_Hair_Trans.mmtr": 41,
+        "MasterMaterial/Master/Character_Hair_TransColor.mmtr": 4,
+        "MasterMaterial/Master/Character_Hair_TransColor_Fire.mmtr": 1,
+        "MasterMaterial/Master/Character_Hair_TransColor_Ice.mmtr": 1,
+        "MasterMaterial/Master/Character_Hair_TransColor_Slow.mmtr": 1,
+        "MasterMaterial/Master/Character_Hair_TransColor_TransparentEX.mmtr": 1,
+        "MasterMaterial/Master/Character_Hair_TransColor_Vmode.mmtr": 1,
+        "MasterMaterial/Master/Character_Hair_TransColor_Wet.mmtr": 2,
+        "MasterMaterial/Master/Character_Hair_TransparentEX.mmtr": 9,
+        "MasterMaterial/Master/Character_Hair_Vmode.mmtr": 1,
+        "MasterMaterial/Master/Character_Hair_Wet.mmtr": 44
+      }
+    },
+    "Layered": {
+      "materials": 72,
+      "mdf": 58,
+      "modes": {
+        "masked": 2,
+        "opaque": 70
+      },
+      "masters": {
+        "MasterMaterial/Master/Env_MaterialBlend.mmtr": 72
+      }
+    },
+    "Skin": {
+      "materials": 172,
+      "mdf": 129,
+      "modes": {
+        "masked": 1,
+        "opaque": 171
+      },
+      "masters": {
+        "MasterMaterial/Master/Character_Default.mmtr": 172
+      }
+    },
+    "Surface": {
+      "materials": 20666,
+      "mdf": 5685,
+      "modes": {
+        "masked": 2832,
+        "opaque": 17013,
+        "translucent": 821
+      },
+      "masters": {
+        "Event/Common/Shader/material/shader_03_cs_BlendTexture_RigLogic_wet_00_000.mmtr": 3,
+        "Event/Common/Shader/material/shader_03_cs_Character_Default_00_001.mmtr": 15,
+        "Event/Common/Shader/material/shader_03_cs_Character_Default_8weight_wet_00_000.mmtr": 6,
+        "Event/Common/Shader/material/shader_03_cs_Character_Default_wet_00_000.mmtr": 12,
+        "Event/Common/Shader/material/shader_03_cs_Character_EmissiveSpreadAnim2_M_50_000.mmtr": 6,
+        "Event/Common/Shader/material/shader_03_cs_Character_EmissiveSpreadAnim_Reasonable_00_000.mmtr": 7,
+        "Event/Common/Shader/material/shader_03_cs_Character_Eye_FakeSphere_00_000.mmtr": 3,
+        "Event/Common/Shader/material/shader_03_cs_Character_Hair_wet_00_000.mmtr": 6,
+        "Event/Common/Shader/material/shader_03_cs_Character_Velvet_Fur_8weight_wet_00_000.mmtr": 7,
+        "Event/Common/Shader/material/shader_03_cs_Character_Velvet_Fur_Dual_8weight_wet_00_000.mmtr": 1,
+        "Event/Common/Shader/material/shader_03_cs_WetMaterial_00_000.mmtr": 2,
+        "Event/Common/Shader/material/shader_03_cs_trailer_01_000.mmtr": 5,
+        "Event/Mission01/m01_010/Shader/Material/Shader_03_cs_BloodWindow_50_001.mmtr": 1,
+        "Event/Mission01/m01_010/Shader/Material/Shader_03_cs_BloodWindow_50_002.mmtr": 1,
+        "Event/Mission01/m01_010/Shader/Material/Shader_03_cs_CreditMask_M_51_001.mmtr": 1,
+        "Event/Mission02/m02_100/Shader/material/shader_03_cs_trailer_00_000.mmtr": 4,
+        "Event/Mission02/m02_500/Shader/material/shader_03_cs_Character_EmissiveOverAll_8weight_M_50_000.mmtr": 1,
+        "Event/Mission02/m02_500/Shader/material/shader_03_cs_Character_EmissiveOverAll_M_50_000.mmtr": 1,
+        "Event/Mission02/m02_500/Shader/material/shader_03_cs_Character_EmissiveSpreadAnim_Reasonable_uv2_00_000.mmtr": 1,
+        "Event/Mission02/m02_500/Shader/material/shader_03_cs_Character_EyeParallax_Emissive_M_50_000.mmtr": 3,
+        "Event/Mission02/m02_500/Shader/material/shader_03_cs_Character_FakeEye_M_50_000.mmtr": 6,
+        "Event/Mission02/m02_500/Shader/material/shader_03_cs_Character_em5000_ChestVortex_M_50_000.mmtr": 2,
+        "Event/Mission03/m03_600/Shader/material/shader_03_cs_Character_EmissiveSpreadAnim_TextureScroll_M_50_000.mmtr": 1,
+        "Event/Mission03/m03_600/Shader/material/shader_03_cs_Character_FakeTransparent_M_50_000.mmtr": 1,
+        "Event/Mission03/m03_600/Shader/material/shader_03_cs_Character_em5300_EmissiveControl_M_50_000.mmtr": 4,
+        "Event/Mission03/m03_600/Shader/material/shader_03_cs_body_50_000.mmtr": 4,
+        "Event/Mission03/m03_600/Shader/material/shader_03_cs_eyelash_event_50_000.mmtr": 4,
+        "Event/Mission03/m03_600/Shader/material/shader_03_cs_hair_50_000.mmtr": 2,
+        "Event/Mission03/m03_600/Shader/material/shader_03_cs_head_50_000.mmtr": 2,
+        "Event/Mission04/m04_600/Shader/material/shader_03_cs_Character_EmissiveGradationColor_AddLim_M_50_000.mmtr": 1,
+        "Event/Mission04/m04_600/Shader/material/shader_03_cs_Character_em5200_M_50_000.mmtr": 2,
+        "Event/Mission04/m04_600/Shader/material/shader_03_cs_Character_em5200_Snake_M_50_000.mmtr": 2,
+        "Event/Mission04/m04_600/Shader/material/shader_03_cs_Character_em5200_Snake_M_50_001.mmtr": 2,
+        "Event/Mission04/m04_600/Shader/material/shader_03_cs_Env_FlowUV_Displacement_em5200_M_50_000.mmtr": 1,
+        "Event/Mission05/m05_500/Shader/material/shader_03_cs_Character_EmissiveSpreadAnim_M_50_000.mmtr": 3,
+        "Event/Mission06/m06_300/Shader/material/shader_03_cs_Character_BlendColor_OilyLight_8weight_M_50_000.mmtr": 1,
+        "Event/Mission06/m06_300/Shader/material/shader_03_cs_Character_EmissiveSpreadAnim_FlowNormalBlend_M_50_000.mmtr": 1,
+        "Event/Mission06/m06_300/Shader/material/shader_03_cs_Character_OilyLight_8weight_M_50_000.mmtr": 8,
+        "Event/Mission08/m08_500/Shader/Material/Shader_03_cs_Character_Default_M_00_000.mmtr": 23,
+        "Event/Mission08/m08_500/Shader/Material/Shader_03_cs_Character_EmissiveGradationColor_AddLim_M_00_000.mmtr": 2,
+        "Event/Mission08/m08_500/Shader/Material/Shader_03_cs_Character_EmissiveSpreadAnim2_M_00_000.mmtr": 2,
+        "Event/Mission08/m08_500/Shader/Material/Shader_03_cs_Character_EmissiveSpreadAnimOffsetMap_M_00_000.mmtr": 4,
+        "Event/Mission11/m11_101/Shader/Material/Shader_03_cs_M_Scar_50_000.mmtr": 2,
+        "Event/Mission11/m11_300/Shader/material/em5501_Death/shader_03_cs_Character_EmissiveSpreadAnim_Reasonable_Warp_M_50_000.mmtr": 1,
+        "Event/Mission11/m11_300/Shader/material/em5501_Death/shader_03_cs_Character_em5501_M_50_000.mmtr": 2,
+        "Event/Mission11/m11_300/Shader/material/shader_03_cs_Character_EmissiveSpreadAnim2_M_55_000.mmtr": 2,
+        "Event/Mission11/m11_300/Shader/material/shader_03_cs_Character_em0202_M_55_000.mmtr": 1,
+        "Event/Mission11/m11_300/Shader/material/shader_03_cs_Character_em5501_M_56_000.mmtr": 2,
+        "Event/Mission11/m11_300/Shader/material/shader_03_cs_Weapon_EmissiveAlphaTest_M_56_002.mmtr": 6,
+        "Event/Mission12/m12_101/Shader/Material/Shader_03_cs_lightinigMA_50_000.mmtr": 10,
+        "Event/Mission12/m12_300/Shader/Material/shader_03_cs_Character_Orb_Default3_M_50_000.mmtr": 1,
+        "Event/Mission12/m12_300/Shader/Material/shader_03_cs_bloodvessel_body_00_000.mmtr": 10,
+        "Event/Mission12/m12_300/Shader/Material/shader_03_cs_bloodvessel_coat_00_000.mmtr": 4,
+        "Event/Mission12/m12_300/Shader/Material/shader_03_cs_bloodvessel_face_00_000.mmtr": 2,
+        "Event/Mission12/m12_300/Shader/Material/shader_03_cs_bloodvessel_weapon_re_00_000.mmtr": 2,
+        "Event/Mission12/m12_300/Shader/Material/shader_03_cs_bloodvessel_weapon_sb_00_000.mmtr": 1,
+        "Event/Mission12/m12_404/Shader/Material/shader_03_cs_disappear_50_000.mmtr": 1,
+        "Event/Mission12/m12_404/Shader/Material/shader_03_cs_syakujyo_50_000.mmtr": 1,
+        "Event/Mission15/m15_300/Shader/material/shader_03_cs_Character_InvisibleArea_M_50_000.mmtr": 1,
+        "Event/Mission15/m15_300/Shader/material/shader_03_cs_Character_VertexAnimation_InvisibleArea_M_50_000.mmtr": 2,
+        "Event/Mission15/m15_300/Shader/material/shader_03_cs_Character_em5100_M_50_000.mmtr": 2,
+        "Event/Mission15/m15_300/Shader/material/shader_03_cs_Character_em5100_M_50_001.mmtr": 1,
+        "Event/Mission15/m15_300/Shader/material/shader_03_cs_Character_em5100_NabeWater_M_50_000.mmtr": 1,
+        "Event/Mission15/m15_300/Shader/material/shader_03_cs_Character_em5100_Nabe_M_50_000.mmtr": 1,
+        "Event/Mission15/m15_300/Shader/material/shader_03_cs_Env_EmissiveSpreadAnim_InvisibleArea_M_50_000.mmtr": 1,
+        "Event/Mission16/m16_300/Shader/material/shader_03_cs_Character_em5700_M_00_000.mmtr": 4,
+        "Event/Mission16/m16_300/Shader/material/shader_03_cs_Character_em5700_M_Fur_00_000.mmtr": 2,
+        "Event/Mission18/m18_700/Shader/material/shader_03_cs_Character_EmissiveGradationColor_InvisibleArea_04_000.mmtr": 1,
+        "Event/Mission18/m18_700/Shader/material/shader_03_cs_Character_em5800_Feather_M_02_000.mmtr": 1,
+        "Event/Mission18/m18_700/Shader/material/shader_03_cs_Character_em5800_M_02_000.mmtr": 3,
+        "Event/Mission18/m18_700/Shader/material/shader_03_cs_Character_em5801_M_03_000.mmtr": 1,
+        "Event/Mission18/m18_700/Shader/material/shader_03_cs_Character_em5802_Emissive_Warp_M_04_000.mmtr": 1,
+        "Event/Mission18/m18_700/Shader/material/shader_03_cs_Character_em5802_M_04_000.mmtr": 1,
+        "Event/Mission20/m20_100/Shader/material/shader_03_cs_Character_Default_nerohand_M_50_000.mmtr": 3,
+        "Event/Mission20/m20_100/Shader/material/shader_03_cs_Character_EmissiveMask_M_50_000.mmtr": 1,
+        "Event/Mission20/m20_100/Shader/material/shader_03_cs_Character_TransAstral_M_50_000.mmtr": 1,
+        "MasterMaterial/Master/BlendTexture_RigLogic.mmtr": 31,
+        "MasterMaterial/Master/BlendTexture_RigLogic_Astral.mmtr": 1,
+        "MasterMaterial/Master/BlendTexture_RigLogic_People.mmtr": 11,
+        "MasterMaterial/Master/BlendTexture_RigLogic_People_Wet.mmtr": 4,
+        "MasterMaterial/Master/BlendTexture_RigLogic_Trans.mmtr": 14,
+        "MasterMaterial/Master/BlendTexture_RigLogic_Wet.mmtr": 18,
+        "MasterMaterial/Master/BlendTexture_RigLogic_pl0200.mmtr": 4,
+        "MasterMaterial/Master/BlendTexture_RigLogic_pl0200_Wet.mmtr": 8,
+        "MasterMaterial/Master/BlendTexture_Riglogic_Teeth.mmtr": 71,
+        "MasterMaterial/Master/BlendTexture_Riglogic_Teeth_Trans.mmtr": 14,
+        "MasterMaterial/Master/Character_Astral.mmtr": 6,
+        "MasterMaterial/Master/Character_Astral2.mmtr": 8,
+        "MasterMaterial/Master/Character_Astral2_Trans.mmtr": 4,
+        "MasterMaterial/Master/Character_Astral_InvisibleArea.mmtr": 8,
+        "MasterMaterial/Master/Character_BeastCoreEffect.mmtr": 5,
+        "MasterMaterial/Master/Character_BlendColor_OilyLight_8weight.mmtr": 1,
+        "MasterMaterial/Master/Character_Default.mmtr": 1624,
+        "MasterMaterial/Master/Character_Default_8weight.mmtr": 49,
+        "MasterMaterial/Master/Character_Default_8weight_Trans.mmtr": 22,
+        "MasterMaterial/Master/Character_Default_8weight_Vmode.mmtr": 1,
+        "MasterMaterial/Master/Character_Default_DissolveSphere.mmtr": 3,
+        "MasterMaterial/Master/Character_Default_Trans.mmtr": 165,
+        "MasterMaterial/Master/Character_Default_Vanish.mmtr": 13,
+        "MasterMaterial/Master/Character_Default_Vmode.mmtr": 11,
+        "MasterMaterial/Master/Character_Emissive.mmtr": 137,
+        "MasterMaterial/Master/Character_EmissiveControl.mmtr": 2,
+        "MasterMaterial/Master/Character_EmissiveGradationColor.mmtr": 3,
+        "MasterMaterial/Master/Character_EmissiveGradationColor_AddLim.mmtr": 8,
+        "MasterMaterial/Master/Character_EmissiveGradationColor_AddLim_BPDeath.mmtr": 6,
+        "MasterMaterial/Master/Character_EmissiveGradationColor_AddLim_InvisibleSphere.mmtr": 2,
+        "MasterMaterial/Master/Character_EmissiveGradationColor_AddLim_Todome.mmtr": 6,
+        "MasterMaterial/Master/Character_EmissiveGradationColor_InvisibleArea.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveMask.mmtr": 49,
+        "MasterMaterial/Master/Character_EmissiveMask_Gauntlet.mmtr": 3,
+        "MasterMaterial/Master/Character_EmissiveOverAll_M14_Statue_8weight.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim.mmtr": 3,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim2.mmtr": 250,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim2_Appear.mmtr": 28,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim2_BPDeath.mmtr": 2,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim2_Death.mmtr": 37,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim2_InvisibleArea_Todome.mmtr": 3,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim2_Todome.mmtr": 33,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim2_Trans.mmtr": 16,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim2_Vmode.mmtr": 15,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim2_Wet.mmtr": 64,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim2_m17_MaoSpecial.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnimAddNoise.mmtr": 8,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnimAddNoise_InvisibleArea.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnimOffsetMap.mmtr": 4,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnimOffsetMap_BPDeath.mmtr": 4,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnimOffsetMap_Todome.mmtr": 4,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnimOffsetMap_Wet.mmtr": 4,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_BuildUp_Personality.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_BuildUp_Personality_Todome.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_BuildUp_Personality_Wet.mmtr": 2,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_FlowNormalBlend.mmtr": 33,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_GradationFade.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_GradationFade_Vmode.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_NormalBlend.mmtr": 6,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_NormalBlend_Death.mmtr": 2,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_NormalBlend_Todome.mmtr": 2,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Oily_Majin.mmtr": 20,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Oily_Majin_8weight.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Oily_Majin_BPDeath.mmtr": 4,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Oily_Majin_Todome.mmtr": 4,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Reasonable.mmtr": 17,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Reasonable_BPDeath.mmtr": 9,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Reasonable_M14.mmtr": 3,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Reasonable_M14_Statue.mmtr": 13,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Reasonable_Todome.mmtr": 9,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Reasonable_TodomeSphereMask_M14.mmtr": 12,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Reasonable_TodomeSphereMask_M14_8weight.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Reasonable_Warp.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Reasonable_Warp_BPDeath.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Reasonable_Warp_M14_Statue.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Reasonable_Warp_M14_Todome.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Reasonable_Warp_Todome.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_TextureScroll.mmtr": 2,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_TextureScroll_BPDeath.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_TextureScroll_M14_Statue.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_TextureScroll_M14_Todome.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_TextureScroll_Todome.mmtr": 1,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Todome.mmtr": 3,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Transparent.mmtr": 18,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_Transparent_BPDeath.mmtr": 2,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_VertexAnimation.mmtr": 5,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_VertexAnimation_Appear.mmtr": 4,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_VertexAnimation_Todome.mmtr": 6,
+        "MasterMaterial/Master/Character_EmissiveSpreadAnim_VertexAnimation_Wet.mmtr": 8,
+        "MasterMaterial/Master/Character_Emissive_TransMaterial.mmtr": 4,
+        "MasterMaterial/Master/Character_Enemy_Appear.mmtr": 18,
+        "MasterMaterial/Master/Character_Enemy_Death.mmtr": 22,
+        "MasterMaterial/Master/Character_Enemy_Default.mmtr": 37,
+        "MasterMaterial/Master/Character_Enemy_Default_8weight.mmtr": 1,
+        "MasterMaterial/Master/Character_Enemy_Default_8weight_BPDeath.mmtr": 1,
+        "MasterMaterial/Master/Character_Enemy_Default_BPDeath.mmtr": 10,
+        "MasterMaterial/Master/Character_Enemy_EmissiveAnim_VertexRotation_InvisibleArea.mmtr": 2,
+        "MasterMaterial/Master/Character_Enemy_EmissiveAnim_Warp_InvisibleArea.mmtr": 2,
+        "MasterMaterial/Master/Character_Enemy_Hair.mmtr": 4,
+        "MasterMaterial/Master/Character_Enemy_Hair_Todome.mmtr": 4,
+        "MasterMaterial/Master/Character_Enemy_Heartbeat_EmissiveSpreadAnim.mmtr": 18,
+        "MasterMaterial/Master/Character_Enemy_Heartbeat_EmissiveSpreadAnim_Appear.mmtr": 3,
+        "MasterMaterial/Master/Character_Enemy_Heartbeat_EmissiveSpreadAnim_Death.mmtr": 3,
+        "MasterMaterial/Master/Character_Enemy_Heartbeat_EmissiveSpreadAnim_Todome.mmtr": 3,
+        "MasterMaterial/Master/Character_Enemy_Heartbeat_EmissiveSpreadAnim_Wet.mmtr": 6,
+        "MasterMaterial/Master/Character_Enemy_Oily_EmissiveMask.mmtr": 29,
+        "MasterMaterial/Master/Character_Enemy_Oily_EmissiveMask_Appear.mmtr": 5,
+        "MasterMaterial/Master/Character_Enemy_Oily_EmissiveMask_Death.mmtr": 5,
+        "MasterMaterial/Master/Character_Enemy_Oily_EmissiveMask_Todome.mmtr": 5,
+        "MasterMaterial/Master/Character_Enemy_Oily_EmissiveMask_Wet.mmtr": 10,
+        "MasterMaterial/Master/Character_Enemy_Personality.mmtr": 12,
+        "MasterMaterial/Master/Character_Enemy_Personality_Appear.mmtr": 12,
+        "MasterMaterial/Master/Character_Enemy_Personality_Death.mmtr": 11,
+        "MasterMaterial/Master/Character_Enemy_Personality_Todome.mmtr": 10,
+        "MasterMaterial/Master/Character_Enemy_Personality_Wet.mmtr": 20,
+        "MasterMaterial/Master/Character_Enemy_Wet.mmtr": 41,
+        "MasterMaterial/Master/Character_Enemy_pl0100_8weight.mmtr": 4,
+        "MasterMaterial/Master/Character_Enemy_pl0100_Oily.mmtr": 15,
+        "MasterMaterial/Master/Character_Enemy_pl0100_Oily_Todome.mmtr": 15,
+        "MasterMaterial/Master/Character_Enemy_pl0100_Oily_Todome_8weight.mmtr": 4,
+        "MasterMaterial/Master/Character_EyeParallax_Emissive.mmtr": 7,
+        "MasterMaterial/Master/Character_EyeParallax_Emissive_BPDeath.mmtr": 3,
+        "MasterMaterial/Master/Character_EyeParallax_Emissive_M14_Statue.mmtr": 3,
+        "MasterMaterial/Master/Character_EyeParallax_Emissive_TodomeSphereMask.mmtr": 6,
+        "MasterMaterial/Master/Character_EyeTransparent.mmtr": 405,
+        "MasterMaterial/Master/Character_EyeTransparentEX.mmtr": 416,
+        "MasterMaterial/Master/Character_EyeTransparentEX_Reflective.mmtr": 5,
+        "MasterMaterial/Master/Character_FakeEye.mmtr": 6,
+        "MasterMaterial/Master/Character_FakeEye_BPDeath.mmtr": 6,
+        "MasterMaterial/Master/Character_FakeEye_M14_Statue.mmtr": 6,
+        "MasterMaterial/Master/Character_FakeEye_TodomeSphereMask.mmtr": 12,
+        "MasterMaterial/Master/Character_FakeSphereBlend.mmtr": 5,
+        "MasterMaterial/Master/Character_FakeTransparent.mmtr": 5,
+        "MasterMaterial/Master/Character_FakeTransparent_BPDeath.mmtr": 1,
+        "MasterMaterial/Master/Character_FakeTransparent_Todome.mmtr": 1,
+        "MasterMaterial/Master/Character_Fire.mmtr": 117,
+        "MasterMaterial/Master/Character_Fire_8weight.mmtr": 26,
+        "MasterMaterial/Master/Character_FlareEmissive.mmtr": 8,
+        "MasterMaterial/Master/Character_FlareEmissive_Trans.mmtr": 4,
+        "MasterMaterial/Master/Character_FlowUV_Displacement.mmtr": 4,
+        "MasterMaterial/Master/Character_GemBlend.mmtr": 2,
+        "MasterMaterial/Master/Character_GemBlend_Appear.mmtr": 2,
+        "MasterMaterial/Master/Character_GemBlend_Death.mmtr": 3,
+        "MasterMaterial/Master/Character_GemBlend_Todome.mmtr": 2,
+        "MasterMaterial/Master/Character_GemBlend_Wet.mmtr": 4,
+        "MasterMaterial/Master/Character_Ice.mmtr": 117,
+        "MasterMaterial/Master/Character_Ice_8weight.mmtr": 66,
+        "MasterMaterial/Master/Character_InvisibleArea.mmtr": 89,
+        "MasterMaterial/Master/Character_InvisibleArea_BPDeath.mmtr": 1,
+        "MasterMaterial/Master/Character_InvisibleArea_Vmode.mmtr": 2,
+        "MasterMaterial/Master/Character_Neon.mmtr": 9,
+        "MasterMaterial/Master/Character_OilyLight_8weight.mmtr": 14,
+        "MasterMaterial/Master/Character_OrbObject.mmtr": 17,
+        "MasterMaterial/Master/Character_Orb_Default.mmtr": 1,
+        "MasterMaterial/Master/Character_Orb_Default3.mmtr": 32,
+        "MasterMaterial/Master/Character_Orb_Distortion.mmtr": 3,
+        "MasterMaterial/Master/Character_Orb_Katamari.mmtr": 1,
+        "MasterMaterial/Master/Character_ReflectImage.mmtr": 1,
+        "MasterMaterial/Master/Character_Scar.mmtr": 5,
+        "MasterMaterial/Master/Character_Scar_Wet.mmtr": 2,
+        "MasterMaterial/Master/Character_Slow.mmtr": 99,
+        "MasterMaterial/Master/Character_Slow_8weight.mmtr": 16,
+        "MasterMaterial/Master/Character_Todome.mmtr": 47,
+        "MasterMaterial/Master/Character_Todome_8weight.mmtr": 1,
+        "MasterMaterial/Master/Character_TransAstral.mmtr": 14,
+        "MasterMaterial/Master/Character_TransAstral_Wet.mmtr": 6,
+        "MasterMaterial/Master/Character_TransMaterial.mmtr": 106,
+        "MasterMaterial/Master/Character_UVScroll_Displacement_Riquid.mmtr": 3,
+        "MasterMaterial/Master/Character_Velvet_8weight.mmtr": 9,
+        "MasterMaterial/Master/Character_Velvet_Detail_8weight.mmtr": 6,
+        "MasterMaterial/Master/Character_Velvet_Detail_8weight_Trans.mmtr": 8,
+        "MasterMaterial/Master/Character_Velvet_Detail_8weight_Vanish.mmtr": 2,
+        "MasterMaterial/Master/Character_Velvet_Detail_Todome_8weight.mmtr": 2,
+        "MasterMaterial/Master/Character_Velvet_Detail_Vmode_8weight.mmtr": 4,
+        "MasterMaterial/Master/Character_Velvet_Detail_pl0800_8weight.mmtr": 12,
+        "MasterMaterial/Master/Character_Velvet_Detail_pl0800_Wet_8weight.mmtr": 8,
+        "MasterMaterial/Master/Character_Velvet_Fur.mmtr": 1,
+        "MasterMaterial/Master/Character_Velvet_Fur_8weight.mmtr": 44,
+        "MasterMaterial/Master/Character_Velvet_Fur_8weight_Trans.mmtr": 46,
+        "MasterMaterial/Master/Character_Velvet_Fur_8weight_Vanish.mmtr": 4,
+        "MasterMaterial/Master/Character_Velvet_Fur_Dual_8weight.mmtr": 25,
+        "MasterMaterial/Master/Character_Velvet_Fur_Dual_8weight_Trans.mmtr": 12,
+        "MasterMaterial/Master/Character_Velvet_Fur_Dual_8weight_Vanish.mmtr": 2,
+        "MasterMaterial/Master/Character_Velvet_Fur_Dual_Fire_8weight.mmtr": 8,
+        "MasterMaterial/Master/Character_Velvet_Fur_Dual_Todome_8weight.mmtr": 2,
+        "MasterMaterial/Master/Character_Velvet_Fur_Dual_Vmode_8weight.mmtr": 5,
+        "MasterMaterial/Master/Character_Velvet_Fur_Dual_Wet_8weight.mmtr": 11,
+        "MasterMaterial/Master/Character_Velvet_Fur_Dual_pl0800_Wet_8weight.mmtr": 8,
+        "MasterMaterial/Master/Character_Velvet_Fur_Fire_8weight.mmtr": 27,
+        "MasterMaterial/Master/Character_Velvet_Fur_Slow_8weight.mmtr": 30,
+        "MasterMaterial/Master/Character_Velvet_Fur_Todome_8weight.mmtr": 4,
+        "MasterMaterial/Master/Character_Velvet_Fur_Vmode_8weight.mmtr": 8,
+        "MasterMaterial/Master/Character_Velvet_Fur_Wet_8weight.mmtr": 37,
+        "MasterMaterial/Master/Character_Velvet_Fur_pl0800_8weight.mmtr": 16,
+        "MasterMaterial/Master/Character_Velvet_Fur_pl0800_Wet_8weight.mmtr": 16,
+        "MasterMaterial/Master/Character_VertexAnimation_InvisibleArea.mmtr": 4,
+        "MasterMaterial/Master/Character_VertexAnimation_InvisibleArea_BPDeath.mmtr": 2,
+        "MasterMaterial/Master/Character_Wet.mmtr": 241,
+        "MasterMaterial/Master/Character_Wet_8weight.mmtr": 52,
+        "MasterMaterial/Master/Character_bakeVTX8bit.mmtr": 7,
+        "MasterMaterial/Master/Character_em0002_HeadSnake.mmtr": 10,
+        "MasterMaterial/Master/Character_em0002_HeadSnake_Appear.mmtr": 2,
+        "MasterMaterial/Master/Character_em0002_Snake.mmtr": 78,
+        "MasterMaterial/Master/Character_em0002_Snake_Appear.mmtr": 33,
+        "MasterMaterial/Master/Character_em0002_Snake_Death.mmtr": 33,
+        "MasterMaterial/Master/Character_em0100_Eye.mmtr": 25,
+        "MasterMaterial/Master/Character_em0100_Hip.mmtr": 5,
+        "MasterMaterial/Master/Character_em0100_Hip_Appear.mmtr": 4,
+        "MasterMaterial/Master/Character_em0100_Hip_Death.mmtr": 4,
+        "MasterMaterial/Master/Character_em0100_Hip_Todome.mmtr": 4,
+        "MasterMaterial/Master/Character_em0100_Hip_Wet.mmtr": 8,
+        "MasterMaterial/Master/Character_em0202.mmtr": 8,
+        "MasterMaterial/Master/Character_em0202_Appear.mmtr": 6,
+        "MasterMaterial/Master/Character_em0202_Death.mmtr": 6,
+        "MasterMaterial/Master/Character_em0202_Todome.mmtr": 6,
+        "MasterMaterial/Master/Character_em0202_Wet.mmtr": 12,
+        "MasterMaterial/Master/Character_em0300.mmtr": 4,
+        "MasterMaterial/Master/Character_em0300_Appear.mmtr": 4,
+        "MasterMaterial/Master/Character_em0300_Death.mmtr": 4,
+        "MasterMaterial/Master/Character_em0300_Todome.mmtr": 4,
+        "MasterMaterial/Master/Character_em0300_Wet.mmtr": 8,
+        "MasterMaterial/Master/Character_em0301_Spell.mmtr": 5,
+        "MasterMaterial/Master/Character_em0301_Spell_Appear.mmtr": 5,
+        "MasterMaterial/Master/Character_em0301_Spell_Death.mmtr": 5,
+        "MasterMaterial/Master/Character_em0301_Spell_Todome.mmtr": 5,
+        "MasterMaterial/Master/Character_em0301_Spell_Wet.mmtr": 10,
+        "MasterMaterial/Master/Character_em0500_MaskHair.mmtr": 3,
+        "MasterMaterial/Master/Character_em0500_MaskHair_Death.mmtr": 1,
+        "MasterMaterial/Master/Character_em0500_MaskHair_Todome.mmtr": 1,
+        "MasterMaterial/Master/Character_em0700_AppearPlane.mmtr": 3,
+        "MasterMaterial/Master/Character_em1000_01_Death.mmtr": 5,
+        "MasterMaterial/Master/Character_em5000_ChestVortex.mmtr": 2,
+        "MasterMaterial/Master/Character_em5000_ChestVortex_BPDeath.mmtr": 2,
+        "MasterMaterial/Master/Character_em5000_ChestVortex_M14_Statue.mmtr": 2,
+        "MasterMaterial/Master/Character_em5000_ChestVortex_M14_Todome.mmtr": 2,
+        "MasterMaterial/Master/Character_em5000_ChestVortex_Todome.mmtr": 2,
+        "MasterMaterial/Master/Character_em5100.mmtr": 9,
+        "MasterMaterial/Master/Character_em5100_BPDeath.mmtr": 3,
+        "MasterMaterial/Master/Character_em5100_Nabe.mmtr": 3,
+        "MasterMaterial/Master/Character_em5100_NabeWater.mmtr": 4,
+        "MasterMaterial/Master/Character_em5100_NabeWater_BPDeath.mmtr": 1,
+        "MasterMaterial/Master/Character_em5100_Nabe_BPDeath.mmtr": 1,
+        "MasterMaterial/Master/Character_em5100_Nabe_Todome.mmtr": 1,
+        "MasterMaterial/Master/Character_em5100_Todome.mmtr": 3,
+        "MasterMaterial/Master/Character_em5200.mmtr": 4,
+        "MasterMaterial/Master/Character_em5200_EmissiveGradationColor_AddLim.mmtr": 2,
+        "MasterMaterial/Master/Character_em5200_EmissiveGradationColor_AddLim_Todome.mmtr": 2,
+        "MasterMaterial/Master/Character_em5200_Snake.mmtr": 5,
+        "MasterMaterial/Master/Character_em5200_Snake_Todome.mmtr": 5,
+        "MasterMaterial/Master/Character_em5200_Todome.mmtr": 4,
+        "MasterMaterial/Master/Character_em5300_EmissiveControl.mmtr": 8,
+        "MasterMaterial/Master/Character_em5300_EmissiveControl_BPDeath.mmtr": 4,
+        "MasterMaterial/Master/Character_em5300_EmissiveControl_M14_Statue.mmtr": 4,
+        "MasterMaterial/Master/Character_em5300_EmissiveControl_M14_Todome.mmtr": 4,
+        "MasterMaterial/Master/Character_em5300_EmissiveControl_Todome.mmtr": 4,
+        "MasterMaterial/Master/Character_em5500_Tazuna.mmtr": 6,
+        "MasterMaterial/Master/Character_em5501.mmtr": 6,
+        "MasterMaterial/Master/Character_em5501_BPDeath.mmtr": 2,
+        "MasterMaterial/Master/Character_em5501_Cloak.mmtr": 47,
+        "MasterMaterial/Master/Character_em5501_Cloak_BPDeath.mmtr": 1,
+        "MasterMaterial/Master/Character_em5501_M14_Statue.mmtr": 2,
+        "MasterMaterial/Master/Character_em5501_M14_Todome.mmtr": 2,
+        "MasterMaterial/Master/Character_em5501_Todome.mmtr": 2,
+        "MasterMaterial/Master/Character_em5700_8weight.mmtr": 4,
+        "MasterMaterial/Master/Character_em5700_8weight_BPDeath.mmtr": 4,
+        "MasterMaterial/Master/Character_em5700_Fur_8weight.mmtr": 4,
+        "MasterMaterial/Master/Character_em5700_Fur_8weight_BPDeath.mmtr": 2,
+        "MasterMaterial/Master/Character_em5700_Todome_8weight.mmtr": 4,
+        "MasterMaterial/Master/Character_em5800.mmtr": 2,
+        "MasterMaterial/Master/Character_em5800_Feather.mmtr": 1,
+        "MasterMaterial/Master/Character_em5801.mmtr": 1,
+        "MasterMaterial/Master/Character_em5801_AppearAttack.mmtr": 2,
+        "MasterMaterial/Master/Character_em5801_CannonPrepare.mmtr": 1,
+        "MasterMaterial/Master/Character_em5801_CannonPrepareCore.mmtr": 1,
+        "MasterMaterial/Master/Character_em5801_Weapon.mmtr": 15,
+        "MasterMaterial/Master/Character_em5802.mmtr": 1,
+        "MasterMaterial/Master/Character_em5802_Emissive_Warp.mmtr": 2,
+        "MasterMaterial/Master/Character_em6000_Default.mmtr": 72,
+        "MasterMaterial/Master/Character_em6000_Vmode.mmtr": 24,
+        "MasterMaterial/Master/Character_it2010.mmtr": 7,
+        "MasterMaterial/Master/Character_pl0010_MajinBody.mmtr": 16,
+        "MasterMaterial/Master/Character_pl0010_MajinBody_Trans.mmtr": 10,
+        "MasterMaterial/Master/Character_pl0110_MajinBody_End_Trans.mmtr": 16,
+        "MasterMaterial/Master/Character_pl0110_MajinBody_Trans.mmtr": 32,
+        "MasterMaterial/Master/Character_pl0120_ShinMajinBody_Trans.mmtr": 9,
+        "MasterMaterial/Master/Character_pl0120_ShinMajinBody_Trans_8weight.mmtr": 2,
+        "MasterMaterial/Master/Character_pl0200_TattooBody.mmtr": 31,
+        "MasterMaterial/Master/Character_pl0200_TattooBody_Fire.mmtr": 25,
+        "MasterMaterial/Master/Character_pl0200_TattooBody_Ice.mmtr": 28,
+        "MasterMaterial/Master/Character_pl0200_TattooBody_Slow.mmtr": 28,
+        "MasterMaterial/Master/Character_pl0200_TattooBody_Vmode.mmtr": 7,
+        "MasterMaterial/Master/Character_pl0200_TattooBody_Wet.mmtr": 56,
+        "MasterMaterial/Master/Character_pl0310_ShinMajinBody_Trans.mmtr": 11,
+        "MasterMaterial/Master/Character_qwpm5900_01b.mmtr": 1,
+        "MasterMaterial/Master/Character_sm0382_Base.mmtr": 5,
+        "MasterMaterial/Master/Character_wp00_011_Counter.mmtr": 4,
+        "MasterMaterial/Master/Character_wp0700_00.mmtr": 1,
+        "MasterMaterial/Master/Character_wp0700_00_Todome.mmtr": 1,
+        "MasterMaterial/Master/Character_wp08_001_InvisibleArea.mmtr": 1,
+        "MasterMaterial/Master/Charactor_pl0100_Cloak.mmtr": 8,
+        "MasterMaterial/Master/CubeMapGetter.mmtr": 1,
+        "MasterMaterial/Master/Env_Alpha.mmtr": 121,
+        "MasterMaterial/Master/Env_AlphaExpensive.mmtr": 1,
+        "MasterMaterial/Master/Env_AlphaExpensive_Reflective.mmtr": 11,
+        "MasterMaterial/Master/Env_AlphaTest.mmtr": 325,
+        "MasterMaterial/Master/Env_AlphaTest_Dissolve.mmtr": 1,
+        "MasterMaterial/Master/Env_AlphaTest_DissolveSphere.mmtr": 77,
+        "MasterMaterial/Master/Env_AlphaTest_Dissolve_Doujyo.mmtr": 1,
+        "MasterMaterial/Master/Env_AlphaTest_InvisibleArea.mmtr": 6,
+        "MasterMaterial/Master/Env_AlphaTest_TransColor.mmtr": 3,
+        "MasterMaterial/Master/Env_AlphaTest_VisibleMap.mmtr": 1,
+        "MasterMaterial/Master/Env_Alpha_DissolveSphere.mmtr": 4,
+        "MasterMaterial/Master/Env_Alpha_Gritter.mmtr": 31,
+        "MasterMaterial/Master/Env_Alpha_Mark.mmtr": 9,
+        "MasterMaterial/Master/Env_Alpha_Reflective_InvisibleArea.mmtr": 12,
+        "MasterMaterial/Master/Env_BloodFalls.mmtr": 1,
+        "MasterMaterial/Master/Env_BloodFountain.mmtr": 2,
+        "MasterMaterial/Master/Env_BloodRaod.mmtr": 4,
+        "MasterMaterial/Master/Env_BloodyPalace_Gem.mmtr": 5,
+        "MasterMaterial/Master/Env_BloodyPalace_Gem_Warp.mmtr": 4,
+        "MasterMaterial/Master/Env_BrokenDisplay.mmtr": 5,
+        "MasterMaterial/Master/Env_BrokenDisplay2.mmtr": 1,
+        "MasterMaterial/Master/Env_CarPaint.mmtr": 78,
+        "MasterMaterial/Master/Env_CarPaint_EmissiveGradationColor.mmtr": 1,
+        "MasterMaterial/Master/Env_CarPaint_InvisibleArea.mmtr": 18,
+        "MasterMaterial/Master/Env_DecalLite.mmtr": 13,
+        "MasterMaterial/Master/Env_Default.mmtr": 7878,
+        "MasterMaterial/Master/Env_Default_8weight.mmtr": 13,
+        "MasterMaterial/Master/Env_Default_DissolveSphere.mmtr": 873,
+        "MasterMaterial/Master/Env_Default_DissolveSphere_8weight.mmtr": 6,
+        "MasterMaterial/Master/Env_Default_InvisibleArea.mmtr": 90,
+        "MasterMaterial/Master/Env_Detail.mmtr": 16,
+        "MasterMaterial/Master/Env_Detail_BP.mmtr": 3,
+        "MasterMaterial/Master/Env_Detail_emissivemaskblend.mmtr": 41,
+        "MasterMaterial/Master/Env_Detail_emissivemaskblend_DissolveSphere.mmtr": 6,
+        "MasterMaterial/Master/Env_Emissive.mmtr": 250,
+        "MasterMaterial/Master/Env_EmissiveAlphaTest.mmtr": 5,
+        "MasterMaterial/Master/Env_EmissiveSpreadAnim.mmtr": 112,
+        "MasterMaterial/Master/Env_EmissiveSpreadAnim_InvisibleArea.mmtr": 3,
+        "MasterMaterial/Master/Env_EmissiveSpreadAnim_InvisibleArea_BPDeath.mmtr": 1,
+        "MasterMaterial/Master/Env_EmissiveSpreadAnim_InvisibleArea_Todome.mmtr": 1,
+        "MasterMaterial/Master/Env_Emissive_AlphaTest_Dissolve.mmtr": 2,
+        "MasterMaterial/Master/Env_Emissive_Cloud_Transparent.mmtr": 2,
+        "MasterMaterial/Master/Env_Emissive_DissolveSphere.mmtr": 12,
+        "MasterMaterial/Master/Env_Emissive_Transparent.mmtr": 11,
+        "MasterMaterial/Master/Env_EndingGlass.mmtr": 22,
+        "MasterMaterial/Master/Env_Enemy_MakaijuCore0.mmtr": 1,
+        "MasterMaterial/Master/Env_Enemy_MakaijuCore_8weight.mmtr": 3,
+        "MasterMaterial/Master/Env_FakeCubeMapRefract.mmtr": 12,
+        "MasterMaterial/Master/Env_FakeCubeMap_BP.mmtr": 1,
+        "MasterMaterial/Master/Env_FakeCubeMap_BlendNormal.mmtr": 3,
+        "MasterMaterial/Master/Env_FakeCubeMap_Trans.mmtr": 27,
+        "MasterMaterial/Master/Env_FakeCubeMap_Trans_m17_300.mmtr": 4,
+        "MasterMaterial/Master/Env_FakePanoramaMap.mmtr": 1,
+        "MasterMaterial/Master/Env_FlagBreeze.mmtr": 2,
+        "MasterMaterial/Master/Env_FlowMap_Blend.mmtr": 18,
+        "MasterMaterial/Master/Env_FlowMap_Transparent.mmtr": 3,
+        "MasterMaterial/Master/Env_FlowUV.mmtr": 5,
+        "MasterMaterial/Master/Env_FlowUV_AlphaTest.mmtr": 12,
+        "MasterMaterial/Master/Env_FlowUV_Blend.mmtr": 6,
+        "MasterMaterial/Master/Env_FlowUV_ColorControl.mmtr": 3,
+        "MasterMaterial/Master/Env_FlowUV_Displacement.mmtr": 3,
+        "MasterMaterial/Master/Env_FlowUV_Displacement_Decal.mmtr": 8,
+        "MasterMaterial/Master/Env_FlowUV_Displacement_DissolveSphere.mmtr": 2,
+        "MasterMaterial/Master/Env_FlowUV_Displacement_UVAppearance.mmtr": 3,
+        "MasterMaterial/Master/Env_FlowUV_Displacement_em5200.mmtr": 1,
+        "MasterMaterial/Master/Env_FlowUV_EmissiveAnimation.mmtr": 1,
+        "MasterMaterial/Master/Env_FlowUV_Transparent.mmtr": 1,
+        "MasterMaterial/Master/Env_Ice.mmtr": 15,
+        "MasterMaterial/Master/Env_IceBlend.mmtr": 43,
+        "MasterMaterial/Master/Env_IceBlend_Trans.mmtr": 41,
+        "MasterMaterial/Master/Env_IceTrans.mmtr": 1,
+        "MasterMaterial/Master/Env_Ice_Emissive.mmtr": 4,
+        "MasterMaterial/Master/Env_Interior.mmtr": 19,
+        "MasterMaterial/Master/Env_Lymph.mmtr": 2,
+        "MasterMaterial/Master/Env_M17GoundNeedle.mmtr": 1,
+        "MasterMaterial/Master/Env_Majora.mmtr": 4,
+        "MasterMaterial/Master/Env_Majora_DissolveSphere.mmtr": 1,
+        "MasterMaterial/Master/Env_MakaiLock.mmtr": 16,
+        "MasterMaterial/Master/Env_Makai_Single.mmtr": 65,
+        "MasterMaterial/Master/Env_Makai_Single_DissolveSphere.mmtr": 2,
+        "MasterMaterial/Master/Env_Makaiju.mmtr": 592,
+        "MasterMaterial/Master/Env_MakaijuCore.mmtr": 3,
+        "MasterMaterial/Master/Env_MakaijuCore_Death.mmtr": 7,
+        "MasterMaterial/Master/Env_Makaiju_Death2.mmtr": 76,
+        "MasterMaterial/Master/Env_Makaiju_Death_Detail.mmtr": 1,
+        "MasterMaterial/Master/Env_MassBlood_Test.mmtr": 1,
+        "MasterMaterial/Master/Env_MirrorMaterial.mmtr": 15,
+        "MasterMaterial/Master/Env_Mission08_BloodWarp.mmtr": 8,
+        "MasterMaterial/Master/Env_Mission08_BloodWarpTube.mmtr": 8,
+        "MasterMaterial/Master/Env_Mission10_Blend.mmtr": 109,
+        "MasterMaterial/Master/Env_Mission10_Default.mmtr": 831,
+        "MasterMaterial/Master/Env_Mission10_Default_DissolveSphere.mmtr": 25,
+        "MasterMaterial/Master/Env_Mission10_HeartBeat.mmtr": 2,
+        "MasterMaterial/Master/Env_Mission10_M17.mmtr": 9,
+        "MasterMaterial/Master/Env_Mission10_MaskAnim.mmtr": 13,
+        "MasterMaterial/Master/Env_Mission10_Regeneration.mmtr": 5,
+        "MasterMaterial/Master/Env_Mission10_TransColor.mmtr": 1,
+        "MasterMaterial/Master/Env_Mission10_VisibleMap.mmtr": 1,
+        "MasterMaterial/Master/Env_Mission10_m13_100.mmtr": 1,
+        "MasterMaterial/Master/Env_Mission10_sm0150.mmtr": 1,
+        "MasterMaterial/Master/Env_Mission16Boss_Land_FireToIce.mmtr": 46,
+        "MasterMaterial/Master/Env_Mission16Boss_Land_Fire_Fire.mmtr": 46,
+        "MasterMaterial/Master/Env_Mission16Boss_Land_IceToFire.mmtr": 46,
+        "MasterMaterial/Master/Env_Mission16Boss_Water_DryToWet.mmtr": 24,
+        "MasterMaterial/Master/Env_Mission16Boss_Water_Wet.mmtr": 24,
+        "MasterMaterial/Master/Env_Mission16Boss_Water_WetToIce.mmtr": 48,
+        "MasterMaterial/Master/Env_MorphAppearanace_SphereMask.mmtr": 12,
+        "MasterMaterial/Master/Env_MorphAppearance.mmtr": 24,
+        "MasterMaterial/Master/Env_MorphAppearance_WaveAnim.mmtr": 1,
+        "MasterMaterial/Master/Env_MorphAppearance_sm1007.mmtr": 35,
+        "MasterMaterial/Master/Env_NormalBlend_Transparent.mmtr": 1,
+        "MasterMaterial/Master/Env_NormalRoughnessBlend.mmtr": 84,
+        "MasterMaterial/Master/Env_NormalRoughnessBlend_DissolveSphere.mmtr": 2,
+        "MasterMaterial/Master/Env_Oily.mmtr": 127,
+        "MasterMaterial/Master/Env_Oily_8weight.mmtr": 3,
+        "MasterMaterial/Master/Env_Oily_DissolveSphere.mmtr": 2,
+        "MasterMaterial/Master/Env_Oily_Trans.mmtr": 7,
+        "MasterMaterial/Master/Env_PanoramaReflect.mmtr": 2,
+        "MasterMaterial/Master/Env_Parallax.mmtr": 2,
+        "MasterMaterial/Master/Env_ParallaxAlpha.mmtr": 4,
+        "MasterMaterial/Master/Env_ParallaxBlend2.mmtr": 15,
+        "MasterMaterial/Master/Env_ParallaxBlend_SphereMask.mmtr": 16,
+        "MasterMaterial/Master/Env_ParallaxDyed.mmtr": 48,
+        "MasterMaterial/Master/Env_ParallaxDyed_DissolveSphere.mmtr": 58,
+        "MasterMaterial/Master/Env_ParallaxPermiationEmissive.mmtr": 92,
+        "MasterMaterial/Master/Env_ParallaxSphere.mmtr": 1,
+        "MasterMaterial/Master/Env_PowerFruit.mmtr": 2,
+        "MasterMaterial/Master/Env_PowerFruit_Gem.mmtr": 5,
+        "MasterMaterial/Master/Env_RoughnessBlend.mmtr": 106,
+        "MasterMaterial/Master/Env_RoughnessBlend_DissolveSphere.mmtr": 4,
+        "MasterMaterial/Master/Env_Sea.mmtr": 16,
+        "MasterMaterial/Master/Env_Sea_Albedo_SphereMaskAlphaTest.mmtr": 11,
+        "MasterMaterial/Master/Env_Sea_Decal.mmtr": 1,
+        "MasterMaterial/Master/Env_SecondaryColorBlend.mmtr": 12,
+        "MasterMaterial/Master/Env_ShouMakaiju.mmtr": 22,
+        "MasterMaterial/Master/Env_ShouMakaiju_Death.mmtr": 10,
+        "MasterMaterial/Master/Env_SummonTable.mmtr": 8,
+        "MasterMaterial/Master/Env_SummonTable_Trans.mmtr": 14,
+        "MasterMaterial/Master/Env_Swing_Emissive.mmtr": 6,
+        "MasterMaterial/Master/Env_Swing_Emissive_DissolveSphere.mmtr": 8,
+        "MasterMaterial/Master/Env_Swing_Leaves.mmtr": 19,
+        "MasterMaterial/Master/Env_Swing_Leaves_TransColor.mmtr": 10,
+        "MasterMaterial/Master/Env_Swing_TransColor.mmtr": 11,
+        "MasterMaterial/Master/Env_Swing_WaveAnimation_TransColor.mmtr": 1,
+        "MasterMaterial/Master/Env_TransColor.mmtr": 36,
+        "MasterMaterial/Master/Env_TransMaterial.mmtr": 5,
+        "MasterMaterial/Master/Env_TransMaterial_RenderTarget.mmtr": 52,
+        "MasterMaterial/Master/Env_WaterLine.mmtr": 165,
+        "MasterMaterial/Master/Env_Waterfall2.mmtr": 3,
+        "MasterMaterial/Master/Env_WaveEmissiveEffect_Warp.mmtr": 1,
+        "MasterMaterial/Master/Env_WavePattern.mmtr": 1,
+        "MasterMaterial/Master/Env_sm0382_nhbDoor.mmtr": 3,
+        "MasterMaterial/Master/Env_sm0382_nhbdoor_Liquid.mmtr": 2,
+        "MasterMaterial/Master/Env_sm0541.mmtr": 1,
+        "MasterMaterial/Master/Env_sm0542.mmtr": 1,
+        "MasterMaterial/Master/Env_sm0542_Core.mmtr": 1,
+        "MasterMaterial/Master/Env_sm0875_l12Breakwall.mmtr": 2,
+        "MasterMaterial/Master/Env_sm0906.mmtr": 3,
+        "MasterMaterial/Master/Env_sm1059.mmtr": 1,
+        "MasterMaterial/Master/Env_sm8006_Shoumakaiju_Base.mmtr": 2,
+        "MasterMaterial/Master/Env_sm8006_Shoumakaiju_Hige.mmtr": 4,
+        "MasterMaterial/Master/Event_CigaretteAsh.mmtr": 1,
+        "MasterMaterial/Master/Event_CigarettePaper.mmtr": 1,
+        "MasterMaterial/Master/Event_CigaretteTop.mmtr": 1,
+        "MasterMaterial/Master/Seal2_Appear.mmtr": 4,
+        "MasterMaterial/Master/Seal2_Battle.mmtr": 4,
+        "MasterMaterial/Master/Seal2_Disappear.mmtr": 4,
+        "MasterMaterial/Master/Seal_Eye.mmtr": 3,
+        "MasterMaterial/Master/SealhellWall.mmtr": 3,
+        "MasterMaterial/Master/Weapon_Blood_InvisibleArea.mmtr": 2,
+        "MasterMaterial/Master/Weapon_Blood_InvisibleArea_Vmode.mmtr": 2,
+        "MasterMaterial/Master/Weapon_EmissiveAlphaTest.mmtr": 8,
+        "MasterMaterial/Master/Weapon_EmissiveMask.mmtr": 1,
+        "MasterMaterial/Master/Weapon_EmissiveSpreadAnim_Reasonable_AlphaTest.mmtr": 1,
+        "MasterMaterial/Master/Weapon_wp01_004_Emissive.mmtr": 6,
+        "MasterMaterial/Master/Weapon_wp01_009_EmissiveAlphaTest.mmtr": 12,
+        "MasterMaterial/Master/Weapon_wp01_010_FaustHat.mmtr": 4,
+        "MasterMaterial/Master/em0500_EyeBomb.mmtr": 3,
+        "MasterMaterial/Master/em0500_EyeBomb_Appear.mmtr": 1,
+        "MasterMaterial/Master/emr5400_AttackNeedle.mmtr": 2,
+        "MasterMaterial/Master/emr5400_NeedleIndicationPlane.mmtr": 2,
+        "MasterMaterial/Master/sm1525_l18_bossTimer01.mmtr": 1,
+        "MasterMaterial/Preset/Env_AlphaTest_TwosideWeight8.mmtr": 2,
+        "RE_ENGINE_LIBRARY/MasterMaterial/Master/Constant_Simple.mmtr": 1,
+        "RE_ENGINE_LIBRARY/MasterMaterial/Master/Env_Default.mmtr": 1,
+        "RE_ENGINE_LIBRARY/VFX_Library/Shader/shader_basic_standard.mmtr": 1,
+        "UI/GUI/ui9000/shader/ui9000_00.mmtr": 1,
+        "UI/MasterMaterial/AudioWaveDistortion.mmtr": 1,
+        "UI/MasterMaterial/BPClear_Emissive.mmtr": 1,
+        "UI/MasterMaterial/BPFailed_BG.mmtr": 1,
+        "UI/MasterMaterial/BP_Result_Fade.mmtr": 1,
+        "UI/MasterMaterial/Black.mmtr": 1,
+        "UI/MasterMaterial/BloodClear_GUI.mmtr": 1,
+        "UI/MasterMaterial/BloodySmoke.mmtr": 1,
+        "UI/MasterMaterial/BulletEffect_GUI.mmtr": 1,
+        "UI/MasterMaterial/BurningVerse.mmtr": 2,
+        "UI/MasterMaterial/Character_Default_GUI_V_SERVANT.mmtr": 3,
+        "UI/MasterMaterial/Character_Default_V_ServantGauge_GUI.mmtr": 1,
+        "UI/MasterMaterial/Character_Emissive_Alpha.mmtr": 3,
+        "UI/MasterMaterial/Character_Emissive_GUI.mmtr": 19,
+        "UI/MasterMaterial/Character_Emissive_MufflerBack_GUI.mmtr": 5,
+        "UI/MasterMaterial/Character_Orb_Default_GUI.mmtr": 9,
+        "UI/MasterMaterial/DTEffect.mmtr": 1,
+        "UI/MasterMaterial/DT_GageRecover_GUI.mmtr": 1,
+        "UI/MasterMaterial/DT_Gauge_GUI.mmtr": 1,
+        "UI/MasterMaterial/DT_Gauge_in_GUI.mmtr": 1,
+        "UI/MasterMaterial/DT_Possible.mmtr": 1,
+        "UI/MasterMaterial/EAtext_GUI.mmtr": 1,
+        "UI/MasterMaterial/ERtext_GUI.mmtr": 1,
+        "UI/MasterMaterial/EnemyAppearance_GUI.mmtr": 1,
+        "UI/MasterMaterial/Enemy_HP_Target_V2.mmtr": 1,
+        "UI/MasterMaterial/Env_Default_GUI.mmtr": 1,
+        "UI/MasterMaterial/Exceed.mmtr": 3,
+        "UI/MasterMaterial/FakeGaugeMaterial_GUI.mmtr": 1,
+        "UI/MasterMaterial/FakeGaugeTDTMaterial_GUI.mmtr": 1,
+        "UI/MasterMaterial/FakeHPGaugeMaterial_GUI.mmtr": 3,
+        "UI/MasterMaterial/FakeItemMaterial_GUI.mmtr": 1,
+        "UI/MasterMaterial/FakePhotoMaterial_GUI.mmtr": 2,
+        "UI/MasterMaterial/FakeRoyalGaugeMaterial_GUI.mmtr": 1,
+        "UI/MasterMaterial/FakeTextureBloom.mmtr": 1,
+        "UI/MasterMaterial/FakeWeaponMaterial_GUI.mmtr": 19,
+        "UI/MasterMaterial/Focus.mmtr": 1,
+        "UI/MasterMaterial/GUIMesh_SelectBar.mmtr": 16,
+        "UI/MasterMaterial/GUI_BloodyPalace_Failed.mmtr": 1,
+        "UI/MasterMaterial/GUI_BloodyPalace_Success.mmtr": 1,
+        "UI/MasterMaterial/GUI_BlueRoseEffect.mmtr": 1,
+        "UI/MasterMaterial/GUI_EX.mmtr": 1,
+        "UI/MasterMaterial/GUI_Enemy_Photo.mmtr": 1,
+        "UI/MasterMaterial/GUI_FakeDirt.mmtr": 1,
+        "UI/MasterMaterial/GUI_HUD_Base.mmtr": 1,
+        "UI/MasterMaterial/GUI_Loading.mmtr": 2,
+        "UI/MasterMaterial/GUI_LoadingBar.mmtr": 1,
+        "UI/MasterMaterial/GUI_Makaiju.mmtr": 1,
+        "UI/MasterMaterial/GUI_Menu_Base.mmtr": 2,
+        "UI/MasterMaterial/GUI_PolyMask.mmtr": 1,
+        "UI/MasterMaterial/GUI_ProgressBar.mmtr": 1,
+        "UI/MasterMaterial/GUI_TextTexture.mmtr": 1,
+        "UI/MasterMaterial/GUI_TrueDevilTriggerGauge.mmtr": 1,
+        "UI/MasterMaterial/GUI_TrueDevilTrrigerGaugePossible.mmtr": 1,
+        "UI/MasterMaterial/GUI_V_nightmare_DT.mmtr": 1,
+        "UI/MasterMaterial/GameOverDirectCloud.mmtr": 1,
+        "UI/MasterMaterial/Glass_Default.mmtr": 1,
+        "UI/MasterMaterial/Glass_Default_v2.mmtr": 10,
+        "UI/MasterMaterial/Glass_Default_v2_Boss.mmtr": 1,
+        "UI/MasterMaterial/HpGaugeShader_GUI.mmtr": 3,
+        "UI/MasterMaterial/JukeBoxAnalyzer.mmtr": 1,
+        "UI/MasterMaterial/Logo.mmtr": 1,
+        "UI/MasterMaterial/MMT_Film_GUIMesh.mmtr": 1,
+        "UI/MasterMaterial/NunchakuChain.mmtr": 1,
+        "UI/MasterMaterial/PastDistortion_adjustment_GUIMesh.mmtr": 1,
+        "UI/MasterMaterial/ResultCrackMap.mmtr": 1,
+        "UI/MasterMaterial/ResultGlass.mmtr": 12,
+        "UI/MasterMaterial/ResultGlassStart.mmtr": 1,
+        "UI/MasterMaterial/RoyalGuardEffect.mmtr": 1,
+        "UI/MasterMaterial/SR_GUI.mmtr": 4,
+        "UI/MasterMaterial/SR_Gauge_GUI.mmtr": 7,
+        "UI/MasterMaterial/SecretMission_Fade.mmtr": 1,
+        "UI/MasterMaterial/SecretVision.mmtr": 1,
+        "UI/MasterMaterial/SecretVisionDirection.mmtr": 1,
+        "UI/MasterMaterial/ServantGaugeAIEffect.mmtr": 1,
+        "UI/MasterMaterial/Smoke_00.mmtr": 1,
+        "UI/MasterMaterial/SpectrumBloomCircleArc.mmtr": 3,
+        "UI/MasterMaterial/SpectrumBloomCircle_ABCD_All.mmtr": 1,
+        "UI/MasterMaterial/SpectrumBloomCircle_ABCD_All_Transparent.mmtr": 1,
+        "UI/MasterMaterial/SpectrumBloomCircle_S.mmtr": 3,
+        "UI/MasterMaterial/SpectrumBloomCircle_S_All.mmtr": 1,
+        "UI/MasterMaterial/SpectrumBloomCircle_S_All_Transparent.mmtr": 1,
+        "UI/MasterMaterial/StylishPt_Burn.mmtr": 1,
+        "UI/MasterMaterial/TDT_Gauge_Effect.mmtr": 1,
+        "UI/MasterMaterial/TDT_Gauge_GUI.mmtr": 1,
+        "UI/MasterMaterial/Target_2nd.mmtr": 1,
+        "UI/MasterMaterial/TitleLogo_Emissive_Alpha.mmtr": 1,
+        "UI/MasterMaterial/TitleLogo_Emissive_Alpha_T2.mmtr": 2,
+        "UI/MasterMaterial/UV_Polar_Conversion.mmtr": 1,
+        "UI/MasterMaterial/V_Sphere.mmtr": 1,
+        "UI/MasterMaterial/V_Target.mmtr": 1,
+        "UI/MasterMaterial/WindowCoursor.mmtr": 2,
+        "UI/MasterMaterial/WindowMask_Circle_3Point.mmtr": 2,
+        "UI/MasterMaterial/WindowMask_Circle_Transition.mmtr": 2,
+        "UI/MasterMaterial/Window_NoiseFade.mmtr": 1,
+        "UI/MasterMaterial/ui3601/mat_Dot_GUIMesh.mmtr": 2,
+        "UI/MasterMaterial/ui3601/mm_ampm_glow_GUIMesh.mmtr": 1,
+        "UI/MasterMaterial/ui3601/mm_ampm_longGlow_GUIMesh.mmtr": 1,
+        "UI/MasterMaterial/ui3601/mm_month_glow_GUIMesh.mmtr": 1,
+        "UI/MasterMaterial/ui3601/mm_num_glow_GUIMesh.mmtr": 1,
+        "UI/MasterMaterial/ui3601/mm_num_longGlow_GUIMesh.mmtr": 1,
+        "UI/Mesh/ui0012/tex/defaultShader.mmtr": 1,
+        "UI/Mesh/ui1027/HUD_Vergil_mmt.mmtr": 1,
+        "UI/Mesh/ui1027/HUDframe.mmtr": 1,
+        "UI/Mesh/ui3200/Mat_GlassPointSide_master.mmtr": 1,
+        "UI/Mesh/ui3200/Mat_Glass_master.mmtr": 3,
+        "UI/Mesh/ui3200/ResultCrackMap_Vergil.mmtr": 1,
+        "UI/Mesh/ui3200/glow_master.mmtr": 1,
+        "UI/Mesh/ui3200/mat_GlassTrans_master.mmtr": 1,
+        "UI/TextMaterial/MasterMaterial/CharacterSelectBase_Text.mmtr": 1,
+        "UI/TextMaterial/MasterMaterial/MaterialText_Blur.mmtr": 1,
+        "UI/TextMaterial/MasterMaterial/MaterialText_Burnig_WorldPos.mmtr": 1,
+        "UI/TextMaterial/MasterMaterial/MaterialText_CircleGradientRotate_WorldPos.mmtr": 1,
+        "UI/TextMaterial/MasterMaterial/MaterialText_CircleGradient_WorldPos.mmtr": 33,
+        "UI/TextMaterial/MasterMaterial/MaterialText_CircleGradient_WorldPos_GameOver.mmtr": 1,
+        "alphaTest/Character/Aso_test/Env_detail/002/DetailTestLI.mmtr": 1,
+        "alphaTest/Character/Aso_test/_ModelTest/CubeMapGetter.mmtr": 1,
+        "systems/rendering/defaultShader.mmtr": 46
+      }
+    },
+    "Unlit": {
+      "materials": 280,
+      "mdf": 192,
+      "modes": {
+        "masked": 158,
+        "opaque": 122
+      },
+      "masters": {
+        "VFX/Mesh/MESH_Weapon/wp00_010_0000/wp00_010_0000_masterMat.mmtr": 1,
+        "VFX/Mesh/MESH_Weapon/wp01_000_0000/Character_EmissiveMask.mmtr": 3,
+        "VFX/Mesh/MESH_Weapon/wp01_006_0000/Weapon_EmissiveSpreadAnim_Reasonable_AlphaTest.mmtr": 1,
+        "VFX/Shader/Shader_Chain/shader_Chain_000_00.mmtr": 2,
+        "VFX/Shader/Shader_Character/em0300/shader_03_em0300_000_00.mmtr": 1,
+        "VFX/Shader/Shader_Character/em0300/shader_03_em0300_003_00.mmtr": 1,
+        "VFX/Shader/Shader_Character/em0301/mesh_03_em0301_000_00.mmtr": 1,
+        "VFX/Shader/Shader_Character/em2100/shader_03_em2100_000_00.mmtr": 1,
+        "VFX/Shader/Shader_Character/em2100/shader_03_em2100_001_00.mmtr": 1,
+        "VFX/Shader/Shader_Character/em5000/shader_03_em5000_000_00.mmtr": 1,
+        "VFX/Shader/Shader_Character/em5400/mesh_03_em5400_002_00.mmtr": 1,
+        "VFX/Shader/Shader_Character/em5900/shader_03_em5900_000_00.mmtr": 1,
+        "VFX/Shader/Shader_Character/pl0120/shader_03_pl0120_001_00.mmtr": 1,
+        "VFX/Shader/Shader_Character/pl0120/shader_03_pl0120_003_00.mmtr": 58,
+        "VFX/Shader/Shader_Character/pl0120/shader_03_pl0120_003_01.mmtr": 1,
+        "VFX/Shader/Shader_Character/pl0300/shader_03_pl0300_000_02.mmtr": 1,
+        "VFX/Shader/Shader_Character/pl0300/shader_03_pl0300_000_03.mmtr": 1,
+        "VFX/Shader/Shader_Character/pl0300/shader_03_pl0300_000_05.mmtr": 2,
+        "VFX/Shader/Shader_Character/pl0800/shader_03_pl0800_000_00.mmtr": 64,
+        "VFX/Shader/Shader_Common/shader_03_000_01.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_03_000_02.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_03_000_04.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_03_001_00.mmtr": 4,
+        "VFX/Shader/Shader_Common/shader_03_002_00.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_03_003_00.mmtr": 5,
+        "VFX/Shader/Shader_Common/shader_03_003_01.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_03_004_00.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_03_005_00.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_03_006_00.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_03_006_02.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_Character_Default_Dissolve_vfx.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_MeshEmitter.mmtr": 2,
+        "VFX/Shader/Shader_Common/shader_basic_standard.mmtr": 22,
+        "VFX/Shader/Shader_Common/shader_basic_standard_Emissive.mmtr": 2,
+        "VFX/Shader/Shader_Common/shader_basic_standard_VertexAnim.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_basic_standard_alpha.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_basic_standard_vtxpatternanim.mmtr": 5,
+        "VFX/Shader/Shader_Common/shader_dissolve_standard.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_dissolve_standard_Emissive.mmtr": 3,
+        "VFX/Shader/Shader_Common/shader_dissolve_standard_Reflection.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_dissolve_standard_alpha.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_distortion_Emissive.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_distortion_standard.mmtr": 7,
+        "VFX/Shader/Shader_Common/shader_distortion_standard_glass_to_black.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_standard_VertexAnimation.mmtr": 1,
+        "VFX/Shader/Shader_Common/shader_waterfall_distortion.mmtr": 1,
+        "VFX/Shader/Shader_CutScene/Shader_CS_m01_501/Shader_03_cs_yamato_50_000.mmtr": 1,
+        "VFX/Shader/Shader_CutScene/Shader_CS_m12_240/Shader_03_cs_M_BladeTrail_50_001.mmtr": 1,
+        "VFX/Shader/Shader_CutScene/Shader_CS_m12_240/mesh_03_cs_M_DashTrail_52_002.mmtr": 1,
+        "VFX/Shader/Shader_CutScene/Shader_CS_m12_400/shader_03_cs_maken_00_000.mmtr": 1,
+        "VFX/Shader/Shader_CutScene/Shader_CS_m12_400/shader_03_cs_maken_00_001.mmtr": 1,
+        "VFX/Shader/Shader_CutScene/Shader_CS_m16_300/shader_03_cs_huan_00_000.mmtr": 1,
+        "VFX/Shader/Shader_CutScene/Shader_CS_m16_300/shader_03_cs_it2103_00_000.mmtr": 1,
+        "VFX/Shader/Shader_CutScene/Shader_CS_m16_300/shader_03_cs_kesyou_00_000.mmtr": 1,
+        "VFX/Shader/Shader_CutScene/Shader_CS_m16_300/shader_03_cs_moya_00_000.mmtr": 1,
+        "VFX/Shader/Shader_CutScene/Shader_CS_m16_300/shader_03_cs_vertex_00_000.mmtr": 1,
+        "VFX/Shader/Shader_CutScene/Shader_CS_m18_100/shader_03_cs_spaceCutTrans_00_000.mmtr": 1,
+        "VFX/Shader/Shader_CutScene/Shader_CS_m18_100/shader_03_cs_spaceCut_00_000.mmtr": 1,
+        "VFX/Shader/Shader_Environment/Location02/shader_03_l02_000_00.mmtr": 3,
+        "VFX/Shader/Shader_Environment/Location12/shader_03_l12_000_00.mmtr": 4,
+        "VFX/Shader/Shader_Environment/Location14/shader_03_l14_000_00.mmtr": 1,
+        "VFX/Shader/Shader_Environment/Location22/shader_03_l22_001_00.mmtr": 1,
+        "VFX/Shader/Shader_Environment/shader_Environment_000_00.mmtr": 4,
+        "VFX/Shader/Shader_Environment/shader_Environment_001_00.mmtr": 1,
+        "VFX/Shader/Shader_Environment/shader_Environment_002_02.mmtr": 1,
+        "VFX/Shader/Shader_Environment/shader_Environment_002_04.mmtr": 1,
+        "VFX/Shader/Shader_Environment/shader_Environment_002_05.mmtr": 1,
+        "VFX/Shader/Shader_Environment/shader_Environment_002_09.mmtr": 6,
+        "VFX/Shader/Shader_Environment/shader_Environment_003_00.mmtr": 1,
+        "VFX/Shader/Shader_Props/sm1596/shader_03_sm1596_000_00.mmtr": 1,
+        "VFX/Shader/Shader_UI/Menu/MissionMenu/MM_Location07/shader_03_mml07_00_000.mmtr": 2,
+        "VFX/Shader/Shader_UI/Title/shader_03_imageplane_00_000.mmtr": 1,
+        "VFX/Shader/Shader_Weapon/wp00_011_0000/shader_03_wp00_011_0000_00.mmtr": 4,
+        "VFX/Shader/Shader_Weapon/wp00_011_0000/shader_03_wp00_011_0000_01.mmtr": 1,
+        "VFX/Shader/Shader_Weapon/wp00_011_0000/shader_03_wp00_011_0000_02.mmtr": 1,
+        "VFX/Shader/Shader_Weapon/wp00_012_0000/shadaer_03_wp00_012_0000_00.mmtr": 2,
+        "VFX/Shader/Shader_Weapon/wp00_013_0000/shader_03_wp00_013_0000_00.mmtr": 3,
+        "VFX/Shader/Shader_Weapon/wp00_013_0000/shader_03_wp00_013_0000_01.mmtr": 2,
+        "VFX/Shader/Shader_Weapon/wp01_007_0000/shader_03_wp01_007_0000_00.mmtr": 3,
+        "VFX/Shader/Shader_Weapon/wp01_007_0000/shader_03_wp01_007_0000_01.mmtr": 1,
+        "VFX/Shader/Shader_Weapon/wp01_007_0000/shader_03_wp01_007_0000_02.mmtr": 1,
+        "VFX/Shader/Shader_Weapon/wp01_010_0000/shader_03_wp01_010_0000_00_00.mmtr": 5,
+        "VFX/Shader/Shader_Weapon/wp03_000_0000/shader_03_wp03_000_0000_00_00.mmtr": 1,
+        "VFX/VFX_Resource/VFX_Mesh/vfx_mesh_dmc5_003_0000/SparkMasterMat.mmtr": 1,
+        "VFX/VFX_Shader/test.mmtr": 3
+      }
+    },
+    "Water": {
+      "materials": 6,
+      "mdf": 2,
+      "modes": {
+        "translucent": 6
+      },
+      "masters": {
+        "MasterMaterial/Master/Env_WaterfallTrans2.mmtr": 6
+      }
+    }
+  },
+  "shader_programs": {
+    "surface": {
+      "file": "natives/x64/mastermaterial/master/env_default.mmtr.1808168797",
+      "file_sha256": "20a6c2d3792383ad916526c8e91401da96fe128696ab702e5b7a3bd189668f20",
+      "DXBC_offset": "0xa6ae6",
+      "DXBC_sha256": "19b416baf475d87bc3031d85460df3f2fa8409d4c7828f727661944085fea6ab",
+      "DXBC_stage": "ps_5_0",
+      "reflected_float_textures": {
+        "CubemapSRV": "t9",
+        "BaseMetalMap": "t13",
+        "NormalRoughnessMap": "t14"
+      }
+    },
+    "skin": {
+      "file": "natives/x64/mastermaterial/master/character_default.mmtr.1808168797",
+      "file_sha256": "fcf83eaa4ccd0e7858cd038b0caed4757689e162a9d4855062dcecbf9140f557",
+      "DXBC_offset": "0x732a8",
+      "DXBC_sha256": "f140ab940f6252c5a038c39c45d685f5700e9023fcf6f58117d04165a942d89c",
+      "DXBC_stage": "ps_5_0",
+      "reflected_float_textures": {
+        "BaseMetalMap": "t1",
+        "NormalRoughnessMap": "t2",
+        "AlphaTranslucentOcclusionSSSMap": "t3"
+      }
+    },
+    "layered": {
+      "file": "natives/x64/mastermaterial/master/env_materialblend.mmtr.1808168797",
+      "file_sha256": "09b7bd4e1dab919ff35e4f61c9e7b715d59c1561c840c088ff005c04fa205557",
+      "DXBC_offset": "0x71db1",
+      "DXBC_sha256": "2551eb232c61154ea1b20e6c2896cda0a3c4ed36b5e18f7ad47ad4b8d0ead4eb",
+      "DXBC_stage": "ps_5_0",
+      "reflected_float_textures": {
+        "MatA_BaseMetalMap": "t0",
+        "MatA_NormalRoughnessMap": "t1",
+        "MatB_BaseMetalMap": "t2",
+        "MatB_NormalRoughnessMap": "t3",
+        "BlendMaskMap": "t4"
+      }
+    },
+    "hair": {
+      "file": "natives/x64/mastermaterial/master/character_hair.mmtr.1808168797",
+      "file_sha256": "38fe5c922c46cecdb8890f9d35b7cadfda639897d3934d4da37b486f961c4238",
+      "DXBC_offset": "0xc531d",
+      "DXBC_sha256": "f0677c1472a690c70a6398520da96bd8c2c0fc65a5c5dbb80ce9f9c91a8de922",
+      "DXBC_stage": "ps_5_0",
+      "reflected_float_textures": {
+        "CubemapSRV": "t9",
+        "LimLight_FakeNormalMap": "t14",
+        "BaseShiftMap": "t15",
+        "NormalRoughnessMap": "t16",
+        "AlphaTranslucentOcclusionSSSMap": "t17",
+        "TimeLock_EmissiveColor": "t18"
+      }
+    },
+    "foliage": {
+      "file": "natives/x64/mastermaterial/master/env_swing.mmtr.1808168797",
+      "file_sha256": "7793841e277538651ac5b5c7588cd2efae7d46f8bdcc02e34f033d343a375ee2",
+      "DXBC_offset": "0xd38b2",
+      "DXBC_sha256": "020f2bd590f0437df4c006956671d3f78ec534aeda05d93847b9a83f157df755",
+      "DXBC_stage": "ps_5_0",
+      "reflected_float_textures": {
+        "CubemapSRV": "t9",
+        "BaseAlphaMap": "t13",
+        "NormalRoughnessMap": "t14"
+      }
+    },
+    "eye": {
+      "file": "natives/x64/mastermaterial/master/character_eyeparallax.mmtr.1808168797",
+      "file_sha256": "507d248f2e2ef997f6d89b66d51838c2ec811f01ba9ec570be0b1bbaad5c3779",
+      "DXBC_offset": "0x71d4e",
+      "DXBC_sha256": "d9cab9d45091057dfc9c78b47e8e9759ac6abefb1f4fa93db775d720efbfb493",
+      "DXBC_stage": "ps_5_0",
+      "reflected_float_textures": {
+        "FakeSpecularMap": "t1",
+        "BaseHightMap": "t2",
+        "NormalRoughnessMap": "t3"
+      }
+    },
+    "water": {
+      "file": "natives/x64/mastermaterial/master/env_waterfalltrans2.mmtr.1808168797",
+      "file_sha256": "780ddbee8c3feac30ed99e66964e738edbf0599a7f7282c2594e49774c46fae0",
+      "DXBC_offset": "0x90e41",
+      "DXBC_sha256": "245272fbba0b65841e055b7e1d6c497885d6bf8e7d75b4fc69e33acbcee585f3",
+      "DXBC_stage": "ps_5_0",
+      "reflected_float_textures": {
+        "NoneBlendmaskDisplacementSSSMap": "t0",
+        "Trans_BaseAlphaMap": "t1",
+        "Trans_NormalRoughnessMap": "t2",
+        "WaterBaseAlphaMap": "t3",
+        "WaterNormalRoughnessMap": "t4",
+        "BaseAlphaMap": "t5",
+        "NormalRoughnessMap": "t6"
+      }
+    },
+    "decal": {
+      "file": "natives/x64/mastermaterial/master/env_decal.mmtr.1808168797",
+      "file_sha256": "ca4a095c5ac208532a1eddff351aaf69d12f7cca78745d347aaddc42b8912eaa",
+      "DXBC_offset": "0x3795b",
+      "DXBC_sha256": "108c5ec1ce28455617c57a155e2aabcdd52b379d447520ae3f11d30ca9037960",
+      "DXBC_stage": "ps_5_0",
+      "reflected_float_textures": {
+        "CubemapSRV": "t9",
+        "BaseMetalMap": "t13",
+        "NormalRoughnessMap": "t14",
+        "AlphaTranslucentOcclusionSSSMap": "t15"
+      }
+    },
+    "unlit": {
+      "file": "natives/x64/vfx/shader/shader_weapon/wp01_010_0000/shader_03_wp01_010_0000_00_00.mmtr.1808168797",
+      "file_sha256": "72409d0a71bb51f2250694bbbab1a1fa7754986e04b9630b2c3d70b4fe6fcff0",
+      "DXBC_offset": "0x72a15",
+      "DXBC_sha256": "8e037c47e381fe6e64cccbe246adf97d0f303303f334d169d05c7735137f51c9",
+      "DXBC_stage": "ps_5_0",
+      "reflected_float_textures": {
+        "InnerMaterial_ALBM": "t1",
+        "InnerMaterial_NRMR": "t2",
+        "AlbedoMaskMap": "t3",
+        "NormalRoughnessMap": "t4"
+      }
+    },
+    "nero_tint": {
+      "file": "natives/x64/mastermaterial/master/character_eyetransparent.mmtr.1808168797",
+      "file_sha256": "b8aac1818137f10fb38e22e61a9ab8bed223f254059d6fe0b449ab24634574b5",
+      "DXBC_offset": "0x7a33a",
+      "DXBC_sha256": "ffb52a8b798335c36a16c6ba72f93d218ab5b08846a041853fda120e0c581cd3",
+      "DXBC_stage": "ps_5_0",
+      "reflected_float_textures": {
+        "CubemapSRV": "t4",
+        "BaseAlphaMap": "t5"
+      }
+    },
+    "nero_reflect": {
+      "file": "natives/x64/mastermaterial/master/character_eyetransparentex.mmtr.1808168797",
+      "file_sha256": "ad2a81d523a355e2930b3475202ca80cce4d3f052455eedcb9d844a51b6d362d",
+      "DXBC_offset": "0x9a6f3",
+      "DXBC_sha256": "4bc950bc54d39a592a83d48c949657b2f409531a7aca9eb9191d20662981ce61",
+      "DXBC_stage": "ps_5_0",
+      "reflected_float_textures": {
+        "CubemapSRV": "t9",
+        "ReflectImage": "t13",
+        "ReflectMask": "t14",
+        "FakeSpecularMap": "t15",
+        "NormalRoughnessMap": "t16"
+      }
+    }
+  },
+  "selection": "Nero + character/prop/environment MDF selected by master and directory, including all 6 Water and sole Foliage records. Representative imports, not random statistical sampling.",
+  "samples": [
+    {
+      "path": "character/player/pl0000_nero/pl0000_01_head/pl0000_01.mdf2",
+      "sha256": "ef72b093e907aa59e78f604fa32b2df3e943c7b6ab82e6834caa2fd80fb33b8a",
+      "source_records": 10,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "SurfaceApproximation": 7
+      },
+      "instances": [
+        {
+          "name": "MI_m_beard",
+          "family": "M_DD2SurfaceV3_Hair",
+          "mr": "MR_DD2SurfaceV3_Hair_Masked_TwoSided_69f51754d7d11fec45264e402245ddd7",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_pl0000_03_albm.T_pl0000_03_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_pl0000_03_nrmr.T_Linear_pl0000_03_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_pl0000_03_atos.T_Linear_pl0000_03_atos"
+          }
+        },
+        {
+          "name": "MI_m_eye",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_pl0000_eye_albm.T_pl0000_eye_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_pl0000_eye_nrmr.T_Linear_pl0000_eye_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_eye_emissive_atos.T_Linear_eye_emissive_atos"
+          }
+        },
+        {
+          "name": "MI_m_eyebrow",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Masked_TwoSided_438d41edf5af6743a2d791ff69fef4a1",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_pl0000_eyebrow_albm.T_pl0000_eyebrow_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_pl0000_eyebrow_nrmr.T_Linear_pl0000_eyebrow_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_pl0000_eyebrow_atos.T_Linear_pl0000_eyebrow_atos"
+          }
+        },
+        {
+          "name": "MI_m_eyeduct",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Translucent_OneSided_00fceeb447229dd4d238dcd626dc158d",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_eyeduct_alba.T_eyeduct_alba"
+          }
+        },
+        {
+          "name": "MI_m_eyelash",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_TwoSided_6ce07fbf51a623eedb95b8e55ee94d0b",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_eyelash_albm.T_eyelash_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_eyelash_nrmr.T_Linear_eyelash_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_eyelash_atos.T_Linear_eyelash_atos"
+          }
+        },
+        {
+          "name": "MI_m_eyeouter",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Translucent_OneSided_a729a7d84a7cecb64fc587d4cad15c39",
+          "textures": {
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_eyeouter_nrm.T_Linear_eyeouter_nrm"
+          }
+        },
+        {
+          "name": "MI_m_eyeshadow",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Translucent_OneSided_00fceeb447229dd4d238dcd626dc158d",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_eyeshadow_alba.T_eyeshadow_alba"
+          }
+        },
+        {
+          "name": "MI_m_eyewet",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Translucent_OneSided_a729a7d84a7cecb64fc587d4cad15c39",
+          "textures": {
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_eyewet_nrm.T_Linear_eyewet_nrm"
+          }
+        },
+        {
+          "name": "MI_m_head",
+          "family": "M_DD2SurfaceV3_Skin",
+          "mr": "MR_DD2SurfaceV3_Skin_Opaque_OneSided_8e5172fdefb4e12ec5d92988aef9c0c3",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_pl0000_head_cm0_albm.T_pl0000_head_cm0_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_pl0000_head_wm0_nrmr.T_Linear_pl0000_head_wm0_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_pl0000_head_atos.T_Linear_pl0000_head_atos"
+          }
+        },
+        {
+          "name": "MI_m_teeth",
+          "family": "M_DD2SurfaceV3_Skin",
+          "mr": "MR_DD2SurfaceV3_Skin_Opaque_OneSided_8e5172fdefb4e12ec5d92988aef9c0c3",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_pl0000_teeth_albm.T_pl0000_teeth_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_teeth_nrmr.T_Linear_teeth_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/0/T_Linear_teeth_atos.T_Linear_teeth_atos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "character/people/pl3000_malea/pl3000_11_head_event/pl3000_11.mdf2",
+      "sha256": "94215fe0d76a2e92075ce7ac81cdc2ad35d179e0897721e1fd3a79a88fbb5a85",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "SurfaceApproximation": 2
+      },
+      "instances": [
+        {
+          "name": "MI_m_eye",
+          "family": "M_DD2SurfaceV3_Eye",
+          "mr": "MR_DD2SurfaceV3_Eye_Opaque_OneSided_632afa686033f0326d3c3d9e8da59ab9",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/1/T_pl3000_eye_albm.T_pl3000_eye_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/1/T_Linear_people_eye_nrmr.T_Linear_people_eye_nrmr"
+          }
+        },
+        {
+          "name": "MI_m_eyelash",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Masked_TwoSided_438d41edf5af6743a2d791ff69fef4a1",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/1/T_people_eyelash_albm.T_people_eyelash_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/1/T_Linear_people_eyelash_nrmr.T_Linear_people_eyelash_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/1/T_Linear_people_eyelash_atos.T_Linear_people_eyelash_atos"
+          }
+        },
+        {
+          "name": "MI_m_eyeshadow",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Translucent_OneSided_00fceeb447229dd4d238dcd626dc158d",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/1/T_people_eyeshadow_alba.T_people_eyeshadow_alba"
+          }
+        },
+        {
+          "name": "MI_m_eyewet",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Translucent_OneSided_a729a7d84a7cecb64fc587d4cad15c39",
+          "textures": {
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/1/T_Linear_nullnormalroughness.T_Linear_nullnormalroughness"
+          }
+        },
+        {
+          "name": "MI_m_head",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/1/T_pl3000_head_cm0_albm.T_pl3000_head_cm0_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/1/T_Linear_pl3000_head_wm0_nrmr.T_Linear_pl3000_head_wm0_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/1/T_Linear_nullatos.T_Linear_nullatos"
+          }
+        },
+        {
+          "name": "MI_m_teeth",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/1/T_people_teeth_albm.T_people_teeth_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/1/T_Linear_people_teeth_nrmr.T_Linear_people_teeth_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/1/T_Linear_nullatos.T_Linear_nullatos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "character/people/pl3200_malec/pl3200_11_head_event/pl3200_11.mdf2",
+      "sha256": "4f0496a6c8f8b529292b5d85489d84f950f0683945d2557ae1b1470f6f9d6903",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "SurfaceApproximation": 4
+      },
+      "instances": [
+        {
+          "name": "MI_m_eye",
+          "family": "M_DD2SurfaceV3_Eye",
+          "mr": "MR_DD2SurfaceV3_Eye_Opaque_OneSided_632afa686033f0326d3c3d9e8da59ab9",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/2/T_pl3200_eye_albm.T_pl3200_eye_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/2/T_Linear_people_eye_nrmr.T_Linear_people_eye_nrmr"
+          }
+        },
+        {
+          "name": "MI_m_eyelash",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Masked_TwoSided_4476a213d9bcfdb97e68bcac52ab8527",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/2/T_people_eyelash_albm.T_people_eyelash_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/2/T_Linear_people_eyelash_nrmr.T_Linear_people_eyelash_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/2/T_Linear_people_eyelash_atos.T_Linear_people_eyelash_atos"
+          }
+        },
+        {
+          "name": "MI_m_eyeshadow",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Translucent_OneSided_00fceeb447229dd4d238dcd626dc158d",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/2/T_people_eyeshadow_alba.T_people_eyeshadow_alba"
+          }
+        },
+        {
+          "name": "MI_m_eyewet",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Translucent_OneSided_a729a7d84a7cecb64fc587d4cad15c39",
+          "textures": {
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/2/T_Linear_nullnormalroughness.T_Linear_nullnormalroughness"
+          }
+        },
+        {
+          "name": "MI_m_head",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/2/T_pl3200_head_cm0_albm.T_pl3200_head_cm0_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/2/T_Linear_pl3200_head_wm0_nrmr.T_Linear_pl3200_head_wm0_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/2/T_Linear_nullatos.T_Linear_nullatos"
+          }
+        },
+        {
+          "name": "MI_m_teeth",
+          "family": "M_DD2SurfaceV3_Skin",
+          "mr": "MR_DD2SurfaceV3_Skin_Opaque_OneSided_8e5172fdefb4e12ec5d92988aef9c0c3",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/2/T_people_teeth_albm.T_people_teeth_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/2/T_Linear_people_teeth_nrmr.T_Linear_people_teeth_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/2/T_Linear_nullatos.T_Linear_nullatos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "character/people/pl3300_maled/pl3300_11_head_event/pl3300_11.mdf2",
+      "sha256": "ff59413ef99d8e92687b494a87395d8f7ddbca495b81c0dcf9fb0ff186935903",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "SurfaceApproximation": 4
+      },
+      "instances": [
+        {
+          "name": "MI_m_eye",
+          "family": "M_DD2SurfaceV3_Eye",
+          "mr": "MR_DD2SurfaceV3_Eye_Opaque_OneSided_632afa686033f0326d3c3d9e8da59ab9",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/3/T_pl3300_eye_albm.T_pl3300_eye_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/3/T_Linear_people_eye_nrmr.T_Linear_people_eye_nrmr"
+          }
+        },
+        {
+          "name": "MI_m_eyelash",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Masked_TwoSided_4476a213d9bcfdb97e68bcac52ab8527",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/3/T_people_eyelash_albm.T_people_eyelash_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/3/T_Linear_people_eyelash_nrmr.T_Linear_people_eyelash_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/3/T_Linear_people_eyelash_atos.T_Linear_people_eyelash_atos"
+          }
+        },
+        {
+          "name": "MI_m_eyeshadow",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Translucent_OneSided_00fceeb447229dd4d238dcd626dc158d",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/3/T_people_eyeshadow_alba.T_people_eyeshadow_alba"
+          }
+        },
+        {
+          "name": "MI_m_eyewet",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Translucent_OneSided_a729a7d84a7cecb64fc587d4cad15c39",
+          "textures": {
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/3/T_Linear_nullnormalroughness.T_Linear_nullnormalroughness"
+          }
+        },
+        {
+          "name": "MI_m_head",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/3/T_pl3300_head_cm0_albm.T_pl3300_head_cm0_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/3/T_Linear_pl3300_head_wm0_nrmr.T_Linear_pl3300_head_wm0_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/3/T_Linear_nullatos.T_Linear_nullatos"
+          }
+        },
+        {
+          "name": "MI_m_teeth",
+          "family": "M_DD2SurfaceV3_Skin",
+          "mr": "MR_DD2SurfaceV3_Skin_Opaque_OneSided_8e5172fdefb4e12ec5d92988aef9c0c3",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/3/T_people_teeth_albm.T_people_teeth_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/3/T_Linear_people_teeth_nrmr.T_Linear_people_teeth_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/3/T_Linear_nullatos.T_Linear_nullatos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "character/people/pl3300_maled/pl3300_body/pl3300.mdf2",
+      "sha256": "96b6ea277d66978ab2514a1c279e0df4bac55a3591c4d4b4334e003c5acabdf3",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "SurfaceApproximation": 1
+      },
+      "instances": [
+        {
+          "name": "MI_m_body",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_pl3300_body_albm.T_pl3300_body_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_Linear_pl3300_body_nrmr.T_Linear_pl3300_body_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_Linear_pl3300_body_atos.T_Linear_pl3300_body_atos"
+          }
+        },
+        {
+          "name": "MI_m_button",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_nullwhite.T_nullwhite",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_Linear_nullnormal.T_Linear_nullnormal"
+          }
+        },
+        {
+          "name": "MI_m_hair",
+          "family": "M_DD2SurfaceV3_Hair",
+          "mr": "MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_pl3300_03_albm.T_pl3300_03_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_Linear_pl3300_03_nrmr.T_Linear_pl3300_03_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_Linear_pl3300_03_atos.T_Linear_pl3300_03_atos"
+          }
+        },
+        {
+          "name": "MI_m_hand",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_pl3300_hand_albm.T_pl3300_hand_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_Linear_male_hand_nrmr.T_Linear_male_hand_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_Linear_male_hand_atos.T_Linear_male_hand_atos"
+          }
+        },
+        {
+          "name": "MI_m_leg",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_pl3300_leg_albm.T_pl3300_leg_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_Linear_pl3300_leg_nrmr.T_Linear_pl3300_leg_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_Linear_pl3300_leg_atos.T_Linear_pl3300_leg_atos"
+          }
+        },
+        {
+          "name": "MI_m_shoes",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_pl3300_shoes_albm.T_pl3300_shoes_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_Linear_pl3300_shoes_nrmr.T_Linear_pl3300_shoes_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/4/T_Linear_pl3300_shoes_atos.T_Linear_pl3300_shoes_atos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "character/people/pl3310_maled2/pl3310_body/pl3310.mdf2",
+      "sha256": "c9673b018fe842d80b9b28afe1de288fa1677b2575ba51c3448ab20b84337edc",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "SurfaceApproximation": 1
+      },
+      "instances": [
+        {
+          "name": "MI_m_body",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_pl3310_body_albm.T_pl3310_body_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_Linear_pl3300_body_nrmr.T_Linear_pl3300_body_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_Linear_pl3300_body_atos.T_Linear_pl3300_body_atos"
+          }
+        },
+        {
+          "name": "MI_m_button",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_nullwhite.T_nullwhite",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_Linear_nullnormal.T_Linear_nullnormal"
+          }
+        },
+        {
+          "name": "MI_m_hair",
+          "family": "M_DD2SurfaceV3_Hair",
+          "mr": "MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_pl3300_03_albm.T_pl3300_03_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_Linear_pl3300_03_nrmr.T_Linear_pl3300_03_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_Linear_pl3300_03_atos.T_Linear_pl3300_03_atos"
+          }
+        },
+        {
+          "name": "MI_m_hand",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_pl3300_hand_albm.T_pl3300_hand_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_Linear_male_hand_nrmr.T_Linear_male_hand_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_Linear_male_hand_atos.T_Linear_male_hand_atos"
+          }
+        },
+        {
+          "name": "MI_m_leg",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_pl3310_leg_albm.T_pl3310_leg_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_Linear_pl3300_leg_nrmr.T_Linear_pl3300_leg_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_Linear_pl3300_leg_atos.T_Linear_pl3300_leg_atos"
+          }
+        },
+        {
+          "name": "MI_m_shoes",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_pl3310_shoes_albm.T_pl3310_shoes_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_Linear_pl3300_shoes_nrmr.T_Linear_pl3300_shoes_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/5/T_Linear_pl3300_shoes_atos.T_Linear_pl3300_shoes_atos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "character/people/pl4100_femaleb/pl4100_body/pl4100.mdf2",
+      "sha256": "6f75c413797760937173e0145859d3e07da297a2ed7a3554716df450e0eca2b2",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "SurfaceApproximation": 3
+      },
+      "instances": [
+        {
+          "name": "MI_m_body",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_pl4100_body_albm.T_pl4100_body_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_Linear_pl4100_body_nrmr.T_Linear_pl4100_body_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_Linear_pl4100_body_atos.T_Linear_pl4100_body_atos"
+          }
+        },
+        {
+          "name": "MI_m_hair",
+          "family": "M_DD2SurfaceV3_Hair",
+          "mr": "MR_DD2SurfaceV3_Hair_Masked_TwoSided_08c55f3f84dd9e1b96db9e489863b5a2",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_pl4100_03_albm.T_pl4100_03_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_Linear_pl4100_03_nrmr.T_Linear_pl4100_03_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_Linear_pl4100_03_atos.T_Linear_pl4100_03_atos"
+          }
+        },
+        {
+          "name": "MI_m_handL",
+          "family": "M_DD2SurfaceV3_Skin",
+          "mr": "MR_DD2SurfaceV3_Skin_Opaque_OneSided_8e5172fdefb4e12ec5d92988aef9c0c3",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_female_hand_albm.T_female_hand_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_Linear_female_hand_nrmr.T_Linear_female_hand_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_Linear_female_hand_atos.T_Linear_female_hand_atos"
+          }
+        },
+        {
+          "name": "MI_m_hat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_pl4100_hat_albm.T_pl4100_hat_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_Linear_pl4100_hat_nrmr.T_Linear_pl4100_hat_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_Linear_pl4100_hat_atos.T_Linear_pl4100_hat_atos"
+          }
+        },
+        {
+          "name": "MI_m_leg",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_pl4100_leg_albm.T_pl4100_leg_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_Linear_pl4100_leg_nrmr.T_Linear_pl4100_leg_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_Linear_pl4100_leg_atos.T_Linear_pl4100_leg_atos"
+          }
+        },
+        {
+          "name": "MI_m_shoes",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_pl4100_shoes_albm.T_pl4100_shoes_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_Linear_pl4100_shoes_nrmr.T_Linear_pl4100_shoes_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/6/T_Linear_pl4100_shoes_atos.T_Linear_pl4100_shoes_atos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "environments/location/location05/l05_12_floor/l05_12_floor_mat.mdf2",
+      "sha256": "dbc7f4b59ce28dab7130cf18b614b417bd14243c976a70078bebbd9dda272b27",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1
+      },
+      "instances": [
+        {
+          "name": "MI_l02_cliff_mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/7/T_l05_10_cliff_albm.T_l05_10_cliff_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/7/T_Linear_l05_10_cliff_nrmr.T_Linear_l05_10_cliff_nrmr"
+          }
+        },
+        {
+          "name": "MI_l02_pavement06_mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/7/T_l02_pavement06_albm.T_l02_pavement06_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/7/T_Linear_l02_pavement06_nrmr.T_Linear_l02_pavement06_nrmr"
+          }
+        },
+        {
+          "name": "MI_l05_asphalt08_mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/7/T_m02_asphalt02_albm.T_m02_asphalt02_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/7/T_Linear_m02_asphalt02_nrmr.T_Linear_m02_asphalt02_nrmr"
+          }
+        },
+        {
+          "name": "MI_l05_pavement07_01_mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/7/T_l05_pavement07_01_albm.T_l05_pavement07_01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/7/T_Linear_l05_pavement007_nrmr.T_Linear_l05_pavement007_nrmr"
+          }
+        },
+        {
+          "name": "MI_m02_debris01_mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/7/T_m02_debris01_albm.T_m02_debris01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/7/T_Linear_m02_debris01_nrmr.T_Linear_m02_debris01_nrmr"
+          }
+        },
+        {
+          "name": "MI_m02_pavement05_mat",
+          "family": "M_DD2SurfaceV3_Decal",
+          "mr": "MR_DD2SurfaceV3_Decal_Translucent_OneSided_eb3d239989e57ec93e53d46b0ac3b716",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/7/T_m02_pavement05_albm.T_m02_pavement05_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/7/T_Linear_m02_pavement05_nrmr.T_Linear_m02_pavement05_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/7/T_Linear_m02_pavement05_a_atos.T_Linear_m02_pavement05_a_atos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "props/mesh/sm0019_m02_upground/sm0019_m02_upground_mat.mdf2",
+      "sha256": "65f3f6f1bc5a98c4394e30c254b91334f6160544248423ec97738e758db9ab0a",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1
+      },
+      "instances": [
+        {
+          "name": "MI_l02_cliff_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_l02_cliff_albm.T_l02_cliff_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_Linear_l02_cliff_nrmr.T_Linear_l02_cliff_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_Linear_l02_cliff_atos.T_Linear_l02_cliff_atos"
+          }
+        },
+        {
+          "name": "MI_l02_pavement06",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_l02_pavement06_albm.T_l02_pavement06_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_Linear_l02_pavement06_nrmr.T_Linear_l02_pavement06_nrmr"
+          }
+        },
+        {
+          "name": "MI_l02_pavement07",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_l02_pavement07_albm.T_l02_pavement07_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_Linear_l02_pavement07_nrmr.T_Linear_l02_pavement07_nrmr"
+          }
+        },
+        {
+          "name": "MI_m02_asphalt02",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_m02_asphalt02_albm.T_m02_asphalt02_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_Linear_m02_asphalt02_nrmr.T_Linear_m02_asphalt02_nrmr"
+          }
+        },
+        {
+          "name": "MI_m02_debris01_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_m02_debris01_albm.T_m02_debris01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_Linear_m02_debris01_nrmr.T_Linear_m02_debris01_nrmr"
+          }
+        },
+        {
+          "name": "MI_m02_pavement05",
+          "family": "M_DD2SurfaceV3_Decal",
+          "mr": "MR_DD2SurfaceV3_Decal_Translucent_OneSided_eb3d239989e57ec93e53d46b0ac3b716",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_m02_pavement05_albm.T_m02_pavement05_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_Linear_m02_pavement05_nrmr.T_Linear_m02_pavement05_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/8/T_Linear_m02_pavement05_atos.T_Linear_m02_pavement05_atos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "props/mesh/sm0019_m12_upground/sm0019_m12_upground_mat.mdf2",
+      "sha256": "0837d7f1bc04f0703e9bb25ae4b69473c5f6d8d51f7a3fc465ee8d8c78a55c0b",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1
+      },
+      "instances": [
+        {
+          "name": "MI_l02_cliff_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/9/T_l02_cliff_albm.T_l02_cliff_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/9/T_Linear_l02_cliff_nrmr.T_Linear_l02_cliff_nrmr"
+          }
+        },
+        {
+          "name": "MI_l02_pavement06_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/9/T_l02_pavement06_albm.T_l02_pavement06_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/9/T_Linear_l02_pavement06_nrmr.T_Linear_l02_pavement06_nrmr"
+          }
+        },
+        {
+          "name": "MI_l02_pavement07_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/9/T_l02_pavement07_albm.T_l02_pavement07_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/9/T_Linear_l02_pavement07_nrmr.T_Linear_l02_pavement07_nrmr"
+          }
+        },
+        {
+          "name": "MI_m02_asphalt02_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/9/T_m02_asphalt02_albm.T_m02_asphalt02_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/9/T_Linear_m02_asphalt02_nrmr.T_Linear_m02_asphalt02_nrmr"
+          }
+        },
+        {
+          "name": "MI_m02_debris01_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/9/T_m02_debris01_albm.T_m02_debris01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/9/T_Linear_m02_debris01_nrmr.T_Linear_m02_debris01_nrmr"
+          }
+        },
+        {
+          "name": "MI_m02_pavement05_Mat",
+          "family": "M_DD2SurfaceV3_Decal",
+          "mr": "MR_DD2SurfaceV3_Decal_Translucent_OneSided_eb3d239989e57ec93e53d46b0ac3b716",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/9/T_m02_pavement05_albm.T_m02_pavement05_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/9/T_Linear_m02_pavement05_nrmr.T_Linear_m02_pavement05_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/9/T_Linear_m02_pavement05_a_atos.T_Linear_m02_pavement05_a_atos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "props/mesh/sm1596_battlefloor/sm1596_battlefloor_mat.mdf2",
+      "sha256": "77bc851ebedebde7c0d112900c1d3e7e4c8a824322a898245e6d64f2cbf99c13",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1
+      },
+      "instances": [
+        {
+          "name": "MI_butai",
+          "family": "M_DD2SurfaceV3_Layered",
+          "mr": "MR_DD2SurfaceV3_Layered_Opaque_OneSided_c4189d26a1593288d248bac430239f10",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_l23_01_bp_cliffwall_albm.T_l23_01_bp_cliffwall_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_Linear_l23_01_bp_cliffwall_nrmr.T_Linear_l23_01_bp_cliffwall_nrmr",
+            "LayerBaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_l23_01_bp_tentaclefloor_albm.T_l23_01_bp_tentaclefloor_albm",
+            "LayerPackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_Linear_l23_01_bp_tentaclefloor_nrmr.T_Linear_l23_01_bp_tentaclefloor_nrmr",
+            "LayerMaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_Linear_l23_01_bp_blend_a_mtos.T_Linear_l23_01_bp_blend_a_mtos"
+          },
+          "layer_switch": true
+        },
+        {
+          "name": "MI_hardrock_mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_l23_01_bp_hardrock_border_albm.T_l23_01_bp_hardrock_border_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_Linear_l23_01_bp_hardrock_border_nrmr.T_Linear_l23_01_bp_hardrock_border_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_Linear_l23_01_bp_detailblend_a_atos.T_Linear_l23_01_bp_detailblend_a_atos"
+          }
+        },
+        {
+          "name": "MI_Material29",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_l23_01_bp_red_crystal_albm.T_l23_01_bp_red_crystal_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_Linear_l23_01_bp_red_crystal_nrmr.T_Linear_l23_01_bp_red_crystal_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_Linear_l23_01_bp_crystal_blend_atos.T_Linear_l23_01_bp_crystal_blend_atos"
+          }
+        },
+        {
+          "name": "MI_Material44",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_l23_01_bp_hagare_albm.T_l23_01_bp_hagare_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_Linear_l23_01_bp_hagare_nrmr.T_Linear_l23_01_bp_hagare_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_Linear_l23_01_bp_detailblend_a_atos.T_Linear_l23_01_bp_detailblend_a_atos"
+          }
+        },
+        {
+          "name": "MI_outsiderock",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_l23_01_bp_outsiderock_albm.T_l23_01_bp_outsiderock_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_Linear_l23_01_bp_outsiderock_nrmr.T_Linear_l23_01_bp_outsiderock_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_Linear_l23_01_bp_detailblend_a_atos.T_Linear_l23_01_bp_detailblend_a_atos"
+          }
+        },
+        {
+          "name": "MI_waku",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_l23_01_bp_hardrock_albm.T_l23_01_bp_hardrock_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_Linear_l23_01_bp_hardrock_nrmr.T_Linear_l23_01_bp_hardrock_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/10/T_Linear_nullatos.T_Linear_nullatos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "props/mesh/sm1661_l15l14_linkarea_addassets/sm1661_l15l14_linkarea_addassets_mat.mdf2",
+      "sha256": "ca924ed71dbcf14905adb798a083cb7f89da931c24be3bafc5677a4cda5210bb",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1
+      },
+      "instances": [
+        {
+          "name": "MI_l16_01_cell_A_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_l16_01_cell_a_albm.T_l16_01_cell_a_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_Linear_l16_01_cell_a_nrmr.T_Linear_l16_01_cell_a_nrmr"
+          }
+        },
+        {
+          "name": "MI_l16_01_cellfloor_frozen_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_l16_01_cellfloor_frozen_albm.T_l16_01_cellfloor_frozen_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_Linear_l16_01_cellfloor_frozen_nrmr.T_Linear_l16_01_cellfloor_frozen_nrmr"
+          }
+        },
+        {
+          "name": "MI_l16_01_ice_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_sm0161_icea_albm.T_sm0161_icea_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_Linear_sm0161_ice_iciclec_a_nrmr.T_Linear_sm0161_ice_iciclec_a_nrmr"
+          }
+        },
+        {
+          "name": "MI_l16_01_vessel",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_l16_01_vessel_frozen_albm.T_l16_01_vessel_frozen_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_Linear_l16_01_vessel_frozen_nrmr.T_Linear_l16_01_vessel_frozen_nrmr"
+          }
+        },
+        {
+          "name": "MI_l16_29_waveice_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_l16_29_waveice_albm.T_l16_29_waveice_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_Linear_l16_29_waveice_nrmr.T_Linear_l16_29_waveice_nrmr"
+          }
+        },
+        {
+          "name": "MI_sm1625_m16IceBlendFloor_blend_Mat",
+          "family": "M_DD2SurfaceV3_Layered",
+          "mr": "MR_DD2SurfaceV3_Layered_Opaque_OneSided_06e7845f96f3f780b45569d718deb62f",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_l16_01_cellfloor_a_albm.T_l16_01_cellfloor_a_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_Linear_l16_01_cellfloor_a_nrmr.T_Linear_l16_01_cellfloor_a_nrmr",
+            "LayerBaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_l16_01_cellfloor_frozen_albm.T_l16_01_cellfloor_frozen_albm",
+            "LayerPackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_Linear_l16_01_cellfloor_frozen_nrmr.T_Linear_l16_01_cellfloor_frozen_nrmr",
+            "LayerMaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/11/T_Linear_sm1625_m16iceblendfloor_sss.T_Linear_sm1625_m16iceblendfloor_sss"
+          },
+          "layer_switch": true
+        }
+      ]
+    },
+    {
+      "path": "environments/location/location09/l09_15_catacombs02/l09_15_catacombs02_mat.mdf2",
+      "sha256": "448c4176fd0cb0ce6bf95fe158fad53bce90b38e14e1fb6f1d7a4a76c3c24b95",
+      "source_records": 7,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1
+      },
+      "instances": [
+        {
+          "name": "MI_l09_01_decal",
+          "family": "M_DD2SurfaceV3_Decal",
+          "mr": "MR_DD2SurfaceV3_Decal_Translucent_OneSided_eb3d239989e57ec93e53d46b0ac3b716",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_l09_01_ground11_albm.T_l09_01_ground11_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_Linear_l09_01_ground11_nrmr.T_Linear_l09_01_ground11_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_Linear_l09_01_decalmask_atos.T_Linear_l09_01_decalmask_atos"
+          }
+        },
+        {
+          "name": "MI_l09_01_floor01",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_l09_01_floor01_albm.T_l09_01_floor01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_Linear_l09_01_floor01_nrmr.T_Linear_l09_01_floor01_nrmr"
+          }
+        },
+        {
+          "name": "MI_l09_01_ground11",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_l09_01_ground11_albm.T_l09_01_ground11_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_Linear_l09_01_ground11_nrmr.T_Linear_l09_01_ground11_nrmr"
+          }
+        },
+        {
+          "name": "MI_l09_01_rock03",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_l09_01_rock03_albm.T_l09_01_rock03_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_Linear_l09_01_rock03_nrmr.T_Linear_l09_01_rock03_nrmr"
+          }
+        },
+        {
+          "name": "MI_l09_01_roots01",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_l09_01_roots01_albm.T_l09_01_roots01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_Linear_l09_01_roots01_nrmr.T_Linear_l09_01_roots01_nrmr"
+          }
+        },
+        {
+          "name": "MI_sm0426_brickpartsA_A_Mat",
+          "family": "M_DD2SurfaceV3_Layered",
+          "mr": "MR_DD2SurfaceV3_Layered_Opaque_OneSided_13d03ed593b80355bd6420811855c706",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_sm0426_brickpartsa_a_albm.T_sm0426_brickpartsa_a_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_Linear_sm0426_brickpartsa_a_nrmr.T_Linear_sm0426_brickpartsa_a_nrmr",
+            "LayerBaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_sm0426_brickpartsa_blend_albm.T_sm0426_brickpartsa_blend_albm",
+            "LayerPackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_Linear_sm0426_brickpartsa_a_nrmr.T_Linear_sm0426_brickpartsa_a_nrmr",
+            "LayerMaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_Linear_sm0426_brickpartsa_blend_sss.T_Linear_sm0426_brickpartsa_blend_sss"
+          },
+          "layer_switch": true
+        },
+        {
+          "name": "MI_sm1057_l09nightmarewallB_A_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_sm1057_m09nightmarewallb_a_albm.T_sm1057_m09nightmarewallb_a_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/12/T_Linear_sm1057_m09nightmarewallb_a_nrmr.T_Linear_sm1057_m09nightmarewallb_a_nrmr"
+          }
+        }
+      ]
+    },
+    {
+      "path": "props/mesh/sm0687_whitegrass/sm0687_whitegrass_mat.mdf2",
+      "sha256": "62589c5d0063fa046831abec666ef723ee13c1aac34821dbf7056e49f90baebd",
+      "source_records": 1,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "SurfaceApproximation": 1
+      },
+      "instances": [
+        {
+          "name": "MI_sm0687_WhiteGrass_A_Mat",
+          "family": "M_DD2SurfaceV3_Foliage",
+          "mr": "MR_DD2SurfaceV3_Foliage_Masked_TwoSided_6bb52cd6515eb406a03200e5e37bb5f1",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/13/T_sm0687_whitegrass_a_alba.T_sm0687_whitegrass_a_alba",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/13/T_Linear_sm0687_whitegrass_a_nrmr.T_Linear_sm0687_whitegrass_a_nrmr"
+          }
+        }
+      ]
+    },
+    {
+      "path": "props/mesh/sm0175_waterfall/sm0175_waterfall_mat.mdf2",
+      "sha256": "9029472004072b415d3ea60d8a2c40314e6992c65f36d576ec7b3e82f93c5e6b",
+      "source_records": 4,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "SurfaceApproximation": 3
+      },
+      "instances": [
+        {
+          "name": "MI_sm0175_waterfall_A_Mat",
+          "family": "M_DD2SurfaceV3_Water",
+          "mr": "MR_DD2SurfaceV3_Water_Translucent_OneSided_a60a9a2223ab1d633061f8922ac55e3a",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/14/T_sm0175_waterfall02water_alba.T_sm0175_waterfall02water_alba",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/14/T_Linear_sm0175_waterfall02water_nrmr.T_Linear_sm0175_waterfall02water_nrmr"
+          }
+        },
+        {
+          "name": "MI_sm0175_waterfall_B_Mat",
+          "family": "M_DD2SurfaceV3_Water",
+          "mr": "MR_DD2SurfaceV3_Water_Translucent_OneSided_a60a9a2223ab1d633061f8922ac55e3a",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/14/T_sm0175_waterfall02water_alba.T_sm0175_waterfall02water_alba",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/14/T_Linear_sm0175_waterfall02water_nrmr.T_Linear_sm0175_waterfall02water_nrmr"
+          }
+        },
+        {
+          "name": "MI_sm0175_waterfall_C_Mat",
+          "family": "M_DD2SurfaceV3_Water",
+          "mr": "MR_DD2SurfaceV3_Water_Translucent_OneSided_a60a9a2223ab1d633061f8922ac55e3a",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/14/T_sm0175_waterfall02water_alba.T_sm0175_waterfall02water_alba",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/14/T_Linear_sm0175_waterfall02water_nrmr.T_Linear_sm0175_waterfall02water_nrmr"
+          }
+        },
+        {
+          "name": "MI_sm0177_cerberuswall01_B_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b6278fcf99dae4f2616d26613f5dca07",
+          "textures": {
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/14/T_Linear_sm0177_cerberuswall01_b_nrmr.T_Linear_sm0177_cerberuswall01_b_nrmr"
+          }
+        }
+      ]
+    },
+    {
+      "path": "props/mesh/sm0175_waterfall_a/sm0175_waterfall_a_mat.mdf2",
+      "sha256": "29f5ce68ce1df34b71503f9b0e89aab799421a217e4ca73009e8a53e89e4c9d1",
+      "source_records": 4,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "SurfaceApproximation": 3
+      },
+      "instances": [
+        {
+          "name": "MI_sm0175_waterfall_A_Mat",
+          "family": "M_DD2SurfaceV3_Water",
+          "mr": "MR_DD2SurfaceV3_Water_Translucent_OneSided_a60a9a2223ab1d633061f8922ac55e3a",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/15/T_sm0175_waterfall02water_alba.T_sm0175_waterfall02water_alba",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/15/T_Linear_sm0175_waterfall02water_nrmr.T_Linear_sm0175_waterfall02water_nrmr"
+          }
+        },
+        {
+          "name": "MI_sm0175_waterfall_B_Mat",
+          "family": "M_DD2SurfaceV3_Water",
+          "mr": "MR_DD2SurfaceV3_Water_Translucent_OneSided_a60a9a2223ab1d633061f8922ac55e3a",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/15/T_sm0175_waterfall02water_alba.T_sm0175_waterfall02water_alba",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/15/T_Linear_sm0175_waterfall02water_nrmr.T_Linear_sm0175_waterfall02water_nrmr"
+          }
+        },
+        {
+          "name": "MI_sm0175_waterfall_C_Mat",
+          "family": "M_DD2SurfaceV3_Water",
+          "mr": "MR_DD2SurfaceV3_Water_Translucent_OneSided_a60a9a2223ab1d633061f8922ac55e3a",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/15/T_sm0175_waterfall02water_alba.T_sm0175_waterfall02water_alba",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/15/T_Linear_sm0175_waterfall02water_nrmr.T_Linear_sm0175_waterfall02water_nrmr"
+          }
+        },
+        {
+          "name": "MI_sm0177_cerberuswall01_B_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b6278fcf99dae4f2616d26613f5dca07",
+          "textures": {
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/15/T_Linear_sm0177_cerberuswall01_b_nrmr.T_Linear_sm0177_cerberuswall01_b_nrmr"
+          }
+        }
+      ]
+    },
+    {
+      "path": "character/enemy/em5200/em5200_00.mdf2",
+      "sha256": "f34b8c9fdfe76b8269b4b4254d52903fb796b64f90073ea77ae604d6efcc50f3",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1
+      },
+      "instances": [
+        {
+          "name": "MI_m002",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_em5200_02_albm.T_em5200_02_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_Linear_em5200_02_nrmr.T_Linear_em5200_02_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_Linear_em5200_02_atos.T_Linear_em5200_02_atos"
+          }
+        },
+        {
+          "name": "MI_m003",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_em5200_03_albm.T_em5200_03_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_Linear_em5200_03_nrmr.T_Linear_em5200_03_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_Linear_em5200_03_atos.T_Linear_em5200_03_atos"
+          }
+        },
+        {
+          "name": "MI_m004",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_em5200_04_albm.T_em5200_04_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_Linear_em5200_04_nrmr.T_Linear_em5200_04_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_Linear_em5200_04_atos.T_Linear_em5200_04_atos"
+          }
+        },
+        {
+          "name": "MI_m008",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_em5200_02_albm.T_em5200_02_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_Linear_em5200_02_nrmr.T_Linear_em5200_02_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_Linear_em5200_02_atos.T_Linear_em5200_02_atos"
+          }
+        },
+        {
+          "name": "MI_m009",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_em5200_03_albm.T_em5200_03_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_Linear_em5200_03_nrmr.T_Linear_em5200_03_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_Linear_em5200_03_atos.T_Linear_em5200_03_atos"
+          }
+        },
+        {
+          "name": "MI_m010",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_em5200_04_albm.T_em5200_04_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_Linear_em5200_04_nrmr.T_Linear_em5200_04_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/16/T_Linear_em5200_04_atos.T_Linear_em5200_04_atos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "character/enemy/em0002/em0002.mdf2",
+      "sha256": "edad13d061d5d9985401fa7bb612eca8ebe4caa9e91c7bce2366404571f3a486",
+      "source_records": 5,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "DefaultMaterialSlot": 2
+      },
+      "instances": [
+        {
+          "name": "MI_m000",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Masked_OneSided_6e72d31fa4255c329f3d9b884788a779",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/17/T_em0002_00_albm.T_em0002_00_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/17/T_Linear_em0002_00_nrmr.T_Linear_em0002_00_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/17/T_Linear_em0002_00_atos.T_Linear_em0002_00_atos"
+          }
+        },
+        {
+          "name": "MI_m001",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Masked_TwoSided_4476a213d9bcfdb97e68bcac52ab8527",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/17/T_em0002_01_albm.T_em0002_01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/17/T_Linear_em0002_01_nrmr.T_Linear_em0002_01_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/17/T_Linear_em0002_01_atos.T_Linear_em0002_01_atos"
+          }
+        },
+        {
+          "name": "MI_m002",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Masked_OneSided_178e932e7b5d24e7eb0af1da43e4c4b9",
+          "textures": {
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/17/T_Linear_em0002_02_nrmr.T_Linear_em0002_02_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/17/T_Linear_em0002_headsnake_atos.T_Linear_em0002_headsnake_atos"
+          }
+        },
+        {
+          "name": "MI_m003",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Masked_TwoSided_4476a213d9bcfdb97e68bcac52ab8527",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/17/T_em0002_00_albm.T_em0002_00_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/17/T_Linear_em0002_00_nrmr.T_Linear_em0002_00_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/17/T_Linear_em0002_00_atos.T_Linear_em0002_00_atos"
+          }
+        },
+        {
+          "name": "MI_m004",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Masked_OneSided_178e932e7b5d24e7eb0af1da43e4c4b9",
+          "textures": {
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/17/T_Linear_em0002_02_nrmr.T_Linear_em0002_02_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/17/T_Linear_em0002_headsnake_atos.T_Linear_em0002_headsnake_atos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "character/enemy/em0201/em0201.mdf2",
+      "sha256": "b65cd342298b7cad8a7a5011d1540a7f2bedeffa1d28603ff3d9a81b093a1954",
+      "source_records": 7,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1
+      },
+      "instances": [
+        {
+          "name": "MI_m000",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_em0201_01_albm.T_em0201_01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_em0201_01_nrmr.T_Linear_em0201_01_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_em0201_01_atos.T_Linear_em0201_01_atos"
+          }
+        },
+        {
+          "name": "MI_m001",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_em0201_02_albm.T_em0201_02_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_em0201_02_nrmr.T_Linear_em0201_02_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_em0201_02_atos.T_Linear_em0201_02_atos"
+          }
+        },
+        {
+          "name": "MI_m002",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_em0201_01_albm.T_em0201_01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_em0201_01_nrmr.T_Linear_em0201_01_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_em0201_01_atos.T_Linear_em0201_01_atos"
+          }
+        },
+        {
+          "name": "MI_m003",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_em0201_02_albm.T_em0201_02_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_em0201_02_nrmr.T_Linear_em0201_02_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_em0201_02_atos.T_Linear_em0201_02_atos"
+          }
+        },
+        {
+          "name": "MI_m004",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_em0201_01_albm.T_em0201_01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_em0201_01_nrmr.T_Linear_em0201_01_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_em0201_01_atos.T_Linear_em0201_01_atos"
+          }
+        },
+        {
+          "name": "MI_m005",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_em0201_02_albm.T_em0201_02_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_em0201_02_nrmr.T_Linear_em0201_02_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_em0201_02_atos.T_Linear_em0201_02_atos"
+          }
+        },
+        {
+          "name": "MI_m099",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_em0201_fragment_albm.T_em0201_fragment_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_em0201_fragment_nrmr.T_Linear_em0201_fragment_nrmr",
+            "MaskMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/18/T_Linear_nullatos.T_Linear_nullatos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "environments/location/location03/l03_24_distant04/l03_24_distant04_mat.mdf2",
+      "sha256": "78d1c34b1f4e52ca7bc5bbda8452cad55416b3ca36204927bdc6c389ef581aec",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1
+      },
+      "instances": [
+        {
+          "name": "MI_l03_distant01_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/19/T_l03_distant01_albm.T_l03_distant01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/19/T_Linear_nullnormalroughness.T_Linear_nullnormalroughness"
+          }
+        },
+        {
+          "name": "MI_l03_distant03_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/19/T_l03_distant03_albm.T_l03_distant03_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/19/T_Linear_nullnormalroughness.T_Linear_nullnormalroughness"
+          }
+        },
+        {
+          "name": "MI_l03_distant04_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/19/T_l03_distant04_albm.T_l03_distant04_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/19/T_Linear_nullnormalroughness.T_Linear_nullnormalroughness"
+          }
+        },
+        {
+          "name": "MI_l03_distant06_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/19/T_l03_distant06_albm.T_l03_distant06_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/19/T_Linear_nullnormalroughness.T_Linear_nullnormalroughness"
+          }
+        },
+        {
+          "name": "MI_l03_distant07_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/19/T_l03_distant07_albm.T_l03_distant07_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/19/T_Linear_nullnormalroughness.T_Linear_nullnormalroughness"
+          }
+        },
+        {
+          "name": "MI_l03_rooftopFloor01_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/19/T_l03_rooftopfloor01_albm.T_l03_rooftopfloor01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/19/T_Linear_l03_rooftopfloor01_nrmr.T_Linear_l03_rooftopfloor01_nrmr"
+          }
+        }
+      ]
+    },
+    {
+      "path": "environments/location/location04/l04_05_secret01/l04_05_secret01_mat.mdf2",
+      "sha256": "e350a317c3d62e3d3cbfa1c7f294f9886ee8653b0f077a24475f8f9d103b621f",
+      "source_records": 6,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1
+      },
+      "instances": [
+        {
+          "name": "MI_l04_02_wall01_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/20/T_l04_02_wall01_albm.T_l04_02_wall01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/20/T_Linear_l04_02_wall01_nrmr.T_Linear_l04_02_wall01_nrmr"
+          }
+        },
+        {
+          "name": "MI_l04_03_concrete00_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/20/T_l04_03_concrete00_albm.T_l04_03_concrete00_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/20/T_Linear_l04_03_concrete00_nrmr.T_Linear_l04_03_concrete00_nrmr"
+          }
+        },
+        {
+          "name": "MI_l04_03_concrete01_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/20/T_l04_03_concrete01_albm.T_l04_03_concrete01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/20/T_Linear_l04_03_concrete01_nrmr.T_Linear_l04_03_concrete01_nrmr"
+          }
+        },
+        {
+          "name": "MI_l04_03_iron01_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/20/T_l04_03_iron01_albm.T_l04_03_iron01_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/20/T_Linear_l04_03_iron01_nrmr.T_Linear_l04_03_iron01_nrmr"
+          }
+        },
+        {
+          "name": "MI_l04_03_stair00_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/20/T_l04_03_stair00_albm.T_l04_03_stair00_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/20/T_Linear_l04_03_stair00_nrmr.T_Linear_l04_03_stair00_nrmr"
+          }
+        },
+        {
+          "name": "MI_l04_07_concrete00_Mat",
+          "family": "M_DD2SurfaceV3",
+          "mr": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/20/T_l04_07_concrete00_albm.T_l04_07_concrete00_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/20/T_Linear_l04_07_concrete00_nrmr.T_Linear_l04_07_concrete00_nrmr"
+          }
+        }
+      ]
+    },
+    {
+      "path": "character/shell/shl01_010/shl01_010_00.mdf2",
+      "sha256": "87d15230226c4a642f0845e1d4dddde5bd5b0761ce251398103cace7f3d69b06",
+      "source_records": 1,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "SurfaceApproximation": 2
+      },
+      "instances": [
+        {
+          "name": "MI_m000",
+          "family": "M_DD2SurfaceV3_Unlit",
+          "mr": "MR_DD2SurfaceV3_Unlit_Opaque_OneSided_55588cf115fcf8293b6618879a5ca2c9",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/21/T_wp01_010_00_albm.T_wp01_010_00_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/21/T_Linear_wp01_010_00_nrmr.T_Linear_wp01_010_00_nrmr",
+            "EmissiveMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/21/T_wp01_010_00_albm.T_wp01_010_00_albm"
+          }
+        }
+      ]
+    },
+    {
+      "path": "character/shell/shl01_010/shl01_010_01.mdf2",
+      "sha256": "93851d103d27bbaef86605abfd5ea52692b33b6d3c1d301b40928a192a5e75e3",
+      "source_records": 1,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "SurfaceApproximation": 2
+      },
+      "instances": [
+        {
+          "name": "MI_m001",
+          "family": "M_DD2SurfaceV3_Unlit",
+          "mr": "MR_DD2SurfaceV3_Unlit_Opaque_OneSided_55588cf115fcf8293b6618879a5ca2c9",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/22/T_wp01_010_02_albm.T_wp01_010_02_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/22/T_Linear_wp01_010_02_nrmr.T_Linear_wp01_010_02_nrmr",
+            "EmissiveMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/22/T_wp01_010_02_albm.T_wp01_010_02_albm"
+          }
+        }
+      ]
+    },
+    {
+      "path": "character/shell/shl01_010/shl01_010_02.mdf2",
+      "sha256": "4c281210f01f561483d93ef12ce3d38636b51d9f15c6e3e3983579597c667a68",
+      "source_records": 1,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": {
+        "ApproximateMaterial": 1,
+        "SurfaceApproximation": 2
+      },
+      "instances": [
+        {
+          "name": "MI_m002",
+          "family": "M_DD2SurfaceV3_Unlit",
+          "mr": "MR_DD2SurfaceV3_Unlit_Opaque_OneSided_55588cf115fcf8293b6618879a5ca2c9",
+          "textures": {
+            "BaseMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/23/T_wp01_010_03_albm.T_wp01_010_03_albm",
+            "PackedMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/23/T_Linear_wp01_010_03_nrmr.T_Linear_wp01_010_03_nrmr",
+            "EmissiveMap": "/Game/RE2UEAcceptance/DMC5_Material24901913/Materials/23/T_wp01_010_03_albm.T_wp01_010_03_albm"
+          }
+        }
+      ]
+    }
+  ],
+  "routes": {
+    "instances": 125,
+    "MR_packages": 62,
+    "sample_families": {
+      "Decal": 4,
+      "Eye": 3,
+      "Foliage": 1,
+      "Hair": 4,
+      "Layered": 3,
+      "Skin": 5,
+      "Surface": 96,
+      "Unlit": 3,
+      "Water": 6
+    },
+    "compiled_shaders_by_package": [
+      {
+        "name": "MR_DD2SurfaceV3_Hair_Masked_TwoSided_69f51754d7d11fec45264e402245ddd7",
+        "owner_folder": "0",
+        "shaders": 124,
+        "pipelines": 12,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+        "owner_folder": "0",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Masked_TwoSided_438d41edf5af6743a2d791ff69fef4a1",
+        "owner_folder": "0",
+        "shaders": 124,
+        "pipelines": 12,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Translucent_OneSided_00fceeb447229dd4d238dcd626dc158d",
+        "owner_folder": "0",
+        "shaders": 92,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_TwoSided_6ce07fbf51a623eedb95b8e55ee94d0b",
+        "owner_folder": "0",
+        "shaders": 76,
+        "pipelines": 4,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Translucent_OneSided_a729a7d84a7cecb64fc587d4cad15c39",
+        "owner_folder": "0",
+        "shaders": 92,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Skin_Opaque_OneSided_8e5172fdefb4e12ec5d92988aef9c0c3",
+        "owner_folder": "0",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Eye_Opaque_OneSided_632afa686033f0326d3c3d9e8da59ab9",
+        "owner_folder": "1",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Masked_TwoSided_438d41edf5af6743a2d791ff69fef4a1",
+        "owner_folder": "1",
+        "shaders": 124,
+        "pipelines": 12,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Translucent_OneSided_00fceeb447229dd4d238dcd626dc158d",
+        "owner_folder": "1",
+        "shaders": 92,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Translucent_OneSided_a729a7d84a7cecb64fc587d4cad15c39",
+        "owner_folder": "1",
+        "shaders": 92,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+        "owner_folder": "1",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Eye_Opaque_OneSided_632afa686033f0326d3c3d9e8da59ab9",
+        "owner_folder": "2",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Masked_TwoSided_4476a213d9bcfdb97e68bcac52ab8527",
+        "owner_folder": "2",
+        "shaders": 124,
+        "pipelines": 12,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Translucent_OneSided_00fceeb447229dd4d238dcd626dc158d",
+        "owner_folder": "2",
+        "shaders": 92,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Translucent_OneSided_a729a7d84a7cecb64fc587d4cad15c39",
+        "owner_folder": "2",
+        "shaders": 92,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+        "owner_folder": "2",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Skin_Opaque_OneSided_8e5172fdefb4e12ec5d92988aef9c0c3",
+        "owner_folder": "2",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Eye_Opaque_OneSided_632afa686033f0326d3c3d9e8da59ab9",
+        "owner_folder": "3",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Masked_TwoSided_4476a213d9bcfdb97e68bcac52ab8527",
+        "owner_folder": "3",
+        "shaders": 124,
+        "pipelines": 12,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Translucent_OneSided_00fceeb447229dd4d238dcd626dc158d",
+        "owner_folder": "3",
+        "shaders": 92,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Translucent_OneSided_a729a7d84a7cecb64fc587d4cad15c39",
+        "owner_folder": "3",
+        "shaders": 92,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+        "owner_folder": "3",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Skin_Opaque_OneSided_8e5172fdefb4e12ec5d92988aef9c0c3",
+        "owner_folder": "3",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+        "owner_folder": "4",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532",
+        "owner_folder": "4",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+        "owner_folder": "4",
+        "shaders": 124,
+        "pipelines": 12,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+        "owner_folder": "5",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_0810cad38461676b7098c3421ba63532",
+        "owner_folder": "5",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+        "owner_folder": "5",
+        "shaders": 124,
+        "pipelines": 12,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+        "owner_folder": "6",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Hair_Masked_TwoSided_08c55f3f84dd9e1b96db9e489863b5a2",
+        "owner_folder": "6",
+        "shaders": 124,
+        "pipelines": 12,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Skin_Opaque_OneSided_8e5172fdefb4e12ec5d92988aef9c0c3",
+        "owner_folder": "6",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+        "owner_folder": "7",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Decal_Translucent_OneSided_eb3d239989e57ec93e53d46b0ac3b716",
+        "owner_folder": "7",
+        "shaders": 107,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+        "owner_folder": "8",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+        "owner_folder": "8",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Decal_Translucent_OneSided_eb3d239989e57ec93e53d46b0ac3b716",
+        "owner_folder": "8",
+        "shaders": 107,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+        "owner_folder": "9",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Decal_Translucent_OneSided_eb3d239989e57ec93e53d46b0ac3b716",
+        "owner_folder": "9",
+        "shaders": 107,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Layered_Opaque_OneSided_c4189d26a1593288d248bac430239f10",
+        "owner_folder": "10",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+        "owner_folder": "10",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+        "owner_folder": "11",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Layered_Opaque_OneSided_06e7845f96f3f780b45569d718deb62f",
+        "owner_folder": "11",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Decal_Translucent_OneSided_eb3d239989e57ec93e53d46b0ac3b716",
+        "owner_folder": "12",
+        "shaders": 107,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+        "owner_folder": "12",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Layered_Opaque_OneSided_13d03ed593b80355bd6420811855c706",
+        "owner_folder": "12",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Foliage_Masked_TwoSided_6bb52cd6515eb406a03200e5e37bb5f1",
+        "owner_folder": "13",
+        "shaders": 124,
+        "pipelines": 12,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Water_Translucent_OneSided_a60a9a2223ab1d633061f8922ac55e3a",
+        "owner_folder": "14",
+        "shaders": 92,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_b6278fcf99dae4f2616d26613f5dca07",
+        "owner_folder": "14",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Water_Translucent_OneSided_a60a9a2223ab1d633061f8922ac55e3a",
+        "owner_folder": "15",
+        "shaders": 92,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_b6278fcf99dae4f2616d26613f5dca07",
+        "owner_folder": "15",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+        "owner_folder": "16",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Masked_OneSided_6e72d31fa4255c329f3d9b884788a779",
+        "owner_folder": "17",
+        "shaders": 124,
+        "pipelines": 12,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Masked_TwoSided_4476a213d9bcfdb97e68bcac52ab8527",
+        "owner_folder": "17",
+        "shaders": 124,
+        "pipelines": 12,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Masked_OneSided_178e932e7b5d24e7eb0af1da43e4c4b9",
+        "owner_folder": "17",
+        "shaders": 124,
+        "pipelines": 12,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+        "owner_folder": "18",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+        "owner_folder": "19",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Opaque_OneSided_b963b4ff096fd7a910f29e94ddd3a7b6",
+        "owner_folder": "20",
+        "shaders": 60,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Unlit_Opaque_OneSided_55588cf115fcf8293b6618879a5ca2c9",
+        "owner_folder": "21",
+        "shaders": 24,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Unlit_Opaque_OneSided_55588cf115fcf8293b6618879a5ca2c9",
+        "owner_folder": "22",
+        "shaders": 24,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      },
+      {
+        "name": "MR_DD2SurfaceV3_Unlit_Opaque_OneSided_55588cf115fcf8293b6618879a5ca2c9",
+        "owner_folder": "23",
+        "shaders": 24,
+        "pipelines": 0,
+        "complete": true,
+        "renderable": true
+      }
+    ]
+  },
+  "nero": {
+    "reload_slots": [
+      {
+        "slot": "m_head",
+        "mi": "/Game/RE2UEAcceptance/DMC5_Material24901913/Nero/MI_m_head.MI_m_head",
+        "mr": "MR_DD2SurfaceV3_Skin_Opaque_OneSided_8e5172fdefb4e12ec5d92988aef9c0c3",
+        "opacity": 1.0
+      },
+      {
+        "slot": "m_eyelash",
+        "mi": "/Game/RE2UEAcceptance/DMC5_Material24901913/Nero/MI_m_eyelash.MI_m_eyelash",
+        "mr": "MR_DD2SurfaceV3_Opaque_TwoSided_6ce07fbf51a623eedb95b8e55ee94d0b",
+        "opacity": 1.0
+      },
+      {
+        "slot": "m_eyebrow",
+        "mi": "/Game/RE2UEAcceptance/DMC5_Material24901913/Nero/MI_m_eyebrow.MI_m_eyebrow",
+        "mr": "MR_DD2SurfaceV3_Masked_TwoSided_438d41edf5af6743a2d791ff69fef4a1",
+        "opacity": 1.0
+      },
+      {
+        "slot": "m_eyeshadow",
+        "mi": "/Game/RE2UEAcceptance/DMC5_Material24901913/Nero/MI_m_eyeshadow.MI_m_eyeshadow",
+        "mr": "MR_DD2SurfaceV3_Translucent_OneSided_00fceeb447229dd4d238dcd626dc158d",
+        "opacity": 1.0
+      },
+      {
+        "slot": "m_eyewet",
+        "mi": "/Game/RE2UEAcceptance/DMC5_Material24901913/Nero/MI_m_eyewet.MI_m_eyewet",
+        "mr": "MR_DD2SurfaceV3_Translucent_OneSided_a729a7d84a7cecb64fc587d4cad15c39",
+        "opacity": 0.03999999910593033
+      },
+      {
+        "slot": "m_eyeduct",
+        "mi": "/Game/RE2UEAcceptance/DMC5_Material24901913/Nero/MI_m_eyeduct.MI_m_eyeduct",
+        "mr": "MR_DD2SurfaceV3_Translucent_OneSided_00fceeb447229dd4d238dcd626dc158d",
+        "opacity": 1.0
+      },
+      {
+        "slot": "m_teeth",
+        "mi": "/Game/RE2UEAcceptance/DMC5_Material24901913/Nero/MI_m_teeth.MI_m_teeth",
+        "mr": "MR_DD2SurfaceV3_Skin_Opaque_OneSided_8e5172fdefb4e12ec5d92988aef9c0c3",
+        "opacity": 1.0
+      },
+      {
+        "slot": "m_eyeouter",
+        "mi": "/Game/RE2UEAcceptance/DMC5_Material24901913/Nero/MI_m_eyeouter.MI_m_eyeouter",
+        "mr": "MR_DD2SurfaceV3_Translucent_OneSided_a729a7d84a7cecb64fc587d4cad15c39",
+        "opacity": 0.09000000357627869
+      },
+      {
+        "slot": "m_eye",
+        "mi": "/Game/RE2UEAcceptance/DMC5_Material24901913/Nero/MI_m_eye.MI_m_eye",
+        "mr": "MR_DD2SurfaceV3_Opaque_OneSided_312d698ad481dbcac7318b57c89ee320",
+        "opacity": 1.0
+      },
+      {
+        "slot": "m_beard",
+        "mi": "/Game/RE2UEAcceptance/DMC5_Material24901913/Nero/MI_m_beard.MI_m_beard",
+        "mr": "MR_DD2SurfaceV3_Hair_Masked_TwoSided_69f51754d7d11fec45264e402245ddd7",
+        "opacity": 1.0
+      }
+    ],
+    "comparison": {
+      "ue_map": "/Game/RE2UEAcceptance/DMC5_24901913/LookDev",
+      "screenshots": [
+        {
+          "name": "nero-detail-before.png",
+          "sha256": "a954636351fc32fbbbf7cca731b80f2e0c3224b7bd0bf5fb0c692da305653237"
+        },
+        {
+          "name": "nero-detail-after.png",
+          "sha256": "7ca9026d1b251c2c8501dbe5e9f4df65d7ee48787a0922c130ea7139070d4f13"
+        },
+        {
+          "name": "nero-game.png",
+          "sha256": "b49d7f4b4e5349af6824df9f40ba085f8257ab6d9d46de4b8752a2164ca8b06c"
+        }
+      ],
+      "crop_rects": [
+        [
+          325,
+          225,
+          710,
+          530
+        ],
+        [
+          325,
+          225,
+          710,
+          530
+        ],
+        [
+          810,
+          175,
+          1118,
+          419
+        ]
+      ],
+      "mean_sRGB_luma_ROIs": [
+        [
+          401,
+          364,
+          449,
+          384
+        ],
+        [
+          600,
+          364,
+          648,
+          384
+        ]
+      ],
+      "before": [
+        22.89,
+        20.15
+      ],
+      "after": [
+        59.22,
+        53.75
+      ],
+      "reference_movie": "natives/x64/streaming/movie/vergilmodemovie/op.mov.1",
+      "reference_sha256": "50b3095b347c0e17b9be0a17a9c80acadc00c71ca20ec5aebba20fce35b9ecd6",
+      "time_seconds": 40.4
+    }
+  },
+  "tests": [
+    {
+      "name": "RE2UE.DMC5.Materials.SourceRoutes",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 1
+    },
+    {
+      "name": "RE2UE.Materials.RealCompiledInstances",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "RE2UE.Materials.V3CompiledRoutes",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "RE2UE.Materials.V3FamilyAndUV",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "RE2UE.Materials.V3LayerInputs",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "source_configurations": {
+    "files": 6031,
+    "empty": 0,
+    "material_records": 21700,
+    "ordered_schemas": 793,
+    "schema_shader_flags": 979,
+    "plus_property_values": 5131,
+    "distinct_references": 8820,
+    "errors": []
+  },
+  "partial_output_and_override": [
+    {
+      "replace": false,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "opacity": 0.23000000417232513,
+      "instances": 10,
+      "path": "/Game/RE2UEAcceptance/DMC5_Material24901913/Policy_16568/MI_m_eyeouter"
+    },
+    {
+      "replace": true,
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "opacity": 0.09000000357627869,
+      "instances": 10,
+      "path": "/Game/RE2UEAcceptance/DMC5_Material24901913/Policy_16568/MI_m_eyeouter"
+    }
+  ],
+  "final_source_and_incomplete_templates": [
+    {
+      "name": "RE2UE.DMC5.Materials.IncompleteTemplate",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "RE2UE.DMC5.Materials.RendererOwners",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "RE2UE.DMC5.Materials.SourceRoutes",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 1
+    }
+  ]
+}
