@@ -304,6 +304,11 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 		if (auto* Sequence = Cast<UAnimSequence>(Asset))
 		{
 			Sequence->WaitOnExistingCompression();
+			if (!Sequence->IsCompressedDataValid())
+			{
+				return Fail(TEXT("AnimationCompressionFailed"), Sequence->GetPathName(),
+				    NSLOCTEXT("RE2UE", "AnimationCompressionFailed", "Animation compression did not produce valid playback data.").ToString());
+			}
 		}
 	}
 	for (UObject* Asset : ToSave)

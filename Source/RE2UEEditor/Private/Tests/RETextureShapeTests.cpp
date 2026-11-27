@@ -7,6 +7,7 @@
 #include "Dom/JsonObject.h"
 #include "Serialization/JsonSerializer.h"
 #include "Import/REAssetBuilder.h"
+#include "Operations/REScenePreparation.h"
 #include "Engine/Texture2DArray.h"
 #include "Engine/TextureCube.h"
 #include "Engine/VolumeTexture.h"
@@ -310,6 +311,65 @@ bool FRETextureShapeImportTest::RunTest(const FString&)
 			TestEqual(TEXT("Base shape retained"), WithStreaming.Textures[0].Shape, OriginalShape);
 		}
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRESceneDeferredTextureTest, "RE2UE.Scene.DeferredTexture", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRESceneDeferredTextureTest::RunTest(const FString&)
+{
+	FREAssetLibrary Library;
+	Library.Id = Library.Game = TEXT("DD2");
+	Library.Versions = {{TEXT("SCN_VERSION"), TEXT("21")}, {TEXT("MESH_VERSION"), TEXT("260421070")}, {TEXT("MDF2_VERSION"), TEXT("51")}, {TEXT("TEX_VERSION"), TEXT("251211553")}};
+	FRESourceBinding Binding;
+	Binding.LibraryId = Binding.Game = Library.Game;
+	Binding.Platform = TEXT("stm");
+	Binding.Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT"));
+	FREAssetEntry Entry;
+	Entry.Type = TEXT("scn");
+	Entry.Key = Entry.Path = TEXT("appdata/field/hlod/fieldhlod_52.scn");
+	auto Prepared = RE2UE::Prepare(Library, Entry, Binding, false);
+	if (!TestEqual(TEXT("One prepared mesh"), Prepared.SceneMeshes.Num(), 1))
+	{
+		return false;
+	}
+	auto& Child = *Prepared.SceneMeshes.CreateIterator().Value();
+	if (!TestEqual(TEXT("Mesh can be imported"), Child.Result.Outcome, EREItemOutcome::Validated))
+	{
+		return false;
+	}
+	const FString File = FPaths::ProjectSavedDir() / TEXT("RE2UE/scene_array.tex.251111100");
+	IFileManager::Get().MakeDirectory(*FPaths::GetPath(File), true);
+	if (!TestTrue(TEXT("Write deferred array texture"), FFileHelper::SaveArrayToFile(ShapeFixture(1, 3, 0), *File)))
+	{
+		return false;
+	}
+	const FString Logical = TEXT("scene_array.tex");
+	auto& Texture = Child.Textures.AddDefaulted_GetRef();
+	Texture.LogicalPath = Logical;
+	Texture.BaseSource = Texture.UsedSource = Texture.Identity = File;
+	Texture.Shape = ERETextureShape::Texture2DArray;
+	Texture.bUncompressed = true;
+	// Preparation already forwards every child issue to the scene.
+	RE2UE::Issue(Child.Result, TEXT("PreparedChildWarning"), TEXT("ModelParts"), Child.Source, TEXT("Fixture"), FString(), false);
+	Prepared.Result.Issues.Add(Child.Result.Issues.Last());
+	FREOperationRequest Request;
+	Request.Mode = EREImportMode::Flat;
+	Request.FlatTarget = TEXT("/Game/RE2UEAcceptance/SceneDeferredTexture");
+	Request.bReplaceExisting = true;
+	auto Result = Prepared.Result;
+	TSet<FString> Completed;
+	if (!TestTrue(TEXT("Import scene with a deferred array"), RE2UE::ImportPrepared(Prepared, Request, Completed, Result)))
+	{
+		return false;
+	}
+	const FString Package = RE2UE::TextureTargetPackage(RE2UE::SceneDependencyRequest(Request), Logical, false);
+	TestTrue(TEXT("Array created during this import"), Completed.Contains(Package));
+	auto* Array = Cast<UTexture2DArray>(RE2UE::ExistingAsset(Package));
+	if (TestNotNull(TEXT("Native array texture"), Array))
+	{
+		TestEqual(TEXT("All array slices retained"), Array->Source.GetNumSlices(), 3);
+	}
+	TestEqual(TEXT("Preparation warning reported once"), Result.Issues.FilterByPredicate([](const FREIssue& Issue) { return Issue.Code == TEXT("PreparedChildWarning"); }).Num(), 1);
 	return true;
 }
 

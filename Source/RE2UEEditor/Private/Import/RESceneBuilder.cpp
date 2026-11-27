@@ -50,8 +50,9 @@ static bool LoadSceneMeshPayload(FREPreparedAsset& Child, const FREOperationRequ
 	{
 		return false;
 	}
+	const bool bMply = Bytes.Num() >= 4 && FMemory::Memcmp(Bytes.GetData(), "MPLY", 4) == 0;
 	if (!(Child.Type == TEXT("stmesh") ? RE2UE::ReadStmesh(Bytes, Child.Source, Child.Mesh, Error) :
-	      Bytes.Num() > 1 && Bytes[1] == 'P' ? RE2UE::ReadMply(Bytes, Child.Source, Child.Mesh, Error) : RE2UE::ReadMesh(Bytes, Child.Source, Child.Mesh, Error)))
+	      bMply ? RE2UE::ReadMply(Bytes, Child.Source, Child.Mesh, Error) : RE2UE::ReadMesh(Bytes, Child.Source, Child.Mesh, Error)))
 	{
 		return false;
 	}
@@ -65,7 +66,7 @@ static bool LoadSceneMeshPayload(FREPreparedAsset& Child, const FREOperationRequ
 		}
 		FRETexture Source;
 		if (!Read(Texture.UsedSource) || !RE2UE::ReadTex(Bytes, Texture.UsedSource, Source, Error) ||
-		    !RE2UE::DecodeBC(Source.Blocks, Source.Width, Source.Height, Source.Format, Texture.bSRGB, Texture.Image, Error, Source.bSignedBC6))
+		    !RE2UE::DecodeTexture(Source, Texture.bSRGB, Texture.Image, Error))
 		{
 			FailedTextures.Add(Package);
 			RE2UE::Issue(Result,
@@ -177,6 +178,7 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 			continue;
 		}
 		auto ChildResult = Child.Result;
+		const int32 PreparedIssueCount = ChildResult.Issues.Num();
 		FString Error;
 		const bool bReady = (!Request.bReplaceExisting && ExistingAsset(Package)) || LoadSceneMeshPayload(Child, ChildRequest, Completed, Result, Error);
 		if (bReady && ImportPrepared(Child, ChildRequest, Completed, ChildResult, &Changes))
@@ -195,12 +197,10 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 		{
 			Texture.Image = FImage();
 		}
-		for (const auto& Message : ChildResult.Issues)
+		for (int32 I = PreparedIssueCount; I < ChildResult.Issues.Num(); ++I)
 		{
-			if (Message.Stage != TEXT("Validate") && Message.Stage != TEXT("Material"))
-			{
-				Problem(Message.Code, Message.Path, Message.Message, false);
-			}
+			const auto& Message = ChildResult.Issues[I];
+			Problem(Message.Code, Message.Path, Message.Message, false);
 		}
 		for (const FString& Asset : ChildResult.Assets)
 		{
