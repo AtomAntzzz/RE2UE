@@ -1,0 +1,615 @@
+{
+  "build": 24901913,
+  "project": "G004",
+  "backup": "F:/Reverse/REEngine/DMC5/24901913/mapping-recovery/formal-before-recovery.ini",
+  "source_reports_root": "F:/Reverse/REEngine/DMC5/24901913",
+  "before_sha256": "5717d3ffbb1cbb1f98dfa71c40100407d7dd5c6b174f7de718f317026429daaf",
+  "after_sha256": "0b96d582aa4e7c247ee5372cdf9f749b4b56e45d2733b4e9487a886b0e6c62df",
+  "total_verified": 171,
+  "previously_present": 97,
+  "restored": 74,
+  "evidence_types": {
+    "task_report": 67,
+    "saved_record": 7
+  },
+  "asset_probe_pid": 19200,
+  "independent_reload_pid": 74172,
+  "preserved_concurrent_test_targets": [
+    "/Game/RE2UEAcceptance/DMC5_Records24901913_a/animation/enemy/em0000/motfsm/FSM_em0000_hell_caina",
+    "/Game/RE2UEAcceptance/DMC5_Records24901913_b/animation/enemy/em0000/motfsm/FSM_em0000_hell_caina"
+  ],
+  "restored_targets": [
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Orientation24901913/character/player/pl0000_nero/pl0000_body/SK_pl0000",
+      "source": "character/player/pl0000_nero/pl0000_body/pl0000.mesh.1808282334",
+      "class": "/Script/Engine.SkeletalMesh",
+      "method": "task_report",
+      "record": "orientation-import.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Orientation24901913/character/player/pl0000_nero/pl0000_01_head/SK_pl0000_01",
+      "source": "character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh.1808282334",
+      "class": "/Script/Engine.SkeletalMesh",
+      "method": "task_report",
+      "record": "orientation-import.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Orientation24901913/character/player/pl0000_nero/pl0000_03_hair/SK_pl0000_03",
+      "source": "character/player/pl0000_nero/pl0000_03_hair/pl0000_03.mesh.1808282334",
+      "class": "/Script/Engine.SkeletalMesh",
+      "method": "task_report",
+      "record": "orientation-import.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Orientation24901913/character/player/pl0000_nero/pl0000_07_bandagearm/SK_pl0000_07",
+      "source": "character/player/pl0000_nero/pl0000_07_bandagearm/pl0000_07.mesh.1808282334",
+      "class": "/Script/Engine.SkeletalMesh",
+      "method": "task_report",
+      "record": "orientation-import.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/ML_pl0000_special",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/RE2UEEditor.REMotionLibrarySource",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_0_0_pl0000_DT_Start",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_1_10_pl0000_DT_Start_SP",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_2_100_pl0000_DT_Jump_Fly",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_3_110_pl0000_DT_Jump_Fly_SP",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_4_1010_pl0000_Provoke_1",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_5_1020_pl0000_Provoke_2",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_6_1030_pl0000_Provoke_3",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_7_1040_pl0000_Provoke_4",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_8_1050_pl0000_Provoke_5",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_9_1060_pl0000_Provoke_6",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_10_1070_pl0000_Provoke_7",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_11_1080_pl0000_Provoke_8",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_12_1081_pl0000_Provoke_8_loop",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_13_1090_pl0000_Provoke_9",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_14_1100_pl0000_Provoke_10",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_15_1110_pl0000_Provoke_11",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_16_1120_pl0000_Provoke_12",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_17_1130_pl0000_Provoke_13",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_18_1140_pl0000_Provoke_14",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_19_1150_pl0000_provoke_15",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_20_1151_pl0000_provoke_15_loop",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_21_1160_pl0000_Provoke_16",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_22_1170_pl0000_Provoke_17",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_23_1180_pl0000_Provoke_BP",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_24_1200_pl0000_Air-Provoke_1_Fry",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_25_1300_pl0000_Provoke_Lockon_1",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_26_1310_pl0000_Provoke_Lockon_2",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/motlist/A_pl0000_special_27_2000_pl0000_DropKick",
+      "source": "animation/player/pl0000/motlist/pl0000_special.motlist.85",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-import-output.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/fbx/common/ML_pl0000_idle_normal",
+      "source": "animation/player/pl0000/fbx/common/pl0000_idle_normal.mot.65",
+      "class": "/Script/RE2UEEditor.REMotionLibrarySource",
+      "method": "task_report",
+      "record": "motion-missing-import.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Motion24901913/animation/player/pl0000/fbx/common/A_pl0000_idle_normal_0_0_pl0000_Idle_Normal",
+      "source": "animation/player/pl0000/fbx/common/pl0000_idle_normal.mot.65",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "motion-missing-import.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/ML_pl0000",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/RE2UEEditor.REMotionLibrarySource",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_00_pl0000_Idle_Normal",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_01_pl0000_Walk_loop",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_02_pl0000_Walk_Start",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_03_pl0000_Walk_Stop",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_04_pl0000_Run_loop",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_05_pl0000_Dash_loop",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_06_pl0000_Turn_Spot_180_L",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_07_pl0000_Turn_Spot_180_R",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_08_pl0000_Jump_Vertical",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_09_pl0000_Jump_Vertical_Fly_loop",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_10_pl0000_Jump_Vertical_Landing",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_11_pl0000_strafe_180_B_loop",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_12_pl0000_strafe_90_B_loop",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_13_pl0000_strafe_270_F_loop",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_14_pl0000_Idle_Battle",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_15_pl0000_RQ_from-ComboA-1_Walk_loop",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/A_16_pl0000_RQ_from-ComboA-1_Run_loop",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimSequence",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/BS_Move",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.BlendSpace",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/BS_WeaponMove",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.BlendSpace1D",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/ABP_Locomotion",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.AnimBlueprint",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Player24901913/animation/player/pl0000/LOC_pl0000/BP_LocomotionCharacter",
+      "source": "animation/player/pl0000/pl0000.motbank.1",
+      "class": "/Script/Engine.Blueprint",
+      "method": "task_report",
+      "record": "nero-profile-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5/Scenes/L_location01_light",
+      "source": "scene/location/location01/location01_light.scn.19",
+      "class": "/Script/Engine.World",
+      "method": "task_report",
+      "record": "scene-acceptance/complex-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5/Scenes/L_l03_18_bossarea_propssmall",
+      "source": "scene/location/location03/environments/props/l03_18_bossarea_propssmall.scn.19",
+      "class": "/Script/Engine.World",
+      "method": "task_report",
+      "record": "scene-acceptance/complex-result.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Failure24901913/animation/enemy/em0000/motfsm/FSM_em0000_hell_caina",
+      "source": "animation/enemy/em0000/motfsm/em0000_hell_caina.motfsm2.31",
+      "class": "/Script/RE2UEEditor.REMotionFsmSource",
+      "method": "task_report",
+      "record": "batch-failure.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Chain24901913/Colliders/SK_em0600",
+      "source": "character/enemy/em0600/em0600.mesh.1808282334",
+      "class": "/Script/Engine.SkeletalMesh",
+      "method": "task_report",
+      "record": "chain/colliders/tasks.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Material24901913/Float32/0/T_Linear_em0103_position_msk3",
+      "source": "character/enemy/em0103/em0103_position_msk3.tex.11",
+      "class": "/Script/Engine.Texture2D",
+      "method": "task_report",
+      "record": "material-accept/float-assets.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Material24901913/Float32/1/T_Linear_em0201_psotion_msk3",
+      "source": "character/enemy/em0201/em0201_psotion_msk3.tex.11",
+      "class": "/Script/Engine.Texture2D",
+      "method": "task_report",
+      "record": "material-accept/float-assets.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion01/SM_orb000_0_low",
+      "source": "character/orb/orb000_low/orb000_0_low.mesh.1808282334",
+      "class": "/Script/Engine.StaticMesh",
+      "method": "task_report",
+      "record": "model-b05/companion-legacy.json",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion01/SH_orb000_0_low",
+      "source": "character/orb/orb000_low/orb000_0_low.mesh.1808282334",
+      "class": "/Script/Engine.StaticMesh",
+      "method": "task_report",
+      "record": "scene-acceptance/B05-new-companion.log",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion01/SK_pl0000_01",
+      "source": "character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh.1808282334",
+      "class": "/Script/Engine.SkeletalMesh",
+      "method": "task_report",
+      "record": "scene-acceptance/B05-new-companion.log",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion01/SH_pl0000_01",
+      "source": "character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh.1808282334",
+      "class": "/Script/Engine.SkeletalMesh",
+      "method": "task_report",
+      "record": "scene-acceptance/B05-new-companion.log",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_24901913/props/mesh/sm1205_shelfclotha/SH_sm1205_shelfclotha",
+      "source": "props/mesh/sm1205_shelfclotha/sm1205_shelfclotha.mesh.1808282334",
+      "class": "/Script/Engine.StaticMesh",
+      "method": "saved_record",
+      "record": "F:/UEProject/G004/Saved_B05Shadow/RE2UE/Mappings.ini",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SK_pl0000_01",
+      "source": "character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh.1808282334",
+      "class": "/Script/Engine.SkeletalMesh",
+      "method": "saved_record",
+      "record": "F:/UEProject/G004/Saved_B05Shadow/RE2UE/Mappings.ini",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SH_pl0000_01",
+      "source": "character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh.1808282334",
+      "class": "/Script/Engine.SkeletalMesh",
+      "method": "saved_record",
+      "record": "F:/UEProject/G004/Saved_B05Shadow/RE2UE/Mappings.ini",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Browser24901913/SM_orb000_0_low",
+      "source": "character/orb/orb000_low/orb000_0_low.mesh.1808282334",
+      "class": "/Script/Engine.StaticMesh",
+      "method": "saved_record",
+      "record": "F:/UEProject/G004/Saved_B05Shadow/RE2UE/Mappings.ini",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5_Browser24901913/SH_orb000_0_low",
+      "source": "character/orb/orb000_low/orb000_0_low.mesh.1808282334",
+      "class": "/Script/Engine.StaticMesh",
+      "method": "saved_record",
+      "record": "F:/UEProject/G004/Saved_B05Shadow/RE2UE/Mappings.ini",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SM_orb000_0_low",
+      "source": "character/orb/orb000_low/orb000_0_low.mesh.1808282334",
+      "class": "/Script/Engine.StaticMesh",
+      "method": "saved_record",
+      "record": "F:/UEProject/G004/Saved_B05Shadow/RE2UE/Mappings.ini",
+      "needs_recheck": false
+    },
+    {
+      "target": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SH_orb000_0_low",
+      "source": "character/orb/orb000_low/orb000_0_low.mesh.1808282334",
+      "class": "/Script/Engine.StaticMesh",
+      "method": "saved_record",
+      "record": "F:/UEProject/G004/Saved_B05Shadow/RE2UE/Mappings.ini",
+      "needs_recheck": false
+    }
+  ]
+}
