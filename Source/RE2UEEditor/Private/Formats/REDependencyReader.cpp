@@ -4,7 +4,7 @@
 bool RE2UE::ReadMeshMaterialNames(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FString>& Names, FString& Error)
 {
 	FREBinaryReader Reader(Bytes, Source, Error);
-	if (!Reader.Range(0, 144, 1, TEXT("mesh header")))
+	if (!Reader.Range(0, 12, 1, TEXT("mesh header")))
 	{
 		return false;
 	}
@@ -33,13 +33,14 @@ bool RE2UE::ReadMeshMaterialNames(TConstArrayView<uint8> Bytes, const FString& S
 	}
 	const uint32 Version = Reader.Read<uint32>(4, TEXT("version"));
 	const bool bMply = Magic == 0x594c504d;
+	const bool bDmc5 = Version == 386270720;
 	const bool bLegacyRE4 = Version == 220822879;
 	const bool bCurrent = Version == 251205828 || Version == 240704828 || Version == 250203152 || Version == 250707828;
-	if ((Magic != 0x4853454d && !bMply) || (Version != 230517984 && !bLegacyRE4 && !bCurrent) || (bMply && !bCurrent))
+	if ((Magic != 0x4853454d && !bMply) || (Version != 230517984 && !bDmc5 && !bLegacyRE4 && !bCurrent) || (bMply && !bCurrent))
 	{
 		return Reader.Fail(TEXT("mesh header"), 0, TEXT("unsupported MESH/MPLY version"));
 	}
-	if (!Reader.Range(0, bCurrent ? 176 : bLegacyRE4 ? 168 : 144, 1, TEXT("mesh header")))
+	if (!Reader.Range(0, bDmc5 ? 128 : bCurrent ? 176 : bLegacyRE4 ? 168 : 144, 1, TEXT("mesh header")))
 	{
 		return false;
 	}
@@ -47,9 +48,9 @@ bool RE2UE::ReadMeshMaterialNames(TConstArrayView<uint8> Bytes, const FString& S
 	{
 		return Reader.Fail(TEXT("file size"), 8, TEXT("declared length differs from input"));
 	}
-	const uint32 NameCount = bCurrent ? Reader.Read<uint16>(20, TEXT("name count")) : Reader.Read<uint32>(20, TEXT("name count"));
-	const uint64 MaterialIndices = Reader.Read<uint64>(bCurrent ? 128 : 112, TEXT("material names"));
-	const uint64 NameTable = Reader.Read<uint64>(bCurrent ? 152 : bLegacyRE4 ? 144 : 136, TEXT("name table"));
+	const uint32 NameCount = bDmc5 ? Reader.Read<uint16>(18, TEXT("name count")) : bCurrent ? Reader.Read<uint16>(20, TEXT("name count")) : Reader.Read<uint32>(20, TEXT("name count"));
+	const uint64 MaterialIndices = Reader.Read<uint64>(bDmc5 ? 96 : bCurrent ? 128 : 112, TEXT("material names"));
+	const uint64 NameTable = Reader.Read<uint64>(bDmc5 ? 120 : bCurrent ? 152 : bLegacyRE4 ? 144 : 136, TEXT("name table"));
 	uint32 MaterialCount = 0;
 	if (bMply)
 	{
@@ -67,9 +68,9 @@ bool RE2UE::ReadMeshMaterialNames(TConstArrayView<uint8> Bytes, const FString& S
 	}
 	else
 	{
-		const uint64 Main = Reader.Read<uint64>(bCurrent ? 48 : 32, TEXT("LOD header"));
-		if (Version == 250707828 && !Main && !NameCount && !MaterialIndices &&
-		    Reader.Read<uint64>(64, TEXT("occlusion LOD")) && !Reader.Read<uint64>(120, TEXT("bone header")))
+		const uint64 Main = Reader.Read<uint64>(bDmc5 ? 24 : bCurrent ? 48 : 32, TEXT("LOD header"));
+		if ((bDmc5 || Version == 250707828) && !Main && !NameCount && !MaterialIndices &&
+		    Reader.Read<uint64>(bDmc5 ? 40 : 64, TEXT("occlusion LOD")) && !Reader.Read<uint64>(bDmc5 ? 48 : 120, TEXT("bone header")))
 		{
 			Names = {TEXT("Occlusion")};
 			return Reader.Ok();
@@ -117,7 +118,8 @@ bool RE2UE::ReadResourceReferences(TConstArrayView<uint8> Bytes, const FString& 
 	{
 		return Header.Fail(TEXT("resource header"), 0, TEXT("unsupported PFB/SCN magic"));
 	}
-	const uint32 HeaderSize = bScene ? 64 : 56;
+	const bool bInlinePaths = !bScene && (Source.EndsWith(TEXT(".pfb.16")) || Source.EndsWith(TEXT(".pfb.16.x64")));
+	const uint32 HeaderSize = bScene ? 64 : bInlinePaths ? 40 : 56;
 	if (!Header.Range(0, HeaderSize, 1, TEXT("resource header")))
 	{
 		return false;
@@ -125,22 +127,25 @@ bool RE2UE::ReadResourceReferences(TConstArrayView<uint8> Bytes, const FString& 
 	// PFB18 / SCN21 resource strings precede RSZ object data. Callers may
 	// supply only this metadata prefix, as the material resolver already does.
 	const uint32 Count = Header.Read<uint32>(8, TEXT("resource count"));
-	const uint64 Table = Header.Read<uint64>(32, TEXT("resource table"));
-	const uint64 MetadataEnd = Header.Read<uint64>(bScene ? 56 : 48, TEXT("RSZ offset"));
+	const uint64 Table = Header.Read<uint64>(bInlinePaths ? 24 : 32, TEXT("resource table"));
+	const uint64 MetadataEnd = Header.Read<uint64>(HeaderSize - 8, TEXT("RSZ offset"));
 	if (MetadataEnd < HeaderSize || MetadataEnd > uint64(Bytes.Num()))
 	{
-		return Header.Fail(TEXT("RSZ offset"), bScene ? 56 : 48, TEXT("invalid resource metadata extent"));
+		return Header.Fail(TEXT("RSZ offset"), HeaderSize - 8, TEXT("invalid resource metadata extent"));
 	}
 	FREBinaryReader Reader(Bytes.Slice(0, int32(MetadataEnd)), Source, Error);
-	if (!Reader.Range(Table, Count, 8, TEXT("resource table")))
+	if (!Reader.Range(Table, Count, bInlinePaths ? 2 : 8, TEXT("resource table")))
 	{
 		return false;
 	}
 	TArray<FString> Parsed;
 	Parsed.Reserve(Count);
+	uint64 Cursor = Table;
 	for (uint32 I = 0; I < Count; ++I)
 	{
-		Parsed.Add(Reader.String(Reader.Read<uint64>(Table + uint64(I) * 8, TEXT("resource pointer")), true, TEXT("resource path")));
+		const uint64 Offset = bInlinePaths ? Cursor : Reader.Read<uint64>(Table + uint64(I) * 8, TEXT("resource pointer"));
+		Parsed.Add(Reader.String(Offset, true, TEXT("resource path")));
+		if (bInlinePaths) Cursor += (uint64(Parsed.Last().Len()) + 1) * 2;
 		if (!Reader.Ok())
 		{
 			return false;

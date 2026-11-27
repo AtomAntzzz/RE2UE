@@ -33,6 +33,7 @@ struct FRESceneNode
 	FTransform LocalTransform;
 	bool bFolder = false, bVisible = true, bAbsoluteScale = false;
 	TArray<FRESceneMesh> Meshes;
+	TArray<FString> EnabledChains;
 	TArray<FRESceneLight> Lights;
 };
 
@@ -40,6 +41,7 @@ struct FREScene
 {
 	TArray<FRESceneNode> Nodes;
 	TMap<FString, int32> UnsupportedComponents;
+	TArray<FString> PreservedRecords; // Source, instance ID, type, CRC, exact serialized bytes (tab-separated).
 	TArray<FString> Diagnostics;
 };
 

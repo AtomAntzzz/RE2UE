@@ -366,6 +366,14 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 	}
 	UPackage* Package = World->GetOutermost();
 	Package->GetMetaData().SetValue(World.Get(), TEXT("RE2UE.Scene.Source"), *Prepared.Source);
+	if (!Prepared.Scene.PreservedRecords.IsEmpty())
+	{
+		Package->GetMetaData().SetValue(World.Get(), TEXT("RE2UE.Scene.PreservedRecords"), *FString::Join(Prepared.Scene.PreservedRecords, TEXT("\n")));
+	}
+	else
+	{
+		Package->GetMetaData().RemoveValue(World.Get(), TEXT("RE2UE.Scene.PreservedRecords"));
+	}
 	FSavePackageArgs Args;
 	Args.TopLevelFlags = RF_Public | RF_Standalone;
 	Args.SaveFlags = SAVE_NoError;

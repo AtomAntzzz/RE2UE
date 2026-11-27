@@ -77,6 +77,7 @@ void RE2UE::ExpandNestedScenes(FREPreparedAsset& Out, const FREAssetLibrary& Lib
 				Warn(TEXT("InvalidNestedScene"), Path, Error);
 				continue;
 			}
+			Out.Scene.PreservedRecords.Append(Child->PreservedRecords);
 			ParsedScenes.Add(Logical, Child);
 		}
 		const int32 Offset = Out.Scene.Nodes.Num();

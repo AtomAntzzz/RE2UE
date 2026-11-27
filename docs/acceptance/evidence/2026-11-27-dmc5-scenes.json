@@ -1,0 +1,412 @@
+{
+  "game": "DMC5",
+  "build": 24901913,
+  "source_corpus": {
+    "SCN19": {
+      "readable": 7923,
+      "failed": 0,
+      "nodes": 150907
+    },
+    "PFB16": {
+      "readable": 3800,
+      "failed": 0,
+      "nodes": 5004
+    }
+  },
+  "reload_source_properties": {
+    "pid": 42284,
+    "maps": [
+      {
+        "map": "/Game/RE2UEAcceptance/DMC5/Scenes/L_location57_light",
+        "nodes": 27,
+        "meshes": 1,
+        "lights": 8,
+        "checked_source_lights": 8
+      },
+      {
+        "map": "/Game/RE2UEAcceptance/DMC5/Scenes/L_l01_01_start",
+        "nodes": 331,
+        "meshes": 3,
+        "lights": 257,
+        "checked_source_lights": 257
+      },
+      {
+        "map": "/Game/RE2UEAcceptance/DMC5/Scenes/L_directional_event",
+        "nodes": 1,
+        "meshes": 0,
+        "lights": 1,
+        "checked_source_lights": 1
+      }
+    ]
+  },
+  "complex": [
+    {
+      "source": "scene/location/location01/location01_light.scn",
+      "elapsed_seconds": 15.34399999998277,
+      "comparison": {
+        "identical": true,
+        "map": "/Game/RE2UEAcceptance/DMC5/Scenes/L_location01_light",
+        "nodes": 632,
+        "meshes": 278,
+        "lights": 260
+      },
+      "distinct_mesh_assets": 14,
+      "attached_nodes": 627,
+      "issues": {
+        "ApproximateMaterial": 14,
+        "SceneApproximation": 2,
+        "UnsupportedSceneComponent": 32,
+        "KeptExisting": 2
+      }
+    },
+    {
+      "source": "scene/location/location03/environments/props/l03_18_bossarea_propssmall.scn",
+      "elapsed_seconds": 144.26600000000326,
+      "comparison": {
+        "identical": true,
+        "map": "/Game/RE2UEAcceptance/DMC5/Scenes/L_l03_18_bossarea_propssmall",
+        "nodes": 1217,
+        "meshes": 705,
+        "lights": 0
+      },
+      "distinct_mesh_assets": 55,
+      "attached_nodes": 1214,
+      "issues": {
+        "ApproximateMaterial": 55,
+        "ImplicitRootSkinning": 2,
+        "UnsupportedSceneComponent": 18
+      }
+    }
+  ],
+  "rhi": [
+    {
+      "type": "Directional",
+      "off_mean_rgb": [
+        0.0959765625,
+        0.0959765625,
+        0.0959765625
+      ],
+      "on_mean_rgb": [
+        3.3885546875,
+        3.3975390625,
+        3.3954296875
+      ],
+      "changed_pixels": 5397,
+      "total_pixels": 25600
+    },
+    {
+      "type": "Point",
+      "off_mean_rgb": [
+        0.0959765625,
+        0.0959765625,
+        0.0959765625
+      ],
+      "on_mean_rgb": [
+        15.1219140625,
+        13.2341796875,
+        11.4295703125
+      ],
+      "changed_pixels": 8330,
+      "total_pixels": 25600
+    },
+    {
+      "type": "Projection",
+      "off_mean_rgb": [
+        0.0959765625,
+        0.0959765625,
+        0.0959765625
+      ],
+      "on_mean_rgb": [
+        34.20953125,
+        41.4794921875,
+        59.71921875
+      ],
+      "changed_pixels": 24789,
+      "total_pixels": 25600
+    },
+    {
+      "type": "Spot",
+      "off_mean_rgb": [
+        0.0959765625,
+        0.0959765625,
+        0.0959765625
+      ],
+      "on_mean_rgb": [
+        19.194765625,
+        22.0702734375,
+        29.2487109375
+      ],
+      "changed_pixels": 16482,
+      "total_pixels": 25600
+    }
+  ],
+  "recovered_legacy_files": [
+    "scene/dlc/videocontinueity/event/m00_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m00_101_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m00_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m00_400_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m00_500_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m00_501_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m01_010_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m01_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m01_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m01_400_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m01_500_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m01_501_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m01_502_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m02_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m02_101_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m02_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m02_400_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m02_500_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m03_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m03_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m03_500_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m03_600_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m04_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m04_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m04_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m04_400_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m04_500_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m04_600_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m05_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m05_400_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m05_500_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m06_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m06_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m06_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m07_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m07_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m07_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m07_400_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m08_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m08_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m08_400_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m08_500_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m08_600_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m09_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m09_101_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m09_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m09_400_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m10_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m10_101_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m10_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m10_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m10_400_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m11_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m11_101_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m11_102_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m11_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m11_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m12_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m12_101_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m12_102_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m12_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m12_301_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m12_400_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m12_401_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m12_402_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m12_403_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m12_404_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m13_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m13_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m14_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m14_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m15_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m15_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m15_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m16_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m16_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m16_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m17_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m17_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m17_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m18_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m18_101_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m18_102_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m18_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m18_700_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m18_800_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m19_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m19_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m20_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m20_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m20_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m21_100_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m21_200_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m21_300_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m21_400_vc.scn.19",
+    "scene/dlc/videocontinueity/event/m21_401_vc.scn.19",
+    "scene/dlc/videocontinueity/gallery/m00_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m00_101_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m00_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m00_400_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m00_500_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m00_501_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m01_010_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m01_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m01_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m01_400_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m01_500_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m01_501_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m01_502_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m02_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m02_101_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m02_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m02_400_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m02_500_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m03_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m03_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m03_500_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m03_600_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m04_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m04_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m04_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m04_400_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m04_500_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m04_600_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m05_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m05_400_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m05_500_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m06_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m06_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m06_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m07_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m07_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m07_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m07_400_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m08_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m08_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m08_400_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m08_500_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m08_600_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m09_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m09_101_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m09_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m09_400_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m10_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m10_101_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m10_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m10_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m10_400_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m11_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m11_101_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m11_102_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m11_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m11_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m12_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m12_101_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m12_102_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m12_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m12_301_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m12_400_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m12_401_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m12_402_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m12_403_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m12_404_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m13_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m13_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m14_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m14_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m15_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m15_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m15_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m16_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m16_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m16_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m17_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m17_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m17_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m18_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m18_101_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m18_102_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m18_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m18_700_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m18_800_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m19_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m19_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m20_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m20_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m20_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m21_100_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m21_200_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m21_300_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m21_400_vc_gallery.scn.19",
+    "scene/dlc/videocontinueity/gallery/m21_401_vc_gallery.scn.19",
+    "scene/system/systemresident.scn.19",
+    "prefab/ui/menu/ui2044.pfb.16",
+    "prefab/ui/menu/ui2050.pfb.16",
+    "prefab/ui/menu/ui8020.pfb.16"
+  ],
+  "ordinary_layout_files": 11527,
+  "legacy_layouts": {
+    "app.ui8020GUI": {
+      "crc": "4f44ea12",
+      "distinct_records": 1
+    },
+    "app.ui2050GUI.MissionRanking": {
+      "crc": "14be41c7",
+      "distinct_records": 24
+    },
+    "app.ui2044GUI": {
+      "crc": "6364eb7c",
+      "distinct_records": 1
+    },
+    "app.WwiseClipSetStateList": {
+      "crc": "069e47f7",
+      "distinct_records": 1
+    },
+    "app.fsm2.mission.TargetGameObject": {
+      "crc": "1bb4d5c2",
+      "distinct_records": 2
+    },
+    "app.ui2050GUI": {
+      "crc": "8167f957",
+      "distinct_records": 1
+    },
+    "app.DLCManager": {
+      "crc": "4a3c94de",
+      "distinct_records": 1
+    }
+  },
+  "independent_counts": {
+    "objects": 143174,
+    "folders": 12737,
+    "meshes": 88106,
+    "lights": 4702
+  },
+  "memory_repeat": {
+    "pid": 49252,
+    "start": {
+      "peak": 4274180096,
+      "current": 4112330752
+    },
+    "after_import": {
+      "peak": 6851006464,
+      "current": 6482079744
+    },
+    "after_unload_gc": {
+      "peak": 6851006464,
+      "current": 6548054016
+    },
+    "seconds": 184.56299999999464
+  },
+  "extract": {
+    "paks": 22,
+    "selected": 1,
+    "fresh_files": 10,
+    "textures": 6,
+    "byte_identical": 10
+  },
+  "legacy_normal_validate": {
+    "validated": 196,
+    "failed": 0,
+    "warnings": {
+      "UnsupportedSceneComponent": 2087
+    }
+  },
+  "legacy_world_reload": {
+    "pid": 10648,
+    "payload": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/scene/dlc/videocontinueity/event/m04_300_vc.scn.19\t17\t21469fad\t069e47f7\t0100000000000000"
+  }
+}

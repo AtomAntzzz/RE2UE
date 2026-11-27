@@ -4,6 +4,7 @@
 #include "Interfaces/IPluginManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Misc/SecureHash.h"
 #include "Dom/JsonObject.h"
 #include "Serialization/JsonSerializer.h"
 
@@ -28,14 +29,15 @@ namespace
 		// Wilds also omits InfluenceRadiusTail before custom attenuation.
 		int32 LightAttenuationOffset = 0;
 		TArray<FSceneField> Fields;
+		TMap<uint32, TSet<FString>> RecordHashes;
 	};
 	struct FSceneSchema
 	{
 		TMap<uint64, FSceneType> Types;
 		FString Error;
-		FSceneSchema()
+		FSceneSchema(std::initializer_list<const TCHAR*> Filenames)
 		{
-			for (const TCHAR* Filename : {TEXT("DD2Scene.json"), TEXT("AdditionalScenes.json")})
+			for (const TCHAR* Filename : Filenames)
 			{
 				FString Text;
 				TSharedPtr<FJsonObject> Json;
@@ -62,6 +64,15 @@ namespace
 						}
 						Type.Fields.Add({uint32(F[0]->AsNumber()), uint32(F[1]->AsNumber()), F[2]->AsNumber() != 0, F[3]->AsNumber() != 0});
 					}
+					const TSharedPtr<FJsonObject>* Hashes;
+					if (J->TryGetObjectField(TEXT("recordHashes"), Hashes))
+					{
+						for (const auto& Group : (*Hashes)->Values)
+						{
+							auto& Set = Type.RecordHashes.Add(FCString::Atoi(*Group.Key));
+							for (const auto& Hash : Group.Value->AsArray()) Set.Add(Hash->AsString());
+						}
+					}
 					const uint32 Id = FCString::Strtoui64(*Pair.Key, nullptr, 16);
 					for (const auto& CRC : J->GetArrayField(TEXT("crcs")))
 					{
@@ -74,7 +85,7 @@ namespace
 	struct FSceneInstance
 	{
 		uint32 Type = 0;
-		bool bStaticSpeedTree = false;
+		bool bStaticSpeedTree = false, bDmc5Chain = false;
 		const FSceneType* Layout = nullptr;
 		TArray<uint64> Fields;
 		TMap<int32, FString> Strings;
@@ -104,23 +115,27 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	Out = {};
 	FREScene Scene;
 	FREBinaryReader R(Bytes, Source, Error);
-	if (!R.Range(0, 1, 64, TEXT("SCN header")))
+	const bool bPrefab = (Source.EndsWith(TEXT(".pfb.16")) || Source.EndsWith(TEXT(".pfb.16.x64")));
+	const bool bDmc5 = bPrefab || Source.EndsWith(TEXT(".scn.19"));
+	const uint32 HeaderSize = bPrefab ? 40 : 64;
+	const uint32 ObjectStride = bPrefab ? 12 : 32;
+	if (!R.Range(0, 1, HeaderSize, TEXT("scene header")))
 	{
 		return false;
 	}
-	if (R.Read<uint32>(0, TEXT("magic")) != 0x004e4353 || !Source.EndsWith(TEXT(".scn.21")))
+	if ((!bDmc5 && !Source.EndsWith(TEXT(".scn.21"))) || R.Read<uint32>(0, TEXT("magic")) != (bPrefab ? 0x00424650u : 0x004e4353u))
 	{
-		return R.Fail(TEXT("SCN profile"), 0, TEXT("expected SCN21"));
+		return R.Fail(TEXT("scene profile"), 0, TEXT("expected SCN19, SCN21 or PFB16 with matching magic"));
 	}
-	const uint32 Objects = R.Read<uint32>(4, TEXT("objects")), Folders = R.Read<uint32>(12, TEXT("folders"));
-	const uint64 FolderTable = R.Read<uint64>(24, TEXT("folder table")), Base = R.Read<uint64>(56, TEXT("RSZ offset"));
-	if (!R.Range(64, Objects, 32, TEXT("object table")) || !R.Range(FolderTable, Folders, 8, TEXT("folder table")) || !R.Range(Base, 1, 48, TEXT("RSZ header")))
+	const uint32 Objects = R.Read<uint32>(4, TEXT("objects")), Folders = bPrefab ? 0 : R.Read<uint32>(12, TEXT("folders"));
+	const uint64 FolderTable = bPrefab ? 0 : R.Read<uint64>(24, TEXT("folder table")), Base = R.Read<uint64>(HeaderSize - 8, TEXT("RSZ offset"));
+	if (!R.Range(HeaderSize, Objects, ObjectStride, TEXT("object table")) || !R.Range(FolderTable, Folders, 8, TEXT("folder table")) || !R.Range(Base, 1, 48, TEXT("RSZ header")))
 	{
 		return false;
 	}
-	if (R.Read<uint32>(Base, TEXT("RSZ magic")) != 0x005a5352 || R.Read<uint32>(Base + 4, TEXT("RSZ version")) != 16)
+	if (R.Read<uint32>(Base, TEXT("RSZ magic")) != 0x005a5352 || R.Read<uint32>(Base + 4, TEXT("RSZ version")) != (bDmc5 ? 8u : 16u))
 	{
-		return R.Fail(TEXT("RSZ header"), Base, TEXT("expected RSZ16"));
+		return R.Fail(TEXT("RSZ header"), Base, TEXT("RSZ version does not match scene profile"));
 	}
 	const uint32 ObjectCount = R.Read<uint32>(Base + 8, TEXT("object count")), InstanceCount = R.Read<uint32>(Base + 12, TEXT("instance count"));
 	const uint32 ExternalCount = R.Read<uint32>(Base + 16, TEXT("external count"));
@@ -133,8 +148,9 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 		}
 		return R.Ok() ? Base + Offset : uint64(0);
 	};
+	const uint32 ExternalStride = bDmc5 ? 24 : 16;
 	const uint64 Info = Relative(24), Data = Relative(32), External = Relative(40);
-	if (!R.Range(Base + 48, ObjectCount, 4, TEXT("object IDs")) || !R.Range(Info, InstanceCount, 8, TEXT("instance info")) || !R.Range(External, ExternalCount, 16, TEXT("external data")) ||
+	if (!R.Range(Base + 48, ObjectCount, 4, TEXT("object IDs")) || !R.Range(Info, InstanceCount, 8, TEXT("instance info")) || !R.Range(External, ExternalCount, ExternalStride, TEXT("external data")) ||
 	    InstanceCount == 0)
 	{
 		return false;
@@ -142,14 +158,27 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	TSet<uint32> ExternalInstances;
 	for (uint32 I = 0; I < ExternalCount; ++I)
 	{
-		const uint32 Id = R.Read<uint32>(External + I * 16, TEXT("external instance"));
+		const uint32 Id = R.Read<uint32>(External + uint64(I) * ExternalStride, TEXT("external instance"));
 		if (Id == 0 || Id >= InstanceCount)
 		{
-			return R.Fail(TEXT("external instance"), External + I * 16, TEXT("invalid instance ID"));
+			return R.Fail(TEXT("external instance"), External + uint64(I) * ExternalStride, TEXT("invalid instance ID"));
+		}
+		if (bDmc5)
+		{
+			const uint64 At = External + uint64(I) * ExternalStride;
+			const uint64 Embedded = R.Read<uint64>(At + 16, TEXT("embedded RSZ offset"));
+			const uint32 Size = R.Read<uint32>(At + 12, TEXT("embedded RSZ length"));
+			if (Embedded > Data - Base || Size > Data - Base - Embedded || Size < 48 ||
+			    R.Read<uint32>(Base + Embedded, TEXT("embedded RSZ magic")) != 0x005a5352)
+			{
+				return R.Fail(TEXT("embedded RSZ"), At, TEXT("invalid embedded user data block"));
+			}
 		}
 		ExternalInstances.Add(Id);
 	}
-	static const FSceneSchema Schema;
+	static const FSceneSchema CurrentSchema({TEXT("DD2Scene.json"), TEXT("AdditionalScenes.json")});
+	static const FSceneSchema Dmc5Schema({TEXT("DMC5Scene.json"), TEXT("DMC5SceneRecords.json")});
+	const FSceneSchema& Schema = bDmc5 ? Dmc5Schema : CurrentSchema;
 	if (!Schema.Error.IsEmpty())
 	{
 		Error = Schema.Error;
@@ -173,9 +202,30 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 			return R.Fail(TEXT("RSZ layout"), Info + I * 8, *FString::Printf(TEXT("unsupported type %08x / CRC %08x; no exact bundled scene schema"), Instance.Type, CRC));
 		}
 		Instance.Layout = Type;
+		if (!Type->RecordHashes.IsEmpty())
+		{
+			uint32 MatchedSize = 0;
+			for (const auto& Group : Type->RecordHashes)
+			{
+				if (Cursor > uint64(Bytes.Num()) || Group.Key > uint64(Bytes.Num()) - Cursor) continue;
+				FSHAHash Hash;
+				FSHA1::HashBuffer(Bytes.GetData() + Cursor, Group.Key, Hash.Hash);
+				if (Group.Value.Contains(Hash.ToString()))
+				{
+					if (MatchedSize) return R.Fail(TEXT("legacy RSZ record"), Cursor, TEXT("ambiguous record length"));
+					MatchedSize = Group.Key;
+				}
+			}
+			if (!MatchedSize) return R.Fail(TEXT("legacy RSZ record"), Cursor, TEXT("unrecognized serialized payload"));
+			Scene.PreservedRecords.Add(FString::Printf(TEXT("%s\t%u\t%08x\t%08x\t%s"), *Source, I, Instance.Type, CRC, *BytesToHex(Bytes.GetData() + Cursor, MatchedSize)));
+			++Scene.UnsupportedComponents.FindOrAdd(Type->Name);
+			Cursor += MatchedSize;
+			continue;
+		}
 		// Observed Oni SpeedTreeV8 layout: explicit STMESH/MDF resources at fields 13/14.
 		Instance.bStaticSpeedTree = Instance.Type == 0x24b89299 && CRC == 0x45b472cd;
-		const bool bCapture = Instance.bStaticSpeedTree || Instance.Type == GameObjectType || Instance.Type == TransformType || Instance.Type == MeshType || Instance.Type == FolderType || IsLight(Instance.Type);
+		Instance.bDmc5Chain = bPrefab && Instance.Type == 0x9d66dbb1 && CRC == 0x42859ad9;
+		const bool bCapture = Instance.bDmc5Chain || Instance.bStaticSpeedTree || Instance.Type == GameObjectType || Instance.Type == TransformType || Instance.Type == MeshType || Instance.Type == FolderType || IsLight(Instance.Type);
 		for (int32 F = 0; F < Type->Fields.Num(); ++F)
 		{
 			const auto& Field = Type->Fields[F];
@@ -189,6 +239,18 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				{
 					return false;
 				}
+			}
+			if (bDmc5 && Instance.Type == 0xd4b6b73f && CRC == 0xcd6e9332 && F == 4)
+			{
+				// UnadaptedEstimation[] serializes its six fields individually with no trailing struct padding.
+				if (!R.Range(Cursor, Count, 32, TEXT("inline estimation array"))) return false;
+				for (uint32 A = 0; A < Count; ++A)
+				{
+					Cursor = Align(Cursor + 1, uint64(4)) + 8; // bool, missionNo, playerId
+					Cursor = Align(Cursor, uint64(8)) + 20;    // uniqueHash, ticks, difficulty
+				}
+				if (!R.Range(Cursor, 0, 1, TEXT("inline estimation end"))) return false;
+				continue;
 			}
 			if (bCapture)
 			{
@@ -266,15 +328,16 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	};
 	for (uint32 I = 0; I < Objects; ++I)
 	{
-		const uint64 At = 64 + I * 32;
-		const int32 Id = R.Read<int32>(At + 16, TEXT("object index"));
-		FRESceneNode* Node = AddNode(Id, R.Read<int32>(At + 20, TEXT("parent")), false);
+		const uint64 At = HeaderSize + uint64(I) * ObjectStride;
+		const uint64 IdAt = bPrefab ? At : At + 16;
+		const int32 Id = R.Read<int32>(IdAt, TEXT("object index"));
+		FRESceneNode* Node = AddNode(Id, R.Read<int32>(IdAt + 4, TEXT("parent")), false);
 		if (!Node)
 		{
 			return false;
 		}
-		Node->Guid = BytesToHex(Bytes.GetData() + At, 16);
-		const uint16 Count = R.Read<uint16>(At + 24, TEXT("components"));
+		if (!bPrefab) Node->Guid = BytesToHex(Bytes.GetData() + At, 16);
+		const uint32 Count = bPrefab ? R.Read<uint32>(IdAt + 8, TEXT("components")) : R.Read<uint16>(IdAt + 8, TEXT("components"));
 		if (uint64(Id) + Count >= uint64(ObjectIds.Num()))
 		{
 			return R.Fail(TEXT("component IDs"), At, TEXT("out of bounds"));
@@ -301,9 +364,9 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 			else if (Instance.Type == MeshType || Instance.bStaticSpeedTree)
 			{
 				auto& Mesh = Node->Meshes.AddDefaulted_GetRef();
-				Mesh.Mesh = Instance.Strings.FindChecked(Instance.bStaticSpeedTree ? 13 : 2);
-				Mesh.Material = Instance.Strings.FindChecked(Instance.bStaticSpeedTree ? 14 : 3);
-				Mesh.bVisible = R.Read<uint8>(Instance.Fields[1], TEXT("mesh enabled")) != 0;
+				Mesh.Mesh = Instance.Strings.FindChecked(Instance.bStaticSpeedTree ? 13 : bDmc5 ? 20 : 2);
+				Mesh.Material = Instance.Strings.FindChecked(Instance.bStaticSpeedTree ? 14 : bDmc5 ? 21 : 3);
+				Mesh.bVisible = R.Read<uint8>(Instance.Fields[bDmc5 ? 0 : 1], TEXT("mesh enabled")) != 0;
 				if (Instance.bStaticSpeedTree)
 				{
 					Mesh.bVisible &= R.Read<uint8>(Instance.Fields[5], TEXT("SpeedTree default draw")) != 0;
@@ -327,35 +390,35 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				{
 					return F + (F >= 26 ? Instance.Layout->LightFieldOffset : 0) + (F >= 31 ? Instance.Layout->LightAttenuationOffset : 0);
 				};
-				auto Float = [&](int32 F) { return R.Read<float>(Instance.Fields[LightField(F)], TEXT("light parameter")); };
-				auto Flag = [&](int32 F) { return R.Read<uint8>(Instance.Fields[LightField(F)], TEXT("light flag")) != 0; };
+				auto Float = [&](int32 F) { return R.Read<float>(Instance.Fields[F], TEXT("light parameter")); };
+				auto Flag = [&](int32 F) { return R.Read<uint8>(Instance.Fields[F], TEXT("light flag")) != 0; };
 				Light.bEnabled = Flag(0);
 				Light.Intensity = Float(1);
-				const FVector3f RGB = R.Read<FVector3f>(Instance.Fields[3], TEXT("light color"));
+				const FVector3f RGB = R.Read<FVector3f>(Instance.Fields[bDmc5 ? 2 : 3], TEXT("light color"));
 				Light.Color = FLinearColor(RGB.X, RGB.Y, RGB.Z);
-				Light.bTemperature = Flag(4);
-				Light.Temperature = Float(5);
-				Light.BounceIntensity = Float(6);
-				Light.SpecularScale = Float(7);
+				Light.bTemperature = Flag(bDmc5 ? 3 : 4);
+				Light.Temperature = Float(bDmc5 ? 4 : 5);
+				Light.BounceIntensity = Float(bDmc5 ? 5 : 6);
+				if (!bDmc5) Light.SpecularScale = Float(7);
 				if (bDirectional)
 				{
 					// The dump calls this field v26. Treat it as a vector toward the sun in world space;
 					// its sign/space are inferred from DD2 samples, not a verified runtime API contract.
-					const FVector3f SourceDirection = R.Read<FVector3f>(Instance.Fields[LightField(26)], TEXT("light direction"));
+					const FVector3f SourceDirection = R.Read<FVector3f>(Instance.Fields[bDmc5 ? 9 : LightField(26)], TEXT("light direction"));
 					Light.Direction = -FVector(ConvertDirectionToUE(SourceDirection));
-					Light.SourceAngle = Float(27);
-					Light.bShadow = Flag(28);
+					if (!bDmc5) Light.SourceAngle = Float(LightField(27));
+					Light.bShadow = Flag(bDmc5 ? 10 : LightField(28));
 				}
 				else
 				{
-					Light.Unit = R.Read<int32>(Instance.Fields[LightField(26)], TEXT("light power unit"));
-					Light.Range = Float(29) * 100.f;
-					Light.SourceRadius = Float(28) * 100.f;
-					Light.bShadow = Flag(Instance.Type == PointLightType ? 37 : 40);
+					Light.Unit = R.Read<int32>(Instance.Fields[bDmc5 ? 9 : LightField(26)], TEXT("light power unit"));
+					Light.Range = Float(bDmc5 ? 11 : LightField(29)) * 100.f;
+					Light.SourceRadius = Float(bDmc5 ? 10 : LightField(28)) * 100.f;
+					Light.bShadow = Flag(bDmc5 ? (Instance.Type == PointLightType ? 13 : 16) : LightField(Instance.Type == PointLightType ? 37 : 40));
 					if (Instance.Type != PointLightType)
 					{
-						Light.Cone = Float(35);
-						Light.Spread = Float(36);
+						Light.Cone = Float(bDmc5 ? 13 : LightField(35));
+						Light.Spread = Float(bDmc5 ? 14 : LightField(36));
 					}
 				}
 				bool bValid = !RGB.ContainsNaN() && RGB.GetMin() >= 0 && !Light.Direction.ContainsNaN() && !Light.Direction.IsNearlyZero();
@@ -391,12 +454,12 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 						    NSLOCTEXT("RE2UE", "SceneUnitlessLight", "RE unitless light intensities are retained as Unreal Engine unitless values; their visual brightness is approximate.")
 						        .ToString());
 					}
-					if (Flag(31))
+					if (!bDmc5 && Flag(LightField(31)))
 					{
 						Scene.Diagnostics.AddUnique(
 						    NSLOCTEXT("RE2UE", "SceneLightAttenuation", "Custom light attenuation is approximated with Unreal Engine falloff and the source reference effective range.").ToString());
 					}
-					if (!Instance.Strings.FindChecked(LightField(Instance.Type == PointLightType ? 35 : 38)).IsEmpty())
+					if (!bDmc5 && !Instance.Strings.FindChecked(LightField(Instance.Type == PointLightType ? 35 : 38)).IsEmpty())
 					{
 						Scene.Diagnostics.AddUnique(NSLOCTEXT("RE2UE", "SceneLightIES", "IES light profiles are not imported. The lights are retained without the profiles.").ToString());
 					}
@@ -414,7 +477,13 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 			}
 			else
 			{
-				++Scene.UnsupportedComponents.FindOrAdd(Instance.Layout->Name);
+				if (Instance.bDmc5Chain && R.Read<uint8>(Instance.Fields[0], TEXT("chain enabled")))
+				{
+					FString Chain = Instance.Strings.FindChecked(4);
+					if (!ScenePath(Chain, TEXT("chain"), R)) return false;
+					Node->EnabledChains.Add(MoveTemp(Chain));
+				}
+				if (Instance.Layout->RecordHashes.IsEmpty()) ++Scene.UnsupportedComponents.FindOrAdd(Instance.Layout->Name);
 			}
 		}
 	}
@@ -433,6 +502,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 		{
 			return false;
 		}
+		if (bDmc5) continue; // RSZ8 folders end at ScenePath and have no universal offset.
 		const FVector P = R.Read<FVector>(Instance.Fields[6], TEXT("universal offset"));
 		if (P.ContainsNaN())
 		{

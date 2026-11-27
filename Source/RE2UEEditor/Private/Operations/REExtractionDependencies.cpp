@@ -76,7 +76,7 @@ namespace
 			TArray<FString> Containers;
 			for (const FREPakExtractItem& Item : Plan.Items)
 			{
-				if (Item.ResourcePath.Contains(TEXT(".motbank.")) || Item.ResourcePath.Contains(TEXT(".motfsm2.")) || Item.ResourcePath.Contains(TEXT(".fsmv2.")) || Item.ResourcePath.Contains(TEXT(".motlist.")) || Item.ResourcePath.EndsWith(TEXT(".scn.21")) || Item.ResourcePath.EndsWith(TEXT(".pfb.18")) || (Library.Game == TEXT("ONIMUSHA") && Item.ResourcePath.EndsWith(TEXT(".user.3"))))
+				if (Item.ResourcePath.Contains(TEXT(".motbank.")) || Item.ResourcePath.Contains(TEXT(".motfsm2.")) || Item.ResourcePath.Contains(TEXT(".fsmv2.")) || Item.ResourcePath.Contains(TEXT(".motlist.")) || IsSceneContainer(Item.ResourcePath) || (Library.Game == TEXT("ONIMUSHA") && Item.ResourcePath.EndsWith(TEXT(".user.3"))))
 				{
 					Containers.AddUnique(Item.ResourcePath);
 				}
@@ -112,7 +112,7 @@ namespace
 				TArray<FString> References;
 				const bool bBank = Source.Contains(TEXT(".motbank."));
 				const bool bList = Source.Contains(TEXT(".motlist."));
-				const bool bScene = Source.EndsWith(TEXT(".scn.21")) || Source.EndsWith(TEXT(".pfb.18"));
+				const bool bScene = IsSceneContainer(Source);
 				if (bScene)
 				{
 					if (!RE2UE::ReadResourceReferences(Bytes, Source, References, ContainerError))
@@ -426,9 +426,14 @@ namespace
 			Error = NSLOCTEXT("RE2UE", "ExtractDependencyCancelled", "Dependency scan cancelled.").ToString();
 			return true;
 		}
+		bool IsSceneContainer(const FString& Path) const
+		{
+			return Path.EndsWith(TEXT(".pfb.18")) || Path.EndsWith(TEXT(".scn.21")) ||
+			    (Library.Game == TEXT("DMC5") && (Path.EndsWith(TEXT(".pfb.16")) || Path.EndsWith(TEXT(".pfb.16.x64")) || Path.EndsWith(TEXT(".scn.19"))));
+		}
 		static bool IsMdf(const FString& Path)
 		{
-			return Path.EndsWith(TEXT(".mdf2.32")) || Path.EndsWith(TEXT(".mdf2.40")) || Path.EndsWith(TEXT(".mdf2.45")) || Path.EndsWith(TEXT(".mdf2.51"));
+			return Path.EndsWith(TEXT(".mdf2.10")) || Path.EndsWith(TEXT(".mdf2.32")) || Path.EndsWith(TEXT(".mdf2.40")) || Path.EndsWith(TEXT(".mdf2.45")) || Path.EndsWith(TEXT(".mdf2.51"));
 		}
 		void IndexPath(const FString& Path)
 		{
@@ -436,7 +441,7 @@ namespace
 			{
 				MaterialsByFolder.FindOrAdd(FPaths::GetPath(Path)).AddUnique(Path);
 			}
-			if (Path.EndsWith(TEXT(".pfb.18")) || Path.EndsWith(TEXT(".scn.21")))
+			if (IsSceneContainer(Path))
 			{
 				ResourceFiles.Add(Path);
 			}

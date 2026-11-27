@@ -30,3 +30,10 @@ The format, sample SHA256 values and declared limitations are in [MOTFSM format 
 ## 模型所属 PFB18 的物理链（2026-11-26）
 
 `ChainOwners.json` 保存两款游戏实际拥有者中出现的 33 种精确 type/CRC 布局，只保留串行读取所需的字段元数据。鬼武者来自本目录 `AdditionalScenes.sources.json` 所列 `oniws-rsz-0.json`，PRAGMATA 来自同一清单的 `pragmata-c244f86.json`。原始文件的 SHA-256 与清单一致，沿用本目录 MIT 许可证。组件字段、完整源文件读取以及原生资产回归见[模型自动关联物理链](../../docs/acceptance/2026-11-26-mesh-chain-owners.md)。
+
+## DMC5 SCN19 / PFB16
+
+`DMC5Scene.json` selects exact local instance type and CRC pairs observed in build 24901913. The source is the MIT [REasy DMC5 dump](https://github.com/seifhassine/REasy/blob/dda637f10ebc57a0ecd4ca22affc49b65f0e511c/resources/data/dumps/rszdmc5.json) at commit `dda637f10ebc57a0ecd4ca22affc49b65f0e511c`. Regenerate with `python scripts/build_scene_schema.py --dmc5 DUMP_JSON EXTRACTED_ROOT Config/RSZ/DMC5Scene.json`. Unmatched CRCs are excluded. The 24-byte RSZ8 embedded-user-data records refer to bounded embedded blocks. Scene actors are decoded from the outer instance stream.
+
+
+`DMC5SceneRecords.json` contains the lengths and SHA-1 fingerprints of 31 distinct serialized records for seven legacy type/CRC pairs in 196 scene and prefab files. The exact-byte reader preserves the instance ID, type, CRC and byte payload in the saved level's `RE2UE.Scene.PreservedRecords` metadata. Unseen payloads fail validation. The array `app.EstimationManager.EstimationSaveData.unadaptedEstimation` uses per-member alignment from the child layout `c009b3cc/bad02a94`; its size-one dump entry is a placeholder. See the [DMC5 scene acceptance report](../../docs/acceptance/2026-11-27-dmc5-scenes.md) for how the record boundaries were verified.

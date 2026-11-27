@@ -106,7 +106,9 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 {
 	FREPreparedAsset Out;
 	Out.Result.Key = Entry.Key;
-	Out.Type = Entry.Type;
+	// DMC5's PFB16 stores a standalone object hierarchy. Build it as a level.
+	const bool bDmc5Prefab = Library.Game == TEXT("DMC5") && Entry.Type == TEXT("pfb");
+	Out.Type = bDmc5Prefab ? TEXT("scn") : Entry.Type;
 	Out.LogicalPath = Entry.Path;
 	bool bOptionalDependency = false;
 	auto Block = [&](const FString& Code, const FString& Path, const FString& Message)
@@ -120,7 +122,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		    !bOptionalDependency);
 	};
 	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("stmesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && Entry.Type != TEXT("motlist") && Entry.Type != TEXT("motbank") && Entry.Type != TEXT("chain") &&
-	    Entry.Type != TEXT("chain2") && Entry.Type != TEXT("scn") && Entry.Type != TEXT("motfsm2") && Entry.Type != TEXT("fsmv2"))
+	    Entry.Type != TEXT("chain2") && Out.Type != TEXT("scn") && Entry.Type != TEXT("motfsm2") && Entry.Type != TEXT("fsmv2"))
 	{
 		Block(TEXT("UnsupportedType"), Entry.Path, NSLOCTEXT("RE2UE", "ThisResourceTypeIsNotSupportedInTheFirst", "This resource type is not supported in the first pass").ToString());
 		Out.Result.Check = ERECheckState::Unsupported;
@@ -139,7 +141,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		    FText::Format(NSLOCTEXT("RE2UE", "LibraryNativePlatformMismatch", "Library, game or platform binding mismatch. Expected platform: {0}."), FText::FromString(Library.NativePlatform())).ToString());
 		return Out;
 	}
-	const bool bDmc5ModelInput = Entry.Type == TEXT("mesh") || Entry.Type == TEXT("mdf2") || Entry.Type == TEXT("tex");
+	const bool bDmc5ModelInput = Out.Type == TEXT("scn") || Entry.Type == TEXT("mesh") || Entry.Type == TEXT("mdf2") || Entry.Type == TEXT("tex");
 	if (!HasImportProfile(Library.Game) || (Library.Game == TEXT("DMC5") && !bDmc5ModelInput))
 	{
 		Block(TEXT("UnsupportedProfile"), Entry.Path, NSLOCTEXT("RE2UE", "UnsupportedGameProfile", "This game's asset import profile has not been enabled.").ToString());
@@ -292,7 +294,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Out.Result.Outcome = EREItemOutcome::Validated;
 		return Out;
 	}
-	if (Entry.Type == TEXT("scn"))
+	if (Out.Type == TEXT("scn"))
 	{
 		if (!ReadScene(Bytes, Out.Source, Out.Scene, Error))
 		{
