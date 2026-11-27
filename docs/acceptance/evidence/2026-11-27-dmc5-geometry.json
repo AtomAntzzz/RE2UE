@@ -1,0 +1,1552 @@
+{
+  "build": 24901913,
+  "mesh_version": "1808282334",
+  "source_reports": [
+    "final-full.json",
+    "model-b05/root.json",
+    "model-b05/shadow.json"
+  ],
+  "implicit_root": {
+    "file_count": 86,
+    "records": {
+      "zero": 48733,
+      "tail": 40,
+      "mixed": 0
+    },
+    "files": [
+      {
+        "path": "character/enemy/em0102/em0102_00.mesh.1808282334",
+        "root": 750,
+        "raw": {
+          "zero": 750,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 20,
+        "bounds": 18,
+        "palette_count": 17,
+        "root_bone": "root"
+      },
+      {
+        "path": "character/enemy/em0500/em0500_01/em0500_01.mesh.1808282334",
+        "root": 72,
+        "raw": {
+          "zero": 72,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "character/enemy/em0500/em0500_02/em0500_02.mesh.1808282334",
+        "root": 84,
+        "raw": {
+          "zero": 84,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "character/enemy/em0500/em0500_03/em0500_03.mesh.1808282334",
+        "root": 102,
+        "raw": {
+          "zero": 102,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 30,
+        "bounds": 16,
+        "palette_count": 15,
+        "root_bone": "root"
+      },
+      {
+        "path": "character/enemy/em5400/em5400_girugamesu_tail.mesh.1808282334",
+        "root": 24,
+        "raw": {
+          "zero": 0,
+          "tail": 24,
+          "mixed": 0
+        },
+        "bone_count": 5,
+        "bounds": 0,
+        "palette_count": 0,
+        "root_bone": "root"
+      },
+      {
+        "path": "character/enemy/wpem0600/wpem0600_02.mesh.1808282334",
+        "root": 275,
+        "raw": {
+          "zero": 275,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 9,
+        "bounds": 9,
+        "palette_count": 8,
+        "root_bone": "root"
+      },
+      {
+        "path": "character/weapon/wp00_011/wp00_011_10.mesh.1808282334",
+        "root": 71,
+        "raw": {
+          "zero": 71,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "character/weapon/wp00_012/wp00_012_10.mesh.1808282334",
+        "root": 54,
+        "raw": {
+          "zero": 54,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "character/weapon/wp00_013/wp00_013_10.mesh.1808282334",
+        "root": 78,
+        "raw": {
+          "zero": 78,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "character/weapon/wp00_014/wp00_014_10.mesh.1808282334",
+        "root": 96,
+        "raw": {
+          "zero": 96,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "character/weapon/wp00_015/wp00_015_10.mesh.1808282334",
+        "root": 96,
+        "raw": {
+          "zero": 96,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "character/weapon/wp00_016/wp00_016_10.mesh.1808282334",
+        "root": 60,
+        "raw": {
+          "zero": 60,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "character/weapon/wp00_017/wp00_017_10.mesh.1808282334",
+        "root": 90,
+        "raw": {
+          "zero": 90,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "character/weapon/wp00_019/wp00_019_10.mesh.1808282334",
+        "root": 78,
+        "raw": {
+          "zero": 78,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0163_deadpeoplea_30_02/sm0163_deadpeoplea_30_chain.mesh.1808282334",
+        "root": 2454,
+        "raw": {
+          "zero": 2454,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 9,
+        "bounds": 8,
+        "palette_count": 7,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0195_servingcarta/sm0195_servingcarta.mesh.1808282334",
+        "root": 64,
+        "raw": {
+          "zero": 64,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0195_servingcarta_01/sm0195_servingcarta_01.mesh.1808282334",
+        "root": 539,
+        "raw": {
+          "zero": 539,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 12,
+        "bounds": 12,
+        "palette_count": 11,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0217_wheelbarrowa_01/sm0217_wheelbarrowa_01.mesh.1808282334",
+        "root": 288,
+        "raw": {
+          "zero": 288,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 12,
+        "bounds": 12,
+        "palette_count": 11,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0309_divertedtraffica_02/sm0309_divertedtraffica_02.mesh.1808282334",
+        "root": 301,
+        "raw": {
+          "zero": 301,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 8,
+        "bounds": 8,
+        "palette_count": 7,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0310_menatworka_01/sm0310_menatworka_01.mesh.1808282334",
+        "root": 71,
+        "raw": {
+          "zero": 71,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 5,
+        "bounds": 5,
+        "palette_count": 4,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0380_taru/sm0380_taru.mesh.1808282334",
+        "root": 130,
+        "raw": {
+          "zero": 130,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0404_bigtombstonec_01_01/sm0404_bigtombstonec_01_01.mesh.1808282334",
+        "root": 316,
+        "raw": {
+          "zero": 316,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 11,
+        "bounds": 11,
+        "palette_count": 10,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0406_m07bossarea_03/sm0406_m07bossarea_03.mesh.1808282334",
+        "root": 920,
+        "raw": {
+          "zero": 920,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0498_m02_fallingmakaizin03/sm0498_m02_fallingmakaizin03.mesh.1808282334",
+        "root": 18,
+        "raw": {
+          "zero": 18,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 172,
+        "bounds": 172,
+        "palette_count": 171,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0577_parasol01_01/sm0577_parasol01_01.mesh.1808282334",
+        "root": 150,
+        "raw": {
+          "zero": 150,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 4,
+        "bounds": 4,
+        "palette_count": 3,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0580_counter01_01/sm0580_counter01_01.mesh.1808282334",
+        "root": 505,
+        "raw": {
+          "zero": 505,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 19,
+        "bounds": 19,
+        "palette_count": 18,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0586_marketpartition_01/sm0586_marketpartition_01.mesh.1808282334",
+        "root": 24,
+        "raw": {
+          "zero": 24,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0597_displaycabinet_01/sm0597_displaycabinet_01.mesh.1808282334",
+        "root": 559,
+        "raw": {
+          "zero": 559,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 19,
+        "bounds": 19,
+        "palette_count": 18,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0624_globe_01/sm0624_globe_01.mesh.1808282334",
+        "root": 48,
+        "raw": {
+          "zero": 48,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 11,
+        "bounds": 11,
+        "palette_count": 10,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0625_librarychair/sm0625_librarychair.mesh.1808282334",
+        "root": 35,
+        "raw": {
+          "zero": 35,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0625_librarychair_01/sm0625_librarychair_01.mesh.1808282334",
+        "root": 24,
+        "raw": {
+          "zero": 24,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 6,
+        "bounds": 6,
+        "palette_count": 5,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0639_tanker/sm0639_tanker.mesh.1808282334",
+        "root": 77,
+        "raw": {
+          "zero": 77,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 4,
+        "bounds": 4,
+        "palette_count": 3,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0639_tanker_01/sm0639_tanker_01.mesh.1808282334",
+        "root": 50,
+        "raw": {
+          "zero": 50,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 6,
+        "bounds": 6,
+        "palette_count": 5,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0639_tanker_03/sm0639_tanker_03.mesh.1808282334",
+        "root": 48,
+        "raw": {
+          "zero": 48,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0639_tanker_04/sm0639_tanker_04.mesh.1808282334",
+        "root": 36,
+        "raw": {
+          "zero": 36,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0639_tanker_05/sm0639_tanker_05.mesh.1808282334",
+        "root": 36,
+        "raw": {
+          "zero": 36,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0639_tanker_06/sm0639_tanker_06.mesh.1808282334",
+        "root": 54,
+        "raw": {
+          "zero": 54,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0639_tanker_07/sm0639_tanker_07.mesh.1808282334",
+        "root": 29,
+        "raw": {
+          "zero": 29,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0639_tanker_08/sm0639_tanker_08.mesh.1808282334",
+        "root": 36,
+        "raw": {
+          "zero": 36,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0639_tanker_09/sm0639_tanker_09.mesh.1808282334",
+        "root": 48,
+        "raw": {
+          "zero": 48,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0639_tanker_10/sm0639_tanker_10.mesh.1808282334",
+        "root": 48,
+        "raw": {
+          "zero": 48,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0670_makaientrance/sm0670_makaientrance.mesh.1808282334",
+        "root": 1386,
+        "raw": {
+          "zero": 1386,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 3,
+        "bounds": 3,
+        "palette_count": 2,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0737_churchtowera_14/sm0737_churchtowera_14.mesh.1808282334",
+        "root": 105,
+        "raw": {
+          "zero": 105,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 4,
+        "bounds": 3,
+        "palette_count": 2,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0967_dogstatuea_01/sm0967_dogstatuea_01.mesh.1808282334",
+        "root": 432,
+        "raw": {
+          "zero": 432,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 13,
+        "bounds": 13,
+        "palette_count": 12,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0991_handlift01a/sm0991_handlift01a.mesh.1808282334",
+        "root": 48,
+        "raw": {
+          "zero": 48,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm0991_handlift01a_01/sm0991_handlift01a_01.mesh.1808282334",
+        "root": 130,
+        "raw": {
+          "zero": 130,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 4,
+        "bounds": 4,
+        "palette_count": 3,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1036_coffin/sm1036_coffin.mesh.1808282334",
+        "root": 75,
+        "raw": {
+          "zero": 75,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1103_vegetablebox/sm1103_vegetable.mesh.1808282334",
+        "root": 312,
+        "raw": {
+          "zero": 312,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 8,
+        "bounds": 8,
+        "palette_count": 7,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1103_vegetablebox_01/sm1103_vegetable_01.mesh.1808282334",
+        "root": 210,
+        "raw": {
+          "zero": 210,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 7,
+        "bounds": 7,
+        "palette_count": 6,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1103_vegetablebox_02/sm1103_vegetable_02.mesh.1808282334",
+        "root": 210,
+        "raw": {
+          "zero": 210,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 6,
+        "bounds": 6,
+        "palette_count": 5,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1103_vegetablebox_03/sm1103_vegetable_03.mesh.1808282334",
+        "root": 126,
+        "raw": {
+          "zero": 126,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 4,
+        "bounds": 4,
+        "palette_count": 3,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1128_infomationboard_01/sm1128_infomationboard_01.mesh.1808282334",
+        "root": 359,
+        "raw": {
+          "zero": 359,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 9,
+        "bounds": 9,
+        "palette_count": 8,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1134_malphasrock_bossroom01_01/m14_malphasrock_bossroom_01_b_01.mesh.1808282334",
+        "root": 7061,
+        "raw": {
+          "zero": 7061,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 30,
+        "bounds": 30,
+        "palette_count": 29,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1134_malphasrock_bossroom01_02/m14_malphasrock_bossroom_01_b_02.mesh.1808282334",
+        "root": 1940,
+        "raw": {
+          "zero": 1940,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 160,
+        "bounds": 160,
+        "palette_count": 159,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1140_churchrubblea/sm1140_churchrubblea.mesh.1808282334",
+        "root": 101,
+        "raw": {
+          "zero": 101,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1140_churchrubblea_01/sm1140_churchrubblea_01.mesh.1808282334",
+        "root": 1465,
+        "raw": {
+          "zero": 1465,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 27,
+        "bounds": 27,
+        "palette_count": 26,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1140_churchrubblea_02/sm1140_churchrubblea_02.mesh.1808282334",
+        "root": 76,
+        "raw": {
+          "zero": 76,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1140_churchrubblea_03/sm1140_churchrubblea_03.mesh.1808282334",
+        "root": 329,
+        "raw": {
+          "zero": 329,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 21,
+        "bounds": 21,
+        "palette_count": 20,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1140_churchrubblea_04/sm1140_churchrubblea_04.mesh.1808282334",
+        "root": 102,
+        "raw": {
+          "zero": 102,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1140_churchrubblea_05/sm1140_churchrubblea_05.mesh.1808282334",
+        "root": 465,
+        "raw": {
+          "zero": 465,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 20,
+        "bounds": 20,
+        "palette_count": 19,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1140_churchrubblea_06/sm1140_churchrubblea_06.mesh.1808282334",
+        "root": 94,
+        "raw": {
+          "zero": 94,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1140_churchrubblea_07/sm1140_churchrubblea_07.mesh.1808282334",
+        "root": 558,
+        "raw": {
+          "zero": 558,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 25,
+        "bounds": 25,
+        "palette_count": 24,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1150_l04nightmarewall2_01/sm1150_l04nightmarewall2_01.mesh.1808282334",
+        "root": 80,
+        "raw": {
+          "zero": 80,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 254,
+        "bounds": 241,
+        "palette_count": 240,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1150_l04nightmarewall2_02/sm1150_l04nightmarewall2_02.mesh.1808282334",
+        "root": 170,
+        "raw": {
+          "zero": 170,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 246,
+        "bounds": 244,
+        "palette_count": 243,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1150_l04nightmarewall2_03/sm1150_l04nightmarewall2_03.mesh.1808282334",
+        "root": 46,
+        "raw": {
+          "zero": 46,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 254,
+        "bounds": 252,
+        "palette_count": 251,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1150_l04nightmarewall2_04/sm1150_l04nightmarewall2_04.mesh.1808282334",
+        "root": 58,
+        "raw": {
+          "zero": 58,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 251,
+        "bounds": 249,
+        "palette_count": 248,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1150_l04nightmarewall2_06/sm1150_l04nightmarewall2_06.mesh.1808282334",
+        "root": 39,
+        "raw": {
+          "zero": 39,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 254,
+        "bounds": 251,
+        "palette_count": 250,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1174_woodbox01a_01/sm1174_woodbox01a_01.mesh.1808282334",
+        "root": 408,
+        "raw": {
+          "zero": 408,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 18,
+        "bounds": 17,
+        "palette_count": 16,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1245_m04breakfloor_03/sm1245_m04breakfloor_03.mesh.1808282334",
+        "root": 60,
+        "raw": {
+          "zero": 60,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 85,
+        "bounds": 84,
+        "palette_count": 83,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1269_scaffold_06_01/sm1269_scaffold_06_01.mesh.1808282334",
+        "root": 106,
+        "raw": {
+          "zero": 106,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1269_scaffold_06_02/sm1269_scaffold_06_02.mesh.1808282334",
+        "root": 95,
+        "raw": {
+          "zero": 95,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1269_scaffold_06_03/sm1269_scaffold_06_03.mesh.1808282334",
+        "root": 125,
+        "raw": {
+          "zero": 125,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1269_scaffold_06_14/sm1269_scaffold_06_14.mesh.1808282334",
+        "root": 112,
+        "raw": {
+          "zero": 112,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1269_scaffold_06_15/sm1269_scaffold_06_15.mesh.1808282334",
+        "root": 118,
+        "raw": {
+          "zero": 118,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1269_scaffold_06_16/sm1269_scaffold_06_16.mesh.1808282334",
+        "root": 113,
+        "raw": {
+          "zero": 113,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1449_destructioncara/sm1449_destructioncara_goliath.mesh.1808282334",
+        "root": 102,
+        "raw": {
+          "zero": 102,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 13,
+        "bounds": 12,
+        "palette_count": 11,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1532_destructiontaxia/sm1532_destructiontaxia_goliath.mesh.1808282334",
+        "root": 6995,
+        "raw": {
+          "zero": 6995,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 13,
+        "bounds": 12,
+        "palette_count": 11,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1534_destructioncarb/sm1534_destructioncarb.mesh.1808282334",
+        "root": 14609,
+        "raw": {
+          "zero": 14609,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 9,
+        "bounds": 9,
+        "palette_count": 8,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1541_destructioncarc/sm1541_destructioncarc.mesh.1808282334",
+        "root": 138,
+        "raw": {
+          "zero": 138,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 13,
+        "bounds": 12,
+        "palette_count": 11,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1541_destructioncarc/sm1541_destructioncarc_goliath.mesh.1808282334",
+        "root": 119,
+        "raw": {
+          "zero": 119,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 13,
+        "bounds": 12,
+        "palette_count": 11,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1555_dummyposition_j20/sm1555_dummyposition_j20.mesh.1808282334",
+        "root": 16,
+        "raw": {
+          "zero": 0,
+          "tail": 16,
+          "mixed": 0
+        },
+        "bone_count": 21,
+        "bounds": 0,
+        "palette_count": 0,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1642_winebottle/sm1642_winebottle.mesh.1808282334",
+        "root": 90,
+        "raw": {
+          "zero": 90,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1642_winebottle01/sm1642_winebottle01.mesh.1808282334",
+        "root": 317,
+        "raw": {
+          "zero": 317,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 6,
+        "bounds": 6,
+        "palette_count": 5,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1643_winecoaster/sm1643_winecoaster.mesh.1808282334",
+        "root": 84,
+        "raw": {
+          "zero": 84,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1644_wineglass/sm1644_wineglass.mesh.1808282334",
+        "root": 118,
+        "raw": {
+          "zero": 118,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 2,
+        "bounds": 2,
+        "palette_count": 1,
+        "root_bone": "root"
+      },
+      {
+        "path": "props/mesh/sm1644_wineglass01/sm1644_wineglass01.mesh.1808282334",
+        "root": 233,
+        "raw": {
+          "zero": 233,
+          "tail": 0,
+          "mixed": 0
+        },
+        "bone_count": 5,
+        "bounds": 5,
+        "palette_count": 4,
+        "root_bone": "root"
+      }
+    ]
+  },
+  "pose_sources": [
+    {
+      "path": "props/mesh/sm0195_servingcarta/sm0195_servingcarta.mesh.1808282334",
+      "sha256": "dd5973634230b91c93c57822b314319eefebd01c07d29a33fc7890cb5f48875a",
+      "palette": [
+        1
+      ],
+      "bones": [
+        "root",
+        "sm0195_servingcartA__p001"
+      ],
+      "samples": [
+        {
+          "position_ue_cm": [
+            31.286618,
+            -41.301209,
+            0.480647
+          ],
+          "source_position": [
+            0.3128661811351776,
+            0.004806468263268471,
+            -0.4130120873451233
+          ],
+          "indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kind": "zero",
+          "expected_bone": "root"
+        },
+        {
+          "position_ue_cm": [
+            32.626718,
+            8.002084,
+            34.828833
+          ],
+          "source_position": [
+            0.32626718282699585,
+            0.34828832745552063,
+            0.08002084493637085
+          ],
+          "indices": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "weights": [
+            255,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kind": "ordinary",
+          "expected_bone": "sm0195_servingcartA__p001"
+        }
+      ]
+    },
+    {
+      "path": "character/enemy/em0500/em0500_01/em0500_01.mesh.1808282334",
+      "sha256": "d6efca5b3898e77288d969d66859255b7b0b50f68d1f67ac96af008476d671cd",
+      "palette": [
+        1
+      ],
+      "bones": [
+        "root",
+        "Mask_Const"
+      ],
+      "samples": [
+        {
+          "position_ue_cm": [
+            -15.606731,
+            -8.0265,
+            4.991461
+          ],
+          "source_position": [
+            -0.15606731176376343,
+            0.04991460591554642,
+            -0.08026500046253204
+          ],
+          "indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kind": "zero",
+          "expected_bone": "root"
+        },
+        {
+          "position_ue_cm": [
+            2.19945,
+            7.433365,
+            -10.802335
+          ],
+          "source_position": [
+            0.02199449948966503,
+            -0.10802334547042847,
+            0.07433365285396576
+          ],
+          "indices": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "weights": [
+            255,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kind": "ordinary",
+          "expected_bone": "Mask_Const"
+        }
+      ]
+    },
+    {
+      "path": "character/enemy/em5400/em5400_girugamesu_tail.mesh.1808282334",
+      "sha256": "66bbfb6f0fb5a60b9e28ce40589c8fff9e87398c4718fd995e76801eb4efe773",
+      "palette": [],
+      "bones": [
+        "root",
+        "Tail04",
+        "Tail05",
+        "Tail06",
+        "Bug_const"
+      ],
+      "samples": [
+        {
+          "position_ue_cm": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "source_position": [
+            0.004999999888241291,
+            0.004999999888241291,
+            0.004999999888241291
+          ],
+          "indices": [
+            91,
+            38,
+            222,
+            51,
+            251,
+            127,
+            0,
+            0
+          ],
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            255,
+            0
+          ],
+          "kind": "tail",
+          "expected_bone": "root"
+        }
+      ]
+    },
+    {
+      "path": "props/mesh/sm1555_dummyposition_j20/sm1555_dummyposition_j20.mesh.1808282334",
+      "sha256": "3c37ea6ab51d3fe521cb5a01e9aa72b1366248f69ada34cb5c5d613ab7e0a569",
+      "palette": [],
+      "bones": [
+        "root",
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "joint6",
+        "joint7",
+        "joint8",
+        "joint9",
+        "joint10",
+        "joint11",
+        "joint12",
+        "joint13",
+        "joint14",
+        "joint15",
+        "joint16",
+        "joint17",
+        "joint18",
+        "joint19",
+        "joint20"
+      ],
+      "samples": [
+        {
+          "position_ue_cm": [
+            0,
+            -0.01,
+            -0.01
+          ],
+          "source_position": [
+            1.3113349815740971e-11,
+            -0.00010000020120060071,
+            -9.999990288633853e-05
+          ],
+          "indices": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            255,
+            0,
+            255,
+            0
+          ],
+          "kind": "tail",
+          "expected_bone": "root"
+        }
+      ]
+    }
+  ],
+  "shadow": {
+    "source_count": 5065,
+    "no_shadow": 3612,
+    "dedicated_count": 1453,
+    "declaration_types": {
+      "[0, 1, 2, 3, 4]": 134,
+      "[0, 1, 2, 4]": 242,
+      "[0, 1, 2]": 955,
+      "[0, 1, 2, 3]": 122
+    },
+    "dedicated_lods": 2153,
+    "dedicated_vertices": 15644385,
+    "dedicated_triangles": 14872824,
+    "representatives": [
+      {
+        "path": "character/orb/orb000_low/orb000_0_low.mesh.1808282334",
+        "main": [
+          [
+            50,
+            52
+          ],
+          [
+            27,
+            26
+          ],
+          [
+            16,
+            12
+          ]
+        ],
+        "shadow": [
+          [
+            28,
+            26
+          ],
+          [
+            13,
+            12
+          ],
+          [
+            10,
+            6
+          ]
+        ]
+      },
+      {
+        "path": "character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh.1808282334",
+        "main": [
+          [
+            28307,
+            41989
+          ],
+          [
+            11369,
+            17896
+          ],
+          [
+            1856,
+            2754
+          ],
+          [
+            625,
+            794
+          ]
+        ],
+        "shadow": [
+          [
+            1256,
+            1541
+          ],
+          [
+            1145,
+            1340
+          ],
+          [
+            849,
+            973
+          ],
+          [
+            494,
+            588
+          ]
+        ]
+      }
+    ]
+  },
+  "invalid_uv": {
+    "path": "props/mesh/sm1390_l08_royalisland/sm1390_l08_royalisland.mesh.1808282334",
+    "offset": "0x51728",
+    "raw_hex": "00fe00fe"
+  },
+  "ue_runs": [
+    {
+      "report": "scene-acceptance/B05-first/index.json",
+      "instance": "ATOMANT-002-8300",
+      "date_utc": "2026.11.27-02.32.01",
+      "tests": [
+        {
+          "name": "RE2UE.DMC5.Geometry.ShadowCorpus",
+          "state": "Success",
+          "duration_s": 32.81,
+          "messages": []
+        },
+        {
+          "name": "RE2UE.DMC5.Geometry.SourceAndPose",
+          "state": "Success",
+          "duration_s": 73.37,
+          "messages": [
+            "props/mesh/sm0195_servingcarta/sm0195_servingcarta.mesh: root render vertex 2354, child render vertex 1826, 2 source bones",
+            "character/enemy/em0500/em0500_01/em0500_01.mesh: root render vertex 587, child render vertex 274, 2 source bones",
+            "character/enemy/em5400/em5400_girugamesu_tail.mesh: root render vertex 16, child render vertex -1, 5 source bones",
+            "props/mesh/sm1555_dummyposition_j20/sm1555_dummyposition_j20.mesh: root render vertex 14, child render vertex -1, 21 source bones",
+            "character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh: 4 dedicated shadow LODs",
+            "character/orb/orb000_low/orb000_0_low.mesh: 3 dedicated shadow LODs"
+          ]
+        }
+      ]
+    },
+    {
+      "report": "scene-acceptance/B05-reload/index.json",
+      "instance": "ATOMANT-002-67568",
+      "date_utc": "2026.11.27-02.33.17",
+      "tests": [
+        {
+          "name": "RE2UE.DMC5.Geometry.SourceAndPose",
+          "state": "Success",
+          "duration_s": 0.21,
+          "messages": [
+            "props/mesh/sm0195_servingcarta/sm0195_servingcarta.mesh: root render vertex 2354, child render vertex 1826, 2 source bones",
+            "character/enemy/em0500/em0500_01/em0500_01.mesh: root render vertex 587, child render vertex 274, 2 source bones",
+            "character/enemy/em5400/em5400_girugamesu_tail.mesh: root render vertex 16, child render vertex -1, 5 source bones",
+            "props/mesh/sm1555_dummyposition_j20/sm1555_dummyposition_j20.mesh: root render vertex 14, child render vertex -1, 21 source bones",
+            "character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh: 4 dedicated shadow LODs",
+            "character/orb/orb000_low/orb000_0_low.mesh: 3 dedicated shadow LODs"
+          ]
+        }
+      ]
+    }
+  ]
+}

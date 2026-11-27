@@ -76,7 +76,8 @@ struct FRETexture
 enum class EREMeshReadMode : uint8
 {
 	Full,
-	StaticThumbnail
+	StaticThumbnail,
+	Dmc5Shadow
 };
 
 namespace RE2UE

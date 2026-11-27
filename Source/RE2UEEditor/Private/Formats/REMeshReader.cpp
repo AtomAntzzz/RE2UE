@@ -46,7 +46,10 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	const FHeaderOffsets Header = bDmc5 ? FHeaderOffsets{24, 80, 48, 96, 104, 120} :
 	    bCurrent ? FHeaderOffsets{48, 88, 120, 128, 136, 152} :
 	    FHeaderOffsets{32, 72, 104, 112, 120, uint8(bLegacyRE4 ? 144 : 136)};
-	const uint64 Main = R.Read<uint64>(Header.Main, TEXT("LOD header"));
+	const bool bShadow = Mode == EREMeshReadMode::Dmc5Shadow;
+	if (bShadow && !bDmc5) return R.Fail(TEXT("shadow LOD"), 4, TEXT("expected a DMC5 MESH"));
+	const uint64 Main = R.Read<uint64>(bShadow ? 32 : Header.Main, TEXT("LOD header"));
+	if (bShadow && !Main) return R.Fail(TEXT("shadow LOD"), 32, TEXT("no dedicated shadow geometry"));
 	const uint64 BaseVB = R.Read<uint64>(Header.Vertex, TEXT("vertex header"));
 	const uint64 BoneHeader = R.Read<uint64>(Header.Skeleton, TEXT("bone header"));
 	const uint64 MaterialIndices = R.Read<uint64>(Header.MaterialNames, TEXT("material names"));
@@ -213,7 +216,14 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 		Buffer.ElementTable = bPragmataStream ?
 		    R.Read<uint64>(BaseVB + 80, TEXT("streaming vertex elements")) + uint64(BufferSlot - 1) * Align(uint32(Buffer.ElementCount) * 8, 16u) :
 		    R.Read<uint64>(VB, TEXT("vertex elements"));
-		if (bOcclusionOnly)
+		if (bShadow)
+		{
+			const uint16 Total = R.Read<uint16>(VB + 34, TEXT("total element count"));
+			if (Total <= Buffer.ElementCount) return R.Fail(TEXT("shadow vertex declarations"), VB + 34, TEXT("missing secondary elements"));
+			Buffer.ElementTable += uint64(Buffer.ElementCount) * 8;
+			Buffer.ElementCount = Total - Buffer.ElementCount;
+		}
+		else if (bOcclusionOnly)
 		{
 			const uint16 TotalElements = R.Read<uint16>(VB + 34, TEXT("total element count"));
 			if (TotalElements != Buffer.ElementCount + 1)
@@ -231,6 +241,13 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 		Buffer.IndexBytes = bDmc5 ? SecondSize : FirstSize - SecondSize;
 		if (bDmc5 && (Buffer.IndexData < Buffer.VertexStart || Buffer.IndexData - Buffer.VertexStart < Buffer.VertexBytes))
 			return R.Fail(TEXT("index buffer"), VB + 16, TEXT("overlaps vertex buffer"));
+		if (bShadow)
+		{
+			const uint32 Start = R.Read<uint32>(VB + 36, TEXT("secondary index offset"));
+			if (!Start || Start >= Buffer.IndexBytes) return R.Fail(TEXT("secondary index offset"), VB + 36, TEXT("invalid secondary buffer"));
+			Buffer.IndexData += Start;
+			Buffer.IndexBytes -= Start;
+		}
 		if (!R.Range(Buffer.ElementTable, Buffer.ElementCount, 8, TEXT("vertex elements")) || !Geometry.Range(Buffer.VertexStart, Buffer.VertexBytes, 1, TEXT("vertex buffer")) ||
 		    !Geometry.Range(Buffer.IndexData, Buffer.IndexBytes, 1, TEXT("index buffer")))
 		{
@@ -259,7 +276,7 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 		Buffers.Add(BufferSlot, MoveTemp(Buffer));
 		return true;
 	};
-	const uint64 LodPointers = bDmc5 && !bOcclusionOnly ? R.Read<uint64>(Main + 64, TEXT("LOD pointer table")) : Main + 64;
+	const uint64 LodPointers = bDmc5 && !bOcclusionOnly ? R.Read<uint64>(Main + (bShadow ? 16 : 64), TEXT("LOD pointer table")) : Main + 64;
 	if (!bOcclusionOnly && !R.Range(LodPointers, Mesh.SourceLODCount, 8, TEXT("LOD pointers"))) return false;
 	const int32 LODCount = bThumbnail ? 1 : Mesh.SourceLODCount;
 	for (int32 LODIndex = 0; LODIndex < LODCount; ++LODIndex)
