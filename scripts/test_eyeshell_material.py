@@ -56,9 +56,11 @@ class EyeShellTests(unittest.TestCase):
         for uv in [(0,0),(.5,.5),(1,.5),(.25,.75)]:
             self.assertEqual(evaluate(self.opacity, {**self.params,'UV0':uv,'EyeShellOcclusionStrength':0}), 0)
 
-    def test_nine_uses_plus_specialized_shell_parent(self):
-        self.assertEqual(len(MATERIAL.FAMILIES), 10)
-        self.assertEqual(set(MATERIAL.FAMILIES)-{'EyeShell'}, {'Surface','Layered','Foliage','Skin','Hair','Eye','Water','Decal','Unlit'})
+    def test_nine_uses_and_two_specialized_parents(self):
+        self.assertCountEqual(MATERIAL.FAMILIES, (
+            'Surface', 'Layered', 'Foliage', 'Skin', 'Hair', 'Eye', 'Water', 'Decal', 'Unlit',
+            'EyeShell', 'DecalNormalRoughness'))
+
 
 
 if __name__ == '__main__': unittest.main()

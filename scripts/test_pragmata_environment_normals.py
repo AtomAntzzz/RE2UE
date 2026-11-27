@@ -49,13 +49,13 @@ def recorded_surface(family):
     return graph
 
 
-def selected_decode(ref, enabled):
+def selected_decode(ref, switches):
     node, output = ref
     if node.cls == 'StaticSwitchParameter':
-        assert node.properties['parameter_name'] == 'UseSourceOctNormal'
-        return selected_decode(node.inputs['True' if enabled else 'False'], enabled)
+        enabled = switches[node.properties['parameter_name']]
+        return selected_decode(node.inputs['True' if enabled else 'False'], switches)
     if node.cls == 'Normalize':
-        return selected_decode(node.inputs['Input'], enabled)
+        return selected_decode(node.inputs['Input'], switches)
     assert node.cls == 'FunctionCall' and node.properties['name'] == 'NormalDecode'
     return output
 
@@ -65,9 +65,14 @@ class PragmataEnvironmentNormalTests(unittest.TestCase):
         graph = recorded_surface('Layered')
         normals = [n.inputs['Normal'] for n in graph.nodes if n.cls == 'MakeMaterialAttributes'][1:]
         self.assertEqual(len(normals), 3)  # foundation, layer1, layer2
-        for normal in normals:
-            self.assertEqual(selected_decode(normal, True), 'SourceOct')
-            self.assertEqual(selected_decode(normal, False), 'AG')
+        for source_oct, dmc5_blend, expected in (
+            (True, False, ['SourceOct', 'SourceOct', 'SourceOct']),
+            (False, False, ['AG', 'AG', 'AG']),
+            (False, True, ['AG', 'RGB', 'AG']),
+        ):
+            with self.subTest(source_oct=source_oct, dmc5_blend=dmc5_blend):
+                switches = {'UseSourceOctNormal': source_oct, 'UseDmc5MaterialBlend': dmc5_blend}
+                self.assertEqual([selected_decode(normal, switches) for normal in normals], expected)
 
     def test_observed_source_values_keep_rotated_signed_square_axes(self):
         # Independent closed form of PS_GBuffer G/A SSA; unequal/signed pairs
