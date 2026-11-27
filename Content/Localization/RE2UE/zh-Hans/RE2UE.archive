@@ -1780,6 +1780,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Expected a 64-byte RTEX version 4 render-target descriptor."
+					},
+					"Translation": {
+						"Text": "渲染目标描述文件应为 64 字节的 RTEX 第 4 版。"
+					},
+					"Key": "InvalidDmc5RenderTarget"
+				},
+				{
+					"Source": {
 						"Text": "Export Diff…"
 					},
 					"Translation": {
@@ -1903,6 +1912,15 @@
 						"Text": "已取消解压。"
 					},
 					"Key": "ExtractionCancelled"
+				},
+				{
+					"Source": {
+						"Text": "Eye reflection uses authored base opacity. View-dependent fake specular, reflection alpha and screen-space sampling are approximated."
+					},
+					"Translation": {
+						"Text": "眼部反射使用源材质的基础不透明度。随视角变化的高光、反射透明度和屏幕空间采样采用近似效果。"
+					},
+					"Key": "Dmc5EyeReflectionApproximation"
 				},
 				{
 					"Source": {
@@ -2509,6 +2527,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Inspect the retained source graph before assigning blend parameters."
+					},
+					"Translation": {
+						"Text": "请先检查保留下来的源图，再设置混合参数。"
+					},
+					"Key": "InspectRetainedSourceGraph"
+				},
+				{
+					"Source": {
 						"Text": "Install Library Package…"
 					},
 					"Translation": {
@@ -2716,10 +2743,10 @@
 				},
 				{
 					"Source": {
-						"Text": "LYMO uses blue foundation, red/green extra layers and alpha occlusion. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+						"Text": "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
 					},
 					"Translation": {
-						"Text": "LYMO 蓝色通道控制基础层，红色和绿色控制附加层，Alpha 控制遮蔽。未还原 DirtWearMap、磨损、高度与亮度遮罩及高级 UV 变换。"
+						"Text": "LYMO 的红、绿通道控制附加层，Alpha 通道控制遮蔽。有独立基础表面时，蓝通道才参与基础层混合。尚未还原脏污贴图 DirtWearMap、磨损、高度与亮度遮罩及高级 UV 变换。"
 					},
 					"Key": "ApproximateLymoSurface"
 				},
@@ -3049,6 +3076,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Multiple enabled mesh or chain components on the mesh owner."
+					},
+					"Translation": {
+						"Text": "该模型所属对象上同时启用了多个模型组件或物理链组件。"
+					},
+					"Key": "ChainOwnerMultipleEnabledComponents"
+				},
+				{
+					"Source": {
 						"Text": "Multiple material definitions match. All candidates are included; the binding remains unresolved."
 					},
 					"Translation": {
@@ -3091,6 +3127,15 @@
 						"Text": "名称、分类和标签不能包含制表符或换行符：{0}"
 					},
 					"Key": "WorkspaceInvalidField"
+				},
+				{
+					"Source": {
+						"Text": "Nero movement uses pl0000_move, pl0000_basic and Red Queen pl0000_rq. Sideways and backward running reuse the matching strafe loops. CharacterMovement controls speed, facing and vertical motion. Weapon stance uses the Red Queen upper body; no weapon prop or game action code is executed."
+					},
+					"Translation": {
+						"Text": "尼禄的移动示例使用 pl0000_move、pl0000_basic 和绯红女皇的 pl0000_rq 动作。侧跑和后退跑复用对应方向的循环动作。角色移动组件控制速度、朝向和垂直移动。持武姿势使用绯红女皇的上半身动作。示例未显示武器道具，也不执行游戏的动作代码。"
+					},
+					"Key": "Dmc5NeroMovementProfile"
 				},
 				{
 					"Source": {
@@ -5011,6 +5056,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Source transition map {0} is absent from the motion container."
+					},
+					"Translation": {
+						"Text": "动作容器中没有源图引用的过渡映射 {0}。"
+					},
+					"Key": "MotionSourceTransitionMapAbsent"
+				},
+				{
+					"Source": {
 						"Text": "Source type"
 					},
 					"Translation": {
@@ -5227,6 +5281,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The authored scattering profile is approximated by UE subsurface shading."
+					},
+					"Translation": {
+						"Text": "使用虚幻引擎的次表面着色近似呈现源材质的散射效果。"
+					},
+					"Key": "Dmc5SubsurfaceApproximation"
+				},
+				{
+					"Source": {
 						"Text": "The chain component has an unsupported resource path."
 					},
 					"Translation": {
@@ -5251,6 +5314,15 @@
 						"Text": "眼部阴影的 AlphaMap 无法解码。仅将这一阴影层设为透明，保留底层眼球和其他材质。"
 					},
 					"Key": "OnimushaEyeAOMissingAlpha"
+				},
+				{
+					"Source": {
+						"Text": "The game renders this material input at runtime. The descriptor contains no image pixels."
+					},
+					"Translation": {
+						"Text": "游戏运行时才会绘制这个材质输入。描述文件不含图像像素。"
+					},
+					"Key": "Dmc5RuntimeRenderTarget"
 				},
 				{
 					"Source": {
@@ -5353,6 +5425,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The source graph preserves nodes, conditions, actions and variables. In-game action code is not executed. Import Nero's player motion bank to generate the movement example."
+					},
+					"Translation": {
+						"Text": "已保留源图的节点、条件、动作和变量。编辑器不会执行游戏里的动作代码。导入尼禄的玩家动作库即可生成移动示例。"
+					},
+					"Key": "Dmc5GraphSourceBehavior"
+				},
+				{
+					"Source": {
 						"Text": "The source package changed. Your edits were saved at {0}. Reopen the current library before packaging."
 					},
 					"Translation": {
@@ -5398,10 +5479,10 @@
 				},
 				{
 					"Source": {
-						"Text": "The two observed PRAG environment masters use source LYMO dirt, wear and unique-alpha color inputs. Source cavity and physical-material debug colors are not mapped to native AO; runtime state and native lighting remain approximations."
+						"Text": "The three observed PRAG environment masters use source LYMO dirt, wear and unique-alpha color inputs. Source cavity and physical-material debug colors are not mapped to native AO; runtime state and native lighting remain approximations."
 					},
 					"Translation": {
-						"Text": "三个已观察的 PRAG 环境母材质使用源 LYMO 脏污、磨损和独特透明通道颜色输入。源凹陷遮蔽和物理材质调试颜色不映射为原生 AO；运行时状态和原生光照仍为近似。"
+						"Text": "已核对的三种 PRAG 环境主材质使用源 LYMO 的脏污、磨损及独立 Alpha 通道的颜色输入。源凹陷信息与物理材质调试颜色未映射到原生环境光遮蔽。运行时状态和引擎光照采用近似效果。"
 					},
 					"Key": "PragLymoSourceScope"
 				},
@@ -5422,6 +5503,15 @@
 						"Text": "上游游戏项缺失或不唯一，需明确库卡片来源"
 					},
 					"Key": "TheUpstreamGameEntryIsMissingOrAmbiguousSpecify"
+				},
+				{
+					"Source": {
+						"Text": "The weapon effect uses its outer albedo and emission. Inner depth, thin-film color and animated disappearance are approximated."
+					},
+					"Translation": {
+						"Text": "武器特效使用外层的基础色和自发光。内层深度、薄膜色彩和消失动画采用近似效果。"
+					},
+					"Key": "Dmc5WeaponShellApproximation"
 				},
 				{
 					"Source": {
@@ -5833,7 +5923,7 @@
 						"Text": "Validated"
 					},
 					"Translation": {
-						"Text": ""
+						"Text": "已验证"
 					},
 					"Key": "OutcomeValidated"
 				},

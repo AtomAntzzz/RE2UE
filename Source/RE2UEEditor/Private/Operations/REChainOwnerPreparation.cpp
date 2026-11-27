@@ -46,7 +46,7 @@ void RE2UE::PrepareOwnedChain(FREPreparedAsset& Out, const FREAssetLibrary& Libr
 				}
 				if (Algo::CountIf(Node.Meshes, [](const FRESceneMesh& Mesh) { return Mesh.bVisible; }) > 1 || Node.EnabledChains.Num() > 1)
 				{
-					Report(Path, TEXT("Multiple enabled mesh or chain components on the mesh owner."));
+					Report(Path, NSLOCTEXT("RE2UE", "ChainOwnerMultipleEnabledComponents", "Multiple enabled mesh or chain components on the mesh owner.").ToString());
 					return;
 				}
 				References.AddUnique(Node.EnabledChains.IsEmpty() ? FString() : Node.EnabledChains[0]);

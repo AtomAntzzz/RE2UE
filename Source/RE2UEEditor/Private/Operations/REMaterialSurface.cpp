@@ -114,7 +114,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		// PS 0x072a15 uses the sampled RGB in both diffuse and emissive outputs.
 		M.BaseSlot = TEXT("AlbedoMaskMap");
 		M.EmissiveSlot = M.BaseSlot;
-		M.SurfaceWarnings.Add(TEXT("The weapon effect uses its outer albedo and emission. Inner depth, thin-film color and animated disappearance are approximated."));
+		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "Dmc5WeaponShellApproximation", "The weapon effect uses its outer albedo and emission. Inner depth, thin-film color and animated disappearance are approximated.").ToString());
 	}
 	const bool bLymo = D.Textures.Contains(TEXT("LayerMaskOcclusionMap")) && D.Textures.Contains(TEXT("BaseDielectricMapBase")) && D.Textures.Contains(TEXT("NormalRoughnessCavityMapBase"));
 	const bool bLymoUniqueBase = bLymo && D.Textures.Contains(TEXT("BaseAlphaMap"));
@@ -181,7 +181,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		M.Scalars.Add(TEXT("Metallic"), Scalar(TEXT("Metal"), 0.f));
 		if (bDmc5EyeReflection)
 		{
-			M.SurfaceWarnings.Add(TEXT("Eye reflection uses authored base opacity. View-dependent fake specular, reflection alpha and screen-space sampling are approximated."));
+			M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "Dmc5EyeReflectionApproximation", "Eye reflection uses authored base opacity. View-dependent fake specular, reflection alpha and screen-space sampling are approximated.").ToString());
 		}
 	}
 	const bool bWildsWater = Family(TEXT("VFX_River")) && D.Textures.Contains(TEXT("FlowMap")) &&
@@ -282,7 +282,7 @@ void RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	{
 		// GBuffer o3.w stores a profile selector. ATOS alpha on Character_Default controls specular reflectance.
 		M.Scalars.Add(TEXT("SubsurfaceStrength"), 1.f);
-		M.SurfaceWarnings.Add(TEXT("The authored scattering profile is approximated by UE subsurface shading."));
+		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "Dmc5SubsurfaceApproximation", "The authored scattering profile is approximated by UE subsurface shading.").ToString());
 	}
 	if (bWildsSkin) M.Scalars.Add(TEXT("SubsurfaceStrength"), Scalar(TEXT("SSSParam"), 0));
 	if (bOnimushaSkin) M.Scalars.Add(TEXT("SubsurfaceStrength"), Scalar(TEXT("SSSScale"), 0));

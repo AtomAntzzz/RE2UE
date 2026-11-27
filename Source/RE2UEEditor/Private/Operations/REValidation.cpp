@@ -233,8 +233,9 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		for (uint32 Id : Out.MotionFsm.UnresolvedTransitionMaps)
 		{
 			Issue(Out.Result, TEXT("MissingSourceTransitionMap"), TEXT("Validate"), Out.Source,
-			    FString::Printf(TEXT("Source transition map 0x%08x is absent from the motion container."), Id),
-			    TEXT("Inspect the retained source graph before assigning blend parameters."), false);
+			    FText::Format(NSLOCTEXT("RE2UE", "MotionSourceTransitionMapAbsent", "Source transition map {0} is absent from the motion container."),
+			        FText::FromString(FString::Printf(TEXT("0x%08x"), Id))).ToString(),
+			    NSLOCTEXT("RE2UE", "InspectRetainedSourceGraph", "Inspect the retained source graph before assigning blend parameters.").ToString(), false);
 		}
 		TSet<FString> References(Out.MotionFsm.ResourcePaths);
 		for (const auto& Node : Out.MotionFsm.Nodes)

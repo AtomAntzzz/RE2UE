@@ -256,7 +256,7 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 	}
 	if (bDmc5)
 	{
-		Out.PlayerLocomotionNotes = TEXT("Nero movement uses pl0000_move, pl0000_basic and Red Queen pl0000_rq. Sideways and backward running reuse the matching strafe loops. CharacterMovement controls speed, facing and vertical motion. Weapon stance uses the Red Queen upper body; no weapon prop or game action code is executed.");
+		Out.PlayerLocomotionNotes = NSLOCTEXT("RE2UE", "Dmc5NeroMovementProfile", "Nero movement uses pl0000_move, pl0000_basic and Red Queen pl0000_rq. Sideways and backward running reuse the matching strafe loops. CharacterMovement controls speed, facing and vertical motion. Weapon stance uses the Red Queen upper body; no weapon prop or game action code is executed.").ToString();
 	}
 	else if (bPragmata)
 	{

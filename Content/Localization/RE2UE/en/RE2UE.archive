@@ -1780,6 +1780,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Expected a 64-byte RTEX version 4 render-target descriptor."
+					},
+					"Translation": {
+						"Text": "Expected a 64-byte RTEX version 4 render-target descriptor."
+					},
+					"Key": "InvalidDmc5RenderTarget"
+				},
+				{
+					"Source": {
 						"Text": "Export Diff…"
 					},
 					"Translation": {
@@ -1903,6 +1912,15 @@
 						"Text": "Extraction cancelled."
 					},
 					"Key": "ExtractionCancelled"
+				},
+				{
+					"Source": {
+						"Text": "Eye reflection uses authored base opacity. View-dependent fake specular, reflection alpha and screen-space sampling are approximated."
+					},
+					"Translation": {
+						"Text": "Eye reflection uses authored base opacity. View-dependent fake specular, reflection alpha and screen-space sampling are approximated."
+					},
+					"Key": "Dmc5EyeReflectionApproximation"
 				},
 				{
 					"Source": {
@@ -2509,6 +2527,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Inspect the retained source graph before assigning blend parameters."
+					},
+					"Translation": {
+						"Text": "Inspect the retained source graph before assigning blend parameters."
+					},
+					"Key": "InspectRetainedSourceGraph"
+				},
+				{
+					"Source": {
 						"Text": "Install Library Package…"
 					},
 					"Translation": {
@@ -3049,6 +3076,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Multiple enabled mesh or chain components on the mesh owner."
+					},
+					"Translation": {
+						"Text": "Multiple enabled mesh or chain components on the mesh owner."
+					},
+					"Key": "ChainOwnerMultipleEnabledComponents"
+				},
+				{
+					"Source": {
 						"Text": "Multiple material definitions match. All candidates are included; the binding remains unresolved."
 					},
 					"Translation": {
@@ -3091,6 +3127,15 @@
 						"Text": "Names, categories and tags cannot contain tabs or line breaks: {0}"
 					},
 					"Key": "WorkspaceInvalidField"
+				},
+				{
+					"Source": {
+						"Text": "Nero movement uses pl0000_move, pl0000_basic and Red Queen pl0000_rq. Sideways and backward running reuse the matching strafe loops. CharacterMovement controls speed, facing and vertical motion. Weapon stance uses the Red Queen upper body; no weapon prop or game action code is executed."
+					},
+					"Translation": {
+						"Text": "Nero movement uses pl0000_move, pl0000_basic and Red Queen pl0000_rq. Sideways and backward running reuse the matching strafe loops. CharacterMovement controls speed, facing and vertical motion. Weapon stance uses the Red Queen upper body; no weapon prop or game action code is executed."
+					},
+					"Key": "Dmc5NeroMovementProfile"
 				},
 				{
 					"Source": {
@@ -5011,6 +5056,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Source transition map {0} is absent from the motion container."
+					},
+					"Translation": {
+						"Text": "Source transition map {0} is absent from the motion container."
+					},
+					"Key": "MotionSourceTransitionMapAbsent"
+				},
+				{
+					"Source": {
 						"Text": "Source type"
 					},
 					"Translation": {
@@ -5227,6 +5281,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The authored scattering profile is approximated by UE subsurface shading."
+					},
+					"Translation": {
+						"Text": "The authored scattering profile is approximated by UE subsurface shading."
+					},
+					"Key": "Dmc5SubsurfaceApproximation"
+				},
+				{
+					"Source": {
 						"Text": "The chain component has an unsupported resource path."
 					},
 					"Translation": {
@@ -5251,6 +5314,15 @@
 						"Text": "The eye-shadow AlphaMap could not be decoded. Only this shadow layer becomes transparent; the underlying eyeball and other materials are retained."
 					},
 					"Key": "OnimushaEyeAOMissingAlpha"
+				},
+				{
+					"Source": {
+						"Text": "The game renders this material input at runtime. The descriptor contains no image pixels."
+					},
+					"Translation": {
+						"Text": "The game renders this material input at runtime. The descriptor contains no image pixels."
+					},
+					"Key": "Dmc5RuntimeRenderTarget"
 				},
 				{
 					"Source": {
@@ -5353,6 +5425,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The source graph preserves nodes, conditions, actions and variables. In-game action code is not executed. Import Nero's player motion bank to generate the movement example."
+					},
+					"Translation": {
+						"Text": "The source graph preserves nodes, conditions, actions and variables. In-game action code is not executed. Import Nero's player motion bank to generate the movement example."
+					},
+					"Key": "Dmc5GraphSourceBehavior"
+				},
+				{
+					"Source": {
 						"Text": "The source package changed. Your edits were saved at {0}. Reopen the current library before packaging."
 					},
 					"Translation": {
@@ -5422,6 +5503,15 @@
 						"Text": "The upstream game entry is missing or ambiguous; specify the library source"
 					},
 					"Key": "TheUpstreamGameEntryIsMissingOrAmbiguousSpecify"
+				},
+				{
+					"Source": {
+						"Text": "The weapon effect uses its outer albedo and emission. Inner depth, thin-film color and animated disappearance are approximated."
+					},
+					"Translation": {
+						"Text": "The weapon effect uses its outer albedo and emission. Inner depth, thin-film color and animated disappearance are approximated."
+					},
+					"Key": "Dmc5WeaponShellApproximation"
 				},
 				{
 					"Source": {
