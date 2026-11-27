@@ -46,6 +46,7 @@ bool FREGameExtractorActualTest::RunTest(const FString&)
 		FRESourceBinding Binding;
 		Binding.Game = Game->GetStringField(TEXT("game_id"));
 		Binding.Platform = TEXT("stm");
+		Game->TryGetStringField(TEXT("platform"), Binding.Platform);
 		Binding.GameExecutable = Game->GetStringField(TEXT("directory")) / Game->GetStringField(TEXT("executable"));
 		Binding.Root = Directory / TEXT("Extracted");
 		TMap<FString, FString> Expected;
@@ -55,7 +56,8 @@ bool FREGameExtractorActualTest::RunTest(const FString&)
 			const TSharedPtr<FJsonObject> Item = ItemValue->AsObject();
 			const FString Resource = Item->GetStringField(TEXT("resource"));
 			Expected.Add(Resource, Item->GetStringField(TEXT("reference")));
-			FString Logical = Resource.Mid(12); // natives/stm/
+			FString Logical = Resource;
+			if (!TestTrue(TEXT("Source is on the bound platform"), Logical.RemoveFromStart(TEXT("natives/") + Binding.Platform + TEXT("/")))) return false;
 			int32 VersionDot;
 			if (!Logical.FindLastChar(TEXT('.'), VersionDot))
 			{

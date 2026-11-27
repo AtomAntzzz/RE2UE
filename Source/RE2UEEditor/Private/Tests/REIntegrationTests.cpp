@@ -1,6 +1,7 @@
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
 #include "HAL/PlatformMisc.h"
+#include "Internationalization/Culture.h"
 #include "Integration/REContentBrowserDrop.h"
 #include "Import/RETextureDecoder.h"
 #include "IContentBrowserDataModule.h"
@@ -571,6 +572,67 @@ bool FREBrowserStartupTest::RunTest(const FString&)
 			}
 			AddInfo(FString::Printf(TEXT("Opened %s with %d entries"), *OnimushaPackage, Browser->Library->Entries.Num()));
 		}
+	}
+	const FString Dmc5Package = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_DMC5_BROWSER_PACKAGE"));
+	if (!Dmc5Package.IsEmpty())
+	{
+		Browser->LoadAssetLibrary(Dmc5Package, false);
+		Browser->Loading.Wait();
+		Browser->Tick(FGeometry(), 0, 0);
+		if (!TestTrue(TEXT("Opened installed DMC5 library"), Browser->Library.IsValid() && Browser->Library->PackagePath == Dmc5Package)) return false;
+		TestEqual(TEXT("All catalog entries retained"), Browser->Library->Entries.Num(), 60573);
+		const FString OriginalLanguage = FInternationalization::Get().GetCurrentLanguage()->GetName();
+		const FString Evidence = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_DMC5_UI_CAPTURE"));
+		for (const FString Culture : {FString(TEXT("en")), FString(TEXT("zh-Hans"))})
+		{
+			FInternationalization::Get().SetCurrentLanguage(Culture);
+			Browser->Navigate(TEXT("Characters/Nero"));
+			FRELibraryQuery Query;
+			Query.CatalogPath = TEXT("Characters/Nero");
+			Query.Types = {TEXT("mesh")};
+			Query.bSearchAssetPaths = false;
+			for (const FString Term : {FString(TEXT("Nero · Cutscene Head")), FString(TEXT("尼禄 · 过场头部")), FString(TEXT("pl0000_11"))})
+			{
+				Query.Search = Term;
+				const auto Matches = Browser->Library->Query(Query);
+				if (TestEqual(TEXT("Source and bilingual search return both cutscene mesh variants: ") + Term, Matches.Num(), 2))
+				{
+					TestEqual(TEXT("Localized card label"), Matches[0]->GetDisplayName(), FString(Culture == TEXT("en") ? TEXT("Nero · Cutscene Head") : TEXT("尼禄 · 过场头部")));
+					TestTrue(TEXT("Separate source identity"), Matches[0]->Key != Matches[1]->Key);
+				}
+			}
+			Query.CatalogPath = TEXT("Weapons/Swords");
+			for (const FString Term : {FString(TEXT("Red Queen")), FString(TEXT("绯红女皇")), FString(TEXT("wp00_001.mesh"))})
+			{
+				Query.Search = Term;
+				const auto Matches = Browser->Library->Query(Query);
+				TestTrue(TEXT("Gallery weapon found by ") + Term, Matches.ContainsByPredicate([](const auto& Entry){ return Entry->Path == TEXT("character/weapon/wp00_001/wp00_001.mesh"); }));
+			}
+			Browser->SetViewType(EREAssetViewType::Grid);
+			if (!Evidence.IsEmpty())
+			{
+				auto Window = SNew(SWindow).Title(FText::FromString(TEXT("RE Asset Browser — DMC5"))).ClientSize(FVector2D(1250, 780))[Browser];
+				FSlateApplication::Get().AddWindow(Window);
+				for (int32 Frame = 0; Frame < 30; ++Frame)
+				{
+					Browser->Thumbnails->Tick();
+					FSlateApplication::Get().Tick();
+					FPlatformProcess::Sleep(.02f);
+				}
+				TArray<FColor> Pixels;
+				FIntVector Size;
+				if (TestTrue(TEXT("Capture live DMC5 browser"), FSlateApplication::Get().TakeScreenshot(Window, Pixels, Size)))
+				{
+					TArray64<uint8> Png;
+					FImageUtils::PNGCompressImageArray(Size.X, Size.Y, Pixels, Png);
+					TestTrue(TEXT("Save localized browser"), FFileHelper::SaveArrayToFile(Png, *(Evidence / (Culture + TEXT(".png")))));
+				}
+				Window->SetContent(SNullWidget::NullWidget);
+				Window->RequestDestroyWindow();
+				FSlateApplication::Get().Tick();
+			}
+		}
+		FInternationalization::Get().SetCurrentLanguage(OriginalLanguage);
 	}
 	// Full prepass/arrange of the browser, as happens when the editor restores its layout.
 	Browser->SlatePrepass(1.f);

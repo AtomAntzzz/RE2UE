@@ -1,4 +1,5 @@
 #include "Misc/AutomationTest.h"
+#include "Async/Async.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "HAL/FileManager.h"
@@ -92,6 +93,30 @@ bool FREPakGameWorkflowTest::RunTest(const FString&)
 		TestTrue(Name + TEXT(" rerun skips existing actual output"), FREPakSet::Extract(Plan, Output, State, Error));
 		TestEqual(Name + TEXT(" rerun skipped count"), State.SkippedFiles.load(), Selected.Num());
 		TestEqual(Name + TEXT(" rerun writes no files"), State.CompletedFiles.load(), 0);
+		if (Game->HasField(TEXT("exercise_overwrite_and_cancel")))
+		{
+			const FString FirstPath = Selected[0]->AsObject()->GetStringField(TEXT("resource"));
+			const FString Marker = Output / FirstPath;
+			if (!TestTrue(TEXT("Seed modified output"), FFileHelper::SaveStringToFile(TEXT("RE2UE overwrite fixture"), *Marker))) return false;
+			TestTrue(TEXT("Explicit overwrite of selected real files"), FREPakSet::Extract(Plan, Output, State, Error, true));
+			TestEqual(TEXT("Overwrite complete"), State.CompletedFiles.load(), Selected.Num());
+			TArray<uint8> Restored, Reference;
+			TestTrue(TEXT("Re-read replaced output"), FFileHelper::LoadFileToArray(Restored, *Marker));
+			TestTrue(TEXT("Load independent reference for replaced output"), FFileHelper::LoadFileToArray(Reference, *Selected[0]->AsObject()->GetStringField(TEXT("reference"))));
+			TestTrue(TEXT("Overwrite restores independent bytes"), Restored == Reference);
+			FREPakWorkState Active;
+			const FString PartialRoot = Root / Name / TEXT("Interrupted");
+			auto Future = Async(EAsyncExecution::Thread, [&]() { return FREPakSet::Extract(Plan, PartialRoot, Active, Error); });
+			while (!Future.IsReady() && Active.CompletedFiles.load() == 0) FPlatformProcess::Sleep(0.001f);
+			Active.bCancel = true;
+			TestFalse(TEXT("Cancel a running extraction"), Future.Get());
+			const int32 Finished = Active.CompletedFiles.load();
+			TestTrue(TEXT("Cancellation preserved completed work and stopped remaining files"), Finished > 0 && Finished < Selected.Num());
+			TArray<FString> Published;
+			IFileManager::Get().FindFilesRecursive(Published, *PartialRoot, TEXT("*"), true, false);
+			TestEqual(TEXT("Partial directory contains exactly the committed outputs"), Published.Num(), Finished);
+			AddInfo(FString::Printf(TEXT("Cancelled after %d/%d real files; preview %llu bytes"), Finished, Selected.Num(), ExpectedBytes));
+		}
 		State.bCancel = true;
 		const FString CancelledOutput = Root / Name / TEXT("Cancelled");
 		TestFalse(Name + TEXT(" cancel actual selected plan before publishing"), FREPakSet::Extract(Plan, CancelledOutput, State, Error));

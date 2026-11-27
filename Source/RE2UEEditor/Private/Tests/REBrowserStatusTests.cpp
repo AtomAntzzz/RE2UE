@@ -18,20 +18,14 @@ class FREBrowserStatusCommand : public IAutomationLatentCommand
 	FRESourceBinding Binding;
 	FString Key, TaskId;
 	TSharedPtr<SREAssetBrowser> Browser;
-	double Deadline = FPlatformTime::Seconds() + 30;
+	double Deadline = 0;
 
 public:
 	FREBrowserStatusCommand(FAutomationTestBase* InTest, const FRESourceBinding& InBinding, const FString& InKey)
 	    : Test(InTest), Service(GEditor->GetEditorSubsystem<URE2UESubsystem>()), Binding(InBinding), Key(InKey)
 	{
 		Browser = SNew(SREAssetBrowser);
-		Browser->BindingId = Binding.Id;
-		Test->TestEqual(TEXT("Unvalidated entry uses the unknown icon"), Browser->EntryPresentation(Key).Badge, FName(TEXT("SourceControl.StatusIcon.Unknown")));
-		FREOperationRequest Request;
-		Request.LibraryId = Binding.LibraryId;
-		Request.BindingId = Binding.Id;
-		Request.AssetKeys = {Key};
-		TaskId = Service->StartValidate(Request);
+
 	}
 
 	virtual ~FREBrowserStatusCommand() override
@@ -56,6 +50,18 @@ public:
 			}
 			Browser->Tick(FGeometry(), 0, 0);
 			Browser->BindingId = Binding.Id;
+		}
+		if (TaskId.IsEmpty())
+		{
+			Browser->BindingId = Binding.Id;
+			Test->TestEqual(TEXT("Unvalidated entry uses the unknown icon"), Browser->EntryPresentation(Key).Badge, FName(TEXT("SourceControl.StatusIcon.Unknown")));
+			FREOperationRequest Request;
+			Request.LibraryId = Binding.LibraryId;
+			Request.BindingId = Binding.Id;
+			Request.AssetKeys = {Key};
+			TaskId = Service->StartValidate(Request);
+			Deadline = FPlatformTime::Seconds() + 30;
+			return false;
 		}
 		const FRETaskResult& Task = *Service->FindTask(TaskId);
 		if (Task.State == ERETaskState::Preparing || Task.State == ERETaskState::Running)
