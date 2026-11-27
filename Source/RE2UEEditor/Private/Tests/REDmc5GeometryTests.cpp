@@ -32,18 +32,27 @@ bool FREDmc5GeometryEvidenceTest::RunTest(const FString&)
 		Request.Mode = EREImportMode::Flat;
 		Request.FlatTarget = Folder / (bShadow ? TEXT("Shadow") : TEXT("Skin"));
 		Request.bReplaceExisting = true;
-		const FString Package = RE2UE::TargetPackage(Request, Entry.Path, Prefix);
+		const FString Main = RE2UE::TargetPackage(Request, Entry.Path, Prefix);
+		const FString Package = bShadow ? RE2UE::TargetPackage(Request, Entry.Path, TEXT("SH_")) : Main;
 		if (!bReload)
 		{
-			auto Prepared = RE2UE::Prepare(Library, Entry, Binding, true, nullptr, nullptr, FString(), false,
-			    bShadow ? EREMeshReadMode::Dmc5Shadow : EREMeshReadMode::Full);
+			auto Prepared = RE2UE::Prepare(Library, Entry, Binding, true);
 			if (!TestEqual(*Entry.Path, Prepared.Result.Outcome, EREItemOutcome::Validated)) return nullptr;
 			auto Result = Prepared.Result;
 			TSet<FString> Completed;
 			if (!TestTrue(*Package, RE2UE::ImportPrepared(Prepared, Request, Completed, Result))) return nullptr;
+			TestEqual(TEXT("Main asset remains the visible model"), Result.MainAsset, Main);
+			if (bShadow) TestTrue(TEXT("Both mesh packages were returned"), Result.Assets.Contains(Main) && Result.Assets.Contains(Package));
 		}
 		auto* Object = RE2UE::ExistingAsset(Package);
 		if (!TestNotNull(*Package, Object)) return nullptr;
+		if (bShadow)
+		{
+			UObject* Visible = RE2UE::ExistingAsset(Main);
+			if (!TestNotNull(*Main, Visible)) return nullptr;
+			TestEqual(TEXT("Shadow and main use the same class"), Object->GetClass(), Visible->GetClass());
+			if (auto* Skin = Cast<USkeletalMesh>(Object)) TestEqual(TEXT("Shadow shares main skeleton"), Skin->GetSkeleton(), CastChecked<USkeletalMesh>(Visible)->GetSkeleton());
+		}
 		FAssetCompilingManager::Get().FinishCompilationForObjects({Object});
 		return Object;
 	};

@@ -124,7 +124,7 @@ bool RE2UE::BuildThumbnailMaterials(TArray<FREPreparedMaterial>& MaterialData, c
 			PreviewEmissions.Add(T.LogicalPath, UTexture2D::CreateTransientFromImage(&Modulated));
 		}
 		auto* Texture = UTexture2D::CreateTransientFromImage(Image);
-		Texture->SRGB = T.bSRGB;
+		Texture->SRGB = T.bSRGB && T.Image.Format != ERawImageFormat::RGBA32F;
 		Texture->UpdateResource();
 		(T.bSRGB ? ColorTextures : LinearTextures).Add(T.LogicalPath, Texture);
 	}
@@ -274,6 +274,10 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 		if (bSkinned)
 		{
 			Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("SKEL_")), Prepared.Source + TEXT("|skeleton"), USkeleton::StaticClass()});
+		}
+		if (Prepared.ShadowMesh)
+		{
+			Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("SH_")), Prepared.Source + TEXT("|shadow"), bSkinned ? USkeletalMesh::StaticClass() : UStaticMesh::StaticClass()});
 		}
 		Out.Add({TargetPackage(Request, Prepared.LogicalPath, bSkinned ? TEXT("SK_") : TEXT("SM_")), Prepared.Source, bSkinned ? USkeletalMesh::StaticClass() : UStaticMesh::StaticClass()});
 	}
@@ -653,9 +657,11 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	}
 	const FString MainPackage = Plan.Last().Package;
 	const bool bMultipleOutputs = Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("mdf2") || bChain;
+	const FString ShadowPackage = Prepared.ShadowMesh ? TargetPackage(Request, Prepared.LogicalPath, TEXT("SH_")) : FString();
+	const bool bShadowExists = !Prepared.ShadowMesh || (ExistingAsset(ShadowPackage) && FPackageName::DoesPackageExist(ShadowPackage));
 	const bool bAllOutputsExist =
 	    !bMultipleOutputs || !Plan.ContainsByPredicate([](const FREAssetTarget& Target) { return !ExistingAsset(Target.Package) || !FPackageName::DoesPackageExist(Target.Package); });
-	if (!Request.bReplaceExisting && ExistingAsset(MainPackage) && bAllOutputsExist)
+	if (!Request.bReplaceExisting && ExistingAsset(MainPackage) && bAllOutputsExist && bShadowExists)
 	{
 		if (bMultipleOutputs)
 		{
@@ -663,6 +669,11 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			{
 				Result.Assets.AddUnique(Target.Package);
 			}
+		}
+		if (Prepared.ShadowMesh)
+		{
+			Result.Assets.AddUnique(MainPackage);
+			Result.Assets.AddUnique(ShadowPackage);
 		}
 		Result.MainAsset = MainPackage;
 		Result.Outcome = EREItemOutcome::Skipped;
@@ -722,7 +733,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		}
 		// A failed earlier import can retain a new route through a modified MI.
 		// Reuse its configuration, but still save it if no package exists on disk.
-		if (bWrite || ((bShared || bMultipleOutputs) && !FPackageName::DoesPackageExist(Package)))
+		if (bWrite || ((bShared || bMultipleOutputs || Package == ShadowPackage) && !FPackageName::DoesPackageExist(Package)))
 		{
 			ToSave.AddUnique(Object);
 		}
@@ -760,8 +771,9 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		}
 		Texture->PreEditChange(nullptr);
 		Texture->Source.Init(T.Image);
-		Texture->SRGB = T.bSRGB;
-		Texture->CompressionSettings = T.Image.Format == ERawImageFormat::RGBA16F ? TC_HDR : TC_BC7;
+		Texture->SRGB = T.bSRGB && T.Image.Format != ERawImageFormat::RGBA32F;
+		Texture->CompressionSettings = T.Image.Format == ERawImageFormat::RGBA32F ? TC_HDR_F32 :
+		    T.Image.Format == ERawImageFormat::RGBA16F ? TC_HDR : TC_BC7;
 		Texture->CompressionNone = T.bUncompressed;
 		Texture->MipGenSettings = TMGS_FromTextureGroup;
 		Texture->CompressionNoAlpha = false;
@@ -908,21 +920,35 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		if (Prepared.Mesh.Bones.IsEmpty())
 		{
 			auto* Mesh = CastChecked<UStaticMesh>(Acquire(MainPackage, UStaticMesh::StaticClass(), bWrite));
-			if (!BuildStatic(Mesh, Prepared.Mesh, Materials, Prepared.Source, Error))
+			if (bWrite && !BuildStatic(Mesh, Prepared.Mesh, Materials, Prepared.Source, Error))
 			{
 				return Fail(MainPackage, Error);
+			}
+			if (Prepared.ShadowMesh)
+			{
+				auto* Shadow = CastChecked<UStaticMesh>(Acquire(ShadowPackage, UStaticMesh::StaticClass(), bWrite));
+				if (bWrite && !BuildStatic(Shadow, *Prepared.ShadowMesh, Materials, Prepared.Source, Error)) return Fail(ShadowPackage, Error);
 			}
 		}
 		else
 		{
-			bool bWriteSkeleton;
-			auto* Skeleton = CastChecked<USkeleton>(Acquire(TargetPackage(Request, Prepared.LogicalPath, TEXT("SKEL_")), USkeleton::StaticClass(), bWriteSkeleton));
 			auto* Mesh = CastChecked<USkeletalMesh>(Acquire(MainPackage, USkeletalMesh::StaticClass(), bWrite));
-			if (!BuildSkeletal(Mesh, Skeleton, Prepared.Mesh, Materials, Prepared.Source, Error, bWriteSkeleton))
+			bool bWriteSkeleton = false;
+			auto* Skeleton = bWrite ? CastChecked<USkeleton>(Acquire(TargetPackage(Request, Prepared.LogicalPath, TEXT("SKEL_")), USkeleton::StaticClass(), bWriteSkeleton)) : Mesh->GetSkeleton();
+			if (bWrite && !BuildSkeletal(Mesh, Skeleton, Prepared.Mesh, Materials, Prepared.Source, Error, bWriteSkeleton))
 			{
 				return Fail(MainPackage, Error);
 			}
-			if (Prepared.OwnedChain)
+			if (Prepared.ShadowMesh)
+			{
+				bool bWriteShadow;
+				auto* Shadow = CastChecked<USkeletalMesh>(Acquire(ShadowPackage, USkeletalMesh::StaticClass(), bWriteShadow));
+				if (bWriteShadow && (!Skeleton || !BuildSkeletal(Shadow, Skeleton, *Prepared.ShadowMesh, Materials, Prepared.Source, Error, false)))
+				{
+					return Fail(ShadowPackage, Skeleton ? Error : TEXT("The kept main mesh has no skeleton for its shadow mesh"));
+				}
+			}
+			if (bWrite && Prepared.OwnedChain)
 			{
 				AttachOwnedChain(*Prepared.OwnedChain, Mesh, Request, Completed, Result);
 			}

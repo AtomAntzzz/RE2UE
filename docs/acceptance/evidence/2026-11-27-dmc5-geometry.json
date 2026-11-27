@@ -1548,5 +1548,150 @@
         }
       ]
     }
-  ]
+  ],
+  "formal_shadow_assets": {
+    "dedicated_static": 1078,
+    "dedicated_skeletal": 375,
+    "formal_import": [
+      {
+        "main": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SM_orb000_0_low",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "mesh_outputs": [
+          "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SM_orb000_0_low",
+          "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SH_orb000_0_low"
+        ]
+      },
+      {
+        "main": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SK_pl0000_01",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "mesh_outputs": [
+          "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SK_pl0000_01",
+          "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SH_pl0000_01"
+        ]
+      }
+    ],
+    "legacy_repair": {
+      "source": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/props/mesh/sm1205_shelfclotha/sm1205_shelfclotha.mesh.1808282334",
+      "main": "/Game/RE2UEAcceptance/DMC5_24901913/props/mesh/sm1205_shelfclotha/SM_sm1205_shelfclotha",
+      "new_shadow": "/Game/RE2UEAcceptance/DMC5_24901913/props/mesh/sm1205_shelfclotha/SH_sm1205_shelfclotha",
+      "unchanged_main_sha256": "93f07ebfb2d6ed1d4e74acee93f5369f18d0e188f90d97945b423a59206b2786",
+      "mappings": {
+        "/Game/RE2UEAcceptance/DMC5_24901913/props/mesh/sm1205_shelfclotha/SM_sm1205_shelfclotha": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/props/mesh/sm1205_shelfclotha/sm1205_shelfclotha.mesh.1808282334",
+        "/Game/RE2UEAcceptance/DMC5_24901913/props/mesh/sm1205_shelfclotha/SH_sm1205_shelfclotha": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/props/mesh/sm1205_shelfclotha/sm1205_shelfclotha.mesh.1808282334"
+      },
+      "outcome": "<REItemOutcome.IMPORTED: 2>"
+    },
+    "override_material": {
+      "before": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/MI_m000.MI_m000",
+      "keep": "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial",
+      "override": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/MI_m000.MI_m000"
+    },
+    "override_actions": [
+      {
+        "override": false,
+        "cancel": false,
+        "outcomes": [
+          "<REItemOutcome.SKIPPED: 3>"
+        ]
+      },
+      {
+        "override": true,
+        "cancel": false,
+        "outcomes": [
+          "<REItemOutcome.IMPORTED: 2>"
+        ]
+      },
+      {
+        "override": true,
+        "cancel": true,
+        "outcomes": [
+          "<REItemOutcome.CANCELLED: 5>",
+          "<REItemOutcome.CANCELLED: 5>"
+        ]
+      }
+    ],
+    "missing_output_repair": {
+      "action": {
+        "main": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SM_orb000_0_low",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "mesh_outputs": [
+          "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SM_orb000_0_low",
+          "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SH_orb000_0_low"
+        ]
+      },
+      "kept_main_sha256": "ddd17b241798fe249e5601ff9c40faf2e2fab9e4685a3bb01fd9278b5ec78efe"
+    },
+    "reloaded": [
+      {
+        "main": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SM_orb000_0_low",
+        "shadow": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SH_orb000_0_low",
+        "class_name": "StaticMesh",
+        "skeleton": null,
+        "sha256": "d8aed35996157b1e375db050b94611d075c9fd92cf38e2809215c9467fcad9bf",
+        "source": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/character/orb/orb000_low/orb000_0_low.mesh.1808282334"
+      },
+      {
+        "main": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SK_pl0000_01",
+        "shadow": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SH_pl0000_01",
+        "class_name": "SkeletalMesh",
+        "skeleton": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SKEL_pl0000_01.SKEL_pl0000_01",
+        "sha256": "aa83e0fb07a1dfc2821adf2570fe717ed00d6770ff4364ed5383920921686e2b",
+        "source": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh.1808282334"
+      }
+    ],
+    "source_mappings": [
+      [
+        {
+          "target": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SM_orb000_0_low",
+          "state": "<REMappingState.VALID: 0>",
+          "source": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/character/orb/orb000_low/orb000_0_low.mesh.1808282334",
+          "needs_recheck": false
+        },
+        {
+          "target": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SH_orb000_0_low",
+          "state": "<REMappingState.VALID: 0>",
+          "source": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/character/orb/orb000_low/orb000_0_low.mesh.1808282334",
+          "needs_recheck": false
+        }
+      ],
+      [
+        {
+          "target": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SK_pl0000_01",
+          "state": "<REMappingState.VALID: 0>",
+          "source": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh.1808282334",
+          "needs_recheck": false
+        },
+        {
+          "target": "/Game/RE2UEAcceptance/DMC5/ShadowCompanion02/SH_pl0000_01",
+          "state": "<REMappingState.VALID: 0>",
+          "source": "F:/Reverse/REEngine/DMC5/24901913/ModelSources/natives/x64/character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh.1808282334",
+          "needs_recheck": false
+        }
+      ]
+    ],
+    "service_processes": {
+      "new": 64032,
+      "override": 10540,
+      "missing": 22748,
+      "reload": 79336
+    },
+    "saved_dir": "F:/UEProject/G004/Saved_B05Shadow/RE2UE",
+    "native_tests": [
+      {
+        "report": "scene-acceptance/B05-companion-native/index.json",
+        "instance": "ATOMANT-002-50048",
+        "tests": {
+          "RE2UE.DMC5.Geometry.ShadowCorpus": "Success",
+          "RE2UE.DMC5.Geometry.SourceAndPose": "Success"
+        }
+      },
+      {
+        "report": "scene-acceptance/B05-companion-reload/index.json",
+        "instance": "ATOMANT-002-27068",
+        "tests": {
+          "RE2UE.DMC5.Geometry.SourceAndPose": "Success"
+        }
+      }
+    ]
+  }
 }

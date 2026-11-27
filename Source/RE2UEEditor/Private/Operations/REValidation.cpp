@@ -574,6 +574,21 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			Block(TEXT("InvalidMesh"), Out.Source, Error);
 			return Out;
 		}
+		// Scene actors use the visible mesh. A direct model import also publishes its reusable shadow geometry.
+		if (Mode == EREMeshReadMode::Full && !bSceneContext && Out.Mesh.bHasDedicatedShadow)
+		{
+			Out.ShadowMesh = MakeShared<FREMesh>();
+			if (!ReadMesh(Bytes, Out.Source, *Out.ShadowMesh, Error, EREMeshReadMode::Dmc5Shadow))
+			{
+				Block(TEXT("InvalidShadowMesh"), Out.Source, Error);
+				return Out;
+			}
+			if (Out.ShadowMesh->Materials != Out.Mesh.Materials || Out.ShadowMesh->Bones.Num() != Out.Mesh.Bones.Num())
+			{
+				Block(TEXT("InvalidShadowMesh"), Out.Source, TEXT("Shadow mesh does not share the main material table and skeleton"));
+				return Out;
+			}
+		}
 	}
 	auto Warn = [&](const FString& Code, const FString& Path, const FText& Message)
 	{

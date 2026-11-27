@@ -1,6 +1,6 @@
 # 鬼泣 5 的根骨形变与独立阴影 LOD
 
-Steam build 24901913，MESH.1808282334，UE 5.8 Win64。正式 Import 生成源文件的各级主模型。1,453 个模型另有专用投影几何，正式 Import 沿用 UE 网格的常规投影。验收读取器可以单独取出原游戏的阴影几何。本轮用四个实导资产检查根骨形变，用两个实导资产核对阴影几何。[原有 22 个主模型、42 级 LOD 的逐槽实导对照](2026-11-27-dmc5-models.md) · [本轮逐文件数据及源顶点记录](evidence/2026-11-27-dmc5-geometry.json)
+Steam build 24901913，MESH.1808282334，UE 5.8 Win64。正式 Import 生成源文件的各级主模型。1,453 个模型另有专用投影几何，正式模型 Import 在主模型旁另存可复用的 SH_ 阴影网格。放置模型与场景 Actor 使用原主网格，默认投影沿用 UE 网格的常规行为。本轮用四个实导资产检查根骨形变，用两个实导资产核对阴影几何。[原有 22 个主模型、42 级 LOD 的逐槽实导对照](2026-11-27-dmc5-models.md) · [本轮逐文件数据及源顶点记录](evidence/2026-11-27-dmc5-geometry.json)
 
 ## 根骨绑定
 
@@ -37,7 +37,7 @@ Steam build 24901913，MESH.1808282334，UE 5.8 Win64。正式 Import 生成源�
 |尼禄头部，骨骼网格|28307/41989，11369/17896，1856/2754，625/794|1256/1541，1145/1340，849/973，494/588|
 |orb000_0_low，静态网格|50/52，27/26，16/12|28/26，13/12，10/6|
 
-两件阴影样本经显式读取后用现有导入器保存到 `/Game/RE2UEAcceptance/DMC5/Geometry/Shadow`。逐级读取 UE 资产中的 MeshDescription，七级的顶点与三角数均与源相符。下图用独立读取的源位置和索引绘制，同一行保持相同机位和比例。
+首轮通过显式选择阴影几何保存两个样本；正式入口的后续复测把主模型与 SH_ 同时写入 `/Game/RE2UEAcceptance/DMC5/Geometry/Shadow`。逐级读取 UE 资产中的 MeshDescription，七级的顶点与三角数均与源相符。下图用独立读取的源位置和索引绘制，同一行保持相同机位和比例。
 
 ![尼禄头部和 orb 模型，依次为主模型第一级、阴影第一级与最后一级](evidence/2026-11-27-dmc5-shadow.png)
 
@@ -46,3 +46,13 @@ Steam build 24901913，MESH.1808282334，UE 5.8 Win64。正式 Import 生成源�
 将 `RE2UE_TEST_DMC5_ROOT` 设为含 `natives/x64` 的源目录，在 G004 运行 `RE2UE.DMC5.Geometry`。ShadowCorpus 核对 5,065 份文件中全部阴影模型，同时用正式 Full 模式验证唯一含无效 UV 的模型仍然失败。该路径为 `props/mesh/sm1390_l08_royalisland/sm1390_l08_royalisland.mesh.1808282334`，偏移 `0x51728` 含 `00 FE 00 FE`。SourceAndPose 创建并保存两组验收资产。另开 UE 进程，设置 `RE2UE_TEST_DMC5_GEOMETRY_RELOAD=1`，再次运行 `RE2UE.DMC5.Geometry.SourceAndPose`，直接从已保存的资产复测形变与七级阴影几何。
 
 本轮第一次运行（进程 8300）两项均通过。新进程 67568 重载同一批 6 个资产后通过 SourceAndPose；两次的渲染顶点编号及阴影 LOD 数一致。两份自动化报告均为 0 错误、0 告警。
+
+## 从正式模型 Import 取得阴影资产
+
+在 RE Asset Browser 选择模型并执行 Import 或 Flat Import。源文件含独立阴影几何时，同目录会同时出现主模型与 `SH_<模型名>`。主模型仍使用 `SM_` 或 `SK_` 名称。1,453 件中有 1,078 个 StaticMesh 和 375 个 SkeletalMesh。骨骼阴影复用主模型的 Skeleton，两者均保留源材质槽、源文件路径和各自的全部 LOD。可从内容浏览器单独放置或引用 `SH_`。Import and Place 的放置目标、场景 Actor 及 UE 默认投影都继续使用主模型。
+
+关闭 Override 时已有的完整模型对会跳过。若旧映射仅有主模型，源目录仍可读取时会核对一次源文件，补建有独立几何的阴影资产；已有主模型及其修改会保留。重新打开时从保存的映射检查是否缺少阴影，丢失的阴影可再次补导。开启 Override 会按源文件重建主模型和阴影。无对应阴影头的 3,612 份源文件只生成主模型。仅在导入模型本身时生成额外资产；从场景引用模型时场景导入器只使用主几何。
+
+在 G004 正式任务服务分别实导 orb000_0_low 和尼禄头部，静态输出为 SM_orb000_0_low / SH_orb000_0_low，骨骼输出为 SK_pl0000_01 / SH_pl0000_01。四件均在 `/Game/RE2UEAcceptance/DMC5/ShadowCompanion02`。独立进程重载后，两个 SH_ 的原生 AssetImportData 均指向对应的 .mesh.1808282334，四条映射均有效，尼禄两件网格共用同一个 Skeleton。原生几何测试另在两个进程复查七级阴影几何的顶点和三角数。
+
+补建分两次验证。旧版原路径导入的布架 sm1205_shelfclotha 只有主模型记录，关闭 Override 后，新版为它生成 SH_sm1205_shelfclotha；既有主文件的 SHA-256 前后相同，两条记录都指向原始布架模型。另把此次验收生成的 orb 阴影包移到备份目录，保留已登记的映射。新进程关闭 Override 后重建该包，主网格 SHA-256 仍为 `ddd17b241798fe249e5601ff9c40faf2e2fab9e4685a3bb01fd9278b5ec78efe`。在阴影网格上手工替换第一槽材质，关闭 Override 保留该修改，开启后恢复源材质。两件模型在新目标目录排队后立即取消，服务返回两项 Cancelled，目录中无输出。服务证据使用 G004 隔离的 `Saved_B05Shadow` 保存映射，主项目内容路径与正式资产类型均相同。[逐项目标、SHA、来源、重载进程与测试结果](evidence/2026-11-27-dmc5-geometry.json)

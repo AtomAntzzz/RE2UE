@@ -831,6 +831,30 @@ bool URE2UESubsystem::Tick(float)
 	}
 	if (Job->Preparing.IsValid())
 	{
+				if (Seed.Result.Outcome == EREItemOutcome::Skipped && Job->Library->Game == TEXT("DMC5") && Entry.Type == TEXT("mesh"))
+				{
+					// Old mappings predate shadow outputs. Inspect the bound source once when it is available.
+					FString Shadow, Source, Error;
+					bool bPrepare = false;
+					if (GConfig->GetString(*Seed.Result.MainAsset, TEXT("DMC5ShadowTarget"), Shadow, MappingConfig()))
+					{
+						if (Shadow != TEXT("None"))
+						{
+							auto* Existing = RE2UE::ExistingAsset(Shadow);
+							bPrepare = !Existing || Existing->GetClass() != RE2UE::ExistingAsset(Seed.Result.MainAsset)->GetClass() || !FPackageName::DoesPackageExist(Shadow);
+							if (!bPrepare) Seed.Result.Assets = {Seed.Result.MainAsset, Shadow};
+						}
+					}
+					else if (Job->Library->SourcePath(Entry, Job->Binding.Root, Job->Binding.Platform, Source, Error))
+					{
+						bPrepare = IFileManager::Get().FileExists(*Source);
+					}
+					if (bPrepare)
+					{
+						Seed.Result = {};
+						Seed.Result.Key = Entry.Key;
+					}
+				}
 		if (!Job->Preparing.IsReady())
 		{
 			Job->Result.ActiveItem = Job->ReadingIndex.Load();
@@ -921,7 +945,7 @@ bool URE2UESubsystem::Tick(float)
 	TSet<FString> KeptTargets;
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Validated)
 	{
-		if (bMultipleOutputs && !Job->Request.bReplaceExisting)
+		if ((bMultipleOutputs || Prepared.ShadowMesh) && !Job->Request.bReplaceExisting)
 		{
 			for (const auto& Target : RE2UE::Targets(Prepared, Job->Request))
 			{
@@ -958,9 +982,8 @@ bool URE2UESubsystem::Tick(float)
 	}
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Imported)
 	{
-		TArray<FString> Paths;
-		GConfig->GetArray(*Result.Key, TEXT("Targets"), Paths, MappingConfig());
-		const TArray<FString> MainTargets = bMultipleOutputs ? Result.Assets : TArray<FString>{Result.MainAsset};
+		TArray<FString> MainTargets = bMultipleOutputs ? Result.Assets : TArray<FString>{Result.MainAsset};
+		if (!ShadowTarget.IsEmpty()) MainTargets.Add(ShadowTarget);
 		FString RequestJson;
 		FJsonObjectConverter::UStructToJsonObjectString(Job->Request, RequestJson, 0, 0, 0, nullptr, false);
 		FREImportSource Source;
@@ -989,7 +1012,7 @@ bool URE2UESubsystem::Tick(float)
 			}
 			FREItemResult Recorded = Result;
 			Recorded.MainAsset = Target;
-			if (bMultipleOutputs)
+			if (bMultipleOutputs || Target == ShadowTarget)
 			{
 				Recorded.Assets = {Target};
 			}
@@ -1016,6 +1039,12 @@ bool URE2UESubsystem::Tick(float)
 	{
 		if (Job->Request.bReplaceExisting)
 		{
+	const FString ShadowTarget = Prepared.ShadowMesh ? RE2UE::TargetPackage(Job->Request, Prepared.LogicalPath, TEXT("SH_")) : FString();
+	if (Job->bImport && Job->Library->Game == TEXT("DMC5") && Prepared.Type == TEXT("mesh") &&
+	    (Result.Outcome == EREItemOutcome::Imported || Result.Outcome == EREItemOutcome::Skipped))
+	{
+		Job->Mappings.Set(Result.MainAsset, TEXT("DMC5ShadowTarget"), ShadowTarget.IsEmpty() ? TEXT("None") : *ShadowTarget);
+	}
 			for (const auto& Target : RE2UE::Targets(Prepared, Job->Request))
 			{
 				GConfig->SetBool(*Target.Package, TEXT("NeedsRecheck"), true, MappingConfig());

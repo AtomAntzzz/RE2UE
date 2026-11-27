@@ -49,6 +49,7 @@ struct FREPreparedAsset
 	FREItemResult Result;
 	FString Source, LogicalPath, Type;
 	FREMesh Mesh;
+	TSharedPtr<FREMesh> ShadowMesh;
 	FREMotionList Motions;
 	FREMotionBank MotionBank;
 	TSharedPtr<FJsonObject> MotionUserVariables, MotionJointMap;

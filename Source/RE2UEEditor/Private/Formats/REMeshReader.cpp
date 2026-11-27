@@ -46,6 +46,7 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	const FHeaderOffsets Header = bDmc5 ? FHeaderOffsets{24, 80, 48, 96, 104, 120} :
 	    bCurrent ? FHeaderOffsets{48, 88, 120, 128, 136, 152} :
 	    FHeaderOffsets{32, 72, 104, 112, 120, uint8(bLegacyRE4 ? 144 : 136)};
+	Mesh.bHasDedicatedShadow = bDmc5 && R.Read<uint64>(32, TEXT("shadow LOD header")) != 0;
 	const bool bShadow = Mode == EREMeshReadMode::Dmc5Shadow;
 	if (bShadow && !bDmc5) return R.Fail(TEXT("shadow LOD"), 4, TEXT("expected a DMC5 MESH"));
 	const uint64 Main = R.Read<uint64>(bShadow ? 32 : Header.Main, TEXT("LOD header"));

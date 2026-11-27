@@ -42,6 +42,7 @@ struct FREMesh
 	TArray<FREBone> Bones;
 	int32 SourceLODCount = 0;
 	int32 ImplicitRootVertices = 0;
+	bool bHasDedicatedShadow = false;
 	// Prepared source default visibility. Raw readers leave this empty and retain every triangle.
 	TMap<int32, bool> DefaultPartVisibility;
 };
