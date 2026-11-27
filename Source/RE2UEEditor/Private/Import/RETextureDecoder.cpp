@@ -18,15 +18,17 @@ bool RE2UE::DecodeBC(TConstArrayView<uint8> Bytes,
 	FString& Error,
 	bool bSignedBC6)
 {
-	if (PixelFormat == PF_G8 || PixelFormat == PF_FloatRGBA)
+	if (PixelFormat == PF_G8 || PixelFormat == PF_FloatRGBA || PixelFormat == PF_A32B32G32R32F)
 	{
-		const int32 PixelBytes = PixelFormat == PF_G8 ? 1 : 8;
+		const ERawImageFormat::Type Format = PixelFormat == PF_G8 ? ERawImageFormat::G8 :
+		    PixelFormat == PF_FloatRGBA ? ERawImageFormat::RGBA16F : ERawImageFormat::RGBA32F;
+		const int32 PixelBytes = ERawImageFormat::GetBytesPerPixel(Format);
 		if (Width <= 0 || Height <= 0 || int64(Width) * Height * PixelBytes != Bytes.Num())
 		{
 			Error = TEXT("Invalid raw texture dimensions or pixel length");
 			return false;
 		}
-		Image.Init(Width, Height, PixelFormat == PF_G8 ? ERawImageFormat::G8 : ERawImageFormat::RGBA16F,
+		Image.Init(Width, Height, Format,
 		    PixelFormat == PF_G8 && bSRGB ? EGammaSpace::sRGB : EGammaSpace::Linear);
 		FMemory::Memcpy(Image.RawData.GetData(), Bytes.GetData(), Bytes.Num());
 		return true;

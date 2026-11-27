@@ -1,0 +1,134 @@
+{
+  "build": 24901913,
+  "rhi": "G004 UE 5.8 D3D12 SM6",
+  "test": "RE2UE.DMC5.Textures.StoredFloat32",
+  "state": "Success",
+  "total_float_channels": 925120,
+  "channels_changed_by_half": 602806,
+  "assets": [
+    {
+      "logical": "character/enemy/em0103/em0103_position_msk3.tex",
+      "source": "character/enemy/em0103/em0103_position_msk3.tex.11",
+      "width": 2534,
+      "height": 20,
+      "mips": 1,
+      "dxgi": 2,
+      "row_pitch": 40544,
+      "source_sha256": "f6456246d697ec766ce65b93a52f09df85ce2222a19f4d967ca872abe2e4da77",
+      "pixels_sha1": "c35ddc7fddcc23cd32a9953314bd4c88cb746002",
+      "float_components": 202720,
+      "components_changed_by_half": 128217,
+      "first_pixel": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "last_pixel": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "path": "character/enemy/em0103/em0103_position_msk3.tex",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "asset": "/Game/RE2UEAcceptance/DMC5_Material24901913/Float32/0/T_Linear_em0103_position_msk3",
+      "issues": [],
+      "stored_source_sha1": "c35ddc7fddcc23cd32a9953314bd4c88cb746002",
+      "d3d12_readback_sha1": "c35ddc7fddcc23cd32a9953314bd4c88cb746002"
+    },
+    {
+      "logical": "character/enemy/em0201/em0201_psotion_msk3.tex",
+      "source": "character/enemy/em0201/em0201_psotion_msk3.tex.11",
+      "width": 6296,
+      "height": 15,
+      "mips": 1,
+      "dxgi": 2,
+      "row_pitch": 100736,
+      "source_sha256": "a9a17a264cce7efa0bf74a6a2cb84c8e7f11965030bdf006dfcc634c80747421",
+      "pixels_sha1": "b573e6f3edf6a54af05a410f5e06c61b4270b38e",
+      "float_components": 377760,
+      "components_changed_by_half": 224858,
+      "first_pixel": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "last_pixel": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "path": "character/enemy/em0201/em0201_psotion_msk3.tex",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "asset": "/Game/RE2UEAcceptance/DMC5_Material24901913/Float32/1/T_Linear_em0201_psotion_msk3",
+      "issues": [],
+      "stored_source_sha1": "b573e6f3edf6a54af05a410f5e06c61b4270b38e",
+      "d3d12_readback_sha1": "b573e6f3edf6a54af05a410f5e06c61b4270b38e"
+    },
+    {
+      "logical": "props/mesh/sm1592_empusaflower/sm1592_empusaflower_position_msk3.tex",
+      "source": "props/mesh/sm1592_empusaflower/sm1592_empusaflower_position_msk3.tex.11",
+      "width": 848,
+      "height": 5,
+      "mips": 1,
+      "dxgi": 2,
+      "row_pitch": 13568,
+      "source_sha256": "c22bfd4bc77fbd254e880ed3829fd9ae9d81379ae4e5a73bc231d36aabc4fc5f",
+      "pixels_sha1": "706e220dc3cf6583e1c75c644c1dfc028cd665df",
+      "float_components": 16960,
+      "components_changed_by_half": 5123,
+      "first_pixel": [
+        0.0,
+        3.4870681762695312,
+        -1.9837641716003418,
+        1.0
+      ],
+      "last_pixel": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "path": "props/mesh/sm1592_empusaflower/sm1592_empusaflower_position_msk3.tex",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "asset": "/Game/RE2UEAcceptance/DMC5_Material24901913/Float32/2/T_Linear_sm1592_empusaflower_position_msk3",
+      "issues": [],
+      "stored_source_sha1": "706e220dc3cf6583e1c75c644c1dfc028cd665df",
+      "d3d12_readback_sha1": "706e220dc3cf6583e1c75c644c1dfc028cd665df"
+    },
+    {
+      "logical": "ui/gui/ui4000/tex/ui4006_im.tex",
+      "source": "ui/gui/ui4000/tex/ui4006_im.tex.11",
+      "width": 1280,
+      "height": 64,
+      "mips": 1,
+      "dxgi": 2,
+      "row_pitch": 20480,
+      "source_sha256": "d5543f605f892fa053b3302850767fa0cb3136bab70e3e46feee944ae87b665f",
+      "pixels_sha1": "d945ae707b05752329c3eb4a8ee3c4088c87f79a",
+      "float_components": 327680,
+      "components_changed_by_half": 244608,
+      "first_pixel": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "last_pixel": [
+        19.876022338867188,
+        19.876022338867188,
+        19.876022338867188,
+        1.0
+      ],
+      "path": "ui/gui/ui4000/tex/ui4006_im.tex",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "asset": "/Game/RE2UEAcceptance/DMC5_Material24901913/Float32/3/T_Linear_ui4006_im",
+      "issues": [],
+      "stored_source_sha1": "d945ae707b05752329c3eb4a8ee3c4088c87f79a",
+      "d3d12_readback_sha1": "d945ae707b05752329c3eb4a8ee3c4088c87f79a"
+    }
+  ]
+}

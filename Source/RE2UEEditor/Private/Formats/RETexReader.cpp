@@ -45,6 +45,7 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	// On-disk DXGI identifiers; do not confuse these with UE's EPixelFormat values.
 	enum class EDxgiFormat : uint32
 	{
+		RGBA32Float = 2,
 		RGBA16Float = 10,
 		RGBA8Unorm = 28,
 		RGBA8UnormSRGB = 29,
@@ -97,6 +98,11 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	int32 BlockSize = 16, BlockWidth = 4;
 	switch (Format)
 	{
+	case EDxgiFormat::RGBA32Float:
+		Texture.Format = PF_A32B32G32R32F;
+		BlockSize = 16;
+		BlockWidth = 1;
+		break;
 	case EDxgiFormat::RGBA16Float:
 		Texture.Format = PF_FloatRGBA;
 		BlockSize = 8;
