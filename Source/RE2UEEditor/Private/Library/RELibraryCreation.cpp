@@ -47,6 +47,16 @@ namespace
 		return true;
 	}
 
+	TSet<FString> AvailableThumbnails(const FString& Directory)
+	{
+		TArray<FString> Names;
+		if (!Directory.IsEmpty())
+		{
+			IFileManager::Get().FindFiles(Names, *(Directory / TEXT("*.jp2")), true, false);
+		}
+		return TSet<FString>(Names);
+	}
+
 	FString CatalogText(const FREAssetLibrary& Library)
 	{
 		const bool bLocalized = Library.HasLocalizedMetadata();
@@ -310,9 +320,9 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 	}
 	Candidate.NativePlatforms.Sort();
 	Candidate.Languages.Sort();
-	if (!Request.ThumbnailDirectory.IsEmpty())
+	TSet<FString> Available = AvailableThumbnails(Request.ThumbnailDirectory);
+	if (!Available.IsEmpty())
 	{
-		TSet<FString> Members;
 		for (const TSharedPtr<FREAssetEntry>& Entry : Candidate.Library.Entries)
 		{
 			if (Work && Work->CheckCancelled(Error))
@@ -320,12 +330,12 @@ bool RE2UE::PreviewLibraryCreation(const FRELibraryCreationRequest& Request, FRE
 				return false;
 			}
 			const FString Member = Candidate.Library.ThumbnailMember(*Entry);
-			if (!Members.Contains(Member) && IFileManager::Get().FileExists(*(Request.ThumbnailDirectory / FPaths::GetCleanFilename(Member))))
+			if (Available.Remove(FPaths::GetCleanFilename(Member)))
 			{
-				Members.Add(Member);
+				++Candidate.ThumbnailCount;
+				if (Available.IsEmpty()) break;
 			}
 		}
-		Candidate.ThumbnailCount = Members.Num();
 	}
 	Preview = MoveTemp(Candidate);
 	return true;
@@ -370,7 +380,7 @@ bool RE2UE::CreateLibraryPackage(
 		return false;
 	}
 	TMap<FString, uint32> ThumbnailCRCs;
-	TSet<FString> ThumbnailMembers;
+	TSet<FString> Available = AvailableThumbnails(Request.ThumbnailDirectory);
 	{
 		FZipArchiveWriter Writer(Handle, EZipArchiveOptions::Deflate);
 		const FDateTime Timestamp = FDateTime::UtcNow();
@@ -416,13 +426,13 @@ bool RE2UE::CreateLibraryPackage(
 			{
 				return false;
 			}
-			if (!Request.ThumbnailDirectory.IsEmpty())
+			if (!Available.IsEmpty())
 			{
 				const FString Member = Preview.Library.ThumbnailMember(*Entry);
-				const FString Filename = Request.ThumbnailDirectory / FPaths::GetCleanFilename(Member);
-				if (!ThumbnailMembers.Contains(Member) && IFileManager::Get().FileExists(*Filename))
+				const FString Name = FPaths::GetCleanFilename(Member);
+				if (Available.Remove(Name))
 				{
-					ThumbnailMembers.Add(Member);
+					const FString Filename = Request.ThumbnailDirectory / Name;
 					TArray<uint8> Data;
 					FImage Image;
 					FString ThumbnailError;

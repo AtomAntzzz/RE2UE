@@ -126,7 +126,11 @@ void SREAssetBrowser::Construct(const FArguments&)
 			AssetColumnView->RebuildList();
 		}
 	});
-	Collections.Load();
+	Status = Collections.Load(FPaths::ProjectSavedDir() / TEXT("RE2UE/Collections.json"));
+	if (!Status.IsEmpty())
+	{
+		UE_LOG(LogRE2UE, Warning, TEXT("%s"), *Status);
+	}
 	Thumbnails = MakeShared<FREThumbnailCache>();
 	bOverride = Operations()->GetOverridePreference();
 	Operations()->OnResultsChanged.AddSPLambda(this, [this] { bResultsDirty = true; });
@@ -2100,15 +2104,10 @@ TSharedPtr<SWidget> SREAssetBrowser::SelectionMenu()
 					{
 						bAllSelected = bAllSelected && Collection->AssetKeys.Contains(Key);
 					}
-					if (bAllSelected)
+					if (!Collections.SetMembership(LibraryId, Collection->Name, SelectedKeys, !bAllSelected, Status))
 					{
-						Collections.RemoveAssets(LibraryId, Collection->Name, SelectedKeys);
+						return;
 					}
-					else
-					{
-						Collections.AddAssets(LibraryId, Collection->Name, SelectedKeys);
-					}
-					Collections.Save();
 					BuildCollectionTree();
 					Refresh();
 				}),
@@ -2147,8 +2146,10 @@ TSharedPtr<SWidget> SREAssetBrowser::SelectionMenu()
 			                  [this, LibraryId]
 			{
 				const FString CollectionName = ActiveCollectionName;
-				Collections.RemoveAssets(LibraryId, CollectionName, GetSelectedAssetKeys());
-				Collections.Save();
+				if (!Collections.SetMembership(LibraryId, CollectionName, GetSelectedAssetKeys(), false, Status))
+				{
+					return;
+				}
 				Refresh();
 			})));
 		}

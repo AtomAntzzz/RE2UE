@@ -555,18 +555,15 @@ void SREAssetBrowser::CreateCollection(const TArray<FString>& InitialAssets)
 	ShowCollectionNameDialog(NSLOCTEXT("RE2UE", "NewCollectionTitle", "New Collection"), FString(),
 	    [this, LibraryId, InitialAssets](const FString& Name, FString& Error)
 	{
-		if (!Collections.Create(LibraryId, Name, Error))
+		if (!Collections.Create(LibraryId, Name, InitialAssets, Error))
 		{
 			return false;
 		}
-		const FString Trimmed = Name.TrimStartAndEnd();
-		if (!InitialAssets.IsEmpty())
+		if (Library && Library->Id == LibraryId)
 		{
-			Collections.AddAssets(LibraryId, Trimmed, InitialAssets);
+			ActiveCollectionName = Name.TrimStartAndEnd();
+			FilterQuery.CatalogPath.Reset();
 		}
-		Collections.Save();
-		ActiveCollectionName = Trimmed;
-		FilterQuery.CatalogPath.Reset();
 		BuildCollectionTree();
 		Refresh();
 		return true;
@@ -588,9 +585,8 @@ void SREAssetBrowser::RenameCollection(const TSharedPtr<FRECollection>& Collecti
 		{
 			return false;
 		}
-		Collections.Save();
 		const FString Trimmed = Name.TrimStartAndEnd();
-		if (ActiveCollectionName == OldName)
+		if (Library && Library->Id == LibraryId && ActiveCollectionName == OldName)
 		{
 			ActiveCollectionName = Trimmed;
 		}
@@ -615,8 +611,10 @@ void SREAssetBrowser::DeleteCollection(const TSharedPtr<FRECollection>& Collecti
 	}
 	const FString Name = Collection->Name;
 	const FString LibraryId = Collection->LibraryId;
-	Collections.Remove(LibraryId, Name);
-	Collections.Save();
+	if (!Collections.Remove(LibraryId, Name, Status))
+	{
+		return;
+	}
 	if (Library && Library->Id == LibraryId && ActiveCollectionName == Name)
 	{
 		ActiveCollectionName.Reset();

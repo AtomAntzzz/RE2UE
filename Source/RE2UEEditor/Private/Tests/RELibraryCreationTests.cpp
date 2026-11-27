@@ -123,6 +123,8 @@ bool FRELibraryCreationThumbnailTest::RunTest(const FString&)
 	const FString Member = Preview.Library.ThumbnailMember(*Preview.Library.Entries[0]);
 	const FString ThumbnailFile = Root / FPaths::GetCleanFilename(Member);
 	TestTrue(TEXT("Save thumbnail"), FFileHelper::SaveArrayToFile(Encoded, *ThumbnailFile));
+	TestTrue(TEXT("Preview sees thumbnail added after initial scan"), RE2UE::PreviewLibraryCreation(Request, Preview, Error));
+	TestEqual(TEXT("Language variants count their shared thumbnail once"), Preview.ThumbnailCount, 1);
 	const FString Package = Root / TEXT("thumbnail.reassetlib");
 	if (!TestTrue(TEXT("Package thumbnail"), RE2UE::CreateLibraryPackage(Request, Preview, Package, Error)))
 	{
@@ -141,6 +143,7 @@ bool FRELibraryCreationThumbnailTest::RunTest(const FString&)
 	TestTrue(TEXT("Catalog remains loadable after thumbnail failure"), WithoutThumbnail.Load(InvalidPackage, Request.Game, Error));
 	Request.ThumbnailDirectory = Root / TEXT("missing-optional-thumbnails");
 	TestTrue(TEXT("Missing optional thumbnail folder does not prevent preview"), RE2UE::PreviewLibraryCreation(Request, Preview, Error));
+	TestEqual(TEXT("Missing thumbnail folder has zero matches"), Preview.ThumbnailCount, 0);
 	TestTrue(TEXT("Missing optional thumbnail folder does not prevent creation"), RE2UE::CreateLibraryPackage(Request, Preview, Root / TEXT("without-thumbnails.reassetlib"), Error));
 	TArray<FString> Pending;
 	IFileManager::Get().FindFiles(Pending, *(Root / TEXT("*.pending")), true, false);

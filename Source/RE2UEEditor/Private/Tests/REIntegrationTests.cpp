@@ -1,6 +1,7 @@
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
 #include "HAL/PlatformMisc.h"
+#include "HAL/PlatformFileManager.h"
 #include "Internationalization/Culture.h"
 #include "Integration/REContentBrowserDrop.h"
 #include "Import/RETextureDecoder.h"
@@ -51,6 +52,7 @@ bool FREBC7Test::RunTest(const FString&)
 #include "UI/SREAssetBrowser.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/Paths.h"
+#include "Misc/ScopeExit.h"
 #include "Input/Events.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREBrowserInteractionTest, "RE2UE.Native.BrowserNavigationAndZoom", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
@@ -202,6 +204,43 @@ bool FREBrowserChromeLayoutTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRECollectionPersistenceTest, "RE2UE.UI.CollectionPersistence", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRECollectionPersistenceTest::RunTest(const FString&)
+{
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests") / FGuid::NewGuid().ToString();
+	const FString Path = Root / TEXT("Collections.json");
+	ON_SCOPE_EXIT { FPlatformFileManager::Get().GetPlatformFile().SetReadOnly(*Path, false); IFileManager::Get().DeleteDirectory(*Root, false, true); };
+	FRECollectionStore Store;
+	FString Error;
+	TestTrue(TEXT("Missing file is an empty collection store"), Store.Load(Path).IsEmpty());
+	if (!TestTrue(TEXT("Create collection and initial membership"), Store.Create(TEXT("Game"), TEXT("First"), {TEXT("asset")}, Error))) return false;
+	TestTrue(TEXT("Rename and save"), Store.Rename(TEXT("Game"), TEXT("First"), TEXT("Second"), Error));
+	TestTrue(TEXT("Add and save membership"), Store.SetMembership(TEXT("Game"), TEXT("Second"), {TEXT("more")}, true, Error));
+	TestTrue(TEXT("Remove and save membership"), Store.SetMembership(TEXT("Game"), TEXT("Second"), {TEXT("asset")}, false, Error));
+	TestTrue(TEXT("Reload saved edits"), Store.Load(Path).IsEmpty());
+	const auto Collection = Store.Find(TEXT("Game"), TEXT("Second"));
+	if (!TestTrue(TEXT("Saved collection exists"), Collection.IsValid())) return false;
+	TestTrue(TEXT("Only requested key remains"), Collection->AssetKeys.Num() == 1 && Collection->AssetKeys.Contains(TEXT("more")));
+	if (!TestTrue(TEXT("Make destination read-only"), FPlatformFileManager::Get().GetPlatformFile().SetReadOnly(*Path, true))) return false;
+	TestFalse(TEXT("Failed replacement is reported"), Store.Remove(TEXT("Game"), TEXT("Second"), Error));
+	TestFalse(TEXT("Write failure has a reason"), Error.IsEmpty());
+	TestTrue(TEXT("Failed replacement preserved in-memory state"), Store.Find(TEXT("Game"), TEXT("Second")).IsValid());
+	TestTrue(TEXT("Failed replacement preserved disk state"), Store.Load(Path).IsEmpty() && Store.Find(TEXT("Game"), TEXT("Second")).IsValid());
+	FPlatformFileManager::Get().GetPlatformFile().SetReadOnly(*Path, false);
+	TestTrue(TEXT("Remove and save collection"), Store.Remove(TEXT("Game"), TEXT("Second"), Error));
+	TestTrue(TEXT("Removed collection stays absent"), Store.Load(Path).IsEmpty() && Store.GetForLibrary(TEXT("Game")).IsEmpty());
+	for (const FString Original : {FString(TEXT("[")), FString(TEXT(R"([{"Name":"First","LibraryId":"Game"},{"Name":"Bad","LibraryId":"Game","Assets":[42]}])"))})
+	{
+		if (!TestTrue(TEXT("Write damaged collection file"), FFileHelper::SaveStringToFile(Original, *Path))) return false;
+		TestFalse(TEXT("Loading damaged collections gives a reason"), Store.Load(Path).IsEmpty());
+		TestFalse(TEXT("Damaged collections cannot be overwritten"), Store.Create(TEXT("Game"), TEXT("New"), {}, Error));
+		FString After;
+		TestTrue(TEXT("Original damaged file preserved"), FFileHelper::LoadFileToString(After, *Path) && After == Original);
+		TestTrue(TEXT("Partial entries are not published"), Store.GetForLibrary(TEXT("Game")).IsEmpty());
+	}
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREBrowserSourcesTest, "RE2UE.UI.BrowserSources", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREBrowserSourcesTest::RunTest(const FString&)
 {
@@ -296,7 +335,10 @@ bool FREBrowserSourcesTest::RunTest(const FString&)
 	DragDivider(0, 40.f);
 	DragDivider(1, -40.f);
 	FString CollectionError;
-	TestTrue(TEXT("Create in-memory collection"), Browser->Collections.Create(Browser->Library->Id, TEXT("Test"), CollectionError));
+	const FString Fixture = FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests") / FGuid::NewGuid().ToString();
+	ON_SCOPE_EXIT { IFileManager::Get().DeleteDirectory(*Fixture, false, true); };
+	Browser->Collections.Load(Fixture / TEXT("Collections.json"));
+	TestTrue(TEXT("Create fixture collection"), Browser->Collections.Create(Browser->Library->Id, TEXT("Test"), {}, CollectionError));
 	Browser->BuildCollectionTree();
 	DragDivider(1, -40.f);
 	for (int32 Mask = 0; Mask < 8; ++Mask)
