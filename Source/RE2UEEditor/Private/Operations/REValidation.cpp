@@ -614,6 +614,26 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		TexEntry.Type = TEXT("tex");
 		TexEntry.Platform = Platform;
 		TexEntry.Language = Language;
+		if (Library.Game == TEXT("DMC5") && Logical.EndsWith(TEXT(".rtex")))
+		{
+			TexEntry.Type = TEXT("rtex");
+			FString Target;
+			if (!Library.SourcePath(TexEntry, Binding.Root, Binding.Platform, Target, Error))
+			{
+				Block(TEXT("SourcePath"), Logical, Error);
+				return false;
+			}
+			if (!Read(Target, Bytes)) return false;
+			// All 103 RTEX.4 files in build 24901913 are 64-byte render-target descriptors.
+			static constexpr uint8 TargetHeader[] = {'R', 'T', 'E', 'X', 4, 0, 0, 0};
+			if (Bytes.Num() != 64 || FMemory::Memcmp(Bytes.GetData(), TargetHeader, sizeof(TargetHeader)) != 0)
+			{
+				Block(TEXT("InvalidRenderTarget"), Target, NSLOCTEXT("RE2UE", "InvalidDmc5RenderTarget", "Expected a 64-byte RTEX version 4 render-target descriptor.").ToString());
+				return false;
+			}
+			Warn(TEXT("RuntimeRenderTarget"), Target, NSLOCTEXT("RE2UE", "Dmc5RuntimeRenderTarget", "The game renders this material input at runtime. The descriptor contains no image pixels."));
+			return false;
+		}
 		if (Entry.Type == TEXT("tex") && Logical == Entry.Path) TexEntry.Version = Entry.Version;
 		FREPreparedTexture Prepared;
 		Prepared.LogicalPath = Logical.ToLower();
@@ -759,7 +779,9 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				}
 			}
 		}
-		if (Read(MdfSource, Bytes))
+		const bool bUnassignedDmc5Mesh = Library.Game == TEXT("DMC5") && Entry.Type == TEXT("mesh") && ExplicitMdf.IsEmpty();
+		const FString MissingCandidate = bUnassignedDmc5Mesh && !IFileManager::Get().FileExists(*MdfSource) ? MdfSource : FString();
+		if (MissingCandidate.IsEmpty() && Read(MdfSource, Bytes))
 		{
 			if (!ReadMdf(Bytes, MdfSource, Materials, Error))
 			{
@@ -893,6 +915,20 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				for (int32 I = BeforeDiagnostics; I < Resolver.GetDiagnostics().Num(); ++I)
 				{
 					Warn(TEXT("MaterialAssociationRead"), Out.Source, FText::FromString(Resolver.GetDiagnostics()[I]));
+				}
+			}
+			if (!MissingCandidate.IsEmpty())
+			{
+				if (Matches(Materials) < Out.Mesh.Materials.Num())
+				{
+					Read(MissingCandidate, Bytes);
+				}
+				else
+				{
+					// A future same-name MDF should invalidate this result, even when the recovered slots are complete.
+					FREFileStamp Absent;
+					Absent.Path = MissingCandidate;
+					Out.Files.Add(MoveTemp(Absent));
 				}
 			}
 		}

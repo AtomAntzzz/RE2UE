@@ -1,0 +1,6680 @@
+{
+ "build": 24901913,
+ "platform": "x64",
+ "outcomes": {
+  "<REItemOutcome.VALIDATED: 1>": 5064,
+  "<REItemOutcome.FAILED: 4>": 1
+ },
+ "issuesByModel": {
+  "AmbiguousMaterial": 66,
+  "ApproximateMaterial": 5064,
+  "DefaultMaterialSlot": 167,
+  "DefaultOpacity": 207,
+  "ImplicitRootSkinning": 86,
+  "IncompatibleTextureShape": 2,
+  "InvalidMesh": 1,
+  "MissingMaterial": 513,
+  "MissingSecondaryUV": 1,
+  "MissingSource": 511,
+  "RelatedMaterialFile": 104,
+  "RuntimeRenderTarget": 14,
+  "SharedMaterialFile": 3855,
+  "SurfaceApproximation": 164
+ },
+ "historical": {
+  "owner-variants": 33,
+  "resolved": 32,
+  "no-component": 20
+ },
+ "newAmbiguity": [
+  {
+   "mesh": "character/player/pl0200_v/pl0200_vfxmesh/pl0200_emitter.mesh",
+   "slots": [
+    "m_coat",
+    "m_glove",
+    "m_handL",
+    "m_handR",
+    "m_leg"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "vfx/mesh/mesh_character/pl0200/mesh_03_pl0200_warp_000_00_00.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "prefab/character/player/shell/shl0200_afterimage.pfb.16",
+     "object": 0,
+     "instance": 10
+    },
+    {
+     "material": "vfx/mesh/mesh_character/pl0200/mesh_03_pl0200_warp_000_00_03.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "prefab/character/player/shell/shl0200_afterimage_ex.pfb.16",
+     "object": 0,
+     "instance": 10
+    }
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0079_cara_largedamage/sm0079_cara_largedamage.mesh",
+   "slots": [
+    "sm0079_carA_largedamage_B_Mat"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0079_cara_largedamage/sm0079_cara_largedamage_01/sm0079_cara_largedamage_01_mat.mdf2",
+     "objects": 4,
+     "owners": 2,
+     "example": "scene/location/location02/environments/props/l02_17_bossarea_propslarge.scn.19",
+     "object": 263,
+     "instance": 1479
+    },
+    {
+     "material": "props/mesh/sm0079_cara_largedamage/sm0079_cara_largedamage_02/sm0079_cara_largedamage_02_mat.mdf2",
+     "objects": 5,
+     "owners": 3,
+     "example": "scene/location/location02/environments/props/l02_17_bossarea_propslarge.scn.19",
+     "object": 69,
+     "instance": 331
+    },
+    {
+     "material": "props/mesh/sm0079_cara_largedamage/sm0079_cara_largedamage_03/sm0079_cara_largedamage_03_mat.mdf2",
+     "objects": 8,
+     "owners": 6,
+     "example": "scene/location/location02/environments/props/l02_03_street02_propslarge.scn.19",
+     "object": 285,
+     "instance": 2139
+    }
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0079_cara_prologue/sm0079_cara_prologue.mesh",
+   "slots": [
+    "sm0079_carA_Cbody_Mat"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0079_cara/sm0079_cara_01/sm0079_cara_01_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/event/mission01/m01_010.scn.19",
+     "object": 60,
+     "instance": 811
+    },
+    {
+     "material": "props/mesh/sm0079_cara/sm0079_cara_02/sm0079_cara_02_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/event/mission01/m01_010.scn.19",
+     "object": 47,
+     "instance": 647
+    },
+    {
+     "material": "props/mesh/sm0079_cara/sm0079_cara_03/sm0079_cara_03_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/event/mission01/m01_010.scn.19",
+     "object": 48,
+     "instance": 667
+    }
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0131_illumination/sm0131_illumination.mesh",
+   "slots": [
+    "illumination1"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0131_illumination_01/sm0131_illumination_01_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location02/environments/props/l02_01_arcade_propslarge.scn.19",
+     "object": 351,
+     "instance": 3824
+    },
+    {
+     "material": "props/mesh/sm0131_illumination_02/sm0131_illumination_02_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location02/environments/props/l02_01_arcade_propslarge.scn.19",
+     "object": 352,
+     "instance": 3831
+    }
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0154_carc/sm0154_carc.mesh",
+   "slots": [
+    "sm0154_carC_A_body_Mat",
+    "sm0154_carC_B_Body_Mat",
+    "sm0154_carC_E_Mat"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0154_carc/sm0154_carc_01/sm0154_carc_01_mat.mdf2",
+     "objects": 9,
+     "owners": 6,
+     "example": "scene/event/mission01/m01_100.scn.19",
+     "object": 125,
+     "instance": 1167
+    },
+    {
+     "material": "props/mesh/sm0154_carc/sm0154_carc_02/sm0154_carc_02_mat.mdf2",
+     "objects": 7,
+     "owners": 4,
+     "example": "scene/event/mission01/m01_010.scn.19",
+     "object": 53,
+     "instance": 727
+    },
+    {
+     "material": "props/mesh/sm0154_carc/sm0154_carc_03/sm0154_carc_03_mat.mdf2",
+     "objects": 7,
+     "owners": 3,
+     "example": "scene/event/mission01/m01_010.scn.19",
+     "object": 54,
+     "instance": 743
+    }
+   ]
+  },
+  {
+   "mesh": "systems/develop/shadereditor/plane.mesh",
+   "slots": [
+    "lambert1"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "ui/mesh/ui3603/verse_bg.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "ui/scene/m00_100_verseui.scn.19",
+     "object": 5,
+     "instance": 43
+    },
+    {
+     "material": "ui/mesh/ui3603/verseplane_first.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "ui/scene/m00_100_verseui.scn.19",
+     "object": 1,
+     "instance": 30
+    },
+    {
+     "material": "ui/mesh/ui3603/verseplane_second.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "ui/scene/m00_100_verseui.scn.19",
+     "object": 2,
+     "instance": 34
+    },
+    {
+     "material": "ui/mesh/ui8005/bpclear_bg.mdf2",
+     "objects": 4,
+     "owners": 4,
+     "example": "scene/event/mission23/m23_100c.scn.19",
+     "object": 21,
+     "instance": 323
+    },
+    {
+     "material": "ui/mesh/ui8030/bpfailed_bg.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "ui/scene/result_bpfailed.scn.19",
+     "object": 24,
+     "instance": 135
+    },
+    {
+     "material": "ui/mesh/ui8030/bpfailed_bg2.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "ui/scene/result_bpfailed.scn.19",
+     "object": 25,
+     "instance": 138
+    }
+   ]
+  },
+  {
+   "mesh": "ui/mesh/ui0003/plane.mesh",
+   "slots": [
+    "lambert1"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "ui/gui/ui3100/tex/ui3101_smoke.mdf2",
+     "objects": 21,
+     "owners": 21,
+     "example": "prefab/ui/item/item0000.pfb.16",
+     "object": 5,
+     "instance": 21
+    },
+    {
+     "material": "ui/mesh/other/secretvision.mdf2",
+     "objects": 12,
+     "owners": 1,
+     "example": "scene/menu/menuenvironment/secretmissionmenu/secretmissionmenu_env.scn.19",
+     "object": 0,
+     "instance": 7
+    }
+   ]
+  },
+  {
+   "mesh": "ui/mesh/ui1014/spectrumbloomplane.mesh",
+   "slots": [
+    "lambert3"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "prefab/ui/staffroll/mesh/analyzer_abcd_all.mdf2",
+     "objects": 4,
+     "owners": 1,
+     "example": "ui/scene/credit_staffname.scn.19",
+     "object": 18,
+     "instance": 94
+    },
+    {
+     "material": "prefab/ui/staffroll/mesh/analyzer_s_all.mdf2",
+     "objects": 4,
+     "owners": 1,
+     "example": "ui/scene/credit_staffname.scn.19",
+     "object": 17,
+     "instance": 89
+    }
+   ]
+  },
+  {
+   "mesh": "vfx/mesh/cha_cloth/drop00_02/chain_capcom_liquid_drop00_02.mesh",
+   "slots": [
+    "lambert1"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "vfx/mesh/mesh_liquid/splash00/mesh_03_liquid_splash00_00_02.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "vfx/effectediter/efd_enemy/efd_em5700/chain_test.pfb.16",
+     "object": 0,
+     "instance": 3
+    },
+    {
+     "material": "vfx/mesh/mesh_liquid/splash00/mesh_03_liquid_splash00_00_03.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "vfx/effectprovider/epv_enemy/epv_em5802/chain_em5802.pfb.16",
+     "object": 0,
+     "instance": 3
+    }
+   ]
+  },
+  {
+   "mesh": "vfx/mesh/mesh_cutscene/mesh_cs_m07_100/m07_100_window_front_01_00.mesh",
+   "slots": [
+    "02 - Default"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "event/mission07/m07_100/shader/material/shader_03_cs_wetwindow_front_01_000.mdf2",
+     "objects": 8,
+     "owners": 8,
+     "example": "scene/event/mission02/m02_100.scn.19",
+     "object": 64,
+     "instance": 478
+    },
+    {
+     "material": "vfx/mesh/mesh_ui/window/mesh_03_ui_window00_00.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/menu/menuenvironment/missionmenu/mission07/mission07_missionmenu_vfx.scn.19",
+     "object": 0,
+     "instance": 10
+    }
+   ]
+  },
+  {
+   "mesh": "vfx/mesh/mesh_cutscene/mesh_cs_m07_100/m07_100_window_side_01_00.mesh",
+   "slots": [
+    "07 - Default"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "event/mission07/m07_100/shader/material/shader_03_cs_wetwindow_side_01_000.mdf2",
+     "objects": 8,
+     "owners": 8,
+     "example": "scene/event/mission02/m02_100.scn.19",
+     "object": 65,
+     "instance": 492
+    },
+    {
+     "material": "vfx/mesh/mesh_ui/window/mesh_03_ui_window00_01.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/menu/menuenvironment/missionmenu/mission07/mission07_missionmenu_vfx.scn.19",
+     "object": 1,
+     "instance": 23
+    }
+   ]
+  },
+  {
+   "mesh": "vfx/mesh/mesh_primitive/mesh_03_primitive_plane00_00.mesh",
+   "slots": [
+    "lambert1"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "vfx/mesh/mesh_environment/location01/l01_001_00/mesh_03_environment_l01_00.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "vfx/scene/location01/l01_08_makaiju.scn.19",
+     "object": 1,
+     "instance": 10
+    },
+    {
+     "material": "vfx/mesh/mesh_environment/location03/l03_000_00/mesh_03_environment_l03_00.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "vfx/scene/location03/l03_21_distant01.scn.19",
+     "object": 0,
+     "instance": 3
+    },
+    {
+     "material": "vfx/mesh/mesh_environment/location07/l07_000_00/mesh_03_environment_l07_00.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "vfx/scene/location07/l07_23_eventbossarea.scn.19",
+     "object": 2,
+     "instance": 16
+    },
+    {
+     "material": "vfx/mesh/mesh_environment/location07/l07_000_00/mesh_03_environment_l07_01.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "scene/event/mission07/m07_100.scn.19",
+     "object": 73,
+     "instance": 605
+    },
+    {
+     "material": "vfx/mesh/mesh_environment/location09/l09_000_00/mesh_03_environment_l09_00.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "vfx/scene/location09/l09_27_distantview01.scn.19",
+     "object": 2,
+     "instance": 13
+    },
+    {
+     "material": "vfx/mesh/mesh_environment/location09/l09_000_00/mesh_03_environment_l09_01.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "vfx/scene/location09/l09_27_distantview01.scn.19",
+     "object": 0,
+     "instance": 3
+    },
+    {
+     "material": "vfx/mesh/mesh_environment/location22/l22_000_00/mesh_03_environment_l22_01.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "vfx/scene/location22/l22_01_doujyo.scn.19",
+     "object": 4,
+     "instance": 31
+    }
+   ]
+  },
+  {
+   "mesh": "vfx/mesh/mesh_weapon/wp00_011_0000/mesh_03_wp00_011_0000_00_00.mesh",
+   "slots": [
+    "lambert1"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "vfx/mesh/mesh_character/em5500/mesh_03_em5500_000_00.mdf2",
+     "objects": 6,
+     "owners": 5,
+     "example": "prefab/character/enemy/shell/shl5500_001_quicksilver_shoot.pfb.16",
+     "object": 1,
+     "instance": 22
+    },
+    {
+     "material": "vfx/mesh/mesh_character/em5500/mesh_03_em5500_000_01.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "prefab/character/enemy/shell/shl5500_001_quicksilver_doom.pfb.16",
+     "object": 1,
+     "instance": 24
+    },
+    {
+     "material": "vfx/mesh/mesh_weapon/wp00_011_0000/mesh_03_wp00_011_0000_00.mdf2",
+     "objects": 8,
+     "owners": 8,
+     "example": "prefab/character/player/shell/shl00_011_qs_bullet.pfb.16",
+     "object": 1,
+     "instance": 21
+    }
+   ]
+  }
+ ],
+ "packageAudit": {
+  "archives": 22,
+  "physicalIds": 74851,
+  "catalogModels": 5065,
+  "catalogMdf": 6031,
+  "metadataModels": 4807,
+  "metadataMdf": 5544,
+  "extra": {
+   "metadata": {
+    "tested": 10351,
+    "known": 10351,
+    "unknown": 0,
+    "pakHits": []
+   },
+   "tex": {
+    "tested": 8820,
+    "known": 8820,
+    "unknown": 0,
+    "pakHits": []
+   },
+   "streaming": {
+    "tested": 13885,
+    "known": 8392,
+    "unknown": 5493,
+    "pakHits": []
+   },
+   "sibling": {
+    "tested": 40481,
+    "known": 4484,
+    "unknown": 35997,
+    "pakHits": []
+   }
+  },
+  "masterTemplates": 793,
+  "rawContainerBytes": 189437568
+ },
+ "models": [
+  {
+   "mesh": "character/player/pl0000_nero/pl0000_11_head_event/pl0000_11_light.mesh",
+   "historicalSlots": [
+    "m_head"
+   ],
+   "siblingCandidates": [
+    "character/player/pl0000_nero/pl0000_11_head_event/pl0000_11_blood.mdf2",
+    "character/player/pl0000_nero/pl0000_11_head_event/pl0000_11_wet.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "character/player/pl0000_nero/pl0000_11_head_event/pl0000_11.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "prefab/event/player/pl0000_11_light_ev.pfb.16",
+     "object": 0,
+     "instance": 18
+    },
+    {
+     "material": "character/player/pl0031_nero_middirt/pl0031_11_head_event/pl0031_11.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "prefab/event/player/pl0031_11_light_ev.pfb.16",
+     "object": 0,
+     "instance": 18
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "m_head"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "character/player/pl0000_nero/pl0000_11_head_event/pl0000_11.mdf2"
+   ]
+  },
+  {
+   "mesh": "character/player/pl0100_dante/pl0100_11_head_event/pl0100_11_light.mesh",
+   "historicalSlots": [
+    "m_head",
+    "m_eyebrow",
+    "m_eyelash2",
+    "m_beard_short",
+    "m_eye",
+    "m_eyeshadow",
+    "m_eyewet",
+    "m_eyeduct",
+    "m_eyeouter",
+    "m_teeth"
+   ],
+   "siblingCandidates": [
+    "character/player/pl0100_dante/pl0100_11_head_event/pl0100_11_blood.mdf2",
+    "character/player/pl0100_dante/pl0100_11_head_event/pl0100_11_scar.mdf2",
+    "character/player/pl0100_dante/pl0100_11_head_event/pl0100_11_trans.mdf2",
+    "character/player/pl0100_dante/pl0100_11_head_event/pl0100_11_wet.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "character/player/pl0100_dante/pl0100_11_head_event/pl0100_11.mdf2",
+     "objects": 4,
+     "owners": 4,
+     "example": "prefab/event/player/pl0100_11_light_ev.pfb.16",
+     "object": 0,
+     "instance": 21
+    },
+    {
+     "material": "character/player/pl0160_dante_dirt_shorthair/pl0160_11_head_event/pl0160_11.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "prefab/event/player/pl0160_11_light_ev.pfb.16",
+     "object": 0,
+     "instance": 21
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "m_eyebrow",
+    "m_eyeouter",
+    "m_head"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "character/player/pl0100_dante/pl0100_11_head_event/pl0100_11.mdf2"
+   ]
+  },
+  {
+   "mesh": "character/player/pl0130_dante_dirt/pl0130_11_head_event/pl0130_11_light.mesh",
+   "historicalSlots": [
+    "m_head",
+    "m_eyebrow",
+    "m_eyeshadow",
+    "m_eyewet",
+    "m_eyeduct",
+    "m_eyelash2",
+    "m_beard_long",
+    "m_eye",
+    "m_eyeouter",
+    "m_teeth"
+   ],
+   "siblingCandidates": [
+    "character/player/pl0130_dante_dirt/pl0130_11_head_event/pl0130_11_beaten.mdf2",
+    "character/player/pl0130_dante_dirt/pl0130_11_head_event/pl0130_11_beaten_trans.mdf2",
+    "character/player/pl0130_dante_dirt/pl0130_11_head_event/pl0130_11_blood.mdf2",
+    "character/player/pl0130_dante_dirt/pl0130_11_head_event/pl0130_11_trans.mdf2",
+    "character/player/pl0130_dante_dirt/pl0130_11_head_event/pl0130_11_wet.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "character/player/pl0130_dante_dirt/pl0130_11_head_event/pl0130_11.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "prefab/event/player/pl0130_11_light_ev.pfb.16",
+     "object": 0,
+     "instance": 23
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "character/player/pl0130_dante_dirt/pl0130_11_head_event/pl0130_11.mdf2"
+   ]
+  },
+  {
+   "mesh": "character/player/pl0200_v/pl0200_11_head_event/pl0200_11_light.mesh",
+   "historicalSlots": [
+    "m_eyelash1",
+    "m_head",
+    "m_eyebrow",
+    "m_eyeshadow",
+    "m_eyewet",
+    "m_eyeduct",
+    "m_eye",
+    "m_eyeouter",
+    "m_teeth"
+   ],
+   "siblingCandidates": [
+    "character/player/pl0200_v/pl0200_11_head_event/pl0200_11_astral.mdf2",
+    "character/player/pl0200_v/pl0200_11_head_event/pl0200_11_blood.mdf2",
+    "character/player/pl0200_v/pl0200_11_head_event/pl0200_11_wet.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "character/player/pl0200_v/pl0200_11_head_event/pl0200_11.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "prefab/event/player/pl0200_11_light_ev.pfb.16",
+     "object": 0,
+     "instance": 17
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "character/player/pl0200_v/pl0200_11_head_event/pl0200_11.mdf2"
+   ]
+  },
+  {
+   "mesh": "environments/location/location03/l03_05_rooftop04/l03_05_rooftop04.mesh",
+   "historicalSlots": [
+    "l04_03_concrete00_Mat",
+    "l03_buildingBrick01_Mat"
+   ],
+   "siblingCandidates": [
+    "environments/location/location03/l03_05_rooftop04/l03_05_rooftop04_m04.mdf2",
+    "environments/location/location03/l03_05_rooftop04/l03_05_rooftop04_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "environments/location/location03/l03_05_rooftop04/l03_05_rooftop04_m04.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location04/environments/l04_09_distant01.scn.19",
+     "object": 4,
+     "instance": 50
+    },
+    {
+     "material": "environments/location/location03/l03_05_rooftop04/l03_05_rooftop04_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location03/environments/l03_05_rooftop04.scn.19",
+     "object": 0,
+     "instance": 3
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "l03_buildingBrick01_Mat",
+    "l04_03_concrete00_Mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "environments/location/location03/l03_05_rooftop04/l03_05_rooftop04_m04.mdf2"
+   ]
+  },
+  {
+   "mesh": "environments/location/location59/l59_03_demontree/l59_03_demontree.mesh",
+   "historicalSlots": [
+    "l08_02_MediumLayer_mesh_qliphoth_pattern_05"
+   ],
+   "siblingCandidates": [
+    "environments/location/location59/l59_03_demontree/l59_03_demontree_m13_100.mdf2",
+    "environments/location/location59/l59_03_demontree/l59_03_demontree_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "environments/location/location59/l59_03_demontree/l59_03_demontree_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location59/environments/l59_03_demontree.scn.19",
+     "object": 0,
+     "instance": 10
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "environments/location/location59/l59_03_demontree/l59_03_demontree_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0013_buildingbrick01/sm0013_buildingbrick01.mesh",
+   "historicalSlots": [
+    "buildingBrick01_B",
+    "buildingBrick01_A"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0013_buildingbrick01/sm0013_buildingbrick01_mat.mdf2",
+    "props/mesh/sm0013_buildingbrick01/sm0013_buildingbrick01_waterline.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0013_buildingbrick01/sm0013_buildingbrick01_mat.mdf2",
+     "objects": 197,
+     "owners": 24,
+     "example": "scene/menu/menuenvironment/missionmenu/mission03/mission03_missionmenu_env.scn.19",
+     "object": 10,
+     "instance": 78
+    },
+    {
+     "material": "props/mesh/sm0013_buildingbrick01/sm0013_buildingbrick01_waterline.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "scene/location/location03/environments/props/l03_03_rooftop02_propslarge.scn.19",
+     "object": 3,
+     "instance": 15
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "buildingBrick01_A",
+    "buildingBrick01_B"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm0013_buildingbrick01/sm0013_buildingbrick01_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0118_closetb/sm0118_closetb.mesh",
+   "historicalSlots": [
+    "sm0118_closetB_A_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0118_closetb/sm0118_closetb_hell_mat.mdf2",
+    "props/mesh/sm0118_closetb/sm0118_closetb_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0118_closetb/sm0118_closetb_h/sm0118_closetb_h_mat.mdf2",
+     "objects": 3,
+     "owners": 1,
+     "example": "scene/location/location02/environments/props/l02_12_hotelroom02_propslarge.scn.19",
+     "object": 49,
+     "instance": 446
+    },
+    {
+     "material": "props/mesh/sm0118_closetb/sm0118_closetb_hell_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location02/environments/props/l02_10_hotelroom01_propslarge.scn.19",
+     "object": 30,
+     "instance": 239
+    },
+    {
+     "material": "props/mesh/sm0118_closetb/sm0118_closetb_mat.mdf2",
+     "objects": 3,
+     "owners": 3,
+     "example": "scene/location/location02/environments/props/l02_13_hotelroom01_propslarge.scn.19",
+     "object": 12,
+     "instance": 99
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "sm0118_closetB_A_Mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm0118_closetb/sm0118_closetb_h/sm0118_closetb_h_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0176_cerberusfloor01_01/sm0176_cerberusfloor01_01.mesh",
+   "historicalSlots": [
+    "sm0176_cerberusfloor01_E_Mat",
+    "sm0176_cerberusfloor01_C_Mat",
+    "sm0176_cerberusfloor01_A_Mat",
+    "sm0176_cerberusfloor01_B_Mat",
+    "sm0176_cerberusfloor01_D_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0176_cerberusfloor01_01/sm0176_cerberusfloor01_01_mat.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_01/sm0176_cerberusfloor01_01_water_dry.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_01/sm0176_cerberusfloor01_01_water_drytoice.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_01/sm0176_cerberusfloor01_01_water_drytowet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_01/sm0176_cerberusfloor01_01_water_ice_ice.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_01/sm0176_cerberusfloor01_01_water_ice_thunder.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_01/sm0176_cerberusfloor01_01_water_icetodry.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_01/sm0176_cerberusfloor01_01_water_icetowet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_01/sm0176_cerberusfloor01_01_water_wet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_01/sm0176_cerberusfloor01_01_water_wettoice.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0176_cerberusfloor01_01/sm0176_cerberusfloor01_01_water_ice_ice.mdf2",
+     "objects": 2,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 209,
+     "instance": 634
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0176_cerberusfloor01_01/sm0176_cerberusfloor01_01_water_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0176_cerberusfloor01_02/sm0176_cerberusfloor01_02.mesh",
+   "historicalSlots": [
+    "sm0176_cerberusfloor01_E_Mat",
+    "sm0176_cerberusfloor01_C_Mat",
+    "sm0176_cerberusfloor01_A_Mat",
+    "sm0176_cerberusfloor01_B_Mat",
+    "sm0176_cerberusfloor01_D_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0176_cerberusfloor01_02/sm0176_cerberusfloor01_02_mat.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_02/sm0176_cerberusfloor01_02_water_dry.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_02/sm0176_cerberusfloor01_02_water_drytoice.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_02/sm0176_cerberusfloor01_02_water_drytowet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_02/sm0176_cerberusfloor01_02_water_ice_ice.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_02/sm0176_cerberusfloor01_02_water_ice_thunder.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_02/sm0176_cerberusfloor01_02_water_icetodry.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_02/sm0176_cerberusfloor01_02_water_icetowet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_02/sm0176_cerberusfloor01_02_water_wet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_02/sm0176_cerberusfloor01_02_water_wettoice.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0176_cerberusfloor01_02/sm0176_cerberusfloor01_02_water_ice_ice.mdf2",
+     "objects": 2,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 211,
+     "instance": 647
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0176_cerberusfloor01_02/sm0176_cerberusfloor01_02_water_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0176_cerberusfloor01_03/sm0176_cerberusfloor01_03.mesh",
+   "historicalSlots": [
+    "sm0176_cerberusfloor01_E_Mat",
+    "sm0176_cerberusfloor01_C_Mat",
+    "sm0176_cerberusfloor01_A_Mat",
+    "sm0176_cerberusfloor01_B_Mat",
+    "sm0176_cerberusfloor01_D_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0176_cerberusfloor01_03/sm0176_cerberusfloor01_03_mat.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_03/sm0176_cerberusfloor01_03_water_dry.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_03/sm0176_cerberusfloor01_03_water_drytoice.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_03/sm0176_cerberusfloor01_03_water_drytowet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_03/sm0176_cerberusfloor01_03_water_ice_ice.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_03/sm0176_cerberusfloor01_03_water_ice_thunder.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_03/sm0176_cerberusfloor01_03_water_icetodry.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_03/sm0176_cerberusfloor01_03_water_icetowet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_03/sm0176_cerberusfloor01_03_water_wet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_03/sm0176_cerberusfloor01_03_water_wettoice.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0176_cerberusfloor01_03/sm0176_cerberusfloor01_03_water_ice_ice.mdf2",
+     "objects": 2,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 213,
+     "instance": 655
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0176_cerberusfloor01_03/sm0176_cerberusfloor01_03_water_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0176_cerberusfloor01_04/sm0176_cerberusfloor01_04.mesh",
+   "historicalSlots": [
+    "sm0176_cerberusfloor01_E_Mat",
+    "sm0176_cerberusfloor01_C_Mat",
+    "sm0176_cerberusfloor01_A_Mat",
+    "sm0176_cerberusfloor01_B_Mat",
+    "sm0176_cerberusfloor01_D_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0176_cerberusfloor01_04/sm0176_cerberusfloor01_04_mat.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_04/sm0176_cerberusfloor01_04_water_dry.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_04/sm0176_cerberusfloor01_04_water_drytoice.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_04/sm0176_cerberusfloor01_04_water_drytowet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_04/sm0176_cerberusfloor01_04_water_ice_ice.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_04/sm0176_cerberusfloor01_04_water_ice_thunder.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_04/sm0176_cerberusfloor01_04_water_icetodry.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_04/sm0176_cerberusfloor01_04_water_icetowet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_04/sm0176_cerberusfloor01_04_water_wet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_04/sm0176_cerberusfloor01_04_water_wettoice.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0176_cerberusfloor01_04/sm0176_cerberusfloor01_04_water_ice_ice.mdf2",
+     "objects": 2,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 215,
+     "instance": 663
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0176_cerberusfloor01_04/sm0176_cerberusfloor01_04_water_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0176_cerberusfloor01_wet/sm0176_cerberusfloor01_wet.mesh",
+   "historicalSlots": [
+    "sm0176_cerberusfloor01_B_Mat",
+    "sm0176_cerberusfloor01_A_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0176_cerberusfloor01_wet/sm0176_cerberusfloor01_wet_dry.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_wet/sm0176_cerberusfloor01_wet_drytoice.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_wet/sm0176_cerberusfloor01_wet_drytowet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_wet/sm0176_cerberusfloor01_wet_ice_ice.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_wet/sm0176_cerberusfloor01_wet_ice_thunder.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_wet/sm0176_cerberusfloor01_wet_icetodry.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_wet/sm0176_cerberusfloor01_wet_icetowet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_wet/sm0176_cerberusfloor01_wet_mat.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_wet/sm0176_cerberusfloor01_wet_wet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_wet/sm0176_cerberusfloor01_wet_wettoice.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0176_cerberusfloor01_wet/sm0176_cerberusfloor01_wet_ice_ice.mdf2",
+     "objects": 4,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 587,
+     "instance": 4558
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0176_cerberusfloor01_wet/sm0176_cerberusfloor01_wet_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0176_cerberusfloor01_weta/sm0176_cerberusfloor01_weta.mesh",
+   "historicalSlots": [
+    "sm0176_cerberusfloor01_B_Mat",
+    "sm0176_cerberusfloor01_A_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0176_cerberusfloor01_weta/sm0176_cerberusfloor01_weta_dry.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_weta/sm0176_cerberusfloor01_weta_drytoice.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_weta/sm0176_cerberusfloor01_weta_drytowet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_weta/sm0176_cerberusfloor01_weta_ice_ice.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_weta/sm0176_cerberusfloor01_weta_ice_thunder.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_weta/sm0176_cerberusfloor01_weta_icetodry.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_weta/sm0176_cerberusfloor01_weta_icetowet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_weta/sm0176_cerberusfloor01_weta_mat.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_weta/sm0176_cerberusfloor01_weta_wet.mdf2",
+    "props/mesh/sm0176_cerberusfloor01_weta/sm0176_cerberusfloor01_weta_wettoice.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0176_cerberusfloor01_weta/sm0176_cerberusfloor01_weta_ice_ice.mdf2",
+     "objects": 3,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 583,
+     "instance": 4542
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0176_cerberusfloor01_weta/sm0176_cerberusfloor01_weta_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0179_cerberusceiling01/sm0179_cerberusceiling01.mesh",
+   "historicalSlots": [
+    "sm0179_cerberusceiling01_mat",
+    "sm0179_cerberusceiling01_04_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0179_cerberusceiling01/sm0179_cerberusceiling01_land_fire_fire.mdf2",
+    "props/mesh/sm0179_cerberusceiling01/sm0179_cerberusceiling01_land_fire_thunder.mdf2",
+    "props/mesh/sm0179_cerberusceiling01/sm0179_cerberusceiling01_land_firetoice.mdf2",
+    "props/mesh/sm0179_cerberusceiling01/sm0179_cerberusceiling01_land_ice_ice.mdf2",
+    "props/mesh/sm0179_cerberusceiling01/sm0179_cerberusceiling01_land_ice_thunder.mdf2",
+    "props/mesh/sm0179_cerberusceiling01/sm0179_cerberusceiling01_land_icetofire.mdf2",
+    "props/mesh/sm0179_cerberusceiling01/sm0179_cerberusceiling01_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0179_cerberusceiling01/sm0179_cerberusceiling01_land_ice_ice.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 1196,
+     "instance": 11465
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0179_cerberusceiling01/sm0179_cerberusceiling01_land_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0179_cerberusceiling01_01/sm0179_cerberusceiling01_01.mesh",
+   "historicalSlots": [
+    "sm0179_cerberusceiling01_03_mat",
+    "sm0179_cerberusceiling01_01_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0179_cerberusceiling01_01/sm0179_cerberusceiling01_01_land_fire_fire.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_01/sm0179_cerberusceiling01_01_land_fire_thunder.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_01/sm0179_cerberusceiling01_01_land_firetoice.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_01/sm0179_cerberusceiling01_01_land_ice_ice.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_01/sm0179_cerberusceiling01_01_land_ice_thunder.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_01/sm0179_cerberusceiling01_01_land_icetofire.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_01/sm0179_cerberusceiling01_01_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0179_cerberusceiling01_01/sm0179_cerberusceiling01_01_land_ice_ice.mdf2",
+     "objects": 4,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 1198,
+     "instance": 11475
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0179_cerberusceiling01_01/sm0179_cerberusceiling01_01_land_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0179_cerberusceiling01_02/sm0179_cerberusceiling01_02.mesh",
+   "historicalSlots": [
+    "sm0179_cerberusceiling01_03_mat",
+    "sm0179_cerberusceiling01_01_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0179_cerberusceiling01_02/sm0179_cerberusceiling01_02_land_fire_fire.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_02/sm0179_cerberusceiling01_02_land_fire_thunder.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_02/sm0179_cerberusceiling01_02_land_firetoice.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_02/sm0179_cerberusceiling01_02_land_ice_ice.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_02/sm0179_cerberusceiling01_02_land_ice_thunder.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_02/sm0179_cerberusceiling01_02_land_icetofire.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_02/sm0179_cerberusceiling01_02_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0179_cerberusceiling01_02/sm0179_cerberusceiling01_02_land_ice_ice.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 1203,
+     "instance": 11503
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0179_cerberusceiling01_02/sm0179_cerberusceiling01_02_land_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0179_cerberusceiling01_03/sm0179_cerberusceiling01_03.mesh",
+   "historicalSlots": [
+    "sm0179_cerberusceiling01_03_mat",
+    "sm0179_cerberusceiling01_02_mat",
+    "sm0179_cerberusceiling01_01_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0179_cerberusceiling01_03/sm0179_cerberusceiling01_03_land_fire_fire.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_03/sm0179_cerberusceiling01_03_land_fire_thunder.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_03/sm0179_cerberusceiling01_03_land_firetoice.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_03/sm0179_cerberusceiling01_03_land_ice_ice.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_03/sm0179_cerberusceiling01_03_land_ice_thunder.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_03/sm0179_cerberusceiling01_03_land_icetofire.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_03/sm0179_cerberusceiling01_03_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0179_cerberusceiling01_03/sm0179_cerberusceiling01_03_land_ice_ice.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 1205,
+     "instance": 11514
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0179_cerberusceiling01_03/sm0179_cerberusceiling01_03_land_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0179_cerberusceiling01_04/sm0179_cerberusceiling01_04.mesh",
+   "historicalSlots": [
+    "sm0179_cerberusceiling01_02_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0179_cerberusceiling01_04/sm0179_cerberusceiling01_04_land_fire_fire.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_04/sm0179_cerberusceiling01_04_land_fire_thunder.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_04/sm0179_cerberusceiling01_04_land_firetoice.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_04/sm0179_cerberusceiling01_04_land_ice_ice.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_04/sm0179_cerberusceiling01_04_land_ice_thunder.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_04/sm0179_cerberusceiling01_04_land_icetofire.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_04/sm0179_cerberusceiling01_04_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0179_cerberusceiling01_04/sm0179_cerberusceiling01_04_land_ice_ice.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 1207,
+     "instance": 11523
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0179_cerberusceiling01_04/sm0179_cerberusceiling01_04_land_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0179_cerberusceiling01_05/sm0179_cerberusceiling01_05.mesh",
+   "historicalSlots": [
+    "sm0179_cerberusceiling01_03_mat1",
+    "sm0179_cerberusceiling01_06_mat1",
+    "sm0179_cerberusceiling01_05_mat1"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0179_cerberusceiling01_05/sm0179_cerberusceiling01_05_land_fire_fire.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_05/sm0179_cerberusceiling01_05_land_fire_thunder.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_05/sm0179_cerberusceiling01_05_land_firetoice.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_05/sm0179_cerberusceiling01_05_land_ice_ice.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_05/sm0179_cerberusceiling01_05_land_ice_thunder.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_05/sm0179_cerberusceiling01_05_land_icetofire.mdf2",
+    "props/mesh/sm0179_cerberusceiling01_05/sm0179_cerberusceiling01_05_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0179_cerberusceiling01_05/sm0179_cerberusceiling01_05_land_ice_ice.mdf2",
+     "objects": 8,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 1209,
+     "instance": 11534
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0179_cerberusceiling01_05/sm0179_cerberusceiling01_05_land_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0196_cerberuswall02/sm0196_cerberuswall02.mesh",
+   "historicalSlots": [
+    "sm0196_cerberuswall02_C_Mat",
+    "sm0196_cerberuswall02_A_Mat",
+    "sm0196_cerberuswall02_B_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0196_cerberuswall02/sm0196_cerberuswall02_land_fire_fire.mdf2",
+    "props/mesh/sm0196_cerberuswall02/sm0196_cerberuswall02_land_fire_thunder.mdf2",
+    "props/mesh/sm0196_cerberuswall02/sm0196_cerberuswall02_land_firetoice.mdf2",
+    "props/mesh/sm0196_cerberuswall02/sm0196_cerberuswall02_land_ice_ice.mdf2",
+    "props/mesh/sm0196_cerberuswall02/sm0196_cerberuswall02_land_ice_thunder.mdf2",
+    "props/mesh/sm0196_cerberuswall02/sm0196_cerberuswall02_land_icetofire.mdf2",
+    "props/mesh/sm0196_cerberuswall02/sm0196_cerberuswall02_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0196_cerberuswall02/sm0196_cerberuswall02_land_ice_ice.mdf2",
+     "objects": 8,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 1178,
+     "instance": 11392
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0196_cerberuswall02/sm0196_cerberuswall02_land_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0196_cerberuswall02_a/sm0196_cerberuswall02_a.mesh",
+   "historicalSlots": [
+    "sm0196_cerberuswall02_C_Mat",
+    "sm0196_cerberuswall02_A_Mat",
+    "sm0196_cerberuswall02_B_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0196_cerberuswall02_a/sm0196_cerberuswall02_a_land_fire_fire.mdf2",
+    "props/mesh/sm0196_cerberuswall02_a/sm0196_cerberuswall02_a_land_fire_thunder.mdf2",
+    "props/mesh/sm0196_cerberuswall02_a/sm0196_cerberuswall02_a_land_firetoice.mdf2",
+    "props/mesh/sm0196_cerberuswall02_a/sm0196_cerberuswall02_a_land_ice_ice.mdf2",
+    "props/mesh/sm0196_cerberuswall02_a/sm0196_cerberuswall02_a_land_ice_thunder.mdf2",
+    "props/mesh/sm0196_cerberuswall02_a/sm0196_cerberuswall02_a_land_icetofire.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0196_cerberuswall02_a/sm0196_cerberuswall02_a_land_ice_ice.mdf2",
+     "objects": 8,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 1187,
+     "instance": 11428
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0196_cerberuswall02_a/sm0196_cerberuswall02_a_land_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0222_cerberusgate/sm0222_cerberusgate.mesh",
+   "historicalSlots": [
+    "sm0222_cerberusgate_D_Mat",
+    "sm0222_cerberusgate_B_Mat",
+    "sm0222_cerberusgate_A_Mat",
+    "sm0222_cerberusgate_C_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0222_cerberusgate/sm0222_cerberusgate_land_fire_fire.mdf2",
+    "props/mesh/sm0222_cerberusgate/sm0222_cerberusgate_land_fire_thunder.mdf2",
+    "props/mesh/sm0222_cerberusgate/sm0222_cerberusgate_land_firetoice.mdf2",
+    "props/mesh/sm0222_cerberusgate/sm0222_cerberusgate_land_ice_ice.mdf2",
+    "props/mesh/sm0222_cerberusgate/sm0222_cerberusgate_land_ice_thunder.mdf2",
+    "props/mesh/sm0222_cerberusgate/sm0222_cerberusgate_land_icetofire.mdf2",
+    "props/mesh/sm0222_cerberusgate/sm0222_cerberusgate_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0222_cerberusgate/sm0222_cerberusgate_land_ice_ice.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 573,
+     "instance": 4491
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0222_cerberusgate/sm0222_cerberusgate_land_ice_ice.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0222_cerberusgate_event/sm0222_cerberusgate_event.mesh",
+   "historicalSlots": [
+    "sm0222_cerberusgate_D_Mat",
+    "sm0222_cerberusgate_B_Mat",
+    "sm0222_cerberusgate_A_Mat",
+    "sm0222_cerberusgate_C_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0222_cerberusgate_event/sm0222_cerberusgate_event_m16_300.mdf2",
+    "props/mesh/sm0222_cerberusgate_event/sm0222_cerberusgate_event_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0222_cerberusgate_event/sm0222_cerberusgate_event_m16_300.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 1240,
+     "instance": 11794
+    },
+    {
+     "material": "props/mesh/sm0222_cerberusgate_event/sm0222_cerberusgate_event_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location16/environments/props/l16_01_start_propslarge.scn.19",
+     "object": 216,
+     "instance": 667
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "sm0222_cerberusgate_A_Mat",
+    "sm0222_cerberusgate_B_Mat",
+    "sm0222_cerberusgate_C_Mat",
+    "sm0222_cerberusgate_D_Mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm0222_cerberusgate_event/sm0222_cerberusgate_event_m16_300.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0613_buildg/sm0613_buildg.mesh",
+   "historicalSlots": [
+    "sm0613_buildG_C_Mat",
+    "sm0613_buildG_D_Mat",
+    "sm0613_buildG_E_Mat",
+    "sm0613_buildG_B_Mat",
+    "sm0613_buildG_A_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0613_buildg/sm0613_buildg_m04.mdf2",
+    "props/mesh/sm0613_buildg/sm0613_buildg_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0613_buildg/sm0613_buildg_m04.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location04/environments/props/l04_09_distant01_propslarge.scn.19",
+     "object": 88,
+     "instance": 344
+    },
+    {
+     "material": "props/mesh/sm0613_buildg/sm0613_buildg_mat.mdf2",
+     "objects": 4,
+     "owners": 3,
+     "example": "scene/location/location04/environments/props/l04_09_distant01_propslarge.scn.19",
+     "object": 45,
+     "instance": 176
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "sm0613_buildG_A_Mat",
+    "sm0613_buildG_B_Mat",
+    "sm0613_buildG_C_Mat",
+    "sm0613_buildG_D_Mat",
+    "sm0613_buildG_E_Mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm0613_buildg/sm0613_buildg_m04.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0613_buildg_00/sm0613_buildg_00.mesh",
+   "historicalSlots": [
+    "sm0613_buildG_C_Mat",
+    "sm0613_buildG_D_Mat",
+    "sm0613_buildG_E_Mat",
+    "sm0613_buildG_B_Mat",
+    "sm0613_buildG_A_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0613_buildg_00/sm0613_buildg_00_mat.mdf2",
+    "props/mesh/sm0613_buildg_00/sm0613_buildg_00_waterline.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0613_buildg_00/sm0613_buildg_00_mat.mdf2",
+     "objects": 3,
+     "owners": 3,
+     "example": "scene/location/location03/environments/props/l03_04_rooftop03_propslarge.scn.19",
+     "object": 1,
+     "instance": 7
+    },
+    {
+     "material": "props/mesh/sm0613_buildg_00/sm0613_buildg_00_waterline.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_05_rooftop04_propslarge.scn.19",
+     "object": 1,
+     "instance": 7
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "sm0613_buildG_A_Mat",
+    "sm0613_buildG_B_Mat",
+    "sm0613_buildG_C_Mat",
+    "sm0613_buildG_D_Mat",
+    "sm0613_buildG_E_Mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "props/mesh/sm0613_buildg_05/sm0613_buildg_05.mesh",
+   "historicalSlots": [
+    "sm0613_buildG_C_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0613_buildg_05/sm0613_buildg_05_m03_tunnel00.mdf2",
+    "props/mesh/sm0613_buildg_05/sm0613_buildg_05_m03_tunnel02.mdf2",
+    "props/mesh/sm0613_buildg_05/sm0613_buildg_05_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0613_buildg_05/sm0613_buildg_05_m03_tunnel00.mdf2",
+     "objects": 10,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_08_tunnel00_propssmall.scn.19",
+     "object": 94,
+     "instance": 619
+    },
+    {
+     "material": "props/mesh/sm0613_buildg_05/sm0613_buildg_05_m03_tunnel02.mdf2",
+     "objects": 35,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_10_tunnel02_propssmall.scn.19",
+     "object": 159,
+     "instance": 995
+    },
+    {
+     "material": "props/mesh/sm0613_buildg_05/sm0613_buildg_05_mat.mdf2",
+     "objects": 19,
+     "owners": 3,
+     "example": "scene/location/location03/environments/props/l03_08_tunnel00_propssmall.scn.19",
+     "object": 93,
+     "instance": 611
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "sm0613_buildG_C_Mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "props/mesh/sm0658_bloodwarp/sm0658_bloodwarp.mesh",
+   "historicalSlots": [
+    "sm0658_bloodwarp_Dtubu_Mat",
+    "sm0658_bloodwarp_Dikura_Mat",
+    "sm0658_bloodwarp_E_Mat",
+    "sm0658_bloodwarp_A_Mat",
+    "sm0658_bloodwarp_B_Mat",
+    "sm0658_bloodwarp_maku_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0658_bloodwarp/sm0658_bloodwarp_m18_mat.mdf2",
+    "props/mesh/sm0658_bloodwarp/sm0658_bloodwarp_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0658_bloodwarp/sm0658_bloodwarp_m18_mat.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "scene/location/location18/environments/props/l18_04_firstlayer_propslarge.scn.19",
+     "object": 108,
+     "instance": 938
+    },
+    {
+     "material": "props/mesh/sm0658_bloodwarp/sm0658_bloodwarp_mat.mdf2",
+     "objects": 4,
+     "owners": 4,
+     "example": "scene/location/location08/environments/props/l08_10_under_goal_propslarge.scn.19",
+     "object": 143,
+     "instance": 1024
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "sm0658_bloodwarp_A_Mat",
+    "sm0658_bloodwarp_B_Mat",
+    "sm0658_bloodwarp_Dikura_Mat",
+    "sm0658_bloodwarp_Dtubu_Mat",
+    "sm0658_bloodwarp_E_Mat",
+    "sm0658_bloodwarp_maku_Mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm0658_bloodwarp/sm0658_bloodwarp_m18_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0685_qliphothl15circle/sm0685_qliphothl15circle.mesh",
+   "historicalSlots": [
+    "sm0685_qliphothl15circle_A_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0685_qliphothl15circle/sm0685_qliphothl15circle_mat.mdf2",
+    "props/mesh/sm0685_qliphothl15circle/sm0685_qliphothl15circle_nodissolve.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0685_qliphothl15circle/sm0685_qliphothl15circle_mat.mdf2",
+     "objects": 9,
+     "owners": 7,
+     "example": "scene/location/location14/environments/props/l14_06_link_propslarge.scn.19",
+     "object": 352,
+     "instance": 2157
+    },
+    {
+     "material": "props/mesh/sm0685_qliphothl15circle/sm0685_qliphothl15circle_nodissolve.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location15/environments/props/l15_10_snakeswordbattle_propslarge.scn.19",
+     "object": 2,
+     "instance": 16
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "sm0685_qliphothl15circle_A_Mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "props/mesh/sm0688_bloodwarpexit/sm0688_bloodwarpexit.mesh",
+   "historicalSlots": [
+    "sm0658_bloodwarp_InnerBloodTile_Mat",
+    "sm0688_bloodwarpexit_A_Mat",
+    "sm0688_bloodwarpexit_E_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0688_bloodwarpexit/sm0688_bloodwarpexit_l18_mat.mdf2",
+    "props/mesh/sm0688_bloodwarpexit/sm0688_bloodwarpexit_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0688_bloodwarpexit/sm0688_bloodwarpexit_l18_mat.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "scene/location/location18/environments/props/l18_08_connect03_propssmall.scn.19",
+     "object": 3,
+     "instance": 11
+    },
+    {
+     "material": "props/mesh/sm0688_bloodwarpexit/sm0688_bloodwarpexit_mat.mdf2",
+     "objects": 4,
+     "owners": 4,
+     "example": "scene/location/location08/environments/props/l08_12_middle_start_propslarge.scn.19",
+     "object": 267,
+     "instance": 1937
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "sm0658_bloodwarp_InnerBloodTile_Mat",
+    "sm0688_bloodwarpexit_A_Mat",
+    "sm0688_bloodwarpexit_E_Mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm0688_bloodwarpexit/sm0688_bloodwarpexit_l18_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0933_heltreelbone/sm0933_heltreelbone.mesh",
+   "historicalSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat",
+    "m00_02_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0933_heltreelbone/sm0933_heltreelbone_death_mat.mdf2",
+    "props/mesh/sm0933_heltreelbone/sm0933_heltreelbone_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0933_heltreelbone/sm0933_heltreelbone_death_mat.mdf2",
+     "objects": 12,
+     "owners": 5,
+     "example": "scene/event/mission04/m04_430c.scn.19",
+     "object": 11,
+     "instance": 222
+    },
+    {
+     "material": "props/mesh/sm0933_heltreelbone/sm0933_heltreelbone_mat.mdf2",
+     "objects": 58,
+     "owners": 19,
+     "example": "scene/location/location03/environments/props/l03_02_rooftop01_propslarge.scn.19",
+     "object": 34,
+     "instance": 471
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat",
+    "m00_02_B_mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm0933_heltreelbone/sm0933_heltreelbone_death_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0933_heltreelbone_01/sm0933_heltreelbone_01.mesh",
+   "historicalSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat",
+    "m00_02_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0933_heltreelbone_01/sm0933_heltreelbone_01_death_mat.mdf2",
+    "props/mesh/sm0933_heltreelbone_01/sm0933_heltreelbone_01_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0933_heltreelbone_01/sm0933_heltreelbone_01_death_mat.mdf2",
+     "objects": 3,
+     "owners": 3,
+     "example": "scene/event/mission04/m04_430c.scn.19",
+     "object": 12,
+     "instance": 237
+    },
+    {
+     "material": "props/mesh/sm0933_heltreelbone_01/sm0933_heltreelbone_01_mat.mdf2",
+     "objects": 24,
+     "owners": 16,
+     "example": "scene/location/location01/environments/props/l01_01_start_propslarge.scn.19",
+     "object": 756,
+     "instance": 5262
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat",
+    "m00_02_B_mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm0933_heltreelbone_01/sm0933_heltreelbone_01_death_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0934_heltreembone/sm0934_heltreembone.mesh",
+   "historicalSlots": [
+    "m00_01_A_mat",
+    "m00_01_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0934_heltreembone/sm0934_heltreembone_death_mat.mdf2",
+    "props/mesh/sm0934_heltreembone/sm0934_heltreembone_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0934_heltreembone/sm0934_heltreembone_mat.mdf2",
+     "objects": 13,
+     "owners": 7,
+     "example": "scene/location/location05/environments/props/l05_01_startroad_propssmall.scn.19",
+     "object": 1,
+     "instance": 11
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0934_heltreembone/sm0934_heltreembone_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0934_heltreembone_01/sm0934_heltreembone_01.mesh",
+   "historicalSlots": [
+    "m00_01_A_mat",
+    "m00_01_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0934_heltreembone_01/sm0934_heltreembone_01_death_mat.mdf2",
+    "props/mesh/sm0934_heltreembone_01/sm0934_heltreembone_01_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0934_heltreembone_01/sm0934_heltreembone_01_death_mat.mdf2",
+     "objects": 11,
+     "owners": 5,
+     "example": "scene/event/mission04/m04_430c.scn.19",
+     "object": 13,
+     "instance": 250
+    },
+    {
+     "material": "props/mesh/sm0934_heltreembone_01/sm0934_heltreembone_01_mat.mdf2",
+     "objects": 35,
+     "owners": 13,
+     "example": "scene/location/location01/environments/props/l01_01_start_propslarge.scn.19",
+     "object": 752,
+     "instance": 5159
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "m00_01_A_mat",
+    "m00_01_B_mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm0934_heltreembone_01/sm0934_heltreembone_01_death_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0993_summonedtable/sm0993_summonedtable.mesh",
+   "historicalSlots": [
+    "Kaibashira",
+    "sm0993_summonedtable_sm0993_summonedtable_A_Mat",
+    "blinn6SG4",
+    "em1000_01_Mat1",
+    "SHMat_1"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0993_summonedtable/sm0993_summonedtable_appear.mdf2",
+    "props/mesh/sm0993_summonedtable/sm0993_summonedtable_death.mdf2",
+    "props/mesh/sm0993_summonedtable/sm0993_summonedtable_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0993_summonedtable/sm0993_summonedtable_mat.mdf2",
+     "objects": 8,
+     "owners": 6,
+     "example": "scene/leveldesign/mission/mission12/m12_enemy.scn.19",
+     "object": 45,
+     "instance": 161
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0993_summonedtable/sm0993_summonedtable_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm0993_summonedtable_03/sm0993_summonedtable_03.mesh",
+   "historicalSlots": [
+    "sm0993_summonedtable_sm0993_summonedtable_A_Mat1",
+    "sm0993_summonedtable_dodai_mat1",
+    "Kaibashira",
+    "em1000_01_Mat2"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm0993_summonedtable_03/sm0993_summonedtable_03_death.mdf2",
+    "props/mesh/sm0993_summonedtable_03/sm0993_summonedtable_03_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm0993_summonedtable_03/sm0993_summonedtable_03_mat.mdf2",
+     "objects": 7,
+     "owners": 1,
+     "example": "scene/leveldesign/mission/mission13/m13_enemy.scn.19",
+     "object": 25,
+     "instance": 95
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm0993_summonedtable_03/sm0993_summonedtable_03_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1033_m03booksshelfa_01/sm1033_m03booksshelfa_01.mesh",
+   "historicalSlots": [
+    "sm0603_librarybook_A_Mat3",
+    "sm0783_bookset01_01_A_Mat1",
+    "sm0604_librarybookshelf_A_Mat5",
+    "pdiCutMat1"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1033_m03booksshelfa_01/sm1033_m03booksshelfa_01_invisiblearea_mat.mdf2",
+    "props/mesh/sm1033_m03booksshelfa_01/sm1033_m03booksshelfa_01_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1033_m03booksshelfa_01/sm1033_m03booksshelfa_01_invisiblearea_mat.mdf2",
+     "objects": 2,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_26_storageroom_propssmall.scn.19",
+     "object": 22,
+     "instance": 266
+    },
+    {
+     "material": "props/mesh/sm1033_m03booksshelfa_01/sm1033_m03booksshelfa_01_mat.mdf2",
+     "objects": 18,
+     "owners": 3,
+     "example": "scene/location/location03/environments/props/l03_15_library_propssmall.scn.19",
+     "object": 324,
+     "instance": 3449
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "pdiCutMat1",
+    "sm0603_librarybook_A_Mat3",
+    "sm0604_librarybookshelf_A_Mat5",
+    "sm0783_bookset01_01_A_Mat1"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "props/mesh/sm1034_m03booksshelfb_01/sm1034_m03booksshelfb_01.mesh",
+   "historicalSlots": [
+    "sm0604_librarybookshelf_A_Mat5",
+    "pdiCutMat1",
+    "sm0783_bookset01_01_A_Mat7",
+    "sm0603_librarybook_A_Mat9"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1034_m03booksshelfb_01/sm1034_m03booksshelfb_01_invisiblearea_mat.mdf2",
+    "props/mesh/sm1034_m03booksshelfb_01/sm1034_m03booksshelfb_01_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1034_m03booksshelfb_01/sm1034_m03booksshelfb_01_invisiblearea_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_26_storageroom_propssmall.scn.19",
+     "object": 46,
+     "instance": 600
+    },
+    {
+     "material": "props/mesh/sm1034_m03booksshelfb_01/sm1034_m03booksshelfb_01_mat.mdf2",
+     "objects": 19,
+     "owners": 3,
+     "example": "scene/location/location03/environments/props/l03_15_library_propssmall.scn.19",
+     "object": 316,
+     "instance": 3343
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "pdiCutMat1",
+    "sm0603_librarybook_A_Mat9",
+    "sm0604_librarybookshelf_A_Mat5",
+    "sm0783_bookset01_01_A_Mat7"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "props/mesh/sm1035_m03booksshelfc_01/sm1035_m03booksshelfc_01.mesh",
+   "historicalSlots": [
+    "sm0604_librarybookshelf_A_Mat5",
+    "pdiCutMat1",
+    "sm0603_librarybook_A_Mat10",
+    "sm0783_bookset01_01_A_Mat8",
+    "sm0604_librarybookshelf_A_Mat4",
+    "lambert1"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1035_m03booksshelfc_01/sm1035_m03booksshelfc_01_ivisiblearea_mat.mdf2",
+    "props/mesh/sm1035_m03booksshelfc_01/sm1035_m03booksshelfc_01_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1035_m03booksshelfc_01/sm1035_m03booksshelfc_01_ivisiblearea_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_26_storageroom_propssmall.scn.19",
+     "object": 70,
+     "instance": 926
+    },
+    {
+     "material": "props/mesh/sm1035_m03booksshelfc_01/sm1035_m03booksshelfc_01_mat.mdf2",
+     "objects": 15,
+     "owners": 3,
+     "example": "scene/location/location03/environments/props/l03_15_library_propssmall.scn.19",
+     "object": 320,
+     "instance": 3396
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "lambert1",
+    "pdiCutMat1",
+    "sm0603_librarybook_A_Mat10",
+    "sm0604_librarybookshelf_A_Mat4",
+    "sm0604_librarybookshelf_A_Mat5",
+    "sm0783_bookset01_01_A_Mat8"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "props/mesh/sm1058_l03heltree19/sm1058_l03heltree19.mesh",
+   "historicalSlots": [
+    "sm0924_qliphoth_root_B_A_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1058_l03heltree19/sm1058_l03heltree19_death.mdf2",
+    "props/mesh/sm1058_l03heltree19/sm1058_l03heltree19_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1058_l03heltree19/sm1058_l03heltree19_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_18_bossarea_propslarge.scn.19",
+     "object": 276,
+     "instance": 2115
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm1058_l03heltree19/sm1058_l03heltree19_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1058_l03heltree20/sm1058_l03heltree20.mesh",
+   "historicalSlots": [
+    "sm0924_qliphoth_root_B_A_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1058_l03heltree20/sm1058_l03heltree20_death.mdf2",
+    "props/mesh/sm1058_l03heltree20/sm1058_l03heltree20_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1058_l03heltree20/sm1058_l03heltree20_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_18_bossarea_propslarge.scn.19",
+     "object": 277,
+     "instance": 2125
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm1058_l03heltree20/sm1058_l03heltree20_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1058_l03heltree21/sm1058_l03heltree21.mesh",
+   "historicalSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1058_l03heltree21/sm1058_l03heltree21_death.mdf2",
+    "props/mesh/sm1058_l03heltree21/sm1058_l03heltree21_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1058_l03heltree21/sm1058_l03heltree21_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_18_bossarea_propslarge.scn.19",
+     "object": 278,
+     "instance": 2137
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm1058_l03heltree21/sm1058_l03heltree21_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1058_l03heltree22/sm1058_l03heltree22.mesh",
+   "historicalSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1058_l03heltree22/sm1058_l03heltree22_death.mdf2",
+    "props/mesh/sm1058_l03heltree22/sm1058_l03heltree22_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1058_l03heltree22/sm1058_l03heltree22_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_18_bossarea_propslarge.scn.19",
+     "object": 279,
+     "instance": 2149
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm1058_l03heltree22/sm1058_l03heltree22_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1058_l03heltree23/sm1058_l03heltree23.mesh",
+   "historicalSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1058_l03heltree23/sm1058_l03heltree23_death.mdf2",
+    "props/mesh/sm1058_l03heltree23/sm1058_l03heltree23_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1058_l03heltree23/sm1058_l03heltree23_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_18_bossarea_propslarge.scn.19",
+     "object": 280,
+     "instance": 2161
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm1058_l03heltree23/sm1058_l03heltree23_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1058_l03heltree24/sm1058_l03heltree24.mesh",
+   "historicalSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1058_l03heltree24/sm1058_l03heltree24_death.mdf2",
+    "props/mesh/sm1058_l03heltree24/sm1058_l03heltree24_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1058_l03heltree24/sm1058_l03heltree24_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_18_bossarea_propslarge.scn.19",
+     "object": 281,
+     "instance": 2173
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm1058_l03heltree24/sm1058_l03heltree24_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1058_l03heltree25/sm1058_l03heltree25.mesh",
+   "historicalSlots": [
+    "m00_02_B_mat",
+    "m00_02_A_B_mat",
+    "m00_02_A_A_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1058_l03heltree25/sm1058_l03heltree25_death.mdf2",
+    "props/mesh/sm1058_l03heltree25/sm1058_l03heltree25_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1058_l03heltree25/sm1058_l03heltree25_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_18_bossarea_propslarge.scn.19",
+     "object": 282,
+     "instance": 2187
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm1058_l03heltree25/sm1058_l03heltree25_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1058_l03heltree26/sm1058_l03heltree26.mesh",
+   "historicalSlots": [
+    "m00_02_A_B_mat",
+    "m00_02_A_A_mat",
+    "m00_02_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1058_l03heltree26/sm1058_l03heltree26_death.mdf2",
+    "props/mesh/sm1058_l03heltree26/sm1058_l03heltree26_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1058_l03heltree26/sm1058_l03heltree26_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location03/environments/props/l03_18_bossarea_propslarge.scn.19",
+     "object": 283,
+     "instance": 2201
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm1058_l03heltree26/sm1058_l03heltree26_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1079_l03building05/sm1079_l03building05.mesh",
+   "historicalSlots": [
+    "l03_buildingBrick02_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1079_l03building05/sm1079_l03building05_m04.mdf2",
+    "props/mesh/sm1079_l03building05/sm1079_l03building05_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1079_l03building05/sm1079_l03building05_m04.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location04/environments/props/l04_09_distant01_propslarge.scn.19",
+     "object": 78,
+     "instance": 306
+    },
+    {
+     "material": "props/mesh/sm1079_l03building05/sm1079_l03building05_mat.mdf2",
+     "objects": 7,
+     "owners": 3,
+     "example": "scene/location/location03/environments/props/l03_03_rooftop02_propslarge.scn.19",
+     "object": 8,
+     "instance": 53
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "l03_buildingBrick02_Mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm1079_l03building05/sm1079_l03building05_m04.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1126_qliphothfruittree/sm1126_qliphothfruittree.mesh",
+   "historicalSlots": [
+    "sm1126_qliphothfruitTree_A_Mat1",
+    "Tree_sm0970_qliphothfruit_sm0970_qliphothfruit_A_Mat1",
+    "Tree_sm0970_qliphothfruit_sm0970_qliphothfruit_B_Mat",
+    "BranchMat_03",
+    "BranchMat_00",
+    "BranchMat_10",
+    "BranchMat_12",
+    "BranchMat_07",
+    "BranchMat_11",
+    "BranchMat_01",
+    "BranchMat_09",
+    "BranchMat_04",
+    "BranchMat_05",
+    "BranchMat_06",
+    "BranchMat_08"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1126_qliphothfruittree/sm1126_qliphothfruittree_death_m17_200.mdf2",
+    "props/mesh/sm1126_qliphothfruittree/sm1126_qliphothfruittree_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1126_qliphothfruittree/sm1126_qliphothfruittree_mat.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "scene/event/mission17/m17_200.scn.19",
+     "object": 58,
+     "instance": 714
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm1126_qliphothfruittree/sm1126_qliphothfruittree_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1156_cerberus_footingice_01/sm1156_cerberus_footingice_01.mesh",
+   "historicalSlots": [
+    "sm1156_cerberus_footingice_A_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1156_cerberus_footingice_01/sm1156_cerberus_footingice_01_01_mat.mdf2",
+    "props/mesh/sm1156_cerberus_footingice_01/sm1156_cerberus_footingice_01_02_mat.mdf2",
+    "props/mesh/sm1156_cerberus_footingice_01/sm1156_cerberus_footingice_01_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1156_cerberus_footingice_01/sm1156_cerberus_footingice_01_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "prefab/character/enemy/shell/shl5700_000_icewall.pfb.16",
+     "object": 1,
+     "instance": 21
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "props/mesh/sm1156_cerberus_footingice_01/sm1156_cerberus_footingice_01_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1236_l08heltree_c/sm1236_l08heltree_c.mesh",
+   "historicalSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1236_l08heltree_c/sm1236_l08heltree_c_mat.mdf2",
+    "props/mesh/sm1236_l08heltree_c/sm1236_l08heltree_c_mat_mini.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1236_l08heltree_c/sm1236_l08heltree_c_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location08/environments/props/l08_10_under_goal_propslarge.scn.19",
+     "object": 7,
+     "instance": 27
+    },
+    {
+     "material": "props/mesh/sm1236_l08heltree_c/sm1236_l08heltree_c_mat_mini.mdf2",
+     "objects": 4,
+     "owners": 1,
+     "example": "scene/location/location08/environments/props/l08_09_under_root_propslarge.scn.19",
+     "object": 25,
+     "instance": 147
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm1236_l08heltree_c/sm1236_l08heltree_c_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1236_l08heltree_d/sm1236_l08heltree_d.mesh",
+   "historicalSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1236_l08heltree_d/sm1236_l08heltree_d_mat.mdf2",
+    "props/mesh/sm1236_l08heltree_d/sm1236_l08heltree_d_mat_mini.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1236_l08heltree_d/sm1236_l08heltree_d_mat.mdf2",
+     "objects": 4,
+     "owners": 2,
+     "example": "scene/location/location08/environments/props/l08_10_under_goal_propslarge.scn.19",
+     "object": 8,
+     "instance": 31
+    },
+    {
+     "material": "props/mesh/sm1236_l08heltree_d/sm1236_l08heltree_d_mat_mini.mdf2",
+     "objects": 2,
+     "owners": 1,
+     "example": "scene/location/location08/environments/props/l08_09_under_root_propslarge.scn.19",
+     "object": 22,
+     "instance": 135
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm1236_l08heltree_d/sm1236_l08heltree_d_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1236_l08heltree_e/sm1236_l08heltree_e.mesh",
+   "historicalSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1236_l08heltree_e/sm1236_l08heltree_e_mat.mdf2",
+    "props/mesh/sm1236_l08heltree_e/sm1236_l08heltree_e_mat_mini.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1236_l08heltree_e/sm1236_l08heltree_e_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location08/environments/props/l08_10_under_goal_propslarge.scn.19",
+     "object": 9,
+     "instance": 35
+    },
+    {
+     "material": "props/mesh/sm1236_l08heltree_e/sm1236_l08heltree_e_mat_mini.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location08/environments/props/l08_09_under_root_propslarge.scn.19",
+     "object": 21,
+     "instance": 131
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm1236_l08heltree_e/sm1236_l08heltree_e_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1236_l08heltree_f/sm1236_l08heltree_f.mesh",
+   "historicalSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1236_l08heltree_f/sm1236_l08heltree_f_mat.mdf2",
+    "props/mesh/sm1236_l08heltree_f/sm1236_l08heltree_f_mat_mini.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1236_l08heltree_f/sm1236_l08heltree_f_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location08/environments/props/l08_10_under_goal_propslarge.scn.19",
+     "object": 10,
+     "instance": 39
+    },
+    {
+     "material": "props/mesh/sm1236_l08heltree_f/sm1236_l08heltree_f_mat_mini.mdf2",
+     "objects": 2,
+     "owners": 1,
+     "example": "scene/location/location08/environments/props/l08_09_under_root_propslarge.scn.19",
+     "object": 23,
+     "instance": 139
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm1236_l08heltree_f/sm1236_l08heltree_f_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1318_malphascliff/sm1318_malphascliff.mesh",
+   "historicalSlots": [
+    "sm0903_gate_B_Mat",
+    "sm0903_gate_A_Mat",
+    "sm0903_gate_C_Mat",
+    "sm0903_gate_D_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1318_malphascliff/sm1318_malphascliff_dissolvesphere_mat.mdf2",
+    "props/mesh/sm1318_malphascliff/sm1318_malphascliff_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1318_malphascliff/sm1318_malphascliff_dissolvesphere_mat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location14/environments/props/l14_02_center_propssmall.scn.19",
+     "object": 279,
+     "instance": 2124
+    },
+    {
+     "material": "props/mesh/sm1318_malphascliff/sm1318_malphascliff_mat.mdf2",
+     "objects": 44,
+     "owners": 1,
+     "example": "scene/location/location14/environments/props/l14_02_center_propssmall.scn.19",
+     "object": 261,
+     "instance": 2054
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "sm0903_gate_A_Mat",
+    "sm0903_gate_B_Mat",
+    "sm0903_gate_C_Mat",
+    "sm0903_gate_D_Mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm1318_malphascliff/sm1318_malphascliff_dissolvesphere_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1385_infiniteloopmakaijukon/sm1385_infiniteloopmakaijukon.mesh",
+   "historicalSlots": [
+    "m00_01_A_mat",
+    "m00_01_B_mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1385_infiniteloopmakaijukon/sm1385_infiniteloopmakaijukon_death.mdf2",
+    "props/mesh/sm1385_infiniteloopmakaijukon/sm1385_infiniteloopmakaijukon_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1385_infiniteloopmakaijukon/sm1385_infiniteloopmakaijukon_death.mdf2",
+     "objects": 11,
+     "owners": 1,
+     "example": "scene/event/mission01/m01_500.scn.19",
+     "object": 24,
+     "instance": 387
+    },
+    {
+     "material": "props/mesh/sm1385_infiniteloopmakaijukon/sm1385_infiniteloopmakaijukon_mat.mdf2",
+     "objects": 11,
+     "owners": 1,
+     "example": "scene/location/location01/environments/props/l01_01_start_propslarge.scn.19",
+     "object": 942,
+     "instance": 7981
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "m00_01_A_mat",
+    "m00_01_B_mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "props/mesh/sm1534_destructioncarb/sm1534_destructioncarb.mesh",
+   "historicalSlots": [
+    "sm0130_carB_A_Mat",
+    "sm0130_carB_C_Mat",
+    "sm0130_carB_B_Mat",
+    "sm0130_carB_D_Mat",
+    "sm0130_carB_smalldamage_A_Mat",
+    "sm0130_carB_smalldamage_C_Mat",
+    "sm0130_carB_smalldamage_B_Mat",
+    "sm0130_carB_largedamage_B_Mat",
+    "sm0130_carB_largedamage_C_Mat",
+    "sm0130_carB_largedamage_A_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1534_destructioncarb/sm1534_destructioncarb_m01_waterline.mdf2",
+    "props/mesh/sm1534_destructioncarb/sm1534_destructioncarb_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1534_destructioncarb/sm1534_destructioncarb_m01_waterline.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "scene/location/location01/environments/props/l01_01_start_propslarge.scn.19",
+     "object": 852,
+     "instance": 6733
+    },
+    {
+     "material": "props/mesh/sm1534_destructioncarb/sm1534_destructioncarb_mat.mdf2",
+     "objects": 14,
+     "owners": 9,
+     "example": "scene/location/location01/environments/props/l01_01_start_propslarge.scn.19",
+     "object": 846,
+     "instance": 6644
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "sm0130_carB_A_Mat",
+    "sm0130_carB_B_Mat",
+    "sm0130_carB_C_Mat",
+    "sm0130_carB_D_Mat",
+    "sm0130_carB_largedamage_A_Mat",
+    "sm0130_carB_largedamage_B_Mat",
+    "sm0130_carB_largedamage_C_Mat",
+    "sm0130_carB_smalldamage_A_Mat",
+    "sm0130_carB_smalldamage_B_Mat",
+    "sm0130_carB_smalldamage_C_Mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm1534_destructioncarb/sm1534_destructioncarb_m01_waterline.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm1583_cloud_plane/sm1583_cloud_plane.mesh",
+   "historicalSlots": [
+    "lambert9"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1583_cloud_plane/sm1583_cloud_plane_01_mat.mdf2",
+    "props/mesh/sm1583_cloud_plane/sm1583_cloud_plane_02_mat.mdf2",
+    "props/mesh/sm1583_cloud_plane/sm1583_cloud_plane_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1583_cloud_plane/sm1583_cloud_plane_01_mat.mdf2",
+     "objects": 6,
+     "owners": 3,
+     "example": "scene/event/mission18/m18_101.scn.19",
+     "object": 491,
+     "instance": 1866
+    },
+    {
+     "material": "props/mesh/sm1583_cloud_plane/sm1583_cloud_plane_02_mat.mdf2",
+     "objects": 4,
+     "owners": 1,
+     "example": "scene/event/mission20/m20_300.scn.19",
+     "object": 498,
+     "instance": 2044
+    },
+    {
+     "material": "props/mesh/sm1583_cloud_plane/sm1583_cloud_plane_mat.mdf2",
+     "objects": 2,
+     "owners": 1,
+     "example": "scene/location/location61/environments/props/l61_01_scene_propslarge.scn.19",
+     "object": 473,
+     "instance": 1657
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "lambert9"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "props/mesh/sm1591_cutsceneparts/sm1591_cutsceneparts.mesh",
+   "historicalSlots": [
+    "lambert1"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm1591_cutsceneparts/sm1591_cutsceneparts_01_mat.mdf2",
+    "props/mesh/sm1591_cutsceneparts/sm1591_cutsceneparts_mat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm1591_cutsceneparts/sm1591_cutsceneparts_01_mat.mdf2",
+     "objects": 2,
+     "owners": 2,
+     "example": "scene/event/mission18/m18_101.scn.19",
+     "object": 16,
+     "instance": 210
+    },
+    {
+     "material": "props/mesh/sm1591_cutsceneparts/sm1591_cutsceneparts_mat.mdf2",
+     "objects": 2,
+     "owners": 1,
+     "example": "scene/event/mission20/m20_300.scn.19",
+     "object": 23,
+     "instance": 388
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "lambert1"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": [
+    "props/mesh/sm1591_cutsceneparts/sm1591_cutsceneparts_01_mat.mdf2"
+   ]
+  },
+  {
+   "mesh": "props/mesh/sm7005_sealhellmini/sm7005_sealhellmini.mesh",
+   "historicalSlots": [
+    "sm7005_sealhellMini_C_Mat",
+    "sm7005_sealhellMini_B_Mat"
+   ],
+   "siblingCandidates": [
+    "props/mesh/sm7005_sealhellmini/sm7005_sealhellmini_appear.mdf2",
+    "props/mesh/sm7005_sealhellmini/sm7005_sealhellmini_battle.mdf2",
+    "props/mesh/sm7005_sealhellmini/sm7005_sealhellmini_disappear.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "props/mesh/sm7005_sealhellmini/sm7005_sealhellmini_appear.mdf2",
+     "objects": 383,
+     "owners": 18,
+     "example": "scene/leveldesign/mission/mission00/m00_placement.scn.19",
+     "object": 71,
+     "instance": 702
+    },
+    {
+     "material": "props/mesh/sm7005_sealhellmini/sm7005_sealhellmini_battle.mdf2",
+     "objects": 387,
+     "owners": 19,
+     "example": "scene/leveldesign/mission/mission00/m00_placement.scn.19",
+     "object": 72,
+     "instance": 711
+    },
+    {
+     "material": "props/mesh/sm7005_sealhellmini/sm7005_sealhellmini_disappear.mdf2",
+     "objects": 383,
+     "owners": 18,
+     "example": "scene/leveldesign/mission/mission00/m00_placement.scn.19",
+     "object": 73,
+     "instance": 733
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "sm7005_sealhellMini_B_Mat",
+    "sm7005_sealhellMini_C_Mat"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "ui/mesh/ui1016/glass_v.mesh",
+   "historicalSlots": [
+    "phong1"
+   ],
+   "siblingCandidates": [
+    "ui/mesh/ui1016/hud_hp_glass_v.mdf2",
+    "ui/mesh/ui1016/v_gauge.mdf2",
+    "ui/mesh/ui1016/v_hud.mdf2",
+    "ui/mesh/ui1016/v_nightmare.mdf2",
+    "ui/mesh/ui1016/v_shadow.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "phong1"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "ui/mesh/ui1016/servant_gauge.mesh",
+   "historicalSlots": [
+    "Gauge"
+   ],
+   "siblingCandidates": [
+    "ui/mesh/ui1016/v_gauge.mdf2",
+    "ui/mesh/ui1016/v_hp_gauge.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "Gauge"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "ui/mesh/ui3200/glass_oneparts.mesh",
+   "historicalSlots": [
+    "NewMaterial"
+   ],
+   "siblingCandidates": [
+    "ui/mesh/ui3200/mat_glasstrans.mdf2",
+    "ui/mesh/ui3200/mat_glassvfx.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "NewMaterial"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "ui/mesh/ui3400/er_magnet.mesh",
+   "historicalSlots": [
+    "phong9",
+    "label1"
+   ],
+   "siblingCandidates": [
+    "ui/mesh/ui3400/er_magnet_a.mdf2",
+    "ui/mesh/ui3400/er_magnet_b.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "ui/mesh/ui3400/er_magnet_a.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "ui/scene/enemyregistration.scn.19",
+     "object": 30,
+     "instance": 87
+    },
+    {
+     "material": "ui/mesh/ui3400/er_magnet_b.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "ui/scene/enemyregistration.scn.19",
+     "object": 31,
+     "instance": 90
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "label1",
+    "phong9"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "ui/mesh/ui4000/selectbar.mesh",
+   "historicalSlots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ],
+   "siblingCandidates": [
+    "ui/mesh/ui4000/ui4000_selectbar.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_center.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_continue_00.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_continue_01.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_long.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide_long.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide_norefraction.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "ui/mesh/ui4000/selectbar_center.mesh",
+   "historicalSlots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ],
+   "siblingCandidates": [
+    "ui/mesh/ui4000/ui4000_selectbar.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_center.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_continue_00.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_continue_01.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_long.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide_long.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide_norefraction.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "ui/mesh/ui4000/selectbar_wide.mesh",
+   "historicalSlots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ],
+   "siblingCandidates": [
+    "ui/mesh/ui4000/ui4000_selectbar.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_center.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_continue_00.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_continue_01.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_long.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide_long.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide_norefraction.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "ui/mesh/ui4000/selectbar_widelong.mesh",
+   "historicalSlots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ],
+   "siblingCandidates": [
+    "ui/mesh/ui4000/ui4000_selectbar.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_center.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_continue_00.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_continue_01.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_long.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide_long.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide_norefraction.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "ui/mesh/ui4000/selectbarlong.mesh",
+   "historicalSlots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ],
+   "siblingCandidates": [
+    "ui/mesh/ui4000/ui4000_selectbar.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_center.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_continue_00.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_continue_01.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_long.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide_long.mdf2",
+    "ui/mesh/ui4000/ui4000_selectbar_wide_norefraction.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/cha_cloth/aura00/mesh_03_cloth_aura00_00.mesh",
+   "historicalSlots": [
+    "lambert2"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/cha_cloth/aura00/mesh_03_cloth_aura00_00_00.mdf2",
+    "vfx/mesh/cha_cloth/aura00/mesh_03_cloth_aura00_00_01.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "vfx/mesh/cha_cloth/aura00/mesh_03_cloth_aura00_00_00.mdf2",
+     "objects": 3,
+     "owners": 3,
+     "example": "vfx/mesh/cha_cloth/aura00/mesh_03_cloth_aura00_00_03.pfb.16",
+     "object": 0,
+     "instance": 7
+    },
+    {
+     "material": "vfx/mesh/cha_cloth/aura00/mesh_03_cloth_aura00_00_01.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "vfx/mesh/cha_cloth/aura00/mesh_03_cloth_aura00_00_02.pfb.16",
+     "object": 0,
+     "instance": 5
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "lambert2"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/cha_liquid/splash00/chain_capcom_liquid_splash00_00.mesh",
+   "historicalSlots": [
+    "lambert1"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/cha_liquid/splash00/chain_capcom_liquid_splash00_00_blood.mdf2",
+    "vfx/mesh/cha_liquid/splash00/chain_capcom_liquid_splash00_00_meat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "vfx/mesh/cha_liquid/splash00/chain_capcom_liquid_splash00_00_blood.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "vfx/mesh/cha_liquid/splash00/chain_capcom_liquid_splash00_00_blood.pfb.16",
+     "object": 0,
+     "instance": 3
+    },
+    {
+     "material": "vfx/mesh/cha_liquid/splash00/chain_capcom_liquid_splash00_00_meat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "vfx/mesh/cha_liquid/splash00/chain_capcom_liquid_splash00_00_meat.pfb.16",
+     "object": 0,
+     "instance": 3
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "lambert1"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/cha_liquid/splash01/chain_capcom_liquid_splash01_00.mesh",
+   "historicalSlots": [
+    "lambert1"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/cha_liquid/splash01/chain_capcom_liquid_splash01_00_blood.mdf2",
+    "vfx/mesh/cha_liquid/splash01/chain_capcom_liquid_splash01_00_meat.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "vfx/mesh/cha_liquid/splash01/chain_capcom_liquid_splash01_00_blood.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "vfx/mesh/cha_liquid/splash01/chain_capcom_liquid_splash01_00_blood.pfb.16",
+     "object": 0,
+     "instance": 3
+    },
+    {
+     "material": "vfx/mesh/cha_liquid/splash01/chain_capcom_liquid_splash01_00_meat.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "vfx/mesh/cha_liquid/splash01/chain_capcom_liquid_splash01_00_meat.pfb.16",
+     "object": 0,
+     "instance": 3
+    }
+   ],
+   "remainingAmbiguousSlots": [
+    "lambert1"
+   ],
+   "status": "owner-variants",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/mesh_character/em0300/mesh_03_em0300_001_00.mesh",
+   "historicalSlots": [
+    "Default_Material"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/mesh_character/em0300/mesh_03_em0300_000_00.mdf2",
+    "vfx/mesh/mesh_character/em0300/mesh_03_em0300_000_00_01.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "Default_Material"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/mesh_common/mesh_03_common_0000_04.mesh",
+   "historicalSlots": [
+    "lambert1"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/mesh_common/mesh_03_common_0000_04_00.mdf2",
+    "vfx/mesh/mesh_common/mesh_03_common_0000_04_01.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "lambert1"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/mesh_debris/glass00/mesh_capcom_debris_glass00_00.mesh",
+   "historicalSlots": [
+    "lambert2"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/mesh_debris/glass00/mesh_capcom_debris_glass00_00_00.mdf2",
+    "vfx/mesh/mesh_debris/glass00/mesh_capcom_debris_glass00_00_01.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "lambert2"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud01_02.mesh",
+   "historicalSlots": [
+    "VFX_Mat"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud01_00.mdf2",
+    "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud01_01.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "VFX_Mat"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud03_00.mesh",
+   "historicalSlots": [
+    "VFX_Mat"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud01_00.mdf2",
+    "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud01_01.mdf2",
+    "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud02_00.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "VFX_Mat"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud03_01.mesh",
+   "historicalSlots": [
+    "VFX_Mat"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud01_00.mdf2",
+    "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud01_01.mdf2",
+    "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud02_00.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "VFX_Mat"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/mesh_liquid/splash00/mesh_03_liquid_splash00_00.mesh",
+   "historicalSlots": [
+    "lambert1"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/mesh_liquid/splash00/mesh_03_liquid_splash00_00_00.mdf2",
+    "vfx/mesh/mesh_liquid/splash00/mesh_03_liquid_splash00_00_01.mdf2",
+    "vfx/mesh/mesh_liquid/splash00/mesh_03_liquid_splash00_00_02.mdf2",
+    "vfx/mesh/mesh_liquid/splash00/mesh_03_liquid_splash00_00_03.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "lambert1"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_08.mesh",
+   "historicalSlots": [
+    "lambert1"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_08_00.mdf2",
+    "vfx/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_08_01_vtx.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "lambert1"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_11.mesh",
+   "historicalSlots": [
+    "lambert1"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_11_00.mdf2",
+    "vfx/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_11_01.mdf2",
+    "vfx/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_11_02.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "lambert1"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/mesh_magic/aura00/mesh_03_magic_aura01_00.mesh",
+   "historicalSlots": [
+    "lambert1"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/mesh_magic/aura00/mesh_03_magic_aura01_00_00.mdf2",
+    "vfx/mesh/mesh_magic/aura00/mesh_03_magic_aura01_00_01.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "lambert1"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/mesh_magic/shield00/mesh_03_magic_shield00_02.mesh",
+   "historicalSlots": [
+    "lambert1"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/mesh_magic/shield00/mesh_03_magic_shield00_02_00.mdf2",
+    "vfx/mesh/mesh_magic/shield00/mesh_03_magic_shield00_02_01.mdf2",
+    "vfx/mesh/mesh_magic/shield00/mesh_03_magic_shield00_02_02.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "lambert1"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/mesh_water/fall03/mesh_capcom_water_fall03_small_00.mesh",
+   "historicalSlots": [
+    "lambert1"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/mesh_water/fall03/mesh_capcom_water_fall03_small_00_00.mdf2",
+    "vfx/mesh/mesh_water/fall03/mesh_capcom_water_fall03_small_00_01.mdf2"
+   ],
+   "rendererAssignments": [],
+   "remainingAmbiguousSlots": [
+    "lambert1"
+   ],
+   "status": "no-component",
+   "selectedFromOwners": []
+  },
+  {
+   "mesh": "vfx/mesh/mesh_weapon/wp00_013_0000/mesh_03_wp00_013_0000_01.mesh",
+   "historicalSlots": [
+    "vfx_capsule"
+   ],
+   "siblingCandidates": [
+    "vfx/mesh/mesh_weapon/wp00_013_0000/mesh_03_wp00_013_0000_01_00.mdf2",
+    "vfx/mesh/mesh_weapon/wp00_013_0000/mesh_03_wp00_013_0000_01_01.mdf2"
+   ],
+   "rendererAssignments": [
+    {
+     "material": "vfx/mesh/mesh_weapon/wp00_013_0000/mesh_03_wp00_013_0000_01_01.mdf2",
+     "objects": 1,
+     "owners": 1,
+     "example": "vfx/mesh/mesh_weapon/wp00_013_0000/mesh_03_wp00_013_0000_01.pfb.16",
+     "object": 0,
+     "instance": 3
+    }
+   ],
+   "remainingAmbiguousSlots": [],
+   "status": "resolved",
+   "selectedFromOwners": [
+    "vfx/mesh/mesh_weapon/wp00_013_0000/mesh_03_wp00_013_0000_01_01.mdf2"
+   ]
+  }
+ ],
+ "issueOccurrences": {
+  "AmbiguousMaterial": 134,
+  "ApproximateMaterial": 5064,
+  "DefaultMaterialSlot": 225,
+  "DefaultOpacity": 412,
+  "ImplicitRootSkinning": 86,
+  "IncompatibleTextureShape": 2,
+  "InvalidMesh": 1,
+  "MissingMaterial": 612,
+  "MissingSecondaryUV": 2,
+  "MissingSource": 511,
+  "RelatedMaterialFile": 104,
+  "RuntimeRenderTarget": 27,
+  "SharedMaterialFile": 3855,
+  "SurfaceApproximation": 339
+ },
+ "runs": [
+  {
+   "version": "full11",
+   "pid": 74276,
+   "seconds": 345.06299999999464,
+   "rows": 5065
+  },
+  {
+   "version": "final12",
+   "pid": 47168,
+   "seconds": 391.4219999999914,
+   "rows": 5065
+  },
+  {
+   "version": "runtime14",
+   "pid": 2532,
+   "seconds": 395.25,
+   "rows": 5065
+  }
+ ],
+ "missingMaterialReasons": {
+  "componentVariants": {
+   "slots": 109,
+   "models": 46
+  },
+  "siblingVariants": {
+   "slots": 25,
+   "models": 20
+  },
+  "metadataOnly": {
+   "slots": 26,
+   "models": 4
+  },
+  "emptyComponentMaterial": {
+   "slots": 340,
+   "models": 338
+  },
+  "noOwner": {
+   "slots": 111,
+   "models": 104
+  },
+  "componentMaterialMissingSlot": {
+   "slots": 1,
+   "models": 1
+  }
+ },
+ "missingSlotDefinitions": {
+  "nearby": 145,
+  "elsewhereOnly": 185,
+  "noMdfWithThisSlot": 282
+ },
+ "remainingMissingMaterials": {
+  "character/player/pl0000_nero/pl0000_11_head_event/pl0000_11_light.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "m_head"
+   ]
+  },
+  "character/player/pl0100_dante/pl0100_11_head_event/pl0100_11_light.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "m_head",
+    "m_eyebrow",
+    "m_eyeouter"
+   ]
+  },
+  "environments/location/location03/l03_05_rooftop04/l03_05_rooftop04.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "l04_03_concrete00_Mat",
+    "l03_buildingBrick01_Mat"
+   ]
+  },
+  "props/mesh/sm0013_buildingbrick01/sm0013_buildingbrick01.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "buildingBrick01_B",
+    "buildingBrick01_A"
+   ]
+  },
+  "props/mesh/sm0118_closetb/sm0118_closetb.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0118_closetB_A_Mat"
+   ]
+  },
+  "props/mesh/sm0222_cerberusgate_event/sm0222_cerberusgate_event.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0222_cerberusgate_D_Mat",
+    "sm0222_cerberusgate_B_Mat",
+    "sm0222_cerberusgate_A_Mat",
+    "sm0222_cerberusgate_C_Mat"
+   ]
+  },
+  "props/mesh/sm0613_buildg/sm0613_buildg.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0613_buildG_C_Mat",
+    "sm0613_buildG_D_Mat",
+    "sm0613_buildG_E_Mat",
+    "sm0613_buildG_B_Mat",
+    "sm0613_buildG_A_Mat"
+   ]
+  },
+  "props/mesh/sm0613_buildg_00/sm0613_buildg_00.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0613_buildG_C_Mat",
+    "sm0613_buildG_D_Mat",
+    "sm0613_buildG_E_Mat",
+    "sm0613_buildG_B_Mat",
+    "sm0613_buildG_A_Mat"
+   ]
+  },
+  "props/mesh/sm0613_buildg_05/sm0613_buildg_05.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0613_buildG_C_Mat"
+   ]
+  },
+  "props/mesh/sm0658_bloodwarp/sm0658_bloodwarp.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0658_bloodwarp_Dtubu_Mat",
+    "sm0658_bloodwarp_Dikura_Mat",
+    "sm0658_bloodwarp_E_Mat",
+    "sm0658_bloodwarp_A_Mat",
+    "sm0658_bloodwarp_B_Mat",
+    "sm0658_bloodwarp_maku_Mat"
+   ]
+  },
+  "props/mesh/sm0685_qliphothl15circle/sm0685_qliphothl15circle.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0685_qliphothl15circle_A_Mat"
+   ]
+  },
+  "props/mesh/sm0688_bloodwarpexit/sm0688_bloodwarpexit.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0658_bloodwarp_InnerBloodTile_Mat",
+    "sm0688_bloodwarpexit_A_Mat",
+    "sm0688_bloodwarpexit_E_Mat"
+   ]
+  },
+  "props/mesh/sm0933_heltreelbone/sm0933_heltreelbone.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat",
+    "m00_02_B_mat"
+   ]
+  },
+  "props/mesh/sm0933_heltreelbone_01/sm0933_heltreelbone_01.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat",
+    "m00_02_B_mat"
+   ]
+  },
+  "props/mesh/sm0934_heltreembone_01/sm0934_heltreembone_01.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "m00_01_A_mat",
+    "m00_01_B_mat"
+   ]
+  },
+  "props/mesh/sm1033_m03booksshelfa_01/sm1033_m03booksshelfa_01.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0603_librarybook_A_Mat3",
+    "sm0783_bookset01_01_A_Mat1",
+    "sm0604_librarybookshelf_A_Mat5",
+    "pdiCutMat1"
+   ]
+  },
+  "props/mesh/sm1034_m03booksshelfb_01/sm1034_m03booksshelfb_01.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0604_librarybookshelf_A_Mat5",
+    "pdiCutMat1",
+    "sm0783_bookset01_01_A_Mat7",
+    "sm0603_librarybook_A_Mat9"
+   ]
+  },
+  "props/mesh/sm1035_m03booksshelfc_01/sm1035_m03booksshelfc_01.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0604_librarybookshelf_A_Mat5",
+    "pdiCutMat1",
+    "sm0603_librarybook_A_Mat10",
+    "sm0783_bookset01_01_A_Mat8",
+    "sm0604_librarybookshelf_A_Mat4",
+    "lambert1"
+   ]
+  },
+  "props/mesh/sm1079_l03building05/sm1079_l03building05.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "l03_buildingBrick02_Mat"
+   ]
+  },
+  "props/mesh/sm1236_l08heltree_c/sm1236_l08heltree_c.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ]
+  },
+  "props/mesh/sm1236_l08heltree_d/sm1236_l08heltree_d.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ]
+  },
+  "props/mesh/sm1236_l08heltree_e/sm1236_l08heltree_e.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ]
+  },
+  "props/mesh/sm1236_l08heltree_f/sm1236_l08heltree_f.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "m00_02_A_A_mat",
+    "m00_02_A_B_mat"
+   ]
+  },
+  "props/mesh/sm1318_malphascliff/sm1318_malphascliff.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0903_gate_B_Mat",
+    "sm0903_gate_A_Mat",
+    "sm0903_gate_C_Mat",
+    "sm0903_gate_D_Mat"
+   ]
+  },
+  "props/mesh/sm1385_infiniteloopmakaijukon/sm1385_infiniteloopmakaijukon.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "m00_01_A_mat",
+    "m00_01_B_mat"
+   ]
+  },
+  "props/mesh/sm1534_destructioncarb/sm1534_destructioncarb.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0130_carB_A_Mat",
+    "sm0130_carB_C_Mat",
+    "sm0130_carB_B_Mat",
+    "sm0130_carB_D_Mat",
+    "sm0130_carB_smalldamage_A_Mat",
+    "sm0130_carB_smalldamage_C_Mat",
+    "sm0130_carB_smalldamage_B_Mat",
+    "sm0130_carB_largedamage_B_Mat",
+    "sm0130_carB_largedamage_C_Mat",
+    "sm0130_carB_largedamage_A_Mat"
+   ]
+  },
+  "props/mesh/sm1583_cloud_plane/sm1583_cloud_plane.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "lambert9"
+   ]
+  },
+  "props/mesh/sm1591_cutsceneparts/sm1591_cutsceneparts.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "props/mesh/sm7005_sealhellmini/sm7005_sealhellmini.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm7005_sealhellMini_C_Mat",
+    "sm7005_sealhellMini_B_Mat"
+   ]
+  },
+  "ui/mesh/ui1016/glass_v.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "phong1"
+   ]
+  },
+  "ui/mesh/ui1016/servant_gauge.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "Gauge"
+   ]
+  },
+  "ui/mesh/ui3200/glass_oneparts.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "NewMaterial"
+   ]
+  },
+  "ui/mesh/ui3400/er_magnet.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "phong9",
+    "label1"
+   ]
+  },
+  "ui/mesh/ui4000/selectbar.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ]
+  },
+  "ui/mesh/ui4000/selectbar_center.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ]
+  },
+  "ui/mesh/ui4000/selectbar_wide.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ]
+  },
+  "ui/mesh/ui4000/selectbar_widelong.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ]
+  },
+  "ui/mesh/ui4000/selectbarlong.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "SelectBarBack",
+    "SelectBarFront"
+   ]
+  },
+  "vfx/mesh/cha_cloth/aura00/mesh_03_cloth_aura00_00.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "vfx/mesh/cha_liquid/splash00/chain_capcom_liquid_splash00_00.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/cha_liquid/splash01/chain_capcom_liquid_splash01_00.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_character/em0300/mesh_03_em0300_001_00.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "Default_Material"
+   ]
+  },
+  "vfx/mesh/mesh_common/mesh_03_common_0000_04.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_debris/glass00/mesh_capcom_debris_glass00_00.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud01_02.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud03_00.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud03_01.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_liquid/splash00/mesh_03_liquid_splash00_00.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_08.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_11.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_magic/aura00/mesh_03_magic_aura01_00.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_magic/shield00/mesh_03_magic_shield00_02.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_water/fall03/mesh_capcom_water_fall03_small_00.mesh": {
+   "reason": "siblingVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "character/enemy/em5300/em5300_vfxmesh/em5300_emitter.mesh": {
+   "reason": "metadataOnly",
+   "slots": [
+    "m000",
+    "m003",
+    "m004",
+    "m005",
+    "m002",
+    "m007",
+    "m006",
+    "m008",
+    "m001"
+   ]
+  },
+  "character/enemy/em5400/em5400_girugamesu_tail.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "character/enemy/em5501/em5501_vfxmesh/em5501_emitter.mesh": {
+   "reason": "metadataOnly",
+   "slots": [
+    "em5501_01",
+    "em5501_00"
+   ]
+  },
+  "character/player/pl0200_v/pl0200_vfxmesh/pl0200_emitter.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "m_handL",
+    "m_coat",
+    "m_glove",
+    "m_leg",
+    "m_handR"
+   ]
+  },
+  "character/player/pl0200_v/pl0200_vfxmesh/pl0200_ending_emitter.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "m000",
+    "m001",
+    "m002"
+   ]
+  },
+  "environments/location/location00/l00_01_start/l00_01_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location00/l00_02_bossarea/l00_02_bossarea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "initialShadingGroup2"
+   ]
+  },
+  "environments/location/location00/l00_03_l10stair01/l00_03_l10stair01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location00/l00_04_distantview/l00_04_distantview_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location01/l01_01_start/l01_01_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "l01_01_start_OSG1"
+   ]
+  },
+  "environments/location/location02/l02_01_arcade/l02_01_arcade_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_02_street01/l02_02_street01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_03_street02/l02_03_street02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_04_hotelentrance/l02_04_hotelentrance_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_05_street03/l02_05_street03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_07_hotellobby/l02_07_hotellobby_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert"
+   ]
+  },
+  "environments/location/location02/l02_08_passage01/l02_08_passage01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_09_hotelrasen/l02_09_hotelrasen_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_10_hotelroom01/l02_10_hotelroom01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_11_passage02/l02_11_passage02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_12_hotelroom02/l02_12_hotelroom02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_13_hotelroom01/l02_13_hotelroom01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_16_street03/l02_16_street03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_17_bossarea/l02_17_bossarea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_18_willarea/l02_18_willarea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_19_hotelroom03/l02_19_hotelroom03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_20_passage03/l02_20_passage03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_21_hotelroom04/l02_21_hotelroom04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location02/l02_22_hotelroom05/l02_22_hotelroom05_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location03/l03_01_rooftop00/l03_01_rooftop00_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_02_rooftop01/l03_02_rooftop01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_03_rooftop02/l03_03_rooftop02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_04_rooftop03/l03_04_rooftop03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_05_rooftop04/l03_05_rooftop04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_06_rooftop05/l03_06_rooftop05_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_07_rooftop06/l03_07_rooftop06_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_08_tunnel00/l03_08_tunnel00_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_09_tunnel01/l03_09_tunnel01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_10_tunnel02/l03_10_tunnel02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_11_tunnel03/l03_11_tunnel03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_12_tunnel04/l03_12_tunnel04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_13_stairwell00/l03_13_stairwell00_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_14_stairwell01/l03_14_stairwell01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_15_library/l03_15_library_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_16_cloister/l03_16_cloister_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_18_bossarea/l03_18_bossarea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_19_bridge/l03_19_bridge_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_20_distant00/l03_20_distant00_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_21_distant01/l03_21_distant01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_24_distant04/l03_24_distant04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location03/l03_26_storageroom/l03_26_storageroom_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_Mat"
+   ]
+  },
+  "environments/location/location04/l04_01_outside/l04_01_outside_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_02_start/l04_02_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_03_factory/l04_03_factory_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_04_square/l04_04_square_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_05_secret01/l04_05_secret01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_06_secret02/l04_06_secret02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_07_containeryard/l04_07_containeryard_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_10_bridge/l04_10_bridge_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_13_inside01/l04_13_inside01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_14_street/l04_14_street_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_15_distant04/l04_15_distant04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_17_alley/l04_17_alley_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_18_through/l04_18_through_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_19_elevatedside/l04_19_elevatedside_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_21_market/l04_21_market_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_23_stairs00/l04_23_stairs00_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_24_rubble/l04_24_rubble_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_27_entrance/l04_27_entrance_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location04/l04_28_inside03/l04_28_inside03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusionculling_Mat"
+   ]
+  },
+  "environments/location/location05/l05_00_startroad/l05_00_startroad_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O_Mat"
+   ]
+  },
+  "environments/location/location05/l05_01_startroad/l05_01_startroad_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O_Mat"
+   ]
+  },
+  "environments/location/location05/l05_02_shipyard/l05_02_shipyard_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O_Mat"
+   ]
+  },
+  "environments/location/location05/l05_03_bossroad/l05_03_bossroad_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O_Mat"
+   ]
+  },
+  "environments/location/location05/l05_04_bossstage/l05_04_bossstage_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O_Mat"
+   ]
+  },
+  "environments/location/location05/l05_06_bossroad_01/l05_06_bossroad_01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O_Mat"
+   ]
+  },
+  "environments/location/location05/l05_07_bossroad_02/l05_07_bossroad_02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O_Mat"
+   ]
+  },
+  "environments/location/location05/l05_08_claypipe/l05_08_claypipe_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O_Mat"
+   ]
+  },
+  "environments/location/location05/l05_11_bossstage/l05_11_bossstage_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert868"
+   ]
+  },
+  "environments/location/location05/l05_50_shipyard00/l05_50_shipyard00_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OMesh1"
+   ]
+  },
+  "environments/location/location06/l06_01_start/l06_01_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occtest"
+   ]
+  },
+  "environments/location/location07/l07_01_outstation/l07_01_outstation_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_02_tunnel01/l07_02_tunnel01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_03_jointstruggle/l07_03_jointstruggle_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_04_underpass01/l07_04_underpass01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_05_underpass02/l07_05_underpass02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_06_tunnel02/l07_06_tunnel02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_07_tunnel03/l07_07_tunnel03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_08_stairs/l07_08_stairs_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_09_emergencyexit/l07_09_emergencyexit_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_10_stationroot01/l07_10_stationroot01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_11_connect01/l07_11_connect01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_12_stationroot02/l07_12_stationroot02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_13_longconnect01/l07_13_longconnect01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_14_stationroot03/l07_14_stationroot03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_15_longconnect02/l07_15_longconnect02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_16_connect02/l07_16_connect02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_17_connect03/l07_17_connect03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_19_subwaystation01/l07_19_subwaystation01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_20_escalator/l07_20_escalator_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_21_subwaystation02/l07_21_subwaystation02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_22_cliff/l07_22_cliff_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_23_eventbossarea/l07_23_eventbossarea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_25_stairs/l07_25_stairs_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_26_stationhall01/l07_26_stationhall01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_27_stationroot04/l07_27_stationroot04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_28_stationhall02/l07_28_stationhall02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location07/l07_29_stationroot05/l07_29_stationroot05_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert6"
+   ]
+  },
+  "environments/location/location08/l08_01_underbg/l08_01_underbg_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_02_under_entrance/l08_02_under_entrance_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_03_under_start/l08_03_under_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_04_under_root/l08_04_under_root_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_05_under_root/l08_05_under_root_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_06_under_battlearea/l08_06_under_battlearea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_07_under_root/l08_07_under_root_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_08_under_nobinobiarea/l08_08_under_nobinobiarea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_09_under_root/l08_09_under_root_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_10_under_goal/l08_10_under_goal_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_11_middlebg/l08_11_middlebg_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_12_middle_start/l08_12_middle_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_13_middle_root/l08_13_middle_root_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_14_middle_weightfloora/l08_14_middle_weightfloora_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_15_middle_weightflooraunder/l08_15_middle_weightflooraunder_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_16_middle_root/l08_16_middle_root_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_17_middle_underroot/l08_17_middle_underroot_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_18_middle_area/l08_18_middle_area_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_19_middle_root/l08_19_middle_root_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_20_middle_battlearea/l08_20_middle_battlearea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_21_middle_elvrooma/l08_21_middle_elvrooma_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_22_middle_cave/l08_22_middle_cave_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_23_middle_elvstarta/l08_23_middle_elvstarta_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_24_middle_root/l08_24_middle_root_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_25_middle_weightfloorb/l08_25_middle_weightfloorb_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_26_middle_weightfloorbunder/l08_26_middle_weightfloorbunder_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_27_middle_root/l08_27_middle_root_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_28_middle_underroot/l08_28_middle_underroot_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_29_middle_goal/l08_29_middle_goal_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_30_upperbg/l08_30_upperbg_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_31_upper_start/l08_31_upper_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_32_upper_root/l08_32_upper_root_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_33_upper_area/l08_33_upper_area_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_34_upper_nobinobiarea/l08_34_upper_nobinobiarea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_36_upper_omakearea/l08_36_upper_omakearea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_37_upper_root/l08_37_upper_root_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_38_upper_elvrooma/l08_38_upper_elvrooma_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_44_prologue/l08_44_prologue_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_45_bossarea/l08_45_bossarea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_46_prologue_l10stair01/l08_46_prologue_l10stair01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_47_prologue_l0area/l08_47_prologue_l0area_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_48_prologuebg/l08_48_prologuebg_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_49_middle_root/l08_49_middle_root_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location08/l08_50_middle_root/l08_50_middle_root_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "environments/location/location09/l09_01_start/l09_01_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_02_slope01/l09_02_slope01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_03_chursh01/l09_03_chursh01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_04_chursh02/l09_04_chursh02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_05_step01/l09_05_step01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_06_fault01/l09_06_fault01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_07_fault02/l09_07_fault02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_08_fault03/l09_08_fault03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_09_step02/l09_09_step02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_10_slope02/l09_10_slope02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO1"
+   ]
+  },
+  "environments/location/location09/l09_11_enclosure01/l09_11_enclosure01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO1"
+   ]
+  },
+  "environments/location/location09/l09_13_cave02/l09_13_cave02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_14_catacombs01/l09_14_catacombs01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_15_catacombs02/l09_15_catacombs02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_16_catacombs03/l09_16_catacombs03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_17_catacombs04/l09_17_catacombs04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_18_catacombs05/l09_18_catacombs05_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO1"
+   ]
+  },
+  "environments/location/location09/l09_19_catacombs06/l09_19_catacombs06_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_20_catacombs07/l09_20_catacombs07_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_21_catacombs08/l09_21_catacombs08_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_22_cave03/l09_22_cave03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_23_corridor01/l09_23_corridor01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_24_corridor02/l09_24_corridor02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_25_nobodyarea01/l09_25_nobodyarea01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_28_corridor03/l09_28_corridor03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_30_step04/l09_30_step04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_33_catacombs09/l09_33_catacombs09_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_34_corridor04/l09_34_corridor04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location09/l09_35_corridor05/l09_35_corridor05_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "ZO"
+   ]
+  },
+  "environments/location/location10/l10_01_start/l10_01_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_02_outdoor01/l10_02_outdoor01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_03_passage01/l10_03_passage01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_04_room01/l10_04_room01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_05_cloister01/l10_05_cloister01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_06_room02/l10_06_room02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_07_cloister02/l10_07_cloister02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_08_confluencezone01/l10_08_confluencezone01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_09_room03/l10_09_room03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_10_passage02/l10_10_passage02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_11_room04/l10_11_room04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_12_passage03/l10_12_passage03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_13_room5/l10_13_room5_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_14_jump01/l10_14_jump01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_15_jump02/l10_15_jump02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_16_outdoor02/l10_16_outdoor02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_17_stair01/l10_17_stair01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_18_bossarea/l10_18_bossarea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_19_battlearea01/l10_19_battlearea01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_20_secretroom01/l10_20_secretroom01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_21_room03secret01/l10_21_room03secret01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_22_secretpassage03/l10_22_secretpassage03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_23_secretroom02/l10_23_secretroom02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_26_passage00/l10_26_passage00_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_27_room02passage/l10_27_room02passage_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_28_room01passage01/l10_28_room01passage01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_29_room03secret01path/l10_29_room03secret01path_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_30_passage02out/l10_30_passage02out_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location10/l10_31_room04path/l10_31_room04path_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occluder"
+   ]
+  },
+  "environments/location/location11/l11_01_start/l11_01_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_02_path01/l11_02_path01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_03_place01/l11_03_place01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_04_corridor01/l11_04_corridor01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_05_corridor02/l11_05_corridor02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_06_collapse01/l11_06_collapse01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_07_collapse02/l11_07_collapse02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_08_street01/l11_08_street01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_09_collapse03/l11_09_collapse03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_10_highway01/l11_10_highway01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_12_highway02/l11_12_highway02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_13_tunnel01/l11_13_tunnel01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_16_collapse04/l11_16_collapse04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_17_corridor03/l11_17_corridor03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_18_collapse06/l11_18_collapse06_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_19_collapse07/l11_19_collapse07_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location11/l11_20_collapse08/l11_20_collapse08_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_01_start/l12_01_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_02_centralhall/l12_02_centralhall_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_03_room01/l12_03_room01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_04_passage01/l12_04_passage01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_05_battlearea01/l12_05_battlearea01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OMesh_Mat"
+   ]
+  },
+  "environments/location/location12/l12_06_passage02/l12_06_passage02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OMesh_Mat"
+   ]
+  },
+  "environments/location/location12/l12_08_passage08/l12_08_passage08_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OMesh_Mat"
+   ]
+  },
+  "environments/location/location12/l12_11_underpass/l12_11_underpass_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OMesh_Mat"
+   ]
+  },
+  "environments/location/location12/l12_12_birthplace/l12_12_birthplace_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OMesh_Mat"
+   ]
+  },
+  "environments/location/location12/l12_13_bossarea/l12_13_bossarea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "environments/location/location12/l12_16_battlearea03/l12_16_battlearea03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_17_passage03/l12_17_passage03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OMesh_Mat"
+   ]
+  },
+  "environments/location/location12/l12_18_room03/l12_18_room03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OMesh_Mat"
+   ]
+  },
+  "environments/location/location12/l12_19_room04/l12_19_room04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_20_slope01/l12_20_slope01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_21_passage04/l12_21_passage04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_22_slope02/l12_22_slope02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_23_slope03/l12_23_slope03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_24_battlearea04/l12_24_battlearea04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_25_passage05/l12_25_passage05_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_26_room05/l12_26_room05_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_27_passage06/l12_27_passage06_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_28_battlearea05/l12_28_battlearea05_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OMesh_Mat"
+   ]
+  },
+  "environments/location/location12/l12_29_room06/l12_29_room06_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_30_battlearea06/l12_30_battlearea06_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_31_passage07/l12_31_passage07_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_32_slope_04/l12_32_slope_04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_33_itembattlearea_01/l12_33_itembattlearea_01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_34_itemroom_01/l12_34_itemroom_01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_35_itemroom_02/l12_35_itemroom_02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location12/l12_36_passage08/l12_36_passage08_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OMesh_Mat"
+   ]
+  },
+  "environments/location/location13/l13_01_1layer/l13_01_1layer_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_culing"
+   ]
+  },
+  "environments/location/location13/l13_02_2layer/l13_02_2layer_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_culing"
+   ]
+  },
+  "environments/location/location13/l13_03_3layer/l13_03_3layer_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_culing"
+   ]
+  },
+  "environments/location/location13/l13_04_cut/l13_04_cut_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_culing"
+   ]
+  },
+  "environments/location/location13/l13_07_otosiana_c/l13_07_otosiana_c_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_culing"
+   ]
+  },
+  "environments/location/location13/l13_09_otosiana_e/l13_09_otosiana_e_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_culing"
+   ]
+  },
+  "environments/location/location13/l13_10_rest/l13_10_rest_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_culing"
+   ]
+  },
+  "environments/location/location13/l13_11_rootb/l13_11_rootb_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_culing"
+   ]
+  },
+  "environments/location/location13/l13_12_rootc/l13_12_rootc_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_culing"
+   ]
+  },
+  "environments/location/location13/l13_13_roota/l13_13_roota_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_culing"
+   ]
+  },
+  "environments/location/location13/l13_20_ana/l13_20_ana_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occlusion_culing"
+   ]
+  },
+  "environments/location/location14/l14_01_start/l14_01_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OmDefault"
+   ]
+  },
+  "environments/location/location14/l14_02_center/l14_02_center_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OmDefault"
+   ]
+  },
+  "environments/location/location14/l14_03_bossarea01/l14_03_bossarea01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OmDefault"
+   ]
+  },
+  "environments/location/location14/l14_09_start02/l14_09_start02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OmDefault"
+   ]
+  },
+  "environments/location/location14/l14_10_road/l14_10_road_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OmDefault"
+   ]
+  },
+  "environments/location/location15/l15_01_start/l15_01_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_02_passage01/l15_02_passage01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_03_impacttrial/l15_03_impacttrial_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_04_impactbattle/l15_04_impactbattle_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_05_timecontroltrial/l15_05_timecontroltrial_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_06_timecontrolbattle/l15_06_timecontrolbattle_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_07_shopa/l15_07_shopa_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_08_rocketpuncharea/l15_08_rocketpuncharea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_09_snakeswordtrial/l15_09_snakeswordtrial_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_10_snakeswordbattle/l15_10_snakeswordbattle_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_11_drilltrial/l15_11_drilltrial_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_12_drillbattle/l15_12_drillbattle_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_13_shopb/l15_13_shopb_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_14_enhancedtrial/l15_14_enhancedtrial_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_15_linkarea/l15_15_linkarea_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_21_impacttrial2/l15_21_impacttrial2_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_22_timecontroltrial2/l15_22_timecontroltrial2_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_23_snakeswordtrial2/l15_23_snakeswordtrial2_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location15/l15_24_drilltrial2/l15_24_drilltrial2_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder"
+   ]
+  },
+  "environments/location/location16/l16_01_start/l16_01_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert"
+   ]
+  },
+  "environments/location/location16/l16_02_fall01/l16_02_fall01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_03_path01/l16_03_path01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_04_hall01/l16_04_hall01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_05_path02/l16_05_path02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_06_fall02/l16_06_fall02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_07_hollow01/l16_07_hollow01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_08_hall02/l16_08_hall02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_09_path03/l16_09_path03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_10_fall03/l16_10_fall03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_11_hall03/l16_11_hall03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_12_path04/l16_12_path04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_13_fall04/l16_13_fall04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_14_hall04/l16_14_hall04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_15_fall05/l16_15_fall05_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_16_path05/l16_16_path05_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_17_fall06/l16_17_fall06_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_18_hollow02/l16_18_hollow02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_19_fall07/l16_19_fall07_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_20_path06/l16_20_path06_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_21_path07/l16_21_path07_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_22_fall08/l16_22_fall08_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_23_hollow03/l16_23_hollow03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_24_fall09/l16_24_fall09_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_25_fall10/l16_25_fall10_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_26_junction01/l16_26_junction01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_27_missionlinkarea01/l16_27_missionlinkarea01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occuluder2"
+   ]
+  },
+  "environments/location/location16/l16_28_hollow04/l16_28_hollow04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_29_hall05/l16_29_hall05_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_30_path08/l16_30_path08_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_31_fall11/l16_31_fall11_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location16/l16_98_event/l16_98_event_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occluder_mesh"
+   ]
+  },
+  "environments/location/location18/l18_05_secondlayer/l18_05_secondlayer_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location18/l18_06_thirdlayer/l18_06_thirdlayer_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location18/l18_07_gliphonebattle/l18_07_gliphonebattle_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location18/l18_09_connect04/l18_09_connect04_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "O"
+   ]
+  },
+  "environments/location/location19/l19_01_start/l19_01_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "occtest"
+   ]
+  },
+  "environments/location/location23/l23_01_bloodypalace/l23_01_bloodypalace_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OMesh"
+   ]
+  },
+  "environments/location/location39/l39_01_bloodypalace/l39_01_bloodypalace_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OMesh"
+   ]
+  },
+  "environments/location/location40/l40_01_bloodypalace/l40_01_bloodypalace_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "OMesh"
+   ]
+  },
+  "event/mission03/m03_600/shader/mesh/mesh_03_cs_suv_body_50_000.mesh": {
+   "reason": "metadataOnly",
+   "slots": [
+    "m_body",
+    "m_hand_R",
+    "m_hand_L",
+    "m_lower_body"
+   ]
+  },
+  "event/mission03/m03_600/shader/mesh/mesh_03_cs_suv_head_50_000.mesh": {
+   "reason": "metadataOnly",
+   "slots": [
+    "m_head",
+    "m_eyelash",
+    "m_eyebrow",
+    "m_eyelashtest",
+    "m_eyeshadow",
+    "m_eyewet",
+    "m_eyeduct",
+    "m_eyeR",
+    "m_eyeL",
+    "m_eyeouter",
+    "m_teeth"
+   ]
+  },
+  "light/mission01/occluder/l01_01_start_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "light/mission02/occluder/l02_01_arcade_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert173"
+   ]
+  },
+  "light/mission02/occluder/l02_02_street01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert173"
+   ]
+  },
+  "light/mission03/occluder/l03_02_rooftop01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "props/mesh/sm0079_cara_largedamage/sm0079_cara_largedamage.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0079_carA_largedamage_B_Mat"
+   ]
+  },
+  "props/mesh/sm0079_cara_prologue/sm0079_cara_prologue.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0079_carA_Cbody_Mat"
+   ]
+  },
+  "props/mesh/sm0131_illumination/sm0131_illumination.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "illumination1"
+   ]
+  },
+  "props/mesh/sm0154_carc/sm0154_carc.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "sm0154_carC_A_body_Mat",
+    "sm0154_carC_E_Mat",
+    "sm0154_carC_B_Body_Mat"
+   ]
+  },
+  "props/mesh/sm7000_trailer_event/sm7000_trailer_mstart_occ.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "Occlusion"
+   ]
+  },
+  "props/mesh/sm7007_sealhellwall_01/sm7007_sealhellwall_01_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "props/mesh/sm7007_sealhellwall_02/sm7007_sealhellwall_02_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "props/mesh/sm7007_sealhellwall_03/sm7007_sealhellwall_03_o.mesh": {
+   "reason": "emptyComponentMaterial",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "re_engine_library/vfx_library/mesh/mesh_primitive/sphere.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "systems/develop/shadereditor/box.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "systems/develop/shadereditor/cylinder.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "systems/develop/shadereditor/plane.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "systems/develop/shadereditor/sphere.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "systems/rendering/eyeball/eyeball.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "initialShadingGroup"
+   ]
+  },
+  "ui/mesh/ui0003/plane.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "ui/mesh/ui0012/saveload_cube_1.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "ui/mesh/ui0012/saveload_cube_2.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "ui/mesh/ui0012/saveload_cube_3.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "ui/mesh/ui1014/spectrumbloomplane.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "lambert3"
+   ]
+  },
+  "ui/mesh/ui1016/sphere.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "ui/mesh/ui1027/glassvergil.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "ui/mesh/ui3002/ui3002_cloud_sphere.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "ui/mesh/ui3601/ms_longglow.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "ui/mesh/ui3601/ms_month.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert3"
+   ]
+  },
+  "ui/mesh/ui3601/ms_num.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "ui/mesh/ui7000/tutorialglass.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "phong2"
+   ]
+  },
+  "vfx/mesh/cha_cloth/drop00_02/chain_capcom_liquid_drop00_02.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_character/em0301/mesh_03_em0301_000_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "Shield_00"
+   ]
+  },
+  "vfx/mesh/mesh_character/em0700/mesh_03_em0700_001_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_character/em0700/mesh_03_em0700_001_02.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "m000__Character_Default1",
+    "pdiCutMat0"
+   ]
+  },
+  "vfx/mesh/mesh_character/em0800/mesh_03_em0800_000_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "m000"
+   ]
+  },
+  "vfx/mesh/mesh_character/em2100/mesh_03_em2100_000_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "sm0541_minelauncherA_mat"
+   ]
+  },
+  "vfx/mesh/mesh_character/em5400/mesh_03_em5400_001_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "l05_01_steelPlate01C_Mat",
+    "l05_01_steelPlate01D_Mat",
+    "l05_01_steelPlate01E_Mat",
+    "l05_01_steelPlate01F_Mat1"
+   ]
+  },
+  "vfx/mesh/mesh_character/em5801/mesh_03_em5801_000_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_character/em5900/mesh_03_em5900_000_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_character/em5900/mesh_03_em5900_001_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "sm0894_scrapA_A_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_character/pl0000/mesh_03_pl0000_yamato.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "m000"
+   ]
+  },
+  "vfx/mesh/mesh_character/pl0200/mesh_03_pl0200_000_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "m000"
+   ]
+  },
+  "vfx/mesh/mesh_cutscene/mesh_cs_m07_100/m07_100_window_front_01_00.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "02 - Default"
+   ]
+  },
+  "vfx/mesh/mesh_cutscene/mesh_cs_m07_100/m07_100_window_side_01_00.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "07 - Default"
+   ]
+  },
+  "vfx/mesh/mesh_cutscene/mesh_cs_m12_240/mesh_03_cs_dashtrail_50_001.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "vfx/mesh/mesh_cutscene/mesh_cs_m12_240/mesh_03_cs_dashtrail_50_002.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    ""
+   ]
+  },
+  "vfx/mesh/mesh_cutscene/mesh_cs_m12_240/mesh_03_cs_dashtrail_50_003.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    ""
+   ]
+  },
+  "vfx/mesh/mesh_cutscene/mesh_cs_m12_240/mesh_03_cs_dashtrail_50_004.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    ""
+   ]
+  },
+  "vfx/mesh/mesh_cutscene/mesh_cs_m16_300/mesh_03_cs_mesh_00_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_cutscene/mesh_cs_m16_300/mesh_03_cs_mesh_00_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert2",
+    "pasted__lambert2"
+   ]
+  },
+  "vfx/mesh/mesh_cutscene/mesh_cs_m16_300/mesh_03_cs_vertexmesh_00_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_environment/cloud00/mesh_03_enviroment_cloud04_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert3"
+   ]
+  },
+  "vfx/mesh/mesh_environment/geometry00/mesh_03_enviroment_geometry01_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location00/l00_000_00/mesh_03_environment_l00_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert15"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location00/l00_000_00/mesh_03_environment_l00_02.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert15"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location00/l00_000_00/mesh_03_environment_l00_03.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert15"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location00/l00_000_00/mesh_03_environment_l00_04.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert15"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location00/l00_000_00/mesh_03_environment_l00_05.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert15"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location00/l00_000_00/mesh_03_environment_l00_06.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert15"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location00/l00_000_00/mesh_03_environment_l00_07.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert15"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location00/l00_000_00/mesh_03_environment_l00_08.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert15"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location08/l08_000_00/mesh_03_environment_l08_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert5"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location08/l08_000_00/mesh_03_environment_l08_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert5"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location08/l08_000_00/mesh_03_environment_l08_02_002.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location08/l08_000_00/mesh_03_environment_l08_03.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location08/l08_000_00/mesh_03_environment_l08_04_002.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location08/l08_000_00/mesh_03_environment_l08_06.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location08/l08_000_00/mesh_03_environment_l08_07.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location08/l08_000_00/mesh_03_environment_l08_08.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location08/l08_000_00/mesh_03_environment_l08_09.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location08/l08_000_00/mesh_03_environment_l08_11.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_environment/location17/l17_000_00/mesh_03_environment_l17_02.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert15"
+   ]
+  },
+  "vfx/mesh/mesh_environment/locationcommon/lc_000_00/mesh_03_environment_lc_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_environment/smoke00/mesh_03_enviroment_smoke00_03.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert3"
+   ]
+  },
+  "vfx/mesh/mesh_environment/smoke00/mesh_03_enviroment_smoke00_05.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_environment/smoke00/mesh_03_enviroment_smoke01_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_environment/vortex00/mesh_03_enviroment_vortex00_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_environment/wig01/mesh_capcom_environment_wig01_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_liquid/drop00/mesh_capcom_liquid_drop00_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_liquid/drop00/mesh_capcom_liquid_drop00_02.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_liquid/solidified00/mesh_capcom_liquid_solidfied00_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_08_vtx.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_12.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_14.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "vfx/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_15.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_magic/circle00/mesh_03_magic_circle01_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "vfx/mesh/mesh_magic/shield00/mesh_03_magic_shield00_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "vfx/mesh/mesh_primitive/mesh_03_primitive_pipe00_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_primitive/mesh_03_primitive_pipe00_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_primitive/mesh_03_primitive_plane00_00.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_primitive/mesh_03_primitive_sphere00_02.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm0401/mesh_03_props_sm0401_000_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm0401/mesh_03_props_sm0401_000_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1",
+    "Default_Material"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm0401/mesh_03_props_sm0401_000_02.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm0401/mesh_03_props_sm0401_000_03.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm0917/mesh_03_props_sm0917_000_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "sm0917_redorbhaisyutsu_A_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm0918/mesh_03_props_sm0918_000_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "sm0918_whiteorbsmall_A_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm0994/mesh_03_props_sm0994_000_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "VFX_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm1023/mesh_03_props_sm1023_000_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm1023/mesh_03_props_sm1023_000_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm1023/mesh_03_props_sm1023_000_02.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm1023/mesh_03_props_sm1023_000_03.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm1023/mesh_03_props_sm1023_000_04.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm1088/mesh_03_props_sm1088_000_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "sm1088_Whiteorbhuge_A_Mat1"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm1120/mesh_03_props_sm1120_000_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm1596/mesh_03_sm1596_001_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "sm1596_floating_enemy_A_Mat"
+   ]
+  },
+  "vfx/mesh/mesh_props/sm7001/mesh_03_props_sm7001_001_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_ui/title/mesh_03_ui_title_01_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_water/fall03/mesh_capcom_water_fall03_extra_large_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_water/fall04/mesh_03_water_fall04_large_00_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_water/fall04/mesh_03_water_fall04_large_00_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "vfx/mesh/mesh_weapon/wp00_010_0000/wp00_010_0000_handmesh.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "vfx/mesh/mesh_weapon/wp00_011_0000/mesh_03_wp00_011_0000_00_00.mesh": {
+   "reason": "componentVariants",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_weapon/wp00_011_0000/mesh_03_wp00_011_0000_01_00.mesh": {
+   "reason": "componentMaterialMissingSlot",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "vfx/mesh/mesh_weapon/wp00_011_0000/mesh_03_wp00_011_0000_02_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_weapon/wp00_011_0000/mesh_03_wp00_011_0000_03_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/mesh/mesh_weapon/wp00_011_0000/mesh_03_wp00_011_0000_04_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "vfx/mesh/mesh_weapon/wp00_011_0000/mesh_03_wp00_011_0000_05_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "vfx/mesh/mesh_weapon/wp00_014_0000/mesh_03_wp00_014_0000_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "m002:Polygon_XSIPOLYCLS_xfba1__cm120_3"
+   ]
+  },
+  "vfx/mesh/mesh_weapon/wp00_016_0000/mesh_03_wp00_016_0000_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "m000"
+   ]
+  },
+  "vfx/mesh/mesh_weapon/wp01_006_0000/mesh_03_wp01_006_0002_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert1"
+   ]
+  },
+  "vfx/vfx_resource/vfx_mesh/vfx_mesh_dmc5_003_0000/spark_branch_01.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "diffuse7"
+   ]
+  },
+  "vfx/vfx_resource/vfx_mesh/vfx_mesh_dmc5_003_0000/spark_parts_06.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "diffuse3",
+    "diffuse1"
+   ]
+  },
+  "vfx/vfx_resource/vfx_mesh/vfx_mesh_dmc5_011_0000/vfx_mesh_dmc5_sphere.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "lambert2"
+   ]
+  },
+  "vfx/vfx_resource/vfx_mesh/vfx_mesh_dmc5_011_0000/wp00_013_shockwave_00.mesh": {
+   "reason": "noOwner",
+   "slots": [
+    "vfx_capsule"
+   ]
+  }
+ },
+ "defaultSlotMasters": {
+  "mastermaterial/master/env_sea.mmtr": {
+   "count": 14,
+   "models": 13
+  },
+  "alphatest/character/aso_test/_modeltest/cubemapgetter.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/character_orb_default3.mmtr": {
+   "count": 31,
+   "models": 29
+  },
+  "ui/mastermaterial/secretmission_fade.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/character_em0002_snake.mmtr": {
+   "count": 36,
+   "models": 4
+  },
+  "mastermaterial/master/character_em0002_headsnake.mmtr": {
+   "count": 2,
+   "models": 1
+  },
+  "mastermaterial/master/env_waveemissiveeffect_warp.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/character_emissivespreadanim_transparent.mmtr": {
+   "count": 7,
+   "models": 6
+  },
+  "mastermaterial/master/character_uvscroll_displacement_riquid.mmtr": {
+   "count": 2,
+   "models": 2
+  },
+  "mastermaterial/master/env_flowuv_displacement_em5200.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/character_em5500_tazuna.mmtr": {
+   "count": 6,
+   "models": 2
+  },
+  "mastermaterial/master/character_beastcoreeffect.mmtr": {
+   "count": 3,
+   "models": 3
+  },
+  "mastermaterial/master/character_em5801_cannonpreparecore.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/character_em5801_cannonprepare.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/character_em5801_appearattack.mmtr": {
+   "count": 2,
+   "models": 1
+  },
+  "mastermaterial/master/character_bakevtx8bit.mmtr": {
+   "count": 6,
+   "models": 6
+  },
+  "mastermaterial/master/character_orb_distortion.mmtr": {
+   "count": 3,
+   "models": 3
+  },
+  "mastermaterial/master/character_astral.mmtr": {
+   "count": 5,
+   "models": 5
+  },
+  "mastermaterial/master/character_astral2.mmtr": {
+   "count": 8,
+   "models": 8
+  },
+  "mastermaterial/master/character_flareemissive.mmtr": {
+   "count": 4,
+   "models": 2
+  },
+  "mastermaterial/master/character_wp08_001_invisiblearea.mmtr": {
+   "count": 2,
+   "models": 2
+  },
+  "mastermaterial/master/env_parallax.mmtr": {
+   "count": 2,
+   "models": 2
+  },
+  "mastermaterial/master/env_sea_decal.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/env_parallaxalpha.mmtr": {
+   "count": 4,
+   "models": 4
+  },
+  "event/mission01/m01_010/shader/material/shader_03_cs_bloodwindow_50_002.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "event/mission12/m12_404/shader/material/shader_03_cs_syakujyo_50_000.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/env_brokendisplay.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/env_sm0542_core.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/character_orbobject.mmtr": {
+   "count": 16,
+   "models": 13
+  },
+  "mastermaterial/master/character_orb_katamari.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/env_fakepanoramamap.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/env_fakecubemap_blendnormal.mmtr": {
+   "count": 3,
+   "models": 3
+  },
+  "mastermaterial/master/env_fakecubemap_trans_m17_300.mmtr": {
+   "count": 4,
+   "models": 4
+  },
+  "mastermaterial/master/env_parallaxsphere.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/sm1525_l18_bosstimer01.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/cubemapgetter.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "mastermaterial/master/sealhellwall.mmtr": {
+   "count": 3,
+   "models": 3
+  },
+  "re_engine_library/mastermaterial/master/constant_simple.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "ui/mastermaterial/tdt_gauge_gui.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "ui/mastermaterial/tdt_gauge_effect.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "ui/mastermaterial/dt_gauge_gui.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "ui/mastermaterial/glass_default_v2.mmtr": {
+   "count": 7,
+   "models": 7
+  },
+  "ui/mastermaterial/sr_gauge_gui.mmtr": {
+   "count": 7,
+   "models": 7
+  },
+  "ui/mesh/ui3200/mat_glass_master.mmtr": {
+   "count": 2,
+   "models": 2
+  },
+  "ui/mesh/ui3200/glow_master.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "ui/mastermaterial/black.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "ui/mastermaterial/resultglassstart.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "ui/mesh/ui3200/mat_glasspointside_master.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "ui/mastermaterial/ui3601/mm_ampm_glow_guimesh.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "ui/mastermaterial/ui3601/mat_dot_guimesh.mmtr": {
+   "count": 2,
+   "models": 2
+  },
+  "vfx/shader/shader_character/em0300/shader_03_em0300_003_00.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "vfx/shader/shader_character/em5000/shader_03_em5000_000_00.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "vfx/shader/shader_character/em5900/shader_03_em5900_000_00.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "vfx/vfx_shader/test.mmtr": {
+   "count": 2,
+   "models": 2
+  },
+  "vfx/shader/shader_common/shader_distortion_emissive.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "vfx/shader/shader_cutscene/shader_cs_m01_501/shader_03_cs_yamato_50_000.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "event/common/shader/material/shader_03_cs_wetmaterial_00_000.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "vfx/shader/shader_cutscene/shader_cs_m12_240/shader_03_cs_m_bladetrail_50_001.mmtr": {
+   "count": 4,
+   "models": 4
+  },
+  "vfx/shader/shader_cutscene/shader_cs_m16_300/shader_03_cs_huan_00_000.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "vfx/shader/shader_common/shader_03_005_00.mmtr": {
+   "count": 2,
+   "models": 2
+  },
+  "vfx/shader/shader_common/shader_distortion_standard.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "vfx/shader/shader_environment/location14/shader_03_l14_000_00.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "vfx/shader/shader_weapon/wp00_012_0000/shadaer_03_wp00_012_0000_00.mmtr": {
+   "count": 1,
+   "models": 1
+  },
+  "vfx/shader/shader_weapon/wp03_000_0000/shader_03_wp03_000_0000_00_00.mmtr": {
+   "count": 1,
+   "models": 1
+  }
+ },
+ "fileProbeChanges": {
+  "changedModels": 3959,
+  "missing:mdf2": 511
+ },
+ "runtimeTargets": {
+  "totalDescriptors": 103,
+  "bytesPerDescriptor": 64,
+  "uniqueMaterialInputDescriptors": 11
+ },
+ "emptyExtraction": {
+  "files": 72,
+  "models": {
+   "environments/location/location59/l59_03_demontree/l59_03_demontree.mesh": {
+    "expected": [
+     "natives/x64/environments/location/location59/l59_03_demontree/l59_03_demontree_mat.mdf2.10",
+     "natives/x64/scene/location/location59/environments/l59_03_demontree.scn.19"
+    ],
+    "verified": [
+     "natives/x64/environments/location/location59/l59_03_demontree/l59_03_demontree_mat.mdf2.10",
+     "natives/x64/scene/location/location59/environments/l59_03_demontree.scn.19"
+    ]
+   },
+   "vfx/mesh/mesh_weapon/wp00_013_0000/mesh_03_wp00_013_0000_01.mesh": {
+    "expected": [
+     "natives/x64/vfx/mesh/mesh_weapon/wp00_013_0000/mesh_03_wp00_013_0000_01.pfb.16",
+     "natives/x64/vfx/mesh/mesh_weapon/wp00_013_0000/mesh_03_wp00_013_0000_01_01.mdf2.10"
+    ],
+    "verified": [
+     "natives/x64/vfx/mesh/mesh_weapon/wp00_013_0000/mesh_03_wp00_013_0000_01.pfb.16",
+     "natives/x64/vfx/mesh/mesh_weapon/wp00_013_0000/mesh_03_wp00_013_0000_01_01.mdf2.10"
+    ]
+   },
+   "props/mesh/sm1385_infiniteloopmakaijukon/sm1385_infiniteloopmakaijukon.mesh": {
+    "expected": [
+     "natives/x64/props/mesh/sm1385_infiniteloopmakaijukon/sm1385_infiniteloopmakaijukon_death.mdf2.10",
+     "natives/x64/props/mesh/sm1385_infiniteloopmakaijukon/sm1385_infiniteloopmakaijukon_mat.mdf2.10",
+     "natives/x64/scene/event/mission01/m01_500.scn.19",
+     "natives/x64/scene/location/location01/environments/props/l01_01_start_propslarge.scn.19"
+    ],
+    "verified": [
+     "natives/x64/props/mesh/sm1385_infiniteloopmakaijukon/sm1385_infiniteloopmakaijukon_death.mdf2.10",
+     "natives/x64/props/mesh/sm1385_infiniteloopmakaijukon/sm1385_infiniteloopmakaijukon_mat.mdf2.10",
+     "natives/x64/scene/event/mission01/m01_500.scn.19",
+     "natives/x64/scene/location/location01/environments/props/l01_01_start_propslarge.scn.19"
+    ]
+   },
+   "ui/mesh/ui1016/glass_v.mesh": {
+    "expected": [],
+    "verified": []
+   }
+  }
+ }
+}

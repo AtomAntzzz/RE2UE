@@ -3,6 +3,7 @@
 #include "Algo/AllOf.h"
 #include "Formats/REBinaryReader.h"
 #include "Formats/REDependencyReader.h"
+#include "Formats/RESceneReader.h"
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -72,18 +73,22 @@ void FREMaterialResolver::BuildIndex()
 	// resource table at +32. Their RSZ offsets are +48 and +56 respectively.
 	TArray<FString> Files;
 	IFileManager::Get().FindFilesRecursive(Files, *Root, Library.Game == TEXT("DMC5") ? TEXT("*.pfb.16") : TEXT("*.pfb.18"), true, false);
-	IFileManager::Get().FindFilesRecursive(Files, *Root, TEXT("*.scn.21"), true, false, false);
+	if (Library.Game == TEXT("DMC5"))
+	{
+		IFileManager::Get().FindFilesRecursive(Files, *Root, TEXT("*.pfb.16.x64"), true, false, false);
+	}
+	IFileManager::Get().FindFilesRecursive(Files, *Root, Library.Game == TEXT("DMC5") ? TEXT("*.scn.19") : TEXT("*.scn.21"), true, false, false);
 	Files.Sort();
 	for (const FString& Path : Files)
 	{
-		IndexResources(Path, Path.EndsWith(TEXT(".scn.21")));
+		IndexResources(Path, Path.EndsWith(TEXT(".scn.19")) || Path.EndsWith(TEXT(".scn.21")));
 	}
 }
 
 void FREMaterialResolver::IndexResources(const FString& Path, bool bScene)
 {
 	TUniquePtr<FArchive> File(IFileManager::Get().CreateFileReader(*Path));
-	const bool bPfb16 = Path.EndsWith(TEXT(".pfb.16"));
+	const bool bPfb16 = Path.EndsWith(TEXT(".pfb.16")) || Path.EndsWith(TEXT(".pfb.16.x64"));
 	const int32 HeaderSize = bScene ? 64 : (bPfb16 ? 40 : 56);
 	if (!File || File->TotalSize() < HeaderSize)
 	{
@@ -123,9 +128,9 @@ void FREMaterialResolver::IndexResources(const FString& Path, bool bScene)
 			Owners.FindOrAdd(Resource).AddUnique(Path);
 	}
 
-	if (bPfb16)
+	if (Library.Game == TEXT("DMC5"))
 	{
-		// DMC5 material selection is handled separately. Here the prefab indexes chain owners.
+		// These scene and prefab tables list resources across all objects. Resolve their renderer pairs on demand.
 		return;
 	}
 
@@ -198,6 +203,51 @@ const FREMaterialResolver::FMaterialIndex& FREMaterialResolver::IndexMaterial(co
 	return Index;
 }
 
+bool FREMaterialResolver::FindRendererMaterials(const FString& Mesh, TSet<FString>& Candidates)
+{
+	const TArray<FString>* Paths = Owners.Find(Mesh);
+	if (!Paths) return false;
+	FREAssetEntry Entry;
+	Entry.Type = TEXT("mdf2");
+	for (const FString& Path : *Paths)
+	{
+		if (!RendererMaterials.Contains(Path))
+		{
+			TArray<uint8> Bytes;
+			FREScene Scene;
+			FString Error;
+			if (!FFileHelper::LoadFileToArray(Bytes, *Path) || !RE2UE::ReadScene(Bytes, Path, Scene, Error))
+			{
+				Diagnostics.Add(Path + TEXT(": could not read renderer material assignments. ") + Error);
+				return false;
+			}
+			auto& Components = RendererMaterials.Add(Path);
+			for (const FRESceneNode& Node : Scene.Nodes)
+			{
+				for (const FRESceneMesh& Renderer : Node.Meshes)
+				{
+					if (!Renderer.Mesh.IsEmpty()) Components.AddUnique(Renderer.Mesh, Renderer.Material);
+				}
+			}
+		}
+		TArray<FString> Materials;
+		RendererMaterials.FindChecked(Path).MultiFind(Mesh, Materials);
+		for (const FString& Material : Materials)
+		{
+			FString Version, Error;
+			Entry.Path = Material;
+			if (Entry.Path.IsEmpty()) return false;
+			if (!Library.ResolveVersion(Entry, Version, Error))
+			{
+				Diagnostics.Add(Path + TEXT(": ") + Error);
+				return false;
+			}
+			Candidates.Add(Root / (Entry.Path + TEXT(".") + Version));
+		}
+	}
+	return !Candidates.IsEmpty();
+}
+
 bool FREMaterialResolver::Resolve(
     const FString& MeshSource, const TArray<FString>& MaterialNames, TMap<FString, FREMaterial>& Resolved, TArray<FString>& ChosenSources, TArray<FString>& AmbiguousNames)
 {
@@ -212,17 +262,17 @@ bool FREMaterialResolver::Resolve(
 		Diagnostics.Add(MeshSource + TEXT(": mesh is outside platform root"));
 		return false;
 	}
-	const TArray<int32>* Groups = MeshGroups.Find(Mesh);
-	if (!Groups)
-	{
-		return false;
-	}
 	TSet<FString> CandidateSet;
-	for (int32 Group : *Groups)
+	const bool bRendererPairs = Library.Game == TEXT("DMC5");
+	if (bRendererPairs)
 	{
-		for (const FString& Path : ResourceGroups[Group].MaterialPaths)
+		if (!FindRendererMaterials(Mesh, CandidateSet)) return false;
+	}
+	else if (const TArray<int32>* Groups = MeshGroups.Find(Mesh))
+	{
+		for (int32 Group : *Groups)
 		{
-			CandidateSet.Add(Path);
+			for (const FString& Path : ResourceGroups[Group].MaterialPaths) CandidateSet.Add(Path);
 		}
 	}
 	TArray<FString> Candidates = CandidateSet.Array();
@@ -233,6 +283,8 @@ bool FREMaterialResolver::Resolve(
 		const FMaterialIndex& Index = IndexMaterial(Candidate);
 		if (!Algo::AllOf(MaterialNames, [&](const FString& Name) { return Index.Signatures.Contains(Name); }))
 		{
+			// An explicitly assigned variant with missing definitions cannot establish standalone slot consensus.
+			if (bRendererPairs) return false;
 			continue;
 		}
 		for (const FString& Name : MaterialNames)

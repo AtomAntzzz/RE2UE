@@ -45,8 +45,10 @@ private:
 	TMap<FString, TArray<int32>> MeshGroups;
 	TMap<FString, FMaterialIndex> MaterialIndices;
 	TMap<FString, TArray<FString>> Owners;
+	TMap<FString, TMultiMap<FString, FString>> RendererMaterials;
 	TArray<FString> Diagnostics;
 
+	bool FindRendererMaterials(const FString& Mesh, TSet<FString>& Candidates);
 	void BuildIndex();
 	void IndexResources(const FString& Path, bool bScene);
 	const FMaterialIndex& IndexMaterial(const FString& Path);
