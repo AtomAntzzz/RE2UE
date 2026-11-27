@@ -92,7 +92,7 @@ bool FREMotfsmSurveyTest::RunTest(const FString&)
 		FString Error;
 		const bool bLoaded = FFileHelper::LoadFileToArray(Bytes, *Source);
 		const bool bReadable = bLoaded && RE2UE::ReadMotfsm(Bytes, Source, Fsm, Error);
-		const bool bUnsupported = Error.Contains(TEXT("unknown DD2 MOTFSM type/CRC"));
+		const bool bUnsupported = Error.Contains(TEXT("unknown MOTFSM type/CRC"));
 		Readable += bReadable;
 		UnsupportedSchema += !bReadable && bUnsupported;
 		OtherFailures += !bReadable && !bUnsupported;
@@ -323,7 +323,7 @@ bool FREMotfsmSchemaVariantTest::RunTest(const FString&)
 	const uint32 UnknownCRC = 0x12345678;
 	FMemory::Memcpy(Bytes.GetData() + Tree + Action + Info + 2829 * 8 + 4, &UnknownCRC, 4);
 	TestFalse(TEXT("Unknown variant is not accepted by type name or matching fields"), RE2UE::ReadMotfsm(Bytes, Source, Fsm, Error));
-	TestTrue(TEXT("Unknown CRC remains explicit"), Error.Contains(TEXT("unknown DD2 MOTFSM type/CRC")));
+	TestTrue(TEXT("Unknown CRC remains explicit"), Error.Contains(TEXT("unknown MOTFSM type/CRC")) && Error.Contains(TEXT("/12345678")));
 	TestTrue(TEXT("Unknown schema publishes no graph"), Fsm.Nodes.IsEmpty());
 	return true;
 }

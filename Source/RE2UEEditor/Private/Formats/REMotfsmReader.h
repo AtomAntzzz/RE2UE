@@ -18,6 +18,7 @@ struct FREMotionFsm
 	uint32 Version = 0;
 	TArray<FREMotionFsmNode> Nodes;
 	TArray<FString> ResourcePaths;
+	TArray<uint32> UnresolvedTransitionMaps;
 	// Full structural and schema-decoded RSZ data. Game-specific action execution is not implied.
 	TSharedPtr<FJsonObject> Metadata;
 };

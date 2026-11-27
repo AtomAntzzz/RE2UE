@@ -28,9 +28,9 @@ namespace
 	{
 		TMap<uint64, TSharedPtr<FJsonObject>> Types;
 		FString Error;
-		FFsmSchema()
+		explicit FFsmSchema(TArray<const TCHAR*> Files)
 		{
-			for (const TCHAR* File : {TEXT("DD2Motfsm.json"), TEXT("PragmataMotfsm.json"), TEXT("MHWFsmv2.json"), TEXT("OnimushaWOTSFsmv2.json")})
+			for (const TCHAR* File : Files)
 			{
 				FString Text;
 				TSharedPtr<FJsonObject> Json;
@@ -66,12 +66,24 @@ namespace
 		}
 	};
 
+	const FFsmSchema& SchemaFor(bool bDmc5)
+	{
+		if (bDmc5)
+		{
+			static const FFsmSchema Dmc5({TEXT("DMC5Motfsm.json")});
+			return Dmc5;
+		}
+		static const FFsmSchema Other({TEXT("DD2Motfsm.json"), TEXT("PragmataMotfsm.json"), TEXT("MHWFsmv2.json"), TEXT("OnimushaWOTSFsmv2.json")});
+		return Other;
+	}
+
 	class FFsmReader
 	{
 	public:
 		FREBinaryReader R;
 		uint64 P = 0, End;
 		FREMotionFsm Parsed;
+		bool bDmc5 = false;
 		FFsmReader(TConstArrayView<uint8> Bytes, const FString& Source, FString& Error) : R(Bytes, Source, Error), End(Bytes.Num()) {}
 		bool Range(uint64 Offset, uint64 Count, uint64 Stride, const TCHAR* Field)
 		{
@@ -163,14 +175,15 @@ namespace
 			const uint32 Count = Get<uint32>(TEXT("state count"));
 			FValues Result;
 			const uint32 Width = bEntry ? 3 : 5;
-			if (!Range(P, Count, (Width + 1) * 4, TEXT("state records")))
+			const bool bEvents = !bEntry || !bDmc5;
+			if (!Range(P, Count, (Width + int32(bEvents)) * 4, TEXT("state records")))
 			{
 				return Result;
 			}
 			TArray<TArray<uint32>> Events, Cols;
 			for (uint32 I = 0; I < Count && R.Ok(); ++I)
 			{
-				Events.Add(Counted());
+				Events.Add(bEvents ? Counted() : TArray<uint32>());
 			}
 			for (uint32 C = 0; C < Width && R.Ok(); ++C)
 			{
@@ -208,9 +221,9 @@ namespace
 			const uint32 ObjectCount = Get<uint32>(TEXT("object count")), InstanceCount = Get<uint32>(TEXT("instance count"));
 			const uint64 UserCount = Get<uint64>(TEXT("userdata count"));
 			const uint64 InfoOffset = Get<uint64>(TEXT("instance offset")), DataOffset = Get<uint64>(TEXT("data offset")), UserOffset = Get<uint64>(TEXT("userdata offset"));
-			if (Magic != 0x5a5352 || Version != 16 || InfoOffset > Limit - Base || DataOffset > Limit - Base || UserOffset > Limit - Base || !InstanceCount)
+			if (Magic != 0x5a5352 || Version != (bDmc5 ? 8 : 16) || InfoOffset > Limit - Base || DataOffset > Limit - Base || UserOffset > Limit - Base || !InstanceCount)
 			{
-				R.Fail(TEXT("RSZ header"), Base, TEXT("invalid RSZ16 header"));
+				R.Fail(TEXT("RSZ header"), Base, TEXT("invalid RSZ header for this game"));
 				return nullptr;
 			}
 			const TArray<uint32> Objects = Words(ObjectCount);
@@ -226,15 +239,35 @@ namespace
 				Types.Emplace(Type, CRC);
 			}
 			P = Base + UserOffset;
-			if (!Range(P, UserCount, 16, TEXT("userdata table")))
+			if (!Range(P, UserCount, bDmc5 ? 24 : 16, TEXT("userdata table")))
 			{
 				return nullptr;
 			}
 			TMap<uint32, FString> Userdata;
+			TMap<uint32, TSharedPtr<FJsonObject>> InlineUserdata;
 			for (uint64 I = 0; I < UserCount && R.Ok(); ++I)
 			{
 				const uint32 Index = Get<uint32>(TEXT("userdata instance"));
-				Get<uint32>(TEXT("userdata hash"));
+				const uint32 TypeHash = Get<uint32>(TEXT("userdata hash"));
+				if (bDmc5)
+				{
+					const uint32 PathHash = Get<uint32>(TEXT("userdata path hash")), Size = Get<uint32>(TEXT("embedded RSZ size"));
+					const uint64 Offset = Get<uint64>(TEXT("embedded RSZ offset"));
+					if (Index >= InstanceCount || InlineUserdata.Contains(Index) || Offset < UserOffset + UserCount * 24 || Offset > DataOffset || Size > DataOffset - Offset)
+					{
+						R.Fail(TEXT("embedded userdata"), P, TEXT("invalid index or range"));
+						return nullptr;
+					}
+					const uint64 Resume = P;
+					auto Embedded = Rsz(Base + Offset, Base + Offset + Size, Schema);
+					if (!Embedded) return nullptr;
+					Embedded->SetNumberField(TEXT("typeHash"), TypeHash);
+					Embedded->SetNumberField(TEXT("pathHash"), PathHash);
+					InlineUserdata.Add(Index, Embedded);
+					P = Resume;
+					End = Limit;
+					continue;
+				}
 				const uint64 Offset = Get<uint64>(TEXT("userdata path"));
 				if (Index >= InstanceCount || Offset >= Limit - Base || Userdata.Contains(Index))
 				{
@@ -266,7 +299,11 @@ namespace
 				Instance->SetStringField(TEXT("crc"), FString::Printf(TEXT("%08x"), Types[I].Value));
 				Instance->SetStringField(TEXT("type"), Type->GetStringField(TEXT("name")));
 				Instance->SetNumberField(TEXT("offset"), double(P));
-				if (const FString* Path = Userdata.Find(I))
+				if (const auto* Embedded = InlineUserdata.Find(I))
+				{
+					Instance->SetObjectField(TEXT("embeddedUserdata"), *Embedded);
+				}
+				else if (const FString* Path = Userdata.Find(I))
 				{
 					Instance->SetStringField(TEXT("userdata"), *Path);
 				}
@@ -439,43 +476,46 @@ static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 
 	Out = {};
 	FFsmReader C(Bytes, Source, Error);
 	auto& R = C.R;
-	static const FFsmSchema Schema;
+	const bool bMotionContainer = BehaviorVersion == 0;
+	const uint32 ContainerVersion = bMotionContainer ? R.Read<uint32>(0, TEXT("motion FSM version")) : BehaviorVersion;
+	const bool bDmc5 = bMotionContainer ? ContainerVersion == 31 : BehaviorVersion == 30;
+	C.bDmc5 = bDmc5;
+	const FFsmSchema& Schema = SchemaFor(bDmc5);
 	if (!Schema.Error.IsEmpty())
 	{
 		Error = Schema.Error;
 		return false;
 	}
-	const bool bMotionContainer = BehaviorVersion == 0;
 	uint64 Tree = 0, TreeSize = Bytes.Num(), Map = 0, Data = 0;
 	uint32 MapCount = 0, DataCount = 0;
 	if (bMotionContainer)
 	{
-		if (!R.Range(0, 80, 1, TEXT("MOTFSM45 header")) || R.Read<uint32>(0, TEXT("version")) != 45 || R.Read<uint32>(4, TEXT("magic")) != 0x3273666d)
+		if (!R.Range(0, bDmc5 ? 64 : 80, 1, TEXT("MOTFSM header")) || (!bDmc5 && ContainerVersion != 45) || R.Read<uint32>(4, TEXT("magic")) != 0x3273666d)
 		{
-			return R.Fail(TEXT("header"), 0, TEXT("expected MOTFSM2.45"));
+			return R.Fail(TEXT("header"), 0, TEXT("expected MOTFSM2.31 or .45"));
 		}
 		Tree = R.Read<uint64>(16, TEXT("BHVT offset"));
 		Map = R.Read<uint64>(24, TEXT("transition map"));
 		Data = R.Read<uint64>(32, TEXT("transition data"));
-		const uint64 Info = R.Read<uint64>(48, TEXT("tree info"));
-		MapCount = R.Read<uint32>(56, TEXT("map count"));
-		DataCount = R.Read<uint32>(60, TEXT("transition count"));
-		if (!R.Range(Info, 1, 4, TEXT("tree size")) || !R.Range(Map, MapCount, 8, TEXT("transition map")) || !R.Range(Data, DataCount, 40, TEXT("transition data")))
+		const uint64 Info = R.Read<uint64>(bDmc5 ? 40 : 48, TEXT("tree info"));
+		MapCount = R.Read<uint32>(bDmc5 ? 48 : 56, TEXT("map count"));
+		DataCount = R.Read<uint32>(bDmc5 ? 52 : 60, TEXT("transition count"));
+		if (!R.Range(Info, 1, 4, TEXT("tree size")) || !R.Range(Map, MapCount, 8, TEXT("transition map")) || !R.Range(Data, DataCount, bDmc5 ? 24 : 40, TEXT("transition data")))
 		{
 			return false;
 		}
 		TreeSize = R.Read<uint32>(Info, TEXT("tree size"));
-		if (Tree < 80)
+		if (Tree < (bDmc5 ? 64u : 80u))
 		{
 			return R.Fail(TEXT("BHVT"), Tree, TEXT("tree overlaps motion header"));
 		}
 	}
-	else if (BehaviorVersion != 41 && BehaviorVersion != 42)
+	else if (!bDmc5 && BehaviorVersion != 41 && BehaviorVersion != 42)
 	{
-		return R.Fail(TEXT("FSMV2 version"), 0, TEXT("expected explicit version 41 or 42"));
+		return R.Fail(TEXT("FSMV2 version"), 0, TEXT("expected explicit version 30, 41 or 42"));
 	}
-	const uint64 SectionTable = BehaviorVersion == 41 ? 8 : 12;
-	const uint64 TreeHeaderSize = SectionTable + 18 * 8;
+	const uint64 SectionTable = (BehaviorVersion == 41 || bDmc5) ? 8 : 12;
+	const uint64 TreeHeaderSize = SectionTable + (bDmc5 ? 17 : 18) * 8;
 	if (!R.Range(Tree, TreeHeaderSize, 1, TEXT("BHVT header")) || R.Read<uint32>(Tree, TEXT("BHVT magic")) != 0x54564842 || !R.Range(Tree, TreeSize, 1, TEXT("BHVT data")) || TreeSize < TreeHeaderSize)
 	{
 		return R.Fail(TEXT("BHVT"), Tree, TEXT("invalid tree header"));
@@ -503,7 +543,9 @@ static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 
 	auto Header = MakeShared<FJsonObject>();
 	for (int32 I = 0; I < 18; ++I)
 	{
-		const uint64 Relative = R.Read<uint64>(Tree + SectionTable + I * 8, TEXT("BHVT section offset"));
+		if (bDmc5 && I == 14) continue;
+		const int32 TableIndex = bDmc5 && I > 14 ? I - 1 : I;
+		const uint64 Relative = R.Read<uint64>(Tree + SectionTable + TableIndex * 8, TEXT("BHVT section offset"));
 		if (Relative < TreeHeaderSize || Relative >= TreeSize)
 		{
 			return R.Fail(TEXT("BHVT section"), Tree + SectionTable + I * 8, TEXT("section outside tree"));
@@ -511,7 +553,8 @@ static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 
 		Offsets[I] = Tree + Relative;
 		Header->SetNumberField(Names[I], double(Relative));
 	}
-	C.Parsed.Version = bMotionContainer ? 45 : BehaviorVersion;
+	if (bDmc5) Offsets[14] = Offsets[15];
+	C.Parsed.Version = ContainerVersion;
 	C.P = Offsets[0];
 	C.End = Offsets[1];
 	const uint32 NodeCount = C.Get<uint32>(TEXT("node count"));
@@ -605,7 +648,7 @@ static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 
 	{
 		Metadata->SetNumberField(TEXT("bhvtExtra08"), R.Read<uint32>(Tree + 8, TEXT("BHVT extra word")));
 	}
-	if (bMotionContainer)
+	if (bMotionContainer && !bDmc5)
 	{
 		Metadata->SetNumberField(TEXT("headerExtra44"), R.Read<uint32>(68, TEXT("header extra word")));
 	}
@@ -634,7 +677,7 @@ static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 
 	// All boundaries come from the already validated BHVT offset table.
 	auto RawSections = MakeShared<FJsonObject>();
 	auto DecodedSections = MakeShared<FJsonObject>();
-	for (int32 I : {14, 15, 16, 17})
+	for (int32 I = bDmc5 ? 15 : 14; I < 18; ++I)
 	{
 		uint64 Limit = Tree + TreeSize;
 		for (uint64 Offset : Offsets)
@@ -835,13 +878,13 @@ static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 
 	for (uint32 I = 0; I < DataCount; ++I)
 	{
 		// Forty-byte records are verified. DD2 semantic field positions are not inferred from other games.
-		TransitionData.Add(MakeShared<FJsonValueArray>(Numbers(C.Words(10))));
+		TransitionData.Add(MakeShared<FJsonValueArray>(Numbers(C.Words(bDmc5 ? 6 : 10))));
 	}
 	Metadata->SetArrayField(TEXT("transitionMap"), Maps);
 	Metadata->SetArrayField(TEXT("transitionDataWords"), TransitionData);
 	if (bMotionContainer)
 	{
-		Metadata->SetNumberField(TEXT("startTransitionDataIndex"), R.Read<uint32>(64, TEXT("start transition index")));
+		Metadata->SetNumberField(TEXT("startTransitionDataIndex"), R.Read<uint32>(bDmc5 ? 56 : 64, TEXT("start transition index")));
 	}
 	struct FActionReference
 	{
@@ -967,7 +1010,9 @@ static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 
 			const auto& State = StateValue->AsArray();
 			const uint64 Target = uint64(uint32(State[0]->AsNumber())) | (uint64(uint32(State[3]->AsNumber())) << 32);
 			const uint32 MapID = uint32(State[2]->AsNumber());
-			if (!NodeIndexes.Contains(Target) || (bMotionContainer && MapID != 0 && !MapIndexes.Contains(MapID)) ||
+			const bool bMissingMap = bMotionContainer && MapID != 0 && !MapIndexes.Contains(MapID);
+			if (bDmc5 && bMissingMap) C.Parsed.UnresolvedTransitionMaps.AddUnique(MapID);
+			if (!NodeIndexes.Contains(Target) || (!bDmc5 && bMissingMap) ||
 			    !CheckReference(uint32(State[1]->AsNumber()), TEXT("conditions"), TEXT("staticConditions")))
 			{
 				return R.Fail(TEXT("all-state transition"), Offsets[0], TEXT("invalid node, map or condition reference"));
@@ -1004,6 +1049,7 @@ static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 
 		NodeValues.Add(MakeShared<FJsonValueObject>(Node.Data));
 	}
 	Metadata->SetArrayField(TEXT("nodes"), NodeValues);
+	if (bDmc5) Metadata->SetArrayField(TEXT("unresolvedTransitionMaps"), Numbers(C.Parsed.UnresolvedTransitionMaps));
 	C.Parsed.Metadata = Metadata;
 	if (!R.Ok())
 	{
