@@ -234,10 +234,11 @@ bool FRESourceOptionsWindowTest::RunTest(const FString&)
 			if (Ticks < 8) return;
 			const auto Dialog = Slate.GetActiveModalWindow().ToSharedRef();
 			TArray<TSharedRef<SWidget>> Widgets{Dialog};
-			bool bClip = false, bConfirmEnabled = false, bShowsShadow = false;
+			bool bClip = false, bConfirmEnabled = false, bShowsShadow = false, bHasSplitter = false;
 			for (int32 I = 0; I < Widgets.Num(); ++I)
 			{
 				bClip |= Widgets[I]->GetTag() == TEXT("RE2UE.MotionClip");
+				bHasSplitter |= Widgets[I]->GetTag() == TEXT("RE2UE.MotionClipSplitter");
 				if (Widgets[I]->GetTypeAsString() == TEXT("STextBlock"))
 					bShowsShadow |= StaticCastSharedRef<STextBlock>(Widgets[I])->GetText().EqualTo(RE2UE::ImportOptionLabel(TEXT("bImportShadowMesh")));
 				if (Widgets[I]->GetTag() == TEXT("RE2UE.ConfirmImport")) bConfirmEnabled = Widgets[I]->IsEnabled();
@@ -245,6 +246,7 @@ bool FRESourceOptionsWindowTest::RunTest(const FString&)
 				for (int32 J = 0; J < Children->Num(); ++J) Widgets.Add(Children->GetChildAt(J));
 			}
 			if ((bMotion ? !bClip : !bConfirmEnabled) && Ticks < 360) return;
+			TestEqual(TEXT("Motion list uses a vertical splitter while mesh does not"), bHasSplitter, bMotion);
 			if (!bMotion) TestFalse(TEXT("MPLY without dedicated shadow never presents a shadow option"), bShowsShadow);
 			TestTrue(TEXT("Source-specific options and required target match the real source"), bMotion ? bClip && !bConfirmEnabled : bConfirmEnabled);
 			if (!GUsingNullRHI)

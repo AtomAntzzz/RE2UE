@@ -36,6 +36,21 @@ bool FRESceneChainPickerSelectionTest::RunTest(const FString&)
 	Picker->ApplySearch(FText::GetEmpty());
 
 	TestEqual(TEXT("All scene nodes initially included"), Picker->CheckState(File), ECheckBoxState::Checked);
+	{
+		TArray<TSharedRef<SWidget>> Queue{Picker};
+		TSharedPtr<SWidget> LoadButton;
+		for (int32 I = 0; I < Queue.Num() && !LoadButton; ++I)
+		{
+			if (Queue[I]->GetTag() == TEXT("RE2UE.LoadSceneChainSelection")) LoadButton = Queue[I];
+			else if (FChildren* Children = Queue[I]->GetChildren())
+				for (int32 J = 0; J < Children->Num(); ++J) Queue.Add(Children->GetChildAt(J));
+		}
+		if (TestTrue(TEXT("Load button exists"), LoadButton.IsValid()))
+		{
+			LoadButton->UpdateAllAttributes();
+			TestEqual(TEXT("Loaded scene tree hides the load button"), LoadButton->GetVisibility(), EVisibility::Collapsed);
+		}
+	}
 	Picker->SelectSubtree(File, false);
 	TestEqual(TEXT("Deselecting the source clears every descendant"), Picker->CheckState(Parent), ECheckBoxState::Unchecked);
 	TestFalse(TEXT("An empty source selection blocks import"), Picker->GetValidationError().IsEmpty());

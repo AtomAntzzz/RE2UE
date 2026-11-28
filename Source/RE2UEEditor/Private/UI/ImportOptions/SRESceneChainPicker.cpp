@@ -77,7 +77,9 @@ void SRESceneChainPicker::Construct(const FArguments& Args)
 			})
 		]
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left)
-		[SNew(SButton).Text(Title).IsEnabled_Lambda([this] { return !bLoadingStarted; }).OnClicked(StartReading)]
+		[SNew(SButton).Tag("RE2UE.LoadSceneChainSelection").Text(Title).IsEnabled_Lambda([this] { return !bLoadingStarted; })
+			.Visibility_Lambda([this] { return Sources.IsEmpty() ? EVisibility::Visible : EVisibility::Collapsed; })
+			.OnClicked(StartReading)]
 		+ SVerticalBox::Slot().AutoHeight()
 		[SNew(STextBlock).AutoWrapText(true).Text_Lambda([this]
 		{

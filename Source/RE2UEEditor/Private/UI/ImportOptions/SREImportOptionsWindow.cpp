@@ -33,6 +33,7 @@
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SScrollBox.h"
+#include "Widgets/Layout/SSplitter.h"
 #include "Widgets/Layout/SWrapBox.h"
 #include "Widgets/Text/STextBlock.h"
 
@@ -118,11 +119,15 @@ private:
 	void LoadOrSavePreferences(bool bSave);
 	void StartMeshPreview();
 	void UpdateSkeletonCheck();
+	void UpdateBodyLayout();
 	void RefreshValidation();
 	FReply Confirm();
 	TMap<EImportPage, FText> PageProblems;
 	FText ValidationSummary;
 	TSharedPtr<SComboButton> DestinationButton;
+	TSharedPtr<SBox> BodyBox;
+	TSharedPtr<SWidget> MaterialSlots;
+	bool bShowingClips = false;
 	bool BankSetup() const { return bPlayerBank && Model->Request.AnimationOptions.MotbankImportMode == EREMotbankImportMode::LocomotionSetup; }
 	bool NeedsLocomotion() const { return BankSetup() || (bCh00 && Model->Request.LocomotionOptions.bGenerateLocomotionSetup); }
 	FString& Target() { return Model->Request.Mode == EREImportMode::Flat ? Model->Request.FlatTarget : Model->Request.ImportRoot; }
@@ -283,12 +288,31 @@ TSharedRef<SWidget> SREImportPanel::FolderPicker()
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(6)
 			[SNew(SButton).Tag("RE2UE.UseImportFolder").Text(LOCTEXT("UseImportFolder", "Use This Folder"))
 				.IsEnabled_Lambda([Choice] { return !Choice->IsEmpty(); })
-				.OnClicked_Lambda([this, Choice]
+				.OnClicked_Lambda([Weak = TWeakPtr<SREImportPanel>(SharedThis(this)), Choice]
 				{
-					Target() = *Choice;
-					DestinationButton->SetIsOpen(false);
+					if (const auto Panel = Weak.Pin())
+					{
+						Panel->Target() = *Choice;
+						if (Panel->DestinationButton) Panel->DestinationButton->SetIsOpen(false);
+					}
 					return FReply::Handled();
 				})]];
+}
+
+void SREImportPanel::UpdateBodyLayout()
+{
+	const bool bWantClips = Current == EImportPage::Animation && Clips && !bSingleMot && (!BankSetup() || bOtherAnimation);
+	if (bWantClips == bShowingClips) return;
+	bShowingClips = bWantClips;
+	if (!bShowingClips)
+	{
+		BodyBox->SetContent(Details.ToSharedRef());
+		return;
+	}
+	BodyBox->SetContent(
+		SNew(SSplitter).Tag("RE2UE.MotionClipSplitter").Orientation(Orient_Vertical).PhysicalSplitterHandleSize(4.f)
+		+ SSplitter::Slot().Value(0.58f).MinSize(120.f)[Details.ToSharedRef()]
+		+ SSplitter::Slot().Value(0.42f).MinSize(120.f)[SNew(SBox).Padding(8, 2)[Clips.ToSharedRef()]]);
 }
 
 void SREImportPanel::RefreshValidation()
@@ -427,13 +451,9 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 			}
 			if (Name == TEXT("ExcludedSlots"))
 			{
-				if (R.AssetKeys.Num() == 1)
+				if (MaterialSlots)
 				{
-					FString Source, Error;
-					if (Library->SourcePath(*Library->ByKey.FindChecked(R.AssetKeys[0]), Binding.Root, Binding.Platform, Source, Error))
-					{
-						Category(Cat).AddCustomRow(LOCTEXT("PanelMaterialRecords", "Material Records")).WholeRowContent()[RE2UE::MakeMaterialSlotPicker(Source, Model.Get())];
-					}
+					Category(Cat).AddCustomRow(LOCTEXT("PanelMaterialRecords", "Material Records")).WholeRowContent()[MaterialSlots.ToSharedRef()];
 				}
 				continue;
 			}
@@ -574,6 +594,14 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 		SceneNodes = SNew(SRESceneChainPicker).Library(Library).Binding(Binding).AssetKeys(*Keys).SceneSettings(&R.SceneOptions);
 	if (const auto* Keys = Groups.Find(EImportPage::Chain))
 		ChainGroups = SNew(SRESceneChainPicker).Library(Library).Binding(Binding).AssetKeys(*Keys).ChainSettings(&R.ChainOptions).TargetMeshPath(&R.ChainTargetMesh);
+	if (R.AssetKeys.Num() == 1 && Groups.Contains(EImportPage::Material))
+	{
+		FString Source, Error;
+		if (Library->SourcePath(*Library->ByKey.FindChecked(R.AssetKeys[0]), Binding.Root, Binding.Platform, Source, Error))
+		{
+			MaterialSlots = RE2UE::MakeMaterialSlotPicker(Source, Model.Get());
+		}
+	}
 	bMixed = Groups.Num() > 1;
 	Current = bMixed ? EImportPage::Common : Groups.CreateConstIterator().Key();
 	if (MeshKeys.Num() == 1) StartMeshPreview();
@@ -599,6 +627,7 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 		    Name == TEXT("bGenerateLocomotionSetup") || Name == TEXT("bImportMaterials"))
 		{
 			UpdateSkeletonCheck();
+			UpdateBodyLayout();
 			Details->RequestForceRefresh();
 		}
 	});
@@ -621,6 +650,7 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 			    {
 				    if (Current == Page) return;
 				    Current = Page;
+				    UpdateBodyLayout();
 				    Details->ForceRefresh();
 			    })
 			    .ToolTipText_Lambda([this, Page]{ return PageProblems.FindRef(Page); })
@@ -658,14 +688,12 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 					Clips->RefreshSelection();
 				}
 				UpdateSkeletonCheck();
+				UpdateBodyLayout();
 				Details->ForceRefresh();
 				return FReply::Handled();
 			})]]
 		+ SVerticalBox::Slot().AutoHeight().Padding(8,0)[Tabs]
-		+ SVerticalBox::Slot().FillHeight(1)[Details.ToSharedRef()]
-		+ SVerticalBox::Slot().FillHeight(0.85f).Padding(8,2)
-		[SNew(SBox).Visibility_Lambda([this]{ return Current == EImportPage::Animation && Clips && !bSingleMot && (!BankSetup() || bOtherAnimation) ?
-			EVisibility::Visible : EVisibility::Collapsed; })[Clips ? StaticCastSharedRef<SWidget>(Clips.ToSharedRef()) : SNullWidget::NullWidget]]
+		+ SVerticalBox::Slot().FillHeight(1)[SAssignNew(BodyBox, SBox)[Details.ToSharedRef()]]
 		+ SVerticalBox::Slot().AutoHeight().Padding(12, 8)
 		[SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).Padding(0,0,8,0)
@@ -684,6 +712,7 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 			[SNew(SButton).Text(LOCTEXT("Cancel", "Cancel")).OnClicked_Lambda([this]
 				{ Owner.Pin()->RequestDestroyWindow(); return FReply::Handled(); })]]];
+	UpdateBodyLayout();
 	Window->SetWidgetToFocusOnActivate(PageProblems.IsEmpty() ? StaticCastSharedRef<SWidget>(ConfirmButton.ToSharedRef()) : AsShared());
 }
 // clang-format on
