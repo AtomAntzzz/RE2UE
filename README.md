@@ -20,7 +20,11 @@ UE 5.8 / Win64 编辑器插件：浏览 `.reassetlib` 索引和缩略图，从�
 4. 搜索并选择资源。Validate 检查来源和必需依赖；Import 自动做相同必要检查，无需先 Validate。
 5. Import 在 ImportRoot 下保留原目录；Flat Import 把主资产和新依赖放进选定目录。拖入原生 Content Browser 后也可以选这两种模式，菜单显示最终目标。
 
-Override 默认关闭：已有主资产跳过，兼容依赖复用，不比较内容哈希。开启则更新同类型对象，保留引用；类型不匹配和同批不同来源撞目标会阻塞。引擎来源信息直接使用 `UAssetImportData::Update()`，其原生 MD5 不做特殊绕行。
+浏览器导入（含拖放和平铺导入）会先打开 UE 风格的“导入选项”。每次默认勾选“替换已有资产”，更新同类型对象并保留引用；取消勾选会跳过已有主资产并复用兼容依赖。窗口中的选择适用于本批，取消或关闭窗口可放弃导入。
+
+- MESH（含带骨骼的 MPLY）可指定已有 Skeleton。仅带蒙皮的网格使用此选项；留空沿用自动生成骨骼的流程。共享时按骨名和直接父骨骼匹配，允许目标骨架包含额外骨骼。主网格和阴影网格使用同一骨骼。
+- MOT / MOTLIST / MOTBANK 可选动画骨骼。支持角色移动配置的 MOTBANK 或 MOTFSM2 可选角色网格；ch00 移动配置及独立 CHAIN / CHAIN2 物理导入需要相应的目标网格。
+- 静态树木 STMESH、TEX、MDF2、常规状态机、SCN 和预制体 PFB 使用通用覆盖选项。贴图用途、材质映射和场景依赖沿用各自的导入流程。
 
 MOTLIST / MOTBANK 导入可播放动画时选择已有角色 Skeleton。MOTBANK 展开所引用的动作列表，每个兼容动作生成 AnimSequence；重复引用保留独立输出。提取会补充 MOTLIST、UVAR 和 JMAP 依赖，已解析元数据、动作树、空动作和未绑定曲线保存为 `ML_` 源数据资产；仅有这些数据的源可不选 Skeleton。`ML_` 可在 Details 中查看 JSON，不是运行时动画库；未绑定曲线不生成动画。当前不执行动作库的选择、混合、变量或骨骼映射规则。旧资产需 Override 重导（或换目录），详见[离线支持与验收](docs/acceptance/2026-11-17-motion-offline.md)；游戏行为采集与 UE 规则对照见 [TODO](docs/TODO.md)。
 

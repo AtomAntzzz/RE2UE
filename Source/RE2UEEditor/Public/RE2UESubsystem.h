@@ -45,8 +45,6 @@ public:
 	void RegisterLibrary(TSharedPtr<FREAssetLibrary> Library);
 	TSet<FString> GetKnownAvailableKeys(const FString& BindingId) const;
 	void InvalidateLibrary(const FString& LibraryId);
-	void SetOverridePreference(bool bEnabled);
-	bool GetOverridePreference() const;
 
 private:
 #if WITH_DEV_AUTOMATION_TESTS

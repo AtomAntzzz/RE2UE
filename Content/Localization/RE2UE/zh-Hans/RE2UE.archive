@@ -421,12 +421,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Animation Import Options"
+						"Text": "Animation Skeleton"
 					},
 					"Translation": {
-						"Text": "动画导入选项"
+						"Text": "动画骨骼"
 					},
-					"Key": "AnimationImportOptions"
+					"Key": "AnimationSkeletonLabel"
 				},
 				{
 					"Source": {
@@ -580,6 +580,15 @@
 						"Text": "骨骼“{0}”在目标骨架中的父骨骼不同或缺失。"
 					},
 					"Key": "AnimationBoneParentMismatch"
+				},
+				{
+					"Source": {
+						"Text": "Bone '{0}' is missing or has a different parent in the selected Skeleton."
+					},
+					"Translation": {
+						"Text": "所选骨骼缺少骨骼“{0}”，或其父骨骼与源文件不同。"
+					},
+					"Key": "MeshBoneMismatch"
 				},
 				{
 					"Source": {
@@ -943,15 +952,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Chain Import Options"
-					},
-					"Translation": {
-						"Text": "骨骼链导入选项"
-					},
-					"Key": "ChainImportOptions"
-				},
-				{
-					"Source": {
 						"Text": "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import."
 					},
 					"Translation": {
@@ -1060,12 +1060,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose a Skeleton for motion clips, or select a Skeletal Mesh below to create a playable player demonstration. The generated movement graph is an editable UE approximation."
+						"Text": "Choose a Skeleton with matching bone names and parents, or clear the selection to generate one."
 					},
 					"Translation": {
-						"Text": "选择 Skeleton 可导入动作；也可在下方选择骨骼网格体，生成可操作的角色演示。生成的移动动画图可编辑，采用 UE 近似实现。"
+						"Text": "选择骨名和父子关系匹配的骨骼。留空会自动生成骨骼。"
 					},
-					"Key": "PlayerBankLocomotionHelp"
+					"Key": "MeshSkeletonHint"
 				},
 				{
 					"Source": {
@@ -1312,6 +1312,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Could not load the selected Skeleton."
+					},
+					"Translation": {
+						"Text": "无法加载所选骨骼。"
+					},
+					"Key": "MeshSkeletonMissing"
+				},
+				{
+					"Source": {
 						"Text": "Could not read a referenced scene. The containing folder is retained."
 					},
 					"Translation": {
@@ -1552,6 +1561,15 @@
 						"Text": "降序"
 					},
 					"Key": "DescendingOrder"
+				},
+				{
+					"Source": {
+						"Text": "Destination"
+					},
+					"Translation": {
+						"Text": "导入目录"
+					},
+					"Key": "ImportDestination"
 				},
 				{
 					"Source": {
@@ -2905,6 +2923,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Locomotion Mesh (required)"
+					},
+					"Translation": {
+						"Text": "移动角色网格（必选）"
+					},
+					"Key": "LocomotionMeshRequired"
+				},
+				{
+					"Source": {
 						"Text": "Locomotion Skeletal Mesh"
 					},
 					"Translation": {
@@ -3010,6 +3037,15 @@
 						"Text": "模型"
 					},
 					"Key": "ExtractKindMesh"
+				},
+				{
+					"Source": {
+						"Text": "Mesh Skeleton (optional)"
+					},
+					"Translation": {
+						"Text": "网格骨骼（可选）"
+					},
+					"Key": "MeshSkeletonLabel"
 				},
 				{
 					"Source": {
@@ -3526,12 +3562,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Original-path import root: {0}\n{1}"
+						"Text": "Original-path import root: {0}"
 					},
 					"Translation": {
-						"Text": "原路径导入根：{0}\n{1}"
+						"Text": "按原路径导入的根目录：{0}"
 					},
-					"Key": "OriginalPathImportRoot"
+					"Key": "OriginalPathDestination"
 				},
 				{
 					"Source": {
@@ -3544,48 +3580,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Override disabled: keep existing assets"
-					},
-					"Translation": {
-						"Text": "覆盖关闭：保留已有资产"
-					},
-					"Key": "OverrideDisabledKeepExistingAssets"
-				},
-				{
-					"Source": {
-						"Text": "Override disabled: keep matching assets"
-					},
-					"Translation": {
-						"Text": "覆盖关闭：保留同名资产"
-					},
-					"Key": "OverrideDisabledKeepMatchingAssets"
-				},
-				{
-					"Source": {
 						"Text": "Override enabled"
 					},
 					"Translation": {
 						"Text": "覆盖已有资产"
 					},
 					"Key": "TaskOverrideEnabled"
-				},
-				{
-					"Source": {
-						"Text": "Override enabled: update matching main assets and dependencies"
-					},
-					"Translation": {
-						"Text": "覆盖开启：更新同名主资产及依赖"
-					},
-					"Key": "OverrideEnabledUpdateMatchingMainAssetsAndDependencies"
-				},
-				{
-					"Source": {
-						"Text": "Override enabled: update matching main assets and dependencies"
-					},
-					"Translation": {
-						"Text": "覆盖开启：更新同名主资产及依赖"
-					},
-					"Key": "OverrideEnabledUpdateMatchingMainAssetsAndDependencies2"
 				},
 				{
 					"Source": {
@@ -3676,6 +3676,15 @@
 						"Text": "待处理"
 					},
 					"Key": "OutcomePending"
+				},
+				{
+					"Source": {
+						"Text": "Physics Mesh (required)"
+					},
+					"Translation": {
+						"Text": "物理目标网格（必选）"
+					},
+					"Key": "ChainPickerLabel"
 				},
 				{
 					"Source": {
@@ -4144,6 +4153,15 @@
 						"Text": "必需"
 					},
 					"Key": "TaskDependencyRequired"
+				},
+				{
+					"Source": {
+						"Text": "Required target for the Physics Asset and Post Process Animation Blueprint."
+					},
+					"Translation": {
+						"Text": "生成物理资产和后处理动画蓝图需要指定目标骨骼网格体。"
+					},
+					"Key": "ChainPickerHelp"
 				},
 				{
 					"Source": {
@@ -4723,33 +4741,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Select the character's Skeletal Mesh. Import creates a Physics Asset and a Post Process Animation Blueprint using Unreal Engine physics. The selected mesh's existing settings are preserved."
-					},
-					"Translation": {
-						"Text": "选择角色的骨骼网格体。导入会生成使用虚幻引擎物理的物理资产和后处理动画蓝图，并保留所选网格体原有设置。"
-					},
-					"Key": "ChainMeshHelp"
-				},
-				{
-					"Source": {
-						"Text": "Select the character's Skeletal Mesh. Its Skeleton is used to create the ch00 Animation Blueprint and playable character."
-					},
-					"Translation": {
-						"Text": "请选择角色的骨骼网格体。插件使用其骨架生成 ch00 动画蓝图和可操控角色。"
-					},
-					"Key": "LocomotionSkeletonHelp"
-				},
-				{
-					"Source": {
-						"Text": "Select the character's Skeleton to import playable motions. Sources containing only motion trees, empty actions or unbound curves can leave this blank and import reference data. The selected Skeleton is not modified."
-					},
-					"Translation": {
-						"Text": "请选择角色骨架以导入可播放动作。仅包含动作树、空动作或未绑定曲线的源文件可留空，导入参考数据。不会修改所选骨架。"
-					},
-					"Key": "AnimationSkeletonHelp"
-				},
-				{
-					"Source": {
 						"Text": "Select the game executable"
 					},
 					"Translation": {
@@ -4771,7 +4762,7 @@
 						"Text": "Select the imported character's Skeletal Mesh in Chain Import Options."
 					},
 					"Translation": {
-						"Text": "在骨骼链导入选项中选择已导入角色的骨骼网格体。"
+						"Text": "请在导入选项中选择已导入角色的骨骼网格体。"
 					},
 					"Key": "ChooseChainMesh"
 				},
@@ -4780,7 +4771,7 @@
 						"Text": "Select the imported character's Skeleton in Animation Import Options."
 					},
 					"Translation": {
-						"Text": "请在动画导入选项中选择已导入角色的骨架。"
+						"Text": "请在导入选项中选择已导入角色的骨骼。"
 					},
 					"Key": "ChooseCharacterSkeleton"
 				},
@@ -4999,6 +4990,15 @@
 						"Text": "来源"
 					},
 					"Key": "CreatorSource"
+				},
+				{
+					"Source": {
+						"Text": "Source"
+					},
+					"Translation": {
+						"Text": "源文件"
+					},
+					"Key": "ImportSourceLabel"
 				},
 				{
 					"Source": {
@@ -5263,6 +5263,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Target character for the playable locomotion setup."
+					},
+					"Translation": {
+						"Text": "选择用于生成可操控移动角色的骨骼网格体。"
+					},
+					"Key": "LocomotionPickerHelp"
+				},
+				{
+					"Source": {
+						"Text": "Target for playable clips. Leave empty for motion reference data. A selected locomotion mesh supplies its Skeleton."
+					},
+					"Translation": {
+						"Text": "用于可播放动画。仅导入动作参考数据时可留空。选择移动角色网格会带入该网格的骨骼。"
+					},
+					"Key": "AnimPickerHelp"
+				},
+				{
+					"Source": {
 						"Text": "Target missing"
 					},
 					"Translation": {
@@ -5341,6 +5359,15 @@
 						"Text": "编辑器未返回渲染后的缩略图"
 					},
 					"Key": "CreatorEmptyRender"
+				},
+				{
+					"Source": {
+						"Text": "The existing Skeletal Mesh uses a different Skeleton."
+					},
+					"Translation": {
+						"Text": "已有骨骼网格体使用了不同的骨骼。"
+					},
+					"Key": "KeptMeshSkeletonDiffers"
 				},
 				{
 					"Source": {
@@ -6313,6 +6340,15 @@
 						"Text": "已记录 {0} 项；完整清单见右键“查看检查 / 依赖结果”"
 					},
 					"Key": "DependencyCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} selected assets"
+					},
+					"Translation": {
+						"Text": "已选择 {0} 项资产"
+					},
+					"Key": "ImportSelectedCount"
 				},
 				{
 					"Source": {

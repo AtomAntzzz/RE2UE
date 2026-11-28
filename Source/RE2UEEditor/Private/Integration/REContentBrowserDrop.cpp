@@ -45,12 +45,7 @@ bool FREContentBrowserDrop::OnDrop(const FAssetViewDragAndDropExtender::FPayload
 	const auto Op = StaticCastSharedPtr<FREAssetDragDropOp>(Payload.DragDropOp);
 	const FString FlatTarget = PackageDirectory(Payload.PackagePaths[0]);
 	FMenuBuilder Menu(true, nullptr);
-	Menu.BeginSection(NAME_None,
-	    Op->bOverride
-	        ? NSLOCTEXT("RE2UE",
-	              "OverrideEnabledUpdateMatchingMainAssetsAndDependencies",
-	              "Override enabled: update matching main assets and dependencies")
-	        : NSLOCTEXT("RE2UE", "OverrideDisabledKeepExistingAssets", "Override disabled: keep existing assets"));
+	Menu.BeginSection(NAME_None);
 	Menu.AddMenuEntry(FText::Format(NSLOCTEXT("RE2UE", "OriginalPathImport", "Original-path Import → {0}"),
 	                      FText::FromString(Op->ImportRoot)),
 	    NSLOCTEXT("RE2UE",

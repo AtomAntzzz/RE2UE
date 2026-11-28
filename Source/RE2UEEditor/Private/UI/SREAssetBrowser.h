@@ -53,6 +53,7 @@ private:
 	friend class FREBrowserChromeLayoutTest;
 	friend class FREBrowserStartupTest;
 	friend class FREBrowserDropWorkflow;
+	friend class FREImportOptionsTest;
 	friend class FREBrowserFiltersTest;
 	friend class FRE4BrowserAcceptance;
 	friend class FREBrowserStatusCommand;
@@ -190,7 +191,6 @@ private:
 	bool bTaskWasRunning = false;
 	bool bResultsDirty = false;
 	FString LibraryPath;
-	bool bOverride = false;
 	bool bAvailableOnly = false;
 	bool bDescending = false;
 	bool bSortByName = true;
@@ -239,6 +239,7 @@ private:
 	FReply BeginDrag(const FGeometry&, const FPointerEvent&);
 	void RunSelection(bool bValidate, bool bFlat, const FString& Target = FString(), bool bRecheck = false, bool bPlace = false);
 	FREOperationRequest SelectionRequest() const;
+	bool ShowImportOptions(FREOperationRequest& Request);
 	void Submit(FREOperationRequest Request, bool bValidate);
 	void ShowTask(const FString& Id, const FREOperationRequest& Request, bool bValidate);
 	TSharedPtr<SWidget> SelectionMenu();

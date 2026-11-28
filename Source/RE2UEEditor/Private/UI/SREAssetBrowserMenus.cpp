@@ -59,13 +59,7 @@ FText SREAssetBrowser::ActionHint(bool bImport) const
 		    "ValidateSourcesDependenciesAndImportMappingsForTheSelected",
 		    "Validate sources, dependencies and import mappings for the selected assets");
 	}
-	return FText::Format(NSLOCTEXT("RE2UE", "OriginalPathImportRoot", "Original-path import root: {0}\n{1}"),
-	    FText::FromString(SelectionRequest().ImportRoot),
-	    bOverride
-	        ? NSLOCTEXT("RE2UE",
-	              "OverrideEnabledUpdateMatchingMainAssetsAndDependencies",
-	              "Override enabled: update matching main assets and dependencies")
-	        : NSLOCTEXT("RE2UE", "OverrideDisabledKeepExistingAssets", "Override disabled: keep existing assets"));
+	return FText::Format(NSLOCTEXT("RE2UE", "OriginalPathDestination", "Original-path import root: {0}"), FText::FromString(SelectionRequest().ImportRoot));
 }
 
 void SREAssetBrowser::BuildFilterOptions()
@@ -565,21 +559,6 @@ TSharedRef<SWidget> SREAssetBrowser::SettingsMenu()
 
 	Menu.BeginSection(TEXT("ImportOptions"),
 	    NSLOCTEXT("RE2UE", "ImportOptionsHeading", "Import Options"));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "OverrideReplaceMatchingAssets", "Replace Existing Assets"),
-	    NSLOCTEXT("RE2UE",
-	        "ReplaceMainAssetsAndDependenciesKeepExistingAssetsWhen",
-	        "Update matching Unreal assets and their dependencies during import. Turn this off to keep existing assets."),
-	    FSlateIcon(),
-	    FUIAction(FExecuteAction::CreateSPLambda(this,
-	                  [this]
-	{
-		bOverride = !bOverride;
-		GEditor->GetEditorSubsystem<URE2UESubsystem>()->SetOverridePreference(bOverride);
-	}),
-	        FCanExecuteAction(),
-	        FIsActionChecked::CreateSPLambda(this, [this] { return bOverride; })),
-	    NAME_None,
-	    EUserInterfaceActionType::ToggleButton);
 	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "UEImportTarget", "Import Folder…"),
 	    NSLOCTEXT("RE2UE",
 	        "RootFolderForOriginalPathImportsFlatImportAsks",

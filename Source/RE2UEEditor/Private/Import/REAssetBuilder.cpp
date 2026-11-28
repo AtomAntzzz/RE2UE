@@ -271,7 +271,7 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 	if (Prepared.Type == TEXT("mesh") || Prepared.Type == TEXT("stmesh"))
 	{
 		const bool bSkinned = !Prepared.Mesh.Bones.IsEmpty();
-		if (bSkinned)
+		if (bSkinned && Request.MeshSkeleton.IsEmpty())
 		{
 			Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("SKEL_")), Prepared.Source + TEXT("|skeleton"), USkeleton::StaticClass()});
 		}
@@ -382,7 +382,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			    TEXT("Preflight"),
 			    Request.ChainTargetMesh,
 			    NSLOCTEXT("RE2UE", "SelectChainMesh", "A target Skeletal Mesh is required to import bone physics.").ToString(),
-			    NSLOCTEXT("RE2UE", "ChooseChainMesh", "Select the imported character's Skeletal Mesh in Chain Import Options.").ToString());
+			    NSLOCTEXT("RE2UE", "ChooseChainMesh", "Select the imported character's Skeletal Mesh in Import Options.").ToString());
 			return false;
 		}
 		FString Error;
@@ -395,6 +395,20 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			    Prepared.Source,
 			    Error,
 			    NSLOCTEXT("RE2UE", "ChooseMatchingChainMesh", "Choose a Skeletal Mesh with matching source bone names and hierarchy.").ToString());
+			return false;
+		}
+	}
+	USkeleton* SharedSkeleton = nullptr;
+	if (!Request.MeshSkeleton.IsEmpty() && !Prepared.Mesh.Bones.IsEmpty())
+	{
+		SharedSkeleton = LoadObject<USkeleton>(nullptr, *Request.MeshSkeleton);
+		FString Error;
+		if (!SharedSkeleton || !CheckMeshSkeleton(Prepared.Mesh, *SharedSkeleton, Error) ||
+		    (Prepared.ShadowMesh && !CheckMeshSkeleton(*Prepared.ShadowMesh, *SharedSkeleton, Error)))
+		{
+			Issue(Result, TEXT("InvalidMeshSkeleton"), TEXT("Preflight"), Request.MeshSkeleton,
+			    SharedSkeleton ? Error : NSLOCTEXT("RE2UE", "MeshSkeletonMissing", "Could not load the selected Skeleton.").ToString(),
+			    NSLOCTEXT("RE2UE", "MeshSkeletonHint", "Choose a Skeleton with matching bone names and parents, or clear the selection to generate one.").ToString());
 			return false;
 		}
 	}
@@ -411,7 +425,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			    TEXT("Preflight"),
 			    Request.AnimationSkeleton,
 			    NSLOCTEXT("RE2UE", "SelectAnimationSkeleton", "A target Skeleton is required to import animations.").ToString(),
-			    NSLOCTEXT("RE2UE", "ChooseCharacterSkeleton", "Select the imported character's Skeleton in Animation Import Options.").ToString());
+			    NSLOCTEXT("RE2UE", "ChooseCharacterSkeleton", "Select the imported character's Skeleton in Import Options.").ToString());
 			return false;
 		}
 		if (Prepared.bAnimationMetadataOnly)
@@ -620,6 +634,13 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			    Target.Package,
 			    NSLOCTEXT("RE2UE", "ADifferentAssetTypeAlreadyExistsAtTheTarget", "A different asset type already exists at the target").ToString(),
 			    NSLOCTEXT("RE2UE", "SelectAnotherFolderExistingAssetsWillNotBeRenamed", "Select another folder; existing assets will not be renamed or deleted automatically").ToString());
+			return false;
+		}
+		if (SharedSkeleton && !Request.bReplaceExisting && Existing && Existing->IsA<USkeletalMesh>() && CastChecked<USkeletalMesh>(Existing)->GetSkeleton() != SharedSkeleton)
+		{
+			Issue(Result, TEXT("MeshSkeletonConflict"), TEXT("Preflight"), Target.Package,
+			    NSLOCTEXT("RE2UE", "KeptMeshSkeletonDiffers", "The existing Skeletal Mesh uses a different Skeleton.").ToString(),
+			    NSLOCTEXT("RE2UE", "EnableOverrideToUpdateExistingAssets", "Enable Override to update existing assets").ToString());
 			return false;
 		}
 		if (AnimationSkeleton && Existing && Existing->IsA<UAnimSequence>() && !Request.bReplaceExisting && CastChecked<UAnimSequence>(Existing)->GetSkeleton() != AnimationSkeleton)
@@ -934,7 +955,11 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		{
 			auto* Mesh = CastChecked<USkeletalMesh>(Acquire(MainPackage, USkeletalMesh::StaticClass(), bWrite));
 			bool bWriteSkeleton = false;
-			auto* Skeleton = bWrite ? CastChecked<USkeleton>(Acquire(TargetPackage(Request, Prepared.LogicalPath, TEXT("SKEL_")), USkeleton::StaticClass(), bWriteSkeleton)) : Mesh->GetSkeleton();
+			auto* Skeleton = SharedSkeleton;
+			if (!Skeleton)
+			{
+				Skeleton = bWrite ? CastChecked<USkeleton>(Acquire(TargetPackage(Request, Prepared.LogicalPath, TEXT("SKEL_")), USkeleton::StaticClass(), bWriteSkeleton)) : Mesh->GetSkeleton();
+			}
 			if (bWrite && !BuildSkeletal(Mesh, Skeleton, Prepared.Mesh, Materials, Prepared.Source, Error, bWriteSkeleton))
 			{
 				return Fail(MainPackage, Error);

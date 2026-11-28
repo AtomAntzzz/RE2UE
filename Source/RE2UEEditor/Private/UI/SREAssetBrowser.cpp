@@ -1,13 +1,9 @@
 #include "SREAssetBrowser.h"
 #include "Library/RE2UEBrowserSettings.h"
-#include "Operations/RELocomotionPreparation.h"
 #include "Widgets/Layout/SExpandableArea.h"
 #include "RE2UELog.h"
 #include "SREAssetToolTip.h"
 #include "SRETaskResults.h"
-#include "Animation/Skeleton.h"
-#include "Engine/SkeletalMesh.h"
-#include "PropertyCustomizationHelpers.h"
 #include "SPositiveActionButton.h"
 #include "SActionButton.h"
 #include "Styling/SlateStyleRegistry.h"
@@ -132,7 +128,6 @@ void SREAssetBrowser::Construct(const FArguments&)
 		UE_LOG(LogRE2UE, Warning, TEXT("%s"), *Status);
 	}
 	Thumbnails = MakeShared<FREThumbnailCache>();
-	bOverride = Operations()->GetOverridePreference();
 	Operations()->OnResultsChanged.AddSPLambda(this, [this] { bResultsDirty = true; });
 	FSlimHorizontalToolBarBuilder Toolbar(nullptr, FMultiBoxCustomization::None);
 	Toolbar.SetAllowWrapButton(false);
@@ -1754,7 +1749,6 @@ FReply SREAssetBrowser::BeginDrag(const FGeometry&, const FPointerEvent& Event)
 			Browser->Submit(Request, false);
 		}
 	});
-	Op->bOverride = Request.bReplaceExisting;
 	return FReply::Handled().BeginDragDrop(Op);
 }
 
@@ -1768,7 +1762,7 @@ FREOperationRequest SREAssetBrowser::SelectionRequest() const
 	Request.LibraryId = Library->Id;
 	Request.BindingId = BindingId;
 	Request.ImportRoot = Operations()->GetBinding(BindingId).ImportRoot;
-	Request.bReplaceExisting = bOverride;
+	Request.bReplaceExisting = true;
 	for (const auto& Item : GetSelectedAssets())
 	{
 		if (!Item->Key.IsEmpty())
@@ -1809,10 +1803,6 @@ void SREAssetBrowser::RunSelection(bool bValidate, bool bFlat, const FString& Ta
 		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(8)
 		[
-			SNew(STextBlock).Text(bOverride ? NSLOCTEXT("RE2UE", "OverrideEnabledUpdateMatchingMainAssetsAndDependencies2", "Override enabled: update matching main assets and dependencies") : NSLOCTEXT("RE2UE", "OverrideDisabledKeepMatchingAssets", "Override disabled: keep matching assets"))
-		]
-		+ SVerticalBox::Slot().AutoHeight().Padding(8)
-		[
 			SNew(SButton).Text_Lambda([Selected] { return FText::Format(NSLOCTEXT("RE2UE", "ImportTo", "Import to {0}"), FText::FromString(*Selected)); }).OnClicked_Lambda([Weak=TWeakPtr<SREAssetBrowser>(SharedThis(this)),Request,Selected,WeakWindow=TWeakPtr<SWindow>(Window)]() mutable
 			{
 				Request.FlatTarget = *Selected;
@@ -1839,131 +1829,8 @@ void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 		             .ToString();
 		return;
 	}
-	const bool bHasAnimations = Request.AssetKeys.ContainsByPredicate([this](const FString& Key)
+	if (!bValidate && !ShowImportOptions(Request))
 	{
-		const auto* Entry = Library->ByKey.Find(Key);
-		return Entry && ((*Entry)->Type == TEXT("mot") || (*Entry)->Type == TEXT("motlist") || (*Entry)->Type == TEXT("motbank"));
-	});
-	const bool bHasMotionFsm = Request.AssetKeys.ContainsByPredicate([this](const FString& Key)
-	{
-		const auto* Entry = Library->ByKey.Find(Key);
-		return Entry && (*Entry)->Type == TEXT("motfsm2") && (*Entry)->Path.Equals(TEXT("appsystem/ch/ch000/motionfsm/ch000000.motfsm2"), ESearchCase::IgnoreCase);
-	});
-    const bool bHasPlayerBank = Request.AssetKeys.ContainsByPredicate([this](const FString& Key)
-    {
-        const auto* Entry = Library->ByKey.Find(Key);
-        return Entry && (*Entry)->Type == TEXT("motbank") && RE2UE::IsPlayerLocomotionBank((*Entry)->Path);
-    });
-    const bool bHasProfile = bHasMotionFsm || bHasPlayerBank;
-	if (!bValidate && ((bHasAnimations && Request.AnimationSkeleton.IsEmpty()) || (bHasMotionFsm && Request.LocomotionTargetMesh.IsEmpty())))
-	{
-		auto Selected = MakeShared<FString>(Request.AnimationSkeleton);
-		auto SelectedMesh = MakeShared<FString>(Request.LocomotionTargetMesh);
-		auto Window = SNew(SWindow)
-		                  .Title(NSLOCTEXT("RE2UE", "AnimationImportOptions", "Animation Import Options"))
-		                  .ClientSize(FVector2D(520, bHasProfile ? 290 : 180))
-		                  .SupportsMaximize(false)
-		                  .SupportsMinimize(false);
-		Window->SetContent(
-		    SNew(SVerticalBox) +
-		    SVerticalBox::Slot().AutoHeight().Padding(12)[SNew(STextBlock)
-		            .AutoWrapText(true)
-		            .Text(
-                    bHasPlayerBank
-                        ? NSLOCTEXT("RE2UE", "PlayerBankLocomotionHelp", "Choose a Skeleton for motion clips, or select a Skeletal Mesh below to create a playable player demonstration. The generated movement graph is an editable UE approximation.")
-                        : bHasMotionFsm
-		                    ? NSLOCTEXT("RE2UE", "LocomotionSkeletonHelp", "Select the character's Skeletal Mesh. Its Skeleton is used to create the ch00 Animation Blueprint and playable character.")
-		                    : NSLOCTEXT("RE2UE",
-		                          "AnimationSkeletonHelp",
-		                          "Select the character's Skeleton to import playable motions. Sources containing only motion trees, empty actions or unbound curves can leave this blank and import reference data. The selected Skeleton is not modified."))] +
-		    SVerticalBox::Slot().AutoHeight().Padding(12, 0)[SNew(SObjectPropertyEntryBox)
-		            .AllowedClass(USkeleton::StaticClass())
-		            .Visibility(bHasAnimations ? EVisibility::Visible : EVisibility::Collapsed)
-		            .ObjectPath_Lambda([Selected] { return *Selected; })
-		            .OnObjectChanged_Lambda([Selected](const FAssetData& Asset) { *Selected = Asset.GetSoftObjectPath().ToString(); })] +
-		    SVerticalBox::Slot().AutoHeight().Padding(12,
-		        12,
-		        12,
-		        0)[SNew(STextBlock).Visibility(bHasProfile ? EVisibility::Visible : EVisibility::Collapsed).Text(NSLOCTEXT("RE2UE", "LocomotionTargetMesh", "Locomotion Skeletal Mesh"))] +
-		    SVerticalBox::Slot().AutoHeight().Padding(12, 0)[SNew(SObjectPropertyEntryBox)
-		            .AllowedClass(USkeletalMesh::StaticClass())
-		            .Visibility(bHasProfile ? EVisibility::Visible : EVisibility::Collapsed)
-		            .ObjectPath_Lambda([SelectedMesh] { return *SelectedMesh; })
-		            .OnObjectChanged_Lambda(
-		                [SelectedMesh, Selected, bHasAnimations](const FAssetData& Asset)
-		{
-			*SelectedMesh = Asset.GetSoftObjectPath().ToString();
-			if (auto* Mesh = Cast<USkeletalMesh>(Asset.GetAsset()))
-            {
-                *Selected = Mesh->GetSkeleton() ? Mesh->GetSkeleton()->GetPathName() : FString();
-            }
-            else if (!bHasAnimations) Selected->Reset();
-		})] +
-		    SVerticalBox::Slot()
-		        .AutoHeight()
-		        .HAlign(HAlign_Right)
-		        .Padding(12)[SNew(SButton)
-		                .Text(NSLOCTEXT("RE2UE", "Import", "Import"))
-		                .IsEnabled_Lambda([SelectedMesh, bHasMotionFsm] { return !bHasMotionFsm || !SelectedMesh->IsEmpty(); })
-		                .OnClicked_Lambda([Weak = TWeakPtr<SREAssetBrowser>(SharedThis(this)), Request, Selected, SelectedMesh, WeakWindow = TWeakPtr<SWindow>(Window)]() mutable
-		{
-			Request.AnimationSkeleton = *Selected;
-			Request.LocomotionTargetMesh = *SelectedMesh;
-			if (auto Browser = Weak.Pin())
-			{
-				Browser->Submit(Request, false);
-			}
-			if (auto Dialog = WeakWindow.Pin())
-			{
-				Dialog->RequestDestroyWindow();
-			}
-			return FReply::Handled();
-		})]);
-		Windows.Add(Window);
-		FSlateApplication::Get().AddWindow(Window);
-		return;
-	}
-	const bool bHasChains = Request.AssetKeys.ContainsByPredicate([this](const FString& Key)
-	{
-		const auto* Entry = Library->ByKey.Find(Key);
-		return Entry && ((*Entry)->Type == TEXT("chain") || (*Entry)->Type == TEXT("chain2"));
-	});
-	if (!bValidate && bHasChains && Request.ChainTargetMesh.IsEmpty())
-	{
-		auto Selected = MakeShared<FString>();
-		auto Window = SNew(SWindow).Title(NSLOCTEXT("RE2UE", "ChainImportOptions", "Chain Import Options")).ClientSize(FVector2D(520, 210)).SupportsMaximize(false).SupportsMinimize(false);
-		Window->SetContent(
-		    SNew(SVerticalBox) +
-		    SVerticalBox::Slot().AutoHeight().Padding(12)[SNew(STextBlock)
-		            .AutoWrapText(true)
-		            .Text(NSLOCTEXT("RE2UE",
-		                "ChainMeshHelp",
-		                "Select the character's Skeletal Mesh. Import creates a Physics Asset and a Post Process Animation Blueprint using Unreal Engine physics. The selected mesh's existing settings are preserved."))] +
-		    SVerticalBox::Slot().AutoHeight().Padding(12, 0)[SNew(SObjectPropertyEntryBox)
-		            .AllowedClass(USkeletalMesh::StaticClass())
-		            .ObjectPath_Lambda([Selected] { return *Selected; })
-		            .OnObjectChanged_Lambda([Selected](const FAssetData& Asset) { *Selected = Asset.GetSoftObjectPath().ToString(); })] +
-		    SVerticalBox::Slot()
-		        .AutoHeight()
-		        .HAlign(HAlign_Right)
-		        .Padding(12)[SNew(SButton)
-		                .Text(NSLOCTEXT("RE2UE", "Import", "Import"))
-		                .IsEnabled_Lambda([Selected] { return !Selected->IsEmpty(); })
-		                .OnClicked_Lambda([Weak = TWeakPtr<SREAssetBrowser>(SharedThis(this)), Request, Selected, WeakWindow = TWeakPtr<SWindow>(Window)]() mutable
-		{
-			Request.ChainTargetMesh = *Selected;
-			if (auto Browser = Weak.Pin())
-			{
-				Browser->Submit(Request, false);
-			}
-			if (auto Dialog = WeakWindow.Pin())
-			{
-				Dialog->RequestDestroyWindow();
-			}
-			return FReply::Handled();
-		})]);
-		Windows.Add(Window);
-		FSlateApplication::Get().AddWindow(Window);
 		return;
 	}
 	LastRequest = Request;

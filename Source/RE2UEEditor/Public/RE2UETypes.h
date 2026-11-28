@@ -163,6 +163,9 @@ struct RE2UEEDITOR_API FREOperationRequest
 	FString ImportRoot;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString FlatTarget;
+	// Optional existing Skeleton for directly selected skeletal meshes.
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString MeshSkeleton;
 	// Explicit animation binding; importing animations never modifies this skeleton.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString AnimationSkeleton;

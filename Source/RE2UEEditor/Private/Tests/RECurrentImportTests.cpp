@@ -119,6 +119,23 @@ bool FRECurrentNativeImportTest::RunTest(const FString&)
 				return false;
 			}
 			TestTrue(TEXT("Native skeletal triangles built"), Render->LODRenderData[0].GetTotalFaces() > 0);
+			FREOperationRequest SharedRequest = Request;
+			SharedRequest.FlatTarget /= TEXT("Shared");
+			SharedRequest.bReplaceExisting = true;
+			SharedRequest.MeshSkeleton = Asset->GetSkeleton()->GetPathName();
+			FREItemResult SharedResult = Prepared.Result;
+			if (!TestTrue(TEXT("Import second mesh using the first Skeleton"), RE2UE::ImportPrepared(Prepared, SharedRequest, Completed, SharedResult)))
+			{
+				return false;
+			}
+			auto* SharedMesh = CastChecked<USkeletalMesh>(RE2UE::ExistingAsset(SharedResult.MainAsset));
+			TestEqual(TEXT("Meshes share the same Skeleton asset"), SharedMesh->GetSkeleton(), Asset->GetSkeleton());
+			TestNull(TEXT("No duplicate Skeleton generated"), RE2UE::ExistingAsset(RE2UE::TargetPackage(SharedRequest, Entry.Path, TEXT("SKEL_"))));
+			Prepared.Mesh.Bones.Last().Name += TEXT("_Incompatible");
+			SharedResult = Prepared.Result;
+			TestFalse(TEXT("Incompatible Skeleton rejected before replacement"), RE2UE::ImportPrepared(Prepared, SharedRequest, Completed, SharedResult));
+			TestTrue(TEXT("Skeleton mismatch is reported"), SharedResult.Issues.ContainsByPredicate([](const auto& Issue) { return Issue.Code == TEXT("InvalidMeshSkeleton"); }));
+
 		}
 		else
 		{

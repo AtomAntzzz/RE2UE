@@ -8,7 +8,6 @@ class FREAssetDragDropOp : public FDecoratedDragDropOp
 public:
 	DRAG_DROP_OPERATOR_TYPE(FREAssetDragDropOp, FDecoratedDragDropOp)
 	FString ImportRoot;
-	bool bOverride = false;
 	TFunction<void(bool, const FString&)> Import;
 	static TSharedRef<FREAssetDragDropOp> New(
 	    int32 Count, const FString& Root, TFunction<void(bool, const FString&)> Callback);

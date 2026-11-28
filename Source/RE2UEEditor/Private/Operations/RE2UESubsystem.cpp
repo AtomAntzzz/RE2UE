@@ -335,19 +335,6 @@ void URE2UESubsystem::InvalidateLibrary(const FString& LibraryId)
 	OnResultsChanged.Broadcast();
 }
 
-void URE2UESubsystem::SetOverridePreference(bool bEnabled)
-{
-	GConfig->SetBool(TEXT("Import"), TEXT("Override"), bEnabled, ProjectConfig());
-	GConfig->FindConfigFile(ProjectConfig())->Write(ProjectConfig());
-}
-
-bool URE2UESubsystem::GetOverridePreference() const
-{
-	bool bEnabled = false;
-	GConfig->GetBool(TEXT("Import"), TEXT("Override"), bEnabled, ProjectConfig());
-	return bEnabled;
-}
-
 FString URE2UESubsystem::StartValidate(const FREOperationRequest& Request)
 {
 	return Start(Request, false);

@@ -13,6 +13,7 @@ namespace RE2UE
 	    const TArray<UMaterialInterface*>& Materials,
 	    const FString& Source,
 	    FString& Error);
+	bool CheckMeshSkeleton(const FREMesh& Mesh, const USkeleton& Skeleton, FString& Error);
 	bool BuildSkeletal(USkeletalMesh* Asset,
 	    USkeleton* Skeleton,
 	    const FREMesh& Mesh,

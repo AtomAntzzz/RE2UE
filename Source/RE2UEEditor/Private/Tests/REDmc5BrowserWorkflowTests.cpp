@@ -10,6 +10,106 @@
 #include "IContentBrowserDataModule.h"
 #include "Misc/AutomationTest.h"
 
+#include "Framework/Application/SlateApplication.h"
+#include "Widgets/Input/SButton.h"
+#include "ImageUtils.h"
+#include "RHI.h"
+#include "Misc/FileHelper.h"
+
+static void WithImportConfirmation(TFunctionRef<void()> Open)
+{
+	auto& Slate = FSlateApplication::Get();
+	const FDelegateHandle Handle = Slate.GetOnModalLoopTickEvent().AddLambda([&Slate](float)
+	{
+		const auto Window = Slate.GetActiveModalWindow();
+		if (!Window) return;
+		TArray<TSharedRef<SWidget>> Widgets = {Window.ToSharedRef()};
+		for (int32 I = 0; I < Widgets.Num(); ++I)
+		{
+			if (Widgets[I]->GetTag() == TEXT("RE2UE.ConfirmImport"))
+			{
+				StaticCastSharedRef<SButton>(Widgets[I])->SimulateClick();
+				return;
+			}
+			FChildren* Children = Widgets[I]->GetChildren();
+			for (int32 J = 0; J < Children->Num(); ++J)
+			{
+				Widgets.Add(Children->GetChildAt(J));
+			}
+		}
+		Window->RequestDestroyWindow();
+	});
+	Open();
+	Slate.GetOnModalLoopTickEvent().Remove(Handle);
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREImportOptionsTest, "RE2UE.UI.ImportOptions", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FREImportOptionsTest::RunTest(const FString&)
+{
+	auto Browser = SNew(SREAssetBrowser);
+	if (Browser->Loading.IsValid())
+	{
+		Browser->Loading.Wait();
+		Browser->Tick(FGeometry(), 0, 0);
+	}
+	Browser->Library = MakeShared<FREAssetLibrary>();
+	FREOperationRequest Request = Browser->SelectionRequest();
+	TestTrue(TEXT("New browser imports replace by default"), Request.bReplaceExisting);
+	Request.ImportRoot = TEXT("/Game/Characters");
+	for (const TCHAR* Type : {TEXT("mesh"), TEXT("motlist"), TEXT("chain2"), TEXT("motfsm2")})
+	{
+		auto Entry = MakeShared<FREAssetEntry>();
+		Entry->Type = Type;
+		Entry->Path = TEXT("appsystem/ch/ch000/motionfsm/ch000000.motfsm2");
+		Request.AssetKeys.Add(Type);
+		Browser->Library->ByKey.Add(Type, Entry);
+	}
+	auto& Slate = FSlateApplication::Get();
+	auto Window = SNew(SWindow).ClientSize(FVector2D(800, 500))[Browser];
+	Slate.AddWindow(Window);
+	int32 Ticks = 0;
+	const auto Handle = Slate.GetOnModalLoopTickEvent().AddLambda([&](float)
+	{
+		if (++Ticks != 3) return;
+		const auto Dialog = Slate.GetActiveModalWindow().ToSharedRef();
+		TArray<TSharedRef<SWidget>> Widgets = {Dialog};
+		int32 Pickers = 0;
+		for (int32 I = 0; I < Widgets.Num(); ++I)
+		{
+			Pickers += Widgets[I]->GetType() == TEXT("SObjectPropertyEntryBox");
+			if (Widgets[I]->GetTag() == TEXT("RE2UE.ConfirmImport"))
+			{
+				TestFalse(TEXT("Chain and locomotion targets are required"), Widgets[I]->IsEnabled());
+			}
+			FChildren* Children = Widgets[I]->GetChildren();
+			for (int32 J = 0; J < Children->Num(); ++J) Widgets.Add(Children->GetChildAt(J));
+		}
+		TestEqual(TEXT("Mixed selection shows all four target pickers"), Pickers, 4);
+		if (!GUsingNullRHI)
+		{
+			TArray<FColor> Pixels;
+			FIntVector Size;
+			if (TestTrue(TEXT("Capture import options"), Slate.TakeScreenshot(Dialog, Pixels, Size)))
+			{
+				TArray64<uint8> Png;
+				FImageUtils::PNGCompressImageArray(Size.X, Size.Y, Pixels, Png);
+				FFileHelper::SaveArrayToFile(Png, *(FPaths::ProjectSavedDir() / TEXT("ImportOptions.png")));
+			}
+		}
+		Dialog->RequestDestroyWindow();
+	});
+	TestFalse(TEXT("Closing options cancels import"), Browser->ShowImportOptions(Request));
+	Slate.GetOnModalLoopTickEvent().Remove(Handle);
+	TestTrue(TEXT("Modal dialog opened"), Ticks > 0);
+	Request.AssetKeys = {TEXT("mesh")};
+	bool bConfirmed = false;
+	WithImportConfirmation([&] { bConfirmed = Browser->ShowImportOptions(Request); });
+	TestTrue(TEXT("Mesh can import with generated Skeleton"), bConfirmed);
+	Window->RequestDestroyWindow();
+	return true;
+}
+
 class FREBrowserDropWorkflow : public FAutomationTestBase
 {
 public:
@@ -61,8 +161,7 @@ bool FREBrowserDropWorkflow::CheckDrop(const FString& Package, const FString& Ga
     const FString ExpectedMesh = Folder / (TEXT("SM_") + FPaths::GetBaseFilename(Source));
     const FName Target = IContentBrowserDataModule::Get().GetSubsystem()->ConvertInternalPathToVirtual(FName(*Folder));
     if (!TestTrue(TEXT("Content Browser accepts native card drag"), FREContentBrowserDrop::CanAccept(Op, TArray<FName>{Target}))) return false;
-    Browser->bOverride = false;
-    Op->Import(true, Folder);
+    WithImportConfirmation([&] { Op->Import(true, Folder); });
     const double Deadline = FPlatformTime::Seconds() + 180;
     auto Check = [this, Browser, Folder, ExpectedMesh, Deadline, bPlacing = false]() mutable
     {
@@ -83,7 +182,7 @@ bool FREBrowserDropWorkflow::CheckDrop(const FString& Package, const FString& Ga
         {
             bPlacing = true;
             Browser->Tick(FGeometry(), FPlatformTime::Seconds(), 0);
-            Browser->RunSelection(false, true, Folder, false, true);
+            WithImportConfirmation([&] { Browser->RunSelection(false, true, Folder, false, true); });
             return false;
         }
         bool bFoundMesh = false;

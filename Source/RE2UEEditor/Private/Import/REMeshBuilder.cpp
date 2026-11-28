@@ -187,6 +187,23 @@ bool RE2UE::BuildStatic(UStaticMesh* Asset,
 	return true;
 }
 
+bool RE2UE::CheckMeshSkeleton(const FREMesh& Mesh, const USkeleton& Skeleton, FString& Error)
+{
+	const FReferenceSkeleton& Ref = Skeleton.GetReferenceSkeleton();
+	for (const auto& Bone : Mesh.Bones)
+	{
+		const int32 Index = Ref.FindRawBoneIndex(BoneNameToUE(Bone.Name));
+		const int32 Parent = Index == INDEX_NONE ? INDEX_NONE : Ref.GetRawParentIndex(Index);
+		const FName Expected = Bone.Parent == INDEX_NONE ? NAME_None : BoneNameToUE(Mesh.Bones[Bone.Parent].Name);
+		if (Index == INDEX_NONE || (Parent == INDEX_NONE ? NAME_None : Ref.GetBoneName(Parent)) != Expected)
+		{
+			Error = FText::Format(NSLOCTEXT("RE2UE", "MeshBoneMismatch", "Bone '{0}' is missing or has a different parent in the selected Skeleton."), FText::FromString(Bone.Name)).ToString();
+			return false;
+		}
+	}
+	return true;
+}
+
 bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
     USkeleton* Skeleton,
     const FREMesh& Mesh,
@@ -206,20 +223,9 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 		}
 		BoneNames.Add(Name);
 	}
-	if (!bUpdateSkeleton)
+	if (!bUpdateSkeleton && !CheckMeshSkeleton(Mesh, *Skeleton, Error))
 	{
-		const auto& Ref = Skeleton->GetReferenceSkeleton();
-		bool bCompatible = Ref.GetRawBoneNum() == Mesh.Bones.Num();
-		for (int32 I = 0; bCompatible && I < Mesh.Bones.Num(); ++I)
-		{
-			bCompatible =
-			    Ref.GetBoneName(I) == BoneNameToUE(Mesh.Bones[I].Name) && Ref.GetParentIndex(I) == Mesh.Bones[I].Parent;
-		}
-		if (!bCompatible)
-		{
-			Error = TEXT("Existing Skeleton hierarchy differs; enable Override to update it");
-			return false;
-		}
+		return false;
 	}
 	// A source part and material identify a section independently. UE otherwise
 	// merges the visible eyelashes and the hidden shell because both use material0.

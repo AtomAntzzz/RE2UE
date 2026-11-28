@@ -9,6 +9,7 @@ FREOperationRequest RE2UE::SceneDependencyRequest(const FREOperationRequest& Req
 	auto Child = Request;
 	Child.ImportRoot = (Request.Mode == EREImportMode::Flat ? Request.FlatTarget : Request.ImportRoot) / TEXT("SceneAssets");
 	Child.Mode = EREImportMode::OriginalPath;
+	Child.MeshSkeleton.Reset();
 	Child.bPlace = false;
 	return Child;
 }
