@@ -56,6 +56,7 @@ private:
 	friend class FREBrowserFiltersTest;
 	friend class FRE4BrowserAcceptance;
 	friend class FREBrowserStatusCommand;
+	friend class FREAssetToolTipLayoutTest;
 	friend class SREAssetToolTip;
 
 	// Window and library lifetime.

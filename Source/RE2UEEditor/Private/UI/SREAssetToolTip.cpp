@@ -69,7 +69,7 @@ void SREAssetToolTip::OnOpening()
 			}
 			Box->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[SNew(STextBlock).Text(FText::FromString(Entry.Path)).WrapTextAt(700)];
 			Box->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[SNew(SHorizontalBox)
-			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Top).Padding(0, 0, 4, 0)
 			[
 				SNew(SBox).WidthOverride(16).HeightOverride(16)
 				[
@@ -81,7 +81,7 @@ void SREAssetToolTip::OnOpening()
 				SNew(STextBlock).Text(FText::FromString(Entry.Type.ToUpper() + TEXT(" · ") + Library.Game + TEXT(" / ") + Library.Id))
 			]];
 			Box->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[SNew(SHorizontalBox)
-			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Top).Padding(0, 0, 4, 0)
 			[
 				Host->StatusIcon(Presentation)
 			]
@@ -95,7 +95,7 @@ void SREAssetToolTip::OnOpening()
 			if (!AssetCollections.IsEmpty())
 			{
 				Box->AddSlot().AutoHeight().Padding(0, 0, 0, 6)[SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Top).Padding(0, 0, 4, 0)
 				[
 					SNew(SBox).WidthOverride(16).HeightOverride(16)
 					[

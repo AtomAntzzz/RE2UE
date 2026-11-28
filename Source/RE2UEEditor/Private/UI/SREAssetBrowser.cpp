@@ -1059,9 +1059,9 @@ SREAssetBrowser::FStatusPresentation SREAssetBrowser::EntryPresentation(const FS
 // clang-format off
 TSharedRef<SWidget> SREAssetBrowser::StatusIcon(const FStatusPresentation& State) const
 {
-	return SNew(SBox).WidthOverride(16).HeightOverride(16)
+	return SNew(SBox).WidthOverride(16).HeightOverride(16).HAlign(HAlign_Center).VAlign(VAlign_Center)
 		[
-			SNew(SImage).Image(FAppStyle::GetBrush(State.Badge))
+			SNew(SImage).DesiredSizeOverride(FVector2D(16, 16)).Image(FAppStyle::GetBrush(State.Badge))
 		];
 }
 // clang-format on
