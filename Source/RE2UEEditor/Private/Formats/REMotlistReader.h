@@ -31,6 +31,7 @@ struct FREMotionTrack
 	int32 BoneIndex = INDEX_NONE;
 	int32 SourceBoneIndex = INDEX_NONE;
 	uint32 BoneHash = 0;
+	uint8 Weight = 255;
 	TArray<FREMotionVectorKey> Translations;
 	TArray<FREMotionRotationKey> Rotations;
 	TArray<FREMotionVectorKey> Scales;
@@ -51,6 +52,8 @@ struct FREMotionClip
 	uint16 SourceBoneCount = 0;
 	// An owned MOT table with repeated names on distinct branches needs its original indexed data.
 	TArray<uint8> IndexedBranchSource;
+	// MOT613 clips that need per-bone blending are preserved as source data.
+	TArray<uint8> WeightedMotSource;
 	bool bAmbiguousSourcePaths = false;
 	TArray<FREMotionBone> Bones;
 	TArray<FREMotionTrack> Tracks;

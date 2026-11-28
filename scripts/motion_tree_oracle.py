@@ -1,4 +1,4 @@
-"""Independent DD2 MTRE22 structural survey; never evaluates motion trees."""
+"""Independent RE4 MTRE19 / DD2 MTRE22 structural survey; never evaluates motion trees."""
 import argparse
 import collections
 import json
@@ -20,7 +20,7 @@ def parse_tree(data):
         return data[at:end].decode('utf-16le' if wide else 'ascii'), end + step
 
     version, magic = unpack('II', 0)
-    assert (version, magic) == (22, 0x6572746d)
+    assert version in (19, 22) and magic == 0x6572746d
     reserved, uvar, resource, node_at, link_at, name_at, indices, remaps = unpack('8Q', 8)
     node_count, link_count, unknown1, unknown2, basic, expanded, tail = unpack('6HI', 72)
     name = string(name_at)[0]
@@ -81,10 +81,10 @@ def parse_tree(data):
 
 def survey(root):
     rows = []
-    for path in sorted(root.rglob('*.motlist.1057')):
+    for path in sorted(path for path in root.rglob('*.motlist.*') if path.suffix in ('.663', '.1057')):
         data = path.read_bytes()
         pointers, ids = struct.unpack_from('<QQ', data, 16)
-        count = struct.unpack_from('<I', data, 56)[0]
+        count = struct.unpack_from('<I', data, 48 if path.suffix == '.663' else 56)[0]
         slots = [struct.unpack_from('<Q', data, pointers + i * 8)[0] for i in range(count)]
         starts = sorted(set(slots) - {0})
         ends = dict(zip(starts, starts[1:] + [ids]))

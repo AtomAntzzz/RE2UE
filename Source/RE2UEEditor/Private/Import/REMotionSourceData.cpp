@@ -171,6 +171,7 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 	for (const auto& Clip : P.Motions.UnboundActions)
 	{
 		auto Row = Identity(Clip);
+		if (!Clip.WeightedMotSource.IsEmpty()) Row->SetStringField(TEXT("weightedMotBase64"), FBase64::Encode(Clip.WeightedMotSource));
 		Row->SetBoolField(TEXT("hasHierarchyAndDefaultPose"), !Clip.Bones.IsEmpty());
 		if (Clip.bAmbiguousSourcePaths)
 		{
@@ -184,6 +185,7 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 			auto Data = MakeShared<FJsonObject>();
 			Data->SetNumberField(TEXT("sourceBoneIndex"), Track.SourceBoneIndex);
 			Data->SetNumberField(TEXT("boneHash"), Track.BoneHash);
+			if (!Clip.WeightedMotSource.IsEmpty()) Data->SetNumberField(TEXT("weightByte"), Track.Weight);
 			auto Vectors = [](const TArray<FREMotionVectorKey>& Keys)
 			{
 				TArray<TSharedPtr<FJsonValue>> Values;

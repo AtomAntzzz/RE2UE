@@ -322,10 +322,10 @@ bool FREThreeGameMotionSurveyTest::RunTest(const FString&)
 		Row->SetStringField(TEXT("path"), Path);
 		Row->SetStringField(TEXT("game"), E->GetStringField(TEXT("game")));
 		Row->SetStringField(TEXT("type"), Type);
-		if (OK && Type == TEXT("motlist"))
+		if (OK && (Type == TEXT("motlist") || Type == TEXT("mot")))
 		{
 			FREMotionList L;
-			OK = RE2UE::ReadMotlist(Bytes, Path, L, Error);
+			OK = Type == TEXT("mot") ? RE2UE::ReadStandaloneMotion(Bytes, Path, L, Error) : RE2UE::ReadMotlist(Bytes, Path, L, Error);
 			Row->SetNumberField(TEXT("slots"), L.SlotCount);
 			Row->SetNumberField(TEXT("emptySlots"), L.EmptySlotCount);
 			Row->SetNumberField(TEXT("clips"), L.Clips.Num());

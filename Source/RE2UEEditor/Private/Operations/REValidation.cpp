@@ -30,6 +30,11 @@ static void AppendSourceMotion(FREMotionList& List, FREMotionClip Clip, const FS
 		Empty.Deformation = MoveTemp(Clip.Deformation);
 		List.EmptyActions.Add(MoveTemp(Empty));
 	}
+	else if (!Clip.WeightedMotSource.IsEmpty())
+	{
+		List.Diagnostics.Add({Clip.SlotIndex, Source + TEXT(": source bone weights retained; weighted playback is unsupported")});
+		List.UnboundActions.Add(MoveTemp(Clip));
+	}
 	else if (Clip.Bones.IsEmpty() || Clip.bAmbiguousSourcePaths)
 	{
 		List.Diagnostics.Add({Clip.SlotIndex, Source + (Clip.bAmbiguousSourcePaths ? TEXT(": several source curves share one bone path") : TEXT(": decoded curves have no source hierarchy/default pose"))});
@@ -142,7 +147,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		    NSLOCTEXT("RE2UE", "FixTheSourceOrBindingThenValidateAgain", "Fix the source or binding, then validate again").ToString(),
 		    !bOptionalDependency);
 	};
-	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("stmesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && (Entry.Type != TEXT("mot") || Library.Game != TEXT("DMC5")) && Entry.Type != TEXT("motlist") && Entry.Type != TEXT("motbank") && Entry.Type != TEXT("chain") &&
+	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("stmesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && (Entry.Type != TEXT("mot") || (Library.Game != TEXT("DMC5") && Library.Game != TEXT("RE4"))) && Entry.Type != TEXT("motlist") && Entry.Type != TEXT("motbank") && Entry.Type != TEXT("chain") &&
 	    Entry.Type != TEXT("chain2") && Out.Type != TEXT("scn") && Entry.Type != TEXT("motfsm2") && Entry.Type != TEXT("fsmv2"))
 	{
 		Block(TEXT("UnsupportedType"), Entry.Path, NSLOCTEXT("RE2UE", "ThisResourceTypeIsNotSupportedInTheFirst", "This resource type is not supported in the first pass").ToString());

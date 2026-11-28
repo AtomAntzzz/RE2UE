@@ -2,7 +2,7 @@
 #include "REBinaryReader.h"
 #include "Dom/JsonObject.h"
 
-// MTRE21/22/28 share the header, 48-byte node and 40-byte link layout.
+// MTRE19/21/22/28 share the header, 48-byte node and 40-byte link layout.
 // Target byte evidence is recorded in the three-game motion acceptance report.
 // Layout reference: MIT REE-Lib, MotTreeFile.cs (shadowcookie). No runtime evaluator.
 bool RE2UE::ReadMotionTree(TConstArrayView<uint8> Bytes, const FString& Source, TSharedPtr<FJsonObject>& Out, FString& Error)
@@ -15,9 +15,9 @@ bool RE2UE::ReadMotionTree(TConstArrayView<uint8> Bytes, const FString& Source, 
 		return false;
 	}
 	const uint32 Version = R.Read<uint32>(0, TEXT("version"));
-	if ((Version != 4 && Version != 21 && Version != 22 && Version != 28) || R.Read<uint32>(4, TEXT("magic")) != 0x6572746d)
+	if ((Version != 4 && Version != 19 && Version != 21 && Version != 22 && Version != 28) || R.Read<uint32>(4, TEXT("magic")) != 0x6572746d)
 	{
-		return R.Fail(TEXT("MTRE header"), 0, TEXT("expected MTRE 4, 21, 22 or 28"));
+		return R.Fail(TEXT("MTRE header"), 0, TEXT("expected MTRE 4, 19, 21, 22 or 28"));
 	}
 	const uint64 NodesAt = R.Read<uint64>(32, TEXT("nodes"));
 	const uint64 LinksAt = R.Read<uint64>(40, TEXT("links"));

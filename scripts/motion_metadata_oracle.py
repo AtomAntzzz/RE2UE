@@ -1,4 +1,4 @@
-"""Independent DD2 UVAR3 / JMAP29 structural oracle; does not evaluate motion rules.
+"""Independent RE4/DD2 UVAR3 and JMAP19/29 structural oracle; does not evaluate motion rules.
 
 Layout evidence: REE-Lib UVarFile.cs / JmapFile.cs, MIT, copyright 2025
 shadowcookie. All offsets and array extents are checked against actual bytes.
@@ -42,7 +42,10 @@ class Reader:
             name, value, expression, bits, nh = self.read('QQQII', p + 16)
             kind, flags = bits & 0xffffff, bits >> 24
             var = dict(guid_bytes=self.raw(p, 16), name=self.string(base + name) if name else '', type=kind, flags=flags, name_hash=nh, value=None, expression=None)
-            if value and kind != 16:
+            if value and kind == 15:
+                assert not (flags & 0x40)
+                var['value'] = self.string(base + value)
+            elif value and kind != 16:
                 fmt = {2: 'B', 7: 'i', 8: 'I', 11: 'f'}[kind]
                 if flags & 0x40:
                     assert kind in (7, 8, 11)
@@ -94,11 +97,20 @@ class Reader:
         return result
 
     def jmap(self):
-        assert self.read('II', 0) == (29, 0x70616d6a)
-        masks, expressions, extra, unknown, ik, sym, sym2 = self.read('QQQQQQQ', 16)
-        skeleton = self.read('Q', 104)
-        flags, count, ik_count = self.read('IHB', 112)
-        result = dict(format='jmap', version=29, runtime_evaluated=False, attributes=flags, reserved_bytes=self.raw(8, 8) + self.raw(40, 8) + self.raw(72, 32) + self.raw(119, 1), mask_groups=[], joint_expressions=[], extra_joints=[], ik=[], symmetry=[], skeleton_mask=[])
+        version, magic = self.read('II', 0)
+        assert version in (19, 29) and magic == 0x70616d6a
+        if version == 19:
+            masks, expressions, extra, ik, sym, skeleton = self.read('6Q', 16)
+            symmetry = (sym,)
+            flags, count, ik_count = self.read('IHB', 64)
+            reserved = self.raw(8, 8) + self.raw(71, 1)
+        else:
+            masks, expressions, extra, unknown, ik, sym, sym2 = self.read('7Q', 16)
+            symmetry = (sym, sym2)
+            skeleton = self.read('Q', 104)
+            flags, count, ik_count = self.read('IHB', 112)
+            reserved = self.raw(8, 8) + self.raw(40, 8) + self.raw(72, 32) + self.raw(119, 1)
+        result = dict(format='jmap', version=version, runtime_evaluated=False, attributes=flags, reserved_bytes=reserved, mask_groups=[], joint_expressions=[], extra_joints=[], ik=[], symmetry=[], skeleton_mask=[])
         for i in range(count):
             p = masks + i*32
             hashes, values, weights, group, n = self.read('QQQIH', p)
@@ -119,7 +131,7 @@ class Reader:
         for i in range(ik_count):
             a,b,c,d,e,f = self.read('IIBBBB', ik+i*12)
             result['ik'].append(dict(ik_joint_hash=a, fk_joint_hash=b, type=c, descendant_level=d, direction=e, upvector=f))
-        for p in (sym, sym2):
+        for p in symmetry:
             if not p:
                 result['symmetry'].append(None)
                 continue
@@ -127,8 +139,12 @@ class Reader:
             assert n >= 0
             row = dict(default_flags=list(self.read('BBBB', p+20)), joints=[])
             for i in range(n):
-                a,b,c = self.read('BBB', maps+i*3)
-                row['joints'].append(dict(joint_hash=self.read('I', hashes+i*4), position_flags=a, rotation_flags=b, unknown_attribute=c))
+                stride = 2 if version == 19 else 3
+                fields = self.read('B' * stride, maps+i*stride)
+                joint = dict(joint_hash=self.read('I', hashes+i*4), position_flags=fields[0], rotation_flags=fields[1])
+                if stride == 3:
+                    joint['unknown_attribute'] = fields[2]
+                row['joints'].append(joint)
             result['symmetry'].append(row)
         if skeleton:
             hashes, n = self.read('Qi', skeleton)
@@ -142,7 +158,7 @@ def main():
     parser.add_argument('--source', required=True)
     parser.add_argument('--output', required=True)
     args = parser.parse_args()
-    paths = subprocess.check_output(['rg', '--files', args.source, '-g', '*.uvar.3', '-g', '*.jmap.29'], text=True).splitlines()
+    paths = subprocess.check_output(['rg', '--files', args.source, '-g', '*.uvar.3', '-g', '*.jmap.19', '-g', '*.jmap.29'], text=True).splitlines()
     rows = []
     for path in sorted(paths):
         p = pathlib.Path(path)

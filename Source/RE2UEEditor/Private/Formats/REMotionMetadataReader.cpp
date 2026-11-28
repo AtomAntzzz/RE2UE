@@ -268,6 +268,10 @@ namespace
 						}
 						Variable->SetArrayField(TEXT("value"), Range);
 					}
+					else if (Type == 15)
+					{
+						Variable->SetStringField(TEXT("value"), R.String(V, true, TEXT("string value")));
+					}
 					else
 					{
 						Variable->SetField(TEXT("value"), Scalar(R, V, Type));
@@ -371,15 +375,15 @@ bool RE2UE::ReadMotionJointMap(TConstArrayView<uint8> Bytes, const FString& Sour
 		return false;
 	}
 	const uint32 Version = R.Read<uint32>(0, TEXT("version"));
-	if ((Version != 10 && Version != 26 && Version != 28 && Version != 29) || R.Read<uint32>(4, TEXT("magic")) != 0x70616d6a)
+	if ((Version != 10 && Version != 19 && Version != 26 && Version != 28 && Version != 29) || R.Read<uint32>(4, TEXT("magic")) != 0x70616d6a)
 	{
-		return R.Fail(TEXT("JMAP header"), 0, TEXT("expected JMAP version 10, 26, 28 or 29"));
+		return R.Fail(TEXT("JMAP header"), 0, TEXT("expected JMAP version 10, 19, 26, 28 or 29"));
 	}
 	const bool bLegacy = Version == 10;
-	const uint64 AttributesAt = bLegacy ? 56 : Version == 26 ? 88 : 112;
-	const uint64 SymmetryAt = 56;
-	const uint64 SkeletonAt = 104;
-	const uint32 MirrorStride = 3;
+	const uint64 AttributesAt = bLegacy ? 56 : Version == 19 ? 64 : Version == 26 ? 88 : 112;
+	const uint64 SymmetryAt = Version == 19 ? 48 : 56;
+	const uint64 SkeletonAt = Version == 19 ? 56 : 104;
+	const uint32 MirrorStride = Version == 19 ? 2 : 3;
 	if (!R.Range(0, 1, Version == 26 ? 112 : AttributesAt + 8, TEXT("JMAP header")))
 	{
 		return false;
@@ -420,7 +424,7 @@ bool RE2UE::ReadMotionJointMap(TConstArrayView<uint8> Bytes, const FString& Sour
 	{
 		Result->SetNumberField(TEXT("attributes"), R.Read<uint32>(AttributesAt, TEXT("attributes")));
 		Result->SetStringField(TEXT("reserved_bytes"),
-		    R.Hex(8, 8, TEXT("header reserved")) + (Version == 26 ? R.Hex(72, 8, TEXT("header reserved")) : R.Hex(40, 8, TEXT("header reserved")) + R.Hex(72, 32, TEXT("header reserved"))) +
+		    R.Hex(8, 8, TEXT("header reserved")) + (Version == 19 ? FString() : Version == 26 ? R.Hex(72, 8, TEXT("header reserved")) : R.Hex(40, 8, TEXT("header reserved")) + R.Hex(72, 32, TEXT("header reserved"))) +
 		        R.Hex(AttributesAt + 7, 1, TEXT("header reserved")));
 	}
 	FValues Groups, Extra, Ik, Symmetry, Skeleton;
@@ -523,7 +527,7 @@ bool RE2UE::ReadMotionJointMap(TConstArrayView<uint8> Bytes, const FString& Sour
 		}
 	}
 	// Empty IK table offsets are preserved by the original file; no entries are invented.
-	for (uint32 SymmetryIndex = 0; SymmetryIndex < (bLegacy ? 0u : Version == 26 ? 1u : 2u); ++SymmetryIndex)
+	for (uint32 SymmetryIndex = 0; SymmetryIndex < (bLegacy ? 0u : Version <= 26 ? 1u : 2u); ++SymmetryIndex)
 	{
 		const uint64 P = R.Read<uint64>(SymmetryAt + SymmetryIndex * 8, TEXT("symmetry offset"));
 		if (!P)
@@ -550,14 +554,14 @@ bool RE2UE::ReadMotionJointMap(TConstArrayView<uint8> Bytes, const FString& Sour
 			Joint->SetNumberField(TEXT("joint_hash"), R.Read<uint32>(Hashes + I * 4, TEXT("symmetry joint hash")));
 			Joint->SetNumberField(TEXT("position_flags"), R.Read<uint8>(Maps + I * MirrorStride, TEXT("position flags")));
 			Joint->SetNumberField(TEXT("rotation_flags"), R.Read<uint8>(Maps + I * MirrorStride + 1, TEXT("rotation flags")));
-			Joint->SetNumberField(TEXT("unknown_attribute"), R.Read<uint8>(Maps + I * MirrorStride + 2, TEXT("symmetry unknown")));
+			if (MirrorStride == 3) Joint->SetNumberField(TEXT("unknown_attribute"), R.Read<uint8>(Maps + I * MirrorStride + 2, TEXT("symmetry unknown")));
 			Joints.Add(MakeShared<FJsonValueObject>(Joint));
 		}
 		Group->SetArrayField(TEXT("default_flags"), Defaults);
 		Group->SetArrayField(TEXT("joints"), Joints);
 		Symmetry.Add(MakeShared<FJsonValueObject>(Group));
 	}
-	const uint64 SkeletonOffset = Version <= 26 ? 0 : R.Read<uint64>(SkeletonAt, TEXT("skeleton mask offset"));
+	const uint64 SkeletonOffset = (bLegacy || Version == 26) ? 0 : R.Read<uint64>(SkeletonAt, TEXT("skeleton mask offset"));
 	if (SkeletonOffset)
 	{
 		const uint64 Hashes = R.Read<uint64>(SkeletonOffset, TEXT("skeleton hashes"));
