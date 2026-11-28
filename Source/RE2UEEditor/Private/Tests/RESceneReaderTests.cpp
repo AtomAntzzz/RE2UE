@@ -19,6 +19,9 @@ bool FRESceneReaderTest::RunTest(const FString&)
 	}
 	FREScene Scene;
 	FString Error;
+	TAtomic<bool> Stop(true);
+	TestFalse(TEXT("Cancelled scene preview aborts the parse"), RE2UE::ReadScene(Bytes, Source, Scene, Error, &Stop));
+	TestTrue(TEXT("Cancelled parse publishes no partial hierarchy"), Scene.Nodes.IsEmpty());
 	if (!TestTrue(*Error, RE2UE::ReadScene(Bytes, Source, Scene, Error)))
 	{
 		AddError(Error);

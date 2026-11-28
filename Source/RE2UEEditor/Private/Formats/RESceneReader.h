@@ -47,5 +47,5 @@ struct FREScene
 
 namespace RE2UE
 {
-	bool ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FREScene& Out, FString& Error);
+	bool ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FREScene& Out, FString& Error, const TAtomic<bool>* Cancel = nullptr);
 }

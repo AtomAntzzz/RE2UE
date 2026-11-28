@@ -112,9 +112,10 @@ namespace
 	}
 } // namespace
 
-bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FREScene& Out, FString& Error)
+bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FREScene& Out, FString& Error, const TAtomic<bool>* Cancel)
 {
 	Out = {};
+	if (Cancel && Cancel->Load()) return false;
 	FREScene Scene;
 	FREBinaryReader R(Bytes, Source, Error);
 	const bool bDmc5Prefab = Source.EndsWith(TEXT(".pfb.16")) || Source.EndsWith(TEXT(".pfb.16.x64"));
@@ -166,6 +167,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	TSet<uint32> ExternalInstances;
 	for (uint32 I = 0; I < ExternalCount; ++I)
 	{
+		if (Cancel && Cancel->Load()) return false;
 		const uint32 Id = R.Read<uint32>(External + uint64(I) * ExternalStride, TEXT("external instance"));
 		if (Id == 0 || Id >= InstanceCount)
 		{
@@ -198,6 +200,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	uint64 Cursor = Data;
 	for (uint32 I = 1; I < InstanceCount; ++I)
 	{
+		if (Cancel && Cancel->Load()) return false;
 		auto& Instance = Instances[I];
 		Instance.Type = R.Read<uint32>(Info + I * 8, TEXT("instance type"));
 		const uint32 CRC = R.Read<uint32>(Info + I * 8 + 4, TEXT("instance CRC"));
@@ -256,6 +259,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				if (!R.Range(Cursor, Count, 32, TEXT("inline estimation array"))) return false;
 				for (uint32 A = 0; A < Count; ++A)
 				{
+					if (Cancel && Cancel->Load()) return false;
 					Cursor = Align(Cursor + 1, uint64(4)) + 8; // bool, missionNo, playerId
 					Cursor = Align(Cursor, uint64(8)) + 20;    // uniqueHash, ticks, difficulty
 				}
@@ -268,6 +272,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 			}
 			for (uint32 A = 0; A < Count; ++A)
 			{
+				if (Cancel && Cancel->Load()) return false;
 				Cursor = Align(Cursor, uint64(Field.Alignment));
 				if (Field.bString)
 				{
@@ -310,6 +315,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	ObjectIds.Reserve(ObjectCount);
 	for (uint32 I = 0; I < ObjectCount; ++I)
 	{
+		if (Cancel && Cancel->Load()) return false;
 		const int32 Id = R.Read<int32>(Base + 48 + I * 4, TEXT("object ID"));
 		if (Id <= 0 || Id >= int32(InstanceCount) || ExternalInstances.Contains(Id))
 		{
@@ -342,6 +348,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	};
 	for (uint32 I = 0; I < Objects; ++I)
 	{
+		if (Cancel && Cancel->Load()) return false;
 		const uint64 At = HeaderSize + uint64(I) * ObjectStride;
 		const uint64 IdAt = bPrefab ? At : At + 16;
 		const int32 Id = R.Read<int32>(IdAt, TEXT("object index"));
@@ -358,6 +365,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 		}
 		for (uint32 C = 1; C <= Count; ++C)
 		{
+			if (Cancel && Cancel->Load()) return false;
 			const auto& Instance = Instances[ObjectIds[Id + C]];
 			if (Instance.Type == TransformType)
 			{
@@ -531,6 +539,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	}
 	for (uint32 I = 0; I < Folders; ++I)
 	{
+		if (Cancel && Cancel->Load()) return false;
 		const uint64 At = FolderTable + I * 8;
 		const int32 Id = R.Read<int32>(At, TEXT("folder index"));
 		FRESceneNode* Node = AddNode(Id, R.Read<int32>(At + 4, TEXT("folder parent")), true);
@@ -554,6 +563,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	}
 	for (int32 I = 0; I < Scene.Nodes.Num(); ++I)
 	{
+		if (Cancel && Cancel->Load()) return false;
 		if (ParentIds[I] == INDEX_NONE)
 		{
 			continue;
@@ -569,6 +579,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	Visited.SetNumZeroed(Scene.Nodes.Num());
 	for (int32 I = 0; I < Scene.Nodes.Num(); ++I)
 	{
+		if (Cancel && Cancel->Load()) return false;
 		int32 N = I;
 		while (N != INDEX_NONE && Visited[N] == 0)
 		{

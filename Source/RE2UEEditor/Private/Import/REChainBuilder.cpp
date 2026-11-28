@@ -46,7 +46,7 @@ TMap<uint32, int32> BoneHashMap(const FReferenceSkeleton& Ref)
 }
 
 bool BindGroups(const FREChainFile& Chain, const USkeletalMesh* Mesh, TArray<FBoundChain>& Bound,
-    FString& Error, TArray<FString>& Warnings)
+    FString& Error, TArray<FString>& Warnings, const TSet<int32>* Excluded = nullptr, TMap<int32, FText>* Problems = nullptr)
 {
     if (!Mesh || !Mesh->GetSkeleton())
     {
@@ -58,7 +58,7 @@ bool BindGroups(const FREChainFile& Chain, const USkeletalMesh* Mesh, TArray<FBo
     TSet<int32> Simulated, Anchors;
     for (const FREChainGroup& Group : Chain.Groups)
     {
-        FString Reason;
+        FText Reason;
         FBoundChain Candidate;
         Candidate.Source = &Group;
         const FREChainSettings* Settings = Chain.Settings.FindByPredicate([&](const FREChainSettings& Value) { return Value.Id == uint32(Group.SettingId); });
@@ -69,16 +69,29 @@ bool BindGroups(const FREChainFile& Chain, const USkeletalMesh* Mesh, TArray<FBo
             Bone = Ref.FindRawBoneIndex(RE2UE::BoneNameToUE(Group.TerminateBoneName));
             if (Bone != INDEX_NONE && !RE2UE::SourceBoneName(Ref.GetRawRefBoneInfo()[Bone]).Equals(Group.TerminateBoneName, ESearchCase::CaseSensitive)) Bone = INDEX_NONE;
         }
-        if (Settings && Settings->ChainType != 0) Reason = TEXT("source settings use a shooter chain rather than a bone chain");
-        else if (Bone == INDEX_NONE) Reason = TEXT("terminal bone is missing or its hash is ambiguous");
-        else if (Group.Nodes.IsEmpty()) Reason = TEXT("group has no nodes");
+        if (Settings && Settings->ChainType != 0) Reason = NSLOCTEXT("RE2UE", "UnsupportedChainGroupType", "Source settings specify a shooter chain.");
+        else if (Bone == INDEX_NONE)
+        {
+            if (!Group.TerminateBoneName.IsEmpty())
+            {
+                Reason = FText::Format(NSLOCTEXT("RE2UE", "ChainMissingNamedBone", "Missing terminal bone: {0}."), FText::FromString(Group.TerminateBoneName));
+            }
+            else
+            {
+                const auto Hash = FText::FromString(FString::Printf(TEXT("0x%08X"), Group.TerminateBoneHash));
+                Reason = FText::Format(Terminal ? NSLOCTEXT("RE2UE", "ChainAmbiguousHash", "Multiple target bones match terminal hash {0}.") :
+                    NSLOCTEXT("RE2UE", "ChainMissingHash", "No target bone matches terminal hash {0}."), Hash);
+            }
+        }
+        else if (Group.Nodes.IsEmpty()) Reason = NSLOCTEXT("RE2UE", "ChainGroupHasNoNodes", "The group has no nodes.");
         else
         {
             for (int32 Node = Group.Nodes.Num() - 1; Node >= 0; --Node)
             {
                 if (Bone == INDEX_NONE)
                 {
-                    Reason = TEXT("target ancestor path is shorter than the source node count");
+                    Reason = FText::Format(NSLOCTEXT("RE2UE", "ChainShortAncestorPath", "The chain needs {0} bones. The target path has {1}."),
+                        FText::AsNumber(Group.Nodes.Num()), FText::AsNumber(Candidate.Bones.Num()));
                     break;
                 }
                 Candidate.Bones.Add(Bone);
@@ -91,14 +104,14 @@ bool BindGroups(const FREChainFile& Chain, const USkeletalMesh* Mesh, TArray<FBo
         {
             const int32 FirstDynamic = Candidate.Anchor == INDEX_NONE ? 1 : 0;
             const int32 Anchor = Candidate.Anchor == INDEX_NONE ? Candidate.Bones[0] : Candidate.Anchor;
-            if (FirstDynamic == Candidate.Bones.Num()) Reason = TEXT("a skeleton-root-only group has no movable node");
-            else if (Simulated.Contains(Anchor)) Reason = TEXT("anchor is already simulated by another group");
+            if (FirstDynamic == Candidate.Bones.Num()) Reason = NSLOCTEXT("RE2UE", "ChainNoMovableNode", "The skeleton root is the only node and cannot move.");
+            else if (Simulated.Contains(Anchor)) Reason = NSLOCTEXT("RE2UE", "ChainAnchorOverlap", "An earlier selected group already simulates the anchor bone.");
             for (int32 I = FirstDynamic; I < Candidate.Bones.Num() && Reason.IsEmpty(); ++I)
             {
                 if (Simulated.Contains(Candidate.Bones[I]) || Anchors.Contains(Candidate.Bones[I]))
-                    Reason = TEXT("a simulated bone is already owned by another group");
+                    Reason = NSLOCTEXT("RE2UE", "ChainBoneOverlap", "An earlier selected group already uses a bone in this chain.");
             }
-            if (Reason.IsEmpty())
+            if (Reason.IsEmpty() && (!Excluded || !Excluded->Contains(Group.Index)))
             {
                 Anchors.Add(Anchor);
                 for (int32 I = FirstDynamic; I < Candidate.Bones.Num(); ++I) Simulated.Add(Candidate.Bones[I]);
@@ -106,8 +119,12 @@ bool BindGroups(const FREChainFile& Chain, const USkeletalMesh* Mesh, TArray<FBo
                     Warnings.Add(FString::Printf(TEXT("Group %d: no parent anchor exists; the first node remains animated"), Group.Index));
             }
         }
-        if (!Reason.IsEmpty()) Warnings.Add(FString::Printf(TEXT("Group %d skipped: %s"), Group.Index, *Reason));
-        else
+        if (!Reason.IsEmpty())
+        {
+            if (Problems) Problems->Add(Group.Index, Reason);
+            Warnings.Add(FString::Printf(TEXT("Group %d skipped: %s"), Group.Index, *Reason.ToString()));
+        }
+        else if (!Excluded || !Excluded->Contains(Group.Index))
         {
             // DD2 chain2's 2180083513 default is a None-like joint reference, not a node identity.
             // The actual identity is the terminal hash plus the declared ancestor count.
@@ -164,6 +181,23 @@ bool CompileChainAnimation(UAnimBlueprint* Asset, FString& Error)
     }
     return true;
 }
+}
+
+void RE2UE::PreviewChainGroups(const FREChainFile& Chain, const USkeletalMesh* Mesh, const TSet<int32>& Excluded, TMap<int32, FText>& Problems)
+{
+    Problems.Reset();
+    if (!Mesh->GetSkeleton())
+    {
+        for (const auto& Group : Chain.Groups)
+        {
+            Problems.Add(Group.Index, NSLOCTEXT("RE2UE", "ChainMeshHasNoSkeleton", "The target mesh has no Skeleton."));
+        }
+        return;
+    }
+    TArray<FBoundChain> Bound;
+    TArray<FString> Warnings;
+    FString Error;
+    BindGroups(Chain, Mesh, Bound, Error, Warnings, &Excluded, &Problems);
 }
 
 bool RE2UE::CheckChainMesh(const FREChainFile& Chain, const USkeletalMesh* Mesh,

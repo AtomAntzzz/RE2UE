@@ -11,6 +11,8 @@ namespace RE2UE
 {
 bool CheckChainMesh(const FREChainFile& Chain, const USkeletalMesh* Mesh,
     FString& Error, TArray<FString>& Warnings, bool bRequireAllGroups = false);
+// Reuses source-order binding. Unchecked groups are evaluated without claiming bones.
+void PreviewChainGroups(const FREChainFile& Chain, const USkeletalMesh* Mesh, const TSet<int32>& Excluded, TMap<int32, FText>& Problems);
 bool BuildChainPhysics(UPhysicsAsset* Asset, USkeletalMesh* Mesh, const FREChainFile& Chain,
     const FString& Source, FString& Error, TArray<FString>& Warnings);
 // Asset must be initialized by the native animation-blueprint factory/compiler.

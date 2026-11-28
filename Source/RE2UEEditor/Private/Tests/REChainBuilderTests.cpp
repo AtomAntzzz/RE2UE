@@ -81,6 +81,18 @@ bool FREChainBindingTest::RunTest(const FString&)
     TArray<FString> Warnings;
     TestTrue(TEXT("An independent missing group retains usable groups"), RE2UE::CheckChainMesh(Chain, Mesh, Error, Warnings));
     TestTrue(TEXT("Missing group is reported"), Warnings.ContainsByPredicate([](const FString& W) { return W.Contains(TEXT("Group 1")); }));
+    FREChainFile PreviewSource = Chain;
+    FREChainGroup Overlap = PreviewSource.Groups[0];
+    Overlap.Index = 2;
+    PreviewSource.Groups.Add(Overlap);
+    PreviewSource.Groups[1].TerminateBoneName = TEXT("MissingTail");
+    TMap<int32, FText> Problems;
+    RE2UE::PreviewChainGroups(PreviewSource, Mesh, {}, Problems);
+    TestFalse(TEXT("Valid group previews as compatible"), Problems.Contains(0));
+    TestTrue(TEXT("Missing bone preview identifies the source bone"), Problems.FindRef(1).ToString().Contains(TEXT("MissingTail")));
+    TestTrue(TEXT("Shared simulated bones reject the later group"), Problems.Contains(2));
+    RE2UE::PreviewChainGroups(PreviewSource, Mesh, {0}, Problems);
+    TestFalse(TEXT("Excluding an earlier group releases its bones"), Problems.Contains(2));
     Chain.Groups.RemoveAt(0);
     TestFalse(TEXT("No matching group rejects the target"), RE2UE::CheckChainMesh(Chain, Mesh, Error, Warnings));
     Chain = ChainFixture();
