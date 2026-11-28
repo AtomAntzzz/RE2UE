@@ -169,6 +169,15 @@
 				},
 				{
 					"Source": {
+						"Text": "A Skeletal Mesh has one Physics Asset assignment. Choose one chain file to assign, or turn off Assign to Target Mesh."
+					},
+					"Translation": {
+						"Text": "一个骨骼网格只能挂载一个物理资产。请选择一个骨骼链文件，或关闭“挂载到目标网格”。"
+					},
+					"Key": "ChainMultipleMounts"
+				},
+				{
+					"Source": {
 						"Text": "A collection with this name already exists."
 					},
 					"Translation": {
@@ -421,6 +430,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Animation"
+					},
+					"Translation": {
+						"Text": "动画"
+					},
+					"Key": "OptionAnimation"
+				},
+				{
+					"Source": {
+						"Text": "Animation"
+					},
+					"Translation": {
+						"Text": "动画"
+					},
+					"Key": "PanelAnimation"
+				},
+				{
+					"Source": {
 						"Text": "Animation Skeleton"
 					},
 					"Translation": {
@@ -436,6 +463,15 @@
 						"Text": "动画压缩未生成有效的播放数据。"
 					},
 					"Key": "AnimationCompressionFailed"
+				},
+				{
+					"Source": {
+						"Text": "Apply Default Part Visibility"
+					},
+					"Translation": {
+						"Text": "应用默认部件显隐"
+					},
+					"Key": "OptionbApplyDefaultPartVisibility"
 				},
 				{
 					"Source": {
@@ -520,12 +556,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Assign the imported Physics Asset and Post Process Anim Blueprint to this mesh."
+					},
+					"Translation": {
+						"Text": "将导入的物理资产和后处理动画蓝图挂载到此网格。"
+					},
+					"Key": "ChainAssignBothPreview"
+				},
+				{
+					"Source": {
+						"Text": "Assign the imported Physics Asset and keep the current Post Process Anim Blueprint."
+					},
+					"Translation": {
+						"Text": "将导入的物理资产挂载到此网格，保留当前后处理动画蓝图。"
+					},
+					"Key": "ChainAssignPhysicsPreview"
+				},
+				{
+					"Source": {
+						"Text": "Assign to Target Mesh"
+					},
+					"Translation": {
+						"Text": "挂载到目标网格"
+					},
+					"Key": "OptionbAssignToTargetMesh"
+				},
+				{
+					"Source": {
 						"Text": "Associated resources contain different versions of this material. A default material will be used."
 					},
 					"Translation": {
 						"Text": "关联资源中存在内容不同的同名材质，将使用默认材质。"
 					},
 					"Key": "AmbiguousMaterialVariants"
+				},
+				{
+					"Source": {
+						"Text": "Automatic"
+					},
+					"Translation": {
+						"Text": "自动匹配"
+					},
+					"Key": "MdfPickerAutomatic"
 				},
 				{
 					"Source": {
@@ -538,12 +610,39 @@
 				},
 				{
 					"Source": {
+						"Text": "Bank entry {0}"
+					},
+					"Translation": {
+						"Text": "动作库条目 {0}"
+					},
+					"Key": "MotionClipBankEntry"
+				},
+				{
+					"Source": {
+						"Text": "Base Bone"
+					},
+					"Translation": {
+						"Text": "基准骨骼"
+					},
+					"Key": "OptionBaseBone"
+				},
+				{
+					"Source": {
 						"Text": "BaseAlphaMap could not be decoded. Only its unique color overlay is disabled; the available foundation and layer are retained."
 					},
 					"Translation": {
 						"Text": "无法解码 BaseAlphaMap。仅关闭其独特色彩叠加，保留可用的基础层和其他层。"
 					},
 					"Key": "PragUniqueColorInputMissing"
+				},
+				{
+					"Source": {
+						"Text": "Bind Existing Materials"
+					},
+					"Translation": {
+						"Text": "绑定已有材质"
+					},
+					"Key": "OptionbReuseExistingMaterialsOnly"
 				},
 				{
 					"Source": {
@@ -952,6 +1051,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Chain Groups"
+					},
+					"Translation": {
+						"Text": "骨骼链组"
+					},
+					"Key": "ChainGroupSelection"
+				},
+				{
+					"Source": {
+						"Text": "Chain Groups"
+					},
+					"Translation": {
+						"Text": "骨骼链组"
+					},
+					"Key": "OptionChainGroups"
+				},
+				{
+					"Source": {
+						"Text": "Chain Physics"
+					},
+					"Translation": {
+						"Text": "骨骼链物理"
+					},
+					"Key": "PanelPhysics"
+				},
+				{
+					"Source": {
 						"Text": "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import."
 					},
 					"Translation": {
@@ -1006,12 +1132,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Checking source skeletons…"
+					},
+					"Translation": {
+						"Text": "正在检查源骨架…"
+					},
+					"Key": "ReadMeshBones"
+				},
+				{
+					"Source": {
 						"Text": "Choose Asset List"
 					},
 					"Translation": {
 						"Text": "选择资产清单"
 					},
 					"Key": "CreatorChooseList"
+				},
+				{
+					"Source": {
+						"Text": "Choose Chain Groups"
+					},
+					"Translation": {
+						"Text": "选择骨骼链组"
+					},
+					"Key": "ChooseChainGroups"
 				},
 				{
 					"Source": {
@@ -1051,6 +1195,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose Scene Subtrees"
+					},
+					"Translation": {
+						"Text": "选择场景子树"
+					},
+					"Key": "ChooseSceneNodes"
+				},
+				{
+					"Source": {
+						"Text": "Choose a Skeletal Mesh on the Chain Physics page."
+					},
+					"Translation": {
+						"Text": "请在“骨骼链物理”页选择骨骼网格。"
+					},
+					"Key": "ChainMeshRequired"
+				},
+				{
+					"Source": {
 						"Text": "Choose a Skeletal Mesh with matching source bone names and hierarchy."
 					},
 					"Translation": {
@@ -1078,12 +1240,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose a base bone for base-bone simulation."
+					},
+					"Translation": {
+						"Text": "请指定用作模拟基准的骨骼。"
+					},
+					"Key": "ChainBaseBoneRequired"
+				},
+				{
+					"Source": {
+						"Text": "Choose a destination under /Game."
+					},
+					"Translation": {
+						"Text": "请选择 /Game 下的目标目录。"
+					},
+					"Key": "ChooseGameFolder"
+				},
+				{
+					"Source": {
 						"Text": "Choose a folder of JP2 thumbnails. Copy matching images into the library workspace and keep existing thumbnails."
 					},
 					"Translation": {
 						"Text": "选择存放 JP2 缩略图的文件夹。匹配的图片会复制到资产库工作区，并保留已有缩略图。"
 					},
 					"Key": "CreatorImportThumbnailsTip"
+				},
+				{
+					"Source": {
+						"Text": "Choose a locomotion Skeletal Mesh."
+					},
+					"Translation": {
+						"Text": "请选择角色移动使用的骨骼网格。"
+					},
+					"Key": "LocomotionMeshNeeded"
+				},
+				{
+					"Source": {
+						"Text": "Choose a material definition from the source mesh folder."
+					},
+					"Translation": {
+						"Text": "请从源网格所在目录选择材质定义。"
+					},
+					"Key": "SiblingMdfRequired"
 				},
 				{
 					"Source": {
@@ -1132,12 +1330,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose a valid inclusive frame range or use Exported Time."
+					},
+					"Translation": {
+						"Text": "请选择有效的起止帧，或使用源文件时间。"
+					},
+					"Key": "ChangeMotionFrameRange"
+				},
+				{
+					"Source": {
+						"Text": "Choose a valid relative folder for scene dependencies."
+					},
+					"Translation": {
+						"Text": "请为场景依赖选择有效的相对目录。"
+					},
+					"Key": "InvalidSceneFolder"
+				},
+				{
+					"Source": {
+						"Text": "Choose an Animation Skeleton for the selected playable clips."
+					},
+					"Translation": {
+						"Text": "请为选中的可播放片段选择动画骨架。"
+					},
+					"Key": "MotionSkeletonNeeded"
+				},
+				{
+					"Source": {
 						"Text": "Choose categories and archives, then preview the extraction."
 					},
 					"Translation": {
 						"Text": "请选择分类和 PAK 文件，然后预览解压内容。"
 					},
 					"Key": "ExtractChoose"
+				},
+				{
+					"Source": {
+						"Text": "Choose material records…"
+					},
+					"Translation": {
+						"Text": "选择材质记录…"
+					},
+					"Key": "MdfChooseRecords"
 				},
 				{
 					"Source": {
@@ -1231,6 +1465,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Color Space"
+					},
+					"Translation": {
+						"Text": "颜色空间"
+					},
+					"Key": "OptionSRGBMode"
+				},
+				{
+					"Source": {
 						"Text": "Color variation blends SecondaryBaseMap with local ColorVariationMaskMap red. WorldColorMaskMap, world-space levels and HSBC adjustments are not reproduced; local mixing is a native approximation."
 					},
 					"Translation": {
@@ -1267,12 +1510,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Compatibility"
+					},
+					"Translation": {
+						"Text": "骨架兼容性"
+					},
+					"Key": "PanelCompatibility"
+				},
+				{
+					"Source": {
 						"Text": "Completed"
 					},
 					"Translation": {
 						"Text": "已完成"
 					},
 					"Key": "Completed"
+				},
+				{
+					"Source": {
+						"Text": "Components"
+					},
+					"Translation": {
+						"Text": "组件"
+					},
+					"Key": "OptionComponents"
+				},
+				{
+					"Source": {
+						"Text": "Compression Preset"
+					},
+					"Translation": {
+						"Text": "压缩预设"
+					},
+					"Key": "OptionCompressionPreset"
+				},
+				{
+					"Source": {
+						"Text": "Compute LOD Screen Sizes Automatically"
+					},
+					"Translation": {
+						"Text": "自动计算 LOD 切换尺寸"
+					},
+					"Key": "OptionbAutoComputeLODScreenSize"
 				},
 				{
 					"Source": {
@@ -1321,6 +1600,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Could not load the selected mesh to read its current assignments."
+					},
+					"Translation": {
+						"Text": "无法加载所选网格以读取挂载设置。"
+					},
+					"Key": "UnavailableChainAssignment"
+				},
+				{
+					"Source": {
 						"Text": "Could not read a referenced scene. The containing folder is retained."
 					},
 					"Translation": {
@@ -1354,6 +1642,24 @@
 						"Text": "无法读取源文件"
 					},
 					"Key": "CouldNotReadTheSourceFile"
+				},
+				{
+					"Source": {
+						"Text": "Could not read the source file."
+					},
+					"Translation": {
+						"Text": "无法读取源文件。"
+					},
+					"Key": "SelectionFileUnavailable"
+				},
+				{
+					"Source": {
+						"Text": "Could not read the source mesh {0}."
+					},
+					"Translation": {
+						"Text": "无法读取源网格 {0}。"
+					},
+					"Key": "MeshPreviewReadFailed"
 				},
 				{
 					"Source": {
@@ -1465,12 +1771,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Current Physics Asset: {0}\nCurrent Post Process Anim Blueprint: {1}"
+					},
+					"Translation": {
+						"Text": "当前物理资产：{0}\n当前后处理动画蓝图：{1}"
+					},
+					"Key": "CurrentChainAssignments"
+				},
+				{
+					"Source": {
 						"Text": "Custom light attenuation is approximated with Unreal Engine falloff and the source reference effective range."
 					},
 					"Translation": {
 						"Text": "自定义灯光衰减使用虚幻引擎的衰减方式和源参考有效范围作近似。"
 					},
 					"Key": "SceneLightAttenuation"
+				},
+				{
+					"Source": {
+						"Text": "Dash Speed"
+					},
+					"Translation": {
+						"Text": "冲刺速度"
+					},
+					"Key": "OptionDashSpeed"
 				},
 				{
 					"Source": {
@@ -1546,6 +1870,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Dependency Overwrite Policy"
+					},
+					"Translation": {
+						"Text": "依赖资产覆盖方式"
+					},
+					"Key": "OptionDependencyOverwritePolicy"
+				},
+				{
+					"Source": {
 						"Text": "Dependency scan cancelled."
 					},
 					"Translation": {
@@ -1570,6 +1903,15 @@
 						"Text": "导入目录"
 					},
 					"Key": "ImportDestination"
+				},
+				{
+					"Source": {
+						"Text": "Destination"
+					},
+					"Translation": {
+						"Text": "导入位置"
+					},
+					"Key": "OptionDestination"
 				},
 				{
 					"Source": {
@@ -1771,6 +2113,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Enable Root Motion"
+					},
+					"Translation": {
+						"Text": "启用根运动"
+					},
+					"Key": "OptionbEnableRootMotion"
+				},
+				{
+					"Source": {
+						"Text": "Enable World Geometry"
+					},
+					"Translation": {
+						"Text": "启用场景几何碰撞"
+					},
+					"Key": "OptionbEnableWorldGeometry"
+				},
+				{
+					"Source": {
+						"Text": "Enter a bone name from the selected Skeletal Mesh."
+					},
+					"Translation": {
+						"Text": "请填写所选网格中的骨骼名。"
+					},
+					"Key": "ChooseChainBaseBone"
+				},
+				{
+					"Source": {
 						"Text": "Enter a collection name."
 					},
 					"Translation": {
@@ -1786,6 +2155,15 @@
 						"Text": "请输入资产库名称和游戏 ID；游戏 ID 只能包含字母、数字、下划线或连字符。"
 					},
 					"Key": "CreationInvalidName"
+				},
+				{
+					"Source": {
+						"Text": "Enter a relative content folder name for scene assets."
+					},
+					"Translation": {
+						"Text": "请输入场景依赖资产的相对目录名。"
+					},
+					"Key": "InvalidSceneAssetsSubfolder"
 				},
 				{
 					"Source": {
@@ -1813,6 +2191,15 @@
 						"Text": "已有对象已修改，可能未保存或部分保存；未回滚"
 					},
 					"Key": "ExistingObjectsWereModifiedAndMayBeUnsavedOr"
+				},
+				{
+					"Source": {
+						"Text": "Expand Nested Scenes"
+					},
+					"Translation": {
+						"Text": "展开嵌套场景"
+					},
+					"Key": "OptionbExpandNestedScenes"
 				},
 				{
 					"Source": {
@@ -2185,6 +2572,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Force Root Lock"
+					},
+					"Translation": {
+						"Text": "强制锁定根骨"
+					},
+					"Key": "OptionbForceRootLock"
+				},
+				{
+					"Source": {
 						"Text": "Found"
 					},
 					"Translation": {
@@ -2239,6 +2635,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Frame Range Mode"
+					},
+					"Translation": {
+						"Text": "帧范围模式"
+					},
+					"Key": "OptionFrameRangeMode"
+				},
+				{
+					"Source": {
 						"Text": "Game"
 					},
 					"Translation": {
@@ -2284,12 +2689,57 @@
 				},
 				{
 					"Source": {
+						"Text": "General"
+					},
+					"Translation": {
+						"Text": "通用"
+					},
+					"Key": "PanelGeneral"
+				},
+				{
+					"Source": {
+						"Text": "Generate Lightmap UVs"
+					},
+					"Translation": {
+						"Text": "生成光照贴图 UV"
+					},
+					"Key": "OptionbGenerateLightmapUVs"
+				},
+				{
+					"Source": {
 						"Text": "Generate Missing"
 					},
 					"Translation": {
 						"Text": "生成缺失缩略图"
 					},
 					"Key": "CreatorRenderMissing"
+				},
+				{
+					"Source": {
+						"Text": "Generate Playable Locomotion Setup"
+					},
+					"Translation": {
+						"Text": "生成可操控角色移动套组"
+					},
+					"Key": "OptionbGenerateLocomotionSetup"
+				},
+				{
+					"Source": {
+						"Text": "Generate Post Process Animation Blueprint"
+					},
+					"Translation": {
+						"Text": "生成后处理动画蓝图"
+					},
+					"Key": "OptionbGeneratePostProcessAnimBP"
+				},
+				{
+					"Source": {
+						"Text": "Generate assets and keep the current mesh assignments."
+					},
+					"Translation": {
+						"Text": "生成资产，并保留网格当前的挂载设置。"
+					},
+					"Key": "ChainGenerateOnlyPreview"
 				},
 				{
 					"Source": {
@@ -2326,6 +2776,15 @@
 						"Text": "网格"
 					},
 					"Key": "TileViewOption"
+				},
+				{
+					"Source": {
+						"Text": "Group {0} · {1} · {2} nodes"
+					},
+					"Translation": {
+						"Text": "第 {0} 组 · {1} · {2} 个节点"
+					},
+					"Key": "ChainGroupRow"
 				},
 				{
 					"Source": {
@@ -2401,12 +2860,84 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Associated Chain Physics"
+					},
+					"Translation": {
+						"Text": "导入模型配套物理"
+					},
+					"Key": "OptionbImportOwnedChainPhysics"
+				},
+				{
+					"Source": {
 						"Text": "Import Folder…"
 					},
 					"Translation": {
 						"Text": "导入文件夹…"
 					},
 					"Key": "UEImportTarget"
+				},
+				{
+					"Source": {
+						"Text": "Import Lights"
+					},
+					"Translation": {
+						"Text": "导入灯光"
+					},
+					"Key": "OptionbImportLights"
+				},
+				{
+					"Source": {
+						"Text": "Import Materials"
+					},
+					"Translation": {
+						"Text": "导入材质"
+					},
+					"Key": "OptionbImportMaterials"
+				},
+				{
+					"Source": {
+						"Text": "Import Mesh LODs"
+					},
+					"Translation": {
+						"Text": "导入多级细节模型"
+					},
+					"Key": "OptionbImportMeshLODs"
+				},
+				{
+					"Source": {
+						"Text": "Import Mesh Materials"
+					},
+					"Translation": {
+						"Text": "导入网格材质"
+					},
+					"Key": "OptionbImportMeshMaterials"
+				},
+				{
+					"Source": {
+						"Text": "Import Meshes"
+					},
+					"Translation": {
+						"Text": "导入网格"
+					},
+					"Key": "OptionbImportMeshes"
+				},
+				{
+					"Source": {
+						"Text": "Import Mode"
+					},
+					"Translation": {
+						"Text": "导入方式"
+					},
+					"Key": "OptionMode"
+				},
+				{
+					"Source": {
+						"Text": "Import Motion Reference Data"
+					},
+					"Translation": {
+						"Text": "导入动作参考数据"
+					},
+					"Key": "OptionbImportMotionSourceData"
 				},
 				{
 					"Source": {
@@ -2428,6 +2959,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Referenced Textures"
+					},
+					"Translation": {
+						"Text": "导入引用的贴图"
+					},
+					"Key": "OptionbImportTextures"
+				},
+				{
+					"Source": {
+						"Text": "Import Shadow Mesh"
+					},
+					"Translation": {
+						"Text": "导入独立阴影网格"
+					},
+					"Key": "OptionbImportShadowMesh"
+				},
+				{
+					"Source": {
 						"Text": "Import Thumbnails…"
 					},
 					"Translation": {
@@ -2443,6 +2992,15 @@
 						"Text": "导入并放置到当前关卡原点"
 					},
 					"Key": "ImportAndPlaceAtTheCurrentLevelOrigin"
+				},
+				{
+					"Source": {
+						"Text": "Import as Static Mesh"
+					},
+					"Translation": {
+						"Text": "作为静态网格导入"
+					},
+					"Key": "OptionbImportAsStaticMesh"
 				},
 				{
 					"Source": {
@@ -2473,21 +3031,21 @@
 				},
 				{
 					"Source": {
+						"Text": "Import the source state machine and its recorded references."
+					},
+					"Translation": {
+						"Text": "导入源状态机及其中记录的资源引用。"
+					},
+					"Key": "FSMReferenceOnly"
+				},
+				{
+					"Source": {
 						"Text": "Import to Project"
 					},
 					"Translation": {
 						"Text": "导入到项目"
 					},
 					"Key": "TaskImportToProject"
-				},
-				{
-					"Source": {
-						"Text": "Import to {0}"
-					},
-					"Translation": {
-						"Text": "导入到 {0}"
-					},
-					"Key": "ImportTo"
 				},
 				{
 					"Source": {
@@ -2815,6 +3373,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Level of Detail"
+					},
+					"Translation": {
+						"Text": "多级细节"
+					},
+					"Key": "OptionLOD"
+				},
+				{
+					"Source": {
 						"Text": "Library"
 					},
 					"Translation": {
@@ -2887,6 +3454,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Light Mobility"
+					},
+					"Translation": {
+						"Text": "灯光移动性"
+					},
+					"Key": "OptionLightMobility"
+				},
+				{
+					"Source": {
 						"Text": "Lights use native Unreal Engine components. Source brightness, color response, attenuation, lighting targets and controller-driven changes may differ from the game."
 					},
 					"Translation": {
@@ -2923,12 +3499,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Locomotion Mesh (required)"
+						"Text": "Locomotion"
 					},
 					"Translation": {
-						"Text": "移动角色网格（必选）"
+						"Text": "角色移动"
 					},
-					"Key": "LocomotionMeshRequired"
+					"Key": "OptionLocomotion"
 				},
 				{
 					"Source": {
@@ -3004,6 +3580,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Matching bone hierarchy on {0} skeletal meshes."
+					},
+					"Translation": {
+						"Text": "{0} 个骨骼网格的骨骼层级匹配。"
+					},
+					"Key": "SkeletonPreviewMatches"
+				},
+				{
+					"Source": {
 						"Text": "Material"
 					},
 					"Translation": {
@@ -3013,12 +3598,57 @@
 				},
 				{
 					"Source": {
+						"Text": "Material"
+					},
+					"Translation": {
+						"Text": "材质"
+					},
+					"Key": "OptionMaterial"
+				},
+				{
+					"Source": {
+						"Text": "Material"
+					},
+					"Translation": {
+						"Text": "材质"
+					},
+					"Key": "PanelMaterial"
+				},
+				{
+					"Source": {
+						"Text": "Material Records"
+					},
+					"Translation": {
+						"Text": "材质记录"
+					},
+					"Key": "PanelMaterialRecords"
+				},
+				{
+					"Source": {
+						"Text": "Material Variant (MDF)"
+					},
+					"Translation": {
+						"Text": "材质变体（MDF）"
+					},
+					"Key": "OptionExplicitMdfPath"
+				},
+				{
+					"Source": {
 						"Text": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
 					},
 					"Translation": {
 						"Text": "材质采用基础表面近似。分层效果和游戏专用着色的外观可能有所不同。"
 					},
 					"Key": "BasicMaterialApproximation"
+				},
+				{
+					"Source": {
+						"Text": "Maximum LOD Count (0 = all)"
+					},
+					"Translation": {
+						"Text": "最多导入 LOD 级数（0 为全部）"
+					},
+					"Key": "OptionMaxLODCount"
 				},
 				{
 					"Source": {
@@ -3040,6 +3670,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Mesh"
+					},
+					"Translation": {
+						"Text": "模型"
+					},
+					"Key": "OptionMesh"
+				},
+				{
+					"Source": {
+						"Text": "Mesh"
+					},
+					"Translation": {
+						"Text": "模型"
+					},
+					"Key": "PanelMesh"
+				},
+				{
+					"Source": {
+						"Text": "Mesh Collision"
+					},
+					"Translation": {
+						"Text": "网格碰撞"
+					},
+					"Key": "OptionMeshCollisionMode"
+				},
+				{
+					"Source": {
 						"Text": "Mesh Skeleton (optional)"
 					},
 					"Translation": {
@@ -3055,6 +3712,15 @@
 						"Text": "多个模型拥有者指定了不同的物理链设置，已跳过自动指派。"
 					},
 					"Key": "ChainOwnersDisagree"
+				},
+				{
+					"Source": {
+						"Text": "Mip Generation"
+					},
+					"Translation": {
+						"Text": "多级纹理生成方式"
+					},
+					"Key": "OptionMipGenSettings"
 				},
 				{
 					"Source": {
@@ -3121,6 +3787,42 @@
 				},
 				{
 					"Source": {
+						"Text": "Motion Bank Output"
+					},
+					"Translation": {
+						"Text": "动作库输出"
+					},
+					"Key": "OptionMotbankImportMode"
+				},
+				{
+					"Source": {
+						"Text": "Motion Clips"
+					},
+					"Translation": {
+						"Text": "动作片段"
+					},
+					"Key": "OptionClips"
+				},
+				{
+					"Source": {
+						"Text": "Motion Clips"
+					},
+					"Translation": {
+						"Text": "动作片段"
+					},
+					"Key": "PanelClips"
+				},
+				{
+					"Source": {
+						"Text": "Motion State Machine"
+					},
+					"Translation": {
+						"Text": "动作状态机"
+					},
+					"Key": "PanelFSM"
+				},
+				{
+					"Source": {
 						"Text": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
 					},
 					"Translation": {
@@ -3136,6 +3838,24 @@
 						"Text": "动作槽位 {0}：{1}"
 					},
 					"Key": "MotionDiagnostic"
+				},
+				{
+					"Source": {
+						"Text": "Movement"
+					},
+					"Translation": {
+						"Text": "移动参数"
+					},
+					"Key": "OptionMovement"
+				},
+				{
+					"Source": {
+						"Text": "Movement speeds must increase from walk to run to dash, starting above zero."
+					},
+					"Translation": {
+						"Text": "步行速度须大于零，跑步、冲刺速度须依次增大。"
+					},
+					"Key": "InvalidLocomotionSpeeds"
 				},
 				{
 					"Source": {
@@ -3292,6 +4012,15 @@
 				},
 				{
 					"Source": {
+						"Text": "No matching material definitions in this folder."
+					},
+					"Translation": {
+						"Text": "此目录没有匹配的材质定义。"
+					},
+					"Key": "MdfPickerNoFiles"
+				},
+				{
+					"Source": {
 						"Text": "No material definition was found for {0}. A default material will be used."
 					},
 					"Translation": {
@@ -3307,6 +4036,15 @@
 						"Text": "未找到材质名称匹配的材质定义。"
 					},
 					"Key": "ExtractMaterialUnresolved"
+				},
+				{
+					"Source": {
+						"Text": "No material records."
+					},
+					"Translation": {
+						"Text": "没有材质记录。"
+					},
+					"Key": "MdfNoRecords"
 				},
 				{
 					"Source": {
@@ -3351,6 +4089,15 @@
 					"Translation": {
 						"Text": "无"
 					},
+					"Key": "NoChainAssignment"
+				},
+				{
+					"Source": {
+						"Text": "None"
+					},
+					"Translation": {
+						"Text": "无"
+					},
 					"Key": "None"
 				},
 				{
@@ -3361,6 +4108,15 @@
 						"Text": "全不选"
 					},
 					"Key": "SelectNoChoices"
+				},
+				{
+					"Source": {
+						"Text": "Normal Import Method"
+					},
+					"Translation": {
+						"Text": "法线导入方式"
+					},
+					"Key": "OptionNormalImportMethod"
 				},
 				{
 					"Source": {
@@ -3589,6 +4345,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Overwrite"
+					},
+					"Translation": {
+						"Text": "覆盖"
+					},
+					"Key": "OptionOverwrite"
+				},
+				{
+					"Source": {
 						"Text": "Owning prefabs declare different default part visibility. No default part visibility is applied; original geometry is retained."
 					},
 					"Translation": {
@@ -3679,6 +4444,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Physics"
+					},
+					"Translation": {
+						"Text": "物理"
+					},
+					"Key": "OptionPhysics"
+				},
+				{
+					"Source": {
 						"Text": "Physics Mesh (required)"
 					},
 					"Translation": {
@@ -3697,12 +4471,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Place in Current Level"
+					},
+					"Translation": {
+						"Text": "导入后放置到当前关卡"
+					},
+					"Key": "OptionbPlace"
+				},
+				{
+					"Source": {
 						"Text": "Place the main asset and dependencies in this folder"
 					},
 					"Translation": {
 						"Text": "主资产及依赖放入此目录"
 					},
 					"Key": "PlaceTheMainAssetAndDependenciesInThisFolder"
+				},
+				{
+					"Source": {
+						"Text": "Placement Transform"
+					},
+					"Translation": {
+						"Text": "放置变换"
+					},
+					"Key": "OptionPlacement"
 				},
 				{
 					"Source": {
@@ -3724,12 +4516,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Post Process Animation Blueprint"
+					},
+					"Translation": {
+						"Text": "后处理动画蓝图"
+					},
+					"Key": "OptionPostProcessAnimBP"
+				},
+				{
+					"Source": {
 						"Text": "Pragmata"
 					},
 					"Translation": {
 						"Text": "Pragmata"
 					},
 					"Key": "CreatorGamePRAG"
+				},
+				{
+					"Source": {
+						"Text": "Prefer High-resolution Streaming Textures"
+					},
+					"Translation": {
+						"Text": "优先使用高清流式贴图"
+					},
+					"Key": "OptionbUseStreamingTextures"
 				},
 				{
 					"Source": {
@@ -3958,6 +4768,15 @@
 				},
 				{
 					"Source": {
+						"Text": "RE Batch Import Options"
+					},
+					"Translation": {
+						"Text": "RE 批量导入选项"
+					},
+					"Key": "BatchOptionsTitle"
+				},
+				{
+					"Source": {
 						"Text": "RE asset list (.list)"
 					},
 					"Translation": {
@@ -3973,6 +4792,15 @@
 						"Text": "RE 无单位灯光强度保留为虚幻引擎的无单位数值，实际亮度为近似效果。"
 					},
 					"Key": "SceneUnitlessLight"
+				},
+				{
+					"Source": {
+						"Text": "RE {0} Import Options"
+					},
+					"Translation": {
+						"Text": "RE {0}导入选项"
+					},
+					"Key": "TypeOptionsTitle"
 				},
 				{
 					"Source": {
@@ -4003,6 +4831,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Reading current mesh assignments…"
+					},
+					"Translation": {
+						"Text": "正在读取网格的挂载设置…"
+					},
+					"Key": "ReadingChainAssignments"
+				},
+				{
+					"Source": {
 						"Text": "Reading library package"
 					},
 					"Translation": {
@@ -4018,6 +4855,33 @@
 						"Text": "正在读取库…"
 					},
 					"Key": "ReadingLibrary"
+				},
+				{
+					"Source": {
+						"Text": "Reading material records…"
+					},
+					"Translation": {
+						"Text": "正在读取材质记录…"
+					},
+					"Key": "MdfReadingRecords"
+				},
+				{
+					"Source": {
+						"Text": "Reading motion clips from {0}…"
+					},
+					"Translation": {
+						"Text": "正在从 {0} 读取动作片段…"
+					},
+					"Key": "MotionClipsLoading"
+				},
+				{
+					"Source": {
+						"Text": "Reading source selection…"
+					},
+					"Translation": {
+						"Text": "正在读取源文件…"
+					},
+					"Key": "ReadingSceneChainSelection"
 				},
 				{
 					"Source": {
@@ -4063,6 +4927,15 @@
 						"Text": "重新加载目录和缩略图"
 					},
 					"Key": "ReloadLibraryCatalog"
+				},
+				{
+					"Source": {
+						"Text": "Remove Degenerate Triangles"
+					},
+					"Translation": {
+						"Text": "移除退化三角形"
+					},
+					"Key": "OptionbRemoveDegenerates"
 				},
 				{
 					"Source": {
@@ -4134,7 +5007,7 @@
 					"Translation": {
 						"Text": "替换已有资产"
 					},
-					"Key": "OverrideReplaceMatchingAssets"
+					"Key": "OptionbReplaceExisting"
 				},
 				{
 					"Source": {
@@ -4153,15 +5026,6 @@
 						"Text": "必需"
 					},
 					"Key": "TaskDependencyRequired"
-				},
-				{
-					"Source": {
-						"Text": "Required target for the Physics Asset and Post Process Animation Blueprint."
-					},
-					"Translation": {
-						"Text": "生成物理资产和后处理动画蓝图需要指定目标骨骼网格体。"
-					},
-					"Key": "ChainPickerHelp"
 				},
 				{
 					"Source": {
@@ -4189,6 +5053,15 @@
 						"Text": "重置筛选"
 					},
 					"Key": "ResetFilters"
+				},
+				{
+					"Source": {
+						"Text": "Reset to Defaults"
+					},
+					"Translation": {
+						"Text": "恢复默认设置"
+					},
+					"Key": "ResetImportDefaults"
 				},
 				{
 					"Source": {
@@ -4426,6 +5299,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Root Lock Position"
+					},
+					"Translation": {
+						"Text": "根骨锁定位置"
+					},
+					"Key": "OptionRootMotionRootLock"
+				},
+				{
+					"Source": {
+						"Text": "Run Speed"
+					},
+					"Translation": {
+						"Text": "跑步速度"
+					},
+					"Key": "OptionRunSpeed"
+				},
+				{
+					"Source": {
+						"Text": "Sample Rate (0 = source)"
+					},
+					"Translation": {
+						"Text": "采样帧率（0 为源帧率）"
+					},
+					"Key": "OptionCustomSampleRate"
+				},
+				{
+					"Source": {
 						"Text": "Save"
 					},
 					"Translation": {
@@ -4489,12 +5389,57 @@
 				},
 				{
 					"Source": {
+						"Text": "Scene"
+					},
+					"Translation": {
+						"Text": "场景"
+					},
+					"Key": "OptionScene"
+				},
+				{
+					"Source": {
+						"Text": "Scene"
+					},
+					"Translation": {
+						"Text": "场景"
+					},
+					"Key": "PanelScene"
+				},
+				{
+					"Source": {
+						"Text": "Scene Dependencies Folder"
+					},
+					"Translation": {
+						"Text": "场景依赖子目录"
+					},
+					"Key": "OptionSceneAssetsSubfolder"
+				},
+				{
+					"Source": {
 						"Text": "Scene Node {0}"
 					},
 					"Translation": {
 						"Text": "场景节点 {0}"
 					},
 					"Key": "UnnamedSceneNode"
+				},
+				{
+					"Source": {
+						"Text": "Scene Objects"
+					},
+					"Translation": {
+						"Text": "场景对象"
+					},
+					"Key": "OptionSceneObjects"
+				},
+				{
+					"Source": {
+						"Text": "Scene Objects"
+					},
+					"Translation": {
+						"Text": "场景对象"
+					},
+					"Key": "SceneObjectSelection"
 				},
 				{
 					"Source": {
@@ -4579,6 +5524,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Search motion clips"
+					},
+					"Translation": {
+						"Text": "搜索动作片段"
+					},
+					"Key": "MotionSearchClips"
+				},
+				{
+					"Source": {
 						"Text": "Search names or source paths in the current category"
 					},
 					"Translation": {
@@ -4597,12 +5551,39 @@
 				},
 				{
 					"Source": {
-						"Text": "Select Flat Import folder"
+						"Text": "Select All"
 					},
 					"Translation": {
-						"Text": "选择平铺导入目录"
+						"Text": "全选"
 					},
-					"Key": "SelectFlatImportFolder"
+					"Key": "MotionSelectAllClips"
+				},
+				{
+					"Source": {
+						"Text": "Select All"
+					},
+					"Translation": {
+						"Text": "全选"
+					},
+					"Key": "SourceSelectAll"
+				},
+				{
+					"Source": {
+						"Text": "Select None"
+					},
+					"Translation": {
+						"Text": "全不选"
+					},
+					"Key": "MotionSelectNoClips"
+				},
+				{
+					"Source": {
+						"Text": "Select None"
+					},
+					"Translation": {
+						"Text": "全不选"
+					},
+					"Key": "SourceSelectNone"
 				},
 				{
 					"Source": {
@@ -4612,6 +5593,15 @@
 						"Text": "请先选择库"
 					},
 					"Key": "SelectALibraryFirst"
+				},
+				{
+					"Source": {
+						"Text": "Select a playable clip or enable available motion reference data."
+					},
+					"Translation": {
+						"Text": "请选择可播放的片段，或启用导入源文件中已有的动作参考数据。"
+					},
+					"Key": "MotionOutputNeeded"
 				},
 				{
 					"Source": {
@@ -4729,6 +5719,33 @@
 						"Text": "请至少选择一个 PAK 文件和一个分类。"
 					},
 					"Key": "ExtractNothingSelected"
+				},
+				{
+					"Source": {
+						"Text": "Select at least one chain group for each chain file."
+					},
+					"Translation": {
+						"Text": "每个骨骼链文件至少选择一个链组。"
+					},
+					"Key": "EmptyChainSelection"
+				},
+				{
+					"Source": {
+						"Text": "Select at least one item from {0}."
+					},
+					"Translation": {
+						"Text": "请从 {0} 中至少选择一项。"
+					},
+					"Key": "EmptySceneChainSourceSelection"
+				},
+				{
+					"Source": {
+						"Text": "Select at least one scene node for each scene."
+					},
+					"Translation": {
+						"Text": "每个场景至少选择一个节点。"
+					},
+					"Key": "EmptySceneSelection"
 				},
 				{
 					"Source": {
@@ -4867,12 +5884,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Simulation Space"
+					},
+					"Translation": {
+						"Text": "物理模拟空间"
+					},
+					"Key": "OptionSimulationSpace"
+				},
+				{
+					"Source": {
 						"Text": "Skeletal mesh placed"
 					},
 					"Translation": {
 						"Text": "已放置骨骼网格"
 					},
 					"Key": "SkeletalMeshPlaced"
+				},
+				{
+					"Source": {
+						"Text": "Skeleton"
+					},
+					"Translation": {
+						"Text": "骨骼"
+					},
+					"Key": "OptionSkeleton"
 				},
 				{
 					"Source": {
@@ -4918,6 +5953,15 @@
 						"Text": "已跳过不含版本号的文件名：{0}"
 					},
 					"Key": "CreationSkippedUnversioned"
+				},
+				{
+					"Source": {
+						"Text": "Slot {0}, ID {1}"
+					},
+					"Translation": {
+						"Text": "槽位 {0}，ID {1}"
+					},
+					"Key": "MotionClipSlotAndId"
 				},
 				{
 					"Source": {
@@ -5008,6 +6052,24 @@
 						"Text": "源文件“{0}”在验证后发生变化，请重新开始导入。"
 					},
 					"Key": "SceneDependencyChanged"
+				},
+				{
+					"Source": {
+						"Text": "Source Frame Range"
+					},
+					"Translation": {
+						"Text": "源文件帧范围"
+					},
+					"Key": "OptionFrameImportRange"
+				},
+				{
+					"Source": {
+						"Text": "Source Information"
+					},
+					"Translation": {
+						"Text": "源文件信息"
+					},
+					"Key": "OptionSourceInfo"
 				},
 				{
 					"Source": {
@@ -5137,6 +6199,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Speeds must increase from walk to run to dash."
+					},
+					"Translation": {
+						"Text": "步行、跑步、冲刺速度须依次增大。"
+					},
+					"Key": "MoveSpeedOrder"
+				},
+				{
+					"Source": {
 						"Text": "Spotlight cone and spread are approximated with Unreal Engine inner and outer cone angles; the source edge falloff is not reproduced."
 					},
 					"Translation": {
@@ -5254,30 +6325,21 @@
 				},
 				{
 					"Source": {
+						"Text": "Target"
+					},
+					"Translation": {
+						"Text": "目标"
+					},
+					"Key": "OptionTarget"
+				},
+				{
+					"Source": {
 						"Text": "Target Skeleton omits {0} source bones in complete branches; skipped {1} animation tracks"
 					},
 					"Translation": {
 						"Text": "目标骨架缺少源骨架的完整分支，共 {0} 个骨骼；已跳过 {1} 条动画轨道。"
 					},
 					"Key": "AnimationOmittedBranches"
-				},
-				{
-					"Source": {
-						"Text": "Target character for the playable locomotion setup."
-					},
-					"Translation": {
-						"Text": "选择用于生成可操控移动角色的骨骼网格体。"
-					},
-					"Key": "LocomotionPickerHelp"
-				},
-				{
-					"Source": {
-						"Text": "Target for playable clips. Leave empty for motion reference data. A selected locomotion mesh supplies its Skeleton."
-					},
-					"Translation": {
-						"Text": "用于可播放动画。仅导入动作参考数据时可留空。选择移动角色网格会带入该网格的骨骼。"
-					},
-					"Key": "AnimPickerHelp"
 				},
 				{
 					"Source": {
@@ -5296,6 +6358,33 @@
 						"Text": "贴图"
 					},
 					"Key": "ExtractKindTexture"
+				},
+				{
+					"Source": {
+						"Text": "Texture"
+					},
+					"Translation": {
+						"Text": "贴图"
+					},
+					"Key": "OptionTexture"
+				},
+				{
+					"Source": {
+						"Text": "Texture"
+					},
+					"Translation": {
+						"Text": "贴图"
+					},
+					"Key": "PanelTexture"
+				},
+				{
+					"Source": {
+						"Text": "Texture Compression"
+					},
+					"Translation": {
+						"Text": "贴图压缩"
+					},
+					"Key": "OptionTextureCompression"
 				},
 				{
 					"Source": {
@@ -5344,6 +6433,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The base bone is missing from the target Skeletal Mesh."
+					},
+					"Translation": {
+						"Text": "目标骨骼网格中没有此基准骨骼。"
+					},
+					"Key": "InvalidChainBaseBone"
+				},
+				{
+					"Source": {
 						"Text": "The chain component has an unsupported resource path."
 					},
 					"Translation": {
@@ -5386,6 +6484,15 @@
 						"Text": "眼部阴影的 AlphaMap 无法解码。仅将这一阴影层设为透明，保留底层眼球和其他材质。"
 					},
 					"Key": "OnimushaEyeAOMissingAlpha"
+				},
+				{
+					"Source": {
+						"Text": "The frame range must be inside the source motion."
+					},
+					"Translation": {
+						"Text": "帧范围超出了源动作的范围。"
+					},
+					"Key": "MotionFrameRangeOutside"
 				},
 				{
 					"Source": {
@@ -5893,21 +7000,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Update matching Unreal assets and their dependencies during import. Turn this off to keep existing assets."
-					},
-					"Translation": {
-						"Text": "导入时更新匹配的 UE 资产及其依赖。关闭此选项可保留已有资产。"
-					},
-					"Key": "ReplaceMainAssetsAndDependenciesKeepExistingAssetsWhen"
-				},
-				{
-					"Source": {
 						"Text": "Update status unknown: could not read the upstream directory; retry or browse the installed library"
 					},
 					"Translation": {
 						"Text": "更新状态未知：无法读取上游目录，可重查或浏览已安装库"
 					},
 					"Key": "UpdateStatusUnknownCouldNotReadTheUpstreamDirectory"
+				},
+				{
+					"Source": {
+						"Text": "Upper-body Blend Bone"
+					},
+					"Translation": {
+						"Text": "上半身混合起始骨骼"
+					},
+					"Key": "OptionWeaponLayerBone"
 				},
 				{
 					"Source": {
@@ -5926,6 +7033,24 @@
 						"Text": "使用“添加”→“设置游戏解压路径”配置游戏；在“设置”→“导入选项”中选择 UE 导入目标"
 					},
 					"Key": "UseAddBindExistingExtractedFolder"
+				},
+				{
+					"Source": {
+						"Text": "Use Full Precision UVs"
+					},
+					"Translation": {
+						"Text": "使用全精度 UV"
+					},
+					"Key": "OptionbUseFullPrecisionUVs"
+				},
+				{
+					"Source": {
+						"Text": "Use Source Gravity"
+					},
+					"Translation": {
+						"Text": "使用源文件重力"
+					},
+					"Key": "OptionbOverrideWorldGravity"
 				},
 				{
 					"Source": {
@@ -6082,6 +7207,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Vertex Colors"
+					},
+					"Translation": {
+						"Text": "顶点颜色"
+					},
+					"Key": "OptionVertexColorOption"
+				},
+				{
+					"Source": {
 						"Text": "Vertical"
 					},
 					"Translation": {
@@ -6154,6 +7288,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Walk Speed"
+					},
+					"Translation": {
+						"Text": "步行速度"
+					},
+					"Key": "OptionWalkSpeed"
+				},
+				{
+					"Source": {
 						"Text": "Water retains source base color and opacity. Depth-color textures, normal sequences, foam, flow and runtime ripple textures are not reproduced; source depth units are unverified."
 					},
 					"Translation": {
@@ -6217,6 +7360,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0}\n{1}"
+					},
+					"Translation": {
+						"Text": "{0}\n{1}"
+					},
+					"Key": "ChainAssignmentPreview"
+				},
+				{
+					"Source": {
 						"Text": "{0}   {1}"
 					},
 					"Translation": {
@@ -6235,12 +7387,30 @@
 				},
 				{
 					"Source": {
+						"Text": "{0}  ·  {1} of {2} entries have a cached check; {3} have import mappings."
+					},
+					"Translation": {
+						"Text": "{0}  ·  所选 {2} 项中，{1} 项有检查记录，{3} 项有导入映射。"
+					},
+					"Key": "ImportCachedSummary"
+				},
+				{
+					"Source": {
 						"Text": "{0} ({1} processed)"
 					},
 					"Translation": {
 						"Text": "{0}（已处理 {1} 项）"
 					},
 					"Key": "CreatorWorking"
+				},
+				{
+					"Source": {
+						"Text": "{0} ({1})"
+					},
+					"Translation": {
+						"Text": "{0}（{1}）"
+					},
+					"Key": "ImportTabCount"
 				},
 				{
 					"Source": {
@@ -6313,6 +7483,15 @@
 						"Text": "{0} 项（已选 {1} 项）"
 					},
 					"Key": "AssetCountLabelPluralPlusSelection"
+				},
+				{
+					"Source": {
+						"Text": "{0} matching playable clips{1}"
+					},
+					"Translation": {
+						"Text": "匹配到 {0} 个可播放片段{1}"
+					},
+					"Key": "MotionClipsShown"
 				},
 				{
 					"Source": {
@@ -6406,6 +7585,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} — {1}"
+					},
+					"Translation": {
+						"Text": "{0} — {1}"
+					},
+					"Key": "SkeletonPreviewConflict"
+				},
+				{
+					"Source": {
 						"Text": "{0} → {1}"
 					},
 					"Translation": {
@@ -6492,12 +7680,237 @@
 			"Children": [
 				{
 					"Source": {
+						"Text": "Animation Clips"
+					},
+					"Translation": {
+						"Text": "动画片段"
+					},
+					"Key": "EREMotbankImportMode.AnimationClips"
+				},
+				{
+					"Source": {
+						"Text": "Automatic (BC7 for LDR)"
+					},
+					"Translation": {
+						"Text": "自动（低动态范围使用 BC7）"
+					},
+					"Key": "ERETextureCompressionPreset.AutoBC7"
+				},
+				{
+					"Source": {
+						"Text": "Base Bone Space"
+					},
+					"Translation": {
+						"Text": "基准骨骼空间"
+					},
+					"Key": "EREChainSimulationSpace.BaseBoneSpace"
+				},
+				{
+					"Source": {
+						"Text": "Component Space"
+					},
+					"Translation": {
+						"Text": "组件空间"
+					},
+					"Key": "EREChainSimulationSpace.ComponentSpace"
+				},
+				{
+					"Source": {
+						"Text": "Custom Frame Range"
+					},
+					"Translation": {
+						"Text": "自定义帧范围"
+					},
+					"Key": "EREFrameRangeMode.SetRange"
+				},
+				{
+					"Source": {
+						"Text": "Default (DXT)"
+					},
+					"Translation": {
+						"Text": "默认（DXT）"
+					},
+					"Key": "ERETextureCompressionPreset.DefaultDXT"
+				},
+				{
+					"Source": {
 						"Text": "Default Visible Asset Types"
 					},
 					"Translation": {
 						"Text": "默认可见资源类型"
 					},
 					"Key": "RE2UEBrowserSettings:DefaultVisibleAssetTypes"
+				},
+				{
+					"Source": {
+						"Text": "Follow Main Asset"
+					},
+					"Translation": {
+						"Text": "跟随主资产"
+					},
+					"Key": "EREDependencyOverwritePolicy.FollowMain"
+				},
+				{
+					"Source": {
+						"Text": "Force Linear"
+					},
+					"Translation": {
+						"Text": "强制使用线性空间"
+					},
+					"Key": "ERESRGBMode.ForceLinear"
+				},
+				{
+					"Source": {
+						"Text": "Force sRGB"
+					},
+					"Translation": {
+						"Text": "强制使用 sRGB"
+					},
+					"Key": "ERESRGBMode.ForceSRGB"
+				},
+				{
+					"Source": {
+						"Text": "Full Source Range"
+					},
+					"Translation": {
+						"Text": "完整源帧范围"
+					},
+					"Key": "EREFrameRangeMode.ExportedTime"
+				},
+				{
+					"Source": {
+						"Text": "Ignore"
+					},
+					"Translation": {
+						"Text": "忽略"
+					},
+					"Key": "EREVertexColorOption.Ignore"
+				},
+				{
+					"Source": {
+						"Text": "Import"
+					},
+					"Translation": {
+						"Text": "导入"
+					},
+					"Key": "EREVertexColorOption.Import"
+				},
+				{
+					"Source": {
+						"Text": "Keep Existing Dependencies"
+					},
+					"Translation": {
+						"Text": "保留已有依赖资产"
+					},
+					"Key": "EREDependencyOverwritePolicy.KeepExisting"
+				},
+				{
+					"Source": {
+						"Text": "Locomotion Setup"
+					},
+					"Translation": {
+						"Text": "角色移动配置"
+					},
+					"Key": "EREMotbankImportMode.LocomotionSetup"
+				},
+				{
+					"Source": {
+						"Text": "No Collision"
+					},
+					"Translation": {
+						"Text": "无碰撞"
+					},
+					"Key": "ERESceneMeshCollisionMode.NoCollision"
+				},
+				{
+					"Source": {
+						"Text": "Normal Map"
+					},
+					"Translation": {
+						"Text": "法线贴图"
+					},
+					"Key": "ERETextureCompressionPreset.Normalmap"
+				},
+				{
+					"Source": {
+						"Text": "Original Path"
+					},
+					"Translation": {
+						"Text": "保留原始目录"
+					},
+					"Key": "EREImportMode.OriginalPath"
+				},
+				{
+					"Source": {
+						"Text": "Preserve Source Normals"
+					},
+					"Translation": {
+						"Text": "保留源法线"
+					},
+					"Key": "ERENormalImportMethod.PreserveSource"
+				},
+				{
+					"Source": {
+						"Text": "Query and Physics"
+					},
+					"Translation": {
+						"Text": "查询和物理碰撞"
+					},
+					"Key": "ERESceneMeshCollisionMode.QueryAndPhysics"
+				},
+				{
+					"Source": {
+						"Text": "Recompute Normals"
+					},
+					"Translation": {
+						"Text": "重新计算法线"
+					},
+					"Key": "ERENormalImportMethod.RecomputeNormals"
+				},
+				{
+					"Source": {
+						"Text": "Recompute Normals and Tangents"
+					},
+					"Translation": {
+						"Text": "重新计算法线和切线"
+					},
+					"Key": "ERENormalImportMethod.RecomputeNormalsAndTangents"
+				},
+				{
+					"Source": {
+						"Text": "Single Folder"
+					},
+					"Translation": {
+						"Text": "导入到同一目录"
+					},
+					"Key": "EREImportMode.Flat"
+				},
+				{
+					"Source": {
+						"Text": "Uncompressed"
+					},
+					"Translation": {
+						"Text": "不压缩"
+					},
+					"Key": "ERETextureCompressionPreset.Uncompressed"
+				},
+				{
+					"Source": {
+						"Text": "Use Source Color Space"
+					},
+					"Translation": {
+						"Text": "使用源色彩空间"
+					},
+					"Key": "ERESRGBMode.Auto"
+				},
+				{
+					"Source": {
+						"Text": "World Space"
+					},
+					"Translation": {
+						"Text": "世界空间"
+					},
+					"Key": "EREChainSimulationSpace.WorldSpace"
 				}
 			]
 		},

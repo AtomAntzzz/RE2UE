@@ -169,6 +169,15 @@
 				},
 				{
 					"Source": {
+						"Text": "A Skeletal Mesh has one Physics Asset assignment. Choose one chain file to assign, or turn off Assign to Target Mesh."
+					},
+					"Translation": {
+						"Text": "A Skeletal Mesh has one Physics Asset assignment. Choose one chain file to assign, or turn off Assign to Target Mesh."
+					},
+					"Key": "ChainMultipleMounts"
+				},
+				{
+					"Source": {
 						"Text": "A collection with this name already exists."
 					},
 					"Translation": {
@@ -421,6 +430,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Animation"
+					},
+					"Translation": {
+						"Text": "Animation"
+					},
+					"Key": "OptionAnimation"
+				},
+				{
+					"Source": {
+						"Text": "Animation"
+					},
+					"Translation": {
+						"Text": "Animation"
+					},
+					"Key": "PanelAnimation"
+				},
+				{
+					"Source": {
 						"Text": "Animation Skeleton"
 					},
 					"Translation": {
@@ -436,6 +463,15 @@
 						"Text": "Animation compression did not produce valid playback data."
 					},
 					"Key": "AnimationCompressionFailed"
+				},
+				{
+					"Source": {
+						"Text": "Apply Default Part Visibility"
+					},
+					"Translation": {
+						"Text": "Apply Default Part Visibility"
+					},
+					"Key": "OptionbApplyDefaultPartVisibility"
 				},
 				{
 					"Source": {
@@ -520,12 +556,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Assign the imported Physics Asset and Post Process Anim Blueprint to this mesh."
+					},
+					"Translation": {
+						"Text": "Assign the imported Physics Asset and Post Process Anim Blueprint to this mesh."
+					},
+					"Key": "ChainAssignBothPreview"
+				},
+				{
+					"Source": {
+						"Text": "Assign the imported Physics Asset and keep the current Post Process Anim Blueprint."
+					},
+					"Translation": {
+						"Text": "Assign the imported Physics Asset and keep the current Post Process Anim Blueprint."
+					},
+					"Key": "ChainAssignPhysicsPreview"
+				},
+				{
+					"Source": {
+						"Text": "Assign to Target Mesh"
+					},
+					"Translation": {
+						"Text": "Assign to Target Mesh"
+					},
+					"Key": "OptionbAssignToTargetMesh"
+				},
+				{
+					"Source": {
 						"Text": "Associated resources contain different versions of this material. A default material will be used."
 					},
 					"Translation": {
 						"Text": "Associated resources contain different versions of this material. A default material will be used."
 					},
 					"Key": "AmbiguousMaterialVariants"
+				},
+				{
+					"Source": {
+						"Text": "Automatic"
+					},
+					"Translation": {
+						"Text": "Automatic"
+					},
+					"Key": "MdfPickerAutomatic"
 				},
 				{
 					"Source": {
@@ -538,12 +610,39 @@
 				},
 				{
 					"Source": {
+						"Text": "Bank entry {0}"
+					},
+					"Translation": {
+						"Text": "Bank entry {0}"
+					},
+					"Key": "MotionClipBankEntry"
+				},
+				{
+					"Source": {
+						"Text": "Base Bone"
+					},
+					"Translation": {
+						"Text": "Base Bone"
+					},
+					"Key": "OptionBaseBone"
+				},
+				{
+					"Source": {
 						"Text": "BaseAlphaMap could not be decoded. Only its unique color overlay is disabled; the available foundation and layer are retained."
 					},
 					"Translation": {
 						"Text": "BaseAlphaMap could not be decoded. Only its unique color overlay is disabled; the available foundation and layer are retained."
 					},
 					"Key": "PragUniqueColorInputMissing"
+				},
+				{
+					"Source": {
+						"Text": "Bind Existing Materials"
+					},
+					"Translation": {
+						"Text": "Bind Existing Materials"
+					},
+					"Key": "OptionbReuseExistingMaterialsOnly"
 				},
 				{
 					"Source": {
@@ -952,6 +1051,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Chain Groups"
+					},
+					"Translation": {
+						"Text": "Chain Groups"
+					},
+					"Key": "ChainGroupSelection"
+				},
+				{
+					"Source": {
+						"Text": "Chain Groups"
+					},
+					"Translation": {
+						"Text": "Chain Groups"
+					},
+					"Key": "OptionChainGroups"
+				},
+				{
+					"Source": {
+						"Text": "Chain Physics"
+					},
+					"Translation": {
+						"Text": "Chain Physics"
+					},
+					"Key": "PanelPhysics"
+				},
+				{
+					"Source": {
 						"Text": "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import."
 					},
 					"Translation": {
@@ -1006,12 +1132,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Checking source skeletons…"
+					},
+					"Translation": {
+						"Text": "Checking source skeletons…"
+					},
+					"Key": "ReadMeshBones"
+				},
+				{
+					"Source": {
 						"Text": "Choose Asset List"
 					},
 					"Translation": {
 						"Text": "Choose Asset List"
 					},
 					"Key": "CreatorChooseList"
+				},
+				{
+					"Source": {
+						"Text": "Choose Chain Groups"
+					},
+					"Translation": {
+						"Text": "Choose Chain Groups"
+					},
+					"Key": "ChooseChainGroups"
 				},
 				{
 					"Source": {
@@ -1051,6 +1195,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose Scene Subtrees"
+					},
+					"Translation": {
+						"Text": "Choose Scene Subtrees"
+					},
+					"Key": "ChooseSceneNodes"
+				},
+				{
+					"Source": {
+						"Text": "Choose a Skeletal Mesh on the Chain Physics page."
+					},
+					"Translation": {
+						"Text": "Choose a Skeletal Mesh on the Chain Physics page."
+					},
+					"Key": "ChainMeshRequired"
+				},
+				{
+					"Source": {
 						"Text": "Choose a Skeletal Mesh with matching source bone names and hierarchy."
 					},
 					"Translation": {
@@ -1078,12 +1240,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose a base bone for base-bone simulation."
+					},
+					"Translation": {
+						"Text": "Choose a base bone for base-bone simulation."
+					},
+					"Key": "ChainBaseBoneRequired"
+				},
+				{
+					"Source": {
+						"Text": "Choose a destination under /Game."
+					},
+					"Translation": {
+						"Text": "Choose a destination under /Game."
+					},
+					"Key": "ChooseGameFolder"
+				},
+				{
+					"Source": {
 						"Text": "Choose a folder of JP2 thumbnails. Copy matching images into the library workspace and keep existing thumbnails."
 					},
 					"Translation": {
 						"Text": "Choose a folder of JP2 thumbnails. Copy matching images into the library workspace and keep existing thumbnails."
 					},
 					"Key": "CreatorImportThumbnailsTip"
+				},
+				{
+					"Source": {
+						"Text": "Choose a locomotion Skeletal Mesh."
+					},
+					"Translation": {
+						"Text": "Choose a locomotion Skeletal Mesh."
+					},
+					"Key": "LocomotionMeshNeeded"
+				},
+				{
+					"Source": {
+						"Text": "Choose a material definition from the source mesh folder."
+					},
+					"Translation": {
+						"Text": "Choose a material definition from the source mesh folder."
+					},
+					"Key": "SiblingMdfRequired"
 				},
 				{
 					"Source": {
@@ -1132,12 +1330,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose a valid inclusive frame range or use Exported Time."
+					},
+					"Translation": {
+						"Text": "Choose a valid inclusive frame range or use Exported Time."
+					},
+					"Key": "ChangeMotionFrameRange"
+				},
+				{
+					"Source": {
+						"Text": "Choose a valid relative folder for scene dependencies."
+					},
+					"Translation": {
+						"Text": "Choose a valid relative folder for scene dependencies."
+					},
+					"Key": "InvalidSceneFolder"
+				},
+				{
+					"Source": {
+						"Text": "Choose an Animation Skeleton for the selected playable clips."
+					},
+					"Translation": {
+						"Text": "Choose an Animation Skeleton for the selected playable clips."
+					},
+					"Key": "MotionSkeletonNeeded"
+				},
+				{
+					"Source": {
 						"Text": "Choose categories and archives, then preview the extraction."
 					},
 					"Translation": {
 						"Text": "Choose categories and archives, then preview the extraction."
 					},
 					"Key": "ExtractChoose"
+				},
+				{
+					"Source": {
+						"Text": "Choose material records…"
+					},
+					"Translation": {
+						"Text": "Choose material records…"
+					},
+					"Key": "MdfChooseRecords"
 				},
 				{
 					"Source": {
@@ -1231,6 +1465,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Color Space"
+					},
+					"Translation": {
+						"Text": "Color Space"
+					},
+					"Key": "OptionSRGBMode"
+				},
+				{
+					"Source": {
 						"Text": "Color variation blends SecondaryBaseMap with local ColorVariationMaskMap red. WorldColorMaskMap, world-space levels and HSBC adjustments are not reproduced; local mixing is a native approximation."
 					},
 					"Translation": {
@@ -1267,12 +1510,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Compatibility"
+					},
+					"Translation": {
+						"Text": "Compatibility"
+					},
+					"Key": "PanelCompatibility"
+				},
+				{
+					"Source": {
 						"Text": "Completed"
 					},
 					"Translation": {
 						"Text": "Completed"
 					},
 					"Key": "Completed"
+				},
+				{
+					"Source": {
+						"Text": "Components"
+					},
+					"Translation": {
+						"Text": "Components"
+					},
+					"Key": "OptionComponents"
+				},
+				{
+					"Source": {
+						"Text": "Compression Preset"
+					},
+					"Translation": {
+						"Text": "Compression Preset"
+					},
+					"Key": "OptionCompressionPreset"
+				},
+				{
+					"Source": {
+						"Text": "Compute LOD Screen Sizes Automatically"
+					},
+					"Translation": {
+						"Text": "Compute LOD Screen Sizes Automatically"
+					},
+					"Key": "OptionbAutoComputeLODScreenSize"
 				},
 				{
 					"Source": {
@@ -1321,6 +1600,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Could not load the selected mesh to read its current assignments."
+					},
+					"Translation": {
+						"Text": "Could not load the selected mesh to read its current assignments."
+					},
+					"Key": "UnavailableChainAssignment"
+				},
+				{
+					"Source": {
 						"Text": "Could not read a referenced scene. The containing folder is retained."
 					},
 					"Translation": {
@@ -1354,6 +1642,24 @@
 						"Text": "Could not read the source file"
 					},
 					"Key": "CouldNotReadTheSourceFile"
+				},
+				{
+					"Source": {
+						"Text": "Could not read the source file."
+					},
+					"Translation": {
+						"Text": "Could not read the source file."
+					},
+					"Key": "SelectionFileUnavailable"
+				},
+				{
+					"Source": {
+						"Text": "Could not read the source mesh {0}."
+					},
+					"Translation": {
+						"Text": "Could not read the source mesh {0}."
+					},
+					"Key": "MeshPreviewReadFailed"
 				},
 				{
 					"Source": {
@@ -1465,12 +1771,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Current Physics Asset: {0}\nCurrent Post Process Anim Blueprint: {1}"
+					},
+					"Translation": {
+						"Text": "Current Physics Asset: {0}\nCurrent Post Process Anim Blueprint: {1}"
+					},
+					"Key": "CurrentChainAssignments"
+				},
+				{
+					"Source": {
 						"Text": "Custom light attenuation is approximated with Unreal Engine falloff and the source reference effective range."
 					},
 					"Translation": {
 						"Text": "Custom light attenuation is approximated with Unreal Engine falloff and the source reference effective range."
 					},
 					"Key": "SceneLightAttenuation"
+				},
+				{
+					"Source": {
+						"Text": "Dash Speed"
+					},
+					"Translation": {
+						"Text": "Dash Speed"
+					},
+					"Key": "OptionDashSpeed"
 				},
 				{
 					"Source": {
@@ -1546,6 +1870,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Dependency Overwrite Policy"
+					},
+					"Translation": {
+						"Text": "Dependency Overwrite Policy"
+					},
+					"Key": "OptionDependencyOverwritePolicy"
+				},
+				{
+					"Source": {
 						"Text": "Dependency scan cancelled."
 					},
 					"Translation": {
@@ -1570,6 +1903,15 @@
 						"Text": "Destination"
 					},
 					"Key": "ImportDestination"
+				},
+				{
+					"Source": {
+						"Text": "Destination"
+					},
+					"Translation": {
+						"Text": "Destination"
+					},
+					"Key": "OptionDestination"
 				},
 				{
 					"Source": {
@@ -1771,6 +2113,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Enable Root Motion"
+					},
+					"Translation": {
+						"Text": "Enable Root Motion"
+					},
+					"Key": "OptionbEnableRootMotion"
+				},
+				{
+					"Source": {
+						"Text": "Enable World Geometry"
+					},
+					"Translation": {
+						"Text": "Enable World Geometry"
+					},
+					"Key": "OptionbEnableWorldGeometry"
+				},
+				{
+					"Source": {
+						"Text": "Enter a bone name from the selected Skeletal Mesh."
+					},
+					"Translation": {
+						"Text": "Enter a bone name from the selected Skeletal Mesh."
+					},
+					"Key": "ChooseChainBaseBone"
+				},
+				{
+					"Source": {
 						"Text": "Enter a collection name."
 					},
 					"Translation": {
@@ -1786,6 +2155,15 @@
 						"Text": "Enter a library name and a game ID containing only letters, numbers, underscores or hyphens."
 					},
 					"Key": "CreationInvalidName"
+				},
+				{
+					"Source": {
+						"Text": "Enter a relative content folder name for scene assets."
+					},
+					"Translation": {
+						"Text": "Enter a relative content folder name for scene assets."
+					},
+					"Key": "InvalidSceneAssetsSubfolder"
 				},
 				{
 					"Source": {
@@ -1813,6 +2191,15 @@
 						"Text": "Existing objects were modified and may be unsaved or partially saved; changes were not rolled back"
 					},
 					"Key": "ExistingObjectsWereModifiedAndMayBeUnsavedOr"
+				},
+				{
+					"Source": {
+						"Text": "Expand Nested Scenes"
+					},
+					"Translation": {
+						"Text": "Expand Nested Scenes"
+					},
+					"Key": "OptionbExpandNestedScenes"
 				},
 				{
 					"Source": {
@@ -2185,6 +2572,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Force Root Lock"
+					},
+					"Translation": {
+						"Text": "Force Root Lock"
+					},
+					"Key": "OptionbForceRootLock"
+				},
+				{
+					"Source": {
 						"Text": "Found"
 					},
 					"Translation": {
@@ -2239,6 +2635,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Frame Range Mode"
+					},
+					"Translation": {
+						"Text": "Frame Range Mode"
+					},
+					"Key": "OptionFrameRangeMode"
+				},
+				{
+					"Source": {
 						"Text": "Game"
 					},
 					"Translation": {
@@ -2284,12 +2689,57 @@
 				},
 				{
 					"Source": {
+						"Text": "General"
+					},
+					"Translation": {
+						"Text": "General"
+					},
+					"Key": "PanelGeneral"
+				},
+				{
+					"Source": {
+						"Text": "Generate Lightmap UVs"
+					},
+					"Translation": {
+						"Text": "Generate Lightmap UVs"
+					},
+					"Key": "OptionbGenerateLightmapUVs"
+				},
+				{
+					"Source": {
 						"Text": "Generate Missing"
 					},
 					"Translation": {
 						"Text": "Generate Missing"
 					},
 					"Key": "CreatorRenderMissing"
+				},
+				{
+					"Source": {
+						"Text": "Generate Playable Locomotion Setup"
+					},
+					"Translation": {
+						"Text": "Generate Playable Locomotion Setup"
+					},
+					"Key": "OptionbGenerateLocomotionSetup"
+				},
+				{
+					"Source": {
+						"Text": "Generate Post Process Animation Blueprint"
+					},
+					"Translation": {
+						"Text": "Generate Post Process Animation Blueprint"
+					},
+					"Key": "OptionbGeneratePostProcessAnimBP"
+				},
+				{
+					"Source": {
+						"Text": "Generate assets and keep the current mesh assignments."
+					},
+					"Translation": {
+						"Text": "Generate assets and keep the current mesh assignments."
+					},
+					"Key": "ChainGenerateOnlyPreview"
 				},
 				{
 					"Source": {
@@ -2326,6 +2776,15 @@
 						"Text": "Grid"
 					},
 					"Key": "TileViewOption"
+				},
+				{
+					"Source": {
+						"Text": "Group {0} · {1} · {2} nodes"
+					},
+					"Translation": {
+						"Text": "Group {0} · {1} · {2} nodes"
+					},
+					"Key": "ChainGroupRow"
 				},
 				{
 					"Source": {
@@ -2401,12 +2860,84 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Associated Chain Physics"
+					},
+					"Translation": {
+						"Text": "Import Associated Chain Physics"
+					},
+					"Key": "OptionbImportOwnedChainPhysics"
+				},
+				{
+					"Source": {
 						"Text": "Import Folder…"
 					},
 					"Translation": {
 						"Text": "Import Folder…"
 					},
 					"Key": "UEImportTarget"
+				},
+				{
+					"Source": {
+						"Text": "Import Lights"
+					},
+					"Translation": {
+						"Text": "Import Lights"
+					},
+					"Key": "OptionbImportLights"
+				},
+				{
+					"Source": {
+						"Text": "Import Materials"
+					},
+					"Translation": {
+						"Text": "Import Materials"
+					},
+					"Key": "OptionbImportMaterials"
+				},
+				{
+					"Source": {
+						"Text": "Import Mesh LODs"
+					},
+					"Translation": {
+						"Text": "Import Mesh LODs"
+					},
+					"Key": "OptionbImportMeshLODs"
+				},
+				{
+					"Source": {
+						"Text": "Import Mesh Materials"
+					},
+					"Translation": {
+						"Text": "Import Mesh Materials"
+					},
+					"Key": "OptionbImportMeshMaterials"
+				},
+				{
+					"Source": {
+						"Text": "Import Meshes"
+					},
+					"Translation": {
+						"Text": "Import Meshes"
+					},
+					"Key": "OptionbImportMeshes"
+				},
+				{
+					"Source": {
+						"Text": "Import Mode"
+					},
+					"Translation": {
+						"Text": "Import Mode"
+					},
+					"Key": "OptionMode"
+				},
+				{
+					"Source": {
+						"Text": "Import Motion Reference Data"
+					},
+					"Translation": {
+						"Text": "Import Motion Reference Data"
+					},
+					"Key": "OptionbImportMotionSourceData"
 				},
 				{
 					"Source": {
@@ -2428,6 +2959,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Referenced Textures"
+					},
+					"Translation": {
+						"Text": "Import Referenced Textures"
+					},
+					"Key": "OptionbImportTextures"
+				},
+				{
+					"Source": {
+						"Text": "Import Shadow Mesh"
+					},
+					"Translation": {
+						"Text": "Import Shadow Mesh"
+					},
+					"Key": "OptionbImportShadowMesh"
+				},
+				{
+					"Source": {
 						"Text": "Import Thumbnails…"
 					},
 					"Translation": {
@@ -2443,6 +2992,15 @@
 						"Text": "Import and place at the current level origin"
 					},
 					"Key": "ImportAndPlaceAtTheCurrentLevelOrigin"
+				},
+				{
+					"Source": {
+						"Text": "Import as Static Mesh"
+					},
+					"Translation": {
+						"Text": "Import as Static Mesh"
+					},
+					"Key": "OptionbImportAsStaticMesh"
 				},
 				{
 					"Source": {
@@ -2473,21 +3031,21 @@
 				},
 				{
 					"Source": {
+						"Text": "Import the source state machine and its recorded references."
+					},
+					"Translation": {
+						"Text": "Import the source state machine and its recorded references."
+					},
+					"Key": "FSMReferenceOnly"
+				},
+				{
+					"Source": {
 						"Text": "Import to Project"
 					},
 					"Translation": {
 						"Text": "Import to Project"
 					},
 					"Key": "TaskImportToProject"
-				},
-				{
-					"Source": {
-						"Text": "Import to {0}"
-					},
-					"Translation": {
-						"Text": "Import to {0}"
-					},
-					"Key": "ImportTo"
 				},
 				{
 					"Source": {
@@ -2815,6 +3373,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Level of Detail"
+					},
+					"Translation": {
+						"Text": "Level of Detail"
+					},
+					"Key": "OptionLOD"
+				},
+				{
+					"Source": {
 						"Text": "Library"
 					},
 					"Translation": {
@@ -2887,6 +3454,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Light Mobility"
+					},
+					"Translation": {
+						"Text": "Light Mobility"
+					},
+					"Key": "OptionLightMobility"
+				},
+				{
+					"Source": {
 						"Text": "Lights use native Unreal Engine components. Source brightness, color response, attenuation, lighting targets and controller-driven changes may differ from the game."
 					},
 					"Translation": {
@@ -2923,12 +3499,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Locomotion Mesh (required)"
+						"Text": "Locomotion"
 					},
 					"Translation": {
-						"Text": "Locomotion Mesh (required)"
+						"Text": "Locomotion"
 					},
-					"Key": "LocomotionMeshRequired"
+					"Key": "OptionLocomotion"
 				},
 				{
 					"Source": {
@@ -3004,6 +3580,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Matching bone hierarchy on {0} skeletal meshes."
+					},
+					"Translation": {
+						"Text": "Matching bone hierarchy on {0} skeletal meshes."
+					},
+					"Key": "SkeletonPreviewMatches"
+				},
+				{
+					"Source": {
 						"Text": "Material"
 					},
 					"Translation": {
@@ -3013,12 +3598,57 @@
 				},
 				{
 					"Source": {
+						"Text": "Material"
+					},
+					"Translation": {
+						"Text": "Material"
+					},
+					"Key": "OptionMaterial"
+				},
+				{
+					"Source": {
+						"Text": "Material"
+					},
+					"Translation": {
+						"Text": "Material"
+					},
+					"Key": "PanelMaterial"
+				},
+				{
+					"Source": {
+						"Text": "Material Records"
+					},
+					"Translation": {
+						"Text": "Material Records"
+					},
+					"Key": "PanelMaterialRecords"
+				},
+				{
+					"Source": {
+						"Text": "Material Variant (MDF)"
+					},
+					"Translation": {
+						"Text": "Material Variant (MDF)"
+					},
+					"Key": "OptionExplicitMdfPath"
+				},
+				{
+					"Source": {
 						"Text": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
 					},
 					"Translation": {
 						"Text": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
 					},
 					"Key": "BasicMaterialApproximation"
+				},
+				{
+					"Source": {
+						"Text": "Maximum LOD Count (0 = all)"
+					},
+					"Translation": {
+						"Text": "Maximum LOD Count (0 = all)"
+					},
+					"Key": "OptionMaxLODCount"
 				},
 				{
 					"Source": {
@@ -3040,6 +3670,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Mesh"
+					},
+					"Translation": {
+						"Text": "Mesh"
+					},
+					"Key": "OptionMesh"
+				},
+				{
+					"Source": {
+						"Text": "Mesh"
+					},
+					"Translation": {
+						"Text": "Mesh"
+					},
+					"Key": "PanelMesh"
+				},
+				{
+					"Source": {
+						"Text": "Mesh Collision"
+					},
+					"Translation": {
+						"Text": "Mesh Collision"
+					},
+					"Key": "OptionMeshCollisionMode"
+				},
+				{
+					"Source": {
 						"Text": "Mesh Skeleton (optional)"
 					},
 					"Translation": {
@@ -3055,6 +3712,15 @@
 						"Text": "Mesh owners specify different chain settings. Automatic physics assignment was skipped."
 					},
 					"Key": "ChainOwnersDisagree"
+				},
+				{
+					"Source": {
+						"Text": "Mip Generation"
+					},
+					"Translation": {
+						"Text": "Mip Generation"
+					},
+					"Key": "OptionMipGenSettings"
 				},
 				{
 					"Source": {
@@ -3121,6 +3787,42 @@
 				},
 				{
 					"Source": {
+						"Text": "Motion Bank Output"
+					},
+					"Translation": {
+						"Text": "Motion Bank Output"
+					},
+					"Key": "OptionMotbankImportMode"
+				},
+				{
+					"Source": {
+						"Text": "Motion Clips"
+					},
+					"Translation": {
+						"Text": "Motion Clips"
+					},
+					"Key": "OptionClips"
+				},
+				{
+					"Source": {
+						"Text": "Motion Clips"
+					},
+					"Translation": {
+						"Text": "Motion Clips"
+					},
+					"Key": "PanelClips"
+				},
+				{
+					"Source": {
+						"Text": "Motion State Machine"
+					},
+					"Translation": {
+						"Text": "Motion State Machine"
+					},
+					"Key": "PanelFSM"
+				},
+				{
+					"Source": {
 						"Text": "Motion bank clips are imported independently. Bank selection, blending, user variables and joint maps are not applied."
 					},
 					"Translation": {
@@ -3136,6 +3838,24 @@
 						"Text": "Motion slot {0}: {1}"
 					},
 					"Key": "MotionDiagnostic"
+				},
+				{
+					"Source": {
+						"Text": "Movement"
+					},
+					"Translation": {
+						"Text": "Movement"
+					},
+					"Key": "OptionMovement"
+				},
+				{
+					"Source": {
+						"Text": "Movement speeds must increase from walk to run to dash, starting above zero."
+					},
+					"Translation": {
+						"Text": "Movement speeds must increase from walk to run to dash, starting above zero."
+					},
+					"Key": "InvalidLocomotionSpeeds"
 				},
 				{
 					"Source": {
@@ -3292,6 +4012,15 @@
 				},
 				{
 					"Source": {
+						"Text": "No matching material definitions in this folder."
+					},
+					"Translation": {
+						"Text": "No matching material definitions in this folder."
+					},
+					"Key": "MdfPickerNoFiles"
+				},
+				{
+					"Source": {
 						"Text": "No material definition was found for {0}. A default material will be used."
 					},
 					"Translation": {
@@ -3307,6 +4036,15 @@
 						"Text": "No material definition with matching names was found."
 					},
 					"Key": "ExtractMaterialUnresolved"
+				},
+				{
+					"Source": {
+						"Text": "No material records."
+					},
+					"Translation": {
+						"Text": "No material records."
+					},
+					"Key": "MdfNoRecords"
 				},
 				{
 					"Source": {
@@ -3351,6 +4089,15 @@
 					"Translation": {
 						"Text": "None"
 					},
+					"Key": "NoChainAssignment"
+				},
+				{
+					"Source": {
+						"Text": "None"
+					},
+					"Translation": {
+						"Text": "None"
+					},
 					"Key": "None"
 				},
 				{
@@ -3361,6 +4108,15 @@
 						"Text": "None"
 					},
 					"Key": "SelectNoChoices"
+				},
+				{
+					"Source": {
+						"Text": "Normal Import Method"
+					},
+					"Translation": {
+						"Text": "Normal Import Method"
+					},
+					"Key": "OptionNormalImportMethod"
 				},
 				{
 					"Source": {
@@ -3589,6 +4345,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Overwrite"
+					},
+					"Translation": {
+						"Text": "Overwrite"
+					},
+					"Key": "OptionOverwrite"
+				},
+				{
+					"Source": {
 						"Text": "Owning prefabs declare different default part visibility. No default part visibility is applied; original geometry is retained."
 					},
 					"Translation": {
@@ -3679,6 +4444,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Physics"
+					},
+					"Translation": {
+						"Text": "Physics"
+					},
+					"Key": "OptionPhysics"
+				},
+				{
+					"Source": {
 						"Text": "Physics Mesh (required)"
 					},
 					"Translation": {
@@ -3697,12 +4471,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Place in Current Level"
+					},
+					"Translation": {
+						"Text": "Place in Current Level"
+					},
+					"Key": "OptionbPlace"
+				},
+				{
+					"Source": {
 						"Text": "Place the main asset and dependencies in this folder"
 					},
 					"Translation": {
 						"Text": "Place the main asset and dependencies in this folder"
 					},
 					"Key": "PlaceTheMainAssetAndDependenciesInThisFolder"
+				},
+				{
+					"Source": {
+						"Text": "Placement Transform"
+					},
+					"Translation": {
+						"Text": "Placement Transform"
+					},
+					"Key": "OptionPlacement"
 				},
 				{
 					"Source": {
@@ -3724,12 +4516,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Post Process Animation Blueprint"
+					},
+					"Translation": {
+						"Text": "Post Process Animation Blueprint"
+					},
+					"Key": "OptionPostProcessAnimBP"
+				},
+				{
+					"Source": {
 						"Text": "Pragmata"
 					},
 					"Translation": {
 						"Text": "Pragmata"
 					},
 					"Key": "CreatorGamePRAG"
+				},
+				{
+					"Source": {
+						"Text": "Prefer High-resolution Streaming Textures"
+					},
+					"Translation": {
+						"Text": "Prefer High-resolution Streaming Textures"
+					},
+					"Key": "OptionbUseStreamingTextures"
 				},
 				{
 					"Source": {
@@ -3958,6 +4768,15 @@
 				},
 				{
 					"Source": {
+						"Text": "RE Batch Import Options"
+					},
+					"Translation": {
+						"Text": "RE Batch Import Options"
+					},
+					"Key": "BatchOptionsTitle"
+				},
+				{
+					"Source": {
 						"Text": "RE asset list (.list)"
 					},
 					"Translation": {
@@ -3973,6 +4792,15 @@
 						"Text": "RE unitless light intensities are retained as Unreal Engine unitless values; their visual brightness is approximate."
 					},
 					"Key": "SceneUnitlessLight"
+				},
+				{
+					"Source": {
+						"Text": "RE {0} Import Options"
+					},
+					"Translation": {
+						"Text": "RE {0} Import Options"
+					},
+					"Key": "TypeOptionsTitle"
 				},
 				{
 					"Source": {
@@ -4003,6 +4831,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Reading current mesh assignments…"
+					},
+					"Translation": {
+						"Text": "Reading current mesh assignments…"
+					},
+					"Key": "ReadingChainAssignments"
+				},
+				{
+					"Source": {
 						"Text": "Reading library package"
 					},
 					"Translation": {
@@ -4018,6 +4855,33 @@
 						"Text": "Reading library…"
 					},
 					"Key": "ReadingLibrary"
+				},
+				{
+					"Source": {
+						"Text": "Reading material records…"
+					},
+					"Translation": {
+						"Text": "Reading material records…"
+					},
+					"Key": "MdfReadingRecords"
+				},
+				{
+					"Source": {
+						"Text": "Reading motion clips from {0}…"
+					},
+					"Translation": {
+						"Text": "Reading motion clips from {0}…"
+					},
+					"Key": "MotionClipsLoading"
+				},
+				{
+					"Source": {
+						"Text": "Reading source selection…"
+					},
+					"Translation": {
+						"Text": "Reading source selection…"
+					},
+					"Key": "ReadingSceneChainSelection"
 				},
 				{
 					"Source": {
@@ -4063,6 +4927,15 @@
 						"Text": "Reload Catalog and Thumbnails"
 					},
 					"Key": "ReloadLibraryCatalog"
+				},
+				{
+					"Source": {
+						"Text": "Remove Degenerate Triangles"
+					},
+					"Translation": {
+						"Text": "Remove Degenerate Triangles"
+					},
+					"Key": "OptionbRemoveDegenerates"
 				},
 				{
 					"Source": {
@@ -4134,7 +5007,7 @@
 					"Translation": {
 						"Text": "Replace Existing Assets"
 					},
-					"Key": "OverrideReplaceMatchingAssets"
+					"Key": "OptionbReplaceExisting"
 				},
 				{
 					"Source": {
@@ -4153,15 +5026,6 @@
 						"Text": "Required"
 					},
 					"Key": "TaskDependencyRequired"
-				},
-				{
-					"Source": {
-						"Text": "Required target for the Physics Asset and Post Process Animation Blueprint."
-					},
-					"Translation": {
-						"Text": "Required target for the Physics Asset and Post Process Animation Blueprint."
-					},
-					"Key": "ChainPickerHelp"
 				},
 				{
 					"Source": {
@@ -4189,6 +5053,15 @@
 						"Text": "Reset Filters"
 					},
 					"Key": "ResetFilters"
+				},
+				{
+					"Source": {
+						"Text": "Reset to Defaults"
+					},
+					"Translation": {
+						"Text": "Reset to Defaults"
+					},
+					"Key": "ResetImportDefaults"
 				},
 				{
 					"Source": {
@@ -4426,6 +5299,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Root Lock Position"
+					},
+					"Translation": {
+						"Text": "Root Lock Position"
+					},
+					"Key": "OptionRootMotionRootLock"
+				},
+				{
+					"Source": {
+						"Text": "Run Speed"
+					},
+					"Translation": {
+						"Text": "Run Speed"
+					},
+					"Key": "OptionRunSpeed"
+				},
+				{
+					"Source": {
+						"Text": "Sample Rate (0 = source)"
+					},
+					"Translation": {
+						"Text": "Sample Rate (0 = source)"
+					},
+					"Key": "OptionCustomSampleRate"
+				},
+				{
+					"Source": {
 						"Text": "Save"
 					},
 					"Translation": {
@@ -4489,12 +5389,57 @@
 				},
 				{
 					"Source": {
+						"Text": "Scene"
+					},
+					"Translation": {
+						"Text": "Scene"
+					},
+					"Key": "OptionScene"
+				},
+				{
+					"Source": {
+						"Text": "Scene"
+					},
+					"Translation": {
+						"Text": "Scene"
+					},
+					"Key": "PanelScene"
+				},
+				{
+					"Source": {
+						"Text": "Scene Dependencies Folder"
+					},
+					"Translation": {
+						"Text": "Scene Dependencies Folder"
+					},
+					"Key": "OptionSceneAssetsSubfolder"
+				},
+				{
+					"Source": {
 						"Text": "Scene Node {0}"
 					},
 					"Translation": {
 						"Text": "Scene Node {0}"
 					},
 					"Key": "UnnamedSceneNode"
+				},
+				{
+					"Source": {
+						"Text": "Scene Objects"
+					},
+					"Translation": {
+						"Text": "Scene Objects"
+					},
+					"Key": "OptionSceneObjects"
+				},
+				{
+					"Source": {
+						"Text": "Scene Objects"
+					},
+					"Translation": {
+						"Text": "Scene Objects"
+					},
+					"Key": "SceneObjectSelection"
 				},
 				{
 					"Source": {
@@ -4579,6 +5524,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Search motion clips"
+					},
+					"Translation": {
+						"Text": "Search motion clips"
+					},
+					"Key": "MotionSearchClips"
+				},
+				{
+					"Source": {
 						"Text": "Search names or source paths in the current category"
 					},
 					"Translation": {
@@ -4597,12 +5551,39 @@
 				},
 				{
 					"Source": {
-						"Text": "Select Flat Import folder"
+						"Text": "Select All"
 					},
 					"Translation": {
-						"Text": "Select Flat Import folder"
+						"Text": "Select All"
 					},
-					"Key": "SelectFlatImportFolder"
+					"Key": "MotionSelectAllClips"
+				},
+				{
+					"Source": {
+						"Text": "Select All"
+					},
+					"Translation": {
+						"Text": "Select All"
+					},
+					"Key": "SourceSelectAll"
+				},
+				{
+					"Source": {
+						"Text": "Select None"
+					},
+					"Translation": {
+						"Text": "Select None"
+					},
+					"Key": "MotionSelectNoClips"
+				},
+				{
+					"Source": {
+						"Text": "Select None"
+					},
+					"Translation": {
+						"Text": "Select None"
+					},
+					"Key": "SourceSelectNone"
 				},
 				{
 					"Source": {
@@ -4612,6 +5593,15 @@
 						"Text": "Select a library first"
 					},
 					"Key": "SelectALibraryFirst"
+				},
+				{
+					"Source": {
+						"Text": "Select a playable clip or enable available motion reference data."
+					},
+					"Translation": {
+						"Text": "Select a playable clip or enable available motion reference data."
+					},
+					"Key": "MotionOutputNeeded"
 				},
 				{
 					"Source": {
@@ -4729,6 +5719,33 @@
 						"Text": "Select at least one archive and category."
 					},
 					"Key": "ExtractNothingSelected"
+				},
+				{
+					"Source": {
+						"Text": "Select at least one chain group for each chain file."
+					},
+					"Translation": {
+						"Text": "Select at least one chain group for each chain file."
+					},
+					"Key": "EmptyChainSelection"
+				},
+				{
+					"Source": {
+						"Text": "Select at least one item from {0}."
+					},
+					"Translation": {
+						"Text": "Select at least one item from {0}."
+					},
+					"Key": "EmptySceneChainSourceSelection"
+				},
+				{
+					"Source": {
+						"Text": "Select at least one scene node for each scene."
+					},
+					"Translation": {
+						"Text": "Select at least one scene node for each scene."
+					},
+					"Key": "EmptySceneSelection"
 				},
 				{
 					"Source": {
@@ -4867,12 +5884,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Simulation Space"
+					},
+					"Translation": {
+						"Text": "Simulation Space"
+					},
+					"Key": "OptionSimulationSpace"
+				},
+				{
+					"Source": {
 						"Text": "Skeletal mesh placed"
 					},
 					"Translation": {
 						"Text": "Skeletal mesh placed"
 					},
 					"Key": "SkeletalMeshPlaced"
+				},
+				{
+					"Source": {
+						"Text": "Skeleton"
+					},
+					"Translation": {
+						"Text": "Skeleton"
+					},
+					"Key": "OptionSkeleton"
 				},
 				{
 					"Source": {
@@ -4918,6 +5953,15 @@
 						"Text": "Skipped unversioned filename: {0}"
 					},
 					"Key": "CreationSkippedUnversioned"
+				},
+				{
+					"Source": {
+						"Text": "Slot {0}, ID {1}"
+					},
+					"Translation": {
+						"Text": "Slot {0}, ID {1}"
+					},
+					"Key": "MotionClipSlotAndId"
 				},
 				{
 					"Source": {
@@ -5008,6 +6052,24 @@
 						"Text": "Source '{0}' changed after validation. Start the import again."
 					},
 					"Key": "SceneDependencyChanged"
+				},
+				{
+					"Source": {
+						"Text": "Source Frame Range"
+					},
+					"Translation": {
+						"Text": "Source Frame Range"
+					},
+					"Key": "OptionFrameImportRange"
+				},
+				{
+					"Source": {
+						"Text": "Source Information"
+					},
+					"Translation": {
+						"Text": "Source Information"
+					},
+					"Key": "OptionSourceInfo"
 				},
 				{
 					"Source": {
@@ -5137,6 +6199,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Speeds must increase from walk to run to dash."
+					},
+					"Translation": {
+						"Text": "Speeds must increase from walk to run to dash."
+					},
+					"Key": "MoveSpeedOrder"
+				},
+				{
+					"Source": {
 						"Text": "Spotlight cone and spread are approximated with Unreal Engine inner and outer cone angles; the source edge falloff is not reproduced."
 					},
 					"Translation": {
@@ -5254,30 +6325,21 @@
 				},
 				{
 					"Source": {
+						"Text": "Target"
+					},
+					"Translation": {
+						"Text": "Target"
+					},
+					"Key": "OptionTarget"
+				},
+				{
+					"Source": {
 						"Text": "Target Skeleton omits {0} source bones in complete branches; skipped {1} animation tracks"
 					},
 					"Translation": {
 						"Text": "Target Skeleton omits {0} source bones in complete branches; skipped {1} animation tracks"
 					},
 					"Key": "AnimationOmittedBranches"
-				},
-				{
-					"Source": {
-						"Text": "Target character for the playable locomotion setup."
-					},
-					"Translation": {
-						"Text": "Target character for the playable locomotion setup."
-					},
-					"Key": "LocomotionPickerHelp"
-				},
-				{
-					"Source": {
-						"Text": "Target for playable clips. Leave empty for motion reference data. A selected locomotion mesh supplies its Skeleton."
-					},
-					"Translation": {
-						"Text": "Target for playable clips. Leave empty for motion reference data. A selected locomotion mesh supplies its Skeleton."
-					},
-					"Key": "AnimPickerHelp"
 				},
 				{
 					"Source": {
@@ -5296,6 +6358,33 @@
 						"Text": "Texture"
 					},
 					"Key": "ExtractKindTexture"
+				},
+				{
+					"Source": {
+						"Text": "Texture"
+					},
+					"Translation": {
+						"Text": "Texture"
+					},
+					"Key": "OptionTexture"
+				},
+				{
+					"Source": {
+						"Text": "Texture"
+					},
+					"Translation": {
+						"Text": "Texture"
+					},
+					"Key": "PanelTexture"
+				},
+				{
+					"Source": {
+						"Text": "Texture Compression"
+					},
+					"Translation": {
+						"Text": "Texture Compression"
+					},
+					"Key": "OptionTextureCompression"
 				},
 				{
 					"Source": {
@@ -5344,6 +6433,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The base bone is missing from the target Skeletal Mesh."
+					},
+					"Translation": {
+						"Text": "The base bone is missing from the target Skeletal Mesh."
+					},
+					"Key": "InvalidChainBaseBone"
+				},
+				{
+					"Source": {
 						"Text": "The chain component has an unsupported resource path."
 					},
 					"Translation": {
@@ -5386,6 +6484,15 @@
 						"Text": "The eye-shadow AlphaMap could not be decoded. Only this shadow layer becomes transparent; the underlying eyeball and other materials are retained."
 					},
 					"Key": "OnimushaEyeAOMissingAlpha"
+				},
+				{
+					"Source": {
+						"Text": "The frame range must be inside the source motion."
+					},
+					"Translation": {
+						"Text": "The frame range must be inside the source motion."
+					},
+					"Key": "MotionFrameRangeOutside"
 				},
 				{
 					"Source": {
@@ -5893,21 +7000,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Update matching Unreal assets and their dependencies during import. Turn this off to keep existing assets."
-					},
-					"Translation": {
-						"Text": "Update matching Unreal assets and their dependencies during import. Turn this off to keep existing assets."
-					},
-					"Key": "ReplaceMainAssetsAndDependenciesKeepExistingAssetsWhen"
-				},
-				{
-					"Source": {
 						"Text": "Update status unknown: could not read the upstream directory; retry or browse the installed library"
 					},
 					"Translation": {
 						"Text": "Update status unknown: could not read the upstream directory; retry or browse the installed library"
 					},
 					"Key": "UpdateStatusUnknownCouldNotReadTheUpstreamDirectory"
+				},
+				{
+					"Source": {
+						"Text": "Upper-body Blend Bone"
+					},
+					"Translation": {
+						"Text": "Upper-body Blend Bone"
+					},
+					"Key": "OptionWeaponLayerBone"
 				},
 				{
 					"Source": {
@@ -5926,6 +7033,24 @@
 						"Text": "Use Add → Set Game Extract Paths to configure the game; choose the UE import target in Settings → Import Options"
 					},
 					"Key": "UseAddBindExistingExtractedFolder"
+				},
+				{
+					"Source": {
+						"Text": "Use Full Precision UVs"
+					},
+					"Translation": {
+						"Text": "Use Full Precision UVs"
+					},
+					"Key": "OptionbUseFullPrecisionUVs"
+				},
+				{
+					"Source": {
+						"Text": "Use Source Gravity"
+					},
+					"Translation": {
+						"Text": "Use Source Gravity"
+					},
+					"Key": "OptionbOverrideWorldGravity"
 				},
 				{
 					"Source": {
@@ -6082,6 +7207,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Vertex Colors"
+					},
+					"Translation": {
+						"Text": "Vertex Colors"
+					},
+					"Key": "OptionVertexColorOption"
+				},
+				{
+					"Source": {
 						"Text": "Vertical"
 					},
 					"Translation": {
@@ -6154,6 +7288,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Walk Speed"
+					},
+					"Translation": {
+						"Text": "Walk Speed"
+					},
+					"Key": "OptionWalkSpeed"
+				},
+				{
+					"Source": {
 						"Text": "Water retains source base color and opacity. Depth-color textures, normal sequences, foam, flow and runtime ripple textures are not reproduced; source depth units are unverified."
 					},
 					"Translation": {
@@ -6217,6 +7360,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0}\n{1}"
+					},
+					"Translation": {
+						"Text": "{0}\n{1}"
+					},
+					"Key": "ChainAssignmentPreview"
+				},
+				{
+					"Source": {
 						"Text": "{0}   {1}"
 					},
 					"Translation": {
@@ -6235,12 +7387,30 @@
 				},
 				{
 					"Source": {
+						"Text": "{0}  ·  {1} of {2} entries have a cached check; {3} have import mappings."
+					},
+					"Translation": {
+						"Text": "{0}  ·  {1} of {2} entries have a cached check; {3} have import mappings."
+					},
+					"Key": "ImportCachedSummary"
+				},
+				{
+					"Source": {
 						"Text": "{0} ({1} processed)"
 					},
 					"Translation": {
 						"Text": "{0} ({1} processed)"
 					},
 					"Key": "CreatorWorking"
+				},
+				{
+					"Source": {
+						"Text": "{0} ({1})"
+					},
+					"Translation": {
+						"Text": "{0} ({1})"
+					},
+					"Key": "ImportTabCount"
 				},
 				{
 					"Source": {
@@ -6313,6 +7483,15 @@
 						"Text": "{0} items ({1} selected)"
 					},
 					"Key": "AssetCountLabelPluralPlusSelection"
+				},
+				{
+					"Source": {
+						"Text": "{0} matching playable clips{1}"
+					},
+					"Translation": {
+						"Text": "{0} matching playable clips{1}"
+					},
+					"Key": "MotionClipsShown"
 				},
 				{
 					"Source": {
@@ -6406,6 +7585,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} — {1}"
+					},
+					"Translation": {
+						"Text": "{0} — {1}"
+					},
+					"Key": "SkeletonPreviewConflict"
+				},
+				{
+					"Source": {
 						"Text": "{0} → {1}"
 					},
 					"Translation": {
@@ -6492,12 +7680,237 @@
 			"Children": [
 				{
 					"Source": {
+						"Text": "Animation Clips"
+					},
+					"Translation": {
+						"Text": "Animation Clips"
+					},
+					"Key": "EREMotbankImportMode.AnimationClips"
+				},
+				{
+					"Source": {
+						"Text": "Automatic (BC7 for LDR)"
+					},
+					"Translation": {
+						"Text": "Automatic (BC7 for LDR)"
+					},
+					"Key": "ERETextureCompressionPreset.AutoBC7"
+				},
+				{
+					"Source": {
+						"Text": "Base Bone Space"
+					},
+					"Translation": {
+						"Text": "Base Bone Space"
+					},
+					"Key": "EREChainSimulationSpace.BaseBoneSpace"
+				},
+				{
+					"Source": {
+						"Text": "Component Space"
+					},
+					"Translation": {
+						"Text": "Component Space"
+					},
+					"Key": "EREChainSimulationSpace.ComponentSpace"
+				},
+				{
+					"Source": {
+						"Text": "Custom Frame Range"
+					},
+					"Translation": {
+						"Text": "Custom Frame Range"
+					},
+					"Key": "EREFrameRangeMode.SetRange"
+				},
+				{
+					"Source": {
+						"Text": "Default (DXT)"
+					},
+					"Translation": {
+						"Text": "Default (DXT)"
+					},
+					"Key": "ERETextureCompressionPreset.DefaultDXT"
+				},
+				{
+					"Source": {
 						"Text": "Default Visible Asset Types"
 					},
 					"Translation": {
 						"Text": "Default Visible Asset Types"
 					},
 					"Key": "RE2UEBrowserSettings:DefaultVisibleAssetTypes"
+				},
+				{
+					"Source": {
+						"Text": "Follow Main Asset"
+					},
+					"Translation": {
+						"Text": "Follow Main Asset"
+					},
+					"Key": "EREDependencyOverwritePolicy.FollowMain"
+				},
+				{
+					"Source": {
+						"Text": "Force Linear"
+					},
+					"Translation": {
+						"Text": "Force Linear"
+					},
+					"Key": "ERESRGBMode.ForceLinear"
+				},
+				{
+					"Source": {
+						"Text": "Force sRGB"
+					},
+					"Translation": {
+						"Text": "Force sRGB"
+					},
+					"Key": "ERESRGBMode.ForceSRGB"
+				},
+				{
+					"Source": {
+						"Text": "Full Source Range"
+					},
+					"Translation": {
+						"Text": "Full Source Range"
+					},
+					"Key": "EREFrameRangeMode.ExportedTime"
+				},
+				{
+					"Source": {
+						"Text": "Ignore"
+					},
+					"Translation": {
+						"Text": "Ignore"
+					},
+					"Key": "EREVertexColorOption.Ignore"
+				},
+				{
+					"Source": {
+						"Text": "Import"
+					},
+					"Translation": {
+						"Text": "Import"
+					},
+					"Key": "EREVertexColorOption.Import"
+				},
+				{
+					"Source": {
+						"Text": "Keep Existing Dependencies"
+					},
+					"Translation": {
+						"Text": "Keep Existing Dependencies"
+					},
+					"Key": "EREDependencyOverwritePolicy.KeepExisting"
+				},
+				{
+					"Source": {
+						"Text": "Locomotion Setup"
+					},
+					"Translation": {
+						"Text": "Locomotion Setup"
+					},
+					"Key": "EREMotbankImportMode.LocomotionSetup"
+				},
+				{
+					"Source": {
+						"Text": "No Collision"
+					},
+					"Translation": {
+						"Text": "No Collision"
+					},
+					"Key": "ERESceneMeshCollisionMode.NoCollision"
+				},
+				{
+					"Source": {
+						"Text": "Normal Map"
+					},
+					"Translation": {
+						"Text": "Normal Map"
+					},
+					"Key": "ERETextureCompressionPreset.Normalmap"
+				},
+				{
+					"Source": {
+						"Text": "Original Path"
+					},
+					"Translation": {
+						"Text": "Original Path"
+					},
+					"Key": "EREImportMode.OriginalPath"
+				},
+				{
+					"Source": {
+						"Text": "Preserve Source Normals"
+					},
+					"Translation": {
+						"Text": "Preserve Source Normals"
+					},
+					"Key": "ERENormalImportMethod.PreserveSource"
+				},
+				{
+					"Source": {
+						"Text": "Query and Physics"
+					},
+					"Translation": {
+						"Text": "Query and Physics"
+					},
+					"Key": "ERESceneMeshCollisionMode.QueryAndPhysics"
+				},
+				{
+					"Source": {
+						"Text": "Recompute Normals"
+					},
+					"Translation": {
+						"Text": "Recompute Normals"
+					},
+					"Key": "ERENormalImportMethod.RecomputeNormals"
+				},
+				{
+					"Source": {
+						"Text": "Recompute Normals and Tangents"
+					},
+					"Translation": {
+						"Text": "Recompute Normals and Tangents"
+					},
+					"Key": "ERENormalImportMethod.RecomputeNormalsAndTangents"
+				},
+				{
+					"Source": {
+						"Text": "Single Folder"
+					},
+					"Translation": {
+						"Text": "Single Folder"
+					},
+					"Key": "EREImportMode.Flat"
+				},
+				{
+					"Source": {
+						"Text": "Uncompressed"
+					},
+					"Translation": {
+						"Text": "Uncompressed"
+					},
+					"Key": "ERETextureCompressionPreset.Uncompressed"
+				},
+				{
+					"Source": {
+						"Text": "Use Source Color Space"
+					},
+					"Translation": {
+						"Text": "Use Source Color Space"
+					},
+					"Key": "ERESRGBMode.Auto"
+				},
+				{
+					"Source": {
+						"Text": "World Space"
+					},
+					"Translation": {
+						"Text": "World Space"
+					},
+					"Key": "EREChainSimulationSpace.WorldSpace"
 				}
 			]
 		},

@@ -20,9 +20,11 @@ CulturesToGenerate=zh-Hans
 [GatherTextStep0]
 CommandletClass=GatherTextFromSource
 SearchDirectoryPaths=$repo/Source
+SearchDirectoryPaths=$repo/Config/Localization
 ExcludePathFilters=$repo/Source/RE2UEEditor/Private/Tests/*
 FileNameFilters=*.h
 FileNameFilters=*.cpp
+FileNameFilters=ImportOptionEnums.ini
 
 [GatherTextStep1]
 CommandletClass=GenerateGatherManifest

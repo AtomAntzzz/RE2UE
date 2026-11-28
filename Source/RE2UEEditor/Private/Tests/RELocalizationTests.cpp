@@ -1,4 +1,5 @@
 #include "Misc/AutomationTest.h"
+#include "RE2UETypes.h"
 #include "Misc/ScopeExit.h"
 #include "Internationalization/Internationalization.h"
 #include "Internationalization/Culture.h"
@@ -36,6 +37,23 @@ bool FREEditorLocalizationTest::RunTest(const FString&)
 		TestEqual(TEXT("Collection write failure shows the destination in the editor language"),
 		    FText::Format(NSLOCTEXT("RE2UE", "CollectionsCannotSave", "Could not save collections to {0}."), FText::FromString(TEXT("Collections.json"))).ToString(),
 		    FString(bChinese ? TEXT("无法将集合保存到 Collections.json。") : TEXT("Could not save collections to Collections.json.")));
+		for (const UEnum* Choices : {StaticEnum<EREImportMode>(), StaticEnum<EREDependencyOverwritePolicy>(),
+		         StaticEnum<ERENormalImportMethod>(), StaticEnum<EREVertexColorOption>(), StaticEnum<ERESRGBMode>(),
+		         StaticEnum<ERETextureCompressionPreset>(), StaticEnum<EREMotbankImportMode>(), StaticEnum<EREFrameRangeMode>(),
+		         StaticEnum<EREChainSimulationSpace>(), StaticEnum<ERESceneMeshCollisionMode>()})
+		{
+			for (int32 I = 0; I < Choices->NumEnums() - 1; ++I)
+			{
+				if (Choices->HasMetaData(TEXT("Hidden"), I)) continue;
+				const FString Native = Choices->GetMetaData(TEXT("DisplayName"), I);
+				const FString Actual = Choices->GetDisplayNameTextByIndex(I).ToString();
+				TestTrue(Choices->GetNameStringByIndex(I) + TEXT(" resolves through UE enum display names"),
+				    !Actual.IsEmpty() && (bChinese ? Actual != Native : Actual == Native));
+			}
+		}
+		TestEqual(TEXT("Color space label preserves sRGB spelling"),
+		    StaticEnum<ERESRGBMode>()->GetDisplayNameTextByValue(int64(ERESRGBMode::ForceSRGB)).ToString(),
+		    FString(bChinese ? TEXT("强制使用 sRGB") : TEXT("Force sRGB")));
 		FRELibraryCard Card;
 		FString Error;
 		TestFalse(TEXT("Malformed catalog rejected"), FRELibraryDownload::ReadMetadata(TEXT("<html>"), Card, Error));
