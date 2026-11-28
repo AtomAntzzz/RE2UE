@@ -17,9 +17,10 @@ void RE2UE::PrepareOwnedChain(FREPreparedAsset& Out, const FREAssetLibrary& Libr
 		    NSLOCTEXT("RE2UE", "ReviewSourceChainOwner", "Check the source prefab's mesh and chain components.").ToString(), false);
 	};
 	const bool bDmc5 = Library.Game == TEXT("DMC5");
+	const TCHAR* PrefabSuffix = Library.Game == TEXT("RE4") ? TEXT(".pfb.17") : TEXT(".pfb.18");
 	for (const FString& Path : Owners)
 	{
-		const bool bPrefab = bDmc5 ? Path.EndsWith(TEXT(".pfb.16")) || Path.EndsWith(TEXT(".pfb.16.x64")) : Path.EndsWith(TEXT(".pfb.18"));
+		const bool bPrefab = bDmc5 ? Path.EndsWith(TEXT(".pfb.16")) || Path.EndsWith(TEXT(".pfb.16.x64")) : Path.EndsWith(PrefabSuffix);
 		if (!bPrefab)
 		{
 			continue;

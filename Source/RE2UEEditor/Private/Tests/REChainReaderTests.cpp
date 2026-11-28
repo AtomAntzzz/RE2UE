@@ -134,6 +134,22 @@ bool FREChainBoundaryTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREChain53BoundaryTest, "RE2UE.Formats.Chain53Boundaries", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREChain53BoundaryTest::RunTest(const FString&)
+{
+	using namespace ChainReaderTest;
+	TArray<uint8> Bytes = Fixture(false);
+	Put<uint32>(Bytes, 0, 53);
+	FREChainFile File;
+	FString Error;
+	if (!TestTrue(TEXT("CHAIN53 layout"), RE2UE::ReadChain(Bytes, TEXT("chain53"), File, Error)) ||
+	    !TestEqual(TEXT("Both 120-byte group records decoded"), File.Groups.Num(), 2)) return false;
+	TestEqual(TEXT("Second group's terminal hash"), File.Groups[1].TerminateBoneHash, 3125091400u);
+	Bytes.SetNum(111);
+	TestFalse(TEXT("Incomplete 112-byte header"), RE2UE::ReadChain(Bytes, TEXT("chain53"), File, Error));
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREChain21BoundaryTest, "RE2UE.Formats.Chain21Boundaries", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREChain21BoundaryTest::RunTest(const FString&)
 {
@@ -182,7 +198,12 @@ bool FREChainOracleTest::RunTest(const FString&)
 	if (!TestTrue(TEXT("Read source oracle"), FFileHelper::LoadFileToString(Json, *OraclePath))) return false;
 	TSharedPtr<FJsonObject> Root;
 	if (!TestTrue(TEXT("Decode source oracle"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Root))) return false;
-	const bool bDMC5 = Root->HasField(TEXT("game")) && Root->GetStringField(TEXT("game")) == TEXT("DMC5");
+	FString Game;
+	Root->TryGetStringField(TEXT("game"), Game);
+	struct FExpectedCounts { int32 Missing, Files, Settings, Groups, Nodes, Collisions, Links; };
+	FExpectedCounts Counts{0, 368, 455, 1137, 3689, 54, 119}; // DD2
+	if (Game == TEXT("DMC5")) Counts = {25, 199, 515, 1664, 6346, 457, 360};
+	if (Game == TEXT("RE4")) Counts = {0, 177, 696, 2139, 6493, 567, 252};
 	int32 MissingSettings = 0;
 	int32 FileCount = 0, GroupCount = 0, NodeCount = 0, SettingCount = 0, CollisionCount = 0, LinkCount = 0;
 	for (const TSharedPtr<FJsonValue>& Value : Root->GetArrayField(TEXT("files")))
@@ -263,13 +284,13 @@ bool FREChainOracleTest::RunTest(const FString&)
 		++FileCount; GroupCount += Groups.Num(); SettingCount += Settings.Num(); CollisionCount += Collisions.Num(); LinkCount += Links.Num();
 	}
 	TestEqual(TEXT("No independent oracle failures"), Root->GetArrayField(TEXT("failures")).Num(), 0);
-	TestEqual(TEXT("Groups excluded with source setting IDs absent from the settings table"), MissingSettings, bDMC5 ? 25 : 0);
-	TestEqual(TEXT("Whole source corpus"), FileCount, bDMC5 ? 199 : 368);
-	TestEqual(TEXT("Source settings"), SettingCount, bDMC5 ? 515 : 455);
-	TestEqual(TEXT("Source groups"), GroupCount, bDMC5 ? 1664 : 1137);
-	TestEqual(TEXT("Source nodes"), NodeCount, bDMC5 ? 6346 : 3689);
-	TestEqual(TEXT("Source collisions"), CollisionCount, bDMC5 ? 457 : 54);
-	TestEqual(TEXT("Source links"), LinkCount, bDMC5 ? 360 : 119);
+	TestEqual(TEXT("Groups excluded with source setting IDs absent from the settings table"), MissingSettings, Counts.Missing);
+	TestEqual(TEXT("Whole source corpus"), FileCount, Counts.Files);
+	TestEqual(TEXT("Source settings"), SettingCount, Counts.Settings);
+	TestEqual(TEXT("Source groups"), GroupCount, Counts.Groups);
+	TestEqual(TEXT("Source nodes"), NodeCount, Counts.Nodes);
+	TestEqual(TEXT("Source collisions"), CollisionCount, Counts.Collisions);
+	TestEqual(TEXT("Source links"), LinkCount, Counts.Links);
 	AddInfo(FString::Printf(TEXT("Compared %d files, %d settings, %d groups, %d nodes, %d collisions, %d links against independent source decoding."), FileCount, SettingCount, GroupCount, NodeCount, CollisionCount, LinkCount));
 	return true;
 }

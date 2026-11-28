@@ -1,0 +1,2348 @@
+{
+  "totals": {
+    "files": 177,
+    "settings": 696,
+    "groups": 2139,
+    "missing": 0,
+    "empty": 0,
+    "emptyfiles": 0,
+    "nodes": 6493,
+    "validnodes": 6493,
+    "collisions": 567,
+    "links": 252,
+    "wind": 8,
+    "subgroups": 0,
+    "unknownoffset": 0
+  },
+  "files": [
+    {
+      "path": "natives/stm/_anotherorder/character/ac/ac33/ac3300/10/ac3300_10.chain.53",
+      "sha256": "a9eb3e9630c54e33f3eeb00cff577106b504f8f50a99e272d66af21255607834",
+      "missing": [],
+      "empty": [],
+      "groups": 39,
+      "nodes": 90
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ac/ac33/ac3301/10/ac3301_10.chain.53",
+      "sha256": "680040a2b57829fdd12923697dcb7a8580b0e330477352bbf9647615624c85a7",
+      "missing": [],
+      "empty": [],
+      "groups": 39,
+      "nodes": 90
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ac/ac33/ac3304/10/ac3304_10.chain.53",
+      "sha256": "0506a7aa34137732c35ac4bca7eb43b628334d18f3f83ae6d0c7830c542efeeb",
+      "missing": [],
+      "empty": [],
+      "groups": 39,
+      "nodes": 90
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ac/ac34/ac3400/10/ac3400_10.chain.53",
+      "sha256": "b902811d8cfa8c0478639939fe7a754ce007498fb94819f317fec029a69a35c9",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 4
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ac/ac36/ac3600/30/ac3600_30.chain.53",
+      "sha256": "cecc509c3aee388dc58ac589f4a41e359095e4409e58e0a678965cc4243d3b01",
+      "missing": [],
+      "empty": [],
+      "groups": 22,
+      "nodes": 44
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ac/ac36/ac3601/30/ac3601_30.chain.53",
+      "sha256": "cecc509c3aee388dc58ac589f4a41e359095e4409e58e0a678965cc4243d3b01",
+      "missing": [],
+      "empty": [],
+      "groups": 22,
+      "nodes": 44
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ac/ac37/ac3700/10/ac3700_10.chain.53",
+      "sha256": "fa21463537be169b5347ba86da268859e3217e5a0c1899ebab9f48492a0cc15c",
+      "missing": [],
+      "empty": [],
+      "groups": 7,
+      "nodes": 16
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ac/ac38/ac3800/20/ac3800_20.chain.53",
+      "sha256": "1e8c2f491914b281ace13cff922d00624bc18e45fed3709bbd9a224956d8d34c",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 5
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ac/ac39/ac3900/10/ac3900_10.chain.53",
+      "sha256": "fb7617953154bc89830f4f98501d7f6f573d43c929596ba6c3e4ac2f910497f2",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 4
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ac/ac40/ac4000/10/ac4000_10.chain.53",
+      "sha256": "3da6bfb187c99ece8af8b9e1a3f5b7b437f31d6cad9b6edd91005494ea552942",
+      "missing": [],
+      "empty": [],
+      "groups": 20,
+      "nodes": 40
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chd7/chd700_00.chain.53",
+      "sha256": "6fee39116630b8ad12a93704824de89e328f9c4fa910f185b7ffb0694bc46ab0",
+      "missing": [],
+      "empty": [],
+      "groups": 38,
+      "nodes": 102
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chd7/chd700_00_figure.chain.53",
+      "sha256": "976d7f2f33d10104cd37600b51e1d4197485bcd03d56c4bab5394c402c1cd1fa",
+      "missing": [],
+      "empty": [],
+      "groups": 38,
+      "nodes": 102
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chf8/chf800_00_ao.chain.53",
+      "sha256": "d7654bd4927bc705991b3d4e8e17943b0828fc6e23cf12b67aa2b820542b3fe3",
+      "missing": [],
+      "empty": [],
+      "groups": 23,
+      "nodes": 81
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chf9/chf900/00/chf900_00.chain.53",
+      "sha256": "87a2443f54f31a83b1b21ca9bcfb945632f7468f356c4d52515867bd3fc725c2",
+      "missing": [],
+      "empty": [],
+      "groups": 23,
+      "nodes": 62
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chf9/chf900/10/chf900_10.chain.53",
+      "sha256": "e2f51d4692843fa2c6e787010c363da9cb198f4ad6168899d65fe16e2aece13c",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 5
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chfa/chfa00/chfa00_00.chain.53",
+      "sha256": "eaa5926e2d4ed218f1b2d2bd5885912e7337fc2d3387da6f40b1ec96c61597fb",
+      "missing": [],
+      "empty": [],
+      "groups": 20,
+      "nodes": 82
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chfa/chfa00/chfa00_00_figure.chain.53",
+      "sha256": "0a6804676e7cf7bb26987e3143a7aa5a2f755c9c309e0c140c542efd95966a03",
+      "missing": [],
+      "empty": [],
+      "groups": 20,
+      "nodes": 82
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chfb/chfb00/chfb00_00.chain.53",
+      "sha256": "5b33df1550fea27fdf1c6d9d8d026d90c674141137692d912f78bc4dc287c7af",
+      "missing": [],
+      "empty": [],
+      "groups": 2,
+      "nodes": 18
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chfb/chfb00/chfb00_01.chain.53",
+      "sha256": "db38d5978c17050915f86db248d746aba988e31f8f297a4fde499914e3197ead",
+      "missing": [],
+      "empty": [],
+      "groups": 12,
+      "nodes": 48
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chfe/chfe00_00.chain.53",
+      "sha256": "814d5294e220e9aa478ec70955211ad636fdc3eb18e5fe5f12a5d2d3090bad19",
+      "missing": [],
+      "empty": [],
+      "groups": 30,
+      "nodes": 98
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chfe/chfe00_01.chain.53",
+      "sha256": "3423c8864fdab5e6721ff6f66c30905015dafe973b4fc316e06422ad350ed64d",
+      "missing": [],
+      "empty": [],
+      "groups": 19,
+      "nodes": 71
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chfe/chfe00_02.chain.53",
+      "sha256": "21c03a9eb5d8ef39485c03b2b7192b9574b2d2f6ca50b756e702dc839b0adc81",
+      "missing": [],
+      "empty": [],
+      "groups": 6,
+      "nodes": 24
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chfe/chfe00_03.chain.53",
+      "sha256": "17b6796d61485a7852fd74b3fd993ba83220ae594477eb52c793a9cf3766ccae",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 2
+    },
+    {
+      "path": "natives/stm/_anotherorder/character/ch/chl0/chl000_40.chain.53",
+      "sha256": "0698b34ee771097da3eb120d0c4102e7dd23bcdaf13e93d8c1dade591c0c3385",
+      "missing": [],
+      "empty": [],
+      "groups": 40,
+      "nodes": 115
+    },
+    {
+      "path": "natives/stm/_chainsaw/appsystem/character/ch1c0z0/ch1c0z0.chain.53",
+      "sha256": "01d1312e7c277395289260b6d7666e1f0ef7ff77aa015d7aecd01969b0bf8ca8",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 4
+    },
+    {
+      "path": "natives/stm/_chainsaw/appsystem/character/ch1c0z1/ch1c0z1.chain.53",
+      "sha256": "11194875b6c261e419b7e7eb46a9779e8802590c277f89a30ac330cbeb796326",
+      "missing": [],
+      "empty": [],
+      "groups": 2,
+      "nodes": 8
+    },
+    {
+      "path": "natives/stm/_chainsaw/appsystem/character/ch1c0z2/ch1c0z2.chain.53",
+      "sha256": "11194875b6c261e419b7e7eb46a9779e8802590c277f89a30ac330cbeb796326",
+      "missing": [],
+      "empty": [],
+      "groups": 2,
+      "nodes": 8
+    },
+    {
+      "path": "natives/stm/_chainsaw/appsystem/ui/figure/figure01_060/chc002_30_00figure.chain.53",
+      "sha256": "426944b8531724100a6322dd8fe2052030ac0aa5f165a103ea60395e28076792",
+      "missing": [],
+      "empty": [],
+      "groups": 7,
+      "nodes": 43
+    },
+    {
+      "path": "natives/stm/_chainsaw/appsystem/ui/figure/figure01_060/chc002_50_10figure.chain.53",
+      "sha256": "bb13df184a3c3d5ad75c93e06c1bd7db26345c11d0de7ae729c551ff6f86a559",
+      "missing": [],
+      "empty": [],
+      "groups": 2,
+      "nodes": 10
+    },
+    {
+      "path": "natives/stm/_chainsaw/appsystem/ui/figure/figure01_070/chc003_40_00_figure.chain.53",
+      "sha256": "aa7e5ad09950c00a3b7c9dbb162571f85383b5d41868948a639a93f3e19629b1",
+      "missing": [],
+      "empty": [],
+      "groups": 7,
+      "nodes": 22
+    },
+    {
+      "path": "natives/stm/_chainsaw/appsystem/ui/figure/figure01_080/wp5807_00_figure.chain.53",
+      "sha256": "a40b8b9c48b80773cac98a87a5472833ad328291195c2eac19890bb2ca143e01",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 11
+    },
+    {
+      "path": "natives/stm/_chainsaw/appsystem/ui/figure/figure01_170/chc000_10_71figure.chain.53",
+      "sha256": "3e5f6492435af5206dfd6d391987600a877fe13bbb1eead48855afe843346cc6",
+      "missing": [],
+      "empty": [],
+      "groups": 4,
+      "nodes": 10
+    },
+    {
+      "path": "natives/stm/_chainsaw/appsystem/ui/figure/figure01_310/chb500_01figure.chain.53",
+      "sha256": "a15752290da6d68f96089021f72154933a4d8e8cd93295e763381d588b4f26c2",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 7
+    },
+    {
+      "path": "natives/stm/_chainsaw/appsystem/ui/figure/figure01_400/chb800_00_figure.chain.53",
+      "sha256": "087b39b19a0dbbf6f6ee57a6c1c2bae2c3c12878923d8dcd93141120613e6f28",
+      "missing": [],
+      "empty": [],
+      "groups": 28,
+      "nodes": 92
+    },
+    {
+      "path": "natives/stm/_chainsaw/appsystem/ui/figure/figure01_400/chc003_30_70figure.chain.53",
+      "sha256": "78ea0de5220cabecadc255a12ea42ab1cc40914a5a5f96e4cb0fa3128cb18f8f",
+      "missing": [],
+      "empty": [],
+      "groups": 22,
+      "nodes": 132
+    },
+    {
+      "path": "natives/stm/_chainsaw/appsystem/ui/figure/figure01_410/chf800_00figure.chain.53",
+      "sha256": "fae0af922fe8c0f5c306c2684af7c0da712e207e9d96953a6d969f351e90ecc7",
+      "missing": [],
+      "empty": [],
+      "groups": 23,
+      "nodes": 81
+    },
+    {
+      "path": "natives/stm/_chainsaw/appsystem/ui/figure/figure10_030/cha007_00figure.chain.53",
+      "sha256": "ba8461e86ad74d39fff29ab3334d46faa21d549cf2937437348c3ce68de12f0a",
+      "missing": [],
+      "empty": [],
+      "groups": 21,
+      "nodes": 49
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ac/ac00/ac0300/00/ac0300_00.chain.53",
+      "sha256": "f2297c6b35c8db9ad188b7562983c7be116985d9855d5fbde69054f8569ecb16",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 3
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ac/ac00/ac0901/_10/ac0901_10.chain.53",
+      "sha256": "aba53fbb94581561469b061ecccddb2797b9790f79ad14395df0fbe1a38c73c2",
+      "missing": [],
+      "empty": [],
+      "groups": 4,
+      "nodes": 8
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ac/ac00/ac1000/_10/ac1000_10.chain.53",
+      "sha256": "7860766ff940e2cca2f5de8001c2d270017abf042c7c9706a1cd4b9ea3db3866",
+      "missing": [],
+      "empty": [],
+      "groups": 5,
+      "nodes": 10
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ac/ac00/ac1100/_20/ac1100_20.chain.53",
+      "sha256": "df0450a0d99f8a61138a1c12c7bc41b05620d3dead8426506be11af9c295cc17",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 5
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha0/cha000_00.chain.53",
+      "sha256": "9cd9af59dcfd99d28c5d3722182999787319ce1ae0a88a1593f025894d82bddc",
+      "missing": [],
+      "empty": [],
+      "groups": 8,
+      "nodes": 16
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha0/cha000_20.chain.53",
+      "sha256": "410952dfcb1f53b397b2da788e73f69d619d7db580e5316a2a611e2a70df72f6",
+      "missing": [],
+      "empty": [],
+      "groups": 23,
+      "nodes": 69
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha0/cha002_00.chain.53",
+      "sha256": "c9f459b1cc357ebe4864557c0f35020b171df9fda6b46b669827b6cb6bcfe3fc",
+      "missing": [],
+      "empty": [],
+      "groups": 13,
+      "nodes": 28
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha0/cha003/cha003_00.chain.53",
+      "sha256": "22853741592fbaeab753342aa7a0f737dcbff329b965662168a9119465df2da8",
+      "missing": [],
+      "empty": [],
+      "groups": 17,
+      "nodes": 58
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha0/cha004/cha004_00_tu1.chain.53",
+      "sha256": "0c26f300fd11bb4d7587642402560e281932c287c9628e686a8ed530e8060f42",
+      "missing": [],
+      "empty": [],
+      "groups": 15,
+      "nodes": 33
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha0/cha005/cha005_00_tu1.chain.53",
+      "sha256": "506391d401753287cc990a6e7d5482f5ee1c1e567aae28d28db5a50b3447dbdb",
+      "missing": [],
+      "empty": [],
+      "groups": 20,
+      "nodes": 42
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha0/cha005/cha005_20_tu1.chain.53",
+      "sha256": "bd62a86988a3f847448f33db0838f4b86f1b8f6a64398d7e77323a1cf90f5006",
+      "missing": [],
+      "empty": [],
+      "groups": 10,
+      "nodes": 36
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha0/cha006/cha006_00_tu1.chain.53",
+      "sha256": "c842a22bffda0c7a4505b067327d8df179d62538f4ef141a687084e35c4803a1",
+      "missing": [],
+      "empty": [],
+      "groups": 34,
+      "nodes": 84
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha0/cha006/cha006_20_tu1.chain.53",
+      "sha256": "c7e4e09b6cb41b349a9cd5b329ba586b44dea7c5401580c890b03a86d3c5afca",
+      "missing": [],
+      "empty": [],
+      "groups": 14,
+      "nodes": 42
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha0/cha007/cha007_00.chain.53",
+      "sha256": "fb499259ba1fb10ec1e42f464cab7a075bdd3f56586245609a3b54b79ca9fb7c",
+      "missing": [],
+      "empty": [],
+      "groups": 12,
+      "nodes": 30
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha0/cha007/cha007_20_tu1.chain.53",
+      "sha256": "5b1293f1d7b1c9d53db323ae5449f5098b69f516e5691c5cb7593c21729b2cbd",
+      "missing": [],
+      "empty": [],
+      "groups": 27,
+      "nodes": 55
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha0/cha008/cha008_00.chain.53",
+      "sha256": "eff11619cea756bbac685e47a96399fe00c03e79f4572719d2ed0f4a859dd734",
+      "missing": [],
+      "empty": [],
+      "groups": 2,
+      "nodes": 4
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha1/cha100_00.chain.53",
+      "sha256": "3948d997fd00fe259a3ba7ec5acb46ceda3b4492e2ddf9818eccbe2536be1a75",
+      "missing": [],
+      "empty": [],
+      "groups": 11,
+      "nodes": 23
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha1/cha100_01.chain.53",
+      "sha256": "a1b0571c9014a6cc00c2617b205f940058d437cb03d04fa7b4641249669fbccd",
+      "missing": [],
+      "empty": [],
+      "groups": 12,
+      "nodes": 71
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha1/cha100_20.chain.53",
+      "sha256": "226531ce1308048ff9291d7740b510495323ed83581b99f7a69ac2fa711adbe4",
+      "missing": [],
+      "empty": [],
+      "groups": 22,
+      "nodes": 44
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha1/cha101_00.chain.53",
+      "sha256": "bb070f5c399236eecba0d74483d81655d26ee42d54f271536803a380f095218e",
+      "missing": [],
+      "empty": [],
+      "groups": 9,
+      "nodes": 18
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha1/cha102/cha102_00.chain.53",
+      "sha256": "af7220a8dbbfdc0832c3dee4261396cfd0e08169c132db2a2deef3f9a809fcf1",
+      "missing": [],
+      "empty": [],
+      "groups": 18,
+      "nodes": 42
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha1/cha102/cha102_20.chain.53",
+      "sha256": "8405cedf770fd74e1bcfb65a02420371f96b2dc43c60107ac7c63d5b454747da",
+      "missing": [],
+      "empty": [],
+      "groups": 15,
+      "nodes": 30
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha1/cha103/cha103_00.chain.53",
+      "sha256": "4f724c34a997faa5d2ca1524a7813e39be419e73f0f29127b74117b3642f7ce7",
+      "missing": [],
+      "empty": [],
+      "groups": 10,
+      "nodes": 23
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha1/cha103/cha103_20.chain.53",
+      "sha256": "226531ce1308048ff9291d7740b510495323ed83581b99f7a69ac2fa711adbe4",
+      "missing": [],
+      "empty": [],
+      "groups": 22,
+      "nodes": 44
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha1/cha104/cha104_00.chain.53",
+      "sha256": "af9ffb4ece43b7c684b1b85e5eb688acf2e50806bf96b7b7a1928d23c1fa00a1",
+      "missing": [],
+      "empty": [],
+      "groups": 8,
+      "nodes": 21
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha2/cha200_00.chain.53",
+      "sha256": "c0ed06baeb49a747f8457ae56991824d786bd282b5927d988a8d427da566ac0c",
+      "missing": [],
+      "empty": [],
+      "groups": 12,
+      "nodes": 34
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha2/cha200_20.chain.53",
+      "sha256": "1f26dab0dd639cc7567527cd25a84a53043c53a0f9f9ac1c0920b0b2596116fd",
+      "missing": [],
+      "empty": [],
+      "groups": 6,
+      "nodes": 18
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha3/cha300_00.chain.53",
+      "sha256": "894eb8129b2e76736f5456ee1274db1cf70c6b9c6a29e5be7c64a94aaae7d934",
+      "missing": [],
+      "empty": [],
+      "groups": 13,
+      "nodes": 26
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha3/cha300_20.chain.53",
+      "sha256": "1dc7f26a043a33ad7ec6805bc47bd23bff7a0ad85e9beb7226a7412d3c91c3c6",
+      "missing": [],
+      "empty": [],
+      "groups": 18,
+      "nodes": 38
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha6/cha600_00.chain.53",
+      "sha256": "c296ae4b69c79d89e3b638630db643a6d5b4223288718685f78ad32f7968e7f1",
+      "missing": [],
+      "empty": [],
+      "groups": 23,
+      "nodes": 47
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha6/cha600_00_figure.chain.53",
+      "sha256": "634cb3ab31797749a999bf9c4a1e2d4fea92a0509befdb739a2d4d386450614e",
+      "missing": [],
+      "empty": [],
+      "groups": 17,
+      "nodes": 35
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha6/cha600_20.chain.53",
+      "sha256": "9558fdc621c87ccc0ac2ac266268732076531a76f225bd963144e76e8d717c95",
+      "missing": [],
+      "empty": [],
+      "groups": 12,
+      "nodes": 35
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha7/cha700_00.chain.53",
+      "sha256": "30d310418062563484a771f8ee70c7a7ef06b36732c3d6d38532ab785bf92171",
+      "missing": [],
+      "empty": [],
+      "groups": 24,
+      "nodes": 71
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha7/cha700_00_figure.chain.53",
+      "sha256": "e12d57c026ab1024df45b5cfd24147dc00fd7f45a5f3173921439ebbaf0c7809",
+      "missing": [],
+      "empty": [],
+      "groups": 31,
+      "nodes": 90
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/cha7/cha700_01.chain.53",
+      "sha256": "47d76e598691165185b94e87f1b894e1c6e54975eb8d9eefd7ab36775967aff1",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 2
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chb0/chb000_00.chain.53",
+      "sha256": "489bee68711a55884c69b7fa34712f2955fc44e8e5496dfb7dd702255bab68e0",
+      "missing": [],
+      "empty": [],
+      "groups": 8,
+      "nodes": 21
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chb1/chb100_00.chain.53",
+      "sha256": "3e0124685fe32eb2100aa399d9bf5a00f1187fd48910d85cc755ba199425e3e5",
+      "missing": [],
+      "empty": [],
+      "groups": 8,
+      "nodes": 21
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chb2/chb200_20.chain.53",
+      "sha256": "caf4a9fe8ca64e767704260c69cf375c00873927ea90d0c3993a7f82ee52995d",
+      "missing": [],
+      "empty": [],
+      "groups": 2,
+      "nodes": 5
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chb3/chb300_00.chain.53",
+      "sha256": "c3720b256a394811bc034c4449f171cb1a39daf5c1dd83c598c4505edca1bbb9",
+      "missing": [],
+      "empty": [],
+      "groups": 20,
+      "nodes": 83
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chb4/chb400_00.chain.53",
+      "sha256": "c3720b256a394811bc034c4449f171cb1a39daf5c1dd83c598c4505edca1bbb9",
+      "missing": [],
+      "empty": [],
+      "groups": 20,
+      "nodes": 83
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chb5/chb500_00.chain.53",
+      "sha256": "6557a2538396b6e2fdf4ed8028fd1ef17b26d4d0b1c599cd2dc204cc0e761240",
+      "missing": [],
+      "empty": [],
+      "groups": 11,
+      "nodes": 24
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chb5/chb500_01.chain.53",
+      "sha256": "6cd3a1185b4a6aabd7b2d0175e221364c764b92eb6cbe2288c5ff9fff6d49563",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 7
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chb5/chb500_20.chain.53",
+      "sha256": "87b363ead5abb87d3231b0dd83cd96c5861b13137ab1fd67e5b8999aa5e6137f",
+      "missing": [],
+      "empty": [],
+      "groups": 3,
+      "nodes": 10
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chb6/chb600_00.chain.53",
+      "sha256": "a1080290c8243e6e7f7b7252afb14917b8285f8649391d079558f0086ace5037",
+      "missing": [],
+      "empty": [],
+      "groups": 21,
+      "nodes": 51
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chb6/chb600_20.chain.53",
+      "sha256": "e543d25ed56ee77090fe9953dedbe24219bb74fdacb0e1b6c3dfac48294830fe",
+      "missing": [],
+      "empty": [],
+      "groups": 37,
+      "nodes": 74
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chb7/chb700_00.chain.53",
+      "sha256": "adc599dc1c9237f4d74915dd3050c46f42ec8d65418eb1b2d05150557a13680c",
+      "missing": [],
+      "empty": [],
+      "groups": 8,
+      "nodes": 16
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chb8/chb800_00.chain.53",
+      "sha256": "087b39b19a0dbbf6f6ee57a6c1c2bae2c3c12878923d8dcd93141120613e6f28",
+      "missing": [],
+      "empty": [],
+      "groups": 28,
+      "nodes": 92
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chb8/chb800_01.chain.53",
+      "sha256": "1b8ad6f1c86b99d588164c8d2778543814771b0c8c64cce41769bf0dc9f4f4bb",
+      "missing": [],
+      "empty": [],
+      "groups": 17,
+      "nodes": 65
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chbc/chbc00_00.chain.53",
+      "sha256": "3392788356fbdcd1ea2f430d4e849bc916c58bb8db5752acf0b59aadf91339d3",
+      "missing": [],
+      "empty": [],
+      "groups": 9,
+      "nodes": 39
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chbc/chbc00_20.chain.53",
+      "sha256": "08fbe68e0dc07c711aa58e72d719657939c72aec400a0680dfa7f1219add2f81",
+      "missing": [],
+      "empty": [],
+      "groups": 77,
+      "nodes": 158
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chbd/chbd00/50/chbd00_50.chain.53",
+      "sha256": "9a572f439591c32045d99bad0b6d5691f2551db5958efdc20ef8b353bc0fc69d",
+      "missing": [],
+      "empty": [],
+      "groups": 12,
+      "nodes": 34
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc000/10/00/chc000_10_00.chain.53",
+      "sha256": "4a395aaf6b95be409d8afb0ed40c630ecb9c1d04c9477004cf3d614c30a44061",
+      "missing": [],
+      "empty": [],
+      "groups": 2,
+      "nodes": 5
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc000/10/71/chc000_10_71.chain.53",
+      "sha256": "010871cfe64dc50d41494d4098c2e86660d9689699783883f0cc81530443c56c",
+      "missing": [],
+      "empty": [],
+      "groups": 4,
+      "nodes": 10
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc000/10/72/chc000_10_72.chain.53",
+      "sha256": "1dd6de1f4e06fd645de3b370b41b1e8897df3274cdbeee46547292bbef4e68b8",
+      "missing": [],
+      "empty": [],
+      "groups": 2,
+      "nodes": 13
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc000/50/00/chc000_50_00.chain.53",
+      "sha256": "3d3b1b0d31dd9b1032996aa40a7206946f340bc9f38676a1e55f19808d0a715f",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 2
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc001/10/00/chc001_10_00.chain.53",
+      "sha256": "2f106d45ff7f3b14216a55012c92417fb100f1e6a0c7a5c9dc11859590bb0dbb",
+      "missing": [],
+      "empty": [],
+      "groups": 3,
+      "nodes": 6
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc001/10/01/chc001_10_01_00.chain.53",
+      "sha256": "7eb308a8144376005b6a99bedab6df814bb08c2e85c930a18a32f3505e3737e4",
+      "missing": [],
+      "empty": [],
+      "groups": 3,
+      "nodes": 7
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc001/10/02/chc001_10_02.chain.53",
+      "sha256": "9c0d5e7026fe920d4f5a509d0d44e74c9d13c16367873845e01881066a8c4440",
+      "missing": [],
+      "empty": [],
+      "groups": 4,
+      "nodes": 8
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc001/10/70/chc001_10_70.chain.53",
+      "sha256": "9f5eb9e85f2d888b3b8fd3d0389954c687fe7cdbd484641e96d6a0e05b622a34",
+      "missing": [],
+      "empty": [],
+      "groups": 17,
+      "nodes": 41
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc001/10/71/chc001_10_71.chain.53",
+      "sha256": "1c4655aa847950c4cc655fbaf383d437fd14eaebeef11ca1559e349513a9d5d5",
+      "missing": [],
+      "empty": [],
+      "groups": 13,
+      "nodes": 36
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc001/30/00/chc001_30_00.chain.53",
+      "sha256": "e69aeb8877ebfe102219da5c4121436648d3f27ddc2d53e2586aed7540e09f76",
+      "missing": [],
+      "empty": [],
+      "groups": 6,
+      "nodes": 28
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc001/30/01/chc001_30_01.chain.53",
+      "sha256": "11ed061c79cb3be10503a1e27a1fcea0b511dd01f4efd0459dbfea1cc9b1276c",
+      "missing": [],
+      "empty": [],
+      "groups": 6,
+      "nodes": 28
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc001/50/01/chc001_50_01.chain.53",
+      "sha256": "b7ed7382e2e1df49f55459094e2e7152e7135ff870389358277b62a5c4df27f0",
+      "missing": [],
+      "empty": [],
+      "groups": 6,
+      "nodes": 16
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc002/30/00/chc002_30_00.chain.53",
+      "sha256": "a3e2e67959ccc462b0109e32545b2303be10337314119fa1d6276fbfd22a07ee",
+      "missing": [],
+      "empty": [],
+      "groups": 7,
+      "nodes": 43
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc002/30/01/chc002_30_01.chain.53",
+      "sha256": "00d2abf7374de0f8eef307eee2cee36a586a3bbf9185395ed350c8e0b6005acf",
+      "missing": [],
+      "empty": [],
+      "groups": 6,
+      "nodes": 36
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc002/40/00/chc002_40_00.chain.53",
+      "sha256": "e443837090ac6ad8773668e0270ede1c39fb93577d87cd11681bc8272b5f1c09",
+      "missing": [],
+      "empty": [],
+      "groups": 2,
+      "nodes": 8
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc002/40/70/chc002_40_70.chain.53",
+      "sha256": "754ee8bfe2c97ab927ea1e578bd8875e0cd7624353d5a96f4d609b2b969a65cf",
+      "missing": [],
+      "empty": [],
+      "groups": 16,
+      "nodes": 100
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc002/50/00/chc002_50_00.chain.53",
+      "sha256": "4615622b70c2c650052ca365d3331d046be71729680be84a5b818c622e8f50b4",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 2
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc002/50/02/chc002_50_02.chain.53",
+      "sha256": "89de224592932afe4e2f57dc3ebb51659fb31b4e141c1bcb167925766ce49a60",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 2
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc002/50/03/chc002_50_03.chain.53",
+      "sha256": "d88a28482b63e88f39ab6c04052385b6f3933d8348ba9768ab95522ed2cb10d8",
+      "missing": [],
+      "empty": [],
+      "groups": 5,
+      "nodes": 13
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc002/50/04/chc002_50_04.chain.53",
+      "sha256": "7c7deec548e62303a497078b44397b553c02a98eb32940ebdd00cd907105967c",
+      "missing": [],
+      "empty": [],
+      "groups": 2,
+      "nodes": 6
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc002/50/05/chc002_50_05.chain.53",
+      "sha256": "2c9fbfadd89c67717bbd8a017282e03261e93e52a382ee479d59e73c6e9592a5",
+      "missing": [],
+      "empty": [],
+      "groups": 12,
+      "nodes": 34
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc002/50/06/chc002_50_06.chain.53",
+      "sha256": "7dd894b53c29b78c408028ff0e7f752377e5c520f86a0954e2cf936477537f7d",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 2
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc002/50/10/chc002_50_10.chain.53",
+      "sha256": "8afe08600f272fe95f6944fde0fe4d6b53cadb748e841d2abc9ac88606931780",
+      "missing": [],
+      "empty": [],
+      "groups": 2,
+      "nodes": 10
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc003/30/00/chc003_30_00.chain.53",
+      "sha256": "2c75ed765778a54c7c400a6b571d8f9fa9f3bcd76322897af6e73d5abdfee21f",
+      "missing": [],
+      "empty": [],
+      "groups": 9,
+      "nodes": 34
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc003/30/70/chc003_30_70.chain.53",
+      "sha256": "67cde107ac349436cbca12cc54159791cf747d89a38a1ab671a38c8027aea67f",
+      "missing": [],
+      "empty": [],
+      "groups": 22,
+      "nodes": 132
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc003/40/00/chc003_40_00.chain.53",
+      "sha256": "588b1b52fa23a64edbada3659f96393f2bcb02d98991ecb9e6ce40d56ab7c7be",
+      "missing": [],
+      "empty": [],
+      "groups": 7,
+      "nodes": 22
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc003/50/00/chc003_50_00.chain.53",
+      "sha256": "4615622b70c2c650052ca365d3331d046be71729680be84a5b818c622e8f50b4",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 2
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc003/50/02/chc003_50_02.chain.53",
+      "sha256": "eee08c79b22a6cc819adcfeb9c417606c2bcb25606bf63ceeac25aeb0bf0210b",
+      "missing": [],
+      "empty": [],
+      "groups": 5,
+      "nodes": 18
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc003/50/70/chc003_50_70.chain.53",
+      "sha256": "ecaf21f4f05bc63352fa3d66552622ab85399d62ee0dfad7333d6a2db34e7c83",
+      "missing": [],
+      "empty": [],
+      "groups": 4,
+      "nodes": 8
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc004/10/70/chc004_10_70.chain.53",
+      "sha256": "e066e8ddabfd544381bf49fac1db7df99d5898f592abd24d68189234cfec1873",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 4
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chc0/chc004/40/00/chc004_40_00.chain.53",
+      "sha256": "3370dcf177acad2dc0dc9958bd9673ccfb0c8ddf54bf0bf29b7d026b3e368802",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 4
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chd0/chd000_00.chain.53",
+      "sha256": "306cf72b29743a9d7b508653b42aa92737dd095aa5ee9ad5e2018b5194e2f634",
+      "missing": [],
+      "empty": [],
+      "groups": 22,
+      "nodes": 69
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chd0/chd001/chd001_00.chain.53",
+      "sha256": "ca5d56c7c35d700399f54072be9e063d470d2f5b38800ce2271153ae2d1ad366",
+      "missing": [],
+      "empty": [],
+      "groups": 23,
+      "nodes": 71
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chd2/chd200/00/chd200_00.chain.53",
+      "sha256": "9ec955fdd376818c4e8ffaed892edc87b858d9a65255cb338d79892ddfde0138",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 5
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chd2/chd200/10/chd200_10.chain.53",
+      "sha256": "7ed5f99296b115d93d0312f496481e5bb0ab1a267095a5e00fdb177f12ef5012",
+      "missing": [],
+      "empty": [],
+      "groups": 4,
+      "nodes": 40
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chd4/chd400/00/chd400_00.chain.53",
+      "sha256": "7edbc489ca3c71f446e9a523456122a267e25d05c2636db260d81111cc8f8f6a",
+      "missing": [],
+      "empty": [],
+      "groups": 12,
+      "nodes": 24
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chd4/chd400/30/chd400_30.chain.53",
+      "sha256": "4440247d0de58ca8ab29cde100d45b1bdaca34d88a31f921b010ff993bf144aa",
+      "missing": [],
+      "empty": [],
+      "groups": 15,
+      "nodes": 31
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chd4/chd4z1/00/chd4z1_00.chain.53",
+      "sha256": "1dc93ae1507e5aa83114151fef6b706882172bcae13d4a9c6559ab8bcb12d73a",
+      "missing": [],
+      "empty": [],
+      "groups": 12,
+      "nodes": 24
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chd6/chd600/20/chd600_20.chain.53",
+      "sha256": "0413c82d6ef437c5b507008e5e3ec4584c64dc190c6b7e6e7544a40c98a348f4",
+      "missing": [],
+      "empty": [],
+      "groups": 8,
+      "nodes": 48
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chd6/chd600/21/chd600_21.chain.53",
+      "sha256": "4b2a6b00d160158f8d663d3ff29ca2e296e90cbec3496280d4febff07d260d2e",
+      "missing": [],
+      "empty": [],
+      "groups": 8,
+      "nodes": 48
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chd6/chd602_00.chain.53",
+      "sha256": "5f2af5af62452696a6cb89be65e071bb4aeff5b7463f14a025c86288a2a406ec",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 3
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/che0/che000/00/che000_00.chain.53",
+      "sha256": "0151e510668c00bc13ee262f7407e370d0ec34667fe4f971cc4d9595329976dd",
+      "missing": [],
+      "empty": [],
+      "groups": 4,
+      "nodes": 24
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/che0/che000/11/che000_11.chain.53",
+      "sha256": "7421d922df4eafb98bfcb9efd717426bd76bbd63c374cfe2b71a01854257cdfe",
+      "missing": [],
+      "empty": [],
+      "groups": 5,
+      "nodes": 21
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/che2/che200_00.chain.53",
+      "sha256": "fec00545300860a13462f2e4c1e9dfc26094c71c29be854f3f814cc7fe6c5aa4",
+      "missing": [],
+      "empty": [],
+      "groups": 6,
+      "nodes": 18
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chf0/chf000/00/chf000_00.chain.53",
+      "sha256": "73d67a981dadacf6ddf813d502cf9c9f338a76d65d081ea3809afa7f45c5aa8e",
+      "missing": [],
+      "empty": [],
+      "groups": 23,
+      "nodes": 62
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chf0/chf000/10/chf000_10.chain.53",
+      "sha256": "e2f51d4692843fa2c6e787010c363da9cb198f4ad6168899d65fe16e2aece13c",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 5
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chf0/chf001_00.chain.53",
+      "sha256": "9441b7fc9b9aa429d102c70e853d2236cf2d141ccc6388fdefc1f8aecc2f2b95",
+      "missing": [],
+      "empty": [],
+      "groups": 9,
+      "nodes": 33
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chf1/chf101_00.chain.53",
+      "sha256": "ff5d15874bf5ed4b2ef426be09efc676b1758c0214dfe5d36da0e4a403829f79",
+      "missing": [],
+      "empty": [],
+      "groups": 5,
+      "nodes": 20
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chf2/chf200/00/chf200_00.chain.53",
+      "sha256": "0f078814c816e964efcb797d8d2ef836df5ff3937edddd742fc489e27cee1267",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 17
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chf4/chf400_00.chain.53",
+      "sha256": "0fe21e396997d1cb8e015b11b3463af7ee6b60395ae09df493a4529283729d96",
+      "missing": [],
+      "empty": [],
+      "groups": 3,
+      "nodes": 9
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chf4/chf400_20.chain.53",
+      "sha256": "01bcc19285f501cbaa28ebd70a172add5784fa3fa9462328d4c0d48741ad63e1",
+      "missing": [],
+      "empty": [],
+      "groups": 3,
+      "nodes": 10
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chf5/chf500_00.chain.53",
+      "sha256": "eaa0689b656b07d5b83503fcaee8c88f72bbb033f0003efbd70aaba6d9347529",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 8
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chf6/chf600_00.chain.53",
+      "sha256": "21673b1a36bc7448ef4106e83b5aa41222df9b061b9f1a88e0a771577a775236",
+      "missing": [],
+      "empty": [],
+      "groups": 33,
+      "nodes": 134
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chf8/chf800_00.chain.53",
+      "sha256": "d5a246649ff71494cb04d0a7318a6f72b4943557fc5aab7bbc7b80f34f4850a4",
+      "missing": [],
+      "empty": [],
+      "groups": 23,
+      "nodes": 81
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/ch/chf8/chf800_10.chain.53",
+      "sha256": "d20666c6123225f86c8445a67482e1fee5204c50133b3818c0f53dd32112c871",
+      "missing": [],
+      "empty": [],
+      "groups": 14,
+      "nodes": 56
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/wp/wp58/wp5807/00/wp5807_00.chain.53",
+      "sha256": "ff4785f25e31e0c633eb30f9f5c9ef4f46b7a5b2a491f27ec952da1e29f40b5d",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 11
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/wp/wp58/wp5814/00/wp5814_00.chain.53",
+      "sha256": "f200987c1ff72e19a80161040575a4e9a9c33b8ac94e700c59d0928757ca5fa3",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 3
+    },
+    {
+      "path": "natives/stm/_chainsaw/character/wp/wp58/wp5826/00/wp5826_00.chain.53",
+      "sha256": "69933b40abfc03f3a21298df0052134130d28010baf05b7f51f196ce91bb0a7e",
+      "missing": [],
+      "empty": [],
+      "groups": 6,
+      "nodes": 18
+    },
+    {
+      "path": "natives/stm/_chainsaw/environment/sm/sm0x/sm02/sm02_502/sm02_502_00.chain.53",
+      "sha256": "c01d191ff3487e0030d78d47635f397eddca5c7c3d2519fc8bb653a56d48b0c5",
+      "missing": [],
+      "empty": [],
+      "groups": 2,
+      "nodes": 8
+    },
+    {
+      "path": "natives/stm/_chainsaw/environment/sm/sm2x/sm23/sm23_561/sm23_561_02.chain.53",
+      "sha256": "c3a39d00822ebe76c84156b42b33ad6b5ab45456fc828d515caca784ff8f401e",
+      "missing": [],
+      "empty": [],
+      "groups": 4,
+      "nodes": 20
+    },
+    {
+      "path": "natives/stm/_chainsaw/environment/sm/sm4x/sm40/sm40_509/sm40_509_01.chain.53",
+      "sha256": "f39ef9880e67754d3fc3dd74a05ac9ed6865654ac4857bed958f4a42d34c6a1f",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 6
+    },
+    {
+      "path": "natives/stm/_chainsaw/environment/sm/sm5x/sm50/sm50_554/sm50_554_00.chain.53",
+      "sha256": "770ea6ff4db5b9acc2125dac2c4cb1b1e534baaec0bc936d838a11e20a202377",
+      "missing": [],
+      "empty": [],
+      "groups": 5,
+      "nodes": 12
+    },
+    {
+      "path": "natives/stm/_chainsaw/environment/sm/sm7x/sm79/sm79_599/sm79_599_00.chain.53",
+      "sha256": "58b6485ca2cdecce1f485ba8b0c5d3596bc3a965ae95dd9355362054cd22fd88",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 4
+    },
+    {
+      "path": "natives/stm/_chainsaw/environment/sm/sm8x/sm84/sm84_671/sm84_671_00.chain.53",
+      "sha256": "c7b22cb10b54cc6585380f0a4ec2cf341b56f6c3af45948b760588154280cfbe",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 7
+    },
+    {
+      "path": "natives/stm/_chainsaw/environment/sm/sm8x/sm84/sm84_671/sm84_671_01.chain.53",
+      "sha256": "c891bc15af1f28527c4a9e4a057b103e0f484497fb7fca4c46f1a8ecd454a07e",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 6
+    },
+    {
+      "path": "natives/stm/_chainsaw/environment/sm/sm8x/sm84/sm84_852/sm84_852_00_chain.chain.53",
+      "sha256": "615dc9583c6a52f9a27d948b9b86ee34e64cbc226c419525a861e1118fe38867",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 4
+    },
+    {
+      "path": "natives/stm/_chainsaw/environment/sm/sm8x/sm84/sm84_904/sm84_904_00.chain.53",
+      "sha256": "ac4d0cdd50abdb0ba36960fa10f93e76267c7b7a36c2c08d50efa0784859ab42",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 3
+    },
+    {
+      "path": "natives/stm/_chainsaw/vfx/mesh/mesh_event/cs/mesh_csa041_s00/chain_0015_csa041_s00_blackwater_0000.chain.53",
+      "sha256": "9e4615b9c52119f0f6f92b33a13d3418e2961378ad0128188e9540ce7b47894a",
+      "missing": [],
+      "empty": [],
+      "groups": 1,
+      "nodes": 2
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/cha8/cha800_00.chain.53",
+      "sha256": "5f3840a9d9773b1ab1ddca7f20b8b760d60079186bf49fe20fcd351acef95415",
+      "missing": [],
+      "empty": [],
+      "groups": 13,
+      "nodes": 36
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/cha8/cha800_20.chain.53",
+      "sha256": "6f9c53b16b397166528488a1ec9321fa7c9ad660dbfef723be8c08f05236ad7c",
+      "missing": [],
+      "empty": [],
+      "groups": 22,
+      "nodes": 44
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/cha8/cha801_00.chain.53",
+      "sha256": "14326ffe1d5343791b750d784850076800096ebf6efd8829137d4dbded599f2f",
+      "missing": [],
+      "empty": [],
+      "groups": 17,
+      "nodes": 54
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/cha8/cha801_00_figure.chain.53",
+      "sha256": "b1698840db150b7644c841618708f85bd31a6a6b988e51c07552f0133bce49bc",
+      "missing": [],
+      "empty": [],
+      "groups": 17,
+      "nodes": 54
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/cha8/cha801_02.chain.53",
+      "sha256": "1503dd8b06ab9c4fd7a9753d7b3b8e5239aa3c5a2cf24c7165e57831f9aa7216",
+      "missing": [],
+      "empty": [],
+      "groups": 18,
+      "nodes": 170
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/cha8/cha801_20_figure.chain.53",
+      "sha256": "43f7eda4224a0ffe739479876d2685e107fd54da9796444f5e9f854acffa4a2a",
+      "missing": [],
+      "empty": [],
+      "groups": 22,
+      "nodes": 44
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/cha8/cha803_00.chain.53",
+      "sha256": "866e734a82a0230ae56f60c66ac2bed273849403dec58213395aa6370d529dc5",
+      "missing": [],
+      "empty": [],
+      "groups": 17,
+      "nodes": 40
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/cha8/cha803_00_figure.chain.53",
+      "sha256": "c5339f95a986504fa2945c4aabd39340a3f36d84b5478233174428e7da70d138",
+      "missing": [],
+      "empty": [],
+      "groups": 17,
+      "nodes": 40
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/cha8/cha803_01.chain.53",
+      "sha256": "552b0530be45088628bb5656c2cd7559cd0ecadcac9e43ee32417916abfb69c3",
+      "missing": [],
+      "empty": [],
+      "groups": 17,
+      "nodes": 40
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/cha8/cha803_20_figure.chain.53",
+      "sha256": "85f952bbda4ed8b4bad806987db9b00d31a944e4dd433703e34187a86678051a",
+      "missing": [],
+      "empty": [],
+      "groups": 22,
+      "nodes": 44
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/cha8/cha804_00.chain.53",
+      "sha256": "5812a97c546120a838869bcfd5c00bc6e8b06861b01f026dd2bd9edcf449377f",
+      "missing": [],
+      "empty": [],
+      "groups": 36,
+      "nodes": 164
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/chi1/chi100_00.chain.53",
+      "sha256": "59dfd252f71ac5f30ad282c73b5ac5836c6cb59da63a9456acfa18d983f0aadd",
+      "missing": [],
+      "empty": [],
+      "groups": 13,
+      "nodes": 26
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/chi1/chi100_20.chain.53",
+      "sha256": "a0157d10c24e45cfc105d5e17eb5dfb41cda2b06a35ea539d7d96a6a74efbd82",
+      "missing": [],
+      "empty": [],
+      "groups": 18,
+      "nodes": 38
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/chi1/chi101_00.chain.53",
+      "sha256": "e01af92438860cedd9b9d20fd3e06e13b7cebc8008cb4b739ab602cc80c36023",
+      "missing": [],
+      "empty": [],
+      "groups": 5,
+      "nodes": 11
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/chi2/chi200_00.chain.53",
+      "sha256": "8ee272da26c416ce978594a2956a75c57bf4f0681958d8370c97db81aeaf3a23",
+      "missing": [],
+      "empty": [],
+      "groups": 11,
+      "nodes": 22
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/chi3/chi300_00.chain.53",
+      "sha256": "411f45681a9499b0cd27326ff235e14e023d6fb8daf1cf7005347469f14d55f3",
+      "missing": [],
+      "empty": [],
+      "groups": 9,
+      "nodes": 18
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/chj0/chj000_00.chain.53",
+      "sha256": "5963eedbd2246fcbe5b21e9b601e46bd47254e7c9f10cf2d4e48366021c290c8",
+      "missing": [],
+      "empty": [],
+      "groups": 25,
+      "nodes": 51
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/chj0/chj000_20.chain.53",
+      "sha256": "9558fdc621c87ccc0ac2ac266268732076531a76f225bd963144e76e8d717c95",
+      "missing": [],
+      "empty": [],
+      "groups": 12,
+      "nodes": 35
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/chj0/chj001_00.chain.53",
+      "sha256": "2ac79101999822787197f4219ed0c2ea31aa1e63d531442a61f96f63c9a2f0d8",
+      "missing": [],
+      "empty": [],
+      "groups": 17,
+      "nodes": 45
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/chj0/chj001_00_figure.chain.53",
+      "sha256": "652ed238d3b8a57866140d15ae65f5fb8c77c944825be836fb1b8f18b5172df0",
+      "missing": [],
+      "empty": [],
+      "groups": 17,
+      "nodes": 45
+    },
+    {
+      "path": "natives/stm/_mercenaries/character/ch/chk0/chk000/10/chk000_10.chain.53",
+      "sha256": "1dd6de1f4e06fd645de3b370b41b1e8897df3274cdbeee46547292bbef4e68b8",
+      "missing": [],
+      "empty": [],
+      "groups": 2,
+      "nodes": 13
+    }
+  ],
+  "game": "RE4",
+  "build": 22377325,
+  "rsz_dump_sha256": "5f841b5eddf9c7f5767a0971cc5fe5f46b1f0b1fec73c691c17ddb4533e15792",
+  "bindings": {
+    "_anotherorder/character/ac/ac33/ac3300/10/ac3300_10.mesh": [
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal"
+    ],
+    "_anotherorder/character/ac/ac33/ac3301/10/ac3301_10.mesh": [
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal"
+    ],
+    "_anotherorder/character/ac/ac33/ac3304/10/ac3304_10.mesh": [
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "overlap or root only",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal"
+    ],
+    "_anotherorder/character/ac/ac34/ac3400/10/ac3400_10.mesh": [],
+    "_anotherorder/character/ac/ac37/ac3700/10/ac3700_10.mesh": [],
+    "_anotherorder/character/ac/ac38/ac3800/20/ac3800_20.mesh": [],
+    "_anotherorder/character/ac/ac39/ac3900/10/ac3900_10.mesh": [],
+    "_anotherorder/character/ac/ac40/ac4000/10/ac4000_10.mesh": [
+      "overlap or root only"
+    ],
+    "_anotherorder/character/ch/chf9/chf900/00/chf900_00.mesh": [],
+    "_anotherorder/character/ch/chfa/chfa00/03/chfa00_03.mesh": [],
+    "_anotherorder/character/ch/chfb/chfb00/00/chfb00_00.mesh": [],
+    "_anotherorder/character/ch/chfe/chfe00/00/chfe00_00.mesh": [
+      "overlap or root only",
+      "terminal",
+      "terminal",
+      "overlap or root only"
+    ],
+    "_anotherorder/character/ch/chfe/chfe00/01/chfe00_01.mesh": [
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal"
+    ],
+    "_anotherorder/character/ch/chfe/chfe00/02/chfe00_02.mesh": [],
+    "_anotherorder/character/ch/chfe/chfe00/03/chfe00_03.mesh": [],
+    "_anotherorder/character/ch/chl0/chl000/40/chl000_40.mesh": [
+      "terminal",
+      "terminal"
+    ],
+    "_chainsaw/character/ac/ac00/ac0300/00/ac0300_00.mesh": [],
+    "_chainsaw/character/ac/ac00/ac0301/00/ac0301_00.mesh": [],
+    "_chainsaw/character/ac/ac00/ac0302/00/ac0302_00.mesh": [],
+    "_chainsaw/character/ac/ac00/ac0901/_10/ac0901_10.mesh": [
+      "overlap or root only",
+      "overlap or root only"
+    ],
+    "_chainsaw/character/ac/ac00/ac1000/_10/ac1000_10.mesh": [],
+    "_chainsaw/character/ac/ac00/ac1100/_20/ac1100_20.mesh": [],
+    "_chainsaw/character/ch/cha0/cha000/00/cha000_00.mesh": [],
+    "_chainsaw/character/ch/cha0/cha001/00/cha001_00.mesh": [],
+    "_chainsaw/character/ch/cha0/cha002/00/cha002_00.mesh": [],
+    "_chainsaw/character/ch/cha0/cha002/01/cha002_01.mesh": [
+      "terminal",
+      "terminal"
+    ],
+    "_chainsaw/character/ch/cha0/cha003/00/cha003_00.mesh": [],
+    "_chainsaw/character/ch/cha0/cha004/00/cha004_00_tu1.mesh": [],
+    "_chainsaw/character/ch/cha0/cha005/00/cha005_00_tu1.mesh": [],
+    "_chainsaw/character/ch/cha0/cha006/00/cha006_00_tu1.mesh": [],
+    "_chainsaw/character/ch/cha0/cha006/30/cha006_30_tu1.mesh": [],
+    "_chainsaw/character/ch/cha0/cha008/00/cha008_00.mesh": [],
+    "_chainsaw/character/ch/cha1/cha100/00/cha100_00.mesh": [
+      "overlap or root only"
+    ],
+    "_chainsaw/character/ch/cha1/cha101/00/cha101_00.mesh": [],
+    "_chainsaw/character/ch/cha1/cha102/00/cha102_00.mesh": [],
+    "_chainsaw/character/ch/cha1/cha103/00/cha103_00.mesh": [
+      "overlap or root only",
+      "overlap or root only"
+    ],
+    "_chainsaw/character/ch/cha1/cha104/00/cha104_00.mesh": [],
+    "_chainsaw/character/ch/cha2/cha200/00/cha200_00.mesh": [
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal"
+    ],
+    "_chainsaw/character/ch/cha3/cha300/00/cha300_00.mesh": [],
+    "_chainsaw/character/ch/cha7/cha700/00/cha700_00.mesh": [],
+    "_chainsaw/character/ch/cha7/cha700/00/cha700_00_figure.mesh": [],
+    "_chainsaw/character/ch/cha7/cha700/01/cha700_01.mesh": [],
+    "_chainsaw/character/ch/chb0/chb000/00/chb000_00.mesh": [],
+    "_chainsaw/character/ch/chb1/chb100/00/chb100_00.mesh": [],
+    "_chainsaw/character/ch/chb2/chb200/20/chb200_20.mesh": [],
+    "_chainsaw/character/ch/chb3/chb300/00/chb300_00.mesh": [],
+    "_chainsaw/character/ch/chb4/chb400/00/chb400_00.mesh": [],
+    "_chainsaw/character/ch/chb5/chb500/00/chb500_00.mesh": [],
+    "_chainsaw/character/ch/chb5/chb500/20/chb500_20.mesh": [],
+    "_chainsaw/character/ch/chb6/chb600/00/chb600_00.mesh": [],
+    "_chainsaw/character/ch/chb6/chb600/01/chb600_01.mesh": [],
+    "_chainsaw/character/ch/chb6/chb600/20/chb600_20.mesh": [],
+    "_chainsaw/character/ch/chb7/chb700/00/chb700_00.mesh": [],
+    "_chainsaw/character/ch/chb8/chb800/00/chb800_00.mesh": [
+      "overlap or root only",
+      "overlap or root only"
+    ],
+    "_chainsaw/character/ch/chb8/chb800/00/chb800_00_figure.mesh": [
+      "overlap or root only",
+      "overlap or root only"
+    ],
+    "_chainsaw/character/ch/chb8/chb800/01/chb800_01.mesh": [
+      "overlap or root only",
+      "overlap or root only"
+    ],
+    "_chainsaw/character/ch/chb8/chb800/02/chb800_02.mesh": [
+      "overlap or root only",
+      "overlap or root only"
+    ],
+    "_chainsaw/character/ch/chbc/chbc00/00/chbc00_00.mesh": [],
+    "_chainsaw/character/ch/chbc/chbc00/20/chbc00_20.mesh": [],
+    "_chainsaw/character/ch/chc0/chc000/10/71/chc000_10_71_01.mesh": [
+      "overlap or root only",
+      "overlap or root only"
+    ],
+    "_chainsaw/character/ch/chc0/chc000/10/72/chc000_10_72.mesh": [],
+    "_chainsaw/character/ch/chc0/chc000/50/00/chc000_50_00.mesh": [],
+    "_chainsaw/character/ch/chc0/chc001/10/02/chc001_10_02.mesh": [],
+    "_chainsaw/character/ch/chc0/chc001/10/70/chc001_10_70.mesh": [],
+    "_chainsaw/character/ch/chc0/chc001/10/71/chc001_10_71.mesh": [],
+    "_chainsaw/character/ch/chc0/chc001/50/01/chc001_50_01.mesh": [],
+    "_chainsaw/character/ch/chc0/chc002/30/01/chc002_30_01.mesh": [],
+    "_chainsaw/character/ch/chc0/chc002/40/00/chc002_40_00.mesh": [],
+    "_chainsaw/character/ch/chc0/chc002/40/70/chc002_40_70.mesh": [],
+    "_chainsaw/character/ch/chc0/chc002/50/00/chc002_50_00.mesh": [],
+    "_chainsaw/character/ch/chc0/chc002/50/02/chc002_50_02.mesh": [],
+    "_chainsaw/character/ch/chc0/chc002/50/03/chc002_50_03.mesh": [
+      "overlap or root only"
+    ],
+    "_chainsaw/character/ch/chc0/chc002/50/04/chc002_50_04.mesh": [],
+    "_chainsaw/character/ch/chc0/chc002/50/06/chc002_50_06.mesh": [],
+    "_chainsaw/character/ch/chc0/chc003/30/00/chc003_30_00.mesh": [],
+    "_chainsaw/character/ch/chc0/chc003/50/00/chc003_50_00.mesh": [],
+    "_chainsaw/character/ch/chc0/chc003/50/02/chc003_50_02.mesh": [],
+    "_chainsaw/character/ch/chc0/chc003/50/70/chc003_50_70.mesh": [],
+    "_chainsaw/character/ch/chc0/chc004/10/70/chc004_10_70.mesh": [],
+    "_chainsaw/character/ch/chc0/chc004/40/00/chc004_40_00.mesh": [],
+    "_chainsaw/character/ch/chd0/chd000/00/chd000_00.mesh": [
+      "terminal",
+      "terminal"
+    ],
+    "_chainsaw/character/ch/chd0/chd001/00/chd001_00.mesh": [
+      "terminal",
+      "terminal"
+    ],
+    "_chainsaw/character/ch/chd4/chd400/00/chd400_00.mesh": [],
+    "_chainsaw/character/ch/chd4/chd400/03/chd400_03.mesh": [
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal"
+    ],
+    "_chainsaw/character/ch/chd4/chd400/04/chd400_04.mesh": [
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal"
+    ],
+    "_chainsaw/character/ch/chd6/chd602/00/chd602_00.mesh": [
+      "terminal"
+    ],
+    "_chainsaw/character/ch/chf0/chf000/00/chf000_00.mesh": [],
+    "_chainsaw/character/ch/chf0/chf001/00/chf001_00.mesh": [],
+    "_chainsaw/character/ch/chf4/chf400/00/chf400_00.mesh": [],
+    "_chainsaw/character/ch/chf4/chf400/20/chf400_20.mesh": [],
+    "_chainsaw/character/ch/chf5/chf500/00/chf500_00.mesh": [],
+    "_chainsaw/character/ch/chf8/chf800/10/chf800_10.mesh": [],
+    "_chainsaw/environment/sm/sm7x/sm79/sm79_599/sm79_599_00.mesh": [],
+    "_mercenaries/character/ch/cha8/cha800/00/cha800_00.mesh": [
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal"
+    ],
+    "_mercenaries/character/ch/cha8/cha801/01/cha801_01.mesh": [
+      "terminal"
+    ],
+    "_mercenaries/character/ch/cha8/cha804/00/cha804_00.mesh": [],
+    "_mercenaries/character/ch/chi1/chi100/00/chi100_00.mesh": [],
+    "_mercenaries/character/ch/chi1/chi100/20/chi100_20.mesh": [],
+    "_mercenaries/character/ch/chi1/chi101/00/chi101_00.mesh": [
+      "overlap or root only",
+      "overlap or root only"
+    ],
+    "_mercenaries/character/ch/chi2/chi200/00/chi200_00.mesh": [
+      "overlap or root only",
+      "overlap or root only"
+    ],
+    "_mercenaries/character/ch/chi3/chi300/00/chi300_00.mesh": [
+      "overlap or root only"
+    ],
+    "_mercenaries/character/ch/chj0/chj000/00/chj000_00.mesh": [
+      "overlap or root only",
+      "terminal",
+      "overlap or root only"
+    ],
+    "_mercenaries/character/ch/chj0/chj000/20/chj000_20.mesh": [
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal",
+      "terminal"
+    ]
+  },
+  "native_validate": {
+    "files": 177,
+    "validated_with_approximation": 177,
+    "failed": 0,
+    "not_run": 0
+  },
+  "pfb17": {
+    "files": 5257,
+    "local_enabled_chain_candidates": 153,
+    "consistent_source_assignments": 103,
+    "all_groups_matched_offline": 73
+  },
+  "reload": {
+    "pid": 37404,
+    "assets": [
+      {
+        "mesh": "/Game/RE2UEAcceptance/RE4_Chain22377325/Mesh/SK_ac3400_10.SK_ac3400_10",
+        "physics": "/Game/RE2UEAcceptance/RE4_Chain22377325/Mesh/PA_ac3400_10.PA_ac3400_10",
+        "blueprint": "/Game/RE2UEAcceptance/RE4_Chain22377325/Mesh/ABP_ac3400_10"
+      },
+      {
+        "mesh": "/Game/RE2UEAcceptance/RE4_Chain22377325/BodyColliders/SK_chb600_01.SK_chb600_01",
+        "physics": "/Game/RE2UEAcceptance/RE4_Chain22377325/BodyColliders/PA_chb600_00.PA_chb600_00",
+        "blueprint": "/Game/RE2UEAcceptance/RE4_Chain22377325/BodyColliders/ABP_chb600_00"
+      },
+      {
+        "mesh": "/Game/RE2UEAcceptance/RE4_Chain22377325/Colliders/SK_cha700_01.SK_cha700_01",
+        "physics": "/Game/RE2UEAcceptance/RE4_Chain22377325/Colliders/PA_cha700_01.PA_cha700_01",
+        "blueprint": "/Game/RE2UEAcceptance/RE4_Chain22377325/Colliders/ABP_cha700_01"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_anotherorder/character/ac/ac34/ac3400/10/ac3400_10.chain.53",
+      "mesh": "/Game/RE2UEAcceptance/RE4_Chain22377325/Mesh/SK_ac3400_10.SK_ac3400_10",
+      "physics": "/Game/RE2UEAcceptance/RE4_Chain22377325/Mesh/PA_ac3400_10.PA_ac3400_10",
+      "blueprint": "/Game/RE2UEAcceptance/RE4_Chain22377325/Mesh/ABP_ac3400_10",
+      "body_shapes": [
+        {
+          "bone": "Head",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "chain00_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "chain00_01",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "chain00_02",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "chain00_end",
+          "spheres": 1,
+          "capsules": 0
+        }
+      ],
+      "bodies": 5,
+      "constraints": 4,
+      "translate_component": true
+    },
+    {
+      "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_chainsaw/character/ch/chb6/chb600_00.chain.53",
+      "mesh": "/Game/RE2UEAcceptance/RE4_Chain22377325/BodyColliders/SK_chb600_01.SK_chb600_01",
+      "physics": "/Game/RE2UEAcceptance/RE4_Chain22377325/BodyColliders/PA_chb600_00.PA_chb600_00",
+      "blueprint": "/Game/RE2UEAcceptance/RE4_Chain22377325/BodyColliders/ABP_chb600_00",
+      "body_shapes": [
+        {
+          "bone": "Hip",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Vest_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "L_Vest_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Vest_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Vest_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Wrist_00_Adjust",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Wrist_00_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "L_Wrist_00_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Wrist_03_Adjust",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Wrist_03_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "L_Wrist_03_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Wrist_01_Adjust",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Wrist_01_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "L_Wrist_01_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Wrist_02_Adjust",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Wrist_02_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "L_Wrist_02_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Wrist_02_Adjust",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Wrist_02_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Wrist_02_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Wrist_00_Adjust",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Wrist_00_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Wrist_00_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Wrist_01_Adjust",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Wrist_01_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Wrist_01_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Wrist_03_Adjust",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Wrist_03_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Wrist_03_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Collor_00_Driven",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Collor_00_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "L_Collor_00_chain_01",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "L_Collor_00_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Collor_00_Driven",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Collor_00_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Collor_00_chain_01",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Collor_00_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Collor_01_Driven",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Collor_01_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "L_Collor_01_chain_01",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "L_Collor_01_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Collor_01_Driven",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Collor_01_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Collor_01_chain_01",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Collor_01_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Ribbon_00_Driven",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Ribbon_00_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "L_Ribbon_00_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Ribbon_00_Driven",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Ribbon_00_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Ribbon_00_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Ribbon_02_Driven",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Ribbon_02_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "L_Ribbon_02_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Ribbon_02_Driven",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Ribbon_02_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Ribbon_02_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Ribbon_01_Driven",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Ribbon_01_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "L_Ribbon_01_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Ribbon_01_Driven",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "R_Ribbon_01_chain_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Ribbon_01_chain_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "C_Ribbon_chain_Driven",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "C_Ribbon_chain_00_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "C_Ribbon_chain_00_01",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "C_Ribbon_chain_00_02",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "C_Ribbon_chain_00_03",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "C_Ribbon_chain_00_04",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "C_Ribbon_chain_00_05",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "C_Ribbon_chain_00_end",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Thigh",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Thigh",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "Spine_2",
+          "spheres": 2,
+          "capsules": 0
+        },
+        {
+          "bone": "L_Shoulder",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_Shoulder",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "L_UpperArm",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "R_UpperArm",
+          "spheres": 0,
+          "capsules": 1
+        }
+      ],
+      "bodies": 78,
+      "constraints": 51
+    },
+    {
+      "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_chainsaw/character/ch/cha7/cha700_01.chain.53",
+      "mesh": "/Game/RE2UEAcceptance/RE4_Chain22377325/Colliders/SK_cha700_01.SK_cha700_01",
+      "physics": "/Game/RE2UEAcceptance/RE4_Chain22377325/Colliders/PA_cha700_01.PA_cha700_01",
+      "blueprint": "/Game/RE2UEAcceptance/RE4_Chain22377325/Colliders/ABP_cha700_01",
+      "body_shapes": [
+        {
+          "bone": "Neck_1",
+          "spheres": 1,
+          "capsules": 0
+        },
+        {
+          "bone": "Mask_chain00_00",
+          "spheres": 0,
+          "capsules": 1
+        },
+        {
+          "bone": "Mask_chain00_end",
+          "spheres": 1,
+          "capsules": 0
+        }
+      ],
+      "bodies": 3,
+      "constraints": 2
+    }
+  ],
+  "simulation": [
+    {
+      "mesh": "/Game/RE2UEAcceptance/RE4_Chain22377325/IndependentTarget.IndependentTarget",
+      "blueprint": "/Game/RE2UEAcceptance/RE4_Chain22377325/Chain/ABP_ac3400_10.ABP_ac3400_10",
+      "physics": "/Game/RE2UEAcceptance/RE4_Chain22377325/Chain/PA_ac3400_10.PA_ac3400_10",
+      "simulation_steps": 120,
+      "fixed_delta_seconds": 0.01666666753590107,
+      "simulated_bones": 4,
+      "stimulus": "Stationary reference pose",
+      "measurement_space": "Component space; common actor motion is excluded from movement/control/anchor metrics",
+      "gravity_enabled_simulated_bodies": 4,
+      "source_gravity_metadata": "X=0.000 Y=0.000 Z=-980.000",
+      "blueprint_overrides_gravity": true,
+      "blueprint_gravity_cm_s2": "X=0.000 Y=0.000 Z=-980.000",
+      "max_simulated_translation_cm": 0.02616675892626126,
+      "max_simulated_rotation_rad": 0.0015925274625639772,
+      "max_control_translation_cm": 0,
+      "max_control_rotation_rad": 0,
+      "stability_acceptance_limit_cm": 1,
+      "kinematic_anchors": 1,
+      "max_anchor_drift_cm": 0,
+      "max_segment_length_error_cm": 0.01899299293539225
+    },
+    {
+      "mesh": "/Game/RE2UEAcceptance/RE4_Chain22377325/Mesh/SK_ac3400_10.SK_ac3400_10",
+      "blueprint": "/Game/RE2UEAcceptance/RE4_Chain22377325/Mesh/ABP_ac3400_10.ABP_ac3400_10",
+      "physics": "/Game/RE2UEAcceptance/RE4_Chain22377325/Mesh/PA_ac3400_10.PA_ac3400_10",
+      "simulation_steps": 120,
+      "fixed_delta_seconds": 0.01666666753590107,
+      "simulated_bones": 4,
+      "stimulus": "Both components: 5 cm radius XY circle during frames 0-60, then stationary through frame 120",
+      "measurement_space": "Component space; common actor motion is excluded from movement/control/anchor metrics",
+      "gravity_enabled_simulated_bodies": 4,
+      "source_gravity_metadata": "X=0.000 Y=0.000 Z=-980.000",
+      "blueprint_overrides_gravity": true,
+      "blueprint_gravity_cm_s2": "X=0.000 Y=0.000 Z=-980.000",
+      "max_simulated_translation_cm": 2.226145246537201,
+      "max_simulated_rotation_rad": 3.1404401853983384,
+      "max_control_translation_cm": 0,
+      "max_control_rotation_rad": 0,
+      "stability_acceptance_limit_cm": 1,
+      "kinematic_anchors": 1,
+      "max_anchor_drift_cm": 0,
+      "max_segment_length_error_cm": 0.021516220523106977
+    }
+  ],
+  "expected_source_colliders": [
+    [
+      2,
+      "L_Thigh",
+      "L_Shin"
+    ],
+    [
+      2,
+      "R_Thigh",
+      "R_Shin"
+    ],
+    [
+      1,
+      "Spine_2",
+      null
+    ],
+    [
+      1,
+      "Spine_2",
+      null
+    ],
+    [
+      2,
+      "L_Shoulder",
+      "L_UpperArm"
+    ],
+    [
+      2,
+      "R_Shoulder",
+      "R_UpperArm"
+    ],
+    [
+      2,
+      "L_UpperArm",
+      "L_Forearm"
+    ],
+    [
+      2,
+      "R_UpperArm",
+      "R_Forearm"
+    ]
+  ]
+}

@@ -7,7 +7,7 @@
 
 namespace
 {
-// CHAIN21 is documented by NSACloud/RE-Chain-Editor (54ed5d4). CHAIN55 and CHAIN2 13/15/17 layouts checked against real source files and
+// CHAIN21 and CHAIN53 are documented by NSACloud/RE-Chain-Editor (54ed5d4). CHAIN55 and CHAIN2 13/15/17 layouts checked against real source files and
 // REE-Lib Chain2File.cs (9fe1901). Version 17 removes two header pointers and adds chain2lod.
 bool Table(FREBinaryReader& R, uint64 Offset, uint64 Count, uint64 Stride, const TCHAR* Name)
 {
@@ -87,8 +87,8 @@ bool RE2UE::ReadChain(TConstArrayView<uint8> Bytes, const FString& Source, FRECh
 	const uint32 Magic = R.Read<uint32>(4, TEXT("magic"));
 	File.bChain2 = Magic == 0x326e6863;
 	if (Magic != 0x6e616863 && !File.bChain2) return R.Fail(TEXT("magic"), 4, TEXT("not a chain or chain2 file"));
-	if (File.bChain2 ? (File.Version != 13 && File.Version != 15 && File.Version != 17) : (File.Version != 21 && File.Version != 55))
-		return R.Fail(TEXT("version"), 0, TEXT("supported layouts: chain.21/55 and chain2.13/15/17"));
+	if (File.bChain2 ? (File.Version != 13 && File.Version != 15 && File.Version != 17) : (File.Version != 21 && File.Version != 53 && File.Version != 55))
+		return R.Fail(TEXT("version"), 0, TEXT("supported layouts: chain.21/53/55 and chain2.13/15/17"));
 	const bool bChain21 = File.Version == 21;
 	if (!R.Range(0, 1, bChain21 ? 104 : 112, TEXT("chain header"))) return false;
 	const bool bCompactHeader = File.bChain2 && File.Version == 17;

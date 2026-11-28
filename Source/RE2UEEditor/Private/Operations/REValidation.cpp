@@ -111,7 +111,7 @@ FString RE2UE::MaterialTargetPackage(const FREOperationRequest& Request, const F
 
 bool RE2UE::HasImportProfile(const FString& Game)
 {
-	return Game == TEXT("DMC5") || Game == TEXT("DD2") || Game == TEXT("ONIMUSHA") || Game == TEXT("MHWILDS") || Game == TEXT("PRAGMATA");
+	return Game == TEXT("RE4") || Game == TEXT("DMC5") || Game == TEXT("DD2") || Game == TEXT("ONIMUSHA") || Game == TEXT("MHWILDS") || Game == TEXT("PRAGMATA");
 }
 
 FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
@@ -761,7 +761,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	{
 		if (Entry.Type == TEXT("mesh"))
 		{
-			if (bDecode && !bSceneContext && Mode == EREMeshReadMode::Full && (Library.Game == TEXT("DMC5") || Library.Game == TEXT("ONIMUSHA") || Library.Game == TEXT("PRAGMATA")) && !Out.Mesh.Bones.IsEmpty())
+			if (bDecode && !bSceneContext && Mode == EREMeshReadMode::Full && (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4") || Library.Game == TEXT("ONIMUSHA") || Library.Game == TEXT("PRAGMATA")) && !Out.Mesh.Bones.IsEmpty())
 			{
 				PrepareOwnedChain(Out, Library, Binding, MaterialResolver);
 			}
