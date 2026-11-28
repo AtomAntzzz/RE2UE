@@ -24,7 +24,7 @@ bool FREPragmataWakeupSchemaTest::RunTest(const FString&)
         if (!TestEqual(TEXT("Audited source size"), Bytes.Num(), ExpectedFile->GetIntegerField(TEXT("size")))) return false;
         FREMotionFsm Fsm;
         FString Error;
-        if (!TestTrue(*Source, RE2UE::ReadFsmv2(Bytes, Source, 42, Fsm, Error))) { AddError(Error); return false; }
+        if (!TestTrue(*Source, RE2UE::ReadFsmv2(Bytes, Source, 42, TEXT("PRAGMATA"), Fsm, Error))) { AddError(Error); return false; }
         const auto Sections = Fsm.Metadata->GetObjectField(TEXT("sections"));
         TArray<int32> UnknownCrcOffsets;
         TArray<FString> UnknownTypeIds;
@@ -88,7 +88,7 @@ bool FREPragmataWakeupSchemaTest::RunTest(const FString&)
             TArray<uint8> Mutated = Bytes;
             const uint32 UnknownCRC = 0x12345678;
             FMemory::Memcpy(Mutated.GetData() + UnknownCrcOffsets[I], &UnknownCRC, sizeof(UnknownCRC));
-            TestFalse(TEXT("Unknown exact CRC remains rejected"), RE2UE::ReadFsmv2(Mutated, Source, 42, Fsm, Error));
+            TestFalse(TEXT("Unknown exact CRC remains rejected"), RE2UE::ReadFsmv2(Mutated, Source, 42, TEXT("PRAGMATA"), Fsm, Error));
             TestTrue(TEXT("Diagnostic names the rejected type/CRC"), Error.Contains(TEXT("unknown MOTFSM type/CRC ") + UnknownTypeIds[I] + TEXT("/12345678")));
             TestTrue(TEXT("Rejected CRC publishes no graph"), Fsm.Nodes.IsEmpty());
             ++UnknownCrcCases;
@@ -97,7 +97,7 @@ bool FREPragmataWakeupSchemaTest::RunTest(const FString&)
         TArray<uint8> Mutated = Bytes;
         const uint32 InvalidLength = 0xffffffff;
         FMemory::Memcpy(Mutated.GetData() + FirstTextureOffset, &InvalidLength, sizeof(InvalidLength));
-        TestFalse(TEXT("Resource length cannot cross section bounds"), RE2UE::ReadFsmv2(Mutated, Source, 42, Fsm, Error));
+        TestFalse(TEXT("Resource length cannot cross section bounds"), RE2UE::ReadFsmv2(Mutated, Source, 42, TEXT("PRAGMATA"), Fsm, Error));
         TestTrue(TEXT("Malformed resource reports bounded string data"), Error.Contains(TEXT("string data")));
         TestTrue(TEXT("Rejected resource publishes no graph"), Fsm.Nodes.IsEmpty());
         ++ResourceBoundaryCases;

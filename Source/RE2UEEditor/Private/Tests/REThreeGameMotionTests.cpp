@@ -1,3 +1,4 @@
+#include "Operations/REValidation.h"
 #include "Formats/REMotlistReader.h"
 #include "Formats/REMotionMetadataReader.h"
 #include "Formats/REMotfsmReader.h"
@@ -345,7 +346,7 @@ bool FREThreeGameMotionSurveyTest::RunTest(const FString&)
 		else if (OK && Type == TEXT("fsmv2"))
 		{
 			FREMotionFsm F;
-			OK = RE2UE::ReadFsmv2(Bytes, Path, uint32(E->GetNumberField(TEXT("version"))), F, Error);
+			OK = RE2UE::ReadFsmv2(Bytes, Path, uint32(E->GetNumberField(TEXT("version"))), E->GetStringField(TEXT("game")), F, Error);
 			Row->SetNumberField(TEXT("nodes"), F.Nodes.Num());
 		}
 		else if (OK && Type == TEXT("motfsm2"))
@@ -407,7 +408,6 @@ bool FREThreeGameMotionTreeTest::RunTest(const FString&)
 	}
 	return true;
 }
-#include "Operations/REValidation.h"
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREThreeGameExternalMotionTest, "RE2UE.ThreeGameMotion.External", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREThreeGameExternalMotionTest::RunTest(const FString&)
 {

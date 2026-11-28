@@ -228,7 +228,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	if (Entry.Type == TEXT("motfsm2") || Entry.Type == TEXT("fsmv2"))
 	{
 		const bool bReadFsm = Entry.Type == TEXT("fsmv2")
-            ? ReadFsmv2(Bytes, Out.Source, uint32(FCString::Atoi(*Library.Versions.FindChecked(TEXT("FSMV2_VERSION")))), Out.MotionFsm, Error)
+            ? ReadFsmv2(Bytes, Out.Source, uint32(FCString::Atoi(*Library.Versions.FindChecked(TEXT("FSMV2_VERSION")))), Library.Game, Out.MotionFsm, Error)
             : ReadMotfsm(Bytes, Out.Source, Out.MotionFsm, Error);
         if (!bReadFsm)
 		{

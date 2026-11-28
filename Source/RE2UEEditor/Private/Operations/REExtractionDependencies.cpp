@@ -202,7 +202,7 @@ namespace
 					FREMotionFsm Fsm;
 					const FString FsmExtension = TEXT(".fsmv2.");
 					const int32 VersionStart = Source.Find(FsmExtension, ESearchCase::IgnoreCase, ESearchDir::FromEnd);
-					if (!(VersionStart != INDEX_NONE ? RE2UE::ReadFsmv2(Bytes, Source, FCString::Atoi(*Source + VersionStart + FsmExtension.Len()), Fsm, ContainerError) : RE2UE::ReadMotfsm(Bytes, Source, Fsm, ContainerError)))
+					if (!(VersionStart != INDEX_NONE ? RE2UE::ReadFsmv2(Bytes, Source, FCString::Atoi(*Source + VersionStart + FsmExtension.Len()), Library.Game, Fsm, ContainerError) : RE2UE::ReadMotfsm(Bytes, Source, Fsm, ContainerError)))
 					{
 						Plan.Issues.Add({Source, FString(), ContainerError});
 						continue;

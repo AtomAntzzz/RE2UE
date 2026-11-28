@@ -26,7 +26,7 @@ bool FREDmc5FsmCorpus::RunTest(const FString&)
 		TArray<uint8> Bytes;
 		FREMotionFsm Fsm;
 		const bool bMotion = File.EndsWith(TEXT(".motfsm2.31"));
-		if (!FFileHelper::LoadFileToArray(Bytes, *File) || !(bMotion ? RE2UE::ReadMotfsm(Bytes, File, Fsm, Error) : RE2UE::ReadFsmv2(Bytes, File, 30, Fsm, Error)))
+		if (!FFileHelper::LoadFileToArray(Bytes, *File) || !(bMotion ? RE2UE::ReadMotfsm(Bytes, File, Fsm, Error) : RE2UE::ReadFsmv2(Bytes, File, 30, TEXT("DMC5"), Fsm, Error)))
 		{
 			Rows.Add(File + TEXT("\t") + Error);
 			AddError(Rows.Last());
