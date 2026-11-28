@@ -2,6 +2,13 @@
 #include "Misc/AutomationTest.h"
 #include "HAL/PlatformMisc.h"
 #include "Misc/FileHelper.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Library/REAssetLibrary.h"
+#include "REMotbankFixture.h"
+#include "UI/ImportOptions/SREMotionClipPicker.h"
+#include "Widgets/Input/SCheckBox.h"
+#include "Widgets/SWindow.h"
+#include "HAL/FileManager.h"
 
 namespace MotlistReaderTest
 {
@@ -59,6 +66,74 @@ namespace MotlistReaderTest
 		return B;
 	}
 } // namespace MotlistReaderTest
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREMotionClipPickerTest, "RE2UE.UI.ImportOptions.MotionClipPicker",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREMotionClipPickerTest::RunTest(const FString&)
+{
+	const auto Library = MakeShared<FREAssetLibrary>();
+	Library->Id = Library->Game = TEXT("DD2");
+	Library->Versions = {{TEXT("MOTLIST_VERSION"), TEXT("1057")}, {TEXT("MOTBANK_VERSION"), TEXT("4")}};
+	FRESourceBinding Binding;
+	Binding.Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/ClipPicker") / FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	Binding.Platform = TEXT("stm");
+	Binding.LibraryId = Library->Id;
+	Binding.Game = Library->Game;
+	const FString Native = Binding.Root / TEXT("natives/stm");
+	IFileManager::Get().MakeDirectory(*Native, true);
+	if (!TestTrue(TEXT("Write list fixture"), FFileHelper::SaveArrayToFile(MotlistReaderTest::MotionFixture(), *(Native / TEXT("clips.motlist.1057")))) ||
+	    !TestTrue(TEXT("Write bank with duplicated list"), FFileHelper::SaveArrayToFile(REMotbankTest::Bank({TEXT("clips.motlist"), TEXT("clips.motlist")}), *(Native / TEXT("clips.motbank.4")))))
+	{
+		return false;
+	}
+	TArray<FString> Keys;
+	for (const FString& Type : {FString(TEXT("motlist")), FString(TEXT("motbank"))})
+	{
+		const auto Entry = MakeShared<FREAssetEntry>();
+		Entry->Type = Type;
+		Entry->Key = Entry->Path = TEXT("clips.") + Type;
+		Keys.Add(Entry->Key);
+		Library->ByKey.Add(Entry->Key, Entry);
+	}
+	FREAnimationImportSettings Settings;
+	const auto Picker = SNew(SREMotionClipPicker).Library(Library).Binding(Binding).AssetKeys(Keys).Settings(&Settings);
+	const auto Window = SNew(SWindow).ClientSize(FVector2D(800, 300))[Picker];
+	auto& Slate = FSlateApplication::Get();
+	const double Deadline = FPlatformTime::Seconds() + 15;
+	const auto Handle = Slate.GetOnModalLoopTickEvent().AddLambda([&](float)
+	{
+		if (FPlatformTime::Seconds() >= Deadline)
+		{
+			AddError(TEXT("Timed out waiting for all three fixture rows in the modal clip picker"));
+			Window->RequestDestroyWindow();
+			return;
+		}
+		if (!Picker->GetValidationError().IsEmpty()) return;
+		TArray<TSharedRef<SWidget>> Widgets = {Picker};
+		TArray<TSharedRef<SCheckBox>> Checks;
+		for (int32 I = 0; I < Widgets.Num(); ++I)
+		{
+			if (Widgets[I]->GetTag() == TEXT("RE2UE.MotionClip")) Checks.Add(StaticCastSharedRef<SCheckBox>(Widgets[I]));
+			FChildren* Children = Widgets[I]->GetChildren();
+			for (int32 J = 0; J < Children->Num(); ++J) Widgets.Add(Children->GetChildAt(J));
+		}
+		if (Checks.Num() != 3) return;
+		TestTrue(TEXT("All playable rows selected by default"), Picker->HasSelectedPlayableClips());
+		for (const auto& Check : Checks) Check->ToggleCheckedState();
+		TestFalse(TEXT("All three rows can be unchecked"), Picker->HasSelectedPlayableClips());
+		TestTrue(TEXT("The bank still produces reference data"), Picker->HasImportableOutput());
+		Settings.bImportMotionSourceData = false;
+		TestFalse(TEXT("No output with every clip and reference data disabled"), Picker->HasImportableOutput());
+		TestEqual(TEXT("Three distinct identities for the same source action"), Settings.ExcludedClips.Num(), 3);
+		Checks.Last()->ToggleCheckedState();
+		TestTrue(TEXT("One checkbox restores a playable motion"), Picker->HasSelectedPlayableClips());
+		TestEqual(TEXT("Other two rows stay unchecked"), Settings.ExcludedClips.Num(), 2);
+		Window->RequestDestroyWindow();
+	});
+	Slate.AddModalWindow(Window, nullptr);
+	Slate.GetOnModalLoopTickEvent().Remove(Handle);
+	return true;
+}
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREMotlistBoundaryTest, "RE2UE.Formats.MotlistBoundaries", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREMotlistBoundaryTest::RunTest(const FString&)

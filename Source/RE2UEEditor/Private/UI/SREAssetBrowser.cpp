@@ -1788,32 +1788,7 @@ void SREAssetBrowser::RunSelection(bool bValidate, bool bFlat, const FString& Ta
 	Request.FlatTarget = Target;
 	if (bFlat && Target.IsEmpty())
 	{
-		auto Window = SNew(SWindow).Title(NSLOCTEXT("RE2UE", "SelectFlatImportFolder", "Select Flat Import folder")).ClientSize(FVector2D(500, 500));
-		auto Selected = MakeShared<FString>(Request.ImportRoot);
-		FPathPickerConfig Config;
-		Config.DefaultPath = Request.ImportRoot;
-		Config.bAllowReadOnlyFolders = false;
-		Config.bAddDefaultPath = true;
-		Config.OnPathSelected = FOnPathSelected::CreateLambda([Selected](const FString& Path) { *Selected = Path; });
-		auto Picker = FModuleManager::LoadModuleChecked<FContentBrowserModule>(TEXT("ContentBrowser")).Get().CreatePathPicker(Config);
-		Window->SetContent(SNew(SVerticalBox)
-		+ SVerticalBox::Slot().FillHeight(1)
-		[
-			Picker
-		]
-		+ SVerticalBox::Slot().AutoHeight().Padding(8)
-		[
-			SNew(SButton).Text_Lambda([Selected] { return FText::Format(NSLOCTEXT("RE2UE", "ImportTo", "Import to {0}"), FText::FromString(*Selected)); }).OnClicked_Lambda([Weak=TWeakPtr<SREAssetBrowser>(SharedThis(this)),Request,Selected,WeakWindow=TWeakPtr<SWindow>(Window)]() mutable
-			{
-				Request.FlatTarget = *Selected;
-				if (auto Browser = Weak.Pin()) Browser->Submit(Request, false);
-				WeakWindow.Pin()->RequestDestroyWindow();
-				return FReply::Handled();
-			})
-		]);
-		Windows.Add(Window);
-		FSlateApplication::Get().AddWindow(Window);
-		return;
+		Request.FlatTarget = Request.ImportRoot;
 	}
 	Submit(Request, bValidate);
 }
