@@ -92,6 +92,12 @@ bool FRESceneImportTest::RunTest(const FString&)
 	}
 	TestEqual(TEXT("One scene node"), Nodes, 1);
 	TestEqual(TEXT("One actual mesh component"), Meshes, 1);
+	FREOperationRequest HierarchyOnly = Request;
+	HierarchyOnly.SceneOptions.bImportMeshes = false;
+	auto NoMesh = RE2UE::Prepare(Library, Entry, Binding, true, nullptr, nullptr, {}, false, EREMeshReadMode::Full, false, &HierarchyOnly);
+	TestEqual(TEXT("Prepare hierarchy without mesh dependencies"), NoMesh.Result.Outcome, EREItemOutcome::Validated);
+	TestTrue(TEXT("Disabled scene meshes schedule no imports"), NoMesh.SceneMeshes.IsEmpty());
+	TestEqual(TEXT("Hierarchy survives without geometry"), NoMesh.Scene.Nodes.Num(), Prepared.Scene.Nodes.Num());
 	Request.bReplaceExisting = false;
 	auto Kept = Prepared.Result;
 	Completed.Reset();
@@ -121,6 +127,7 @@ bool FRESceneImportTest::RunTest(const FString&)
 	Second.Parent = 1;
 	Second.LocalTransform = FTransform(FVector(0, 20, 0));
 	Prepared.Scene.Nodes.Add(Second);
+	Request.SceneOptions.MeshCollisionMode = ERESceneMeshCollisionMode::QueryAndPhysics;
 	Request.FlatTarget = TEXT("/Game/RE2UEAcceptance/SCNHierarchy");
 	Completed.Reset();
 	Result = Prepared.Result;
@@ -142,6 +149,7 @@ bool FRESceneImportTest::RunTest(const FString&)
 	if (TestNotNull(TEXT("Child actor"), Child) && TestNotNull(TEXT("Grandchild actor"), Grandchild))
 	{
 		TestEqual(TEXT("Preserve attachment"), Grandchild->GetAttachParentActor(), Child);
+		TestEqual(TEXT("Mesh component collision is configurable"), Child->FindComponentByClass<UStaticMeshComponent>()->GetCollisionEnabled(), ECollisionEnabled::QueryAndPhysics);
 		TestTrue(TEXT("Child local transform composed"), Child->GetActorLocation().Equals(FVector(100, 210, 300), .01));
 		TestTrue(TEXT("Grandchild local transform composed"), Grandchild->GetActorLocation().Equals(FVector(80, 210, 300), .01));
 		TestEqual(
@@ -442,5 +450,52 @@ bool FRESceneSaveFailureTest::RunTest(const FString&)
 	const FString Target = RE2UE::Targets(Prepared, Request).Last().Package;
 	TestNull(TEXT("Failed world cannot be mistaken for a kept map on retry"), RE2UE::ExistingAsset(Target));
 	TestFalse(TEXT("Failed map was not completed"), Completed.Contains(Target));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRESceneImportOptionsTest, "RE2UE.Scene.ImportOptions", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRESceneImportOptionsTest::RunTest(const FString&)
+{
+	FREOperationRequest Request;
+	Request.FlatTarget = TEXT("/Game/Preview");
+	Request.Mode = EREImportMode::Flat;
+	Request.SceneOptions.SceneAssetsSubfolder = TEXT("Common/Geometry");
+	Request.SceneOptions.bImportMeshMaterials = false;
+	Request.SceneOptions.bImportMeshLODs = false;
+	Request.SceneOptions.bUseStreamingTextures = false;
+	Request.MeshOptions.bImportAsStaticMesh = true;
+	const auto Child = RE2UE::SceneDependencyRequest(Request);
+	TestTrue(TEXT("Allow relative content folders"), Request.SceneOptions.IsValidAssetsSubfolder());
+	TestEqual(TEXT("Original paths under custom scene folder"), Child.ImportRoot, FString(TEXT("/Game/Preview/Common/Geometry")));
+	TestFalse(TEXT("Scene mesh settings override model tab"), Child.MeshOptions.bImportMaterials);
+	TestFalse(TEXT("Scene LOD switch reaches child"), Child.MeshOptions.bImportMeshLODs);
+	TestFalse(TEXT("Scene streaming switch reaches child"), Child.MeshOptions.bUseStreamingTextures);
+	TestFalse(TEXT("Mixed import model mode is isolated"), Child.MeshOptions.bImportAsStaticMesh);
+	for (const TCHAR* Invalid : {TEXT(""), TEXT("/Game/Absolute"), TEXT("../Outside"), TEXT("Empty//Segment")})
+	{
+		Request.SceneOptions.SceneAssetsSubfolder = Invalid;
+		TestFalse(Invalid, Request.SceneOptions.IsValidAssetsSubfolder());
+	}
+
+	FREScene Scene;
+	Scene.Nodes.SetNum(4);
+	Scene.Nodes[0].Parent = 2;
+	Scene.Nodes[1].Parent = 2;
+	Scene.Nodes[2].NestedScene = TEXT("ignored.scn");
+	Scene.Nodes[2].Meshes.AddDefaulted();
+	Scene.Nodes[3].NestedScene = TEXT("retained.scn");
+	RE2UE::FilterSceneNodes(Scene, {1, 2});
+	if (!TestEqual(TEXT("Omitted sibling and retained transform ancestor"), Scene.Nodes.Num(), 3)) return false;
+	TestEqual(TEXT("Forward parent index remapped"), Scene.Nodes[0].Parent, 1);
+	TestTrue(TEXT("Excluded ancestor omits mesh and nested scene"), Scene.Nodes[1].Meshes.IsEmpty() && Scene.Nodes[1].NestedScene.IsEmpty());
+	TestEqual(TEXT("Retained nested scene reference"), Scene.Nodes[2].NestedScene, FString(TEXT("retained.scn")));
+
+	FREPreparedAsset Chain;
+	Chain.Type = TEXT("chain2");
+	Chain.LogicalPath = TEXT("physics/sample.chain2");
+	Request.ChainOptions.bGeneratePostProcessAnimBP = false;
+	const auto Plan = RE2UE::Targets(Chain, Request);
+	if (!TestEqual(TEXT("Physics-only chain target count"), Plan.Num(), 1)) return false;
+	TestTrue(TEXT("Physics asset is the main target"), Plan.Last().Package.EndsWith(TEXT("/PA_sample")));
 	return true;
 }

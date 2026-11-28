@@ -5,7 +5,7 @@
 
 bool RE2UE::HasMotionSourceData(const FREPreparedAsset& P)
 {
-	return P.Motions.Clips.ContainsByPredicate([](const FREMotionClip& Clip) { return !Clip.LegacyIdRecord.IsEmpty() || !Clip.JointMapPath.IsEmpty(); }) || P.Type == TEXT("motbank") || P.Motions.bHasIndexedBranchSources || !P.Motions.NullSlots.IsEmpty() ||
+	return P.bKeepMotionSourceData || P.Motions.Clips.ContainsByPredicate([](const FREMotionClip& Clip) { return !Clip.LegacyIdRecord.IsEmpty() || !Clip.JointMapPath.IsEmpty(); }) || P.Type == TEXT("motbank") || P.Motions.bHasIndexedBranchSources || !P.Motions.NullSlots.IsEmpty() ||
 	    (P.Type == TEXT("motlist") && P.Motions.SlotCount == P.Motions.EmptySlotCount && P.Motions.Diagnostics.IsEmpty()) || !P.Motions.Trees.IsEmpty() || !P.Motions.EmptyActions.IsEmpty() || !P.Motions.UnboundActions.IsEmpty() || !P.Motions.ExternalActions.IsEmpty();
 }
 

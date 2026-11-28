@@ -27,7 +27,8 @@ static void FillDescription(FMeshDescription& Description,
     const FREMesh& Mesh,
     const FREMeshLOD& LOD,
     const TArray<FString>& SlotNames,
-    const TMap<uint64, int32>* PartSlots = nullptr)
+    const TMap<uint64, int32>* PartSlots = nullptr,
+    EREVertexColorOption VertexColors = EREVertexColorOption::Import)
 {
 	FStaticMeshAttributes Attributes(Description);
 	Attributes.Register();
@@ -72,7 +73,7 @@ static void FillDescription(FMeshDescription& Description,
 				Tangents[Id] = RE2UE::ConvertDirectionToUE(V.Tangent).GetSafeNormal();
 				// RE encodes the opposite UV-V direction. The basis reflection cancels that sign change.
 				Signs[Id] = V.TangentSign;
-				Colors[Id] = FVector4f(V.Color.R / 255.f, V.Color.G / 255.f, V.Color.B / 255.f, V.Color.A / 255.f);
+				Colors[Id] = VertexColors == EREVertexColorOption::Import ? FVector4f(V.Color.R / 255.f, V.Color.G / 255.f, V.Color.B / 255.f, V.Color.A / 255.f) : FVector4f(1.f, 1.f, 1.f, 1.f);
 				for (int32 UV = 0; UV < LOD.UVChannels; ++UV)
 				{
 					UVs.Set(Id, UV, V.UV[UV]);
@@ -141,12 +142,13 @@ bool RE2UE::BuildStatic(UStaticMesh* Asset,
     const FREMesh& Mesh,
     const TArray<UMaterialInterface*>& Materials,
     const FString& Source,
-    FString& Error)
+    FString& Error,
+    const FREMeshImportSettings& Settings)
 {
 	Asset->PreEditChange(nullptr);
 	Asset->SetNumSourceModels(0);
 	Asset->SetNumSourceModels(Mesh.LODs.Num());
-	Asset->SetAutoComputeLODScreenSize(false);
+	Asset->SetAutoComputeLODScreenSize(Settings.bAutoComputeLODScreenSize);
 	Asset->GetSectionInfoMap().Clear();
 	Asset->GetOriginalSectionInfoMap().Clear();
 	Asset->GetStaticMaterials().Reset();
@@ -155,7 +157,7 @@ bool RE2UE::BuildStatic(UStaticMesh* Asset,
 	{
 		const auto& LOD = Mesh.LODs[LODIndex];
 		FMeshDescription Description;
-		FillDescription(Description, Mesh, LOD, Mesh.Materials);
+		FillDescription(Description, Mesh, LOD, Mesh.Materials, nullptr, Settings.VertexColorOption);
 		Asset->CreateMeshDescription(LODIndex, MoveTemp(Description));
 		Asset->CommitMeshDescription(LODIndex);
 		auto& Model = Asset->GetSourceModel(LODIndex);
@@ -165,11 +167,11 @@ bool RE2UE::BuildStatic(UStaticMesh* Asset,
 		Model.ReductionSettings.PercentTriangles = 1.f;
 		Model.ReductionSettings.PercentVertices = 1.f;
 		Model.ReductionSettings.BaseLODModel = LODIndex;
-		Model.BuildSettings.bRecomputeNormals = LOD.bRecomputeNormals;
-		Model.BuildSettings.bRecomputeTangents = LOD.bRecomputeTangents;
-		Model.BuildSettings.bGenerateLightmapUVs = false;
-		Model.BuildSettings.bRemoveDegenerates = false;
-		Model.BuildSettings.bUseFullPrecisionUVs = true;
+		Model.BuildSettings.bRecomputeNormals = LOD.bRecomputeNormals || Settings.NormalImportMethod != ERENormalImportMethod::PreserveSource;
+		Model.BuildSettings.bRecomputeTangents = LOD.bRecomputeTangents || Settings.NormalImportMethod == ERENormalImportMethod::RecomputeNormalsAndTangents;
+		Model.BuildSettings.bGenerateLightmapUVs = Settings.bGenerateLightmapUVs;
+		Model.BuildSettings.bRemoveDegenerates = Settings.bRemoveDegenerates;
+		Model.BuildSettings.bUseFullPrecisionUVs = Settings.bUseFullPrecisionUVs;
 	}
 	Asset->Build(true);
 	FAssetCompilingManager::Get().FinishCompilationForObjects({Asset});
@@ -210,7 +212,8 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
     const TArray<UMaterialInterface*>& Materials,
     const FString& Source,
     FString& Error,
-    bool bUpdateSkeleton)
+    bool bUpdateSkeleton,
+    const FREMeshImportSettings& Settings)
 {
 	TSet<FName> BoneNames;
 	for (const auto& Bone : Mesh.Bones)
@@ -289,7 +292,7 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 		const auto& LOD = Mesh.LODs[LODIndex];
 		Asset->GetImportedModel()->LODModels.Add(new FSkeletalMeshLODModel());
 		FMeshDescription Description;
-		FillDescription(Description, Mesh, LOD, BuildSlots, PartSlots.IsEmpty() ? nullptr : &PartSlots);
+		FillDescription(Description, Mesh, LOD, BuildSlots, PartSlots.IsEmpty() ? nullptr : &PartSlots, Settings.VertexColorOption);
 		Asset->CreateMeshDescription(LODIndex, MoveTemp(Description));
 		Asset->CommitMeshDescription(LODIndex);
 		auto* LODInfo = Asset->GetLODInfo(LODIndex);
@@ -298,10 +301,10 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 		LODInfo->ReductionSettings.NumOfTrianglesPercentage = 1.f;
 		LODInfo->ReductionSettings.NumOfVertPercentage = 1.f;
 		LODInfo->ReductionSettings.MaxBonesPerVertex = UE_ARRAY_COUNT(LOD.Vertices[0].Weights);
-		LODInfo->BuildSettings.bRecomputeNormals = LOD.bRecomputeNormals;
-		LODInfo->BuildSettings.bRecomputeTangents = LOD.bRecomputeTangents;
-		LODInfo->BuildSettings.bRemoveDegenerates = false;
-		LODInfo->BuildSettings.bUseFullPrecisionUVs = true;
+		LODInfo->BuildSettings.bRecomputeNormals = LOD.bRecomputeNormals || Settings.NormalImportMethod != ERENormalImportMethod::PreserveSource;
+		LODInfo->BuildSettings.bRecomputeTangents = LOD.bRecomputeTangents || Settings.NormalImportMethod == ERENormalImportMethod::RecomputeNormalsAndTangents;
+		LODInfo->BuildSettings.bRemoveDegenerates = Settings.bRemoveDegenerates;
+		LODInfo->BuildSettings.bUseFullPrecisionUVs = Settings.bUseFullPrecisionUVs;
 	}
 	FBox Box(ForceInit);
 	for (const auto& V : Mesh.LODs[0].Vertices)
@@ -309,7 +312,7 @@ bool RE2UE::BuildSkeletal(USkeletalMesh* Asset,
 		Box += FVector(ConvertPositionToUE(V.Position));
 	}
 	Asset->SetImportedBounds(FBoxSphereBounds(Box));
-	Asset->SetHasVertexColors(true);
+	Asset->SetHasVertexColors(Settings.VertexColorOption == EREVertexColorOption::Import);
 	Asset->GetRefBasesInvMatrix().Reset();
 	Asset->CalculateInvRefMatrices();
 	Asset->InvalidateDeriveDataCacheGUID();

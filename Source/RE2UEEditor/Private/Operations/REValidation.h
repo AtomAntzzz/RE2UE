@@ -41,6 +41,7 @@ struct FREPreparedMaterial
 	TMap<FName, FLinearColor> Vectors;
 	bool bMasked = false, bTwoSided = false, bTranslucent = false;
 	bool bConstantColor = false;
+	bool bDefaultSlot = false;
 	bool bReuseExisting = false;
 };
 
@@ -66,6 +67,8 @@ struct FREPreparedAsset
 	FREScene Scene;
 	TMap<FString, TSharedPtr<FREPreparedAsset>> SceneMeshes;
 	bool bAnimationMetadataOnly = false;
+	// Source metadata can belong to a clip later removed by the selection or skeleton check.
+	bool bKeepMotionSourceData = false;
 	TArray<FREPreparedMaterial> Materials;
 	TArray<FREPreparedTexture> Textures;
 	TArray<FREFileStamp> Files;
@@ -92,7 +95,8 @@ namespace RE2UE
 	    const FString& ExplicitMdf = FString(),
 	    bool bSceneContext = false,
 	    EREMeshReadMode Mode = EREMeshReadMode::Full,
-	    bool bRequirePlayerProfile = false);
+	    bool bRequirePlayerProfile = false,
+	    const FREOperationRequest* ImportRequest = nullptr);
 	void Issue(FREItemResult& Result, const FString& Code, const FString& Stage, const FString& Path, const FString& Message, const FString& Action, bool bBlocking = true);
 	FString TargetPackage(const FREOperationRequest& Request, const FString& LogicalPath, const FString& Prefix);
 	FString MaterialTargetPackage(const FREOperationRequest& Request, const FString& LogicalPath, const FString& MaterialName);

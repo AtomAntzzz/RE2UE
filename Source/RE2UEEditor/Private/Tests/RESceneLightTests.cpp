@@ -85,6 +85,7 @@ bool FRESceneLightImportTest::RunTest(const FString&)
 	Child.Name = TEXT("HiddenByParent");
 	Child.Parent = 2;
 	Prepared.Scene.Nodes.Add(Child);
+	Request.SceneOptions.LightMobility = EComponentMobility::Stationary;
 	Request.FlatTarget = TEXT("/Game/RE2UEAcceptance/SCNLights/Parameters");
 	Completed.Reset();
 	Result = Prepared.Result;
@@ -107,6 +108,8 @@ bool FRESceneLightImportTest::RunTest(const FString&)
 			continue;
 		}
 		++ParameterLights;
+		TestEqual(TEXT("Scene light uses requested mobility"), Light->Mobility.GetValue(), EComponentMobility::Stationary);
+		TestEqual(TEXT("Light stays attached to its source actor"), Light->GetAttachParent(), Actor->GetRootComponent());
 		const FString Label = Actor->GetActorLabel();
 		if (Label == TEXT("HiddenByParent"))
 		{
@@ -125,6 +128,26 @@ bool FRESceneLightImportTest::RunTest(const FString&)
 		TestTrue(TEXT("Node scale does not scale photometric range"), Light->GetComponentScale().Equals(FVector::OneVector));
 	}
 	TestEqual(TEXT("All parameter variations imported"), ParameterLights, 4);
+
+	Request.SceneOptions.bImportLights = false;
+	Request.FlatTarget = TEXT("/Game/RE2UEAcceptance/SCNLights/NoLights");
+	Completed.Reset();
+	Result = Prepared.Result;
+	if (!TestTrue(TEXT("Import scene hierarchy with lights disabled"), RE2UE::ImportPrepared(Prepared, Request, Completed, Result)))
+	{
+		return false;
+	}
+	int32 NodesWithoutLights = 0;
+	for (const AActor* Actor : CastChecked<UWorld>(RE2UE::ExistingAsset(Result.MainAsset))->PersistentLevel->Actors)
+	{
+		if (Actor && Actor->Tags.Contains(TEXT("RE2UE.SceneNode")))
+		{
+			++NodesWithoutLights;
+			TestNull(TEXT("Disabled light was omitted"), Actor->FindComponentByClass<ULightComponent>());
+		}
+	}
+	TestEqual(TEXT("Disabling lights keeps the hierarchy"), NodesWithoutLights, Prepared.Scene.Nodes.Num());
+	Request.SceneOptions = {};
 
 	const TArray<FString> Samples = {TEXT("event/cutscene/cs/cs0301/flow/fl00/light.scn"), TEXT("editdata/lightcommon.scn"), TEXT("appsystem/gui/scene/saveselect/light.scn")};
 	const int32 Counts[] = {1, 751, 30}; // lightcommon also expands Ori, Back and Common scenes.

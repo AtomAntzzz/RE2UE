@@ -4,7 +4,20 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 
-bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode)
+bool RE2UE::ReadMeshSkeletonPreview(const FString& Source, FREMesh& Out, FString& Error)
+{
+	TArray<uint8> Bytes;
+	if (!FFileHelper::LoadFileToArray(Bytes, *Source))
+	{
+		Error = FText::Format(NSLOCTEXT("RE2UE", "MeshPreviewReadFailed", "Could not read the source mesh {0}."), FText::FromString(Source)).ToString();
+		return false;
+	}
+	const bool bMply = Bytes.Num() >= 4 && FMemory::Memcmp(Bytes.GetData(), "MPLY", 4) == 0;
+	return bMply ? ReadMply(Bytes, Source, Out, Error, EREMeshReadMode::SkeletonPreview) :
+	    ReadMesh(Bytes, Source, Out, Error, EREMeshReadMode::SkeletonPreview);
+}
+
+bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode, int32 MaxLODs)
 {
 	// DD2 .240423143 header: names=20, LOD=32, vertex header=72, bones=104,
 	// material name indices=112, bone name indices=120, name pointer table=136.
@@ -142,6 +155,15 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	// An additional bone bound denotes the implicit root after the stored palette.
 	const uint64 Bounds = bDmc5 ? R.Read<uint64>(72, TEXT("bone bounds")) : bLegacyRE4 ? R.Read<uint64>(96, TEXT("bone bounds")) : 0;
 	const bool bRootBone = (bDmc5 || bLegacyRE4) && !Mesh.Bones.IsEmpty() && Mesh.Bones[0].Parent == INDEX_NONE;
+	// For legacy implicit root meshes, only the weights distinguish skinned
+	// vertices from a rigid attachment. Let the regular reader decide that case.
+	if (Mode == EREMeshReadMode::SkeletonPreview && (!Palette.IsEmpty() || !bRootBone))
+	{
+		if (!R.Ok()) return false;
+		if (Palette.IsEmpty()) Mesh.Bones.Reset();
+		Out = MoveTemp(Mesh);
+		return true;
+	}
 	bool bTrailingRoot = false;
 	if (bRootBone && Bounds)
 	{
@@ -283,7 +305,7 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	};
 	const uint64 LodPointers = bDmc5 && !bOcclusionOnly ? R.Read<uint64>(Main + (bShadow ? 16 : 64), TEXT("LOD pointer table")) : Main + 64;
 	if (!bOcclusionOnly && !R.Range(LodPointers, Mesh.SourceLODCount, 8, TEXT("LOD pointers"))) return false;
-	const int32 LODCount = bThumbnail ? 1 : Mesh.SourceLODCount;
+	const int32 LODCount = bThumbnail ? 1 : FMath::Min<int32>(Mesh.SourceLODCount, MaxLODs);
 	for (int32 LODIndex = 0; LODIndex < LODCount; ++LODIndex)
 	{
 		auto& MeshLOD = Mesh.LODs.AddDefaulted_GetRef();
@@ -525,6 +547,7 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	{
 		Mesh.Bones.Reset();
 	}
+	if (Mode == EREMeshReadMode::SkeletonPreview) Mesh.LODs.Reset();
 	if (ReplacedUVs || UnweightedVertices)
 	{
 		UE_LOG(LogRE2UE, Warning, TEXT("Static thumbnail %s: replaced %d non-finite UV pairs, ignored skinning on %d unweighted vertices"), *Source, ReplacedUVs, UnweightedVertices);

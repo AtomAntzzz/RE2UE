@@ -8,7 +8,7 @@
 // 7277c235520d582ebd14e9d54df8649541ab89d0. See ThirdParty/REasy/LICENSE.txt.
 // Wilds/Onimusha flag differences are verified against the extracted source sets.
 
-bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode)
+bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode, int32 MaxLODs)
 {
 	FREBinaryReader R(Bytes, Source, Error);
 	const bool bRE4 = Source.EndsWith(TEXT(".stmesh.221108255"));
@@ -32,7 +32,7 @@ bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 	FREMesh Mesh;
 	if (!ReadMeshMaterialNames(Bytes, Source, Mesh.Materials, Error)) return false;
 	Mesh.SourceLODCount = LODCount;
-	const uint32 ReadLODs = Mode == EREMeshReadMode::StaticThumbnail ? 1 : LODCount;
+	const uint32 ReadLODs = Mode == EREMeshReadMode::StaticThumbnail ? 1 : FMath::Min<int32>(LODCount, MaxLODs);
 	FVector3f Directions[256];
 	for (int32 I = 0; I < 256; ++I)
 	{

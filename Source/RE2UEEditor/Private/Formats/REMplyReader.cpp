@@ -2,7 +2,7 @@
 #include "RE2UELog.h"
 #include "REBinaryReader.h"
 
-bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode)
+bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode, int32 MaxLODs)
 {
 	// DD2, Wilds, Onimusha and PRAGMATA keep compressed meshlet attributes
 	// and byte indices in the main file; streaming holds an index copy.
@@ -109,6 +109,13 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			Palette.Add(Index);
 		}
 	}
+	if (Mode == EREMeshReadMode::SkeletonPreview)
+	{
+		if (!R.Ok()) return false;
+		if (Palette.IsEmpty()) Mesh.Bones.Reset();
+		Out = MoveTemp(Mesh);
+		return true;
+	}
 	if (NameCount <= BoneCount)
 	{
 		return R.Fail(TEXT("name count"), 20, TEXT("no material names"));
@@ -137,7 +144,7 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 		}
 		SlotByNameIndex[NameIndex] = Slot;
 	}
-	const int32 LODCount = bThumbnail ? 1 : Mesh.SourceLODCount;
+	const int32 LODCount = bThumbnail ? 1 : FMath::Min<int32>(Mesh.SourceLODCount, MaxLODs);
 	for (int32 LODIndex = 0; LODIndex < LODCount; ++LODIndex)
 	{
 		auto& LOD = Mesh.LODs.AddDefaulted_GetRef();

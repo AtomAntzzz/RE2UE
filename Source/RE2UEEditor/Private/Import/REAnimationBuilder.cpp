@@ -241,7 +241,7 @@ bool RE2UE::CheckAnimationSkeleton(const FREMotionClip& Clip, const USkeleton* S
 }
 
 bool RE2UE::BuildAnimation(UAnimSequence* Asset, USkeleton* Skeleton, const FREMotionClip& Clip,
-    const FString& Source, FString& Error)
+    const FString& Source, FString& Error, const FREAnimationImportSettings& Settings)
 {
 	const FVector2f Range = Clip.ImportFrameRange.IsSet() ? Clip.ImportFrameRange.GetValue() : FVector2f(0, Clip.EndFrame);
 	if (!FMath::IsFinite(Range.X) || !FMath::IsFinite(Range.Y) || Range.X < 0 || Range.Y < Range.X || Range.Y > Clip.EndFrame)
@@ -255,13 +255,23 @@ bool RE2UE::BuildAnimation(UAnimSequence* Asset, USkeleton* Skeleton, const FREM
 	{
 		return false;
 	}
+	const int32 Rate = Settings.CustomSampleRate ? Settings.CustomSampleRate : FMath::RoundToInt(Clip.FrameRate);
+	const double Intervals = (double(Range.Y) - Range.X) * Rate / Clip.FrameRate;
+	if (Rate <= 0 || !FMath::IsFinite(Intervals) || Intervals > MAX_int32 - 1)
+	{
+		Error = TEXT("Animation sampling rate or frame count is out of range");
+		return false;
+	}
+	Asset->bForceRootLock = Settings.bForceRootLock;
+	Asset->RootMotionRootLock = Settings.RootMotionRootLock;
+	Asset->bEnableRootMotion = Settings.bEnableRootMotion;
 	Asset->SetSkeleton(Skeleton);
 	IAnimationDataController& Controller = Asset->GetController();
 	Controller.InitializeModel();
 	// Use at least the one interval used by UE's own AnimSequence factory.
 	// Zero-duration source poses are duplicated; fractional endings reach the last pose
 	// at the next integer frame, with the duration difference reported during preflight.
-	const int32 NumFrames = FMath::Max(1, FMath::CeilToInt(Range.Y - Range.X));
+	const int32 NumFrames = FMath::Max(1, FMath::CeilToInt32(Intervals));
 	TArray<const FREMotionTrack*> TracksByBone;
 	TracksByBone.Init(nullptr, Clip.Bones.Num());
 	for (const FREMotionTrack& Track : Clip.Tracks)
@@ -273,7 +283,7 @@ bool RE2UE::BuildAnimation(UAnimSequence* Asset, USkeleton* Skeleton, const FREM
 		IAnimationDataController::FScopedBracket Bracket(Controller,
 		    NSLOCTEXT("RE2UE", "ImportMotion", "Import RE animation"), false);
 		Controller.RemoveAllBoneTracks(false);
-		Controller.SetFrameRate(FFrameRate(FMath::RoundToInt(Clip.FrameRate), 1), false);
+		Controller.SetFrameRate(FFrameRate(Rate, 1), false);
 		Controller.SetNumberOfFrames(FFrameNumber(NumFrames), false);
 		for (int32 BoneIndex = 0; BoneIndex < Clip.Bones.Num(); ++BoneIndex)
 		{
@@ -291,7 +301,7 @@ bool RE2UE::BuildAnimation(UAnimSequence* Asset, USkeleton* Skeleton, const FREM
 			int32 PositionCursor = 0, RotationCursor = 0, ScaleCursor = 0;
 			for (int32 Key = 0; Key <= NumFrames; ++Key)
 			{
-				const float Frame = FMath::Min(Range.X + static_cast<float>(Key), Range.Y);
+				const float Frame = FMath::Min(Range.X + float(double(Key) * Clip.FrameRate / Rate), Range.Y);
 				const FTransform Local = ConvertLocal(
 				    Sample(Track.Translations, Frame, PositionCursor, Bone.Translation),
 				    Sample(Track.Rotations, Frame, RotationCursor, Bone.Rotation),

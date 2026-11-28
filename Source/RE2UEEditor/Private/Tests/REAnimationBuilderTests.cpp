@@ -1,4 +1,5 @@
 #include "Import/REAnimationBuilder.h"
+#include "Import/REAssetBuilder.h"
 #include "Formats/REMotlistReader.h"
 #include "Animation/AnimSequence.h"
 #include "Animation/AnimCurveTypes.h"
@@ -185,6 +186,77 @@ bool FREAnimationTimingTest::RunTest(const FString&)
 	TestTrue(TEXT("Constant endpoint duplicates time-zero source pose"), Constant.GetTranslation().Equals(FVector(100, 300, 200), 1.e-4));
 	Sequence->WaitOnExistingCompression();
 	TestTrue(TEXT("Constant pose compiles for playback"), Sequence->IsCompressedDataValid());
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREAnimationOptionsSamplingTest, "RE2UE.Animation.ImportOptions.Sampling",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREAnimationOptionsSamplingTest::RunTest(const FString&)
+{
+	auto Clip = AnimationFixture();
+	Clip.ImportFrameRange = FVector2f(1, 2);
+	FREAnimationImportSettings Settings;
+	Settings.CustomSampleRate = 60;
+	Settings.bEnableRootMotion = true;
+	Settings.bForceRootLock = true;
+	Settings.RootMotionRootLock = ERootMotionRootLock::AnimFirstFrame;
+	auto* Sequence = NewObject<UAnimSequence>();
+	FString Error;
+	if (!TestTrue(TEXT("Build cropped 30 fps source at 60 fps"), RE2UE::BuildAnimation(Sequence, AnimationFixtureSkeleton(), Clip, TEXT("Fixture.mot"), Error, Settings)))
+	{
+		AddError(Error);
+		return false;
+	}
+	const auto* Model = Sequence->GetDataModel();
+	TestEqual(TEXT("Two intervals sample the one-frame source range"), Model->GetNumberOfFrames(), 2);
+	TestTrue(TEXT("Resampling preserves duration"), FMath::IsNearlyEqual(Sequence->GetPlayLength(), 1.0 / 30, 1.e-6));
+	const auto Middle = Model->EvaluateBoneTrackTransform(TEXT("root"), FFrameTime(1), EAnimInterpolationType::Linear);
+	TestTrue(TEXT("Middle key samples source frame 1.5"), Middle.GetTranslation().Equals(FVector(250, 450, 350), 1.e-4));
+	TestTrue(TEXT("Root options written"), Sequence->bForceRootLock && Sequence->bEnableRootMotion && Sequence->RootMotionRootLock == ERootMotionRootLock::AnimFirstFrame);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREAnimationOptionsTargetsTest, "RE2UE.Animation.ImportOptions.Targets",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREAnimationOptionsTargetsTest::RunTest(const FString&)
+{
+	FREPreparedAsset Prepared;
+	Prepared.Type = TEXT("motbank");
+	Prepared.Result.Key = Prepared.LogicalPath = TEXT("animation/player/pl0000/pl0000.motbank");
+	Prepared.Source = Prepared.LogicalPath;
+	for (int32 Bank = 0; Bank < 2; ++Bank)
+	{
+		for (int32 Slot = 0; Slot < 2; ++Slot)
+		{
+			auto& Clip = Prepared.Motions.Clips.AddDefaulted_GetRef();
+			Clip.Name = TEXT("same_name");
+			Clip.BankEntryIndex = Bank;
+			Clip.SlotIndex = Slot;
+			Clip.MotionId = 31;
+		}
+	}
+	FREOperationRequest R;
+	R.Mode = EREImportMode::Flat;
+	R.FlatTarget = TEXT("/Game/RE2UEAcceptance/Options");
+	R.LocomotionTargetMesh = TEXT("/Game/OtherSelectedCh00Mesh");
+	TestTrue(TEXT("Legacy player mesh selects locomotion"), RE2UE::Targets(Prepared, R).Last().Package.EndsWith(TEXT("BP_LocomotionCharacter")));
+	R.AnimationOptions.MotbankImportMode = EREMotbankImportMode::AnimationClips;
+	TestEqual(TEXT("Clip mode ignores the mixed selection's locomotion mesh"), RE2UE::Targets(Prepared, R).Num(), 5);
+	R.AnimationOptions.bImportMotionSourceData = false;
+	R.AnimationOptions.ExcludedClips.Add(FREAnimationImportSettings::ClipKey(Prepared.Result.Key, 1, 0, 31));
+	const auto Selected = RE2UE::Targets(Prepared, R);
+	TestEqual(TEXT("Disabling reference output and one duplicate leaves three targets"), Selected.Num(), 3);
+	TestFalse(TEXT("Exact bank and slot excluded"), Selected.ContainsByPredicate([](const auto& Target) { return Target.Package.Contains(TEXT("_bank1_0_")); }));
+	Prepared.Result.Key += TEXT("|another-variant");
+	TestEqual(TEXT("Excluded slot belongs only to its selected source"), RE2UE::Targets(Prepared, R).Num(), 4);
+	R.AnimationOptions.MotbankImportMode = EREMotbankImportMode::LocomotionSetup;
+	R.LocomotionOptions.bGenerateLocomotionSetup = false;
+	TestTrue(TEXT("Explicit player setup survives the ch00 FSM-only option"), RE2UE::Targets(Prepared, R).Last().Package.EndsWith(TEXT("BP_LocomotionCharacter")));
+	Prepared.Type = TEXT("motfsm2");
+	Prepared.LogicalPath = TEXT("appsystem/ch/ch000/motionfsm/ch000000.motfsm2");
+	TestEqual(TEXT("Ch00 source-only mode plans only FSM data"), RE2UE::Targets(Prepared, R).Num(), 1);
+	R.LocomotionOptions.bGenerateLocomotionSetup = true;
+	TestEqual(TEXT("Ch00 profile adds four graphs and four clips"), RE2UE::Targets(Prepared, R).Num(), 9);
 	return true;
 }
 

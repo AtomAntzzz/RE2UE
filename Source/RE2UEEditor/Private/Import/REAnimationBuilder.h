@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "REMotionImportSettings.h"
 
 struct FREMotionClip;
 class UAnimSequence;
@@ -11,5 +12,5 @@ namespace RE2UE
 	bool CheckAnimationSkeleton(const FREMotionClip& Clip, const USkeleton* Skeleton,
 	    FString& Error, TArray<FString>& Warnings);
 	bool BuildAnimation(UAnimSequence* Asset, USkeleton* Skeleton, const FREMotionClip& Clip,
-	    const FString& Source, FString& Error);
+	    const FString& Source, FString& Error, const FREAnimationImportSettings& Settings = {});
 }

@@ -55,6 +55,7 @@ bool RE2UE::ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<
 	{
 		const uint64 H = 16 + I * RecordSize;
 		FREMaterial Material;
+		Material.DefinitionSource = Source;
 		Material.Name = R.String(R.Read<uint64>(H, TEXT("material name pointer")), true, TEXT("material name"));
 		Material.Master = R.String(R.Read<uint64>(H + (bMdf10 ? 56 : 84 + PointerShift), TEXT("master pointer")), true, TEXT("master path"));
 		Material.Flags = R.Read<uint32>(H + (bMdf10 ? 28 : 40 + CountShift), TEXT("flags"));

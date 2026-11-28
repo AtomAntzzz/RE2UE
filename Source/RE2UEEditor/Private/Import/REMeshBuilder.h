@@ -1,5 +1,6 @@
 #pragma once
 #include "Formats/REFormats.h"
+#include "REModelImportSettings.h"
 class UStaticMesh;
 class USkeletalMesh;
 class USkeleton;
@@ -12,7 +13,8 @@ namespace RE2UE
 	    const FREMesh& Mesh,
 	    const TArray<UMaterialInterface*>& Materials,
 	    const FString& Source,
-	    FString& Error);
+	    FString& Error,
+	    const FREMeshImportSettings& Settings = {});
 	bool CheckMeshSkeleton(const FREMesh& Mesh, const USkeleton& Skeleton, FString& Error);
 	bool BuildSkeletal(USkeletalMesh* Asset,
 	    USkeleton* Skeleton,
@@ -20,5 +22,6 @@ namespace RE2UE
 	    const TArray<UMaterialInterface*>& Materials,
 	    const FString& Source,
 	    FString& Error,
-	    bool bUpdateSkeleton = true);
+	    bool bUpdateSkeleton = true,
+	    const FREMeshImportSettings& Settings = {});
 } // namespace RE2UE

@@ -30,6 +30,7 @@ void RE2UE::AttachOwnedChain(FREPreparedAsset& Chain, USkeletalMesh* Mesh, const
 		return;
 	}
 	FREOperationRequest ChildRequest = Request;
+	ChildRequest.ChainOptions = {};
 	ChildRequest.ChainTargetMesh = Mesh->GetPathName();
 	ChildRequest.bReplaceExisting = false;
 	const auto Plan = Targets(Chain, ChildRequest);

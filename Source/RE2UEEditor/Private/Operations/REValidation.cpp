@@ -128,8 +128,16 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
     const FString& ExplicitMdf,
     bool bSceneContext,
     EREMeshReadMode Mode,
-    bool bRequirePlayerProfile)
+    bool bRequirePlayerProfile,
+    const FREOperationRequest* ImportRequest)
 {
+	const FREMeshImportSettings MeshOptions = ImportRequest ? ImportRequest->MeshOptions : FREMeshImportSettings();
+	const FREMaterialImportSettings MaterialOptions = ImportRequest ? ImportRequest->MaterialOptions : FREMaterialImportSettings();
+	const FRETextureImportSettings TextureOptions = ImportRequest ? ImportRequest->TextureOptions : FRETextureImportSettings();
+	const bool bStandaloneTexture = Entry.Type == TEXT("tex");
+	const bool bStandaloneMaterial = Entry.Type == TEXT("mdf2");
+	const bool bImportTextures = bStandaloneTexture || (bStandaloneMaterial ? MaterialOptions.bImportTextures : MeshOptions.bImportTextures);
+	const bool bUseStreaming = bStandaloneTexture ? TextureOptions.bUseStreamingTextures : (bStandaloneMaterial ? MaterialOptions.bUseStreamingTextures : MeshOptions.bUseStreamingTextures);
 	FREPreparedAsset Out;
 	Out.Result.Key = Entry.Key;
 	// PFB16 and PFB17 store a standalone object hierarchy. Build it as a level.
@@ -306,7 +314,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				    false);
 			}
 		}
-		if (IsCh00Locomotion(Out.LogicalPath))
+		if (IsCh00Locomotion(Out.LogicalPath) && (!ImportRequest || ImportRequest->LocomotionOptions.bGenerateLocomotionSetup))
 		{
 			PrepareLocomotion(Out, Library, Binding);
 		}
@@ -336,7 +344,24 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			Block(TEXT("InvalidScene"), Out.Source, Error);
 			return Out;
 		}
-		PrepareSceneDependencies(Out, Library, Binding, MaterialResolver);
+		const FREOperationRequest DefaultRequest;
+		const auto& SceneRequest = ImportRequest ? *ImportRequest : DefaultRequest;
+		if (SceneRequest.SceneOptions.bImportMeshes && !SceneRequest.SceneOptions.IsValidAssetsSubfolder())
+		{
+			Block(TEXT("InvalidSceneAssetsSubfolder"), Out.Source,
+			    NSLOCTEXT("RE2UE", "InvalidSceneAssetsSubfolder", "Enter a relative content folder name for scene assets.").ToString());
+			return Out;
+		}
+		if (const auto* Selection = SceneRequest.SceneOptions.NodeSelections.Find(Entry.Key))
+		{
+			FilterSceneNodes(Out.Scene, Selection->ExcludedIndices);
+			if (Out.Scene.Nodes.IsEmpty())
+			{
+				Block(TEXT("EmptySceneSelection"), Out.Source, NSLOCTEXT("RE2UE", "EmptySceneSelection", "Select at least one scene node for each scene.").ToString());
+				return Out;
+			}
+		}
+		PrepareSceneDependencies(Out, Library, Binding, MaterialResolver, SceneRequest);
 		Out.Result.Outcome = EREItemOutcome::Validated;
 		return Out;
 	}
@@ -356,6 +381,18 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			    Diagnostic.Message,
 			    NSLOCTEXT("RE2UE", "ReviewChainDiagnostic", "Review the reported chain data. Other supported chains can still be imported.").ToString(),
 			    false);
+		}
+		if (ImportRequest)
+		{
+			if (const auto* Selection = ImportRequest->ChainOptions.GroupSelections.Find(Entry.Key))
+			{
+				Out.Chain.Groups.RemoveAll([&](const FREChainGroup& Group) { return Selection->ExcludedIndices.Contains(Group.Index); });
+				if (Out.Chain.Groups.IsEmpty())
+				{
+					Block(TEXT("EmptyChainSelection"), Out.Source, NSLOCTEXT("RE2UE", "EmptyChainSelection", "Select at least one chain group for each chain file.").ToString());
+					return Out;
+				}
+			}
 		}
 		if (Out.Chain.Groups.IsEmpty())
 		{
@@ -488,7 +525,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				Block(TEXT("SourcePath"), Path, Error);
 			}
 		}
-		if (IsPlayerLocomotionBank(Out.LogicalPath))
+		if (IsPlayerLocomotionBank(Out.LogicalPath) && (!ImportRequest || bRequirePlayerProfile))
 		{
 			PreparePlayerLocomotion(Out, Library, Binding, bRequirePlayerProfile);
 			if (!Out.PlayerLocomotionError.IsEmpty())
@@ -583,17 +620,17 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Stamp.Modified = IFileManager::Get().GetTimeStamp(*StreamingMesh);
 		Out.Files.Add(MoveTemp(Stamp));
 		const bool bMply = Bytes.Num() >= 4 && FMemory::Memcmp(Bytes.GetData(), "MPLY", 4) == 0;
-		if (!(Entry.Type == TEXT("stmesh") ? ReadStmesh(Bytes, Out.Source, Out.Mesh, Error, Mode) :
-		      bMply ? ReadMply(Bytes, Out.Source, Out.Mesh, Error, Mode) : ReadMesh(Bytes, Out.Source, Out.Mesh, Error, Mode)))
+		if (!(Entry.Type == TEXT("stmesh") ? ReadStmesh(Bytes, Out.Source, Out.Mesh, Error, Mode, MeshOptions.LODLimit()) :
+		      bMply ? ReadMply(Bytes, Out.Source, Out.Mesh, Error, Mode, MeshOptions.LODLimit()) : ReadMesh(Bytes, Out.Source, Out.Mesh, Error, Mode, MeshOptions.LODLimit())))
 		{
 			Block(TEXT("InvalidMesh"), Out.Source, Error);
 			return Out;
 		}
 		// Scene actors use the visible mesh. A direct model import also publishes its reusable shadow geometry.
-		if (Mode == EREMeshReadMode::Full && !bSceneContext && Out.Mesh.bHasDedicatedShadow)
+		if (Mode == EREMeshReadMode::Full && !bSceneContext && MeshOptions.bImportShadowMesh && Out.Mesh.bHasDedicatedShadow)
 		{
 			Out.ShadowMesh = MakeShared<FREMesh>();
-			if (!ReadMesh(Bytes, Out.Source, *Out.ShadowMesh, Error, EREMeshReadMode::DedicatedShadow))
+			if (!ReadMesh(Bytes, Out.Source, *Out.ShadowMesh, Error, EREMeshReadMode::DedicatedShadow, MeshOptions.LODLimit()))
 			{
 				Block(TEXT("InvalidShadowMesh"), Out.Source, Error);
 				return Out;
@@ -603,6 +640,11 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				Block(TEXT("InvalidShadowMesh"), Out.Source, TEXT("Shadow mesh does not share the main material table and skeleton"));
 				return Out;
 			}
+		}
+		if (MeshOptions.bImportAsStaticMesh)
+		{
+			Out.Mesh.Bones.Reset();
+			if (Out.ShadowMesh) Out.ShadowMesh->Bones.Reset();
 		}
 	}
 	auto Warn = [&](const FString& Code, const FString& Path, const FText& Message)
@@ -629,6 +671,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		TexEntry.Type = TEXT("tex");
 		TexEntry.Platform = Platform;
 		TexEntry.Language = Language;
+		if (!bImportTextures && Logical.EndsWith(TEXT(".rtex"))) return false;
 		if (Library.Game == TEXT("DMC5") && Logical.EndsWith(TEXT(".rtex")))
 		{
 			TexEntry.Type = TEXT("rtex");
@@ -654,7 +697,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Prepared.LogicalPath = Logical.ToLower();
 		Prepared.Identity = Identity;
 		Prepared.bSRGB = bColor;
-		if (Reuse && Reuse->Textures.Contains(TextureTargetPackage(Reuse->Request, Logical, bColor)))
+		if (Reuse && (!bImportTextures || (bStandaloneTexture ? !Reuse->Request.bReplaceExisting : !Reuse->Request.ShouldReplaceDependencies())) && Reuse->Textures.Contains(TextureTargetPackage(Reuse->Request, Logical, bColor)))
 		{
 			Prepared.Shape = Reuse->Textures.FindChecked(TextureTargetPackage(Reuse->Request, Logical, bColor));
 			FREDependencyInfo Dependency;
@@ -666,6 +709,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			Warn(TEXT("KeptDependency"), Logical, NSLOCTEXT("RE2UE", "ReusedTextureSourceUnchecked", "An existing texture will be reused. Its source was not checked."));
 			return true;
 		}
+		if (!bImportTextures) return false;
 		if (!Library.ResolveVersion(TexEntry, TexEntry.Version, Error))
 		{
 			Block(TEXT("SourcePath"), Logical, Error);
@@ -704,7 +748,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		const bool bWasOptional = bOptionalDependency;
 		bOptionalDependency = true;
 		FRETexture High;
-		const bool bNeedStreaming = !PreviewSize || FMath::Max(Selected.Width, Selected.Height) < PreviewSize;
+		const bool bNeedStreaming = bUseStreaming && (!PreviewSize || FMath::Max(Selected.Width, Selected.Height) < PreviewSize);
 		if (bNeedStreaming && IFileManager::Get().FileExists(*Streaming))
 		{
 			if (RecordSource(Streaming, TexEntry.Type, &Bytes))
@@ -757,7 +801,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			Block(TEXT("InvalidTexture"), Out.Source, Error);
 			return Out;
 		}
-		if (!Texture(Entry.Path, Header.bSRGB, Entry.Platform, Entry.Language, &Header))
+		const bool bSRGB = TextureOptions.SRGBMode == ERESRGBMode::Auto ? Header.bSRGB : TextureOptions.SRGBMode == ERESRGBMode::ForceSRGB;
+		if (!Texture(Entry.Path, bSRGB, Entry.Platform, Entry.Language, &Header))
 		{
 			return Out;
 		}
@@ -766,19 +811,38 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	{
 		if (Entry.Type == TEXT("mesh"))
 		{
-			if (bDecode && !bSceneContext && Mode == EREMeshReadMode::Full && (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4") || Library.Game == TEXT("ONIMUSHA") || Library.Game == TEXT("PRAGMATA")) && !Out.Mesh.Bones.IsEmpty())
+			if (MeshOptions.bImportOwnedChainPhysics && bDecode && !bSceneContext && Mode == EREMeshReadMode::Full && (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4") || Library.Game == TEXT("ONIMUSHA") || Library.Game == TEXT("PRAGMATA")) && !Out.Mesh.Bones.IsEmpty())
 			{
 				PrepareOwnedChain(Out, Library, Binding, MaterialResolver);
 			}
-			PrepareModelParts(Out, Library, Binding, MaterialResolver, bSceneContext);
+			if (MeshOptions.bApplyDefaultPartVisibility && !MeshOptions.bImportAsStaticMesh) PrepareModelParts(Out, Library, Binding, MaterialResolver, bSceneContext);
 		}
 
+		if (!bStandaloneMaterial && !MeshOptions.bImportMaterials)
+		{
+			for (const FString& Name : Out.Mesh.Materials)
+			{
+				auto& Material = Out.Materials.AddDefaulted_GetRef();
+				Material.Data.Name = Name;
+				Material.bReuseExisting = MeshOptions.bReuseExistingMaterialsOnly && Reuse && Reuse->Materials.Contains(MaterialTargetPackage(Reuse->Request, Entry.Path, Name));
+				Material.bDefaultSlot = !Material.bReuseExisting;
+			}
+			Out.Result.Outcome = EREItemOutcome::Validated;
+			return Out;
+		}
 		FString MdfSource = Out.Source;
 		TArray<FREMaterial> Materials;
 		if (Entry.Type == TEXT("mesh") || Entry.Type == TEXT("stmesh"))
 		{
-			bOptionalDependency = true;
+			bOptionalDependency = bSceneContext || ExplicitMdf.IsEmpty();
 			FREAssetEntry MdfEntry = Entry;
+			if (!bSceneContext && !ExplicitMdf.IsEmpty() && (!ExplicitMdf.EndsWith(TEXT(".mdf2")) ||
+			    !FPaths::GetPath(ExplicitMdf).Equals(FPaths::GetPath(Entry.Path), ESearchCase::IgnoreCase)))
+			{
+				bOptionalDependency = false;
+				Block(TEXT("InvalidVariantMdf"), ExplicitMdf, NSLOCTEXT("RE2UE", "SiblingMdfRequired", "Choose a material definition from the source mesh folder.").ToString());
+				return Out;
+			}
 			MdfEntry.Path = ExplicitMdf.IsEmpty() ? FPaths::ChangeExtension(Entry.Path, TEXT("mdf2")) : ExplicitMdf;
 			MdfEntry.Type = TEXT("mdf2");
 			MdfEntry.Version.Reset();
@@ -987,7 +1051,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		{
 			for (const FREMaterial& M : Materials)
 			{
-				Names.Add(M.Name);
+				if (!ImportRequest || ImportRequest->AssetKeys.Num() != 1 || !MaterialOptions.ExcludedSlots.Contains(M.Name)) Names.Add(M.Name);
 			}
 		}
 		for (const FString& Name : Names)
@@ -1004,7 +1068,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				continue;
 			}
 			Material.Data = *Found;
-			if (Reuse && Reuse->Materials.Contains(MaterialTargetPackage(Reuse->Request, Entry.Path, Name)))
+			if (Reuse && (bStandaloneMaterial ? !Reuse->Request.bReplaceExisting : !Reuse->Request.ShouldReplaceDependencies()) && Reuse->Materials.Contains(MaterialTargetPackage(Reuse->Request, Entry.Path, Name)))
 			{
 				FREDependencyInfo Dependency;
 				Dependency.Path = Name;

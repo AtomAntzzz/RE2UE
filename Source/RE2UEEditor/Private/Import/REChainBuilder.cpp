@@ -356,7 +356,7 @@ bool RE2UE::BuildChainPhysics(UPhysicsAsset* Asset, USkeletalMesh* Mesh, const F
     return true;
 }
 
-bool RE2UE::BuildChainAnimation(UAnimBlueprint* Asset, USkeletalMesh* Mesh, UPhysicsAsset* Physics, FString& Error)
+bool RE2UE::BuildChainAnimation(UAnimBlueprint* Asset, USkeletalMesh* Mesh, UPhysicsAsset* Physics, FString& Error, const FREChainImportSettings& Settings)
 {
     Asset->Modify();
     Asset->TargetSkeleton = Mesh->GetSkeleton();
@@ -377,10 +377,22 @@ bool RE2UE::BuildChainAnimation(UAnimBlueprint* Asset, USkeletalMesh* Mesh, UPhy
     UAnimGraphNode_RigidBody* Rigid = AddAnimNode<UAnimGraphNode_RigidBody>(Graph, -400);
     Rigid->Node.OverridePhysicsAsset = Physics;
     Rigid->Node.bDefaultToSkeletalMeshPhysicsAsset = false;
-    Rigid->Node.SimulationSpace = ESimulationSpace::WorldSpace;
-    Rigid->Node.bEnableWorldGeometry = false;
+    switch (Settings.SimulationSpace)
+    {
+    case EREChainSimulationSpace::WorldSpace:
+        Rigid->Node.SimulationSpace = ESimulationSpace::WorldSpace;
+        break;
+    case EREChainSimulationSpace::ComponentSpace:
+        Rigid->Node.SimulationSpace = ESimulationSpace::ComponentSpace;
+        break;
+    case EREChainSimulationSpace::BaseBoneSpace:
+        Rigid->Node.SimulationSpace = ESimulationSpace::BaseBoneSpace;
+        Rigid->Node.BaseBoneRef.BoneName = Settings.BaseBone;
+        break;
+    }
+    Rigid->Node.bEnableWorldGeometry = Settings.bEnableWorldGeometry;
     const FString GravityText = Physics->GetOutermost()->GetMetaData().GetValue(Physics, TEXT("RE2UE.Chain.Gravity"));
-    if (!GravityText.IsEmpty())
+    if (Settings.bOverrideWorldGravity && !GravityText.IsEmpty())
     {
         if (!Rigid->Node.OverrideWorldGravity.InitFromString(GravityText))
         {

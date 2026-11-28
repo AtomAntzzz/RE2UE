@@ -53,6 +53,7 @@ struct FREMaterial
 	uint32 Flags = 0;
 	TMap<FString, FString> Textures;
 	TMap<FString, TArray<float>> Parameters;
+	FString DefinitionSource;
 };
 
 enum class ERETextureShape : uint8
@@ -78,14 +79,17 @@ enum class EREMeshReadMode : uint8
 {
 	Full,
 	StaticThumbnail,
-	DedicatedShadow
+	DedicatedShadow,
+	SkeletonPreview
 };
 
 namespace RE2UE
 {
-	bool ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode = EREMeshReadMode::Full);
-	bool ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode = EREMeshReadMode::Full);
-	bool ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode = EREMeshReadMode::Full);
+	// Reads the source hierarchy without loading material or texture dependencies. Call on a worker.
+	bool ReadMeshSkeletonPreview(const FString& Source, FREMesh& Out, FString& Error);
+	bool ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode = EREMeshReadMode::Full, int32 MaxLODs = MAX_int32);
+	bool ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode = EREMeshReadMode::Full, int32 MaxLODs = MAX_int32);
+	bool ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode = EREMeshReadMode::Full, int32 MaxLODs = MAX_int32);
 	bool ReadMdf(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FREMaterial>& Out, FString& Error);
 	bool ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FRETexture& Out, FString& Error, int32 PreviewSize = 0);
 } // namespace RE2UE

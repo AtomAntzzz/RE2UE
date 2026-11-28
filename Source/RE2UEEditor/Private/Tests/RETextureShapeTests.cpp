@@ -494,3 +494,45 @@ bool FRETextureShapeStoredAssetsTest::RunTest(const FString&)
 	TestTrue(TEXT("Save stored/RHI texture evidence"), FFileHelper::SaveStringToFile(Text, *(Manifest + TEXT(".results.json"))));
 	return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRETextureOptionsTest, "RE2UE.ImportOptions.TexturePreparation", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRETextureOptionsTest::RunTest(const FString&)
+{
+	FREAssetLibrary Library;
+	Library.Id = Library.Game = TEXT("PRAGMATA");
+	Library.Versions.Add(TEXT("TEX_VERSION"), TEXT("251111100"));
+	FRESourceBinding Binding;
+	Binding.LibraryId = Binding.Game = Library.Id;
+	Binding.Platform = TEXT("stm");
+	const FString Run = FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	Binding.Root = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("RE2UE/TextureOptions") / Run);
+	const FString Directory = Binding.Root / TEXT("natives/stm");
+	IFileManager::Get().MakeDirectory(*(Directory / TEXT("streaming")), true);
+	FREAssetEntry Entry;
+	Entry.Type = TEXT("tex");
+	Entry.Path = Entry.Key = TEXT("test.tex");
+	const FString File = Entry.Path + TEXT(".251111100");
+	const auto Bytes = ShapeFixture(1, 1, 0);
+	if (!FFileHelper::SaveArrayToFile(Bytes, *(Directory / File)) || !FFileHelper::SaveArrayToFile(Bytes, *(Directory / TEXT("streaming") / File))) return false;
+	FREOperationRequest Request;
+	Request.Mode = EREImportMode::Flat;
+	Request.FlatTarget = TEXT("/Game/RE2UEAcceptance/TextureOptions_") + Run;
+	Request.TextureOptions.bUseStreamingTextures = false;
+	Request.TextureOptions.SRGBMode = ERESRGBMode::ForceSRGB;
+	Request.TextureOptions.CompressionPreset = ERETextureCompressionPreset::Uncompressed;
+	Request.TextureOptions.MipGenSettings = TMGS_NoMipmaps;
+	auto Prepared = RE2UE::Prepare(Library, Entry, Binding, true, nullptr, nullptr, FString(), false, EREMeshReadMode::Full, false, &Request);
+	if (!TestEqual(TEXT("Prepared a single texture"), Prepared.Textures.Num(), 1)) return false;
+	TestEqual(TEXT("Streaming disabled"), Prepared.Textures[0].UsedSource, Directory / File);
+	TestTrue(TEXT("Forced color space reaches preparation"), Prepared.Textures[0].bSRGB);
+	TSet<FString> Completed;
+	auto Result = Prepared.Result;
+	if (!TestTrue(TEXT("Write native texture with overrides"), RE2UE::ImportPrepared(Prepared, Request, Completed, Result))) return false;
+	auto* Texture = Cast<UTexture>(RE2UE::ExistingAsset(Result.MainAsset));
+	if (!TestNotNull(TEXT("Color texture exists"), Texture)) return false;
+	TestTrue(TEXT("Native sRGB"), Texture->SRGB);
+	TestTrue(TEXT("Native uncompressed"), Texture->CompressionNone);
+	TestTrue(TEXT("Native mip setting"), Texture->MipGenSettings == TMGS_NoMipmaps);
+	TestEqual(TEXT("Color target naming"), Result.MainAsset, RE2UE::TextureTargetPackage(Request, Entry.Path, true));
+	return true;
+}

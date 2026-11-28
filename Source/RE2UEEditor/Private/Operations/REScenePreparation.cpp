@@ -2,16 +2,73 @@
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Misc/PackageName.h"
 #include "Misc/SecureHash.h"
+
+bool FRESceneImportSettings::IsValidAssetsSubfolder() const
+{
+	return !SceneAssetsSubfolder.IsEmpty() && !SceneAssetsSubfolder.StartsWith(TEXT("/")) &&
+	    !SceneAssetsSubfolder.EndsWith(TEXT("/")) && !SceneAssetsSubfolder.Contains(TEXT("//")) &&
+	    FPackageName::IsValidLongPackageName(TEXT("/Game/") + SceneAssetsSubfolder);
+}
 
 FREOperationRequest RE2UE::SceneDependencyRequest(const FREOperationRequest& Request)
 {
 	auto Child = Request;
-	Child.ImportRoot = (Request.Mode == EREImportMode::Flat ? Request.FlatTarget : Request.ImportRoot) / TEXT("SceneAssets");
+	Child.ImportRoot = (Request.Mode == EREImportMode::Flat ? Request.FlatTarget : Request.ImportRoot) / Request.SceneOptions.SceneAssetsSubfolder;
+	Child.bReplaceExisting = Request.ShouldReplaceDependencies();
+	Child.MeshOptions = {};
+	Child.MaterialOptions = {};
+	Child.TextureOptions = {};
+	Child.MeshOptions.bImportMaterials = Request.SceneOptions.bImportMeshMaterials;
+	Child.MeshOptions.bImportMeshLODs = Request.SceneOptions.bImportMeshLODs;
+	Child.MeshOptions.bUseStreamingTextures = Request.SceneOptions.bUseStreamingTextures;
 	Child.Mode = EREImportMode::OriginalPath;
 	Child.MeshSkeleton.Reset();
 	Child.bPlace = false;
 	return Child;
+}
+
+void RE2UE::FilterSceneNodes(FREScene& Scene, const TSet<int32>& Excluded)
+{
+	// Ancestors of selected nodes carry transforms and visibility even when their own content is excluded.
+	TBitArray<> Keep(false, Scene.Nodes.Num());
+	for (int32 I = 0; I < Scene.Nodes.Num(); ++I)
+	{
+		if (!Excluded.Contains(I))
+		{
+			for (int32 P = I; P != INDEX_NONE && !Keep[P]; P = Scene.Nodes[P].Parent)
+			{
+				Keep[P] = true;
+			}
+		}
+	}
+	TArray<int32> NewIndices;
+	NewIndices.Init(INDEX_NONE, Scene.Nodes.Num());
+	TArray<FRESceneNode> Retained;
+	for (int32 I = 0; I < Scene.Nodes.Num(); ++I)
+	{
+		if (Keep[I])
+		{
+			auto& Node = Scene.Nodes[I];
+			if (Excluded.Contains(I))
+			{
+				Node.Meshes.Reset();
+				Node.Lights.Reset();
+				Node.EnabledChains.Reset();
+				Node.NestedScene.Reset();
+			}
+			NewIndices[I] = Retained.Add(MoveTemp(Node));
+		}
+	}
+	for (auto& Node : Retained)
+	{
+		if (Node.Parent != INDEX_NONE)
+		{
+			Node.Parent = NewIndices[Node.Parent];
+		}
+	}
+	Scene.Nodes = MoveTemp(Retained);
 }
 
 void RE2UE::ExpandNestedScenes(FREPreparedAsset& Out, const FREAssetLibrary& Library, const FRESourceBinding& Binding)
@@ -102,13 +159,21 @@ void RE2UE::ExpandNestedScenes(FREPreparedAsset& Out, const FREAssetLibrary& Lib
 	}
 }
 
-void RE2UE::PrepareSceneDependencies(FREPreparedAsset& Out, const FREAssetLibrary& Library, const FRESourceBinding& Binding, FREMaterialResolver* Resolver)
+void RE2UE::PrepareSceneDependencies(FREPreparedAsset& Out, const FREAssetLibrary& Library, const FRESourceBinding& Binding, FREMaterialResolver* Resolver, const FREOperationRequest& Request)
 {
 	auto Warn = [&](const FString& Code, const FString& Path, const FString& Message)
 	{ Issue(Out.Result, Code, TEXT("Scene"), Path, Message, NSLOCTEXT("RE2UE", "ReviewSceneImport", "Review the imported level and the reported source dependencies.").ToString(), false); };
-	ExpandNestedScenes(Out, Library, Binding);
+	if (Request.SceneOptions.bExpandNestedScenes)
+	{
+		ExpandNestedScenes(Out, Library, Binding);
+	}
+	const auto ChildRequest = SceneDependencyRequest(Request);
 	for (const auto& Node : Out.Scene.Nodes)
 	{
+		if (!Request.SceneOptions.bImportMeshes)
+		{
+			break;
+		}
 		for (const auto& Ref : Node.Meshes)
 		{
 			if (Ref.Mesh.IsEmpty())
@@ -128,7 +193,7 @@ void RE2UE::PrepareSceneDependencies(FREPreparedAsset& Out, const FREAssetLibrar
 			// so a standalone mesh's material cache cannot validate a different scene variant.
 			// Validate each dependency, but retain only the metadata needed for target planning.
 			// The scene builder reloads one mesh at a time; shared textures decode only once.
-			auto Mesh = MakeShared<FREPreparedAsset>(Prepare(Library, Entry, Binding, false, nullptr, Resolver, Ref.Material, true));
+			auto Mesh = MakeShared<FREPreparedAsset>(Prepare(Library, Entry, Binding, false, nullptr, Resolver, Ref.Material, true, EREMeshReadMode::Full, false, &ChildRequest));
 			Mesh->Mesh.LODs.Empty();
 			Mesh->LogicalPath = FPaths::GetPath(Ref.Mesh) / TEXT("Bindings") / FMD5::HashAnsiString(*Identity) / FPaths::GetCleanFilename(Ref.Mesh);
 			Out.Files.Append(Mesh->Files);

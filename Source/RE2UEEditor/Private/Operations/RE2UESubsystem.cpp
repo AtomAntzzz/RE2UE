@@ -14,6 +14,7 @@
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/PackageName.h"
 #include "JsonObjectConverter.h"
+#include "UObject/MetaData.h"
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/SkeletalMesh.h"
@@ -403,6 +404,7 @@ FString URE2UESubsystem::Start(const FREOperationRequest& Request, bool bImport)
 		Job->Binding.Platform = Job->Library->NativePlatform();
 	}
 	TSet<FString> Unique;
+	int32 ChainCount = 0;
 	for (const FString& Key : Request.AssetKeys)
 	{
 		const TSharedPtr<FREAssetEntry>* Entry = Job->Library->ByKey.Find(Key);
@@ -412,8 +414,13 @@ FString URE2UESubsystem::Start(const FREOperationRequest& Request, bool bImport)
 		{
 			return Invalid(NSLOCTEXT("RE2UE", "EntryKeyIsMissingOrDuplicated", "Entry key is missing or duplicated: ").ToString() + Key);
 		}
+		if ((*Entry)->Type == TEXT("chain") || (*Entry)->Type == TEXT("chain2")) ++ChainCount;
 		Job->Result.Items.AddDefaulted_GetRef().Key = Key;
 		Job->Result.RequestPaths.Add((*Entry)->Path);
+	}
+	if (bImport && Request.ChainOptions.bAssignToTargetMesh && ChainCount > 1)
+	{
+		return Invalid(NSLOCTEXT("RE2UE", "ChainMultipleMounts", "A Skeletal Mesh has one Physics Asset assignment. Choose one chain file to assign, or turn off Assign to Target Mesh.").ToString());
 	}
 	if (bImport && Request.bPlace)
 	{
@@ -479,6 +486,22 @@ bool URE2UESubsystem::CancelTask(const FString& Id)
 		}
 	}
 	return false;
+}
+
+int32 URE2UESubsystem::GetCachedEntryCheckCount(const FString& BindingId, const TArray<FString>& Keys) const
+{
+	const auto Binding = GetBinding(BindingId);
+	const auto* Library = Service->Libraries.Find(Binding.LibraryId);
+	if (!Library) return 0;
+	const FString Current = BindingSignature(Binding, **Library);
+	const FString Config = RE2UE::ValidationConfig(BindingId);
+	int32 Count = 0;
+	for (const auto& Key : Keys)
+	{
+		FString Stored;
+		if (GConfig->GetString(*CacheSection(BindingId, Key), TEXT("Signature"), Stored, Config) && Stored == Current) ++Count;
+	}
+	return Count;
 }
 
 FREItemResult URE2UESubsystem::GetEntryStatus(const FString& BindingId, const FString& Key) const
@@ -656,14 +679,19 @@ static void CheckExistingMainAsset(const FREAssetEntry& Entry, const RE2UE::FREP
 	{
 		const FString ColorTarget = RE2UE::TextureTargetPackage(Reuse.Request, Entry.Path, true);
 		const FString LinearTarget = RE2UE::TextureTargetPackage(Reuse.Request, Entry.Path, false);
-		const bool bHasColor = RE2UE::ExistingAsset(ColorTarget) != nullptr;
-		const bool bHasLinear = RE2UE::ExistingAsset(LinearTarget) != nullptr;
+		const bool bHasColor = Reuse.Request.TextureOptions.SRGBMode != ERESRGBMode::ForceLinear && RE2UE::ExistingAsset(ColorTarget) != nullptr;
+		const bool bHasLinear = Reuse.Request.TextureOptions.SRGBMode != ERESRGBMode::ForceSRGB && RE2UE::ExistingAsset(LinearTarget) != nullptr;
 		// If both usages exist, Prepare reads the header to select the matching usage.
 		if (bHasColor == bHasLinear)
 		{
 			return;
 		}
 		const FString& Target = bHasColor ? ColorTarget : LinearTarget;
+		// A previous forced color-space import may have created only the opposite
+		// of the source header's native target. Resolve Auto from that header.
+		auto* Existing = RE2UE::ExistingAsset(Target);
+		if (Reuse.Request.TextureOptions.SRGBMode == ERESRGBMode::Auto &&
+		    Existing->GetOutermost()->GetMetaData().HasValue(Existing, TEXT("RE2UE.ForcedColorSpace"))) return;
 		if (!Reuse.Textures.Contains(Target))
 		{
 			return;
@@ -672,16 +700,21 @@ static void CheckExistingMainAsset(const FREAssetEntry& Entry, const RE2UE::FREP
 	}
 	else if (Entry.Type == TEXT("mesh") || Entry.Type == TEXT("stmesh"))
 	{
+		if (!Reuse.Request.MeshOptions.bImportAsStaticMesh && !Reuse.Request.MeshSkeleton.IsEmpty()) return;
 		const TPair<FString, UClass*> Candidates[] = {
 		    {RE2UE::TargetPackage(Reuse.Request, Entry.Path, TEXT("SM_")), UStaticMesh::StaticClass()},
 		    {RE2UE::TargetPackage(Reuse.Request, Entry.Path, TEXT("SK_")), USkeletalMesh::StaticClass()}};
 		int32 NumExisting = 0;
 		for (const auto& Candidate : Candidates)
 		{
+			if (Reuse.Request.MeshOptions.bImportAsStaticMesh && Candidate.Value == USkeletalMesh::StaticClass()) continue;
 			UObject* Existing = RE2UE::ExistingAsset(Candidate.Key);
-			if (!Existing)
+			if (!Existing) continue;
+			if (!Reuse.Request.MeshOptions.bImportAsStaticMesh && Existing->IsA<UStaticMesh>() &&
+			    Existing->GetOutermost()->GetMetaData().HasValue(Existing, TEXT("RE2UE.ForcedStaticMesh")))
 			{
-				continue;
+				// The original selection may be skinned. Prepare will resolve its native class.
+				return;
 			}
 			++NumExisting;
 			if (Existing->GetClass() == Candidate.Value)
@@ -753,6 +786,29 @@ static void CheckBatchTargetCollisions(FREJob& Job)
 	}
 }
 
+static bool CanCacheSourceCheck(const FREAssetEntry& Entry, const FREOperationRequest& R, bool bImport, const FREItemResult& Source)
+{
+	if (RE2UE::IsPlayerLocomotionBank(Entry.Path) && (bImport || R.AnimationOptions.UsesPlayerLocomotion(R.LocomotionTargetMesh))) return false;
+	if (!bImport) return true;
+	if (RE2UE::IsCh00Locomotion(Entry.Path) && !R.LocomotionOptions.bGenerateLocomotionSetup) return false;
+
+	// Reuse can skip source dependencies even when all format settings are at their defaults.
+	if (Source.Issues.ContainsByPredicate([](const FREIssue& I) { return I.Code == TEXT("KeptDependency"); })) return false;
+
+	auto IsDefault = [](const auto& Settings)
+	{
+		using T = std::decay_t<decltype(Settings)>;
+		const T Defaults;
+		return T::StaticStruct()->CompareScriptStruct(&Settings, &Defaults, PPF_None);
+	};
+	if (Entry.Type == TEXT("mesh") || Entry.Type == TEXT("stmesh")) return IsDefault(R.MeshOptions);
+	if (Entry.Type == TEXT("tex")) return IsDefault(R.TextureOptions);
+	if (Entry.Type == TEXT("mdf2")) return IsDefault(R.MaterialOptions);
+	if (Entry.Type == TEXT("scn") || Entry.Type == TEXT("pfb")) return IsDefault(R.SceneOptions);
+	if (Entry.Type == TEXT("chain") || Entry.Type == TEXT("chain2")) return IsDefault(R.ChainOptions);
+	return true;
+}
+
 bool URE2UESubsystem::Tick(float)
 {
 	TSharedPtr<FREJob> Job;
@@ -818,7 +874,9 @@ bool URE2UESubsystem::Tick(float)
 		RE2UE::FREPrepareReuse Reuse;
 		Reuse.Request = Job->Request;
 		const bool bKeepExisting = Job->bImport && !Job->Request.bReplaceExisting;
-		if (bKeepExisting)
+		const bool bGatherReuse = Job->bImport && (!Job->Request.ShouldReplaceDependencies() || !Job->Request.MeshOptions.bImportTextures ||
+		    !Job->Request.MaterialOptions.bImportTextures || Job->Request.MeshOptions.bReuseExistingMaterialsOnly);
+		if (bGatherReuse)
 		{
 			TArray<FAssetData> Assets;
 			auto& Registry = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get();
@@ -843,7 +901,7 @@ bool URE2UESubsystem::Tick(float)
 			const auto& Entry = *Job->Library->ByKey.FindChecked(Job->Request.AssetKeys[I]);
 			auto& Seed = Seeds[I];
 			Seed.Result.Key = Entry.Key;
-			if (!Job->bImport && !Job->Request.bRecheck && (Job->Request.LocomotionTargetMesh.IsEmpty() || !RE2UE::IsPlayerLocomotionBank(Entry.Path)))
+			if (!Job->bImport && !Job->Request.bRecheck && (!Job->Request.AnimationOptions.UsesPlayerLocomotion(Job->Request.LocomotionTargetMesh) || !RE2UE::IsPlayerLocomotionBank(Entry.Path)))
 			{
 				auto Cached = GetEntryStatus(Job->Binding.Id, Entry.Key);
 				if (Cached.Check != ERECheckState::Unchecked && !Cached.Issues.ContainsByPredicate([](const auto& Issue)
@@ -859,7 +917,7 @@ bool URE2UESubsystem::Tick(float)
 			if (bKeepExisting)
 			{
 				CheckExistingMainAsset(Entry, Reuse, Seed.Result);
-				if (Seed.Result.Outcome == EREItemOutcome::Skipped && (Job->Library->Game == TEXT("DMC5") || Job->Library->Game == TEXT("RE4")) && Entry.Type == TEXT("mesh"))
+				if (Job->Request.MeshOptions.bImportShadowMesh && Seed.Result.Outcome == EREItemOutcome::Skipped && (Job->Library->Game == TEXT("DMC5") || Job->Library->Game == TEXT("RE4")) && Entry.Type == TEXT("mesh"))
 				{
 					// Old mappings predate shadow outputs. Inspect the bound source once when it is available.
 					FString Shadow, Source, Error;
@@ -886,7 +944,7 @@ bool URE2UESubsystem::Tick(float)
 			}
 		}
 		Job->Preparing = Async(EAsyncExecution::ThreadPool,
-		    [Job, bKeepExisting, Seeds = MoveTemp(Seeds), Reuse = MoveTemp(Reuse)]() mutable
+		    [Job, bGatherReuse, Seeds = MoveTemp(Seeds), Reuse = MoveTemp(Reuse)]() mutable
 		{
 			FREMaterialResolver MaterialResolver(Job->Binding.Root / TEXT("natives") / Job->Binding.Platform, *Job->Library);
 			for (int32 I = 0; I < Seeds.Num(); ++I)
@@ -902,8 +960,10 @@ bool URE2UESubsystem::Tick(float)
 					    *Job->Library->ByKey.FindChecked(Job->Request.AssetKeys[I]),
 					    Job->Binding,
 					    Job->bImport,
-					    bKeepExisting ? &Reuse : nullptr,
-					    &MaterialResolver, FString(), false, EREMeshReadMode::Full, !Job->Request.LocomotionTargetMesh.IsEmpty());
+					    bGatherReuse ? &Reuse : nullptr,
+					    &MaterialResolver, Job->bImport && Job->Request.AssetKeys.Num() == 1 ? Job->Request.MeshOptions.ExplicitMdfPath : FString(),
+					    false, EREMeshReadMode::Full, Job->Request.AnimationOptions.UsesPlayerLocomotion(Job->Request.LocomotionTargetMesh),
+					    Job->bImport ? &Job->Request : nullptr);
 					if (!Job->bImport)
 					{
 						// Validation needs only status and source stamps after each file.
@@ -991,7 +1051,8 @@ bool URE2UESubsystem::Tick(float)
 			if (!Prepared.Files.IsEmpty() || Prepared.Result.Check == ERECheckState::Unsupported)
 			{
 				// The shared source cache contains only request-independent results.
-				if (!Job->Request.LocomotionTargetMesh.IsEmpty() && RE2UE::IsPlayerLocomotionBank(Job->Library->ByKey.FindChecked(Prepared.Result.Key)->Path)) continue;
+				const auto& Entry = *Job->Library->ByKey.FindChecked(Prepared.Result.Key);
+				if (!CanCacheSourceCheck(Entry, Job->Request, Job->bImport, Prepared.Result)) continue;
 				const FString Section = CacheSection(Job->Binding.Id, Prepared.Result.Key);
 				Job->ChangedValidationSections.Add(Section);
 				FString Json;
@@ -1032,7 +1093,7 @@ bool URE2UESubsystem::Tick(float)
 	auto& Prepared = Job->Prepared[Job->Next];
 	FREItemResult Result = Prepared.Result;
 	const bool bMultipleOutputs =
-	    Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
+	    Prepared.Type == TEXT("mdf2") || Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
 	const FString ShadowTarget = Prepared.ShadowMesh ? RE2UE::TargetPackage(Job->Request, Prepared.LogicalPath, TEXT("SH_")) : FString();
 	bool bSourceMatches = true;
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Validated)
@@ -1041,7 +1102,7 @@ bool URE2UESubsystem::Tick(float)
 		for (const auto& Target : Targets)
 		{
 			// Shared dependencies do not belong to the requesting model's catalog entry.
-			if ((bMultipleOutputs || Target.Package == Targets.Last().Package || Target.Package == ShadowTarget) && !CheckMappedSource(Target.Package, Result))
+			if (!Target.bDependency && !CheckMappedSource(Target.Package, Result))
 			{
 				bSourceMatches = false;
 				break;
@@ -1086,15 +1147,26 @@ bool URE2UESubsystem::Tick(float)
 			Last.Done = Last.Total;
 		}
 	}
-	if (Job->bImport && (Job->Library->Game == TEXT("DMC5") || Job->Library->Game == TEXT("RE4")) && Prepared.Type == TEXT("mesh") &&
+	if (Job->bImport && Job->Request.MeshOptions.bImportShadowMesh && (Job->Library->Game == TEXT("DMC5") || Job->Library->Game == TEXT("RE4")) && Prepared.Type == TEXT("mesh") &&
 	    (Result.Outcome == EREItemOutcome::Imported || Result.Outcome == EREItemOutcome::Skipped))
 	{
 		Job->Mappings.Set(Result.MainAsset, *(Job->Library->Game + TEXT("ShadowTarget")), ShadowTarget.IsEmpty() ? TEXT("None") : *ShadowTarget);
 	}
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Imported)
 	{
-		TArray<FString> MainTargets = bMultipleOutputs ? Result.Assets : TArray<FString>{Result.MainAsset};
-		if (!ShadowTarget.IsEmpty()) MainTargets.Add(ShadowTarget);
+		TArray<FString> MainTargets;
+		if (Prepared.Type == TEXT("mdf2"))
+		{
+			for (const auto& Record : Prepared.Materials)
+			{
+				MainTargets.Add(RE2UE::MaterialTargetPackage(Job->Request, Prepared.LogicalPath, Record.Data.Name));
+			}
+		}
+		else
+		{
+			MainTargets = bMultipleOutputs ? Result.Assets : TArray<FString>{Result.MainAsset};
+			if (!ShadowTarget.IsEmpty()) MainTargets.Add(ShadowTarget);
+		}
 		FString RequestJson;
 		FJsonObjectConverter::UStructToJsonObjectString(Job->Request, RequestJson, 0, 0, 0, nullptr, false);
 		FREImportSource Source;
@@ -1137,11 +1209,14 @@ bool URE2UESubsystem::Tick(float)
 			Job->Mappings.Set(Target, TEXT("NeedsRecheck"), TEXT("False"));
 		}
 		Job->Mappings.AddTargets(Result.Key, MainTargets);
-		if (Job->Request.bReplaceExisting)
+		if (Job->Request.ShouldReplaceDependencies())
 		{
 			for (const auto& Target : Result.Assets)
 			{
-				Job->Mappings.Set(Target, TEXT("NeedsRecheck"), TEXT("False"));
+				if (!KeptTargets.Contains(Target) && Job->CompletedDependencies.Contains(Target))
+				{
+					Job->Mappings.Set(Target, TEXT("NeedsRecheck"), TEXT("False"));
+				}
 			}
 		}
 	}
@@ -1151,7 +1226,10 @@ bool URE2UESubsystem::Tick(float)
 		{
 			for (const auto& Target : RE2UE::Targets(Prepared, Job->Request))
 			{
-				Job->Mappings.Set(Target.Package, TEXT("NeedsRecheck"), TEXT("True"));
+				if (!Target.bDependency || Job->Request.ShouldReplaceDependencies())
+				{
+					Job->Mappings.Set(Target.Package, TEXT("NeedsRecheck"), TEXT("True"));
+				}
 			}
 		}
 		// Repairing a missing dependency may touch a kept graph even with Override off.
@@ -1163,7 +1241,7 @@ bool URE2UESubsystem::Tick(float)
 			}
 		}
 	}
-	if (Job->bImport && Job->Request.bPlace && Prepared.Type != TEXT("scn") && (Result.Outcome == EREItemOutcome::Imported || Result.Outcome == EREItemOutcome::Skipped))
+	if (Job->bImport && Job->Request.bPlace && !Result.MainAsset.IsEmpty() && Prepared.Type != TEXT("scn") && (Result.Outcome == EREItemOutcome::Imported || Result.Outcome == EREItemOutcome::Skipped))
 	{
 		UWorld* Current = GEditor->GetEditorWorldContext().World();
 		if (!Job->World.IsValid() || !Job->Level.IsValid() || Job->World.Get() != Current || Current->GetCurrentLevel() != Job->Level.Get())
@@ -1228,6 +1306,27 @@ bool URE2UESubsystem::Tick(float)
 }
 
 #if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREImportOptionsCacheTest, "RE2UE.Tasks.ImportOptions.SourceCache", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREImportOptionsCacheTest::RunTest(const FString&)
+{
+	FREAssetEntry Entry;
+	Entry.Key = Entry.Path = TEXT("scene.scn");
+	Entry.Type = TEXT("scn");
+	FREOperationRequest Request;
+	FREItemResult Source;
+	TestTrue(TEXT("Default full source check can be shared"), CanCacheSourceCheck(Entry, Request, true, Source));
+	Request.SceneOptions.NodeSelections.FindOrAdd(Entry.Key).ExcludedIndices.Add(1);
+	TestFalse(TEXT("Filtered scene dependencies cannot replace full cache"), CanCacheSourceCheck(Entry, Request, true, Source));
+	TestTrue(TEXT("Explicit Validate reads the entire source"), CanCacheSourceCheck(Entry, Request, false, Source));
+	Entry.Type = TEXT("chain2");
+	Request.ChainOptions.GroupSelections.FindOrAdd(Entry.Key).ExcludedIndices.Add(3);
+	TestFalse(TEXT("Filtered chain groups cannot replace full cache"), CanCacheSourceCheck(Entry, Request, true, Source));
+	Entry.Type = TEXT("mesh");
+	Source.Issues.AddDefaulted_GetRef().Code = TEXT("KeptDependency");
+	TestFalse(TEXT("Reused material dependencies cannot replace full cache"), CanCacheSourceCheck(Entry, Request, true, Source));
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREKeepExistingTargetTest, "RE2UE.Tasks.KeepExistingTarget", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREKeepExistingTargetTest::RunTest(const FString&)
 {
@@ -1258,6 +1357,12 @@ bool FREKeepExistingTargetTest::RunTest(const FString&)
 	TestTrue(TEXT("Wrong class reported"), Conflict.Issues.ContainsByPredicate([](const FREIssue& Issue) { return Issue.Code == TEXT("TypeConflict"); }));
 	TestTrue(TEXT("Both mesh targets reported"), Conflict.Issues.ContainsByPredicate([](const FREIssue& Issue) { return Issue.Code == TEXT("AmbiguousTarget"); }));
 
+	Reuse.Request.MeshOptions.bImportAsStaticMesh = true;
+	TestEqual(TEXT("Forced static ignores the skeletal target"), Probe().MainAsset, StaticTarget);
+	Reuse.Request.MeshOptions.bImportAsStaticMesh = false;
+	Reuse.Request.MeshSkeleton = TEXT("/Game/Shared.Shared");
+	TestEqual(TEXT("Selected Skeleton requires compatibility preflight"), Probe().Outcome, EREItemOutcome::Pending);
+	Reuse.Request.MeshSkeleton.Reset();
 	Entry.Path = TEXT("props/test.tex");
 	Entry.Type = TEXT("tex");
 	const FString ColorTarget = RE2UE::TextureTargetPackage(Reuse.Request, Entry.Path, true);
@@ -1268,6 +1373,10 @@ bool FREKeepExistingTargetTest::RunTest(const FString&)
 	NewObject<UTexture2D>(CreatePackage(*LinearTarget), *FPackageName::GetShortName(LinearTarget));
 	Reuse.Textures.Add(LinearTarget, ERETextureShape::Texture2D);
 	TestEqual(TEXT("Two texture usages require reading the source"), Probe().Outcome, EREItemOutcome::Pending);
+	Reuse.Request.TextureOptions.SRGBMode = ERESRGBMode::ForceSRGB;
+	TestEqual(TEXT("Force sRGB keeps only the color target"), Probe().MainAsset, ColorTarget);
+	Reuse.Request.TextureOptions.SRGBMode = ERESRGBMode::ForceLinear;
+	TestEqual(TEXT("Force linear keeps only the linear target"), Probe().MainAsset, LinearTarget);
 	return true;
 }
 

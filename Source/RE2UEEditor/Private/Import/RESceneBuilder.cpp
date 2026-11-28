@@ -51,8 +51,9 @@ static bool LoadSceneMeshPayload(FREPreparedAsset& Child, const FREOperationRequ
 		return false;
 	}
 	const bool bMply = Bytes.Num() >= 4 && FMemory::Memcmp(Bytes.GetData(), "MPLY", 4) == 0;
-	if (!(Child.Type == TEXT("stmesh") ? RE2UE::ReadStmesh(Bytes, Child.Source, Child.Mesh, Error) :
-	      bMply ? RE2UE::ReadMply(Bytes, Child.Source, Child.Mesh, Error) : RE2UE::ReadMesh(Bytes, Child.Source, Child.Mesh, Error)))
+	const int32 MaxLODs = Request.MeshOptions.LODLimit();
+	if (!(Child.Type == TEXT("stmesh") ? RE2UE::ReadStmesh(Bytes, Child.Source, Child.Mesh, Error, EREMeshReadMode::Full, MaxLODs) :
+	      bMply ? RE2UE::ReadMply(Bytes, Child.Source, Child.Mesh, Error, EREMeshReadMode::Full, MaxLODs) : RE2UE::ReadMesh(Bytes, Child.Source, Child.Mesh, Error, EREMeshReadMode::Full, MaxLODs)))
 	{
 		return false;
 	}
@@ -180,7 +181,7 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 		auto ChildResult = Child.Result;
 		const int32 PreparedIssueCount = ChildResult.Issues.Num();
 		FString Error;
-		const bool bReady = (!Request.bReplaceExisting && ExistingAsset(Package)) || LoadSceneMeshPayload(Child, ChildRequest, Completed, Result, Error);
+		const bool bReady = (!ChildRequest.bReplaceExisting && ExistingAsset(Package)) || LoadSceneMeshPayload(Child, ChildRequest, Completed, Result, Error);
 		if (bReady && ImportPrepared(Child, ChildRequest, Completed, ChildResult, &Changes))
 		{
 			Meshes.Add(Pair.Key, ExistingAsset(ChildResult.MainAsset));
@@ -238,6 +239,21 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 			}
 		}
 	}
+	TSet<int32> StaticRoots;
+	if (Request.SceneOptions.bImportLights && Request.SceneOptions.LightMobility != EComponentMobility::Movable)
+	{
+		// A static or stationary light cannot attach under a movable parent.
+		for (int32 I = 0; I < Prepared.Scene.Nodes.Num(); ++I)
+		{
+			if (!Prepared.Scene.Nodes[I].Lights.IsEmpty())
+			{
+				for (int32 P = I; P != INDEX_NONE && !StaticRoots.Contains(P); P = Prepared.Scene.Nodes[P].Parent)
+				{
+					StaticRoots.Add(P);
+				}
+			}
+		}
+	}
 	TArray<AActor*> Actors;
 	for (int32 I = 0; I < Prepared.Scene.Nodes.Num(); ++I)
 	{
@@ -261,11 +277,15 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 		auto* Root = NewObject<USceneComponent>(Actor, TEXT("SceneRoot"), RF_Transactional);
 		Actor->SetRootComponent(Root);
 		Actor->AddInstanceComponent(Root);
+		if (StaticRoots.Contains(I))
+		{
+			Root->SetMobility(EComponentMobility::Static);
+		}
 		Root->RegisterComponent();
 		Root->SetAbsolute(false, false, Node.bAbsoluteScale);
 		Root->SetRelativeTransform(Node.LocalTransform);
 		Actors.Add(Actor);
-		for (int32 L = 0; L < Node.Lights.Num(); ++L)
+		for (int32 L = 0; Request.SceneOptions.bImportLights && L < Node.Lights.Num(); ++L)
 		{
 			const auto& Ref = Node.Lights[L];
 			const FName Name(*FString::Printf(TEXT("Light_%d"), L));
@@ -303,7 +323,7 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 				Light = C;
 			}
 			Light->SetupAttachment(Root);
-			Light->SetMobility(EComponentMobility::Movable);
+			Light->SetMobility(Request.SceneOptions.LightMobility);
 			// UE stores light color as FColor. Normalize HDR colors and preserve energy in intensity.
 			const float ColorScale = FMath::Max(1.f, Ref.Color.GetMax());
 			Light->SetLightColor(FLinearColor(Ref.Color.R / ColorScale, Ref.Color.G / ColorScale, Ref.Color.B / ColorScale));
@@ -317,7 +337,7 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 			Actor->AddInstanceComponent(Light);
 			Light->RegisterComponent();
 		}
-		for (int32 M = 0; M < Node.Meshes.Num(); ++M)
+		for (int32 M = 0; Request.SceneOptions.bImportMeshes && M < Node.Meshes.Num(); ++M)
 		{
 			const auto& Ref = Node.Meshes[M];
 			UObject* Mesh = Meshes.FindRef(SceneMeshIdentity(Ref));
@@ -340,7 +360,8 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 				Component = C;
 			}
 			Component->SetupAttachment(Root);
-			Component->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			Component->SetCollisionEnabled(Request.SceneOptions.MeshCollisionMode == ERESceneMeshCollisionMode::QueryAndPhysics ?
+			    ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
 			Component->SetVisibility(Ref.bVisible);
 			Actor->AddInstanceComponent(Component);
 			Component->RegisterComponent();

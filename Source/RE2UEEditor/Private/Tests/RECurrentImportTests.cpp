@@ -1,11 +1,14 @@
 #include "Animation/Skeleton.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/Texture2D.h"
+#include "StaticMeshAttributes.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
 #include "Import/REAssetBuilder.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/Paths.h"
+#include "Misc/PackageName.h"
 #include "Rendering/SkeletalMeshRenderData.h"
 #include "StaticMeshResources.h"
 
@@ -154,5 +157,165 @@ bool FRECurrentNativeImportTest::RunTest(const FString&)
 			TestEqual(TEXT("Native UV channel count"), LOD.VertexBuffers.StaticMeshVertexBuffer.GetNumTexCoords(), Sample == 1 ? 3u : 1u);
 		}
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREModelOptionsTest, "RE2UE.ImportOptions.MeshPreparation", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREModelOptionsTest::RunTest(const FString&)
+{
+	FREAssetLibrary Library;
+	Library.Id = Library.Game = TEXT("DD2");
+	Library.Versions = {{TEXT("MESH_VERSION"), TEXT("260421070")}, {TEXT("MDF2_VERSION"), TEXT("51")}, {TEXT("TEX_VERSION"), TEXT("251211553")}};
+	FRESourceBinding Binding;
+	Binding.LibraryId = Binding.Game = Library.Game;
+	Binding.Platform = TEXT("stm");
+	Binding.Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT"));
+	FREAssetEntry Entry;
+	Entry.Type = TEXT("mesh");
+	Entry.Key = Entry.Path = TEXT("environment/props/sm5x/sm50/sm50_029/sm50_029_00.mesh");
+	FREOperationRequest Request;
+	Request.Mode = EREImportMode::Flat;
+	Request.FlatTarget = TEXT("/Game/RE2UEAcceptance/ModelOptions_") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	Request.MeshOptions.bImportAsStaticMesh = true;
+	Request.MeshOptions.NormalImportMethod = ERENormalImportMethod::RecomputeNormalsAndTangents;
+	Request.MeshOptions.VertexColorOption = EREVertexColorOption::Ignore;
+	Request.MeshOptions.bUseFullPrecisionUVs = false;
+	Request.MeshOptions.bGenerateLightmapUVs = true;
+	Request.MeshOptions.bImportMeshLODs = false;
+	Request.MeshOptions.bImportMaterials = false;
+	auto Prepared = RE2UE::Prepare(Library, Entry, Binding, true, nullptr, nullptr, FString(), false, EREMeshReadMode::Full, false, &Request);
+	if (!TestEqual(TEXT("Prepare current skinned MPLY"), Prepared.Result.Outcome, EREItemOutcome::Validated)) return false;
+	TestTrue(TEXT("Force-static removes the skeleton"), Prepared.Mesh.Bones.IsEmpty());
+	TestEqual(TEXT("Only LOD0 retained"), Prepared.Mesh.LODs.Num(), 1);
+	TestEqual(TEXT("Preserve material-slot order"), Prepared.Materials.Num(), Prepared.Mesh.Materials.Num());
+	TestFalse(TEXT("Skip MDF source"), Prepared.Files.ContainsByPredicate([](const auto& File) { return File.Path.Contains(TEXT(".mdf2.")); }));
+	TestTrue(TEXT("Skip texture decode"), Prepared.Textures.IsEmpty());
+	const auto Targets = RE2UE::Targets(Prepared, Request);
+	if (!TestEqual(TEXT("Only the main model planned"), Targets.Num(), 1)) return false;
+	TestTrue(TEXT("Static mesh package"), Targets[0].Class == UStaticMesh::StaticClass());
+	auto Result = Prepared.Result;
+	TSet<FString> Completed;
+	if (!TestTrue(TEXT("Import a real static mesh from the rigged source"), RE2UE::ImportPrepared(Prepared, Request, Completed, Result))) return false;
+	auto* Static = Cast<UStaticMesh>(RE2UE::ExistingAsset(Result.MainAsset));
+	if (!TestNotNull(TEXT("Native static mesh"), Static)) return false;
+	const auto& Build = Static->GetSourceModel(0).BuildSettings;
+	TestTrue(TEXT("Lightmap channel generation enabled"), Build.bGenerateLightmapUVs);
+	TestTrue(TEXT("Recomputed normals and tangents"), Build.bRecomputeNormals && Build.bRecomputeTangents);
+	TestFalse(TEXT("Half precision UVs"), Build.bUseFullPrecisionUVs);
+	const auto& Description = *Static->GetMeshDescription(0);
+	const auto Colors = FStaticMeshConstAttributes(Description).GetVertexInstanceColors();
+	for (const FVertexInstanceID Id : Description.VertexInstances().GetElementIDs())
+	{
+		if (!TestTrue(TEXT("Ignoring colors writes opaque white"), Colors[Id] == FVector4f(1.f, 1.f, 1.f, 1.f))) return false;
+	}
+	FString Error;
+	FREMesh Source;
+	if (!TestTrue(TEXT("Read separate source skeleton preview"), RE2UE::ReadMeshSkeletonPreview(Prepared.Source, Source, Error))) return false;
+	TestEqual(TEXT("Source still reports three bones"), Source.Bones.Num(), 3);
+	TestTrue(TEXT("MPLY preview skips geometry"), Source.LODs.IsEmpty());
+	Request.MeshOptions.bImportMaterials = true;
+	Request.MeshOptions.bImportTextures = false;
+	Prepared = RE2UE::Prepare(Library, Entry, Binding, true, nullptr, nullptr, FString(), false, EREMeshReadMode::Full, false, &Request);
+	TestTrue(TEXT("Material-only import reads MDF"), Prepared.Files.ContainsByPredicate([](const auto& File) { return File.Path.Contains(TEXT(".mdf2.")); }));
+	TestTrue(TEXT("Material-only import skips texture IO"), Prepared.Textures.IsEmpty());
+
+	// This model ships with two sibling definitions sharing the tx_072 material.
+	// Import its real base color texture directly, then preserve it on model reimport.
+	FREAssetEntry Tex;
+	Tex.Type = TEXT("tex");
+	Tex.Key = Tex.Path = TEXT("environment/textures/tx_072_albd.tex");
+	Request.bReplaceExisting = true;
+	Request.DependencyOverwritePolicy = EREDependencyOverwritePolicy::KeepExisting;
+	Request.TextureOptions.bUseStreamingTextures = false;
+	Request.TextureOptions.SRGBMode = ERESRGBMode::ForceSRGB;
+	Request.TextureOptions.CompressionPreset = ERETextureCompressionPreset::Uncompressed;
+	auto Direct = RE2UE::Prepare(Library, Tex, Binding, true, nullptr, nullptr, FString(), false, EREMeshReadMode::Full, false, &Request);
+	if (!TestEqual(TEXT("Decode actual DD2 color TEX"), Direct.Textures.Num(), 1)) return false;
+	Completed.Reset();
+	Result = Direct.Result;
+	if (!TestTrue(TEXT("Save standalone DD2 TEX"), RE2UE::ImportPrepared(Direct, Request, Completed, Result))) return false;
+	auto* Texture = Cast<UTexture2D>(RE2UE::ExistingAsset(Result.MainAsset));
+	if (!TestNotNull(TEXT("Native DD2 color target"), Texture)) return false;
+	TestTrue(TEXT("Initially uncompressed"), Texture->CompressionNone);
+
+	RE2UE::FREPrepareReuse Reuse;
+	const FString TexturePackage = Result.MainAsset;
+	Reuse.Request = Request;
+	Reuse.Textures.Add(TexturePackage, ERETextureShape::Texture2D);
+	Request.TextureOptions.CompressionPreset = ERETextureCompressionPreset::DefaultDXT;
+	Direct = RE2UE::Prepare(Library, Tex, Binding, true, &Reuse, nullptr, FString(), false, EREMeshReadMode::Full, false, &Request);
+	if (!TestEqual(TEXT("Direct override still prepares one TEX"), Direct.Textures.Num(), 1)) return false;
+	TestFalse(TEXT("Direct TEX is a primary output"), Direct.Textures[0].bReuseExisting);
+	Completed.Reset();
+	Result = Direct.Result;
+	if (!TestTrue(TEXT("Overwrite primary TEX under keep-dependencies policy"), RE2UE::ImportPrepared(Direct, Request, Completed, Result))) return false;
+	TestFalse(TEXT("Direct override updated compression"), Texture->CompressionNone);
+	TestTrue(TEXT("Direct override chose DXT"), Texture->CompressionSettings == TC_Default);
+
+	Request.MeshOptions.bImportTextures = true;
+	Request.MeshOptions.bUseStreamingTextures = false;
+	const FString Variant = FPaths::GetPath(Entry.Path) / TEXT("sm50_029_01.mdf2");
+	Prepared = RE2UE::Prepare(Library, Entry, Binding, true, &Reuse, nullptr, Variant, false, EREMeshReadMode::Full, false, &Request);
+	TestTrue(TEXT("Explicit sibling MDF read"), Prepared.Files.ContainsByPredicate([](const auto& File) { return File.Path.EndsWith(TEXT("sm50_029_01.mdf2.51")); }));
+	TestFalse(TEXT("Default MDF is bypassed"), Prepared.Files.ContainsByPredicate([](const auto& File) { return File.Path.EndsWith(TEXT("sm50_029_00.mdf2.51")); }));
+	FREAssetEntry Mdf;
+	Mdf.Type = TEXT("mdf2");
+	Mdf.Path = Mdf.Key = Variant;
+	const auto Sibling = RE2UE::Prepare(Library, Mdf, Binding, false);
+	Mdf.Path = Mdf.Key = FPaths::ChangeExtension(Entry.Path, TEXT("mdf2"));
+	const auto Original = RE2UE::Prepare(Library, Mdf, Binding, false);
+	const auto MeshTargets = RE2UE::Targets(Prepared, Request);
+	const auto SiblingTargets = RE2UE::Targets(Sibling, Request);
+	const auto OriginalTargets = RE2UE::Targets(Original, Request);
+	const FString SlotPackage = RE2UE::MaterialTargetPackage(Request, Entry.Path, TEXT("tx_072"));
+	auto IsSlot = [&](const FREAssetTarget& Target) { return Target.Package == SlotPackage; };
+	const auto* MeshRecord = MeshTargets.FindByPredicate(IsSlot);
+	const auto* SiblingRecord = SiblingTargets.FindByPredicate(IsSlot);
+	const auto* OriginalRecord = OriginalTargets.FindByPredicate(IsSlot);
+	if (!TestTrue(TEXT("All three import routes target the named native MI"), MeshRecord && SiblingRecord && OriginalRecord)) return false;
+	TestEqual(TEXT("Direct MDF and bound mesh share only the same authored record"), MeshRecord->Identity, SiblingRecord->Identity);
+	TestNotEqual(TEXT("A different source MDF record still conflicts"), MeshRecord->Identity, OriginalRecord->Identity);
+	const auto* Kept = Prepared.Textures.FindByPredicate([&](const auto& T) { return T.LogicalPath == Tex.Path; });
+	if (!TestNotNull(TEXT("Model binds the existing color TEX"), Kept)) return false;
+	TestTrue(TEXT("Existing dependency skipped pixel decode"), Kept->bReuseExisting && Kept->Image.RawData.IsEmpty());
+	Completed.Reset();
+	Result = Prepared.Result;
+	if (!TestTrue(TEXT("Reimport actual model and variant with kept texture"), RE2UE::ImportPrepared(Prepared, Request, Completed, Result))) return false;
+	TestTrue(TEXT("Kept texture retains direct-import compression"), Texture->CompressionSettings == TC_Default);
+
+	Request.DependencyOverwritePolicy = EREDependencyOverwritePolicy::FollowMain;
+	Prepared = RE2UE::Prepare(Library, Entry, Binding, true, nullptr, nullptr, Variant, false, EREMeshReadMode::Full, false, &Request);
+	Completed.Reset();
+	Result = Prepared.Result;
+	if (!TestTrue(TEXT("Model writes its texture dependency first"), RE2UE::ImportPrepared(Prepared, Request, Completed, Result))) return false;
+	TestTrue(TEXT("Written dependency uses mesh defaults"), Completed.Contains(TexturePackage) && Texture->CompressionSettings == TC_BC7);
+	Result = Direct.Result;
+	if (!TestTrue(TEXT("Direct TEX after dependency in the same batch"), RE2UE::ImportPrepared(Direct, Request, Completed, Result))) return false;
+	TestTrue(TEXT("Selected TEX wins over earlier mesh dependency"), Texture->CompressionSettings == TC_Default);
+	Result = Prepared.Result;
+	if (!TestTrue(TEXT("Model after direct TEX in the same batch"), RE2UE::ImportPrepared(Prepared, Request, Completed, Result))) return false;
+	TestTrue(TEXT("Later mesh keeps explicit TEX settings"), Texture->CompressionSettings == TC_Default);
+
+	Request.TextureOptions.SRGBMode = ERESRGBMode::ForceLinear;
+	Direct = RE2UE::Prepare(Library, Tex, Binding, true, nullptr, nullptr, FString(), false, EREMeshReadMode::Full, false, &Request);
+	Result = Direct.Result;
+	if (!TestTrue(TEXT("Write a separate linear usage of the same source"), RE2UE::ImportPrepared(Direct, Request, Completed, Result))) return false;
+	TestEqual(TEXT("Forced linear uses its own package"), Result.MainAsset, RE2UE::TextureTargetPackage(Request, Tex.Path, false));
+	TestTrue(TEXT("Material color dependency remains bound to its original usage"), Texture == RE2UE::ExistingAsset(TexturePackage) && Texture->SRGB);
+
+	Mdf.Path = Mdf.Key = TEXT("environment/props/sm5x/sm50/sm50_001/sm50_001_01.mdf2");
+	Request.AssetKeys = {Mdf.Key};
+	Request.MaterialOptions.bImportTextures = false;
+	Request.MaterialOptions.ExcludedSlots = {TEXT("sm00_975_A_mat")};
+	auto Selected = RE2UE::Prepare(Library, Mdf, Binding, true, nullptr, nullptr, FString(), false, EREMeshReadMode::Full, false, &Request);
+	if (!TestEqual(TEXT("One chosen record from two actual MDF records"), Selected.Materials.Num(), 1)) return false;
+	TestEqual(TEXT("Chosen MDF record"), Selected.Materials[0].Data.Name, FString(TEXT("tx_024")));
+	Completed.Reset();
+	Result = Selected.Result;
+	if (!TestTrue(TEXT("Save chosen MDF record"), RE2UE::ImportPrepared(Selected, Request, Completed, Result))) return false;
+	const FString SelectedPackage = RE2UE::MaterialTargetPackage(Request, Mdf.Path, TEXT("tx_024"));
+	const FString ExcludedPackage = RE2UE::MaterialTargetPackage(Request, Mdf.Path, TEXT("sm00_975_A_mat"));
+	TestTrue(TEXT("Selected material package exists on disk"), FPackageName::DoesPackageExist(SelectedPackage));
+	TestFalse(TEXT("Unchecked material package was not created"), FPackageName::DoesPackageExist(ExcludedPackage));
 	return true;
 }

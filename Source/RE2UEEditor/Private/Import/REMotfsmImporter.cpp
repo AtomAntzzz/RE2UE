@@ -40,7 +40,7 @@ TArray<FREAssetTarget> RE2UE::MotfsmTargets(const FREPreparedAsset& Prepared, co
 	Plan.Add({TargetPackage(Request, Prepared.LogicalPath, bPlayerBank ? TEXT("ML_") : TEXT("FSM_")),
 	    Prepared.Source,
 	    bPlayerBank ? UREMotionLibrarySource::StaticClass() : UREMotionFsmSource::StaticClass()});
-	if (IsCh00Locomotion(Prepared.LogicalPath) || bPlayerBank)
+	if (bPlayerBank || (IsCh00Locomotion(Prepared.LogicalPath) && Request.LocomotionOptions.bGenerateLocomotionSetup))
 	{
 		const FString Directory = LocomotionDirectory(Prepared, Request);
 		for (int32 I = 0; I < Clips.Num(); ++I)
@@ -103,13 +103,14 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 		return false;
 	};
 	const bool bPlayerBank = IsPlayerLocomotionBank(Prepared.LogicalPath);
-	const bool bProfile = IsCh00Locomotion(Prepared.LogicalPath) || bPlayerBank;
+	const bool bProfile = bPlayerBank || (IsCh00Locomotion(Prepared.LogicalPath) && Request.LocomotionOptions.bGenerateLocomotionSetup);
 	auto& Clips = bPlayerBank ? Prepared.PlayerLocomotionClips : Prepared.Motions.Clips;
-	if (bPlayerBank && (!Prepared.PlayerLocomotionError.IsEmpty() || Prepared.LocomotionRoles.IsEmpty()))
+	if (bProfile && bPlayerBank && (!Prepared.PlayerLocomotionError.IsEmpty() || Prepared.LocomotionRoles.IsEmpty()))
 	{
 		return Fail(TEXT("PlayerLocomotionSource"), Prepared.Source, Prepared.PlayerLocomotionError.IsEmpty() ? TEXT("No player locomotion roles were prepared") : Prepared.PlayerLocomotionError);
 	}
-	const FName WeaponLayerBone = Prepared.LogicalPath.Equals(TEXT("animation/player/pl0000/pl0000.motbank"), ESearchCase::IgnoreCase) ? FName(TEXT("Stomach")) : FName(TEXT("Spine_0"));
+	const FName WeaponLayerBone = !Request.LocomotionOptions.WeaponLayerBone.IsNone() ? Request.LocomotionOptions.WeaponLayerBone :
+	    Prepared.LogicalPath.Equals(TEXT("animation/player/pl0000/pl0000.motbank"), ESearchCase::IgnoreCase) ? FName(TEXT("Stomach")) : FName(TEXT("Spine_0"));
 	USkeletalMesh* Mesh = nullptr;
 	if (bProfile)
 	{
@@ -124,9 +125,11 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 		{
 			return Fail(TEXT("LocomotionLayerBoneMissing"), Request.LocomotionTargetMesh, FString::Printf(TEXT("The locomotion weapon layer requires %s in the target mesh"), *WeaponLayerBone.ToString()));
 		}
-		if (!Request.AnimationSkeleton.IsEmpty() && LoadObject<USkeleton>(nullptr, *Request.AnimationSkeleton) != Mesh->GetSkeleton())
+		const auto& Settings = Request.LocomotionOptions;
+		if (!(Settings.WalkSpeed > 0 && Settings.RunSpeed > Settings.WalkSpeed && Settings.DashSpeed > Settings.RunSpeed && FMath::IsFinite(Settings.DashSpeed)))
 		{
-			return Fail(TEXT("LocomotionSkeletonMismatch"), Request.AnimationSkeleton, TEXT("Selected Skeleton differs from the locomotion mesh's Skeleton"));
+			return Fail(TEXT("InvalidLocomotionSpeeds"), Prepared.Source,
+			    NSLOCTEXT("RE2UE", "InvalidLocomotionSpeeds", "Movement speeds must increase from walk to run to dash, starting above zero.").ToString());
 		}
 		for (auto& Clip : Clips)
 		{
@@ -166,7 +169,9 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 			return Fail(TEXT("TypeConflict"), Target.Package, TEXT("A different asset type already exists at the target"));
 		}
 		bAllExist &= Existing && FPackageName::DoesPackageExist(Target.Package);
-		if (Existing && bProfile && Existing->GetOutermost()->GetMetaData().GetValue(Existing, TEXT("RE2UE.Locomotion.Mesh")) != Mesh->GetPathName())
+		// The same source graph or bank can be imported before choosing a locomotion mesh.
+		if (Existing && bProfile && Target.Package != Plan[0].Package &&
+		    Existing->GetOutermost()->GetMetaData().GetValue(Existing, TEXT("RE2UE.Locomotion.Mesh")) != Mesh->GetPathName())
 		{
 			return Fail(TEXT("LocomotionMeshConflict"), Target.Package, TEXT("Existing profile asset belongs to a different or unrecorded mesh"));
 		}
@@ -232,7 +237,7 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 	    : bProfile
 	        ? TEXT(
 	              "DD2 ch00 UE approximation. Source HumanNormalLocomotionAction executes game code that is not translated. Battle stance is not all vocation combat logic. Shared normal dash/start/stop are explicit approximations. CharacterMovement drives translation; imported clips lock root motion. Edit the generated graph and speed thresholds.")
-	        : TEXT("Source graph and RSZ fields preserved. No runnable UE profile exists for this source; game action code and MTRE are not translated.");
+	        : TEXT("Source graph and RSZ fields preserved. Game action code and MTRE are not translated.");
 	if (bPlayerBank)
 	{
 		auto* BankSource = CastChecked<UREMotionLibrarySource>(SourceAsset);
@@ -257,6 +262,9 @@ bool RE2UE::ImportMotfsm(FREPreparedAsset& Prepared, const FREOperationRequest& 
 		Input.Mesh = Mesh;
 		Input.PackagePath = LocomotionDirectory(Prepared, Request);
 		Input.WeaponLayerBone = WeaponLayerBone;
+		Input.WalkSpeed = Request.LocomotionOptions.WalkSpeed;
+		Input.RunSpeed = Request.LocomotionOptions.RunSpeed;
+		Input.DashSpeed = Request.LocomotionOptions.DashSpeed;
 		TArray<UAnimSequence*> Sequences;
 		for (int32 I = 0; I < Clips.Num(); ++I)
 		{

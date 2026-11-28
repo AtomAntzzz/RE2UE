@@ -34,6 +34,7 @@ public:
 	bool CancelTask(const FString& TaskId);
 	UFUNCTION(BlueprintCallable, Category = "RE2UE")
 	FREItemResult GetEntryStatus(const FString& BindingId, const FString& AssetKey) const;
+	int32 GetCachedEntryCheckCount(const FString& BindingId, const TArray<FString>& AssetKeys) const;
 	UFUNCTION(BlueprintCallable, Category = "RE2UE")
 	TArray<FString> GetMappings(const FString& AssetKey) const;
 	UFUNCTION(BlueprintCallable, Category = "RE2UE")

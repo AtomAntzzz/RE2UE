@@ -169,12 +169,21 @@ bool FREChainAnimationTest::RunTest(const FString&)
     TestEqual(TEXT("Post-process consumes incoming animation"), Inputs.Num(), 1);
     TestTrue(TEXT("Has compiled animation class"), Blueprint->GeneratedClass->IsChildOf(UAnimInstance::StaticClass()));
     TestTrue(TEXT("Mesh post-process assignment is unchanged"), Mesh->GetPostProcessAnimBlueprint() == nullptr);
-    TestTrue(TEXT("Reimport compiles"), RE2UE::BuildChainAnimation(Blueprint, Mesh, Physics, Error));
+    FREChainImportSettings Options;
+    Options.SimulationSpace = EREChainSimulationSpace::BaseBoneSpace;
+    Options.BaseBone = TEXT("chain_a");
+    Options.bOverrideWorldGravity = false;
+    Options.bEnableWorldGeometry = true;
+    TestTrue(TEXT("Reimport compiles"), RE2UE::BuildChainAnimation(Blueprint, Mesh, Physics, Error, Options));
     RigidBodies.Reset();
     FBlueprintEditorUtils::GetAllNodesOfClass(Blueprint, RigidBodies);
     TestEqual(TEXT("Reimport does not append graph nodes"), RigidBodies.Num(), 1);
     if (RigidBodies.Num() == 1)
     {
+        TestEqual(TEXT("Base bone simulation space"), RigidBodies[0]->Node.SimulationSpace, ESimulationSpace::BaseBoneSpace);
+        TestEqual(TEXT("Selected simulation bone"), RigidBodies[0]->Node.BaseBoneRef.BoneName, Options.BaseBone);
+        TestFalse(TEXT("Use UE world gravity when override is disabled"), bool(RigidBodies[0]->Node.bOverrideWorldGravity));
+        TestTrue(TEXT("World geometry enabled"), bool(RigidBodies[0]->Node.bEnableWorldGeometry));
         RigidBodies[0]->Node.OverridePhysicsAsset = nullptr;
         RigidBodies[0]->Node.ExternalForce = FVector(12, 34, 56);
         TestTrue(TEXT("Repair deleted companion physics reference"), RE2UE::RepairChainAnimationPhysics(Blueprint, Physics, Error));

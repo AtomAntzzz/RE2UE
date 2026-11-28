@@ -8,6 +8,7 @@ struct FREAssetTarget
 {
 	FString Package, Identity;
 	UClass* Class = nullptr;
+	bool bDependency = false;
 };
 
 struct FREImportChanges

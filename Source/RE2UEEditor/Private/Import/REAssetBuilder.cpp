@@ -204,6 +204,12 @@ UObject* RE2UE::ExistingAsset(const FString& Package)
 	return FPackageName::DoesPackageExist(Package) ? LoadObject<UObject>(nullptr, *ObjectPath) : nullptr;
 }
 
+static bool IsSelectedClip(const FREPreparedAsset& Prepared, const FREMotionClip& Clip, const FREOperationRequest& Request)
+{
+	const auto& Excluded = Request.AnimationOptions.ExcludedClips;
+	return Excluded.IsEmpty() || !Excluded.Contains(FREAnimationImportSettings::ClipKey(Prepared.Result.Key, Clip.BankEntryIndex, Clip.SlotIndex, Clip.MotionId));
+}
+
 static FString MotionLogicalPath(const FREPreparedAsset& Prepared, const FREMotionClip& Clip)
 {
 	const FString BankPart = Clip.BankEntryIndex == INDEX_NONE ? FString() : FString::Printf(TEXT("_bank%d"), Clip.BankEntryIndex);
@@ -214,7 +220,7 @@ static FString MotionLogicalPath(const FREPreparedAsset& Prepared, const FREMoti
 TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FREOperationRequest& Request)
 {
 	TArray<FREAssetTarget> Out;
-	if (Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || (IsPlayerLocomotionBank(Prepared.LogicalPath) && !Request.LocomotionTargetMesh.IsEmpty()))
+	if (Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || (IsPlayerLocomotionBank(Prepared.LogicalPath) && Request.AnimationOptions.UsesPlayerLocomotion(Request.LocomotionTargetMesh)))
 	{
 		return MotfsmTargets(Prepared, Request);
 	}
@@ -225,7 +231,11 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 		{
 			if (Pair.Value->Result.Outcome == EREItemOutcome::Validated)
 			{
-				Out.Append(Targets(*Pair.Value, ChildRequest));
+				for (auto Target : Targets(*Pair.Value, ChildRequest))
+				{
+					Target.bDependency = true;
+					Out.Add(MoveTemp(Target));
+				}
 			}
 		}
 		Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("L_")), Prepared.Source, UWorld::StaticClass()});
@@ -234,17 +244,21 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 	if (Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2"))
 	{
 		Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("PA_")), Prepared.Source + TEXT("|physics"), UPhysicsAsset::StaticClass()});
-		Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("ABP_")), Prepared.Source + TEXT("|postprocess"), UAnimBlueprint::StaticClass()});
+		if (Request.ChainOptions.bGeneratePostProcessAnimBP)
+		{
+			Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("ABP_")), Prepared.Source + TEXT("|postprocess"), UAnimBlueprint::StaticClass()});
+		}
 		return Out;
 	}
 	if (Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank"))
 	{
-		if (HasMotionSourceData(Prepared))
+		if (Request.AnimationOptions.bImportMotionSourceData && HasMotionSourceData(Prepared))
 		{
 			Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("ML_")), Prepared.Source + TEXT("|sourceData"), UREMotionLibrarySource::StaticClass()});
 		}
 		for (const auto& Clip : Prepared.Motions.Clips)
 		{
+			if (!IsSelectedClip(Prepared, Clip, Request)) continue;
 			const FString Logical = MotionLogicalPath(Prepared, Clip);
 			const FString BankPart = Clip.BankEntryIndex == INDEX_NONE ? FString() : FString::Printf(TEXT("|bank:%d"), Clip.BankEntryIndex);
 			Out.Add({TargetPackage(Request, Logical, TEXT("A_")), Prepared.Source + BankPart + FString::Printf(TEXT("|motion:%d"), Clip.SlotIndex), UAnimSequence::StaticClass()});
@@ -253,27 +267,30 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 	}
 	for (const auto& T : Prepared.Textures)
 	{
-		Out.Add({TextureTargetPackage(Request, T.LogicalPath, T.bSRGB), T.Identity, TextureClass(T.Shape)});
+		Out.Add({TextureTargetPackage(Request, T.LogicalPath, T.bSRGB), T.Identity, TextureClass(T.Shape), Prepared.Type != TEXT("tex")});
 	}
 	for (const auto& M : Prepared.Materials)
 	{
+		if (M.bDefaultSlot) continue;
 		if (!M.bReuseExisting)
 		{
 			const auto Route = DescribeMaterialRoute(M);
 			const FString Package = MaterialRoutePackage(Request, Route);
 			if (!Out.ContainsByPredicate([&](const FREAssetTarget& Target) { return Target.Package == Package; }))
 			{
-				Out.Add({Package, Route.Name(), UMaterialInstanceConstant::StaticClass()});
+				Out.Add({Package, Route.Name(), UMaterialInstanceConstant::StaticClass(), true});
 			}
 		}
-		Out.Add({MaterialTargetPackage(Request, Prepared.LogicalPath, M.Data.Name), Prepared.LogicalPath + TEXT("|") + M.Data.Name, UMaterialInstanceConstant::StaticClass()});
+		// A directly selected MDF and a mesh referencing its record produce the same MI.
+		const FString& Definition = M.Data.DefinitionSource.IsEmpty() ? Prepared.LogicalPath : M.Data.DefinitionSource;
+		Out.Add({MaterialTargetPackage(Request, Prepared.LogicalPath, M.Data.Name), Definition + TEXT("|") + M.Data.Name, UMaterialInstanceConstant::StaticClass(), Prepared.Type != TEXT("mdf2")});
 	}
 	if (Prepared.Type == TEXT("mesh") || Prepared.Type == TEXT("stmesh"))
 	{
 		const bool bSkinned = !Prepared.Mesh.Bones.IsEmpty();
 		if (bSkinned && Request.MeshSkeleton.IsEmpty())
 		{
-			Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("SKEL_")), Prepared.Source + TEXT("|skeleton"), USkeleton::StaticClass()});
+			Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("SKEL_")), Prepared.Source + TEXT("|skeleton"), USkeleton::StaticClass(), true});
 		}
 		if (Prepared.ShadowMesh)
 		{
@@ -362,7 +379,7 @@ void FREImportChanges::Cleanup(FREItemResult& Result) const
 
 bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& Completed, FREItemResult& Result, FREImportChanges* SceneChanges, TFunctionRef<void(FText, int32, int32)> Progress)
 {
-	if (Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || (IsPlayerLocomotionBank(Prepared.LogicalPath) && !Request.LocomotionTargetMesh.IsEmpty()))
+	if (Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || (IsPlayerLocomotionBank(Prepared.LogicalPath) && Request.AnimationOptions.UsesPlayerLocomotion(Request.LocomotionTargetMesh)))
 	{
 		return ImportMotfsm(Prepared, Request, Completed, Result);
 	}
@@ -387,6 +404,26 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		}
 		FString Error;
 		TArray<FString> Warnings;
+		const auto& Options = Request.ChainOptions;
+		if (Options.bGeneratePostProcessAnimBP && Options.SimulationSpace == EREChainSimulationSpace::BaseBoneSpace &&
+		    ChainMesh->GetRefSkeleton().FindBoneIndex(Options.BaseBone) == INDEX_NONE)
+		{
+			Issue(Result, TEXT("InvalidChainBaseBone"), TEXT("Preflight"), Options.BaseBone.ToString(),
+			    NSLOCTEXT("RE2UE", "InvalidChainBaseBone", "The base bone is missing from the target Skeletal Mesh.").ToString(),
+			    NSLOCTEXT("RE2UE", "ChooseChainBaseBone", "Enter a bone name from the selected Skeletal Mesh.").ToString());
+			return false;
+		}
+		if (Options.bAssignToTargetMesh)
+		{
+			const FString Filename = FPackageName::LongPackageNameToFilename(ChainMesh->GetOutermost()->GetName(), FPackageName::GetAssetPackageExtension());
+			if (IFileManager::Get().IsReadOnly(*Filename))
+			{
+				Issue(Result, TEXT("ReadOnlyTarget"), TEXT("Preflight"), Filename,
+				    NSLOCTEXT("RE2UE", "TheTargetFileIsReadOnly", "The target file is read-only").ToString(),
+				    NSLOCTEXT("RE2UE", "CheckOutTheFileOrSelectAWritableFolder", "Check out the file or select a writable folder").ToString());
+				return false;
+			}
+		}
 		if (!CheckChainMesh(Prepared.Chain, ChainMesh, Error, Warnings))
 		{
 			Issue(Result,
@@ -416,7 +453,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	TSharedPtr<FJsonObject> MotionSourceJson;
 	if (Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank"))
 	{
-		const bool bHadPlayableClips = !Prepared.Motions.Clips.IsEmpty();
+		const bool bHadPlayableClips = Prepared.Motions.Clips.ContainsByPredicate([&](const FREMotionClip& Clip) { return IsSelectedClip(Prepared, Clip, Request); });
 		AnimationSkeleton = Request.AnimationSkeleton.IsEmpty() ? nullptr : LoadObject<USkeleton>(nullptr, *Request.AnimationSkeleton);
 		if (bHadPlayableClips && !AnimationSkeleton)
 		{
@@ -525,12 +562,14 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			}
 		}
 		// Preserve source identities before target-specific compatibility removes clips.
-		if (HasMotionSourceData(Prepared))
+		if (Request.AnimationOptions.bImportMotionSourceData && HasMotionSourceData(Prepared))
 		{
 			MotionSourceJson = MotionSourceData(Prepared);
+			Prepared.bKeepMotionSourceData = true;
 		}
 		Prepared.Motions.Clips.RemoveAll([&](const FREMotionClip& Clip)
 		{
+			if (!IsSelectedClip(Prepared, Clip, Request)) return true;
 			FString Error;
 			TArray<FString> Warnings;
 			const bool bCompatible = CheckAnimationSkeleton(Clip, AnimationSkeleton, Error, Warnings);
@@ -550,6 +589,26 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			}
 			return !bCompatible;
 		});
+		if (Prepared.Type == TEXT("mot") && Request.AnimationOptions.FrameRangeMode == EREFrameRangeMode::SetRange)
+		{
+			const FInt32Interval& Range = Request.AnimationOptions.FrameImportRange;
+			for (auto& Clip : Prepared.Motions.Clips)
+			{
+				if (Range.Min < 0 || Range.Max < Range.Min || double(Range.Max) > Clip.EndFrame)
+				{
+					Issue(Result, TEXT("InvalidFrameRange"), TEXT("Preflight"), Prepared.Source,
+					    NSLOCTEXT("RE2UE", "MotionFrameRangeOutside", "The frame range must be inside the source motion.").ToString(),
+					    NSLOCTEXT("RE2UE", "ChangeMotionFrameRange", "Choose a valid inclusive frame range or use Exported Time.").ToString());
+					return false;
+				}
+				Clip.ImportFrameRange = FVector2f(Range.Min, Range.Max);
+			}
+		}
+		if (!bHadPlayableClips && !MotionSourceJson)
+		{
+			Result.Outcome = EREItemOutcome::Skipped;
+			return true;
+		}
 		if (bHadPlayableClips && Prepared.Motions.Clips.IsEmpty())
 		{
 			Issue(Result,
@@ -572,6 +631,29 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		return false;
 	}
 	const TArray<FREAssetTarget> Plan = Targets(Prepared, Request);
+	TSet<FString> KeptDependencies;
+	for (const auto& Target : Plan)
+	{
+		// A directly selected asset may override a dependency built earlier in the same batch.
+		if (Target.bDependency && (!Request.ShouldReplaceDependencies() || Completed.Contains(Target.Package)))
+		{
+			KeptDependencies.Add(Target.Package);
+		}
+	}
+	for (const auto& T : Prepared.Textures)
+	{
+		if (T.bReuseExisting)
+		{
+			KeptDependencies.Add(TextureTargetPackage(Request, T.LogicalPath, T.bSRGB));
+		}
+	}
+	for (const auto& M : Prepared.Materials)
+	{
+		if (M.bReuseExisting)
+		{
+			KeptDependencies.Add(MaterialTargetPackage(Request, Prepared.LogicalPath, M.Data.Name));
+		}
+	}
 	const bool bRepairKeptChainBlueprint = bChain && !Request.bReplaceExisting && !ExistingAsset(Plan[0].Package);
 	for (const auto& T : Prepared.Textures)
 	{
@@ -665,7 +747,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		}
 		const FString Filename = FPackageName::LongPackageNameToFilename(Target.Package, FPackageName::GetAssetPackageExtension());
 		const bool bSharedRoute = Target.Identity.StartsWith(TEXT("MR_"));
-		if (IFileManager::Get().IsReadOnly(*Filename) && (!Existing || (Request.bReplaceExisting && !bSharedRoute) || (bRepairKeptChainBlueprint && Target.Class == UAnimBlueprint::StaticClass())))
+		if (IFileManager::Get().IsReadOnly(*Filename) && (!Existing || (Request.bReplaceExisting && !bSharedRoute && !KeptDependencies.Contains(Target.Package)) || (bRepairKeptChainBlueprint && Target.Class == UAnimBlueprint::StaticClass())))
 		{
 			Issue(Result,
 			    TEXT("ReadOnlyTarget"),
@@ -682,7 +764,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	const bool bShadowExists = !Prepared.ShadowMesh || (ExistingAsset(ShadowPackage) && FPackageName::DoesPackageExist(ShadowPackage));
 	const bool bAllOutputsExist =
 	    !bMultipleOutputs || !Plan.ContainsByPredicate([](const FREAssetTarget& Target) { return !ExistingAsset(Target.Package) || !FPackageName::DoesPackageExist(Target.Package); });
-	if (!Request.bReplaceExisting && ExistingAsset(MainPackage) && bAllOutputsExist && bShadowExists)
+	if (!Request.bReplaceExisting && ExistingAsset(MainPackage) && bAllOutputsExist && bShadowExists && !(bChain && Request.ChainOptions.bAssignToTargetMesh))
 	{
 		if (bMultipleOutputs)
 		{
@@ -710,7 +792,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	TMap<FString, UMaterialInterface*> Parents;
 	for (const auto& Material : Prepared.Materials)
 	{
-		if (Parents.Contains(Material.Parent))
+		if (Material.bDefaultSlot || Material.bReuseExisting || Parents.Contains(Material.Parent))
 		{
 			continue;
 		}
@@ -733,7 +815,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	auto Acquire = [&](const FString& Package, UClass* Class, bool& bWrite, bool bShared = false) -> UObject*
 	{
 		UObject* Object = ExistingAsset(Package);
-		bWrite = !Object || (!bShared && Request.bReplaceExisting && !Completed.Contains(Package));
+		bWrite = !Object || (!bShared && Request.bReplaceExisting && !KeptDependencies.Contains(Package));
 		if (!Object)
 		{
 			Object = Class == UAnimBlueprint::StaticClass()
@@ -791,12 +873,21 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			continue;
 		}
 		Texture->PreEditChange(nullptr);
+		auto& Metadata = Texture->GetOutermost()->GetMetaData();
+		if (Prepared.Type == TEXT("tex") && Request.TextureOptions.SRGBMode != ERESRGBMode::Auto) Metadata.SetValue(Texture, TEXT("RE2UE.ForcedColorSpace"), TEXT("1"));
+		else Metadata.RemoveValue(Texture, TEXT("RE2UE.ForcedColorSpace"));
 		Texture->Source.Init(T.Image);
 		Texture->SRGB = T.bSRGB && T.Image.Format != ERawImageFormat::RGBA32F;
+		const bool bStandalone = Prepared.Type == TEXT("tex");
+		const auto Compression = bStandalone ? Request.TextureOptions.CompressionPreset :
+		    Prepared.Type == TEXT("mdf2") ? Request.MaterialOptions.TextureCompression : ERETextureCompressionPreset::AutoBC7;
+		const bool bHDR = T.Image.Format == ERawImageFormat::RGBA32F || T.Image.Format == ERawImageFormat::RGBA16F;
 		Texture->CompressionSettings = T.Image.Format == ERawImageFormat::RGBA32F ? TC_HDR_F32 :
-		    T.Image.Format == ERawImageFormat::RGBA16F ? TC_HDR : TC_BC7;
-		Texture->CompressionNone = T.bUncompressed;
-		Texture->MipGenSettings = TMGS_FromTextureGroup;
+		    T.Image.Format == ERawImageFormat::RGBA16F ? TC_HDR :
+		    Compression == ERETextureCompressionPreset::DefaultDXT ? TC_Default :
+		    Compression == ERETextureCompressionPreset::Normalmap ? TC_Normalmap : TC_BC7;
+		Texture->CompressionNone = T.bUncompressed || (!bHDR && Compression == ERETextureCompressionPreset::Uncompressed);
+		Texture->MipGenSettings = bStandalone ? Request.TextureOptions.MipGenSettings.GetValue() : TMGS_FromTextureGroup;
 		Texture->CompressionNoAlpha = false;
 		if (!Texture->AssetImportData)
 		{
@@ -815,6 +906,11 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	for (const auto& M : Prepared.Materials)
 	{
 		Progress(NSLOCTEXT("RE2UE", "TaskStageMaterials", "Prepare material instances"), TaskStageMaterialsIndex++, Prepared.Materials.Num());
+		if (M.bDefaultSlot)
+		{
+			Materials.Add(UMaterial::GetDefaultMaterial(MD_Surface));
+			continue;
+		}
 		const FString Package = MaterialTargetPackage(Request, Prepared.LogicalPath, M.Data.Name);
 		bool bWrite;
 		auto* Material = CastChecked<UMaterialInstanceConstant>(Acquire(Package, UMaterialInstanceConstant::StaticClass(), bWrite));
@@ -836,39 +932,54 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		});
 		Material->MarkPackageDirty();
 	}
+	UPhysicsAsset* AssignedPhysics = nullptr;
+	UAnimBlueprint* AssignedBlueprint = nullptr;
 	if (bChain)
 	{
 		FString Error;
 		TArray<FString> Warnings;
-		bool bWritePhysics, bWriteBlueprint;
+		bool bWritePhysics;
 		auto* Physics = CastChecked<UPhysicsAsset>(Acquire(Plan[0].Package, UPhysicsAsset::StaticClass(), bWritePhysics));
 		if (bWritePhysics && !BuildChainPhysics(Physics, ChainMesh, Prepared.Chain, Prepared.Source, Error, Warnings))
 		{
 			return Fail(Plan[0].Package, Error);
 		}
-		auto* Blueprint = CastChecked<UAnimBlueprint>(Acquire(Plan[1].Package, UAnimBlueprint::StaticClass(), bWriteBlueprint));
-		if (bWriteBlueprint && !BuildChainAnimation(Blueprint, ChainMesh, Physics, Error))
+		UAnimBlueprint* Blueprint = nullptr;
+		if (Request.ChainOptions.bGeneratePostProcessAnimBP)
 		{
-			return Fail(Plan[1].Package, Error);
-		}
-		if (bWritePhysics && !bWriteBlueprint)
-		{
-			// Deleting a Physics Asset can clear the surviving graph's reference.
-			// Restore only that reference; do not replace a kept user's graph.
-			Blueprint->Modify();
-			Changes.Modified.AddUnique(Blueprint);
-			if (!RepairChainAnimationPhysics(Blueprint, Physics, Error))
+			bool bWriteBlueprint;
+			Blueprint = CastChecked<UAnimBlueprint>(Acquire(Plan[1].Package, UAnimBlueprint::StaticClass(), bWriteBlueprint));
+			if (bWriteBlueprint && !BuildChainAnimation(Blueprint, ChainMesh, Physics, Error, Request.ChainOptions))
 			{
 				return Fail(Plan[1].Package, Error);
 			}
-			ToSave.AddUnique(Blueprint);
-			Issue(Result,
-			    TEXT("ChainReferenceRepaired"),
-			    TEXT("Physics"),
-			    Plan[1].Package,
-			    NSLOCTEXT("RE2UE", "ChainReferenceRepaired", "Restored the Physics Asset reference. Existing Animation Blueprint settings, including gravity, were preserved.").ToString(),
-			    NSLOCTEXT("RE2UE", "RebuildChainSettings", "Enable Override to rebuild both chain assets from the source settings.").ToString(),
-			    false);
+			if (bWritePhysics && !bWriteBlueprint)
+			{
+				// Deleting a Physics Asset can clear the surviving graph's reference.
+				// Restore only that reference; do not replace a kept user's graph.
+				Blueprint->Modify();
+				Changes.Modified.AddUnique(Blueprint);
+				if (!RepairChainAnimationPhysics(Blueprint, Physics, Error))
+				{
+					return Fail(Plan[1].Package, Error);
+				}
+				ToSave.AddUnique(Blueprint);
+				Issue(Result,
+				    TEXT("ChainReferenceRepaired"),
+				    TEXT("Physics"),
+				    Plan[1].Package,
+				    NSLOCTEXT("RE2UE", "ChainReferenceRepaired", "Restored the Physics Asset reference. Existing Animation Blueprint settings, including gravity, were preserved.").ToString(),
+				    NSLOCTEXT("RE2UE", "RebuildChainSettings", "Enable Override to rebuild both chain assets from the source settings.").ToString(),
+				    false);
+			}
+		}
+		if (Request.ChainOptions.bAssignToTargetMesh &&
+		    (ChainMesh->GetPhysicsAsset() != Physics || (Blueprint && ChainMesh->GetPostProcessAnimBlueprint() != Blueprint->GeneratedClass.Get())))
+		{
+			// Save generated assets first. Only assign them immediately before saving the target mesh.
+			AssignedPhysics = Physics;
+			AssignedBlueprint = Blueprint;
+			ToSave.AddUnique(ChainMesh);
 		}
 		for (const FString& Warning : Warnings)
 		{
@@ -880,20 +991,23 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			    NSLOCTEXT("RE2UE", "ReviewChainSimulation", "Preview the generated Physics Asset and Animation Blueprint, and adjust the simulation for your character.").ToString(),
 			    false);
 		}
-		Issue(Result,
-		    TEXT("ChainSetup"),
-		    TEXT("Physics"),
-		    Plan[1].Package,
-		    NSLOCTEXT("RE2UE",
-		        "ChainSetup",
-		        "Assign the generated Animation Blueprint as the Skeletal Mesh's Post Process Anim Blueprint to enable simulation. Existing mesh settings have not been changed.")
-		        .ToString(),
-		    NSLOCTEXT("RE2UE", "ReviewChainSimulation", "Preview the generated Physics Asset and Animation Blueprint, and adjust the simulation for your character.").ToString(),
-		    false);
+		if (Blueprint && !Request.ChainOptions.bAssignToTargetMesh)
+		{
+			Issue(Result,
+			    TEXT("ChainSetup"),
+			    TEXT("Physics"),
+			    Plan[1].Package,
+			    NSLOCTEXT("RE2UE",
+			        "ChainSetup",
+			        "Assign the generated Animation Blueprint as the Skeletal Mesh's Post Process Anim Blueprint to enable simulation. Existing mesh settings have not been changed.")
+			        .ToString(),
+			    NSLOCTEXT("RE2UE", "ReviewChainSimulation", "Preview the generated Physics Asset and Animation Blueprint, and adjust the simulation for your character.").ToString(),
+			    false);
+		}
 	}
 	if (Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank"))
 	{
-		if (HasMotionSourceData(Prepared))
+		if (Request.AnimationOptions.bImportMotionSourceData && HasMotionSourceData(Prepared))
 		{
 			bool bWrite;
 			auto* SourceAsset = CastChecked<UREMotionLibrarySource>(Acquire(TargetPackage(Request, Prepared.LogicalPath, TEXT("ML_")), UREMotionLibrarySource::StaticClass(), bWrite));
@@ -917,7 +1031,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			{
 				FString Error;
 				const FString& MotionSource = Clip.BankEntryIndex == INDEX_NONE ? Prepared.Source : Clip.MotlistSource;
-				if (!BuildAnimation(Sequence, AnimationSkeleton, Clip, MotionSource, Error))
+				if (!BuildAnimation(Sequence, AnimationSkeleton, Clip, MotionSource, Error, Request.AnimationOptions))
 				{
 					return Fail(Package, Error);
 				}
@@ -941,14 +1055,20 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		if (Prepared.Mesh.Bones.IsEmpty())
 		{
 			auto* Mesh = CastChecked<UStaticMesh>(Acquire(MainPackage, UStaticMesh::StaticClass(), bWrite));
-			if (bWrite && !BuildStatic(Mesh, Prepared.Mesh, Materials, Prepared.Source, Error))
+			if (bWrite && !BuildStatic(Mesh, Prepared.Mesh, Materials, Prepared.Source, Error, Request.MeshOptions))
 			{
 				return Fail(MainPackage, Error);
+			}
+			if (bWrite)
+			{
+				auto& Metadata = Mesh->GetOutermost()->GetMetaData();
+				if (Request.MeshOptions.bImportAsStaticMesh) Metadata.SetValue(Mesh, TEXT("RE2UE.ForcedStaticMesh"), TEXT("1"));
+				else Metadata.RemoveValue(Mesh, TEXT("RE2UE.ForcedStaticMesh"));
 			}
 			if (Prepared.ShadowMesh)
 			{
 				auto* Shadow = CastChecked<UStaticMesh>(Acquire(ShadowPackage, UStaticMesh::StaticClass(), bWrite));
-				if (bWrite && !BuildStatic(Shadow, *Prepared.ShadowMesh, Materials, Prepared.Source, Error)) return Fail(ShadowPackage, Error);
+				if (bWrite && !BuildStatic(Shadow, *Prepared.ShadowMesh, Materials, Prepared.Source, Error, Request.MeshOptions)) return Fail(ShadowPackage, Error);
 			}
 		}
 		else
@@ -960,7 +1080,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			{
 				Skeleton = bWrite ? CastChecked<USkeleton>(Acquire(TargetPackage(Request, Prepared.LogicalPath, TEXT("SKEL_")), USkeleton::StaticClass(), bWriteSkeleton)) : Mesh->GetSkeleton();
 			}
-			if (bWrite && !BuildSkeletal(Mesh, Skeleton, Prepared.Mesh, Materials, Prepared.Source, Error, bWriteSkeleton))
+			if (bWrite && !BuildSkeletal(Mesh, Skeleton, Prepared.Mesh, Materials, Prepared.Source, Error, bWriteSkeleton, Request.MeshOptions))
 			{
 				return Fail(MainPackage, Error);
 			}
@@ -968,7 +1088,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			{
 				bool bWriteShadow;
 				auto* Shadow = CastChecked<USkeletalMesh>(Acquire(ShadowPackage, USkeletalMesh::StaticClass(), bWriteShadow));
-				if (bWriteShadow && (!Skeleton || !BuildSkeletal(Shadow, Skeleton, *Prepared.ShadowMesh, Materials, Prepared.Source, Error, false)))
+				if (bWriteShadow && (!Skeleton || !BuildSkeletal(Shadow, Skeleton, *Prepared.ShadowMesh, Materials, Prepared.Source, Error, false, Request.MeshOptions)))
 				{
 					return Fail(ShadowPackage, Skeleton ? Error : TEXT("The kept main mesh has no skeleton for its shadow mesh"));
 				}
@@ -997,14 +1117,30 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		FSavePackageArgs Args;
 		Args.TopLevelFlags = RF_Public | RF_Standalone;
 		Args.SaveFlags = SAVE_NoError;
+		UPhysicsAsset* PreviousPhysics = nullptr;
+		TSubclassOf<UAnimInstance> PreviousBlueprint;
+		if (Object == ChainMesh)
+		{
+			PreviousPhysics = ChainMesh->GetPhysicsAsset();
+			PreviousBlueprint = ChainMesh->GetPostProcessAnimBlueprint();
+			ChainMesh->Modify();
+			ChainMesh->SetPhysicsAsset(AssignedPhysics);
+			if (AssignedBlueprint) ChainMesh->SetPostProcessAnimBlueprint(AssignedBlueprint->GeneratedClass.Get());
+			ChainMesh->MarkPackageDirty();
+		}
 		if (!UPackage::SavePackage(Package, Object, *Filename, Args))
 		{
+			if (Object == ChainMesh)
+			{
+				ChainMesh->SetPhysicsAsset(PreviousPhysics);
+				ChainMesh->SetPostProcessAnimBlueprint(PreviousBlueprint);
+			}
 			return Fail(Package->GetName(), NSLOCTEXT("RE2UE", "UEFailedToSaveTheAsset", "UE failed to save the asset").ToString());
 		}
 	}
-	for (const auto& Target : Plan)
+	for (const UObject* Object : ToSave)
 	{
-		Completed.Add(Target.Package);
+		Completed.Add(Object->GetOutermost()->GetName());
 	}
 	if (SceneChanges)
 	{

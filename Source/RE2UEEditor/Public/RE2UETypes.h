@@ -1,5 +1,8 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "REModelImportSettings.h"
+#include "REMotionImportSettings.h"
+#include "RESceneChainImportSettings.h"
 #include "RE2UETypes.generated.h"
 
 UENUM(BlueprintType)
@@ -24,8 +27,15 @@ enum class ERECheckState : uint8
 UENUM(BlueprintType)
 enum class EREImportMode : uint8
 {
-	OriginalPath,
-	Flat
+	OriginalPath UMETA(DisplayName="Original Path"),
+	Flat UMETA(DisplayName="Single Folder")
+};
+
+UENUM(BlueprintType)
+enum class EREDependencyOverwritePolicy : uint8
+{
+	FollowMain UMETA(DisplayName="Follow Main Asset"),
+	KeepExisting UMETA(DisplayName="Keep Existing Dependencies")
 };
 
 UENUM(BlueprintType)
@@ -166,6 +176,26 @@ struct RE2UEEDITOR_API FREOperationRequest
 	// Optional existing Skeleton for directly selected skeletal meshes.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString MeshSkeleton;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	EREDependencyOverwritePolicy DependencyOverwritePolicy = EREDependencyOverwritePolicy::FollowMain;
+	bool ShouldReplaceDependencies() const
+	{
+		return bReplaceExisting && DependencyOverwritePolicy == EREDependencyOverwritePolicy::FollowMain;
+	}
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FREMeshImportSettings MeshOptions;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FREMaterialImportSettings MaterialOptions;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FRETextureImportSettings TextureOptions;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FREAnimationImportSettings AnimationOptions;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FRELocomotionImportSettings LocomotionOptions;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FREChainImportSettings ChainOptions;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FRESceneImportSettings SceneOptions;
 	// Explicit animation binding; importing animations never modifies this skeleton.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString AnimationSkeleton;

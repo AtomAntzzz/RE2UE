@@ -238,10 +238,10 @@ bool FRELibraryCreatorMeshReadTest::RunTest(const FString&)
 		FREMesh Mesh;
 		const bool bMply = FMemory::Memcmp(Bytes.GetData(), "MPLY", 4) == 0;
 		const auto Reader = bMply ? RE2UE::ReadMply : RE2UE::ReadMesh;
-		TestFalse(TEXT("Full reader still rejects unusable source attributes"), Reader(Bytes, Source, Mesh, Error, EREMeshReadMode::Full));
+		TestFalse(TEXT("Full reader still rejects unusable source attributes"), Reader(Bytes, Source, Mesh, Error, EREMeshReadMode::Full, MAX_int32));
 		TestTrue(TEXT("Expected source attribute error"), Error.Contains(bMply ? TEXT("non-finite UV") : TEXT("unweighted skeletal vertex")));
 		Error.Reset();
-		if (!TestTrue(TEXT("Preview reader accepts the same source"), Reader(Bytes, Source, Mesh, Error, EREMeshReadMode::StaticThumbnail))) return false;
+		if (!TestTrue(TEXT("Preview reader accepts the same source"), Reader(Bytes, Source, Mesh, Error, EREMeshReadMode::StaticThumbnail, 1))) return false;
 		if (!TestEqual(TEXT("One preview LOD"), Mesh.LODs.Num(), 1)) return false;
 		TestTrue(TEXT("Preview has geometry"), !Mesh.LODs[0].Vertices.IsEmpty() && !Mesh.LODs[0].SubMeshes.IsEmpty());
 		TestFalse(TEXT("All preview UVs are finite"), Mesh.LODs[0].Vertices.ContainsByPredicate([](const FREVertex& Vertex)

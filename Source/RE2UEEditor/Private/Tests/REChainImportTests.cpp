@@ -144,6 +144,16 @@ bool FREChainRealImportTest::RunTest(const FString&)
         TestEqual(TEXT("Original chain source version"), Prepared.Chain.Version, uint32(Index == 0 ? 17 : 55));
         TestEqual(TEXT("Original format identity"), Prepared.Chain.bChain2, Index == 0);
         if (!TestTrue(TEXT("Real chain contains usable groups"), !Prepared.Chain.Groups.IsEmpty())) return false;
+        if (Prepared.Chain.Groups.Num() > 1)
+        {
+            FREOperationRequest Subset;
+            const int32 OmittedGroup = Prepared.Chain.Groups[0].Index;
+            Subset.ChainOptions.GroupSelections.FindOrAdd(Entry.Key).ExcludedIndices.Add(OmittedGroup);
+            const auto Partial = RE2UE::Prepare(Library, Entry, Binding, true, nullptr, nullptr, {}, false, EREMeshReadMode::Full, false, &Subset);
+            TestEqual(TEXT("Selected source chain groups prepare"), Partial.Result.Outcome, EREItemOutcome::Validated);
+            TestEqual(TEXT("One unchecked group omitted"), Partial.Chain.Groups.Num(), Prepared.Chain.Groups.Num() - 1);
+            TestFalse(TEXT("Excluded source group is absent"), Partial.Chain.Groups.ContainsByPredicate([OmittedGroup](const auto& Group) { return Group.Index == OmittedGroup; }));
+        }
         const auto Targets = RE2UE::Targets(Prepared, Request);
         if (!TestEqual(TEXT("Each source produces two native assets"), Targets.Num(), 2)) return false;
         TestEqual(TEXT("First output is native PhysicsAsset"), Targets[0].Class, UPhysicsAsset::StaticClass());
@@ -189,6 +199,31 @@ bool FREChainRealImportTest::RunTest(const FString&)
         TestEqual(TEXT("Override replaces rather than appends constraints"), Physics->ConstraintSetup.Num(), ConstraintCount);
         TestTrue(TEXT("Mesh physics assignment is unchanged"), Mesh->GetPhysicsAsset() == OriginalPhysics);
         TestTrue(TEXT("Mesh post-process assignment is unchanged"), Mesh->GetPostProcessAnimBlueprint() == OriginalPostProcess);
+        if (Index == 0)
+        {
+            FREOperationRequest Mount = Request;
+            Mount.FlatTarget /= TEXT("Mount");
+            const FString TestMeshPackage = Mount.FlatTarget / TEXT("SK_AssignmentFixture");
+            auto* Target = DuplicateObject<USkeletalMesh>(Mesh, CreatePackage(*TestMeshPackage), TEXT("SK_AssignmentFixture"));
+            Mount.ChainTargetMesh = Target->GetPathName();
+            Mount.ChainOptions.bAssignToTargetMesh = true;
+            Mount.ChainOptions.bGeneratePostProcessAnimBP = false;
+            Completed.Reset();
+            Result = Prepared.Result;
+            if (!TestTrue(TEXT("Generate and mount physics without a blueprint"), RE2UE::ImportPrepared(Prepared, Mount, Completed, Result))) return false;
+            TestNotNull(TEXT("Generated physics asset assigned"), Target->GetPhysicsAsset());
+            TestTrue(TEXT("Physics-only preserves existing blueprint assignment"), Target->GetPostProcessAnimBlueprint() == OriginalPostProcess);
+            TestFalse(TEXT("Mount target remains owned by its original import"), Result.Assets.Contains(TestMeshPackage));
+            TestFalse(TEXT("Mount does not create unrequested blueprint"), FPackageName::DoesPackageExist(RE2UE::TargetPackage(Mount, Prepared.LogicalPath, TEXT("ABP_"))));
+            Mount.bReplaceExisting = false;
+            Mount.ChainOptions.bGeneratePostProcessAnimBP = true;
+            Completed.Reset();
+            Result = Prepared.Result;
+            if (!TestTrue(TEXT("Keep existing physics and mount new post-process blueprint"), RE2UE::ImportPrepared(Prepared, Mount, Completed, Result))) return false;
+            auto* AssignedBlueprint = CastChecked<UAnimBlueprint>(RE2UE::ExistingAsset(Result.MainAsset));
+            TestTrue(TEXT("Generated post-process class assigned"), Target->GetPostProcessAnimBlueprint() == AssignedBlueprint->GeneratedClass.Get());
+            TestTrue(TEXT("Mesh assignment package persisted"), FPackageName::DoesPackageExist(TestMeshPackage));
+        }
         auto Fixture = MakeShared<FJsonObject>();
         Fixture->SetStringField(TEXT("source"), Prepared.Source);
         Fixture->SetStringField(TEXT("logical_path"), Prepared.LogicalPath);
