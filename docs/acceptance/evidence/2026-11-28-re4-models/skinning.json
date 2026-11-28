@@ -1,0 +1,857 @@
+{
+  "readable": 25,
+  "failed": 0,
+  "samples": [
+    {
+      "source": "_chainsaw/environment/sm/sm7x/sm74/sm74_537/sm74_537_00.mesh.221108797",
+      "skin_sha1": [
+        "bb5be51332c094a5904611134061028da97ab286"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm4x/sm40/sm40_503/sm40_503_00.mesh.221108797",
+      "skin_sha1": [
+        "775ddc6111b322f10a4989aa3498a7bb4bc8eb68",
+        "7a89cb8e8e80033b591e9d839fa89b5d74d6a751",
+        "7a89cb8e8e80033b591e9d839fa89b5d74d6a751",
+        "18796a7b7f747e0814025bfd695959bb69394722"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm4x/sm40/sm40_504/sm40_504_00.mesh.221108797",
+      "skin_sha1": [
+        "b36648d57c49e5346a0480d1e7e61d87a568d563",
+        "74f151fe066f5d15d25ccba5c75ed45702d11b97",
+        "74f151fe066f5d15d25ccba5c75ed45702d11b97",
+        "18796a7b7f747e0814025bfd695959bb69394722"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm4x/sm40/sm40_505/sm40_505_00.mesh.221108797",
+      "skin_sha1": [
+        "f0600b5cba4aa8bd9c1d8b8fa39918c9499cb50e"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm5x/sm52/sm52_540/sm52_540_13.mesh.221108797",
+      "skin_sha1": [
+        "b5a0806de94936b4702959bc6b78591d30a10038"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm84/sm84_758/sm84_758_01.mesh.221108797",
+      "skin_sha1": [
+        "b3b842a60a5562dc8fb2e8fc9539d9ae45167131",
+        "20a4aa4e31168ddc1dedd3b1bd247eac35b6c366",
+        "dd2c8e67f93d28502ec52134d3d22a80421c60d0"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm84/sm84_758/sm84_758_02.mesh.221108797",
+      "skin_sha1": [
+        "2da30cc75337297391b2d138cb011ed209d4d979",
+        "6e792ae14d51acd0c21ab098cbb5314eb15bebae",
+        "9633f20a914d1e2bfdc31df3b58562729ed848e9"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm84/sm84_758/sm84_758_03.mesh.221108797",
+      "skin_sha1": [
+        "b3b842a60a5562dc8fb2e8fc9539d9ae45167131",
+        "d26fb8a4375e78d94e6ca45773b176c2d848e1c4",
+        "eecd57aeafe3e6c7405c34527886cacd19c3c6c2"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm84/sm84_886/sm84_886_01.mesh.221108797",
+      "skin_sha1": [
+        "bedc36df443b69b9e1786e1744c1e402a5a1e6a0"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm4x/sm40/sm40_514/sm40_514_00.mesh.221108797",
+      "skin_sha1": [
+        "1a937258904284db2f13afcc1e3bb8ece58569a8",
+        "9f0994e7cb45631d45dc13eb17ad4279a0344fc1",
+        "6c77ed7cdaa62552229ecbe6da68bdc819adebdd"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm84/sm84_574/sm84_574_00.mesh.221108797",
+      "skin_sha1": [
+        "ea8075b11fb837ceeb29d286716e05d65e1c1b6a"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm82/sm82_513/sm82_513_00.mesh.221108797",
+      "skin_sha1": [
+        "2f740cd6bc99ffa83df34ea11599f5d0e0d34676"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm84/sm84_830/sm84_830_00.mesh.221108797",
+      "skin_sha1": [
+        "73a7a67c955e247d8218050cc370fb2437789aac"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm82/sm82_594/sm82_594_00.mesh.221108797",
+      "skin_sha1": [
+        "faff6625fcfb0de2f03c931ff8f05c788fab639c"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm84/sm84_547/sm84_547_00.mesh.221108797",
+      "skin_sha1": [
+        "ace3b82b5bc56c0879b3aab5fe90ea3d2594daee"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm5x/sm59/sm59_541/sm59_541_00.mesh.221108797",
+      "skin_sha1": [
+        "c595d21fa88eae922e29f9ded43f01449f8c4ee8"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm82/sm82_535/sm82_535_00.mesh.221108797",
+      "skin_sha1": [
+        "d8c8dd50c3b25e7bc89d7cc4aa9a81669b1dfeff",
+        "278f5a6a6f6aa586206b17ad01a334984b7476db",
+        "d8189946e342cf2320f7640ef2bdd5d99320e705"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm82/sm82_535/sm82_535_01.mesh.221108797",
+      "skin_sha1": [
+        "a32faf8bfc4cd812210a415dcf250a309bd39581",
+        "4fbcf0d949bfd06a3fda9b976f64d2b625b8d791",
+        "7295a98112263b8cbfd06dc2558fe251396e251b"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm82/sm82_536/sm82_536_00.mesh.221108797",
+      "skin_sha1": [
+        "3be396d56fd0eeee77e0539a52f2e1438d68d15a",
+        "8ce888b1e2a8773d92636ac6cdc46097513290fd",
+        "19237e982a691a2a109a69187d13a0342bc37ee6"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm82/sm82_542/sm82_542_00.mesh.221108797",
+      "skin_sha1": [
+        "995d7729f39193c977d74de0406119e51f3de045",
+        "87892693230dfc517e15b6a1dcc45ce48db48742",
+        "87892693230dfc517e15b6a1dcc45ce48db48742"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm82/sm82_542/sm82_542_01.mesh.221108797",
+      "skin_sha1": [
+        "e560e0c144e9d1ba1ba13e5fc1761979f63eff4d",
+        "433b08c5eb0627eeee2943bee12b044eaa1be865",
+        "433b08c5eb0627eeee2943bee12b044eaa1be865"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm8x/sm84/sm84_907/sm84_907_01.mesh.221108797",
+      "skin_sha1": [
+        "ad47f9eab867bcbf034504efb22b6c308f6e5dcc"
+      ]
+    },
+    {
+      "source": "_chainsaw/environment/sm/sm6x/sm61/sm61_575/sm61_575_00.mesh.221108797",
+      "skin_sha1": [
+        "e1667c8ceeccdafcf6c3ebb9ad38d22afcf99093"
+      ]
+    },
+    {
+      "source": "_chainsaw/character/ch/chc0/chc003/00/00/chc003_00_00.mesh.221108797",
+      "skin_sha1": [
+        "e59caf6ddc7dc5c7727d332eb15673a812c808b9",
+        "8111542027d8761912867a7dce110bfe75f55446",
+        "0e53e0b219ad9ef95ee3848c2667b985fb09f4bd",
+        "5d8f20dc7a5cb59f8b475f29dadd6450e4ee0e47"
+      ]
+    },
+    {
+      "source": "_chainsaw/character/ch/chd6/chd600/21/chd600_21.mesh.221108797",
+      "skin_sha1": [
+        "b4e5e8a3f203d5f0aad3ffc5d7609c7ca0ea6eca",
+        "9121bb280581c203fe9b2e29d7d99bf1c63b3f39",
+        "59799dd8dac399777b956f91600b53a6adc10854",
+        "4103b829756b762e254aa6fff3e915e0c62f32b6"
+      ]
+    }
+  ],
+  "service": [
+    {
+      "key": "RE4|RE4|re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh||",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "InvalidMesh",
+          "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh.221108797: UV at offset 0xf5a94: non-finite UV"
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/character/ch/chc0/chc003/00/00/chc003_00_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "3 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "SurfaceApproximation",
+          ""
+        ],
+        [
+          "SurfaceApproximation",
+          ""
+        ],
+        [
+          "DefaultMaterialSlot",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/character/ch/chd6/chd600/21/chd600_21.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "3,909 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm4x/sm40/sm40_503/sm40_503_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "1,762 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm4x/sm40/sm40_504/sm40_504_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "1,004 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm4x/sm40/sm40_505/sm40_505_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "624 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm4x/sm40/sm40_514/sm40_514_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "16,122 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm5x/sm52/sm52_540/sm52_540_13.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "509 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm5x/sm59/sm59_517/sm59_517_00.mesh||",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "InvalidMesh",
+          "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_chainsaw/environment/sm/sm5x/sm59/sm59_517/sm59_517_00.mesh.221108797: UV at offset 0x74c868: non-finite UV"
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm5x/sm59/sm59_541/sm59_541_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "SurfaceApproximation",
+          ""
+        ],
+        [
+          "SurfaceApproximation",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm6x/sm61/sm61_575/sm61_575_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "MissingMaterial",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm7x/sm74/sm74_537/sm74_537_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm82/sm82_513/sm82_513_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "32,633 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "SurfaceApproximation",
+          ""
+        ],
+        [
+          "SurfaceApproximation",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm82/sm82_535/sm82_535_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "13,291 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm82/sm82_535/sm82_535_01.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "19,012 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm82/sm82_536/sm82_536_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "13,439 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm82/sm82_542/sm82_542_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "20,610 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm82/sm82_542/sm82_542_01.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "26,205 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm82/sm82_594/sm82_594_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "569 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm84/sm84_547/sm84_547_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "11,835 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm84/sm84_574/sm84_574_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "988 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm84/sm84_758/sm84_758_01.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "5,239 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm84/sm84_758/sm84_758_02.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "5,333 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm84/sm84_758/sm84_758_03.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "5,277 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm84/sm84_761/sm84_761_02.mesh||",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "InvalidMesh",
+          "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_chainsaw/environment/sm/sm8x/sm84/sm84_761/sm84_761_02.mesh.221108797: UV at offset 0x29170: non-finite UV"
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm84/sm84_830/sm84_830_00.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "27,922 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "SurfaceApproximation",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm84/sm84_886/sm84_886_01.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm84/sm84_907/sm84_907_01.mesh||",
+      "check": "<RECheckState.WARNING: 2>",
+      "issues": [
+        [
+          "ImplicitRootSkinning",
+          "8,319 vertices use the implicit root bone. Their animated deformation has not been verified against the game."
+        ],
+        [
+          "MissingSource",
+          ""
+        ],
+        [
+          "SharedMaterialFile",
+          ""
+        ],
+        [
+          "ApproximateMaterial",
+          ""
+        ]
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "name": "sm40_503_00",
+      "path": "/Game/RE4Acceptance/Models/sm40_503_00/SK_sm40_503_00",
+      "source": "_chainsaw/environment/sm/sm4x/sm40/sm40_503/sm40_503_00.mesh",
+      "stats": {
+        "type": "SkeletalMesh",
+        "skeleton": "/Game/RE4Acceptance/Models/sm40_503_00/SKEL_sm40_503_00.SKEL_sm40_503_00",
+        "lods": 4
+      },
+      "pid": 4480,
+      "issues": [
+        "ApproximateMaterial",
+        "ImplicitRootSkinning",
+        "MissingSource",
+        "SharedMaterialFile"
+      ]
+    },
+    {
+      "name": "chd600_21",
+      "path": "/Game/RE4Acceptance/Models/chd600_21/SK_chd600_21",
+      "source": "_chainsaw/character/ch/chd6/chd600/21/chd600_21.mesh",
+      "stats": {
+        "type": "SkeletalMesh",
+        "skeleton": "/Game/RE4Acceptance/Models/chd600_21/SKEL_chd600_21.SKEL_chd600_21",
+        "lods": 4
+      },
+      "pid": 4480,
+      "issues": [
+        "ApproximateMaterial",
+        "ChainOwnerUnresolved",
+        "ImplicitRootSkinning"
+      ]
+    },
+    {
+      "name": "sm74_537_00",
+      "path": "/Game/RE4Acceptance/Models/sm74_537_00/SM_sm74_537_00",
+      "source": "_chainsaw/environment/sm/sm7x/sm74/sm74_537/sm74_537_00.mesh",
+      "stats": {
+        "type": "StaticMesh",
+        "lods": 1
+      },
+      "pid": 4480,
+      "issues": [
+        "ApproximateMaterial",
+        "MissingSource",
+        "SharedMaterialFile"
+      ]
+    }
+  ],
+  "reload_and_pose": [
+    {
+      "name": "sm40_503_00",
+      "pid": 63040,
+      "matched": true,
+      "vertices": 651,
+      "root": "root",
+      "child": "_00",
+      "shift_cm": 17,
+      "child_static_vertices": 651,
+      "child_moved_vertices": 0,
+      "root_shifted_vertices": 651
+    },
+    {
+      "name": "chd600_21",
+      "pid": 63040,
+      "matched": true,
+      "vertices": 7940,
+      "root": "Spine_2",
+      "child": "Tentacle_Body",
+      "shift_cm": 17,
+      "child_static_vertices": 900,
+      "child_moved_vertices": 7040,
+      "root_shifted_vertices": 7940
+    },
+    {
+      "name": "sm74_537_00",
+      "pid": 63040,
+      "matched": true
+    }
+  ]
+}

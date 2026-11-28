@@ -46,18 +46,19 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	const FHeaderOffsets Header = bDmc5 ? FHeaderOffsets{24, 80, 48, 96, 104, 120} :
 	    bCurrent ? FHeaderOffsets{48, 88, 120, 128, 136, 152} :
 	    FHeaderOffsets{32, 72, 104, 112, 120, uint8(bLegacyRE4 ? 144 : 136)};
-	Mesh.bHasDedicatedShadow = bDmc5 && R.Read<uint64>(32, TEXT("shadow LOD header")) != 0;
-	const bool bShadow = Mode == EREMeshReadMode::Dmc5Shadow;
-	if (bShadow && !bDmc5) return R.Fail(TEXT("shadow LOD"), 4, TEXT("expected a DMC5 MESH"));
-	const uint64 Main = R.Read<uint64>(bShadow ? 32 : Header.Main, TEXT("LOD header"));
-	if (bShadow && !Main) return R.Fail(TEXT("shadow LOD"), 32, TEXT("no dedicated shadow geometry"));
 	const uint64 BaseVB = R.Read<uint64>(Header.Vertex, TEXT("vertex header"));
+	const uint64 ShadowHeader = bDmc5 ? R.Read<uint64>(32, TEXT("shadow LOD header")) : bLegacyRE4 ? R.Read<uint64>(40, TEXT("shadow LOD header")) : 0;
+	// RE4 also stores a shadow LOD list when it reuses the main declarations and geometry.
+	Mesh.bHasDedicatedShadow = ShadowHeader && (bDmc5 || R.Read<uint16>(BaseVB + 34, TEXT("total elements")) > R.Read<uint16>(BaseVB + 32, TEXT("main elements")));
+	const bool bShadow = Mode == EREMeshReadMode::DedicatedShadow;
+	if (bShadow && !Mesh.bHasDedicatedShadow) return R.Fail(TEXT("shadow LOD"), Header.Main + 8, TEXT("no dedicated shadow geometry"));
+	const uint64 Main = bShadow ? ShadowHeader : R.Read<uint64>(Header.Main, TEXT("LOD header"));
 	const uint64 BoneHeader = R.Read<uint64>(Header.Skeleton, TEXT("bone header"));
 	const uint64 MaterialIndices = R.Read<uint64>(Header.MaterialNames, TEXT("material names"));
 	const uint64 BoneIndices = R.Read<uint64>(Header.BoneNames, TEXT("bone names"));
 	const uint64 Names = R.Read<uint64>(Header.Names, TEXT("name table"));
-	const uint64 Occlusion = bDmc5 ? R.Read<uint64>(40, TEXT("occlusion LOD")) : bCurrent ? R.Read<uint64>(64, TEXT("occlusion LOD")) : 0;
-	const bool bOcclusionOnly = (bPragmata || bDmc5) && !Main && Occlusion && !NameCount && !MaterialIndices && !BoneHeader;
+	const uint64 Occlusion = bDmc5 ? R.Read<uint64>(40, TEXT("occlusion LOD")) : bLegacyRE4 ? R.Read<uint64>(48, TEXT("occlusion LOD")) : bCurrent ? R.Read<uint64>(64, TEXT("occlusion LOD")) : 0;
+	const bool bOcclusionOnly = (bPragmata || bDmc5 || bLegacyRE4) && !Main && Occlusion && !NameCount && !MaterialIndices && !BoneHeader;
 	if (!Main && !bOcclusionOnly) return R.Fail(TEXT("LOD header"), Header.Main, TEXT("missing main geometry"));
 	if (!R.Range(bOcclusionOnly ? Occlusion : Main, bOcclusionOnly ? 16 : 72, 1, TEXT("LOD header")) || !R.Range(BaseVB, 48, 1, TEXT("vertex header")) || !R.Range(Names, NameCount, 8, TEXT("name table")))
 	{
@@ -138,9 +139,9 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			Palette.Add(Index);
 		}
 	}
-	// DMC5's additional bone bound corresponds to the root after the stored palette.
-	const uint64 Bounds = bDmc5 ? R.Read<uint64>(72, TEXT("bone bounds")) : 0;
-	const bool bRootBone = bDmc5 && !Mesh.Bones.IsEmpty() && Mesh.Bones[0].Parent == INDEX_NONE;
+	// An additional bone bound denotes the implicit root after the stored palette.
+	const uint64 Bounds = bDmc5 ? R.Read<uint64>(72, TEXT("bone bounds")) : bLegacyRE4 ? R.Read<uint64>(96, TEXT("bone bounds")) : 0;
+	const bool bRootBone = (bDmc5 || bLegacyRE4) && !Mesh.Bones.IsEmpty() && Mesh.Bones[0].Parent == INDEX_NONE;
 	bool bTrailingRoot = false;
 	if (bRootBone && Bounds)
 	{
@@ -244,7 +245,10 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			return R.Fail(TEXT("index buffer"), VB + 16, TEXT("overlaps vertex buffer"));
 		if (bShadow)
 		{
-			const uint32 Start = R.Read<uint32>(VB + 36, TEXT("secondary index offset"));
+			const uint32 StoredStart = R.Read<uint32>(VB + 36, TEXT("secondary index offset"));
+			// RE4 measures from VertexStart. DMC5 measures from its separate index buffer.
+			if (bLegacyRE4 && StoredStart <= SecondSize) return R.Fail(TEXT("secondary index offset"), VB + 36, TEXT("outside index buffer"));
+			const uint32 Start = bLegacyRE4 ? StoredStart - SecondSize : StoredStart;
 			if (!Start || Start >= Buffer.IndexBytes) return R.Fail(TEXT("secondary index offset"), VB + 36, TEXT("invalid secondary buffer"));
 			Buffer.IndexData += Start;
 			Buffer.IndexBytes -= Start;
@@ -391,6 +395,18 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 							if (bThumbnail)
 							{
 								if (!Palette.IsEmpty() && Geometry.Read<uint64>(A + 8, TEXT("weight bytes")) == 0 && (!bExtra || Geometry.Read<uint32>(Extra + 8, TEXT("extra weights")) == 0)) ++UnweightedVertices;
+								break;
+							}
+							// RE4 attachment meshes without a palette or bounds have no bone indices to remap.
+							// The 19 weighted files use the sole implicit root. Four zero-weight files remain static.
+							if (bLegacyRE4 && bRootBone && !Bounds && Palette.IsEmpty())
+							{
+								if (Geometry.Read<uint64>(A + 8, TEXT("rigid weight bytes")) != 0)
+								{
+									Vertex.Bones[0] = 0;
+									Vertex.Weights[0] = 1.f;
+									++Mesh.ImplicitRootVertices;
+								}
 								break;
 							}
 							if (bPackedBones && Palette.Num() > 1024)

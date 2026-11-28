@@ -593,7 +593,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		if (Mode == EREMeshReadMode::Full && !bSceneContext && Out.Mesh.bHasDedicatedShadow)
 		{
 			Out.ShadowMesh = MakeShared<FREMesh>();
-			if (!ReadMesh(Bytes, Out.Source, *Out.ShadowMesh, Error, EREMeshReadMode::Dmc5Shadow))
+			if (!ReadMesh(Bytes, Out.Source, *Out.ShadowMesh, Error, EREMeshReadMode::DedicatedShadow))
 			{
 				Block(TEXT("InvalidShadowMesh"), Out.Source, Error);
 				return Out;

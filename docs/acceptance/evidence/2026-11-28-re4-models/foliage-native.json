@@ -1,0 +1,190 @@
+[
+  {
+    "name": "sm15_518_02.stmesh",
+    "asset": "/Game/RE4Acceptance/Models/sm15_518_02/SM_sm15_518_02",
+    "pid": 53176,
+    "reloadPid": 63796,
+    "task": "5F69036A44CF8D393FE7CCAD6AE3842C",
+    "native": {
+      "type": "StaticMesh",
+      "skeleton": null,
+      "lods": [
+        {
+          "vertices": 12224,
+          "triangles": 11427,
+          "sections": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "vertices": 8542,
+          "triangles": 7877,
+          "sections": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "vertices": 4147,
+          "triangles": 4077,
+          "sections": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "vertices": 1754,
+          "triangles": 1967,
+          "sections": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "vertices": 42,
+          "triangles": 28,
+          "sections": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "slots": [
+        [
+          "M_Peeling_Mat",
+          "/Game/RE4Acceptance/Models/sm15_518_02/MI_M_Peeling_Mat.MI_M_Peeling_Mat"
+        ],
+        [
+          "M_Bark_Mat",
+          "/Game/RE4Acceptance/Models/sm15_518_02/MI_M_Bark_Mat.MI_M_Bark_Mat"
+        ],
+        [
+          "M_Betula_Leaf_Mat",
+          "/Game/RE4Acceptance/Models/sm15_518_02/MI_M_Betula_Leaf_Mat.MI_M_Betula_Leaf_Mat"
+        ],
+        [
+          "sm15_518_02_Billboard_Mat",
+          "/Game/RE4Acceptance/Models/sm15_518_02/MI_sm15_518_02_Billboard_Mat.MI_sm15_518_02_Billboard_Mat"
+        ]
+      ]
+    },
+    "issues": [
+      {
+        "code": "SurfaceApproximation",
+        "message": "NRRT blue transmission and the source intensity use native foliage shading. Source scattering profiles, backface-normal adjustments and animated surface effects are not reproduced."
+      },
+      {
+        "code": "SurfaceApproximation",
+        "message": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+      },
+      {
+        "code": "SurfaceApproximation",
+        "message": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+      },
+      {
+        "code": "SurfaceApproximation",
+        "message": "NRRT blue transmission and the source intensity use native foliage shading. Source scattering profiles, backface-normal adjustments and animated surface effects are not reproduced."
+      },
+      {
+        "code": "SurfaceApproximation",
+        "message": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+      },
+      {
+        "code": "SurfaceApproximation",
+        "message": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+      },
+      {
+        "code": "ApproximateMaterial",
+        "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      }
+    ]
+  },
+  {
+    "name": "sm15_520_00.stmesh",
+    "asset": "/Game/RE4Acceptance/Models/sm15_520_00/SM_sm15_520_00",
+    "pid": 53176,
+    "reloadPid": 63796,
+    "task": "4DEB74684AD91EBCFD8719B2E51E3B94",
+    "native": {
+      "type": "StaticMesh",
+      "skeleton": null,
+      "lods": [
+        {
+          "vertices": 2531,
+          "triangles": 3080,
+          "sections": [
+            0,
+            1
+          ]
+        },
+        {
+          "vertices": 2199,
+          "triangles": 2660,
+          "sections": [
+            0,
+            1
+          ]
+        },
+        {
+          "vertices": 1180,
+          "triangles": 1362,
+          "sections": [
+            0,
+            1
+          ]
+        },
+        {
+          "vertices": 260,
+          "triangles": 200,
+          "sections": [
+            0,
+            1
+          ]
+        }
+      ],
+      "slots": [
+        [
+          "M_Bark_01_Mat",
+          "/Game/RE4Acceptance/Models/sm15_520_00/MI_M_Bark_01_Mat.MI_M_Bark_01_Mat"
+        ],
+        [
+          "M_Branch_01_Mat",
+          "/Game/RE4Acceptance/Models/sm15_520_00/MI_M_Branch_01_Mat.MI_M_Branch_01_Mat"
+        ]
+      ]
+    },
+    "issues": [
+      {
+        "code": "SurfaceApproximation",
+        "message": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+      },
+      {
+        "code": "DefaultOpacity",
+        "message": "No supported opacity mask is available. The material will be imported as opaque."
+      },
+      {
+        "code": "SurfaceApproximation",
+        "message": "NRRT blue transmission and the source intensity use native foliage shading. Source scattering profiles, backface-normal adjustments and animated surface effects are not reproduced."
+      },
+      {
+        "code": "SurfaceApproximation",
+        "message": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+      },
+      {
+        "code": "ApproximateMaterial",
+        "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      }
+    ]
+  }
+]

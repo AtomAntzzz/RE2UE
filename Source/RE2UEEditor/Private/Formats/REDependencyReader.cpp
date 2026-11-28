@@ -11,9 +11,10 @@ bool RE2UE::ReadMeshMaterialNames(TConstArrayView<uint8> Bytes, const FString& S
 	const uint32 Magic = Reader.Read<uint32>(0, TEXT("magic"));
 	if (Magic == 0x384d5453)
 	{
-		const bool bKnown = Source.EndsWith(TEXT(".stmesh.241111606")) || Source.EndsWith(TEXT(".stmesh.260209350")) || Source.EndsWith(TEXT(".stmesh.251008524"));
+		const bool bRE4 = Source.EndsWith(TEXT(".stmesh.221108255"));
+		const bool bKnown = bRE4 || Source.EndsWith(TEXT(".stmesh.241111606")) || Source.EndsWith(TEXT(".stmesh.260209350")) || Source.EndsWith(TEXT(".stmesh.251008524"));
 		const uint32 Buffer = Reader.Read<uint32>(12, TEXT("STM8 buffer descriptor"));
-		if (!bKnown || Reader.Read<uint32>(4, TEXT("STM8 reserved")) || Reader.Read<uint32>(8, TEXT("STM8 runtime offset")) != 16 || Buffer < 16 + 0x480)
+		if (!bKnown || Reader.Read<uint32>(4, TEXT("STM8 reserved")) || Reader.Read<uint32>(8, TEXT("STM8 runtime offset")) != 16 || Buffer < 16u + (bRE4 ? 0x470u : 0x480u))
 			return Reader.Fail(TEXT("STM8 header"), 0, TEXT("unsupported STM8 material profile"));
 		if (!Reader.Range(16, Buffer - 16, 1, TEXT("STM8 runtime metadata"))) return false;
 		FREBinaryReader Runtime(Bytes.Slice(16, int32(Buffer - 16)), Source + TEXT(" [STM8 runtime]"), Error);
@@ -69,8 +70,8 @@ bool RE2UE::ReadMeshMaterialNames(TConstArrayView<uint8> Bytes, const FString& S
 	else
 	{
 		const uint64 Main = Reader.Read<uint64>(bDmc5 ? 24 : bCurrent ? 48 : 32, TEXT("LOD header"));
-		if ((bDmc5 || Version == 250707828) && !Main && !NameCount && !MaterialIndices &&
-		    Reader.Read<uint64>(bDmc5 ? 40 : 64, TEXT("occlusion LOD")) && !Reader.Read<uint64>(bDmc5 ? 48 : 120, TEXT("bone header")))
+		if ((bDmc5 || bLegacyRE4 || Version == 250707828) && !Main && !NameCount && !MaterialIndices &&
+		    Reader.Read<uint64>(bDmc5 ? 40 : bLegacyRE4 ? 48 : 64, TEXT("occlusion LOD")) && !Reader.Read<uint64>(bDmc5 ? 48 : bLegacyRE4 ? 104 : 120, TEXT("bone header")))
 		{
 			Names = {TEXT("Occlusion")};
 			return Reader.Ok();

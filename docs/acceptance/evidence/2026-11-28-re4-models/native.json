@@ -1,0 +1,284 @@
+[
+  {
+    "source": "_chainsaw/character/ch/cha0/cha008/00/cha008_00.mesh",
+    "target": "/Game/RE4Acceptance/Models/cha008_00/SK_cha008_00",
+    "importPid": 34984,
+    "reloadPid": 16756,
+    "task": "453209FC48C492300EE0FDA3BBDDE64C",
+    "slotNames": [
+      "Cloth_Tex01_Mat",
+      "Cotton_Small_Tex01_Mat",
+      "Emblem_Mat",
+      "Cotton_Tex01_Mat",
+      "RubberBelt_Tex01_Mat",
+      "MagicTape_Mat",
+      "Metal_Tex01_Mat",
+      "Cotton_Big_Tex01_Mat",
+      "Sleeve_Mat",
+      "Leather_Tex01_Mat",
+      "Skin_Mat",
+      "Metal_Tex02_Mat",
+      "Display_Mat",
+      "Leather_Tex02_Mat",
+      "Cotton_Big_Tex02_Mat",
+      "Cotton_Tex02_Mat",
+      "CootonBelt_Tex01_Mat",
+      "wp4000_00_2_mat"
+    ],
+    "lods": [
+      {
+        "vertices": 45614,
+        "sections": 18
+      },
+      {
+        "vertices": 26623,
+        "sections": 18
+      },
+      {
+        "vertices": 13491,
+        "sections": 18
+      },
+      {
+        "vertices": 5395,
+        "sections": 17
+      }
+    ],
+    "skeleton": "/Game/RE4Acceptance/Models/cha008_00/SKEL_cha008_00.SKEL_cha008_00",
+    "issueCodes": [
+      "ApproximateMaterial",
+      "ChainBindingWarning",
+      "ChainNativeApproximation",
+      "IncompatibleTextureShape",
+      "MissingSurfaceEffect",
+      "SurfaceApproximation"
+    ],
+    "camera": [
+      15.360000000000003,
+      153.60000000000002,
+      148.432,
+      -6.8091336583077835,
+      -95.71059313749964,
+      -8.790316721885603e-08
+    ]
+  },
+  {
+    "source": "_chainsaw/environment/sm/sm2x/sm23/sm23_352/sm23_352_00.mesh",
+    "target": "/Game/RE4Acceptance/Models/sm23_352_00/SM_sm23_352_00",
+    "importPid": 34984,
+    "reloadPid": 16756,
+    "task": "35D8FA8E4CBBA267D66F51BAD3ECCCB5",
+    "slotNames": [
+      "sm14_522_A_Mat__Env_Default_AlphaTest",
+      "st50_EntranceWall_D_Mat__Env_Decal",
+      "sm82_519_A_Mat__Env_Default",
+      "sm82_519_B_Mat__Env_Default",
+      "sm82_519_C_Mat__Env_Default",
+      "sm82_519_D_Mat__Env_Default",
+      "sm82_519_E_Mat__Env_Default",
+      "sm82_508_A_Mat__Env_Default"
+    ],
+    "lods": [
+      {
+        "vertices": 54070,
+        "triangles": 40992,
+        "sections": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ],
+    "skeleton": null,
+    "issueCodes": [
+      "ApproximateMaterial",
+      "MissingSource",
+      "SharedMaterialFile"
+    ],
+    "camera": [
+      3871.3875439453127,
+      707.3203933715821,
+      277.0318889007568,
+      -6.809133658307786,
+      -95.71059313749966,
+      -8.79031674176407e-08
+    ]
+  },
+  {
+    "source": "_chainsaw/environment/sm/sm1x/sm15/sm15_518/sm15_518_02.stmesh",
+    "target": "/Game/RE4Acceptance/Models/sm15_518_02/SM_sm15_518_02",
+    "importPid": 34984,
+    "reloadPid": 16756,
+    "task": "23CC23E84D0E1B7CE1680E929EA82203",
+    "slotNames": [
+      "M_Peeling_Mat",
+      "M_Bark_Mat",
+      "M_Betula_Leaf_Mat",
+      "sm15_518_02_Billboard_Mat"
+    ],
+    "lods": [
+      {
+        "vertices": 12224,
+        "triangles": 11427,
+        "sections": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "vertices": 8542,
+        "triangles": 7877,
+        "sections": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "vertices": 4147,
+        "triangles": 4077,
+        "sections": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "vertices": 1754,
+        "triangles": 1967,
+        "sections": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "vertices": 42,
+        "triangles": 28,
+        "sections": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "skeleton": null,
+    "issueCodes": [
+      "AmbiguousMaterial",
+      "ApproximateMaterial",
+      "MissingMaterial",
+      "MissingSource"
+    ],
+    "camera": [
+      7939.390625,
+      2999.1796875,
+      1197.79609375,
+      -6.809133658307787,
+      -95.71059313749964,
+      -8.790316711946369e-08
+    ]
+  },
+  {
+    "source": "_chainsaw/environment/sm/sm1x/sm15/sm15_520/sm15_520_00.stmesh",
+    "target": "/Game/RE4Acceptance/Models/sm15_520_00/SM_sm15_520_00",
+    "importPid": 34984,
+    "reloadPid": 16756,
+    "task": "56262B614D31B860F7328E84D4B1336E",
+    "slotNames": [
+      "M_Bark_01_Mat",
+      "M_Branch_01_Mat"
+    ],
+    "lods": [
+      {
+        "vertices": 2531,
+        "triangles": 3080,
+        "sections": [
+          0,
+          1
+        ]
+      },
+      {
+        "vertices": 2199,
+        "triangles": 2660,
+        "sections": [
+          0,
+          1
+        ]
+      },
+      {
+        "vertices": 1180,
+        "triangles": 1362,
+        "sections": [
+          0,
+          1
+        ]
+      },
+      {
+        "vertices": 260,
+        "triangles": 200,
+        "sections": [
+          0,
+          1
+        ]
+      }
+    ],
+    "skeleton": null,
+    "issueCodes": [
+      "AmbiguousMaterial",
+      "ApproximateMaterial",
+      "MissingMaterial",
+      "MissingSource"
+    ],
+    "camera": [
+      11436.798828125,
+      545.72265625,
+      206.37783203125,
+      -6.809133658307787,
+      -95.71059313749964,
+      -8.79031671194637e-08
+    ]
+  },
+  {
+    "source": "_chainsaw/environment/st/st54/st54_300/st54_300_00_occ.mesh",
+    "target": "/Game/RE4Acceptance/Models/st54_300_00_occ/SM_st54_300_00_occ",
+    "importPid": 34984,
+    "reloadPid": 16756,
+    "task": "540B39944F0EAD361879368EB772DA17",
+    "slotNames": [
+      "Occlusion"
+    ],
+    "lods": [
+      {
+        "vertices": 66,
+        "triangles": 44,
+        "sections": [
+          0
+        ]
+      }
+    ],
+    "skeleton": null,
+    "issueCodes": [
+      "ApproximateMaterial",
+      "MissingMaterial",
+      "MissingSource"
+    ],
+    "camera": [
+      42048.4612109375,
+      11426.54912109375,
+      4572.8657578125,
+      -6.809133658307791,
+      -95.71059313749966,
+      -8.79031668212867e-08
+    ]
+  }
+]

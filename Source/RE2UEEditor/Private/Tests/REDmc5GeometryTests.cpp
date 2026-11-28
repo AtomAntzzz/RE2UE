@@ -173,7 +173,7 @@ bool FREDmc5ShadowCorpusTest::RunTest(const FString&)
 		File->Serialize(Bytes.GetData(), Bytes.Num());
 		FREMesh Mesh;
 		FString Error;
-		if (!RE2UE::ReadMesh(Bytes, Path, Mesh, Error, EREMeshReadMode::Dmc5Shadow))
+		if (!RE2UE::ReadMesh(Bytes, Path, Mesh, Error, EREMeshReadMode::DedicatedShadow))
 		{
 			AddError(Error);
 			continue;

@@ -78,7 +78,7 @@ enum class EREMeshReadMode : uint8
 {
 	Full,
 	StaticThumbnail,
-	Dmc5Shadow
+	DedicatedShadow
 };
 
 namespace RE2UE

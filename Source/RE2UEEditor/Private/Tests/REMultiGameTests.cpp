@@ -35,12 +35,12 @@ bool FREMultiGameReaderTest::RunTest(const FString&)
 		bool bOK = FFileHelper::LoadFileToArray(Bytes, *Path);
 		int32 Count = 0;
 		if (!bOK) Error = TEXT("Cannot read source");
-		else if (Type == TEXT("mesh") || Type == TEXT("stmesh"))
+		else if (Type == TEXT("mesh") || Type == TEXT("stmesh") || Type == TEXT("shadow"))
 		{
 			FREMesh Mesh;
 			uint32 Magic = 0;
 			if (Bytes.Num() >= 4) FMemory::Memcpy(&Magic, Bytes.GetData(), 4);
-			bOK = Magic == 0x384d5453 ? RE2UE::ReadStmesh(Bytes, Path, Mesh, Error) : Magic == 0x594c504d ? RE2UE::ReadMply(Bytes, Path, Mesh, Error) : RE2UE::ReadMesh(Bytes, Path, Mesh, Error);
+			bOK = Magic == 0x384d5453 ? RE2UE::ReadStmesh(Bytes, Path, Mesh, Error) : Magic == 0x594c504d ? RE2UE::ReadMply(Bytes, Path, Mesh, Error) : RE2UE::ReadMesh(Bytes, Path, Mesh, Error, Type == TEXT("shadow") ? EREMeshReadMode::DedicatedShadow : EREMeshReadMode::Full);
 			Count = Mesh.LODs.Num();
 			if (bOK)
 			{

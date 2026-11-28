@@ -11,19 +11,22 @@
 bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMesh& Out, FString& Error, EREMeshReadMode Mode)
 {
 	FREBinaryReader R(Bytes, Source, Error);
-	if (!R.Range(0, 16 + 0x480, 1, TEXT("STM8 header"))) return false;
+	const bool bRE4 = Source.EndsWith(TEXT(".stmesh.221108255"));
+	const uint32 RuntimeEnd = 16 + (bRE4 ? 0x470 : 0x480);
+	if (!R.Range(0, RuntimeEnd, 1, TEXT("STM8 header"))) return false;
 	const bool bPragmata = Source.EndsWith(TEXT(".stmesh.251008524"));
 	const bool bWilds = Source.EndsWith(TEXT(".stmesh.241111606"));
-	if (R.Read<uint32>(0, TEXT("magic")) != 0x384d5453 || (!bPragmata && !bWilds && !Source.EndsWith(TEXT(".stmesh.260209350"))) ||
+	if (R.Read<uint32>(0, TEXT("magic")) != 0x384d5453 || (!bRE4 && !bPragmata && !bWilds && !Source.EndsWith(TEXT(".stmesh.260209350"))) ||
 	    R.Read<uint32>(4, TEXT("reserved")) || R.Read<uint32>(8, TEXT("runtime offset")) != 16)
 		return R.Fail(TEXT("STM8 header"), 0, TEXT("unsupported STM8 geometry profile"));
 	const uint64 Buffer = R.Read<uint32>(12, TEXT("buffer descriptor"));
-	if (Buffer < 16 + 0x480) return R.Fail(TEXT("buffer descriptor"), Buffer, TEXT("overlaps runtime metadata"));
-	if (!R.Range(Buffer, 0x210, 1, TEXT("buffer descriptor"))) return false;
+	if (Buffer < RuntimeEnd) return R.Fail(TEXT("buffer descriptor"), Buffer, TEXT("overlaps runtime metadata"));
+	if (!R.Range(Buffer, bRE4 ? 0xe0 : 0x210, 1, TEXT("buffer descriptor"))) return false;
 	const uint8 Flags = R.Read<uint8>(16 + 0x40, TEXT("runtime flags"));
 	const uint8 LODCount = R.Read<uint8>(16 + 0x41, TEXT("LOD count"));
-	if ((bPragmata ? Flags != 2 : (Flags != 38 && Flags != 46 && Flags != 54 && Flags != 62)) || !LODCount || LODCount > 8 ||
-	    (!bPragmata && R.Read<uint64>(16 + 0x60, TEXT("separate geometry"))) || R.Read<uint8>(16 + 0x459, TEXT("runtime layout")) ||
+	const bool bOrdinary = bRE4 || bPragmata;
+	if ((bOrdinary ? Flags != 2 : (Flags != 38 && Flags != 46 && Flags != 54 && Flags != 62)) || !LODCount || LODCount > 8 ||
+	    (!bOrdinary && R.Read<uint64>(16 + 0x60, TEXT("separate geometry"))) || R.Read<uint8>(16 + 0x459, TEXT("runtime layout")) ||
 	    (R.Read<uint8>(16 + 0x45b, TEXT("runtime layout")) & ~1))
 		return R.Fail(TEXT("runtime geometry"), 16 + 0x40, TEXT("unsupported runtime geometry layout"));
 	FREMesh Mesh;
@@ -38,31 +41,50 @@ bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 		const float Angle = float(I * 2.3999631404876709);
 		Directions[I] = FVector3f(float(FMath::Cos(double(Angle))) * Radius, float(FMath::Sin(double(Angle))) * Radius, float(Z));
 	}
-	if (bPragmata)
+	if (bOrdinary)
 	{
-		// PRAGMATA's 28 observed STM8 files use three ordinary streams, no meshlets/billboards.
+		// RE4 can append two billboard streams after the three ordinary streams.
 		const uint32 TotalVertices = R.Read<uint32>(16 + 0x44, TEXT("vertex count"));
 		const uint64 VertexSize = R.Read<uint32>(Buffer, TEXT("vertex size")), IndexSize = R.Read<uint32>(Buffer + 4, TEXT("index size"));
 		const uint64 VertexAt = R.Read<uint32>(Buffer + 8, TEXT("vertex offset")), IndexAt = R.Read<uint32>(Buffer + 12, TEXT("index offset"));
-		if (!TotalVertices || VertexSize != uint64(TotalVertices) * 28 || VertexAt != Buffer + 0x210 || IndexAt < VertexAt + VertexSize || IndexSize % 2 ||
-		    R.Read<uint32>(Buffer + 0x1b0, TEXT("stream count")) != 3 || R.Read<uint32>(Buffer + 0x1b4, TEXT("billboard count")) ||
-		    R.Read<uint64>(Buffer + 0x1b8, TEXT("group pivots")) || R.Read<uint64>(Buffer + 0x1c0, TEXT("meshlets")))
+		const uint64 Counts = Buffer + (bRE4 ? 0xd0 : 0x1b0);
+		const uint32 BillboardStreams = R.Read<uint32>(Counts + 4, TEXT("billboard stream count"));
+		if (!TotalVertices || VertexAt != Buffer + (bRE4 ? 0xe0 : 0x210) || IndexAt < VertexAt + VertexSize || IndexSize % 2 ||
+		    R.Read<uint32>(Counts, TEXT("stream count")) != 3 || (BillboardStreams && (!bRE4 || BillboardStreams != 2)))
 			return R.Fail(TEXT("ordinary streams"), Buffer, TEXT("unsupported or inconsistent stream layout"));
 		if (!R.Range(VertexAt, VertexSize, 1, TEXT("vertices")) || !R.Range(IndexAt, IndexSize, 1, TEXT("indices"))) return false;
-		const uint32 Strides[] = {16, 8, 4};
+		if (bRE4)
+		{
+			if (!R.Range(R.Read<uint32>(Counts + 8, TEXT("group pivots")), R.Read<uint32>(Counts + 12, TEXT("pivot count")), 12, TEXT("group pivots"))) return false;
+		}
+		else if (R.Read<uint64>(Counts + 8, TEXT("group pivots")) || R.Read<uint64>(Buffer + 0x1c0, TEXT("meshlets")))
+			return R.Fail(TEXT("ordinary streams"), Counts, TEXT("unsupported pivots or meshlets"));
+		const uint32 Strides[] = {bRE4 ? 24u : 16u, 8, 4};
+		const uint32 OrdinarySize = BillboardStreams ? R.Read<uint32>(Buffer + 0x90, TEXT("billboard offset")) : VertexSize;
+		const uint32 OrdinaryStride = Strides[0] + 12;
+		const uint32 OrdinaryVertices = OrdinarySize / OrdinaryStride;
+		if (OrdinarySize > VertexSize || OrdinarySize % OrdinaryStride || !OrdinaryVertices)
+			return R.Fail(TEXT("ordinary streams"), Buffer, TEXT("inconsistent vertex span"));
+		const uint32 BillboardVertices = (VertexSize - OrdinarySize) / 16;
+		if ((VertexSize - OrdinarySize) % 16 || uint64(OrdinaryVertices) + BillboardVertices != TotalVertices ||
+		    (BillboardStreams && (!BillboardVertices || R.Read<uint32>(Buffer + 0x70, TEXT("billboard slot")) != 0 ||
+		     R.Read<uint32>(Buffer + 0x74, TEXT("billboard color slot")) != 1 ||
+		     R.Read<uint32>(Buffer + 0xb0, TEXT("billboard stride")) != 12 || R.Read<uint32>(Buffer + 0xb4, TEXT("billboard color stride")) != 4 ||
+		     R.Read<uint32>(Buffer + 0x94, TEXT("billboard color offset")) != OrdinarySize + uint64(BillboardVertices) * 12)))
+			return R.Fail(TEXT("billboard streams"), Buffer, TEXT("inconsistent vertex count or billboard layout"));
 		uint64 StreamAt[3];
 		uint64 Offset = 0;
 		for (uint32 S = 0; S < 3; ++S)
 		{
 			if (R.Read<uint32>(Buffer + 0x10 + S * 4, TEXT("stream slot")) != S ||
 			    R.Read<uint32>(Buffer + 0x30 + S * 4, TEXT("stream offset")) != Offset ||
-			    R.Read<uint32>(Buffer + 0x130 + S * 4, TEXT("stream stride")) != Strides[S])
+			    R.Read<uint32>(Buffer + (bRE4 ? 0x50 : 0x130) + S * 4, TEXT("stream stride")) != Strides[S])
 				return R.Fail(TEXT("ordinary streams"), Buffer, TEXT("unsupported vertex stream"));
 			StreamAt[S] = VertexAt + Offset;
-			Offset += uint64(TotalVertices) * Strides[S];
+			Offset += uint64(OrdinaryVertices) * Strides[S];
 		}
 		const uint64 Table = 16 + R.Read<uint64>(16 + 0x60, TEXT("LOD table"));
-		if (Table < 16 + 0x480 || Table + uint64(LODCount) * 8 > Buffer) return R.Fail(TEXT("LOD table"), Table, TEXT("outside runtime metadata"));
+		if (Table < RuntimeEnd || Table + uint64(LODCount) * 8 > Buffer) return R.Fail(TEXT("LOD table"), Table, TEXT("outside runtime metadata"));
 		for (uint32 L = 0; L < ReadLODs; ++L)
 		{
 			const uint64 At = 16 + R.Read<uint64>(Table + L * 8, TEXT("LOD offset"));
@@ -75,8 +97,10 @@ bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 				const uint64 Draw = At + 16 + C * 32;
 				const uint32 IndexCount = R.Read<uint32>(Draw, TEXT("draw index count")), StartIndex = R.Read<uint32>(Draw + 4, TEXT("draw first index"));
 				const uint32 BaseVertex = R.Read<uint32>(Draw + 8, TEXT("draw base vertex"));
-				const uint8 Material = R.Read<uint8>(Draw + 0x1c, TEXT("draw material")), Batch = R.Read<uint8>(Draw + 0x1d, TEXT("draw batch type"));
-				if (!IndexCount || IndexCount % 3 || uint64(StartIndex) + IndexCount > IndexSize / 2 || !Mesh.Materials.IsValidIndex(Material) || (Batch != 0 && Batch != 1 && Batch != 5))
+				const uint64 MaterialAt = Draw + (bRE4 ? 0x10 : 0x1c);
+				const uint8 Material = R.Read<uint8>(MaterialAt, TEXT("draw material")), Batch = R.Read<uint8>(MaterialAt + 1, TEXT("draw batch type"));
+				const bool bBillboard = bRE4 && Batch == 3;
+				if (!IndexCount || IndexCount % 3 || uint64(StartIndex) + IndexCount > IndexSize / 2 || !Mesh.Materials.IsValidIndex(Material) || (Batch != 0 && Batch != 1 && !bBillboard && (bRE4 || Batch != 5)))
 					return R.Fail(TEXT("draw"), Draw, TEXT("invalid draw extent/material or unsupported batch type"));
 				uint32 First = MAX_uint32, Last = 0;
 				for (uint32 I = 0; I < IndexCount; ++I)
@@ -84,20 +108,37 @@ bool RE2UE::ReadStmesh(TConstArrayView<uint8> Bytes, const FString& Source, FREM
 					const uint32 Index = R.Read<uint16>(IndexAt + (uint64(StartIndex) + I) * 2, TEXT("index"));
 					First = FMath::Min(First, Index); Last = FMath::Max(Last, Index);
 				}
-				if (uint64(BaseVertex) + Last >= TotalVertices) return R.Fail(TEXT("draw vertices"), Draw, TEXT("draw exceeds vertex streams"));
+				if (uint64(BaseVertex) + Last >= (bBillboard ? BillboardVertices : OrdinaryVertices)) return R.Fail(TEXT("draw vertices"), Draw, TEXT("draw exceeds vertex streams"));
 				FRESubMesh Sub;
 				Sub.Material = Material; Sub.FirstVertex = LOD.Vertices.Num(); Sub.VertexCount = Last - First + 1;
 				for (uint32 V = BaseVertex + First; V <= BaseVertex + Last; ++V)
 				{
 					FREVertex Vertex{};
 					for (FVector2f& UV : Vertex.UV) UV = FVector2f::ZeroVector;
-					const uint64 P = StreamAt[0] + uint64(V) * 16, N = StreamAt[1] + uint64(V) * 8, Color = StreamAt[2] + uint64(V) * 4;
-					for (uint32 Axis = 0; Axis < 3; ++Axis) Vertex.Position[Axis] = R.Half(P + Axis * 2, TEXT("position"));
-					Vertex.UV[0] = FVector2f(R.Half(P + 6, TEXT("UV U")), R.Half(P + 14, TEXT("UV V")));
-					Vertex.Normal = Directions[R.Read<uint8>(N, TEXT("normal"))];
-					Vertex.Tangent = Directions[R.Read<uint8>(N + 2, TEXT("tangent"))];
-					const FVector3f Bitangent = Directions[R.Read<uint8>(N + 1, TEXT("bitangent"))];
-					Vertex.TangentSign = FVector3f::DotProduct(FVector3f::CrossProduct(Vertex.Normal, Vertex.Tangent), Bitangent) > 0 ? 1.f : -1.f;
+					uint64 P, Color;
+					if (bBillboard)
+					{
+						P = VertexAt + OrdinarySize + uint64(V) * 12;
+						Color = VertexAt + OrdinarySize + uint64(BillboardVertices) * 12 + uint64(V) * 4;
+						for (uint32 Axis = 0; Axis < 3; ++Axis) Vertex.Position[Axis] = R.Half(P + Axis * 2, TEXT("billboard position"));
+						Vertex.UV[0] = FVector2f(R.Half(P + 8, TEXT("UV U")), R.Half(P + 10, TEXT("UV V")));
+						Vertex.Normal = FVector3f(0, 0, 1);
+						Vertex.Tangent = FVector3f(1, 0, 0);
+						Vertex.TangentSign = 1.f;
+					}
+					else
+					{
+						P = StreamAt[0] + uint64(V) * Strides[0];
+						Color = StreamAt[2] + uint64(V) * 4;
+						for (uint32 Axis = 0; Axis < 3; ++Axis)
+							Vertex.Position[Axis] = bRE4 ? R.Read<float>(P + Axis * 4, TEXT("position")) : R.Half(P + Axis * 2, TEXT("position"));
+						Vertex.UV[0] = FVector2f(R.Half(P + (bRE4 ? 20 : 6), TEXT("UV U")), R.Half(P + (bRE4 ? 22 : 14), TEXT("UV V")));
+						const uint64 N = StreamAt[1] + uint64(V) * 8;
+						Vertex.Normal = Directions[R.Read<uint8>(N, TEXT("normal"))];
+						Vertex.Tangent = Directions[R.Read<uint8>(N + 2, TEXT("tangent"))];
+						const FVector3f Bitangent = Directions[R.Read<uint8>(N + 1, TEXT("bitangent"))];
+						Vertex.TangentSign = FVector3f::DotProduct(FVector3f::CrossProduct(Vertex.Normal, Vertex.Tangent), Bitangent) > 0 ? 1.f : -1.f;
+					}
 					Vertex.Color = FColor(R.Read<uint8>(Color, TEXT("color")), R.Read<uint8>(Color + 1, TEXT("color")), R.Read<uint8>(Color + 2, TEXT("color")), R.Read<uint8>(Color + 3, TEXT("color")));
 					if (Vertex.Position.ContainsNaN() || Vertex.UV[0].ContainsNaN()) return R.Fail(TEXT("vertex"), P, TEXT("non-finite position or UV"));
 					LOD.Vertices.Add(Vertex);

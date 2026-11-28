@@ -57,7 +57,7 @@ static FString BindingSignature(const FRESourceBinding& B, const FREAssetLibrary
 {
 	return B.LibraryId + TEXT("|") + B.Game + TEXT("|") + B.Platform + TEXT("|") + B.Root + TEXT("|") + L.Revision + TEXT("|") +
 	       FString::Printf(TEXT("%lld|%lld|%s"), IFileManager::Get().FileSize(*L.PackagePath), IFileManager::Get().GetTimeStamp(*L.PackagePath).GetTicks(),
-	           L.Game == TEXT("DMC5") ? TEXT("dmc5-r35") : TEXT("parser7"));
+	           L.Game == TEXT("DMC5") ? TEXT("dmc5-r35") : L.Game == TEXT("RE4") ? TEXT("re4-22377325-v3") : TEXT("parser7"));
 }
 
 // Multiple editor processes can import into different folders of the same project.
@@ -853,7 +853,7 @@ bool URE2UESubsystem::Tick(float)
 					// Old mappings predate shadow outputs. Inspect the bound source once when it is available.
 					FString Shadow, Source, Error;
 					bool bPrepare = false;
-					if (GConfig->GetString(*Seed.Result.MainAsset, TEXT("DMC5ShadowTarget"), Shadow, MappingConfig()))
+					if (GConfig->GetString(*Seed.Result.MainAsset, *(Job->Library->Game + TEXT("ShadowTarget")), Shadow, MappingConfig()))
 					{
 						if (Shadow != TEXT("None"))
 						{
@@ -1022,6 +1022,21 @@ bool URE2UESubsystem::Tick(float)
 	FREItemResult Result = Prepared.Result;
 	const bool bMultipleOutputs =
 	    Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
+	const FString ShadowTarget = Prepared.ShadowMesh ? RE2UE::TargetPackage(Job->Request, Prepared.LogicalPath, TEXT("SH_")) : FString();
+	bool bSourceMatches = true;
+	if (Job->bImport && Result.Outcome == EREItemOutcome::Validated)
+	{
+		const auto Targets = RE2UE::Targets(Prepared, Job->Request);
+		for (const auto& Target : Targets)
+		{
+			// Shared dependencies do not belong to the requesting model's catalog entry.
+			if ((bMultipleOutputs || Target.Package == Targets.Last().Package || Target.Package == ShadowTarget) && !CheckMappedSource(Target.Package, Result))
+			{
+				bSourceMatches = false;
+				break;
+			}
+		}
+	}
 	TSet<FString> KeptTargets;
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Validated)
 	{
@@ -1060,11 +1075,10 @@ bool URE2UESubsystem::Tick(float)
 			Last.Done = Last.Total;
 		}
 	}
-	const FString ShadowTarget = Prepared.ShadowMesh ? RE2UE::TargetPackage(Job->Request, Prepared.LogicalPath, TEXT("SH_")) : FString();
-	if (Job->bImport && Job->Library->Game == TEXT("DMC5") && Prepared.Type == TEXT("mesh") &&
+	if (Job->bImport && (Job->Library->Game == TEXT("DMC5") || Job->Library->Game == TEXT("RE4")) && Prepared.Type == TEXT("mesh") &&
 	    (Result.Outcome == EREItemOutcome::Imported || Result.Outcome == EREItemOutcome::Skipped))
 	{
-		Job->Mappings.Set(Result.MainAsset, TEXT("DMC5ShadowTarget"), ShadowTarget.IsEmpty() ? TEXT("None") : *ShadowTarget);
+		Job->Mappings.Set(Result.MainAsset, *(Job->Library->Game + TEXT("ShadowTarget")), ShadowTarget.IsEmpty() ? TEXT("None") : *ShadowTarget);
 	}
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Imported)
 	{

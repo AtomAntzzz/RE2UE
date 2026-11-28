@@ -1,0 +1,134 @@
+[
+  {
+    "source": "_chainsaw/environment/sm/sm5x/sm51/sm51_500/sm51_500_00.mesh",
+    "pid": 48720,
+    "task": "D6A0D8A544F6C3954517ECAA0F211E45",
+    "main": "/Game/RE4Acceptance/Models/sm51_500_00/SM_sm51_500_00",
+    "shadow": "/Game/RE4Acceptance/Models/sm51_500_00/SH_sm51_500_00",
+    "mainData": {
+      "type": "StaticMesh",
+      "triangles": [
+        1488
+      ],
+      "sections": [
+        1
+      ]
+    },
+    "shadowData": {
+      "type": "StaticMesh",
+      "triangles": [
+        158
+      ],
+      "sections": [
+        1
+      ]
+    },
+    "issues": [
+      "MissingSource",
+      "SharedMaterialFile",
+      "ApproximateMaterial"
+    ],
+    "reloadPid": 11464,
+    "old_target_upgrade": {
+      "pid": 63532,
+      "main": "/Game/RE4Acceptance/Models/ExistingShadowUpgrade/SM_sm51_500_00",
+      "shadow": "/Game/RE4Acceptance/Models/ExistingShadowUpgrade/SH_sm51_500_00",
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": [
+        [
+          "MissingSource",
+          "The specified file version is missing; other versions will not be used automatically"
+        ],
+        [
+          "SharedMaterialFile",
+          "A material file in the same folder was matched by material name."
+        ],
+        [
+          "ApproximateMaterial",
+          "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        ]
+      ],
+      "result": "/Game/RE4Acceptance/Models/ExistingShadowUpgrade/SM_sm51_500_00",
+      "shadow_generated": true
+    },
+    "comparison_cameras": [
+      {
+        "asset": "/Game/RE4Acceptance/Models/sm51_500_00/SM_sm51_500_00",
+        "camera": [
+          60102.248111902954,
+          158.30317047834396,
+          52.62497049921332,
+          -13.191750990776502,
+          -115.64100582430612
+        ],
+        "pid": 63532
+      },
+      {
+        "asset": "/Game/RE4Acceptance/Models/sm51_500_00/SH_sm51_500_00",
+        "camera": [
+          63901.489141365055,
+          158.02481576502322,
+          52.89201679420471,
+          -13.191750990776445,
+          -115.64100582430666
+        ],
+        "pid": 63532
+      }
+    ]
+  },
+  {
+    "source": "_chainsaw/character/wp/wp00/wp0090/00/wp0090_00.mesh",
+    "pid": 48720,
+    "task": "3F1614F1434F6B7E5BAF2EA7C1F135ED",
+    "main": "/Game/RE4Acceptance/Models/wp0090_00/SK_wp0090_00",
+    "shadow": "/Game/RE4Acceptance/Models/wp0090_00/SH_wp0090_00",
+    "mainData": {
+      "type": "SkeletalMesh",
+      "skeleton": "/Game/RE4Acceptance/Models/wp0090_00/SKEL_wp0090_00.SKEL_wp0090_00",
+      "vertices": [
+        251
+      ],
+      "sections": [
+        1
+      ]
+    },
+    "shadowData": {
+      "type": "SkeletalMesh",
+      "skeleton": "/Game/RE4Acceptance/Models/wp0090_00/SKEL_wp0090_00.SKEL_wp0090_00",
+      "vertices": [
+        36
+      ],
+      "sections": [
+        1
+      ]
+    },
+    "issues": [
+      "ApproximateMaterial"
+    ],
+    "reloadPid": 11464,
+    "comparison_cameras": [
+      {
+        "asset": "/Game/RE4Acceptance/Models/wp0090_00/SK_wp0090_00",
+        "camera": [
+          70052.28811494827,
+          108.93354797363281,
+          28.322722473144534,
+          -13.191750990776674,
+          -115.64100582430454
+        ],
+        "pid": 63532
+      },
+      {
+        "asset": "/Game/RE4Acceptance/Models/wp0090_00/SH_wp0090_00",
+        "camera": [
+          73852.28810302734,
+          108.93354797363281,
+          28.32272366523743,
+          -13.191750990776674,
+          -115.64100582430454
+        ],
+        "pid": 63532
+      }
+    ]
+  }
+]
