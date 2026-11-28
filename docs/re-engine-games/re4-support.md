@@ -14,17 +14,17 @@ Steam 清单 `appmanifest_2050650.acf` 的 buildid 与 TargetBuildID 一致。�
 
 |编号|能力与真实输入|已执行与证据|距 R34 的主要差距|
 |---|---|---|---|
-|B01|RE4 上游目录、STM 游戏库|确认 NSACloud 发布记录及本地清单与 PAK 的交集|正式库合并、双语名称、模型补图和重载|
+|B01|RE4 上游目录、STM 游戏库|上游包 CRC 校验通过，154,021 条正式库记录已从 G004 命令行进程加载|用户常用启动入口、双语名称及 319/7,215 张缺图待验|
 |B02|编辑器浏览和双语交互|配置含 Library.RE4|用户实际入口中的搜索、筛选、收藏、任务和重载|
 |B03|18 个 PAK，跨层选择提取|原生 PAK 测试通过；77 个文件覆盖全部 18 个获胜来源，合计 8,696,882 字节；已验预览、去重、跳过、覆盖、取消和独立字节对照|用途筛选界面、逐文件失败与大文件验收|
 |B04|模型、MDF、高清纹理、PFB.17（5,257）|已确定源路径集合|从空目录补提并验证拥有者、多候选绑定与独立重载|
 |B05|MESH.221108797（7,153）、STMESH.221108255（54）|固定种子 22377325 从排序的 MESH 路径随机取 20 个；另取 STMESH|全部主要布局、实导、全部 LOD、朝向、部件材质及 LookDev 实拍|
-|B06|MDF2.32（7,539）、TEX.143221013（44,070）|两个类型各有独立提取样本|字段和图像字节对照、九类适用材质、正式父链、GPU 和画面验收|
+|B06|MDF2.32（7,539）、TEX.143221013（44,070）|3 个 MDF（6 个材质）逐字段对照、3 个 TEX 顶层字节对照及像素解码通过|字段和图像字节对照、九类适用材质、正式父链、GPU 和画面验收|
 |B07|MOTLIST.663（3,736）、MOT.613（455）|已提取动作列表样本|逐槽对账、骨架兼容、生成可播放动画并重载|
 |B08|MOTBANK.3（857）、JMAP.19（57）|已提取动作库和映射样本|动作列表引用、缺依赖隔离、离线数据重载|
 |B09|MOTFSM2.43（891）、FSMV2.41（8）|已提取源图样本|解码状态与规则，确认主角动作，保存并运行移动演示|
 |B10|CHAIN.53（177）|已提取真实链样本|链与骨映射、自动绑定、物理摆动及重载|
-|B11|SCN.20（24,550）、PFB.17|已提取场景和预制体样本|组件结构、复杂场景递归、内存与独立关卡重载|
+|B11|SCN.20（24,550）、PFB.17|SCN 全量原生读取 22,866/24,550，另 1,684 个缺精确类型布局|组件结构、复杂场景递归、内存与独立关卡重载|
 |B12|SCN.20 内灯光|可定位场景输入，尚无组件验收|核实真实灯类型、参数并在关卡切换比较光照|
 |B13|统一导入服务、源数据保护|原包以只读方式打开，测试输出与游戏目录分离|用户入口、冲突、覆盖、取消、多输出及跨进程来源映射|
 
@@ -35,3 +35,11 @@ Steam 清单 `appmanifest_2050650.acf` 的 buildid 与 TargetBuildID 一致。�
 Capcom 确认这是 2005 年作品的重制版，Steam 对应 App 2050650。Wiki 将 Leon S. Kennedy、Ashley Graham 和 Separate Ways 的 Ada Wong 区分为不同角色和内容，可用于筛选后续名称候选；具体模型归属仍须逐个核实预制体引用或游戏文本。[Capcom 公告](https://www.capcom.co.jp/ir/english/news/pdf/e220603.pdf) · [Steam](https://store.steampowered.com/app/2050650/) · [游戏 Wiki](https://en.wikipedia.org/wiki/Resident_Evil_4_(2023_video_game))
 
 NSACloud 将 RE4 列为模型编辑器和链编辑器支持游戏。资源库目录中 RE4 项的发布时间字段为 2026-04-07 11:39:50，压缩大小 209,691,405 字节，CRC32 为 3739804996；未注明 Steam Build ID。上游的工具支持只作为格式对照。[资源库目录](https://github.com/NSACloud/RE-Asset-Library-Collection/blob/main/REAssetLib_directory.json) · [模型及材质](https://github.com/NSACloud/RE-Mesh-Editor) · [物理链](https://github.com/NSACloud/RE-Chain-Editor)
+
+## 文件位置与统计口径
+
+本机证据目录中的 source 是解包根，按获胜层提取 138,834 个具名文件。source-manifest.jsonl 逐文件记录路径、层号、长度和 SHA-256。集合覆盖模型、材质、纹理、动画、PFB、SCN 和用户数据。影音与未知哈希另计。
+
+正式库候选 RE4.reassetlib 和原包 RE4-upstream.reassetlib 均在证据目录。上游有两条 volumetricRendering.sdf 记录，仅路径、显示名和标签大小写不同，原生加载器因此拒绝整库。保留第一条后加载成功。7,156 张上游 JP2 已逐张比对，7,215 个模型图片键中 6,896 个匹配现有图。绑定 RE4 / stm，目标 /Game/RE4。install-result.json 的 Windows 文件句柄指向 Codex 的 AppData 缓存视图，用户平时启动的 G004 还需单独核对。
+
+B06 的独立输入在 materials.json，原生结果在 first-native/automation/index.json。同时执行 Chain53Boundaries、ChainSourceOracle 和 Motbank.Reader，四个测试通过。模型与材质的实际画面另行验收。
