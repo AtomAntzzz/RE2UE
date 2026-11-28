@@ -1,0 +1,2898 @@
+{
+  "build": 22377325,
+  "formal_catalog_sources": {
+    "mov": {
+      "catalog": 243,
+      "present": 48,
+      "with_stream": 48,
+      "stream_bytes": 2725189722
+    },
+    "scn": {
+      "catalog": 24562,
+      "present": 24550,
+      "with_stream": 0,
+      "stream_bytes": 0
+    },
+    "motlist": {
+      "catalog": 3737,
+      "present": 3737,
+      "with_stream": 0,
+      "stream_bytes": 0
+    },
+    "motbank": {
+      "catalog": 857,
+      "present": 857,
+      "with_stream": 0,
+      "stream_bytes": 0
+    }
+  },
+  "images": [
+    {
+      "asset": "RE4|RE4|_chainsaw/animation/ch/cha0/motbank/cha0_wp4700.motbank||",
+      "member": "cha0_wp4700.motbank-1107103461.jp2",
+      "sha256": "08ee34f4c836e8868d71d82836accf264d05aee74a4acd90367745bc5d89d899",
+      "opaque_pixels": 1368,
+      "alpha_bounds": [
+        0,
+        68,
+        256,
+        193
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/animation/ch/cha0/motlist/cha0_wp4700h.motlist||",
+      "member": "cha0_wp4700h.motlist-1100334595.jp2",
+      "sha256": "08ee34f4c836e8868d71d82836accf264d05aee74a4acd90367745bc5d89d899",
+      "opaque_pixels": 1368,
+      "alpha_bounds": [
+        0,
+        68,
+        256,
+        193
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/environment/scene/gimmick/st55/gimmick_st55_300_ch.scn||",
+      "member": "gimmick_st55_300_ch.scn-2796299913.jp2",
+      "sha256": "8f60fa31cc7687f2e4615d5cd82616c1630dc3900e7a85ae12112ec69a0b5079",
+      "opaque_pixels": 13959,
+      "alpha_bounds": [
+        16,
+        48,
+        225,
+        217
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/environment/scene/gimmick/st56/gimmick_st56_200.scn||",
+      "member": "gimmick_st56_200.scn-849975402.jp2",
+      "sha256": "fb6535336c49a277ce547315067ee8260677a66b605e00a033f7d149e45e4cf9",
+      "opaque_pixels": 15,
+      "alpha_bounds": [
+        235,
+        131,
+        250,
+        137
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/environment/scene/gimmick/st68/gimmick_st68_101.scn||",
+      "member": "gimmick_st68_101.scn-2692976235.jp2",
+      "sha256": "31c1682a6c15a70280cd009ba19f7eb795042a7332dc29bc9f20fc8035bc9df0",
+      "opaque_pixels": 16002,
+      "alpha_bounds": [
+        0,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_vr/environment/scene/gimmick/st68/gimmick_st68_101.scn||",
+      "member": "gimmick_st68_101.scn-495360299.jp2",
+      "sha256": "31c1682a6c15a70280cd009ba19f7eb795042a7332dc29bc9f20fc8035bc9df0",
+      "opaque_pixels": 16002,
+      "alpha_bounds": [
+        0,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_mercenaries/movie/mc_richtutorial_201/mc_richtutorial_movie_201.mov|x64|",
+      "member": "mc_richtutorial_movie_201.mov-1481165501.jp2",
+      "sha256": "109a6eeb3c8142dab6d50b6a789fba39e63a93286674891fbe838ac378df4aee",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/logo/mv7000/mv7000.mov|x64|",
+      "member": "mv7000.mov-2970360038.jp2",
+      "sha256": "cb398cbb03c694dfcd1a6c58feca17e6aa8af2371d76130011e0f2eb8784e4f5",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/logo/mv7001/mv7001.mov|x64|",
+      "member": "mv7001.mov-399080761.jp2",
+      "sha256": "6a8a74e451196a224e1f485955831913da704615a5cf91420b1f81f71759c588",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva000/mva000.mov|x64|",
+      "member": "mva000.mov-3380458996.jp2",
+      "sha256": "d074ea7467b213a8f967b3f96b1bf7662e6a1c6eb1ed6eebdde7aeb736ae27f5",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva000/mva000_fhd.mov|x64|",
+      "member": "mva000_fhd.mov-2915372297.jp2",
+      "sha256": "21ca5630134e87d7139670aa557f1ecaa7b9ff5e61bc9ef3590972bd7a5fbfa3",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva201/mva201.mov|x64|",
+      "member": "mva201.mov-424215983.jp2",
+      "sha256": "c3b86c22938537161d74de71feb051fecf9ae19980d9bb83529e9d4f9b060caa",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva201/mva201_fhd.mov|x64|",
+      "member": "mva201_fhd.mov-1231968921.jp2",
+      "sha256": "c8ccb7ffebf494be7fb6894f62c94a8609286ad23086e3a48254054c7ae317cf",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva202/mva202.mov|x64|",
+      "member": "mva202.mov-695709071.jp2",
+      "sha256": "3414eacdd6fbf53a89c3b4a88a69f1ca7ce4e3be7c1e6af1a09b332a06a0607b",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva202/mva202_fhd.mov|x64|",
+      "member": "mva202_fhd.mov-1496044206.jp2",
+      "sha256": "b1b3f84a2b588c94b438eb021a2243992969e84e26b8f89804662b4b1276df04",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva300/mva300.mov|x64|",
+      "member": "mva300.mov-2230618802.jp2",
+      "sha256": "cf526c4f9a7cf558411b13c389dcf68259951ab13a3ed7e87587ab9c765226d0",
+      "opaque_pixels": 49152,
+      "alpha_bounds": [
+        0,
+        32,
+        256,
+        224
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva301/mva301.mov|x64|",
+      "member": "mva301.mov-573697901.jp2",
+      "sha256": "3d76d6b3260c9c7d78145d481e9bf567a15153f7ee88231fbac1b3b21cec8260",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva402/mva402.mov|x64|",
+      "member": "mva402.mov-2993017603.jp2",
+      "sha256": "1fa9d4f2887ff0e3b665d0900cad03a7b07c76d4d8719d2509fcbd79c51ea862",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva403/mva403.mov|x64|",
+      "member": "mva403.mov-346076892.jp2",
+      "sha256": "31a53b932f93fa33378fb791f625b9ce49cdb63623cea8d01fcb6f5883b397a2",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva404/mva404.mov|x64|",
+      "member": "mva404.mov-3524821827.jp2",
+      "sha256": "3e906e6ba57b798c73ee877591371219d3db84cc22e01f27678ed40645c0683a",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva407/mva407.mov|x64|",
+      "member": "mva407.mov-3794152291.jp2",
+      "sha256": "cdbe26ce7048b4a08ac91e4f4507f8c5da71cd0d23ffd87e51ab979930e0fd89",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva408/mva408.mov|x64|",
+      "member": "mva408.mov-316810179.jp2",
+      "sha256": "f0ec1fdf430ac91a05398075a00c40b0e11b57bfc4abff4bb134cc11feabc7d8",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva409/mva409.mov|x64|",
+      "member": "mva409.mov-3022472732.jp2",
+      "sha256": "ed8856297f5588bf6a829c4f6342ac979b9c045f2ca48ffc22c5cbd771f6aa46",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva410/mva410.mov|x64|",
+      "member": "mva410.mov-844371164.jp2",
+      "sha256": "275f28c5bed42a1540aac36e2e84ff96ae4fbcb36912188f5f2232d0d923a3fb",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva411/mva411.mov|x64|",
+      "member": "mva411.mov-2492559619.jp2",
+      "sha256": "f9b230caf59dc2d772304ce96eefef45346590c15c07ccd6bbdb58fdaf6290a9",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva412/mva412.mov|x64|",
+      "member": "mva412.mov-2762987811.jp2",
+      "sha256": "6fbc89e365987e54d9d4df674cc49b761dfbf48518a21c0cc40cf7757a194f2a",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva413/mva413.mov|x64|",
+      "member": "mva413.mov-40549628.jp2",
+      "sha256": "7b60474cb8847f72c2f2217c7a7b68da42497bd59cb7e7269a05a8abdd9c48ad",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva414/mva414.mov|x64|",
+      "member": "mva414.mov-3302132067.jp2",
+      "sha256": "dfedd4206edd2d2fb2df8b762b047667d8b79ddf08393a699bb591809333426c",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva415/mva415.mov|x64|",
+      "member": "mva415.mov-1645735100.jp2",
+      "sha256": "859120a65b3e99c9cd93cd9e59c06a1f0415f86edb0ede35149dcae78c361ccd",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva416/mva416.mov|x64|",
+      "member": "mva416.mov-1378436252.jp2",
+      "sha256": "5180b4521021521320068cd13639e93d6b7474e43621433539c0fe313cb77d4e",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/mv/mva417/mva417.mov|x64|",
+      "member": "mva417.mov-4109115715.jp2",
+      "sha256": "071f1241f0bd3acc82390db471d0a3d3dfacbdd2d2084f5fc1da9957fa8135d8",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/mv/mve600/mve600.mov|x64|",
+      "member": "mve600.mov-2285461058.jp2",
+      "sha256": "ca13941d001ad553107555c1e4cc61d542077fc8c17e15f56e2be0a67a63278c",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/mv/mve601/mve601.mov|x64|",
+      "member": "mve601.mov-788282269.jp2",
+      "sha256": "e5bfb9fea717230840ad44a730b5261175ee09360afd5102e66b1a2b37f0a0d7",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/mv/mve602/mve602.mov|x64|",
+      "member": "mve602.mov-516068285.jp2",
+      "sha256": "ddf8a92757567841be4bcaa73ab9d3162492ae200e3b861d6cb6db2a914234b7",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/mv/mve810/mve810.mov|x64|",
+      "member": "mve810.mov-89619135.jp2",
+      "sha256": "7baa5062317a7d966a5059c30e466f33dfb63ab1e252aed540f49fe447183a3a",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/mv/mve811/mve811.mov|x64|",
+      "member": "mve811.mov-2744262496.jp2",
+      "sha256": "4df885934748cea1b250ce27d508b4489bf03d6b3f79f65d660053b768675098",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/mv/mve822/mve822.mov|x64|",
+      "member": "mve822.mov-2834475296.jp2",
+      "sha256": "40be6c4e02b8be05c6a7e44b551f4dbb80617f056cfa8ea1633dbc3218ebeb74",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/mv/mve823/mve823.mov|x64|",
+      "member": "mve823.mov-238537983.jp2",
+      "sha256": "218e9892e4b3831f937bc041c6bc7111c68cf46647eca32058e05275cc973ad6",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/mv/mve833/mve833.mov|x64|",
+      "member": "mve833.mov-419284703.jp2",
+      "sha256": "75faaf694226cd9790db157731f59382e2380a0f512a522193f00d2fa34c0cb1",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/mv/mve835/mve835.mov|x64|",
+      "member": "mve835.mov-2021693087.jp2",
+      "sha256": "2261d1b98661e9dff785a2247e065e81169142eeeb886b6dce4d0bddd3d55f4c",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/mv/mve836/mve836.mov|x64|",
+      "member": "mve836.mov-1220427455.jp2",
+      "sha256": "afb6672417a4ae646f94b5a25043960fa4974240cdfc0c3269138910df12e2f3",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/mv/mvf912/mvf912.mov|x64|",
+      "member": "mvf912.mov-925249560.jp2",
+      "sha256": "5e1a762df8f6b8c7c0b08f0286b2099060bd0b57ed0be60bc5939dfa7f4678fe",
+      "opaque_pixels": 52736,
+      "alpha_bounds": [
+        25,
+        0,
+        231,
+        256
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/event/cs/csa120/flow/fl00/props.scn||",
+      "member": "props.scn-1632190956.jp2",
+      "sha256": "5e581c1216f9aeb6c57dd2ca478cabf87bb008fc9b9829f43ffeb01fb6f13439",
+      "opaque_pixels": 6728,
+      "alpha_bounds": [
+        6,
+        68,
+        256,
+        213
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/event/cs/cse345/flow/fl00/props.scn||",
+      "member": "props.scn-802847602.jp2",
+      "sha256": "6b2c06b98039720166e71b6e6ed61fad3a2e593438554ac71838889b7f81c2ce",
+      "opaque_pixels": 15282,
+      "alpha_bounds": [
+        0,
+        0,
+        256,
+        209
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/richtutorial/richtutorial_006/richtutorial_movie_006.mov|x64|",
+      "member": "richtutorial_movie_006.mov-1257357774.jp2",
+      "sha256": "2874a5f148573ac74f3ba35431fba0ffafbf4c383241421016c4350c1e5aae1b",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/richtutorial/richtutorial_008/richtutorial_movie_008.mov|x64|",
+      "member": "richtutorial_movie_008.mov-4258437385.jp2",
+      "sha256": "0e5169257303dcdbb16701e1b573ada9474eae4f8e1b1feddc26e5485af11228",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/richtutorial/richtutorial_010/richtutorial_movie_010.mov|x64|",
+      "member": "richtutorial_movie_010.mov-1750479009.jp2",
+      "sha256": "0aa1a3302f65001390ebfa181e5744a56588e6db2035ca465282ded088fd8ffc",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/richtutorial/richtutorial_011/richtutorial_movie_011.mov|x64|",
+      "member": "richtutorial_movie_011.mov-1417929740.jp2",
+      "sha256": "e77608cbf90bd17eaa1d9ce2dbfd9fdd94387e3d6a706e759cdcdd1852da2d25",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/richtutorial/richtutorial_012/richtutorial_movie_012.mov|x64|",
+      "member": "richtutorial_movie_012.mov-301832699.jp2",
+      "sha256": "20e1cb0ea185faffdafa3c10f546d4c1392b7ced551364b8411674bdf6073d57",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/richtutorial/richtutorial_018/richtutorial_movie_018.mov|x64|",
+      "member": "richtutorial_movie_018.mov-1435079560.jp2",
+      "sha256": "16f6ce26f2cbb785ab4e997eec2a7931f6c96c27704bade9bacc19dcccacc1ff",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/movie/richtutorial/richtutorial_023/richtutorial_movie_023.mov|x64|",
+      "member": "richtutorial_movie_023.mov-246699156.jp2",
+      "sha256": "6bb93ae6e7dc1c1b42037431eed748679ba4aa4fac2b0e91878608a8b5f989f3",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/richtutorial/richtutorial_101/richtutorial_movie_101.mov|x64|",
+      "member": "richtutorial_movie_101.mov-717261220.jp2",
+      "sha256": "2b954f9c23cc96a47924071e3c423dd9fb2bd2d2ee37160078d8493794739fe5",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/richtutorial/richtutorial_103/richtutorial_movie_103.mov|x64|",
+      "member": "richtutorial_movie_103.mov-1399529726.jp2",
+      "sha256": "73c013acb94deed1a1fc166b1cf56245c088311faeddd0977abe5e70418a510f",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/richtutorial/richtutorial_104/richtutorial_movie_104.mov|x64|",
+      "member": "richtutorial_movie_104.mov-3846311869.jp2",
+      "sha256": "1586b99793f54717390c2e308ca0053519bfdada03f4469b167bc3267967cd6c",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/richtutorial/richtutorial_107/richtutorial_movie_107.mov|x64|",
+      "member": "richtutorial_movie_107.mov-2688315978.jp2",
+      "sha256": "57aca07381f5aa511cee72fad15d60bd6be57c6080a0eafe1483dac43eb87739",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_anotherorder/movie/richtutorial/richtutorial_108/richtutorial_movie_108.mov|x64|",
+      "member": "richtutorial_movie_108.mov-734723616.jp2",
+      "sha256": "34bcf35593dae9cdf15871138b23c598eafa4318a7285241a496aa8066738543",
+      "opaque_pixels": 36864,
+      "alpha_bounds": [
+        0,
+        56,
+        256,
+        200
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/event/cs/csa013/csa013_s00/props/sm61_521_06/sm61_521.motlist||",
+      "member": "sm61_521.motlist-434863979.jp2",
+      "sha256": "f40a51eb7a499717cb0b167efe95d81706377185787ff0667ad70af70d21e97e",
+      "opaque_pixels": 904,
+      "alpha_bounds": [
+        5,
+        111,
+        253,
+        146
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/animation/wp/wp41/wp4101/motbank/wp4101.motbank||",
+      "member": "wp4101.motbank-762821722.jp2",
+      "sha256": "4d1e641545de9fc5ab81ba1cd039f7512a81b28720f3ffd036c71d371b4752f1",
+      "opaque_pixels": 622,
+      "alpha_bounds": [
+        5,
+        110,
+        253,
+        147
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/animation/wp/wp41/wp4101/motlist/wp4101_general.motlist||",
+      "member": "wp4101_general.motlist-4272473707.jp2",
+      "sha256": "4d1e641545de9fc5ab81ba1cd039f7512a81b28720f3ffd036c71d371b4752f1",
+      "opaque_pixels": 622,
+      "alpha_bounds": [
+        5,
+        110,
+        253,
+        147
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/animation/wp/wp42/wp4201/motbank/wp4201.motbank||",
+      "member": "wp4201.motbank-1441402576.jp2",
+      "sha256": "265d9e840be5fb5e301dd92698f8148525373cdecdcb24786d83579bef6dfd17",
+      "opaque_pixels": 785,
+      "alpha_bounds": [
+        5,
+        106,
+        253,
+        151
+      ]
+    },
+    {
+      "asset": "RE4|RE4|_chainsaw/animation/wp/wp42/wp4201/motlist/wp4201_general.motlist||",
+      "member": "wp4201_general.motlist-3823349603.jp2",
+      "sha256": "265d9e840be5fb5e301dd92698f8148525373cdecdcb24786d83579bef6dfd17",
+      "opaque_pixels": 785,
+      "alpha_bounds": [
+        5,
+        106,
+        253,
+        151
+      ]
+    }
+  ],
+  "motbank_source_list_comparisons": [
+    {
+      "bank": "RE4|RE4|_chainsaw/animation/wp/wp41/wp4101/motbank/wp4101.motbank||",
+      "direct_list": "RE4|RE4|_chainsaw/animation/wp/wp41/wp4101/motlist/wp4101_general.motlist||",
+      "pixel_identical": true
+    },
+    {
+      "bank": "RE4|RE4|_chainsaw/animation/ch/cha0/motbank/cha0_wp4700.motbank||",
+      "direct_list": "RE4|RE4|_chainsaw/animation/ch/cha0/motlist/cha0_wp4700h.motlist||",
+      "pixel_identical": true
+    },
+    {
+      "bank": "RE4|RE4|_chainsaw/animation/wp/wp42/wp4201/motbank/wp4201.motbank||",
+      "direct_list": "RE4|RE4|_chainsaw/animation/wp/wp42/wp4201/motlist/wp4201_general.motlist||",
+      "pixel_identical": true
+    }
+  ],
+  "scene_resource_tables": [
+    {
+      "path": "natives/stm/_anotherorder/environment/scene/gimmick/st55/gimmick_st55_300_ch.scn.20",
+      "rsz_objects": 7,
+      "mesh_references": [
+        "_chainsaw/environment/sm/sm2x/sm25/sm25_542/sm25_542_00.mesh"
+      ]
+    },
+    {
+      "path": "natives/stm/_chainsaw/environment/scene/gimmick/st68/gimmick_st68_101.scn.20",
+      "rsz_objects": 7,
+      "mesh_references": [
+        "_chainsaw/environment/sm/sm2x/sm20/sm20_603/sm20_603_00.mesh"
+      ]
+    },
+    {
+      "path": "natives/stm/_vr/environment/scene/gimmick/st68/gimmick_st68_101.scn.20",
+      "rsz_objects": 7,
+      "mesh_references": [
+        "_chainsaw/environment/sm/sm2x/sm20/sm20_603/sm20_603_00.mesh"
+      ]
+    },
+    {
+      "path": "natives/stm/_chainsaw/event/cs/csa120/flow/fl00/props.scn.20",
+      "rsz_objects": 5,
+      "mesh_references": [
+        "_chainsaw/character/wp/wp58/wp5801/00/wp5801_00.mesh"
+      ]
+    },
+    {
+      "path": "natives/stm/_anotherorder/event/cs/cse345/flow/fl00/props.scn.20",
+      "rsz_objects": 5,
+      "mesh_references": [
+        "_chainsaw/character/wp/wp40/wp4003/00/wp4003_00.mesh"
+      ]
+    }
+  ],
+  "independent_video_comparisons": [
+    {
+      "primary": "natives/stm/_anotherorder/movie/richtutorial/richtutorial_108/richtutorial_movie_108.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true,
+      "luma_correlation": 0.98359,
+      "independent_seek": 0,
+      "frame_from_seek": 29,
+      "mean_abs_rgb_error": 2.461,
+      "right_edge_native_rgb": [
+        21.95,
+        7.49,
+        5.88
+      ],
+      "right_edge_source_rgb": [
+        20.85,
+        6.27,
+        4.51
+      ]
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve602/mve602.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true,
+      "luma_correlation": 0.9843,
+      "independent_seek": 0,
+      "frame_from_seek": 20,
+      "mean_abs_rgb_error": 4.187,
+      "right_edge_native_rgb": [
+        0.56,
+        6.35,
+        12.1
+      ],
+      "right_edge_source_rgb": [
+        0.24,
+        5.1,
+        10.62
+      ]
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva402/mva402.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true,
+      "luma_correlation": 0.99972,
+      "independent_seek": 4.0111110000000005,
+      "frame_from_seek": 28,
+      "mean_abs_rgb_error": 1.763,
+      "right_edge_native_rgb": [
+        9.43,
+        10.74,
+        15.19
+      ],
+      "right_edge_source_rgb": [
+        8.72,
+        9.03,
+        14.53
+      ]
+    }
+  ],
+  "decoder_visible_areas": [
+    {
+      "primary": "natives/stm/_anotherorder/movie/richtutorial/richtutorial_101/richtutorial_movie_101.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/richtutorial/richtutorial_103/richtutorial_movie_103.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/richtutorial/richtutorial_104/richtutorial_movie_104.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/richtutorial/richtutorial_107/richtutorial_movie_107.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/richtutorial/richtutorial_108/richtutorial_movie_108.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true,
+      "luma_correlation": 0.98359,
+      "independent_seek": 0,
+      "frame_from_seek": 29,
+      "mean_abs_rgb_error": 2.461,
+      "right_edge_native_rgb": [
+        21.95,
+        7.49,
+        5.88
+      ],
+      "right_edge_source_rgb": [
+        20.85,
+        6.27,
+        4.51
+      ]
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve600/mve600.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve601/mve601.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve602/mve602.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true,
+      "luma_correlation": 0.9843,
+      "independent_seek": 0,
+      "frame_from_seek": 20,
+      "mean_abs_rgb_error": 4.187,
+      "right_edge_native_rgb": [
+        0.56,
+        6.35,
+        12.1
+      ],
+      "right_edge_source_rgb": [
+        0.24,
+        5.1,
+        10.62
+      ]
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve810/mve810.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve811/mve811.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve822/mve822.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve823/mve823.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve833/mve833.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve835/mve835.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve836/mve836.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mvf912/mvf912.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_006/richtutorial_movie_006.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_008/richtutorial_movie_008.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_010/richtutorial_movie_010.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_011/richtutorial_movie_011.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_012/richtutorial_movie_012.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_018/richtutorial_movie_018.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_023/richtutorial_movie_023.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/logo/mv7000/mv7000.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/logo/mv7001/mv7001.mov.1.x64",
+      "decoder_frame": [
+        3840,
+        2160
+      ],
+      "visible": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": false
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva000/mva000.mov.1.x64",
+      "decoder_frame": [
+        3840,
+        2160
+      ],
+      "visible": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": false
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva000/mva000_fhd.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva201/mva201.mov.1.x64",
+      "decoder_frame": [
+        3840,
+        2160
+      ],
+      "visible": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": false
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva201/mva201_fhd.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva202/mva202.mov.1.x64",
+      "decoder_frame": [
+        3840,
+        2160
+      ],
+      "visible": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": false
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva202/mva202_fhd.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva300/mva300.mov.1.x64",
+      "decoder_frame": [
+        1440,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "alpha_rect": [
+        0,
+        32,
+        256,
+        224
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva301/mva301.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva402/mva402.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true,
+      "luma_correlation": 0.99972,
+      "independent_seek": 4.0111110000000005,
+      "frame_from_seek": 28,
+      "mean_abs_rgb_error": 1.763,
+      "right_edge_native_rgb": [
+        9.43,
+        10.74,
+        15.19
+      ],
+      "right_edge_source_rgb": [
+        8.72,
+        9.03,
+        14.53
+      ]
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva403/mva403.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva404/mva404.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva407/mva407.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva408/mva408.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva409/mva409.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva410/mva410.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva411/mva411.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva412/mva412.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva413/mva413.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva414/mva414.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva415/mva415.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva416/mva416.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva417/mva417.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "alpha_rect": [
+        25,
+        0,
+        231,
+        256
+      ],
+      "changed": true
+    },
+    {
+      "primary": "natives/stm/_mercenaries/movie/mc_richtutorial_201/mc_richtutorial_movie_201.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "alpha_rect": [
+        0,
+        56,
+        256,
+        200
+      ],
+      "changed": true
+    }
+  ],
+  "ffprobe_streams": [
+    {
+      "primary": "natives/stm/_anotherorder/movie/richtutorial/richtutorial_101/richtutorial_movie_101.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1388,
+        "height": 780,
+        "r_frame_rate": "30000/1001",
+        "duration": "7.474100"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/richtutorial/richtutorial_103/richtutorial_movie_103.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1388,
+        "height": 780,
+        "r_frame_rate": "30000/1001",
+        "duration": "4.971600"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/richtutorial/richtutorial_104/richtutorial_movie_104.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1388,
+        "height": 780,
+        "r_frame_rate": "30000/1001",
+        "duration": "11.978600"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/richtutorial/richtutorial_107/richtutorial_movie_107.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1388,
+        "height": 780,
+        "r_frame_rate": "30000/1001",
+        "duration": "3.970600"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/richtutorial/richtutorial_108/richtutorial_movie_108.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1388,
+        "height": 780,
+        "r_frame_rate": "30000/1001",
+        "duration": "2.969600"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve600/mve600.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "duration": "42.566667"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve601/mve601.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "duration": "79.800000"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve602/mve602.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "duration": "2.000000"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve810/mve810.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "26.933333"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve811/mve811.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "21.233333"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve822/mve822.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "26.866667"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve823/mve823.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "16.466667"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve833/mve833.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "21.166667"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve835/mve835.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "14.100000"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mve836/mve836.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "20.533333"
+      }
+    },
+    {
+      "primary": "natives/stm/_anotherorder/movie/mv/mvf912/mvf912.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "21.966667"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_006/richtutorial_movie_006.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1388,
+        "height": 780,
+        "r_frame_rate": "30/1",
+        "duration": "6.566602"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_008/richtutorial_movie_008.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1388,
+        "height": 780,
+        "r_frame_rate": "30/1",
+        "duration": "7.500000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_010/richtutorial_movie_010.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1388,
+        "height": 780,
+        "r_frame_rate": "30/1",
+        "duration": "6.000000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_011/richtutorial_movie_011.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1388,
+        "height": 780,
+        "r_frame_rate": "30/1",
+        "duration": "7.500000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_012/richtutorial_movie_012.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1388,
+        "height": 780,
+        "r_frame_rate": "30/1",
+        "duration": "8.000000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_018/richtutorial_movie_018.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1388,
+        "height": 780,
+        "r_frame_rate": "30/1",
+        "duration": "4.500000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/richtutorial/richtutorial_023/richtutorial_movie_023.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1388,
+        "height": 780,
+        "r_frame_rate": "30/1",
+        "duration": "5.000000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/logo/mv7000/mv7000.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30000/1001",
+        "duration": "4.971633"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/logo/mv7001/mv7001.mov.1.x64",
+      "decoder_frame": [
+        3840,
+        2160
+      ],
+      "visible": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "30000/1001",
+        "duration": "4.971600"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva000/mva000.mov.1.x64",
+      "decoder_frame": [
+        3840,
+        2160
+      ],
+      "visible": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "30/1",
+        "duration": "60.933268"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva000/mva000_fhd.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30000/1001",
+        "duration": "60.960900"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva201/mva201.mov.1.x64",
+      "decoder_frame": [
+        3840,
+        2160
+      ],
+      "visible": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "30/1",
+        "duration": "133.333333"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva201/mva201_fhd.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "duration": "133.333268"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva202/mva202.mov.1.x64",
+      "decoder_frame": [
+        3840,
+        2160
+      ],
+      "visible": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "30/1",
+        "duration": "15.600000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva202/mva202_fhd.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "duration": "15.600000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva300/mva300.mov.1.x64",
+      "decoder_frame": [
+        1440,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1440,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "duration": "80.100000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva301/mva301.mov.1.x64",
+      "decoder_frame": [
+        1920,
+        1088
+      ],
+      "visible": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "duration": "91.100000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva402/mva402.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "15.033333"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva403/mva403.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "32.166667"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva404/mva404.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "25.200000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva407/mva407.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "21.866667"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva408/mva408.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "13.800000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva409/mva409.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "23.600000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva410/mva410.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "25.400000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva411/mva411.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "24.966667"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva412/mva412.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "21.100000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva413/mva413.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "19.033333"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva414/mva414.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "15.400000"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva415/mva415.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "20.866667"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva416/mva416.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "25.866667"
+      }
+    },
+    {
+      "primary": "natives/stm/_chainsaw/movie/mv/mva417/mva417.mov.1.x64",
+      "decoder_frame": [
+        336,
+        416
+      ],
+      "visible": [
+        0,
+        0,
+        328,
+        408
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 328,
+        "height": 408,
+        "r_frame_rate": "30/1",
+        "duration": "22.100000"
+      }
+    },
+    {
+      "primary": "natives/stm/_mercenaries/movie/mc_richtutorial_201/mc_richtutorial_movie_201.mov.1.x64",
+      "decoder_frame": [
+        1392,
+        784
+      ],
+      "visible": [
+        0,
+        0,
+        1388,
+        780
+      ],
+      "independent": {
+        "codec_name": "h264",
+        "width": 1388,
+        "height": 780,
+        "r_frame_rate": "30/1",
+        "duration": "7.000000"
+      }
+    }
+  ],
+  "negative_examples": [
+    "RE4|RE4|_chainsaw/appsystem/gimmick/addblend/addblend0_pl0_motbank.motbank||] _Chainsaw/AppSystem/Gimmick/AddBlend/AddBlend0_Pl0_MotBank.motbank: No drawable source pose in 1 slots (0 empty, 1 unbound, 0 external references).",
+    "RE4|RE4|_anotherorder/appsystem/navigation/loc40/navigation_loc40.scn||] _AnotherOrder/AppSystem/Navigation/loc40/navigation_loc40.scn: Scene has no visible mesh geometry.",
+    "RE4|RE4|_mercenaries/animation/ch/chi0/motbank/chi0.motbank||] _Mercenaries/Animation/ch/chi0/motbank/chi0.motbank: No drawable source pose in 0 slots (0 empty, 0 unbound, 0 external references)."
+  ],
+  "runtime_logs": [
+    "F:\\Reverse\\REEngine\\RE4\\22377325\\media\\render.log",
+    "F:\\Reverse\\REEngine\\RE4\\22377325\\media\\all.log",
+    "F:\\Reverse\\REEngine\\RE4\\22377325\\media\\extra.log",
+    "F:\\Reverse\\REEngine\\RE4\\22377325\\media\\cropped.log"
+  ]
+}

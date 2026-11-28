@@ -1,0 +1,366 @@
+{
+  "rows": 154021,
+  "models": 7215,
+  "categories": {
+    "Effects": 151,
+    "Accessories": 48,
+    "Characters/Other": 273,
+    "Stage Models": 872,
+    "Post Processing/Lighting": 117,
+    "Interface": 90,
+    "Rendering": 4,
+    "Characters/Leon": 29,
+    "Characters/Ashley": 21,
+    "Characters/Ada": 19,
+    "Characters/Luis": 18,
+    "Characters/Wesker": 10,
+    "Characters/Merchant": 4,
+    "Characters/Police": 11,
+    "Characters/Hunnigan": 4,
+    "Characters/Verdugo": 2,
+    "Characters/Mendez": 4,
+    "Characters/Salazar": 4,
+    "Characters/Krauser": 11,
+    "Characters/Sadler": 11,
+    "Characters/Mike": 4,
+    "Weapons/Other": 9,
+    "Weapons/Enemy": 50,
+    "Weapons/Pistols": 9,
+    "Weapons/Shotguns": 3,
+    "Weapons/SMGs": 3,
+    "Weapons/Rifles": 6,
+    "Weapons/Magnums": 4,
+    "Weapons/Special": 9,
+    "Weapons/Knives": 7,
+    "Weapons/Throwables": 7,
+    "Weapons/DLC": 2,
+    "Environment/Proxies": 54,
+    "Props": 5099,
+    "Items/Ammo": 12,
+    "Items/Healing Items": 17,
+    "Weapons/Attachments": 6,
+    "Items/Crafting Items": 6,
+    "Items/Key Items": 78,
+    "Items/Treasure/Single": 43,
+    "Items/Treasure/Combinable": 11,
+    "Items/Unlocks": 47,
+    "Post Processing": 1,
+    "Development/Tests": 7,
+    "Characters/Hunk": 5,
+    "Weapons/SW DLC": 8,
+    "Development": 5
+  },
+  "named_character_models": 157,
+  "named_weapon_models": 41,
+  "upstream_images": 7156,
+  "added_images": 317,
+  "missing": [
+    "_chainsaw/environment/sm/sm7x/sm75/sm75_600/sm75_600_00_dl.mesh",
+    "_chainsaw/environment/sm/sm7x/sm77/sm77_621/sm77_621_00_tu1.mesh"
+  ],
+  "sha256": "86da722927ef012770322f91a9afdc6b58cba40ed94931538f9c263da429611b",
+  "whitelist": [
+    "chain2",
+    "chain",
+    "mesh",
+    "stmesh",
+    "mdf2",
+    "tex",
+    "motlist",
+    "motbank",
+    "motfsm2",
+    "scn",
+    "pfb",
+    "mot",
+    "fsmv2",
+    "mov"
+  ],
+  "upstream_rows": 154022,
+  "classified_new": 429,
+  "retained_hand_categories": 6786,
+  "type_counts": {
+    "mot": 455,
+    "fsmv2": 8,
+    "mesh": 7161,
+    "stmesh": 54,
+    "mov": 243
+  },
+  "tsv_sha256": "c475e5c8d7e6a8ec639ed688d1388b08053f123e593ea32ad6309914deb17f65",
+  "catalog_input_sha256": "15d849ae37b830ab80aa21b3857dab1f3f88e04d9a2c9cf3ca1b7a993d14cd8e",
+  "source_links": [
+    {
+      "kind": "enabled mesh component",
+      "mesh": "_chainsaw/character/ch/cha0/cha000/00/cha000_00.mesh",
+      "source": "natives/stm/_chainsaw/appsystem/character/ch0a0z0/costume/cha000_00.pfb.17",
+      "object": 0,
+      "sha256": "4ce2ea86500ae24d69ff1b73d2f146e47f41ef5942619faaf8108ba61d69baa7"
+    },
+    {
+      "kind": "enabled mesh component",
+      "mesh": "_chainsaw/character/ch/cha1/cha100/00/cha100_00.mesh",
+      "source": "natives/stm/_chainsaw/appsystem/character/ch2a1z0/costume/cha100_00.pfb.17",
+      "object": 0,
+      "sha256": "a4bc75083be24982b9902a590f88171fd70b571d4094f287069f1cfe6e56106c"
+    },
+    {
+      "kind": "enabled mesh component",
+      "mesh": "_chainsaw/character/ch/cha2/cha200/00/cha200_00.mesh",
+      "source": "natives/stm/_chainsaw/appsystem/character/ch2a200/costume/cha200_00.pfb.17",
+      "object": 0,
+      "sha256": "cd827959ede93d860ab68b2e91bb7e43970068697e48f85e1a4f40018aa0d5ff"
+    },
+    {
+      "kind": "enabled mesh component",
+      "mesh": "_chainsaw/character/wp/wp40/wp4000/00/wp4000_00.mesh",
+      "source": "natives/stm/_chainsaw/appsystem/prefab/gui/attachecase/itemmodel/ac_itemmodel_sm72_505.pfb.17",
+      "object": 3,
+      "sha256": "b468b01c86a90660ec42b5ca257b52c6787cf0fb8160c16d75994b05c3414ed5"
+    },
+    {
+      "kind": "enabled mesh component",
+      "mesh": "_chainsaw/character/wp/wp40/wp4002/00/wp4002_00.mesh",
+      "source": "natives/stm/_anotherorder/appsystem/prefab/gui/attachecase/itemmodel/ac_itemmodel_wp6113.pfb.17",
+      "object": 3,
+      "sha256": "36e270b5fdb3aeb966627ef9604fdb7013c1cd41566802ec375910911448e4ee"
+    },
+    {
+      "kind": "scene resource table",
+      "mesh": "_mercenaries/character/ch/cha8/cha804/00/cha804_00.mesh",
+      "source": "natives/stm/_anotherorder/event/cs/cse000/flow/fl00/chara_mini.scn.20",
+      "sha256": "68e469c6b9af91f63e4348938d5ee1a4e88fbf6231dc6041250c52a0ce88f835"
+    },
+    {
+      "kind": "scene resource table",
+      "mesh": "_mercenaries/character/ch/cha8/cha800/10/cha800_10.mesh",
+      "source": "natives/stm/_anotherorder/event/cs/cse000/flow/fl00/chara_mini.scn.20",
+      "sha256": "68e469c6b9af91f63e4348938d5ee1a4e88fbf6231dc6041250c52a0ce88f835"
+    },
+    {
+      "kind": "scene resource table",
+      "mesh": "_mercenaries/character/ch/cha8/cha800/00/cha800_00.mesh",
+      "source": "natives/stm/_anotherorder/event/cs/cse015/flow/fl00/chara_mini.scn.20",
+      "sha256": "2a710230f8d41ceae734ac6b8924a9ae916b9fd04770b4478ec1108dab0aa9f9"
+    },
+    {
+      "kind": "scene resource table",
+      "mesh": "_mercenaries/character/ch/cha8/cha800/20/cha800_20.mesh",
+      "source": "natives/stm/_anotherorder/event/cs/cse015/flow/fl00/chara_mini.scn.20",
+      "sha256": "2a710230f8d41ceae734ac6b8924a9ae916b9fd04770b4478ec1108dab0aa9f9"
+    },
+    {
+      "kind": "scene resource table",
+      "mesh": "_chainsaw/character/wp/wp40/wp4000/00/wp4000_00.mesh",
+      "source": "natives/stm/_anotherorder/event/cs/cse130/flow/fl00/props.scn.20",
+      "sha256": "53cbd7307f1bfe32e89db3c211089f7a8860ad010b8f413047690817cc0ab1bd"
+    }
+  ],
+  "installation": {
+    "ordinary": {
+      "pid": 12120,
+      "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\RE4.reassetlib",
+      "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\RE4.reassetlib",
+      "redirected": false,
+      "file_id": 110338190870728958,
+      "size": 214319172,
+      "types": [
+        "chain2",
+        "chain",
+        "mesh",
+        "stmesh",
+        "mdf2",
+        "tex",
+        "motlist",
+        "motbank",
+        "motfsm2",
+        "scn",
+        "pfb",
+        "mot",
+        "fsmv2",
+        "mov"
+      ],
+      "game_info": "RE4/GameInfo_RE4.json",
+      "game_info_sha256": "64b4074afac19e142c9fa773b297708c8b01195cf415c5307de04221eed7aa80",
+      "sha256": "86da722927ef012770322f91a9afdc6b58cba40ed94931538f9c263da429611b",
+      "root": "F:/Reverse/REEngine/RE4/22377325/source",
+      "target": "/Game/RE4",
+      "rows": 154021,
+      "images": {
+        "mesh": 7419,
+        "stmesh": 54,
+        "motbank": 3,
+        "motlist": 4,
+        "scn": 6,
+        "mov": 48
+      },
+      "image_count": 7534,
+      "validated_key": "RE4|RE4|_anotherorder/character/ac/ac34/ac3400/10/ac3400_10.chain||",
+      "outcome": "<REItemOutcome.VALIDATED: 1>",
+      "user_state": {
+        "favorites": null,
+        "workspace": {}
+      }
+    },
+    "codex": {
+      "pid": 38536,
+      "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\RE4.reassetlib",
+      "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\RE4.reassetlib",
+      "redirected": false,
+      "file_id": 110338190870728958,
+      "size": 214319172,
+      "types": [
+        "chain2",
+        "chain",
+        "mesh",
+        "stmesh",
+        "mdf2",
+        "tex",
+        "motlist",
+        "motbank",
+        "motfsm2",
+        "scn",
+        "pfb",
+        "mot",
+        "fsmv2",
+        "mov"
+      ],
+      "game_info": "RE4/GameInfo_RE4.json",
+      "game_info_sha256": "64b4074afac19e142c9fa773b297708c8b01195cf415c5307de04221eed7aa80",
+      "sha256": "86da722927ef012770322f91a9afdc6b58cba40ed94931538f9c263da429611b",
+      "root": "F:/Reverse/REEngine/RE4/22377325/source",
+      "target": "/Game/RE4",
+      "rows": 154021,
+      "images": {
+        "mesh": 7419,
+        "stmesh": 54,
+        "motbank": 3,
+        "motlist": 4,
+        "scn": 6,
+        "mov": 48
+      },
+      "image_count": 7534,
+      "validated_key": "RE4|RE4|_anotherorder/character/ac/ac34/ac3400/10/ac3400_10.chain||",
+      "outcome": "<REItemOutcome.VALIDATED: 1>",
+      "user_state": {
+        "favorites": null,
+        "workspace": {}
+      }
+    }
+  },
+  "ordinary_browser": {
+    "pid": 63492,
+    "tests": [
+      {
+        "testDisplayName": "Browser",
+        "state": "Success",
+        "warnings": 2,
+        "errors": 0,
+        "warning_messages": [
+          "LogRE2UE: 资产库包已更改。当前目录已重新加载，不包含旧修改。之前的修改保留在：C:/Users/14382/AppData/Local/RE2UE/Libraries/DD2.reassetlib.workspace/Catalog-162825128-639292403650000000/REAssetCatalog_DD2.tsv",
+          "LogRE2UE: The library package changed. Its current catalog is loaded without old edits. Previous edits are preserved at: C:/Users/14382/AppData/Local/RE2UE/Libraries/DD2.reassetlib.workspace/Catalog-162825128-639292403650000000/REAssetCatalog_DD2.tsv"
+        ]
+      },
+      {
+        "testDisplayName": "FormalCatalog",
+        "state": "Success",
+        "warnings": 1,
+        "errors": 0,
+        "warning_messages": [
+          "LogHttp: HTTP request timed out after 3.00 seconds URL=https://www.google.com/generate_204"
+        ]
+      }
+    ]
+  },
+  "browser_drop": {
+    "pid": 50284,
+    "test": "RE2UE.RE4.Browser.DropAndPlace",
+    "state": "Success",
+    "warnings": 1,
+    "errors": 0,
+    "placement": [
+      "Flat drop and place: /Game/RE4Acceptance/Operations/BrowserDrop/SM_sm23_352_00 (Static mesh placed)"
+    ]
+  },
+  "media_images": {
+    "motbank": 3,
+    "motlist": 4,
+    "scn": 6,
+    "mov": 48
+  },
+  "initial_installation": {
+    "ordinary": {
+      "pid": 46176,
+      "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\RE4.reassetlib",
+      "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\RE4.reassetlib",
+      "redirected": false,
+      "file_id": 55732045388897489,
+      "size": 213389895,
+      "types": [
+        "chain2",
+        "chain",
+        "mesh",
+        "stmesh",
+        "mdf2",
+        "tex",
+        "motlist",
+        "motbank",
+        "motfsm2",
+        "scn",
+        "pfb",
+        "mot",
+        "fsmv2"
+      ],
+      "game_info": "RE4/GameInfo_RE4.json",
+      "game_info_sha256": "70677ecbe468044e417106c05ba47c0ca8c317b5441aede0a4cc3a08d376ddc0",
+      "sha256": "473aa46a287e8d7f4b3d94c0843b88982f4bc6e25d4f0a3210e0fdb7b10802d0",
+      "root": "F:/Reverse/REEngine/RE4/22377325/source",
+      "target": "/Game/RE4",
+      "game": "RE4",
+      "platform": "stm",
+      "validated_key": "RE4|RE4|_anotherorder/character/ac/ac34/ac3400/10/ac3400_10.chain||",
+      "outcome": "<REItemOutcome.VALIDATED: 1>"
+    },
+    "codex": {
+      "pid": 5492,
+      "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\RE4.reassetlib",
+      "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\RE4.reassetlib",
+      "redirected": false,
+      "file_id": 55732045388897489,
+      "size": 213389895,
+      "types": [
+        "chain2",
+        "chain",
+        "mesh",
+        "stmesh",
+        "mdf2",
+        "tex",
+        "motlist",
+        "motbank",
+        "motfsm2",
+        "scn",
+        "pfb",
+        "mot",
+        "fsmv2"
+      ],
+      "game_info": "RE4/GameInfo_RE4.json",
+      "game_info_sha256": "70677ecbe468044e417106c05ba47c0ca8c317b5441aede0a4cc3a08d376ddc0",
+      "sha256": "473aa46a287e8d7f4b3d94c0843b88982f4bc6e25d4f0a3210e0fdb7b10802d0",
+      "root": "F:/Reverse/REEngine/RE4/22377325/source",
+      "target": "/Game/RE4",
+      "game": "RE4",
+      "platform": "stm",
+      "validated_key": "RE4|RE4|_anotherorder/character/ac/ac34/ac3400/10/ac3400_10.chain||",
+      "outcome": "<REItemOutcome.VALIDATED: 1>"
+    }
+  },
+  "published_by_type": {
+    "mesh": 7419,
+    "stmesh": 54,
+    "motbank": 3,
+    "motlist": 4,
+    "scn": 6,
+    "mov": 48
+  },
+  "published_images": 7534,
+  "size": 214319172,
+  "formal_artifact": "F:/Reverse/REEngine/RE4/22377325/formal-release/RE4.reassetlib"
+}

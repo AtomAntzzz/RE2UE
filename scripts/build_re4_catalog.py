@@ -71,6 +71,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("versioned_library", "images", "output", "audit"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--media-images", type=Path, help="Verified scene, motion and movie previews from the same build.")
     args = parser.parse_args()
     catalog = "RE4/REAssetCatalog_RE4.tsv"
     packed = "RE4/packedAssetCat_RE4.zst"
@@ -97,28 +98,42 @@ def main():
             else:
                 row.extend(["", "", ""])
         meta = json.loads(original.read(info))
-        meta["fileTypeWhiteList"] = list(dict.fromkeys([*meta["fileTypeWhiteList"], "mot", "fsmv2"]))
+        browse_types = ["mot", "fsmv2"]
+        if args.media_images:
+            browse_types.append("mov")
+        meta["fileTypeWhiteList"] = list(dict.fromkeys([*meta["fileTypeWhiteList"], *browse_types]))
         data = ("\n".join("\t".join(row) for row in rows) + "\n").encode()
         changes = {catalog:data, packed:zstandard.ZstdCompressor().compress(data), info:json.dumps(meta, indent=2).encode()}
         prefix = "RE4/REAssetLibrary_RE4_thumbnails/"
         assert any(m.startswith(prefix) for m in members)
         expected = {f"{p.rsplit('/',1)[-1]}-{zlib.crc32(p.encode())}.jp2":p for p in models}
         previews = sorted(args.images.glob("*.jp2"))
+        media = []
+        if args.media_images:
+            paths = {row[0].lower() for row in rows[1:] if row[0].lower().endswith((".mov", ".scn", ".motbank", ".motlist"))}
+            names = {f"{p.rsplit('/',1)[-1]}-{zlib.crc32(p.encode())}.jp2" for p in paths}
+            for image in sorted(args.media_images.glob("*.jp2")):
+                assert image.name in names, image
+                if prefix + image.name not in members:
+                    media.append(image)
         with zipfile.ZipFile(args.output, "x") as out:
             for member in original.infolist():
                 out.writestr(copy.copy(member), changes.get(member.filename) if member.filename in changes else original.read(member))
             for p in previews:
                 assert p.name in expected and prefix+p.name not in members
                 out.write(p, prefix+p.name, compress_type=zipfile.ZIP_DEFLATED)
+            for p in media:
+                out.write(p, prefix+p.name, compress_type=zipfile.ZIP_DEFLATED)
         with zipfile.ZipFile(args.output) as out:
             assert out.testzip() is None
             assert zstandard.ZstdDecompressor().decompress(out.read(packed)) == out.read(catalog) == data
             assert all(out.read(n) == original.read(n) for n in members - changes.keys())
-            assert all(out.read(prefix+p.name) == p.read_bytes() for p in previews)
+            assert all(out.read(prefix+p.name) == p.read_bytes() for p in previews + media)
             set_members = set(out.namelist())
             missing = sorted(path for name,path in expected.items() if prefix+name not in set_members)
     report = dict(rows=len(rows)-1, models=len(models), categories=categories, named_character_models=characters, named_weapon_models=named_weapons,
                   upstream_images=sum(m.endswith(".jp2") for m in members), added_images=len(previews), missing=missing,
+                  media_images=collections.Counter(p.name.rsplit(".", 2)[1].split("-")[0] for p in media),
                   sha256=hashlib.sha256(args.output.read_bytes()).hexdigest(), whitelist=meta["fileTypeWhiteList"])
     args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 

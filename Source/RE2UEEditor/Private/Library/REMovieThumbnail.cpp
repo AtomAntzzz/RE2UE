@@ -8,6 +8,7 @@
 THIRD_PARTY_INCLUDES_START
 #include <windows.h>
 #include <mfapi.h>
+#include <mferror.h>
 #include <mfidl.h>
 #include <mfreadwrite.h>
 #include <wrl/client.h>
@@ -51,6 +52,18 @@ HRESULT SampleFrame(IMFSourceReader* Reader, LONGLONG TimeWanted, bool bSeek, TA
 	UINT32 Width = 0, Height = 0;
 	if (FAILED(Hr = MFGetAttributeSize(Format.Get(), MF_MT_FRAME_SIZE, &Width, &Height))) return Hr;
 	if (!Width || !Height || uint64(Width) * Height > MAX_int32 / sizeof(FColor)) return E_INVALIDARG;
+	// RGB32 output may include H.264 macroblock padding outside the visible picture.
+	FIntRect Visible(0, 0, Width, Height);
+	MFVideoArea Area = {};
+	Hr = Format->GetBlob(MF_MT_GEOMETRIC_APERTURE, reinterpret_cast<UINT8*>(&Area), sizeof(Area), nullptr);
+	if (SUCCEEDED(Hr))
+	{
+		const int32 X = Area.OffsetX.value, Y = Area.OffsetY.value;
+		if (X < 0 || Y < 0 || Area.Area.cx <= 0 || Area.Area.cy <= 0 ||
+		    int64(X) + Area.Area.cx > Width || int64(Y) + Area.Area.cy > Height) return E_INVALIDARG;
+		Visible = FIntRect(X, Y, X + Area.Area.cx, Y + Area.Area.cy);
+	}
+	else if (Hr != MF_E_ATTRIBUTENOTFOUND) return Hr;
 	ComPtr<IMFMediaBuffer> Buffer;
 	if (FAILED(Hr = Sample->ConvertToContiguousBuffer(&Buffer))) return Hr;
 	BYTE* Data = nullptr;
@@ -61,19 +74,21 @@ HRESULT SampleFrame(IMFSourceReader* Reader, LONGLONG TimeWanted, bool bSeek, TA
 	const int64 Pitch = FMath::Abs(int64(Stride));
 	if (Pitch < Width * 4 || Pitch * (Height - 1) + Width * 4 > Length) return E_INVALIDARG;
 	TArray<FColor> Frame;
-	Frame.SetNumUninitialized(Width * Height);
-	for (UINT32 Y = 0; Y < Height; ++Y)
+	Frame.SetNumUninitialized(Visible.Area());
+	for (int32 Y = 0; Y < Visible.Height(); ++Y)
 	{
-		FMemory::Memcpy(Frame.GetData() + Y * Width, Data + (Stride < 0 ? Height - 1 - Y : Y) * Pitch, Width * 4);
+		const int32 SourceY = Visible.Min.Y + Y;
+		const BYTE* Row = Data + (Stride < 0 ? Height - 1 - SourceY : SourceY) * Pitch;
+		FMemory::Memcpy(Frame.GetData() + Y * Visible.Width(), Row + Visible.Min.X * 4, Visible.Width() * 4);
 	}
 	for (FColor& Color : Frame) Color.A = 255;
 	constexpr int32 Size = FRELibraryThumbnailScene::Size;
-	const double Scale = double(Size) / FMath::Max(Width, Height);
-	const int32 W = FMath::Max(1, FMath::RoundToInt(Width * Scale));
-	const int32 H = FMath::Max(1, FMath::RoundToInt(Height * Scale));
+	const double Scale = double(Size) / Visible.Size().GetMax();
+	const int32 W = FMath::Max(1, FMath::RoundToInt(Visible.Width() * Scale));
+	const int32 H = FMath::Max(1, FMath::RoundToInt(Visible.Height() * Scale));
 	TArray<FColor> Scaled;
 	Scaled.SetNumUninitialized(W * H);
-	FImageCore::ResizeImage(FImageView(Frame.GetData(), Width, Height), FImageView(Scaled.GetData(), W, H));
+	FImageCore::ResizeImage(FImageView(Frame.GetData(), Visible.Width(), Visible.Height()), FImageView(Scaled.GetData(), W, H));
 	Pixels.Init(FColor::Transparent, Size * Size);
 	for (int32 Y = 0; Y < H; ++Y)
 	{
