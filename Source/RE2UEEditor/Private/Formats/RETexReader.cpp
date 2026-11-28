@@ -81,9 +81,11 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	Texture.Width = R.Read<uint16>(8, TEXT("width"));
 	Texture.Height = R.Read<uint16>(10, TEXT("height"));
 	Texture.Depth = R.Read<uint16>(12, TEXT("depth"));
-	Texture.Images = R.Read<uint8>(bLegacy11 ? 15 : 14, TEXT("images"));
+	const uint16 Counts = R.Read<uint16>(14, TEXT("image and mip counts"));
 	const uint32 TableStart = bLegacy11 ? 32 : 40;
-	const uint32 TableBytes = bLegacy11 ? 16u * R.Read<uint8>(14, TEXT("mip count")) : R.Read<uint8>(15, TEXT("mip table size"));
+	// RE4 debugsplatindex stores 256 layers and one mip as 0x1100.
+	Texture.Images = Version == 143221013 ? Counts & 0x0fff : bLegacy11 ? Counts >> 8 : Counts & 0xff;
+	const uint32 TableBytes = Version == 143221013 ? 16u * (Counts >> 12) : bLegacy11 ? 16u * (Counts & 0xff) : Counts >> 8;
 	const uint32 Marker = R.Read<uint32>(24, TEXT("cube marker"));
 	if (!Texture.Width || !Texture.Height || !Texture.Depth || !Texture.Images || !TableBytes || TableBytes > 31 * 16 || TableBytes % 16 || (Texture.Depth > 1 && Texture.Images > 1) || (Marker != 0 && Marker != 4))
 	{

@@ -1,0 +1,1451 @@
+{
+  "build": 22377325,
+  "method": "Unlit material samples mip level 0 at original texel centers; RGBA32F render target raw nonnormalized readback. RGB and A are written to separate target pixels. Every slice is sampled at all listed coordinates.",
+  "array_residency": [
+    {
+      "pid": 14348,
+      "wait_seconds": 3,
+      "temporary_full_streaming": false,
+      "shader_resource_dimensions": [
+        64,
+        64,
+        256
+      ],
+      "max_abs_errors": {
+        "material_sample": 0.41985198855400085,
+        "integer_load": 0.9960784316062927,
+        "explicit_sample_level": 0.41985198855400085
+      }
+    },
+    {
+      "pid": 14348,
+      "wait_seconds": 12,
+      "temporary_full_streaming": true,
+      "shader_resource_dimensions": [
+        128,
+        128,
+        256
+      ],
+      "max_abs_errors": {
+        "material_sample": 0.0,
+        "integer_load": 0.0,
+        "explicit_sample_level": 0.0
+      }
+    }
+  ],
+  "assets": [
+    {
+      "name": "debugsplatindex",
+      "source": "natives/stm/systems/develop/ground/debugsplatindex.tex.143221013",
+      "source_sha256": "22a7eee7e5311a34cf3a8259516de0dbeb8033c34d0e79dbac1a234552fec88c",
+      "asset": "/Game/RE4Acceptance/Textures/Texture2DArray_61_Base256/T_Linear_debugsplatindex",
+      "dxgi": 61,
+      "shape": "Texture2DArray",
+      "dimensions": [
+        128,
+        128,
+        256
+      ],
+      "channels": 1,
+      "source_range": [
+        0.0,
+        0.9960784316062927
+      ],
+      "coordinates": [
+        [
+          0,
+          0
+        ],
+        [
+          127,
+          0
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          42,
+          25
+        ],
+        [
+          76,
+          73
+        ],
+        [
+          95,
+          89
+        ],
+        [
+          43,
+          49
+        ]
+      ],
+      "slices": 256,
+      "coordinate_count": 2304,
+      "pid": 14348,
+      "texture_settings": {
+        "never_stream": false,
+        "compression": "<TextureCompressionSettings.TC_BC7: 11>",
+        "srgb": false,
+        "compression_none": true
+      },
+      "sampled_source_range": [
+        0.0,
+        0.9960784316062927
+      ],
+      "gpu_range": [
+        0.0,
+        0.9960784316062927
+      ],
+      "max_abs_error": 0.0,
+      "mean_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0
+      ],
+      "each_layer_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closest_reference_layers_including_ties": 256,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.0
+          ],
+          "gpu": [
+            0.0
+          ]
+        },
+        {
+          "slice": 128,
+          "xy": [
+            64,
+            64
+          ],
+          "source": [
+            0.03529411926865578
+          ],
+          "gpu": [
+            0.03529411926865578
+          ]
+        },
+        {
+          "slice": 255,
+          "xy": [
+            64,
+            64
+          ],
+          "source": [
+            0.7019608020782471
+          ],
+          "gpu": [
+            0.7019608020782471
+          ]
+        }
+      ],
+      "source_sampled_floats_sha256": "808833748320cfae10564b35c81f70d2733140eb429fb54f326d28f714f62c31",
+      "gpu_sampled_floats_sha256": "808833748320cfae10564b35c81f70d2733140eb429fb54f326d28f714f62c31"
+    },
+    {
+      "name": "bluenoise16x16",
+      "source": "natives/stm/systems/rendering/bluenoise16x16.tex.143221013",
+      "source_sha256": "1075c7fd3edde6fff22f83aa5139a47e4984babed5d76887163eb5411c2c8a10",
+      "asset": "/Game/RE4Acceptance/Textures/Texture2DArray_49_Base/T_Linear_bluenoise16x16",
+      "dxgi": 49,
+      "shape": "Texture2DArray",
+      "dimensions": [
+        16,
+        16,
+        64
+      ],
+      "channels": 2,
+      "source_range": [
+        0.0,
+        1.0
+      ],
+      "coordinates": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "slices": 64,
+      "coordinate_count": 704,
+      "pid": 43960,
+      "texture_settings": {
+        "never_stream": false,
+        "compression": "<TextureCompressionSettings.TC_BC7: 11>",
+        "srgb": false,
+        "compression_none": true
+      },
+      "sampled_source_range": [
+        0.0,
+        1.0
+      ],
+      "gpu_range": [
+        0.0,
+        1.0
+      ],
+      "max_abs_error": 0.0,
+      "mean_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0
+      ],
+      "each_layer_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closest_reference_layers_including_ties": 64,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.10980392247438431,
+            0.7176470756530762
+          ],
+          "gpu": [
+            0.10980392247438431,
+            0.7176470756530762
+          ]
+        },
+        {
+          "slice": 32,
+          "xy": [
+            8,
+            8
+          ],
+          "source": [
+            0.08235294371843338,
+            0.8901960849761963
+          ],
+          "gpu": [
+            0.08235294371843338,
+            0.8901960849761963
+          ]
+        },
+        {
+          "slice": 63,
+          "xy": [
+            8,
+            8
+          ],
+          "source": [
+            0.6000000238418579,
+            0.5490196347236633
+          ],
+          "gpu": [
+            0.6000000238418579,
+            0.5490196347236633
+          ]
+        }
+      ],
+      "source_sampled_floats_sha256": "528d1fea4a12b8edf8d253b4f7cc18f12810ce6685f3e05999c14e67ffca7e01",
+      "gpu_sampled_floats_sha256": "528d1fea4a12b8edf8d253b4f7cc18f12810ce6685f3e05999c14e67ffca7e01"
+    },
+    {
+      "name": "bluenoise",
+      "source": "natives/stm/systems/rendering/bluenoise.tex.143221013",
+      "source_sha256": "1365aa935ef0ee1d691bf1977b5ba3ff0f13a5d8f91b019398102fd29dcfbf2d",
+      "asset": "/Game/RE4Acceptance/Textures/Texture2DArray_61_Base/T_Linear_bluenoise",
+      "dxgi": 61,
+      "shape": "Texture2DArray",
+      "dimensions": [
+        32,
+        32,
+        64
+      ],
+      "channels": 1,
+      "source_range": [
+        0.0,
+        1.0
+      ],
+      "coordinates": [
+        [
+          0,
+          0
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          19,
+          18
+        ],
+        [
+          23,
+          22
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "slices": 64,
+      "coordinate_count": 640,
+      "pid": 43960,
+      "texture_settings": {
+        "never_stream": false,
+        "compression": "<TextureCompressionSettings.TC_BC7: 11>",
+        "srgb": false,
+        "compression_none": true
+      },
+      "sampled_source_range": [
+        0.0,
+        1.0
+      ],
+      "gpu_range": [
+        0.0,
+        1.0
+      ],
+      "max_abs_error": 0.0,
+      "mean_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0
+      ],
+      "each_layer_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closest_reference_layers_including_ties": 64,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.8549019694328308
+          ],
+          "gpu": [
+            0.8549019694328308
+          ]
+        },
+        {
+          "slice": 32,
+          "xy": [
+            16,
+            16
+          ],
+          "source": [
+            0.6549019813537598
+          ],
+          "gpu": [
+            0.6549019813537598
+          ]
+        },
+        {
+          "slice": 63,
+          "xy": [
+            16,
+            16
+          ],
+          "source": [
+            0.3137255012989044
+          ],
+          "gpu": [
+            0.3137255012989044
+          ]
+        }
+      ],
+      "source_sampled_floats_sha256": "127147dd54088a86d1e43b86e04ea87b7b8e03e87abed26f057467a039fa56ef",
+      "gpu_sampled_floats_sha256": "127147dd54088a86d1e43b86e04ea87b7b8e03e87abed26f057467a039fa56ef"
+    },
+    {
+      "name": "tex_0015_st46_100_flow_00_msk3",
+      "source": "natives/stm/_chainsaw/vfx/texture/tex_stage/tex_st46/tex_st46_100/tex_0015_st46_100_flow_00_msk3.tex.143221013",
+      "source_sha256": "38d84ec667e0cc887ab2283ba3cff75e7366baf2c3b91103e5adfe148fb388dd",
+      "asset": "/Game/RE4Acceptance/Textures/Texture2D_49_Base/T_Linear_tex_0015_st46_100_flow_00_msk3",
+      "dxgi": 49,
+      "shape": "Texture2D",
+      "dimensions": [
+        256,
+        256,
+        1
+      ],
+      "channels": 2,
+      "source_range": [
+        0.12941177189350128,
+        0.8352941274642944
+      ],
+      "coordinates": [
+        [
+          0,
+          0
+        ],
+        [
+          255,
+          0
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          85,
+          51
+        ],
+        [
+          153,
+          146
+        ],
+        [
+          191,
+          178
+        ],
+        [
+          61,
+          93
+        ],
+        [
+          154,
+          156
+        ],
+        [
+          50,
+          143
+        ],
+        [
+          33,
+          73
+        ]
+      ],
+      "slices": 1,
+      "coordinate_count": 12,
+      "pid": 43960,
+      "texture_settings": {
+        "never_stream": false,
+        "compression": "<TextureCompressionSettings.TC_BC7: 11>",
+        "srgb": false,
+        "compression_none": false
+      },
+      "sampled_source_range": [
+        0.12941177189350128,
+        0.8352941274642944
+      ],
+      "gpu_range": [
+        0.13333334028720856,
+        0.8352941274642944
+      ],
+      "max_abs_error": 0.00784313678741455,
+      "mean_abs_error": 0.0013071894645690918,
+      "channel_max_abs_error": [
+        0.00784313678741455,
+        0.003921568393707275
+      ],
+      "each_layer_max_abs_error": [
+        0.00784313678741455
+      ],
+      "closest_reference_layers_including_ties": null,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            128,
+            128
+          ],
+          "source": [
+            0.3450980484485626,
+            0.40784314274787903
+          ],
+          "gpu": [
+            0.3529411852359772,
+            0.40392157435417175
+          ]
+        }
+      ],
+      "source_sampled_floats_sha256": "e7a1f90c49d2a61c7be103839dae98b8b088709acf8efff41be28801e7a74d8c",
+      "gpu_sampled_floats_sha256": "cdd392061665e5daa53fde41fe7a1d99435588ff7e830c9c5c83e62a7e929bab"
+    },
+    {
+      "name": "searchtex",
+      "source": "natives/stm/systems/rendering/searchtex.tex.143221013",
+      "source_sha256": "a657347d30928388df76dc53200b9f7be3988bf2f3a5d4d56df74ade848ce1d2",
+      "asset": "/Game/RE4Acceptance/Textures/Texture2D_61_Base/T_Linear_searchtex",
+      "dxgi": 61,
+      "shape": "Texture2D",
+      "dimensions": [
+        66,
+        33,
+        1
+      ],
+      "channels": 1,
+      "source_range": [
+        0.0,
+        0.007843137718737125
+      ],
+      "coordinates": [
+        [
+          0,
+          0
+        ],
+        [
+          65,
+          0
+        ],
+        [
+          0,
+          32
+        ],
+        [
+          65,
+          32
+        ],
+        [
+          33,
+          16
+        ],
+        [
+          22,
+          6
+        ],
+        [
+          39,
+          18
+        ],
+        [
+          49,
+          23
+        ],
+        [
+          0,
+          28
+        ]
+      ],
+      "slices": 1,
+      "coordinate_count": 9,
+      "pid": 43960,
+      "texture_settings": {
+        "never_stream": false,
+        "compression": "<TextureCompressionSettings.TC_BC7: 11>",
+        "srgb": false,
+        "compression_none": false
+      },
+      "sampled_source_range": [
+        0.0,
+        0.007843137718737125
+      ],
+      "gpu_range": [
+        0.0,
+        0.007843137718737125
+      ],
+      "max_abs_error": 0.0,
+      "mean_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0
+      ],
+      "each_layer_max_abs_error": [
+        0.0
+      ],
+      "closest_reference_layers_including_ties": null,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.0
+          ],
+          "gpu": [
+            0.0
+          ]
+        }
+      ],
+      "source_sampled_floats_sha256": "7311eff169049671304563057c60e9f5d47bdbc0621ac9380fa3100be861500a",
+      "gpu_sampled_floats_sha256": "7311eff169049671304563057c60e9f5d47bdbc0621ac9380fa3100be861500a"
+    },
+    {
+      "name": "irradiance",
+      "source": "natives/stm/systems/rendering/irradiance.tex.143221013",
+      "source_sha256": "7c169edd019d04f00bb00a443a7257d070ba87ca902acd24c9afac8ee9c30af6",
+      "asset": "/Game/RE4Acceptance/Textures/Texture2D_10_Base/T_Linear_irradiance",
+      "dxgi": 10,
+      "shape": "Texture2D",
+      "dimensions": [
+        64,
+        16,
+        1
+      ],
+      "channels": 4,
+      "source_range": [
+        0.0,
+        0.1298828125
+      ],
+      "coordinates": [
+        [
+          0,
+          0
+        ],
+        [
+          63,
+          0
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          63,
+          15
+        ],
+        [
+          32,
+          8
+        ],
+        [
+          21,
+          3
+        ],
+        [
+          38,
+          9
+        ],
+        [
+          47,
+          11
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "slices": 1,
+      "coordinate_count": 9,
+      "pid": 43960,
+      "texture_settings": {
+        "never_stream": false,
+        "compression": "<TextureCompressionSettings.TC_HDR: 6>",
+        "srgb": false,
+        "compression_none": false
+      },
+      "sampled_source_range": [
+        0.0,
+        0.1298828125
+      ],
+      "gpu_range": [
+        0.0,
+        0.1298828125
+      ],
+      "max_abs_error": 0.0,
+      "mean_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "each_layer_max_abs_error": [
+        0.0
+      ],
+      "closest_reference_layers_including_ties": null,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            5.960464477539063e-08,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gpu": [
+            5.960464477539063e-08,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "source_sampled_floats_sha256": "1e8f60495458ab7c8a27d4eb63b83e79b7854c457b0cc4db156283bab5166c01",
+      "gpu_sampled_floats_sha256": "1e8f60495458ab7c8a27d4eb63b83e79b7854c457b0cc4db156283bab5166c01"
+    },
+    {
+      "name": "chd400_00_shapemap_0002",
+      "source": "natives/stm/streaming/_chainsaw/vfx/texture/tex_character/tex_chd4/chd400_00_shapemap_0002.tex.143221013",
+      "source_sha256": "3c416c15d77ab8da9f2cc63f9f900b9f66dee6851122cfa1367d776638f8cd91",
+      "asset": "/Game/RE4Acceptance/Textures/Texture2D_10_High/T_Linear_chd400_00_shapemap_0002",
+      "dxgi": 10,
+      "shape": "Texture2D",
+      "dimensions": [
+        512,
+        512,
+        1
+      ],
+      "channels": 4,
+      "source_range": [
+        -13.1015625,
+        5.6015625
+      ],
+      "coordinates": [
+        [
+          0,
+          0
+        ],
+        [
+          511,
+          0
+        ],
+        [
+          0,
+          511
+        ],
+        [
+          511,
+          511
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          170,
+          102
+        ],
+        [
+          307,
+          292
+        ],
+        [
+          382,
+          357
+        ],
+        [
+          278,
+          276
+        ],
+        [
+          100,
+          262
+        ],
+        [
+          232,
+          155
+        ],
+        [
+          152,
+          408
+        ],
+        [
+          181,
+          299
+        ],
+        [
+          109,
+          42
+        ]
+      ],
+      "slices": 1,
+      "coordinate_count": 14,
+      "pid": 43960,
+      "texture_settings": {
+        "never_stream": false,
+        "compression": "<TextureCompressionSettings.TC_HDR: 6>",
+        "srgb": false,
+        "compression_none": false
+      },
+      "sampled_source_range": [
+        -13.1015625,
+        5.6015625
+      ],
+      "gpu_range": [
+        -13.1015625,
+        5.6015625
+      ],
+      "max_abs_error": 0.0,
+      "mean_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "each_layer_max_abs_error": [
+        0.0
+      ],
+      "closest_reference_layers_including_ties": null,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "gpu": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "source_sampled_floats_sha256": "e2ccc5d1c4e388d9e98a93e28371e4a6ec93302f0796a3142bc9299f91ab97b3",
+      "gpu_sampled_floats_sha256": "e2ccc5d1c4e388d9e98a93e28371e4a6ec93302f0796a3142bc9299f91ab97b3"
+    },
+    {
+      "name": "inscatter",
+      "source": "natives/stm/systems/rendering/inscatter.tex.143221013",
+      "source_sha256": "af8e464f23c87ebfadeefb385a3693ea2b4f907f44738f80b602718c65d4c117",
+      "asset": "/Game/RE4Acceptance/Textures/Volume_10_Base/T_Linear_inscatter",
+      "dxgi": 10,
+      "shape": "Volume",
+      "dimensions": [
+        256,
+        128,
+        32
+      ],
+      "channels": 4,
+      "source_range": [
+        0.0,
+        1.58984375
+      ],
+      "coordinates": [
+        [
+          0,
+          0
+        ],
+        [
+          255,
+          0
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          255,
+          127
+        ],
+        [
+          128,
+          64
+        ],
+        [
+          85,
+          25
+        ],
+        [
+          153,
+          73
+        ],
+        [
+          191,
+          89
+        ],
+        [
+          127,
+          126
+        ],
+        [
+          127,
+          125
+        ],
+        [
+          127,
+          111
+        ],
+        [
+          31,
+          126
+        ]
+      ],
+      "slices": 32,
+      "coordinate_count": 384,
+      "pid": 43960,
+      "texture_settings": {
+        "never_stream": false,
+        "compression": "<TextureCompressionSettings.TC_HDR: 6>",
+        "srgb": false,
+        "compression_none": false
+      },
+      "sampled_source_range": [
+        0.0,
+        1.58984375
+      ],
+      "gpu_range": [
+        0.0,
+        1.58984375
+      ],
+      "max_abs_error": 0.0,
+      "mean_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "each_layer_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closest_reference_layers_including_ties": 32,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gpu": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "slice": 16,
+          "xy": [
+            128,
+            64
+          ],
+          "source": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gpu": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "slice": 31,
+          "xy": [
+            128,
+            64
+          ],
+          "source": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gpu": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "source_sampled_floats_sha256": "c1458d70feb3ee72cd8261b505e207c89d4b442afd930c24b5a5a30d1e988ae2",
+      "gpu_sampled_floats_sha256": "c1458d70feb3ee72cd8261b505e207c89d4b442afd930c24b5a5a30d1e988ae2"
+    }
+  ]
+}

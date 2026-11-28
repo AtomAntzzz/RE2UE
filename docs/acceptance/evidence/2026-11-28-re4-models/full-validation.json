@@ -1,0 +1,133 @@
+{
+  "build": 22377325,
+  "catalog_rows": 7215,
+  "states": {
+    "<RECheckState.WARNING: 2>": 7204,
+    "<RECheckState.BLOCKED: 3>": 11
+  },
+  "blocked": [
+    {
+      "key": "RE4|RE4|re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "InvalidMesh",
+          "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/re_engine_library/vfx_library/mesh/mesh_liquid/splash00/mesh_capcom_liquid_splash00_24.mesh.221108797: UV at offset 0xf5a94: non-finite UV"
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm5x/sm59/sm59_517/sm59_517_00.mesh||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "InvalidMesh",
+          "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_chainsaw/environment/sm/sm5x/sm59/sm59_517/sm59_517_00.mesh.221108797: UV at offset 0x74c868: non-finite UV"
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm7x/sm77/sm77_621/sm77_621_00_tu1.mesh||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "MissingSource",
+          "The specified file version is missing; other versions will not be used automatically"
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm7x/sm77/sm77_621/sm77_621_01.mesh||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "MissingSource",
+          "The specified file version is missing; other versions will not be used automatically"
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm7x/sm77/sm77_621/sm77_621_02.mesh||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "MissingSource",
+          "The specified file version is missing; other versions will not be used automatically"
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm7x/sm77/sm77_621/sm77_621_03.mesh||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "MissingSource",
+          "The specified file version is missing; other versions will not be used automatically"
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm7x/sm77/sm77_621/sm77_621_04.mesh||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "MissingSource",
+          "The specified file version is missing; other versions will not be used automatically"
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm7x/sm79/sm79_600/sm79_600_00.mesh||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "MissingSource",
+          "The specified file version is missing; other versions will not be used automatically"
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm7x/sm79/sm79_601/sm79_601_00.mesh||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "MissingSource",
+          "The specified file version is missing; other versions will not be used automatically"
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm8x/sm84/sm84_761/sm84_761_02.mesh||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "InvalidMesh",
+          "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_chainsaw/environment/sm/sm8x/sm84/sm84_761/sm84_761_02.mesh.221108797: UV at offset 0x29170: non-finite UV"
+        ]
+      ]
+    },
+    {
+      "key": "RE4|RE4|_chainsaw/environment/sm/sm7x/sm75/sm75_600/sm75_600_00_dl.mesh||",
+      "outcome": "<REItemOutcome.FAILED: 4>",
+      "check": "<RECheckState.BLOCKED: 3>",
+      "issues": [
+        [
+          "MissingSource",
+          "The specified file version is missing; other versions will not be used automatically"
+        ]
+      ]
+    }
+  ],
+  "full_result": "final-mesh-validate.jsonl",
+  "sha256": "35bf3466ee5f70729b97f8bb6edd0f2b2c60996857f56f5e77bc470a4617eb6d"
+}

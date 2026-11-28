@@ -439,10 +439,10 @@ bool FRETextureShapeStoredAssetsTest::RunTest(const FString&)
 		{
 			continue;
 		}
-		const ERETextureShape ExpectedShape = Shape == TEXT("Cube") ? ERETextureShape::Cube : Shape == TEXT("Volume") ? ERETextureShape::Volume : ERETextureShape::Texture2DArray;
+		const ERETextureShape ExpectedShape = Shape == TEXT("Texture2D") ? ERETextureShape::Texture2D : Shape == TEXT("Cube") ? ERETextureShape::Cube : Shape == TEXT("Volume") ? ERETextureShape::Volume : ERETextureShape::Texture2DArray;
 		TestTrue(TEXT("Stored asset class: ") + Asset, Texture->GetClass() == RE2UE::TextureClass(ExpectedShape));
 		const int32 Dxgi = Sample->GetNumberField(TEXT("dxgi"));
-		TestEqual(TEXT("Stored raw-data compression policy"), bool(Texture->CompressionNone), Dxgi == 28 || Dxgi == 29 || Dxgi == 49 || Dxgi == 61);
+		TestEqual(TEXT("Stored raw-data compression policy"), bool(Texture->CompressionNone), ExpectedShape != ERETextureShape::Texture2D && (Dxgi == 28 || Dxgi == 29 || Dxgi == 49 || Dxgi == 61));
 		FImage Image;
 		if (!TestTrue(TEXT("Read stored source pixels: ") + Asset, Texture->Source.GetMipImage(Image, 0)))
 		{
@@ -465,7 +465,8 @@ bool FRETextureShapeStoredAssetsTest::RunTest(const FString&)
 			continue;
 		}
 		const auto& Desc = Resource->TextureRHI->GetDesc();
-		const auto Dimension = ExpectedShape == ERETextureShape::Cube     ? ETextureDimension::TextureCube
+		const auto Dimension = ExpectedShape == ERETextureShape::Texture2D ? ETextureDimension::Texture2D
+		                       : ExpectedShape == ERETextureShape::Cube     ? ETextureDimension::TextureCube
 		                       : ExpectedShape == ERETextureShape::Volume ? ETextureDimension::Texture3D
 		                                                                  : ETextureDimension::Texture2DArray;
 		TestTrue(TEXT("Actual GPU dimension matches source: ") + Asset, Desc.Dimension == Dimension);

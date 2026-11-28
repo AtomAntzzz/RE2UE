@@ -30,9 +30,9 @@
     ],
     "reloadPid": 11464,
     "old_target_upgrade": {
-      "pid": 63532,
-      "main": "/Game/RE4Acceptance/Models/ExistingShadowUpgrade/SM_sm51_500_00",
-      "shadow": "/Game/RE4Acceptance/Models/ExistingShadowUpgrade/SH_sm51_500_00",
+      "pid": 6176,
+      "main": "/Game/RE4Acceptance/Models/ExistingSavedShadowUpgrade/SM_sm51_500_00",
+      "shadow": "/Game/RE4Acceptance/Models/ExistingSavedShadowUpgrade/SH_sm51_500_00",
       "outcome": "<REItemOutcome.IMPORTED: 2>",
       "issues": [
         [
@@ -48,7 +48,7 @@
           "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
         ]
       ],
-      "result": "/Game/RE4Acceptance/Models/ExistingShadowUpgrade/SM_sm51_500_00",
+      "result": "/Game/RE4Acceptance/Models/ExistingSavedShadowUpgrade/SM_sm51_500_00",
       "shadow_generated": true
     },
     "comparison_cameras": [
@@ -74,7 +74,14 @@
         ],
         "pid": 63532
       }
-    ]
+    ],
+    "old_target_reload": {
+      "pid": 61408,
+      "triangles": {
+        "main": 1488,
+        "shadow": 158
+      }
+    }
   },
   {
     "source": "_chainsaw/character/wp/wp00/wp0090/00/wp0090_00.mesh",
