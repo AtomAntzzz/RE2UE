@@ -11,9 +11,9 @@ bool RE2UE::ReadMotbank(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 	{
 		return false;
 	}
-	if ((Version != 1 && Version != 4) || Reader.Read<uint32>(4, TEXT("magic")) != 0x6b6e626d)
+	if ((Version != 1 && Version != 3 && Version != 4) || Reader.Read<uint32>(4, TEXT("magic")) != 0x6b6e626d)
 	{
-		return Reader.Fail(TEXT("MOTBANK header"), 0, TEXT("expected MOTBANK 1 or 4"));
+		return Reader.Fail(TEXT("MOTBANK header"), 0, TEXT("expected MOTBANK 1, 3 or 4"));
 	}
 	const uint64 Table = Reader.Read<uint64>(16, TEXT("entry table"));
 	const uint32 Count = Reader.Read<uint32>(HeaderSize - 4, TEXT("entry count"));

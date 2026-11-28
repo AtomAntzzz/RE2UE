@@ -105,3 +105,5 @@ R10 B06 差距：PRAGMATA 的背景合成 EyeShell 已有透明近似和真实�
 R11 B06差距：新验收的中性Face/MicroSkin/汗液及PRAG环境NRRC专属证据不自动算作DD2支持；共用生成器回归通过不替代DD2对应真实输入/画面核对。见[静态输入验收](../acceptance/2026-11-18-face-prag-inputs.md)。
 
 R12–R17 差距（2026-11-18）：三游戏新增的默认部件、LYMO、眼部阴影/中性眼球/角膜及非二维TEX证据不自动计为DD2同类实导或视觉通过。R17本轮DD2 RGBA8真实样本、同源颜色用途及复用材质回归已通过；65,125个v251211553表（含streaming）未发现重叠，仅为边界兼容审计。DD2真实array/cube/volume的代表实导、独立重载及GPU方向/数值尚未补验，原能力基线修订不变。见[主标准](delivery-standard.md)与[非二维纹理验收](../acceptance/2026-11-18-three-game-texture-shapes.md)。
+
+R35 的 B08 增加了 RE4 MOTBANK3 的来源记录和重载验收；本游戏已验证版本及范围沿用上表。见[交付标准](delivery-standard.md)。

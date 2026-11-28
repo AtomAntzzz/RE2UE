@@ -1,7 +1,7 @@
-"""Independent DD2 MOTBANK4 survey used by RE2UE.Motbank.Survey.
+"""Independent MOTBANK3/4 reference decoder for RE4 and DD2.
 
 python scripts/motbank_oracle.py <extracted-root> <output.json>
-The 010 template is documentation only: v4 adds the JMAP pointer at 0x20.
+Both profiles have a JMAP pointer at 0x20 and a 32-bit count at 0x28.
 """
 import argparse
 import hashlib
@@ -13,8 +13,8 @@ import struct
 def decode(path):
     data = path.read_bytes()
     version, magic, reserved, table, uvar, jmap, count = struct.unpack_from('<IIQQQQI', data)
-    if version != 4 or magic != 0x6B6E626D:
-        raise ValueError(f'{path}: expected MOTBANK4')
+    if version not in (3, 4) or magic != 0x6B6E626D:
+        raise ValueError(f'{path}: expected MOTBANK3/4')
     if table + count * 24 > len(data):
         raise ValueError(f'{path}: entry table out of bounds')
 
@@ -43,7 +43,7 @@ if __name__ == '__main__':
     parser.add_argument('source_root', type=Path)
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
-    rows = [decode(path) for path in sorted(args.source_root.rglob('*.motbank.4'))]
+    rows = [decode(path) for path in sorted(path for path in args.source_root.rglob('*.motbank.*') if path.suffix in ('.3', '.4'))]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(rows, indent=2), encoding='utf-8')
     print(f'{len(rows)} banks; {sum(len(row["refs"]) for row in rows)} references')

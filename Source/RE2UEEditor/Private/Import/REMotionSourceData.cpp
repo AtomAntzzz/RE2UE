@@ -5,7 +5,7 @@
 
 bool RE2UE::HasMotionSourceData(const FREPreparedAsset& P)
 {
-	return (!P.Motions.Clips.IsEmpty() && (!P.Motions.Clips[0].LegacyIdRecord.IsEmpty() || !P.Motions.Clips[0].JointMapPath.IsEmpty())) || P.Type == TEXT("motbank") || P.Motions.bHasIndexedBranchSources || !P.Motions.NullSlots.IsEmpty() ||
+	return P.Motions.Clips.ContainsByPredicate([](const FREMotionClip& Clip) { return !Clip.LegacyIdRecord.IsEmpty() || !Clip.JointMapPath.IsEmpty(); }) || P.Type == TEXT("motbank") || P.Motions.bHasIndexedBranchSources || !P.Motions.NullSlots.IsEmpty() ||
 	    (P.Type == TEXT("motlist") && P.Motions.SlotCount == P.Motions.EmptySlotCount && P.Motions.Diagnostics.IsEmpty()) || !P.Motions.Trees.IsEmpty() || !P.Motions.EmptyActions.IsEmpty() || !P.Motions.UnboundActions.IsEmpty() || !P.Motions.ExternalActions.IsEmpty();
 }
 
@@ -33,7 +33,7 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 	Root->SetArrayField(TEXT("nullSlots"), NullSlots);
 	if (P.Type == TEXT("motbank"))
 	{
-		if (P.MotionBank.Version == 1) Root->SetNumberField(TEXT("bankVersion"), 1);
+		if (P.MotionBank.Version != 4) Root->SetNumberField(TEXT("bankVersion"), P.MotionBank.Version);
 		Root->SetStringField(TEXT("userVariablesPath"), P.MotionBank.UserVariables);
 		Root->SetStringField(TEXT("jointMapPath"), P.MotionBank.JointMap);
 		Root->SetStringField(TEXT("rawUserVariablesPath"), P.MotionBank.RawUserVariables);
@@ -54,7 +54,7 @@ TSharedRef<FJsonObject> RE2UE::MotionSourceData(const FREPreparedAsset& P)
 			Row->SetNumberField(TEXT("entryIndex"), I);
 			Row->SetStringField(TEXT("path"), Entry.Path);
 			Row->SetStringField(TEXT("rawPath"), Entry.RawPath);
-			// MOTBANK4 stores signed BankID and unsigned BankType in the first word.
+			// MOTBANK3/4 store signed BankID and unsigned BankType in the first word.
 			// Keep exact words as hex; JSON numbers cannot preserve all uint64 values.
 			if (P.MotionBank.Version == 1)
 			{

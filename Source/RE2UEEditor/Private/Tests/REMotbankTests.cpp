@@ -73,6 +73,12 @@ bool FREMotbankReaderTest::RunTest(const FString&)
 	TestEqual(TEXT("Canonical path"), Parsed.Entries[0].Path, FString(TEXT("animation/test.motlist")));
 	TestEqual(TEXT("Preserve raw identity"), Parsed.Entries[1].Identity, uint64(6001));
 	TestEqual(TEXT("Preserve attributes"), Parsed.Entries[1].Attributes, uint64(1));
+	REMotbankTest::Put<uint32>(Bytes, 0, 3);
+	REMotbankTest::Put<uint64>(Bytes, 56, 0x10000000000003e8ull);
+	if (!TestTrue(TEXT("RE4 version 3 uses a count at 0x28 and 24-byte entries"), RE2UE::ReadMotbank(Bytes, TEXT("RE4"), Parsed, Error))) return false;
+	if (!TestEqual(TEXT("RE4 entry count"), Parsed.Entries.Num(), 2)) return false;
+	TestEqual(TEXT("Preserve all RE4 identity bits"), Parsed.Entries[0].Identity, uint64(0x10000000000003e8ull));
+	TestEqual(TEXT("Read second RE4 entry attributes"), Parsed.Entries[1].Attributes, uint64(1));
 	TestTrue(TEXT("Empty bank is structurally valid"), RE2UE::ReadMotbank(Bank({}), TEXT("empty"), Parsed, Error));
 	TestFalse(TEXT("Truncated header"), RE2UE::ReadMotbank(MakeArrayView(Bytes).Left(43), TEXT("short"), Parsed, Error));
 	REMotbankTest::Put<uint64>(Bytes, 16, MAX_uint64);
@@ -83,7 +89,7 @@ bool FREMotbankReaderTest::RunTest(const FString&)
 	Bytes.Pop();
 	TestFalse(TEXT("Unterminated UTF16"), RE2UE::ReadMotbank(Bytes, TEXT("string"), Parsed, Error));
 	Bytes = Bank({});
-	REMotbankTest::Put<uint32>(Bytes, 0, 3);
+	REMotbankTest::Put<uint32>(Bytes, 0, 2);
 	TestFalse(TEXT("Other versions are not silently accepted"), RE2UE::ReadMotbank(Bytes, TEXT("version"), Parsed, Error));
 	return true;
 }
