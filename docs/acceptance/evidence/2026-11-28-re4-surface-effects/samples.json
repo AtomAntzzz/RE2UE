@@ -1,0 +1,487 @@
+{
+  "Axis": {
+    "name": "Axis",
+    "slot": "lambert1",
+    "index": 0,
+    "asset": "/Game/RE4Acceptance/Materials/SurfaceEffects/Axis/SM_vfx_default_axis",
+    "material": "/Game/RE4Acceptance/Materials/SurfaceEffects/Axis/MI_lambert1.MI_lambert1",
+    "params": {
+      "EmissiveStrength": [
+        1.0,
+        0
+      ]
+    },
+    "allTriangles": 1120,
+    "shownTriangles": 1120,
+    "center": [
+      44.78207,
+      44.78207,
+      44.78207
+    ],
+    "extent": [
+      54.78207,
+      54.78207,
+      54.78207
+    ],
+    "view": [
+      0.56231,
+      0.66154,
+      0.49616
+    ],
+    "camera": [
+      195.72416,
+      222.361,
+      177.96627
+    ],
+    "pid": 41440,
+    "parents": [
+      "/Game/RE4Acceptance/Materials/SurfaceEffects/Axis/MI_lambert1.MI_lambert1",
+      "/Game/RE4Acceptance/Materials/SurfaceEffects/Axis/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d.MR_DD2SurfaceV3_Unlit_Opaque_OneSided_69812ed8cacb5ed829ec23ee03ae0c8d",
+      "/RE2UE/Materials/M_DD2SurfaceV3_Unlit.M_DD2SurfaceV3_Unlit"
+    ],
+    "sourceImageSHA256": "f724a13e5ba0848e4a9c6633875fc9dc4560440d906b0fb0a64cea3a35e26ff9",
+    "controlImageSHA256": "ac328feea821adcbb8d02c8bedaf777a4da26e295ed5500d93b8bfd429cb49c6",
+    "luminanceDifferenceAtLeast8": 12768
+  },
+  "Layered": {
+    "name": "Layered",
+    "slot": "sm30_526_A_Mat__Env_3Layer_Common_Dirt",
+    "index": 1,
+    "asset": "/Game/RE4Acceptance/Materials/Layered/SM_sm82_532_00",
+    "material": "/Game/RE4Acceptance/Materials/Layered/MI_sm30_526_A_Mat__Env_3Layer_Common_Dirt.MI_sm30_526_A_Mat__Env_3Layer_Common_Dirt",
+    "params": {
+      "LayerBlend": [
+        1.0,
+        0
+      ]
+    },
+    "allTriangles": 296,
+    "shownTriangles": 296,
+    "center": [
+      0.11868,
+      0.0083,
+      88.50286
+    ],
+    "extent": [
+      34.06481,
+      0.64041,
+      64.45448
+    ],
+    "view": [
+      0.13832,
+      0.98797,
+      0.06916
+    ],
+    "camera": [
+      90029.98419,
+      213.33338,
+      103.43562
+    ],
+    "pid": 66572,
+    "parents": [
+      "/Game/RE4Acceptance/Materials/Layered/MI_sm30_526_A_Mat__Env_3Layer_Common_Dirt.MI_sm30_526_A_Mat__Env_3Layer_Common_Dirt",
+      "/Game/RE4Acceptance/Materials/Layered/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_5708f56161a28fe19adb652d2add5973.MR_DD2SurfaceV3_Layered_Opaque_OneSided_5708f56161a28fe19adb652d2add5973",
+      "/RE2UE/Materials/M_DD2SurfaceV3_Layered.M_DD2SurfaceV3_Layered"
+    ],
+    "sourceImageSHA256": "d114da650c19fada82a9843c909d3d1782884f5d08f90080b8e2a464d657eb2f",
+    "controlImageSHA256": "0dc6b9a1a3d231ea0cb95082a2a40686a770eebaa2bfddbded0f4cccd4ec95fb",
+    "luminanceDifferenceAtLeast8": 96907
+  },
+  "Skin": {
+    "name": "Skin",
+    "slot": "Skin_Mat",
+    "index": 10,
+    "asset": "/Game/RE4Acceptance/Materials/Skin/SK_cha008_00",
+    "material": "/Game/RE4Acceptance/Materials/Skin/MI_Skin_Mat.MI_Skin_Mat",
+    "params": {
+      "BaseMap": [
+        "/Game/RE4Acceptance/Materials/Skin/T_cha008_00_body_albd.T_cha008_00_body_albd",
+        "T_SurfaceV3_white"
+      ]
+    },
+    "allTriangles": 4154,
+    "shownTriangles": 442,
+    "center": [
+      -45.41797,
+      46.18425,
+      108.20268
+    ],
+    "extent": [
+      1.46364,
+      2.20094,
+      2.72945
+    ],
+    "view": [
+      0.21215,
+      0.92237,
+      0.32283
+    ],
+    "camera": [
+      29956.52182,
+      54.61813,
+      111.15453
+    ],
+    "pid": 41440,
+    "parents": [
+      "/Game/RE4Acceptance/Materials/Skin/MI_Skin_Mat.MI_Skin_Mat",
+      "/Game/RE4Acceptance/Materials/Skin/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_30ef4983cc0bfda1fd9e33534a977a3a.MR_DD2SurfaceV3_Skin_Opaque_OneSided_30ef4983cc0bfda1fd9e33534a977a3a",
+      "/RE2UE/Materials/M_DD2SurfaceV3_Skin.M_DD2SurfaceV3_Skin"
+    ],
+    "sourceImageSHA256": "c900a24e8d4ce23744bee675561d12289ffa20e29c4c0dcd86b27fd2e1083ba8",
+    "controlImageSHA256": "616f73a121fba367e2e943a28a4655f1614abdec78fe3cd647b2cf9ba5a3c15d",
+    "luminanceDifferenceAtLeast8": 108204
+  },
+  "Eye": {
+    "name": "Eye",
+    "slot": "Eye_inside_mat",
+    "index": 3,
+    "asset": "/Game/RE4Acceptance/Materials/Eye/SK_cha000_11",
+    "material": "/Game/RE4Acceptance/Materials/Eye/MI_Eye_inside_mat.MI_Eye_inside_mat",
+    "params": {
+      "EyeCoatRoughness": [
+        0.20000000298023224,
+        1
+      ]
+    },
+    "allTriangles": 4512,
+    "shownTriangles": 2064,
+    "center": [
+      2.93021,
+      10.35345,
+      168.1544
+    ],
+    "extent": [
+      1.49411,
+      1.15368,
+      1.50104
+    ],
+    "view": [
+      0.05982,
+      0.99696,
+      0.04985
+    ],
+    "camera": [
+      60003.231,
+      15.36665,
+      168.40506
+    ],
+    "pid": 41440,
+    "parents": [
+      "/Game/RE4Acceptance/Materials/Eye/MI_Eye_inside_mat.MI_Eye_inside_mat",
+      "/Game/RE4Acceptance/Materials/Eye/MaterialRoutes/MR_DD2SurfaceV3_Eye_Masked_OneSided_ab713e539532cf9db3fa94cc08b73ee2.MR_DD2SurfaceV3_Eye_Masked_OneSided_ab713e539532cf9db3fa94cc08b73ee2",
+      "/RE2UE/Materials/M_DD2SurfaceV3_Eye.M_DD2SurfaceV3_Eye"
+    ],
+    "sourceImageSHA256": "5d0d8b6c62660d7a8dd415cfe80e74766a19f3cd6387d41f5e4a4e7b2cd53056",
+    "controlImageSHA256": "7fdd0ec2b91f83469f2bf369039a379d6f4eb3f7d5a1c38651fcec84d0ab7927",
+    "luminanceDifferenceAtLeast8": 63002
+  },
+  "Water": {
+    "name": "Water",
+    "slot": "sm01_518_A_Mat",
+    "index": 0,
+    "asset": "/Game/RE4Acceptance/Materials/Water/SM_sm01_518_01",
+    "material": "/Game/RE4Acceptance/Materials/Water/MI_sm01_518_A_Mat.MI_sm01_518_A_Mat",
+    "params": {
+      "Opacity": [
+        1.0,
+        0
+      ]
+    },
+    "allTriangles": 50,
+    "shownTriangles": 50,
+    "center": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "extent": [
+      500.0,
+      500.0,
+      0.0
+    ],
+    "view": [
+      0.10056,
+      0.53632,
+      0.838
+    ],
+    "camera": [
+      120168.43838,
+      898.33804,
+      1403.65319
+    ],
+    "pid": 66572,
+    "parents": [
+      "/Game/RE4Acceptance/Materials/Water/MI_sm01_518_A_Mat.MI_sm01_518_A_Mat",
+      "/Game/RE4Acceptance/Materials/Water/MaterialRoutes/MR_DD2SurfaceV3_Water_Translucent_OneSided_335f97e41e82e9a138d43f523e11526e.MR_DD2SurfaceV3_Water_Translucent_OneSided_335f97e41e82e9a138d43f523e11526e",
+      "/RE2UE/Materials/M_DD2SurfaceV3_Water.M_DD2SurfaceV3_Water"
+    ],
+    "sourceImageSHA256": "722397c381dba123d9be2ae769ad7cd1638ce038684052f96e1e452296dde39c",
+    "controlImageSHA256": "ca3f9362dcd7845520535aec6c390b9b8936116c1e835b3621e9ad660a8cf39f",
+    "luminanceDifferenceAtLeast8": 277015
+  },
+  "Decal": {
+    "name": "Decal",
+    "slot": "debris_Decal",
+    "index": 17,
+    "asset": "/Game/RE4Acceptance/Materials/Decal/SM_st55_103_01",
+    "material": "/Game/RE4Acceptance/Materials/Decal/MI_debris_Decal.MI_debris_Decal",
+    "params": {
+      "Opacity": [
+        1.0,
+        0
+      ]
+    },
+    "allTriangles": 144,
+    "shownTriangles": 12,
+    "center": [
+      11454.71924,
+      -1079.73729,
+      -487.93298
+    ],
+    "extent": [
+      193.92432,
+      614.1172,
+      0.00012
+    ],
+    "view": [
+      0.0,
+      -0.0,
+      1.0
+    ],
+    "camera": [
+      161454.71924,
+      -1079.73729,
+      1569.35965
+    ],
+    "pid": 41440,
+    "parents": [
+      "/Game/RE4Acceptance/Materials/Decal/MI_debris_Decal.MI_debris_Decal",
+      "/Game/RE4Acceptance/Materials/Decal/MaterialRoutes/MR_DD2SurfaceV3_Decal_Translucent_OneSided_78830ae2600c7aa0a744082b83a0696d.MR_DD2SurfaceV3_Decal_Translucent_OneSided_78830ae2600c7aa0a744082b83a0696d",
+      "/RE2UE/Materials/M_DD2SurfaceV3_Decal.M_DD2SurfaceV3_Decal"
+    ],
+    "sourceImageSHA256": "93e6f9647e5e3d2b59a81bfa6c90c4c4575996ed8862d40d15d64c098d42cbfd",
+    "controlImageSHA256": "bdb6560ef658b23224a0ddf3acf78d528f1fdbb1ce3ae3317aef0152d8186707",
+    "luminanceDifferenceAtLeast8": 4858
+  },
+  "EyeOwner": {
+    "sourceImageSHA256": "8181eba8bca85fdc1636d0532b3cdf5743fa6a4d5a96b4ee37bec2bc4324d136",
+    "controlImageSHA256": "7577bad0658cdf0e91346830a2d2d273d966c9f15035430cb69fdfa9083a0842",
+    "luminanceDifferenceAtLeast8": 6881
+  },
+  "EyeShells": {
+    "sourceImageSHA256": "7577bad0658cdf0e91346830a2d2d273d966c9f15035430cb69fdfa9083a0842",
+    "controlImageSHA256": "36ea8f63729935e904059671a499b1cf9fff29f1f33cd787d6947715b5f3515c",
+    "luminanceDifferenceAtLeast8": 5979
+  },
+  "SkinPositive": {
+    "sourceImageSHA256": "704551da8aff06e1d5577eaa325727cd311b4c0da9f1ef8c52c66546cbd63ec4",
+    "controlImageSHA256": "9c833a3ac9d71a0cdd7a99d5da2da4f9faed791110219e0112fee02c36c79d6d",
+    "luminanceDifferenceAtLeast8": 448
+  },
+  "DecalProjection": {
+    "sourceImageSHA256": "294f0a20ecac3e9debcca84b2ba5259ce0ab470cdaffb46314d32016138cb15b",
+    "controlImageSHA256": "107a021b4aaf30464d5a0200b21798b7c2eaed0bc8f87fd83f665b52c320d564",
+    "luminanceDifferenceAtLeast8": 94514
+  },
+  "LayerSlots": {
+    "sourceImageSHA256": "3ccfa403bcd1543f9ff390f3ea1405719b81e565bd2640f76adc2bc093c63e45",
+    "controlImageSHA256": "1e242819cb1e82075b456f1a642bf5a81b187c41148ba900f55be7be62d33331",
+    "luminanceDifferenceAtLeast8": 58573
+  },
+  "detailCameras": [
+    {
+      "name": "LayerOwner",
+      "camera": [
+        90034.99963,
+        349.28677,
+        137.36782
+      ],
+      "center": [
+        90000.07096,
+        0.0,
+        95.45341
+      ],
+      "radius": 95.54659175872803,
+      "pid": 66148
+    },
+    {
+      "name": "EyeBefore",
+      "camera": [
+        60003.84199,
+        21.75074,
+        169.06618
+      ],
+      "center": [
+        60002.93021,
+        10.35345,
+        168.1544
+      ],
+      "radius": 3.1,
+      "pid": 66148
+    }
+  ],
+  "finalCameras": [
+    {
+      "name": "EyeAfter",
+      "camera": [
+        210003.84199,
+        21.75074,
+        169.06618
+      ],
+      "center": [
+        210002.93021,
+        10.35345,
+        168.1544
+      ],
+      "radius": 3.1,
+      "pid": 66276
+    },
+    {
+      "name": "SkinPositive",
+      "camera": [
+        239967.55509,
+        73.4523,
+        130.48279
+      ],
+      "center": [
+        239956.77001,
+        30.312,
+        117.5407
+      ],
+      "radius": 12.517048835754395,
+      "pid": 66276
+    },
+    {
+      "name": "DecalProjection",
+      "camera": [
+        220000.0,
+        0.0,
+        370.0
+      ],
+      "center": [
+        220000.0,
+        0.0,
+        0.0
+      ],
+      "radius": 100.0,
+      "pid": 66276
+    },
+    {
+      "name": "LayerOwner",
+      "camera": [
+        90034.99963,
+        349.28677,
+        137.36782
+      ],
+      "center": [
+        90000.07096,
+        0.0,
+        95.45341
+      ],
+      "radius": 95.54659175872803,
+      "pid": 66276
+    },
+    {
+      "name": "EyeBefore",
+      "camera": [
+        60003.84199,
+        21.75074,
+        169.06618
+      ],
+      "center": [
+        60002.93021,
+        10.35345,
+        168.1544
+      ],
+      "radius": 3.1,
+      "pid": 66276
+    }
+  ],
+  "updatedImports": {
+    "EyeFixed": {
+      "source": "_chainsaw/character/ch/cha0/cha000/11/cha000_11.mesh",
+      "task": "38E11BC9495B5C7C3577299778BC2891",
+      "asset": "/Game/RE4Acceptance/Materials/SurfaceEffects/EyeFixed/SK_cha000_11",
+      "slots": {
+        "EyeOut_mat": {
+          "slotIndex": 2,
+          "material": "/Game/RE4Acceptance/Materials/SurfaceEffects/EyeFixed/MI_EyeOut_mat.MI_EyeOut_mat",
+          "route": "/Game/RE4Acceptance/Materials/SurfaceEffects/EyeFixed/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509.MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509",
+          "Opacity": 0.25,
+          "BaseAlpha": false,
+          "SSS": 0.0
+        },
+        "Eye_inside_mat": {
+          "slotIndex": 3,
+          "material": "/Game/RE4Acceptance/Materials/SurfaceEffects/EyeFixed/MI_Eye_inside_mat.MI_Eye_inside_mat",
+          "route": "/Game/RE4Acceptance/Materials/SurfaceEffects/EyeFixed/MaterialRoutes/MR_DD2SurfaceV3_Eye_Masked_OneSided_ab713e539532cf9db3fa94cc08b73ee2.MR_DD2SurfaceV3_Eye_Masked_OneSided_ab713e539532cf9db3fa94cc08b73ee2",
+          "Opacity": 1.0,
+          "BaseAlpha": false,
+          "SSS": 0.0
+        },
+        "EyeAO_mat": {
+          "slotIndex": 6,
+          "material": "/Game/RE4Acceptance/Materials/SurfaceEffects/EyeFixed/MI_EyeAO_mat.MI_EyeAO_mat",
+          "route": "/Game/RE4Acceptance/Materials/SurfaceEffects/EyeFixed/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_00fceeb447229dd4d238dcd626dc158d.MR_DD2SurfaceV3_Translucent_OneSided_00fceeb447229dd4d238dcd626dc158d",
+          "Opacity": 1.0,
+          "BaseAlpha": true,
+          "SSS": 0.0
+        }
+      },
+      "pid": 67452,
+      "issues": [
+        "SurfaceApproximation",
+        "SurfaceApproximation",
+        "SurfaceApproximation",
+        "ApproximateMaterial"
+      ]
+    },
+    "SkinPositive": {
+      "source": "_chainsaw/character/ch/ch01/ch0100/00/ch0100_00.mesh",
+      "task": "94054B634B35BE8F7D299882F71710D2",
+      "asset": "/Game/RE4Acceptance/Materials/SurfaceEffects/SkinPositive/SK_ch0100_00",
+      "slots": {
+        "Hand": {
+          "slotIndex": 2,
+          "material": "/Game/RE4Acceptance/Materials/SurfaceEffects/SkinPositive/MI_Hand.MI_Hand",
+          "route": "/Game/RE4Acceptance/Materials/SurfaceEffects/SkinPositive/MaterialRoutes/MR_DD2SurfaceV3_Skin_Masked_OneSided_4585fc8771562cf228d1c63bb59254bb.MR_DD2SurfaceV3_Skin_Masked_OneSided_4585fc8771562cf228d1c63bb59254bb",
+          "Opacity": 1.0,
+          "BaseAlpha": false,
+          "SSS": 0.07000000029802322
+        },
+        "Hand_L": {
+          "slotIndex": 3,
+          "material": "/Game/RE4Acceptance/Materials/SurfaceEffects/SkinPositive/MI_Hand_L.MI_Hand_L",
+          "route": "/Game/RE4Acceptance/Materials/SurfaceEffects/SkinPositive/MaterialRoutes/MR_DD2SurfaceV3_Skin_Masked_OneSided_4585fc8771562cf228d1c63bb59254bb.MR_DD2SurfaceV3_Skin_Masked_OneSided_4585fc8771562cf228d1c63bb59254bb",
+          "Opacity": 1.0,
+          "BaseAlpha": false,
+          "SSS": 0.07000000029802322
+        }
+      },
+      "pid": 67452,
+      "issues": [
+        "SurfaceApproximation",
+        "SurfaceApproximation",
+        "SurfaceApproximation",
+        "SurfaceApproximation",
+        "SurfaceApproximation",
+        "ApproximateMaterial"
+      ]
+    }
+  },
+  "shellControl": {
+    "pid": 58092,
+    "crop": [
+      245,
+      330,
+      505,
+      445
+    ],
+    "sourceSHA256": {
+      "on": "095a6915fc986e9fa8230933c196524c786bc5eb72b8de87c384a47061bc1a2c",
+      "ao-only": "27d128691c142b260b9e793e318d2dc2c760625277ccb424af68666d4a8c5749",
+      "cornea-only": "f4597574808d024056939858bcd0cd05d7faefbdcc9ed9f19ef30d71f2986c73",
+      "off": "eb387660ae228eebde24e154862d74d1ea813264fe545ff432382a19a8e1d4dd"
+    }
+  }
+}

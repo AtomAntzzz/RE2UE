@@ -95,7 +95,8 @@ bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		M.BaseSlot = TEXT("WaterBaseAlphaMap");
 		M.NormalSlot = TEXT("WaterNormalRoughnessMap");
 	}
-	if (bDmc5Hair) M.BaseSlot = TEXT("BaseShiftMap");
+	const bool bRe4Hair = D.Master.Equals(TEXT("_Chainsaw/MasterMaterial/Master/Character_Hair.mmtr"), ESearchCase::IgnoreCase) && D.Textures.Contains(TEXT("BaseShiftMap"));
+	if (bDmc5Hair || bRe4Hair) M.BaseSlot = TEXT("BaseShiftMap");
 	if (bDmc5Iris) M.BaseSlot = TEXT("BaseHightMap");
 	const bool bVolumeDecalNRRH = D.Master.Equals(TEXT("MaterialShader/Variation/VolumeDecal_Base.mmtr"), ESearchCase::IgnoreCase) && D.Textures.Contains(TEXT("NormalRoughnessHeightMap"));
 	if (bVolumeDecalNRRH)
@@ -180,6 +181,17 @@ bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	M.Scalars.Add(TEXT("UseBaseOpacity"), bBaseAlpha && !bMaskAlpha && !bIgnoreAlpha ? 1.f : 0.f);
 	M.Scalars.Add(TEXT("UsePackedOpacity"), bPackedAlpha && !bMaskAlpha && !bBaseAlpha && !bIgnoreAlpha ? 1.f : 0.f);
 	M.Scalars.Add(TEXT("Opacity"), Scalar(TEXT("Opacity"), 1));
+	const bool bRe4Reflective = D.Master.Equals(TEXT("_Chainsaw/MasterMaterial/Master/Character_ReflectiveTransparent.mmtr"), ESearchCase::IgnoreCase) &&
+	    D.Textures.Contains(TEXT("FakeGlassMap")) && D.Textures.Contains(TEXT("FakeSphereMap"));
+	const bool bRe4Ao = D.Master.Equals(TEXT("_Chainsaw/MasterMaterial/Master/Character_AO.mmtr"), ESearchCase::IgnoreCase) && bBaseAlpha;
+	if (bRe4Reflective || bRe4Ao)
+	{
+		M.Scalars.Add(TEXT("Opacity"), Scalar(TEXT("Alpha"), 1));
+		if (bRe4Reflective)
+		{
+			M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "Re4ReflectiveTransparency", "The surface uses authored opacity and native translucent lighting. Fake glass, sphere reflections and oil-film blending are approximated.").ToString());
+		}
+	}
 	const bool bDmc5EyeTint = D.Master.Equals(TEXT("MasterMaterial/Master/Character_EyeTransparent.mmtr"), ESearchCase::IgnoreCase) && bBaseAlpha;
 	const bool bDmc5EyeReflection = D.Master.Equals(TEXT("MasterMaterial/Master/Character_EyeTransparentEX.mmtr"), ESearchCase::IgnoreCase) &&
 		D.Textures.Contains(TEXT("FakeSpecularMap")) && D.Textures.Contains(TEXT("ReflectMask"));
@@ -198,13 +210,15 @@ bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	    (D.Parameters.Contains(TEXT("ShallowWaterColor")) || (Family(TEXT("VFX_River_Standard")) && D.Parameters.Contains(TEXT("ColorParam"))));
 	const bool bOnimushaWater = Family(TEXT("V_Env_WaterSurface")) && D.Textures.Contains(TEXT("WhiteWaterMaskMap_RG"));
 	const bool bPragmataWater = Family(TEXT("Env_Beach_WaterSurface")) && D.Textures.Contains(TEXT("WaterWaveMap"));
-	const bool bWater = Family(TEXT("Env_DungeonWater")) || Family(TEXT("Env_River")) || Family(TEXT("Env_NRD_River")) || Family(TEXT("Env_Waterfall")) || Family(TEXT("Env_NRD_Waterfall"))
+	const bool bRe4Lake = (D.Master.Equals(TEXT("_Chainsaw/MasterMaterial/Master/Lake_Water.mmtr"), ESearchCase::IgnoreCase) ||
+		D.Master.Equals(TEXT("_Chainsaw/MasterMaterial/Master/Lake_Water_New.mmtr"), ESearchCase::IgnoreCase)) && D.Textures.Contains(TEXT("wave_array")) && D.Textures.Contains(TEXT("Flowmap"));
+	const bool bWater = bRe4Lake || Family(TEXT("Env_DungeonWater")) || Family(TEXT("Env_River")) || Family(TEXT("Env_NRD_River")) || Family(TEXT("Env_Waterfall")) || Family(TEXT("Env_NRD_Waterfall"))
 	    || bWildsWater || bOnimushaWater || bPragmataWater || bDmc5Water;
 	const bool bEyeShell = Master == TEXT("EyeshellShader_Master") && D.Parameters.Contains(TEXT("OcclusionStrength")) && D.Parameters.Contains(TEXT("TopOutlineArea"));
 	const bool bOnimushaEyeAO = D.Master.Equals(TEXT("MaterialShader/Master/Character/Variation/V_Chara_Eye_AO.mmtr"), ESearchCase::IgnoreCase);
 	const bool bOnimushaEye = D.Master.Equals(TEXT("MaterialShader/Master/Character/Variation/PL/V_Chara_PL_Eye.mmtr"), ESearchCase::IgnoreCase);
 	const bool bOnimushaCornea = D.Master.Equals(TEXT("MaterialShader/Master/Character/Variation/V_Chara_Cornea.mmtr"), ESearchCase::IgnoreCase);
-	M.bTranslucent = bDmc5EyeTint || bDmc5EyeReflection || bWater || bEyeShell || bOnimushaEyeAO || bOnimushaCornea;
+	M.bTranslucent = bRe4Reflective || bRe4Ao || bDmc5EyeTint || bDmc5EyeReflection || bWater || bEyeShell || bOnimushaEyeAO || bOnimushaCornea;
 	if (M.bTranslucent)
 	{
 		M.bMasked = false;
@@ -252,7 +266,8 @@ bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	const bool bWildsSkin = bATOS && Scalar(TEXT("SSSProfile"), -1) == 1 && D.Parameters.Contains(TEXT("SSSParam"));
 	const bool bOnimushaSkin = Master.StartsWith(TEXT("V_Chara_")) && Master.Contains(TEXT("_Skin")) &&
 	    D.Textures.Contains(TEXT("SSSTranslucentCavityDetailMaskMap")) && D.Parameters.Contains(TEXT("SSSScale"));
-	const bool bSkin = bDmc5Subsurface || Family(TEXT("Character_Skin")) || Family(TEXT("Event_Character_Skin")) || bWildsSkin || bOnimushaSkin;
+	const bool bRe4Skin = D.Master.Equals(TEXT("_Chainsaw/MasterMaterial/Master/Character_Default.mmtr"), ESearchCase::IgnoreCase) && bATOC && Scalar(TEXT("SSS_Channel"), 0.f) > 0.f;
+	const bool bSkin = bRe4Skin || bDmc5Subsurface || Family(TEXT("Character_Skin")) || Family(TEXT("Event_Character_Skin")) || bWildsSkin || bOnimushaSkin;
 	const bool bObservedHair = (Master.StartsWith(TEXT("Base_")) || Master.StartsWith(TEXT("V_Chara_"))) && Master.Contains(TEXT("Hair")) && D.Textures.Contains(TEXT("HairFlowMap"));
 	const bool bHair = Family(TEXT("Character_Hair")) || Family(TEXT("Character_HairCap")) || Family(TEXT("Event_Character_Hair")) || Family(TEXT("Event_Character_HairCap")) || bObservedHair;
 	const bool bObservedEye = (Family(TEXT("Base_eye")) && D.Textures.Contains(TEXT("NormalRoughnessOcclusionMap"))) ||
@@ -288,6 +303,7 @@ bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	    ((Master == TEXT("M_LP_Unlit") || Master == TEXT("M_LP_Emissive")) && D.Textures.Contains(TEXT("EmissiveMap")))) M.Parent = TEXT("M_DD2SurfaceV3_Unlit");
 	const float SSS = Scalar(TEXT("SSS_BlendRate"), Scalar(TEXT("SSSBlendRate"), Scalar(TEXT("Translucency"), 0)));
 	M.Scalars.Add(TEXT("SubsurfaceStrength"), bSkin ? SSS * Scalar(TEXT("Translucency"), 0) : (bFoliage ? SSS : 0));
+	if (bRe4Skin) M.Scalars.Add(TEXT("SubsurfaceStrength"), Scalar(TEXT("Translucency"), 0));
 	if (bDmc5Subsurface)
 	{
 		// GBuffer o3.w stores a profile selector. ATOS alpha on Character_Default controls specular reflectance.

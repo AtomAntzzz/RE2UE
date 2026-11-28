@@ -5344,6 +5344,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The existing asset's recorded source does not match this catalog entry."
+					},
+					"Translation": {
+						"Text": "The existing asset's recorded source does not match this catalog entry."
+					},
+					"Key": "MappedSourceConflict"
+				},
+				{
+					"Source": {
 						"Text": "The eye-shadow AlphaMap could not be decoded. Only this shadow layer becomes transparent; the underlying eyeball and other materials are retained."
 					},
 					"Translation": {
@@ -5377,6 +5386,15 @@
 						"Text": "The library package changed. Its current catalog is loaded without old edits. Previous edits are preserved at: {0}"
 					},
 					"Key": "WorkspaceSourceChanged"
+				},
+				{
+					"Source": {
+						"Text": "The material field references a model. The renderer has no explicit MDF assignment: {0}."
+					},
+					"Translation": {
+						"Text": "The material field references a model. The renderer has no explicit MDF assignment: {0}."
+					},
+					"Key": "Re4RendererMaterialReferencesModel"
 				},
 				{
 					"Source": {
@@ -5503,6 +5521,15 @@
 						"Text": "The streaming texture does not match the base texture. The base texture will be used."
 					},
 					"Key": "StreamingMismatchUseBase"
+				},
+				{
+					"Source": {
+						"Text": "The surface uses authored opacity and native translucent lighting. Fake glass, sphere reflections and oil-film blending are approximated."
+					},
+					"Translation": {
+						"Text": "The surface uses authored opacity and native translucent lighting. Fake glass, sphere reflections and oil-film blending are approximated."
+					},
+					"Key": "Re4ReflectiveTransparency"
 				},
 				{
 					"Source": {
@@ -5881,6 +5908,15 @@
 						"Text": "Use original-path import or select a different target"
 					},
 					"Key": "UseOriginalPathImportOrSelectADifferentTarget"
+				},
+				{
+					"Source": {
+						"Text": "Use original-path mode or a different target folder."
+					},
+					"Translation": {
+						"Text": "Use original-path mode or a different target folder."
+					},
+					"Key": "MappedSourceConflictAction"
 				},
 				{
 					"Source": {
@@ -6367,6 +6403,15 @@
 						"Text": "{0}: a light has invalid parameters and was skipped. The scene node is retained."
 					},
 					"Key": "SceneInvalidLight"
+				},
+				{
+					"Source": {
+						"Text": "{0}: source bone weights are preserved for inspection. Weighted playback is unavailable."
+					},
+					"Translation": {
+						"Text": "{0}: source bone weights are preserved for inspection. Weighted playback is unavailable."
+					},
+					"Key": "RetainedWeightedMotion"
 				},
 				{
 					"Source": {

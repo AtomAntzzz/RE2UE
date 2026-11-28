@@ -5344,6 +5344,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The existing asset's recorded source does not match this catalog entry."
+					},
+					"Translation": {
+						"Text": "现有资产记录的源文件与本次选中的条目不同。"
+					},
+					"Key": "MappedSourceConflict"
+				},
+				{
+					"Source": {
 						"Text": "The eye-shadow AlphaMap could not be decoded. Only this shadow layer becomes transparent; the underlying eyeball and other materials are retained."
 					},
 					"Translation": {
@@ -5377,6 +5386,15 @@
 						"Text": "资产库包已更改。当前目录已重新加载，不包含旧修改。之前的修改保留在：{0}"
 					},
 					"Key": "WorkspaceSourceChanged"
+				},
+				{
+					"Source": {
+						"Text": "The material field references a model. The renderer has no explicit MDF assignment: {0}."
+					},
+					"Translation": {
+						"Text": "材质字段指向模型，渲染组件没有指定 MDF 材质文件：{0}。"
+					},
+					"Key": "Re4RendererMaterialReferencesModel"
 				},
 				{
 					"Source": {
@@ -5503,6 +5521,15 @@
 						"Text": "流送纹理与基础纹理不匹配，将使用基础纹理。"
 					},
 					"Key": "StreamingMismatchUseBase"
+				},
+				{
+					"Source": {
+						"Text": "The surface uses authored opacity and native translucent lighting. Fake glass, sphere reflections and oil-film blending are approximated."
+					},
+					"Translation": {
+						"Text": "表面使用源材质的透明度和 UE 半透明光照。玻璃、球面反射和油膜混合采用近似效果。"
+					},
+					"Key": "Re4ReflectiveTransparency"
 				},
 				{
 					"Source": {
@@ -5881,6 +5908,15 @@
 						"Text": "改用原目录导入或选择不同目标"
 					},
 					"Key": "UseOriginalPathImportOrSelectADifferentTarget"
+				},
+				{
+					"Source": {
+						"Text": "Use original-path mode or a different target folder."
+					},
+					"Translation": {
+						"Text": "请按原路径导入，或选择其他目标文件夹。"
+					},
+					"Key": "MappedSourceConflictAction"
 				},
 				{
 					"Source": {
@@ -6367,6 +6403,15 @@
 						"Text": "{0}：一个灯光的参数无效，已跳过该灯光并保留场景节点。"
 					},
 					"Key": "SceneInvalidLight"
+				},
+				{
+					"Source": {
+						"Text": "{0}: source bone weights are preserved for inspection. Weighted playback is unavailable."
+					},
+					"Translation": {
+						"Text": "{0}：已保留源骨骼权重供检查。当前无法播放带权重的动作。"
+					},
+					"Key": "RetainedWeightedMotion"
 				},
 				{
 					"Source": {

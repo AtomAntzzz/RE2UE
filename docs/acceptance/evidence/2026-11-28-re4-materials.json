@@ -1,0 +1,514 @@
+{
+  "source_materials": 28072,
+  "source_mdfs": 7539,
+  "native_families": {
+    "M_DD2SurfaceV3": 20764,
+    "M_DD2SurfaceV3_Decal": 916,
+    "M_DD2SurfaceV3_Layered": 5608,
+    "M_DD2SurfaceV3_Skin": 122,
+    "M_DD2SurfaceV3_Hair": 191,
+    "M_DD2SurfaceV3_Eye": 327,
+    "M_DD2SurfaceV3_Water": 3,
+    "M_DD2SurfaceV3_Foliage": 139,
+    "M_DD2SurfaceV3_Unlit": 2
+  },
+  "assets": [
+    {
+      "family": "Basic",
+      "source": {
+        "mdf": "natives/stm/_chainsaw/character/wp/wp54/wp5402/00/wp5402_00.mdf2.32",
+        "slot": "FlashGrenade_Mat",
+        "mesh": "natives/stm/_chainsaw/character/wp/wp54/wp5402/00/wp5402_00.mesh.221108797",
+        "master": "_Chainsaw/MasterMaterial/Master/Weapon_Default.mmtr"
+      },
+      "model": "/Game/RE4Acceptance/Materials/Basic/SK_wp5402_00",
+      "import_pid": 58308,
+      "reload_pid": 54152,
+      "matching_section_material_parents": [
+        "/Game/RE4Acceptance/Materials/Basic/MI_FlashGrenade_Mat.MI_FlashGrenade_Mat",
+        "/Game/RE4Acceptance/Materials/Basic/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+        "/RE2UE/Materials/M_DD2SurfaceV3.M_DD2SurfaceV3"
+      ],
+      "issues": [
+        {
+          "code": "ApproximateMaterial",
+          "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        }
+      ],
+      "screenshot_sha256": "b3034e8b3bc138c113bb428076224d9fc87e881d4d7cdd99f03906769cc1c157"
+    },
+    {
+      "family": "Layered",
+      "source": {
+        "mdf": "natives/stm/_chainsaw/environment/sm/sm8x/sm82/sm82_532/sm82_532_00_mat.mdf2.32",
+        "slot": "sm30_526_A_Mat__Env_3Layer_Common_Dirt",
+        "mesh": "natives/stm/_chainsaw/environment/sm/sm8x/sm82/sm82_532/sm82_532_00.mesh.221108797",
+        "master": "_Chainsaw/MasterMaterial/Master/Env_2Layer_Dirt.mmtr"
+      },
+      "model": "/Game/RE4Acceptance/Materials/Layered/SM_sm82_532_00",
+      "import_pid": 58308,
+      "reload_pid": 54152,
+      "matching_section_material_parents": [
+        "/Game/RE4Acceptance/Materials/Layered/MI_sm30_526_A_Mat__Env_3Layer_Common_Dirt.MI_sm30_526_A_Mat__Env_3Layer_Common_Dirt",
+        "/Game/RE4Acceptance/Materials/Layered/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_5708f56161a28fe19adb652d2add5973.MR_DD2SurfaceV3_Layered_Opaque_OneSided_5708f56161a28fe19adb652d2add5973",
+        "/RE2UE/Materials/M_DD2SurfaceV3_Layered.M_DD2SurfaceV3_Layered"
+      ],
+      "issues": [
+        {
+          "code": "MissingSource",
+          "message": "The specified file version is missing; other versions will not be used automatically"
+        },
+        {
+          "code": "SharedMaterialFile",
+          "message": "A material file in the same folder was matched by material name."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+        },
+        {
+          "code": "ApproximateMaterial",
+          "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        }
+      ],
+      "screenshot_sha256": "b4b87456bfcc41a38bf25fabe6fe9192036c358b1486ef696b2c2869576ea0d8"
+    },
+    {
+      "family": "Foliage",
+      "source": {
+        "mdf": "natives/stm/_chainsaw/environment/sm/sm1x/sm15/sm15_526/sm15_526_00_mat.mdf2.32",
+        "slot": "M_Branch_01_Mat",
+        "mesh": "natives/stm/_chainsaw/environment/sm/sm1x/sm15/sm15_526/sm15_526_00.stmesh.221108255",
+        "master": "_Chainsaw/MasterMaterial/Master/Env_SpeedTree_AlphaTest.mmtr"
+      },
+      "model": "/Game/RE4Acceptance/Materials/Foliage/SM_sm15_526_00",
+      "import_pid": 58308,
+      "reload_pid": 54152,
+      "matching_section_material_parents": [
+        "/Game/RE4Acceptance/Materials/Foliage/MI_M_Branch_01_Mat.MI_M_Branch_01_Mat",
+        "/Game/RE4Acceptance/Materials/Foliage/MaterialRoutes/MR_DD2SurfaceV3_Foliage_Masked_TwoSided_c55e4f279d5a4a3774e1c7c7e06b778b.MR_DD2SurfaceV3_Foliage_Masked_TwoSided_c55e4f279d5a4a3774e1c7c7e06b778b",
+        "/RE2UE/Materials/M_DD2SurfaceV3_Foliage.M_DD2SurfaceV3_Foliage"
+      ],
+      "issues": [
+        {
+          "code": "SurfaceApproximation",
+          "message": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "NRRT blue transmission and the source intensity use native foliage shading. Source scattering profiles, backface-normal adjustments and animated surface effects are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced."
+        },
+        {
+          "code": "ApproximateMaterial",
+          "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        }
+      ],
+      "screenshot_sha256": "9c0027852aedd3601785a0d09004b05ce19d65d67f1f0d8f6071b3d59e6c53d6"
+    },
+    {
+      "family": "Skin",
+      "source": {
+        "mdf": "natives/stm/_chainsaw/character/ch/cha0/cha008/00/cha008_00.mdf2.32",
+        "slot": "Skin_Mat",
+        "mesh": "natives/stm/_chainsaw/character/ch/cha0/cha008/00/cha008_00.mesh.221108797",
+        "master": "_Chainsaw/MasterMaterial/Master/Character_Default.mmtr"
+      },
+      "model": "/Game/RE4Acceptance/Materials/Skin/SK_cha008_00",
+      "import_pid": 58308,
+      "reload_pid": 54152,
+      "matching_section_material_parents": [
+        "/Game/RE4Acceptance/Materials/Skin/MI_Skin_Mat.MI_Skin_Mat",
+        "/Game/RE4Acceptance/Materials/Skin/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_30ef4983cc0bfda1fd9e33534a977a3a.MR_DD2SurfaceV3_Skin_Opaque_OneSided_30ef4983cc0bfda1fd9e33534a977a3a",
+        "/RE2UE/Materials/M_DD2SurfaceV3_Skin.M_DD2SurfaceV3_Skin"
+      ],
+      "issues": [
+        {
+          "code": "ChainNativeApproximation",
+          "message": "Chain import uses Unreal Engine physics. Source solver behavior and some parameters require approximation; mesh compatibility is checked during import."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "IncompatibleTextureShape",
+          "message": "This material input requires a 2D texture. The array, cube or volume texture is imported separately; this input is disabled."
+        },
+        {
+          "code": "MissingSurfaceEffect",
+          "message": "The DetailMap input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "IncompatibleTextureShape",
+          "message": "This material input requires a 2D texture. The array, cube or volume texture is imported separately; this input is disabled."
+        },
+        {
+          "code": "MissingSurfaceEffect",
+          "message": "The DetailMap input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "IncompatibleTextureShape",
+          "message": "This material input requires a 2D texture. The array, cube or volume texture is imported separately; this input is disabled."
+        },
+        {
+          "code": "MissingSurfaceEffect",
+          "message": "The DetailMap input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "IncompatibleTextureShape",
+          "message": "This material input requires a 2D texture. The array, cube or volume texture is imported separately; this input is disabled."
+        },
+        {
+          "code": "MissingSurfaceEffect",
+          "message": "The DetailMap input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "IncompatibleTextureShape",
+          "message": "This material input requires a 2D texture. The array, cube or volume texture is imported separately; this input is disabled."
+        },
+        {
+          "code": "MissingSurfaceEffect",
+          "message": "The DetailMap input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "IncompatibleTextureShape",
+          "message": "This material input requires a 2D texture. The array, cube or volume texture is imported separately; this input is disabled."
+        },
+        {
+          "code": "MissingSurfaceEffect",
+          "message": "The DetailMap input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "IncompatibleTextureShape",
+          "message": "This material input requires a 2D texture. The array, cube or volume texture is imported separately; this input is disabled."
+        },
+        {
+          "code": "MissingSurfaceEffect",
+          "message": "The DetailMap input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "IncompatibleTextureShape",
+          "message": "This material input requires a 2D texture. The array, cube or volume texture is imported separately; this input is disabled."
+        },
+        {
+          "code": "MissingSurfaceEffect",
+          "message": "The DetailMap input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "IncompatibleTextureShape",
+          "message": "This material input requires a 2D texture. The array, cube or volume texture is imported separately; this input is disabled."
+        },
+        {
+          "code": "MissingSurfaceEffect",
+          "message": "The DetailMap input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Detail alpha roughness uses a native approximation. Its response has not been matched to the game shader."
+        },
+        {
+          "code": "IncompatibleTextureShape",
+          "message": "This material input requires a 2D texture. The array, cube or volume texture is imported separately; this input is disabled."
+        },
+        {
+          "code": "MissingSurfaceEffect",
+          "message": "The DetailMap input could not be read or decoded. Its surface effect is disabled; the material can still be imported."
+        },
+        {
+          "code": "ApproximateMaterial",
+          "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        },
+        {
+          "code": "ChainBindingWarning",
+          "message": "Mapped 2/2 chain groups. Native Chaos approximation: segment capsules, symmetric swing cones with locked twist (free-angle mode stays free), UE default mass/damping. RE spring/friction, wind, filters, jiggle, subgroups and links remain source metadata; chain self-collision is disabled."
+        },
+        {
+          "code": "ChainBindingWarning",
+          "message": "Native RigidBody has one gravity vector: differing nonzero source gravities or missing settings use UE world gravity; source zero-gravity nodes still disable gravity"
+        }
+      ],
+      "screenshot_sha256": "6b56777b010531e93ac17885b08005038591b00319d42b9ce8b3c1c483869ba5"
+    },
+    {
+      "family": "Hair",
+      "source": {
+        "mdf": "natives/stm/_chainsaw/character/ch/cha0/cha003/20/cha003_20.mdf2.32",
+        "slot": "pl0074_Hair2_Mat",
+        "mesh": "natives/stm/_chainsaw/character/ch/cha0/cha003/20/cha003_20.mesh.221108797",
+        "master": "_Chainsaw/MasterMaterial/Master/Character_Hair.mmtr"
+      },
+      "model": "/Game/RE4Acceptance/Materials/Hair/SK_cha003_20",
+      "import_pid": 58308,
+      "reload_pid": 54152,
+      "matching_section_material_parents": [
+        "/Game/RE4Acceptance/Materials/Hair/MI_pl0074_Hair2_Mat.MI_pl0074_Hair2_Mat",
+        "/Game/RE4Acceptance/Materials/Hair/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de",
+        "/RE2UE/Materials/M_DD2SurfaceV3_Hair.M_DD2SurfaceV3_Hair"
+      ],
+      "issues": [
+        {
+          "code": "SurfaceApproximation",
+          "message": "Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced."
+        },
+        {
+          "code": "ApproximateMaterial",
+          "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        }
+      ],
+      "screenshot_sha256": "5c2ff0956eaee0d39e4813c3d0399475a2a997578efa68e84a9d0875bc4a4213"
+    },
+    {
+      "family": "Eye",
+      "source": {
+        "mdf": "natives/stm/_chainsaw/character/ch/cha0/cha000/11/cha000_11.mdf2.32",
+        "slot": "Eye_inside_mat",
+        "mesh": "natives/stm/_chainsaw/character/ch/cha0/cha000/11/cha000_11.mesh.221108797",
+        "master": "_Chainsaw/MasterMaterial/Master/Character_Eye_Parallax.mmtr"
+      },
+      "model": "/Game/RE4Acceptance/Materials/Eye/SK_cha000_11",
+      "import_pid": 58308,
+      "reload_pid": 54152,
+      "matching_section_material_parents": [
+        "/Game/RE4Acceptance/Materials/Eye/MI_Eye_inside_mat.MI_Eye_inside_mat",
+        "/Game/RE4Acceptance/Materials/Eye/MaterialRoutes/MR_DD2SurfaceV3_Eye_Masked_OneSided_ab713e539532cf9db3fa94cc08b73ee2.MR_DD2SurfaceV3_Eye_Masked_OneSided_ab713e539532cf9db3fa94cc08b73ee2",
+        "/RE2UE/Materials/M_DD2SurfaceV3_Eye.M_DD2SurfaceV3_Eye"
+      ],
+      "issues": [
+        {
+          "code": "SurfaceApproximation",
+          "message": "Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced."
+        },
+        {
+          "code": "ApproximateMaterial",
+          "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        }
+      ],
+      "screenshot_sha256": "332b09ab6b2f8627071a970607a76629cb6c934bdf5a95348389373a0742c4ce"
+    },
+    {
+      "family": "Water",
+      "source": {
+        "mdf": "natives/stm/_chainsaw/environment/sm/sm0x/sm01/sm01_518/sm01_518_01_mat.mdf2.32",
+        "slot": "sm01_518_A_Mat",
+        "mesh": "natives/stm/_chainsaw/environment/sm/sm0x/sm01/sm01_518/sm01_518_01.mesh.221108797",
+        "master": "_Chainsaw/MasterMaterial/Master/Lake_Water.mmtr"
+      },
+      "model": "/Game/RE4Acceptance/Materials/Water/SM_sm01_518_01",
+      "import_pid": 58308,
+      "reload_pid": 54152,
+      "matching_section_material_parents": [
+        "/Game/RE4Acceptance/Materials/Water/MI_sm01_518_A_Mat.MI_sm01_518_A_Mat",
+        "/Game/RE4Acceptance/Materials/Water/MaterialRoutes/MR_DD2SurfaceV3_Water_Translucent_OneSided_335f97e41e82e9a138d43f523e11526e.MR_DD2SurfaceV3_Water_Translucent_OneSided_335f97e41e82e9a138d43f523e11526e",
+        "/RE2UE/Materials/M_DD2SurfaceV3_Water.M_DD2SurfaceV3_Water"
+      ],
+      "issues": [
+        {
+          "code": "MissingSource",
+          "message": "The specified file version is missing; other versions will not be used automatically"
+        },
+        {
+          "code": "SharedMaterialFile",
+          "message": "A material file in the same folder was matched by material name."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "Water retains source base color and opacity. Depth-color textures, normal sequences, foam, flow and runtime ripple textures are not reproduced; source depth units are unverified."
+        },
+        {
+          "code": "ApproximateMaterial",
+          "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        }
+      ],
+      "screenshot_sha256": "ff67784c52fc21952db2b08767afd7395fb4dad09d67c1b79019f864c6209806"
+    },
+    {
+      "family": "Decal",
+      "source": {
+        "mdf": "natives/stm/_chainsaw/environment/st/st55/st55_103/st55_103_01_mat.mdf2.32",
+        "slot": "debris_Decal",
+        "mesh": "natives/stm/_chainsaw/environment/st/st55/st55_103/st55_103_01.mesh.221108797",
+        "master": "_Chainsaw/MasterMaterial/Master/Env_Decal.mmtr"
+      },
+      "model": "/Game/RE4Acceptance/Materials/Decal/SM_st55_103_01",
+      "import_pid": 58308,
+      "reload_pid": 54152,
+      "matching_section_material_parents": [
+        "/Game/RE4Acceptance/Materials/Decal/MI_debris_Decal.MI_debris_Decal",
+        "/Game/RE4Acceptance/Materials/Decal/MaterialRoutes/MR_DD2SurfaceV3_Decal_Translucent_OneSided_78830ae2600c7aa0a744082b83a0696d.MR_DD2SurfaceV3_Decal_Translucent_OneSided_78830ae2600c7aa0a744082b83a0696d",
+        "/RE2UE/Materials/M_DD2SurfaceV3_Decal.M_DD2SurfaceV3_Decal"
+      ],
+      "issues": [
+        {
+          "code": "MissingSource",
+          "message": "The specified file version is missing; other versions will not be used automatically"
+        },
+        {
+          "code": "SharedMaterialFile",
+          "message": "A material file in the same folder was matched by material name."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+        },
+        {
+          "code": "SurfaceApproximation",
+          "message": "LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced."
+        },
+        {
+          "code": "ApproximateMaterial",
+          "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        }
+      ],
+      "screenshot_sha256": "314988f979b562ffa906c1f1bb3ff6a70dd6c5f95397c8d4cb0c074e05820c09"
+    },
+    {
+      "family": "Unlit",
+      "source": {
+        "mdf": "natives/stm/_chainsaw/vfx/mesh/mesh_event/cs/mesh_csa041_s00/mesh_0015_csa041_s00_blackwater_0000.mdf2.32",
+        "slot": "sm61_589_A_Mat__Env_Default",
+        "mesh": "natives/stm/_chainsaw/vfx/mesh/mesh_event/cs/mesh_csa041_s00/mesh_0015_csa041_s00_blackwater_0000.mesh.221108797",
+        "master": "_Chainsaw/MasterMaterial/Master/vfx/obj/vfx_Soup_ShallowWater.mmtr"
+      },
+      "model": "/Game/RE4Acceptance/Materials/Unlit/SK_mesh_0015_csa041_s00_blackwater_0000",
+      "import_pid": 58308,
+      "reload_pid": 54152,
+      "matching_section_material_parents": [
+        "/Game/RE4Acceptance/Materials/Unlit/MI_sm61_589_A_Mat__Env_Default.MI_sm61_589_A_Mat__Env_Default",
+        "/Game/RE4Acceptance/Materials/Unlit/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_9d7012b82c70d1dc8d78aa373ee980da.MR_DD2SurfaceV3_Unlit_Opaque_OneSided_9d7012b82c70d1dc8d78aa373ee980da",
+        "/RE2UE/Materials/M_DD2SurfaceV3_Unlit.M_DD2SurfaceV3_Unlit"
+      ],
+      "issues": [
+        {
+          "code": "SurfaceApproximation",
+          "message": "VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced."
+        },
+        {
+          "code": "ApproximateMaterial",
+          "message": "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        }
+      ],
+      "screenshot_sha256": "7f2ad275d54dcce3f789a825b47d97b6ed45d1a1a151e2df8cd6d53b5227074b"
+    }
+  ],
+  "updated_render_routes": {
+    "changed": 585,
+    "by_master": {
+      "_Chainsaw/MasterMaterial/Master/Character_ReflectiveTransparent.mmtr": 361,
+      "_Chainsaw/MasterMaterial/Master/Character_AO.mmtr": 224
+    }
+  },
+  "actual_translucent": 1504,
+  "catalog_validate": {
+    "mdf": {
+      "<RECheckState.WARNING: 2>": 7539,
+      "<RECheckState.BLOCKED: 3>": 159
+    },
+    "tex": {
+      "<RECheckState.PASSED: 1>": 24148,
+      "<RECheckState.BLOCKED: 3>": 301
+    },
+    "corrected_texture": "RE4|RE4|systems/develop/ground/debugsplatindex.tex||"
+  },
+  "sha256": {
+    "material-routes-final.json": "032f494350ea6e1ca7b9995e80b7d66418de7a9d95a813db8feed6ffa2be1579",
+    "validate-mdf2.jsonl": "aba1c2bc42b0d842467504088c2c5f90058515eb6c6a77962f1b19c66f4db309",
+    "validate-tex.jsonl": "d88f04b17074b431b0870ab88298a8fe7d7899e6c48ab5a33cc1ab57ee94502c",
+    "validate-256-array.jsonl": "9db17cc60d4c529dfe95635c920272cd570a9f67d2e279b1198a39147a598b67"
+  }
+}

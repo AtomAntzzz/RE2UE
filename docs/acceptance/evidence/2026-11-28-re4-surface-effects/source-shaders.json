@@ -1,0 +1,20 @@
+{
+  "character_ao": {
+    "source": "character_ao.mmtr.221007879",
+    "mmtrSHA256": "b6dc54727b897bb4d77d4f03465134d2b245bd3b6880e72053999f1195394df5",
+    "offset": "0xf101a",
+    "bytecodeSize": 62196,
+    "bytecodeSHA256": "d969e322b3cb86271af241312af68ba141371186073d40b6f674a7ccfa142931",
+    "passName": "PS_Forward",
+    "evidence": "Forward PS stores source Alpha times BaseAlphaMap.a; LightRecieve (0 for this material) sets the 0.04 specular scale."
+  },
+  "character_reflectivetransparent": {
+    "source": "character_reflectivetransparent.mmtr.221007879",
+    "mmtrSHA256": "0eabe7fc40bb8977b609aced7d48687f15af538c293fee1ea0a2e325a01681d7",
+    "offset": "0x15dae7",
+    "bytecodeSize": 68844,
+    "bytecodeSHA256": "c67f7e4c971ad5b187299ad525091eac9777d0f865e8f12190715ef2c02aadf7",
+    "passName": "PS_Forward",
+    "evidence": "Base coverage is source Alpha times ATOC.r; optional fake glass, view-dependent FakeSphereMap luminance times FakeSphere_DisTransparent and eye-catch terms also contribute to output alpha."
+  }
+}
