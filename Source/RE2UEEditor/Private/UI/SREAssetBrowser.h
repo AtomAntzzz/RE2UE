@@ -52,8 +52,9 @@ private:
 	friend class FREBrowserSourcesTest;
 	friend class FREBrowserChromeLayoutTest;
 	friend class FREBrowserStartupTest;
-	friend class FREDmc5BrowserDropTest;
+	friend class FREBrowserDropWorkflow;
 	friend class FREBrowserFiltersTest;
+	friend class FRE4BrowserAcceptance;
 	friend class FREBrowserStatusCommand;
 	friend class SREAssetToolTip;
 
