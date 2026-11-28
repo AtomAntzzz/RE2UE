@@ -1,0 +1,37 @@
+{
+  "pid": 66296,
+  "assets": {
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/ML_cha0": "REMotionLibrarySource",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_00_cha0_general_0160_stand_loop": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_01_cha0_general_0403_walk_F_loop": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_02_cha0_general_0520_jog_loop_VerA": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_03_cha0_general_0720_dash_loop": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_04_cha0_general_0400_walk_F_start": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_05_cha0_general_0406_walk_F_end": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_06_cha0_general_0174_turn_L90": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_07_cha0_general_0175_turn_R90": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_08_cha0_general_0320_jump_2m": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_09_cha0_general_0310_fall": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_10_cha0_general_0323_land_low": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_11_cha0_general_0443_walk_B_loop": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_12_cha0_general_0433_walk_L_loop": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_13_cha0_general_0473_walk_R_loop": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_14_cha0_wp4000H_0160_hold_loop": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/A_15_cha0_wp4000H_0403_walk_F_loop": "AnimSequence",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/BS_Move": "BlendSpace",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/BS_WeaponMove": "BlendSpace1D",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/ABP_Locomotion": "AnimBlueprint",
+    "/Game/RE4Acceptance/Player/_Chainsaw/Animation/ch/cha0/motbank/LOC_cha0/BP_LocomotionCharacter": "Blueprint"
+  },
+  "parts": {
+    "cha000_10": {
+      "parent": true,
+      "leader": true
+    },
+    "cha000_20": {
+      "parent": true,
+      "leader": true
+    }
+  },
+  "map": "/Game/RE4Acceptance/Player/L_LeonMovement"
+}

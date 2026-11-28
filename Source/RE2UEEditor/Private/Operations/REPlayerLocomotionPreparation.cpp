@@ -4,7 +4,8 @@
 
 bool RE2UE::IsPlayerLocomotionBank(const FString& LogicalPath)
 {
-	return LogicalPath.Equals(TEXT("animation/player/pl0000/pl0000.motbank"), ESearchCase::IgnoreCase) ||
+	return LogicalPath.Equals(TEXT("_chainsaw/animation/ch/cha0/motbank/cha0.motbank"), ESearchCase::IgnoreCase) ||
+	    LogicalPath.Equals(TEXT("animation/player/pl0000/pl0000.motbank"), ESearchCase::IgnoreCase) ||
 	    LogicalPath.Equals(TEXT("character/animation/ch/ch00/ch0000/motbank/ch0000_emp.motbank"), ESearchCase::IgnoreCase) ||
 	    LogicalPath.Equals(TEXT("motion/player/common/common.motbank"), ESearchCase::IgnoreCase);
 }
@@ -40,13 +41,21 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 		return ReadMotlist(Bytes, Source, List, Error);
 	};
 	const FString Version = Library.Versions.FindRef(TEXT("MOTLIST_VERSION"));
+	const bool bRE4 = Out.LogicalPath.Equals(TEXT("_chainsaw/animation/ch/cha0/motbank/cha0.motbank"), ESearchCase::IgnoreCase) && Version == TEXT("663");
 	const bool bPragmata = Out.LogicalPath.Equals(TEXT("character/animation/ch/ch00/ch0000/motbank/ch0000_emp.motbank"), ESearchCase::IgnoreCase) && Version == TEXT("1057");
 	const bool bCommonBank = Out.LogicalPath.Equals(TEXT("motion/player/common/common.motbank"), ESearchCase::IgnoreCase);
 	const bool bOnimusha = bCommonBank && Version == TEXT("1036");
 	const bool bMHW = bCommonBank && Version == TEXT("992");
 	const bool bDmc5 = Out.LogicalPath.Equals(TEXT("animation/player/pl0000/pl0000.motbank"), ESearchCase::IgnoreCase) && Version == TEXT("85");
 	FString NormalPath, WeaponPath, DirectionPath, CarrierPath;
-	if (bPragmata)
+	if (bRE4)
+	{
+		const FString Root = TEXT("_chainsaw/animation/ch/cha0/motlist/");
+		NormalPath = Root + TEXT("cha0_general.motlist");
+		WeaponPath = Root + TEXT("cha0_wp4000h.motlist");
+		CarrierPath = Root + TEXT("cha0_torture.motlist");
+	}
+	else if (bPragmata)
 	{
 		const FString Root = TEXT("character/animation/ch/ch00/ch0000/motlist/");
 		NormalPath = Root + TEXT("ch0000_general.motlist");
@@ -90,10 +99,12 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 		{
 			return;
 		}
-		const auto* CarrierPose = Carrier.Clips.FindByPredicate([](const FREMotionClip& C) { return C.SlotIndex == 0; });
+		// Leon stores the LightPoint attachment and its L_Shoulder parent in slot 1.
+		const int32 CarrierSlot = bRE4 ? 1 : 0;
+		const auto* CarrierPose = Carrier.Clips.FindByPredicate([CarrierSlot](const FREMotionClip& C) { return C.SlotIndex == CarrierSlot; });
 		if (!CarrierPose)
 		{
-			Error = TEXT("The explicit player source carrier has no slot-zero bone table");
+			Error = FString::Printf(TEXT("The explicit player source carrier has no bone table in slot %d"), CarrierSlot);
 			return;
 		}
 		Carriers.Add(*CarrierPose);
@@ -145,6 +156,32 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 		float StartFrame = 0;
 		float EndFrame = -1;
 	};
+	const FRole RE4Roles[] = {
+	    {TEXT("Idle"), 160, 0},
+	    {TEXT("Walk"), 403, 0},
+	    {TEXT("Run"), 520, 0},
+	    {TEXT("Dash"), 720, 0},
+	    {TEXT("Start"), 400, 0},
+	    {TEXT("Stop"), 406, 0},
+	    {TEXT("TurnLeft"), 174, 0},
+	    {TEXT("TurnRight"), 175, 0},
+	    {TEXT("Jump"), 320, 0},
+	    {TEXT("Fall"), 310, 0},
+	    {TEXT("Land"), 323, 0},
+	    {TEXT("WalkForward"), 403, 0},
+	    {TEXT("WalkBackward"), 443, 0},
+	    {TEXT("WalkLeft"), 433, 0},
+	    {TEXT("WalkRight"), 473, 0},
+	    {TEXT("RunForward"), 520, 0},
+	    {TEXT("RunBackward"), 443, 0},
+	    {TEXT("RunLeft"), 433, 0},
+	    {TEXT("RunRight"), 473, 0},
+	    {TEXT("WeaponIdle"), 160, 1},
+	    {TEXT("WeaponWalk"), 403, 1},
+	    {TEXT("WeaponRun"), 403, 1},
+	    {TEXT("WeaponDash"), 403, 1},
+	    {TEXT("WeaponTurnLeft"), 174, 0},
+	    {TEXT("WeaponTurnRight"), 175, 0}};
 	const FRole PragmataRoles[] = {{TEXT("Idle"), 100, 0},
 	    {TEXT("Walk"), 320, 0},
 	    {TEXT("Run"), 420, 0},
@@ -246,7 +283,7 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 	    {TEXT("WeaponDash"), 2000, 0},
 	    {TEXT("WeaponTurnLeft"), 8000, 0},
 	    {TEXT("WeaponTurnRight"), 8010, 0}};
-	const TConstArrayView<FRole> Roles = bDmc5 ? MakeArrayView(Dmc5Roles) : bPragmata ? MakeArrayView(PragmataRoles) : bOnimusha ? MakeArrayView(OnimushaRoles) : MakeArrayView(MHWRoles);
+	const TConstArrayView<FRole> Roles = bRE4 ? MakeArrayView(RE4Roles) : bDmc5 ? MakeArrayView(Dmc5Roles) : bPragmata ? MakeArrayView(PragmataRoles) : bOnimusha ? MakeArrayView(OnimushaRoles) : MakeArrayView(MHWRoles);
 	for (const auto& Role : Roles)
 	{
 		const TOptional<FVector2f> Range = Role.EndFrame < 0 ? TOptional<FVector2f>() : TOptional<FVector2f>(FVector2f(Role.StartFrame, Role.EndFrame));
@@ -255,7 +292,11 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 			return;
 		}
 	}
-	if (bDmc5)
+	if (bRE4)
+	{
+		Out.PlayerLocomotionNotes = TEXT("Leon's movement uses cha0_general and the handgun stance from cha0_wp4000H. Sideways and backward runs reuse directional walk loops. Weapon run and dash reuse the handgun walk. Turns use the normal 90-degree clips; jumping uses the authored two-metre jump. CharacterMovement drives translation. The source weapon prop and game action logic are outside this profile.");
+	}
+	else if (bDmc5)
 	{
 		Out.PlayerLocomotionNotes = NSLOCTEXT("RE2UE", "Dmc5NeroMovementProfile", "Nero movement uses pl0000_move, pl0000_basic and Red Queen pl0000_rq. Sideways and backward running reuse the matching strafe loops. CharacterMovement controls speed, facing and vertical motion. Weapon stance uses the Red Queen upper body; no weapon prop or game action code is executed.").ToString();
 	}
