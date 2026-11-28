@@ -176,7 +176,7 @@ struct RE2UEEDITOR_API FREOperationRequest
 	// Optional existing Skeleton for directly selected skeletal meshes.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString MeshSkeleton;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(EditCondition="bReplaceExisting"))
 	EREDependencyOverwritePolicy DependencyOverwritePolicy = EREDependencyOverwritePolicy::FollowMain;
 	bool ShouldReplaceDependencies() const
 	{

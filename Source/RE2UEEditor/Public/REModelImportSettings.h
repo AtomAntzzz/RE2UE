@@ -35,6 +35,14 @@ enum class ERETextureCompressionPreset : uint8
 	Uncompressed UMETA(DisplayName="Uncompressed")
 };
 
+// The UI edits one choice. Operation requests and saved preferences retain both original flags.
+enum class EREMeshMaterialMode : uint8
+{
+	Import,
+	BindExisting,
+	None
+};
+
 USTRUCT(BlueprintType)
 struct RE2UEEDITOR_API FREMeshImportSettings
 {
@@ -90,6 +98,18 @@ struct RE2UEEDITOR_API FREMeshImportSettings
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Material", AdvancedDisplay, meta=(EditCondition="bImportMaterials && bImportTextures"))
 	bool bUseStreamingTextures = true;
+
+	EREMeshMaterialMode GetMaterialMode() const
+	{
+		if (bImportMaterials) return EREMeshMaterialMode::Import;
+		return bReuseExistingMaterialsOnly ? EREMeshMaterialMode::BindExisting : EREMeshMaterialMode::None;
+	}
+
+	void SetMaterialMode(EREMeshMaterialMode Mode)
+	{
+		bImportMaterials = Mode == EREMeshMaterialMode::Import;
+		bReuseExistingMaterialsOnly = Mode == EREMeshMaterialMode::BindExisting;
+	}
 
 	int32 LODLimit() const
 	{

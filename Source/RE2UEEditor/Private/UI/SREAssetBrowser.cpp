@@ -1786,10 +1786,6 @@ void SREAssetBrowser::RunSelection(bool bValidate, bool bFlat, const FString& Ta
 	Request.bPlace = bPlace;
 	Request.Mode = bFlat ? EREImportMode::Flat : EREImportMode::OriginalPath;
 	Request.FlatTarget = Target;
-	if (bFlat && Target.IsEmpty())
-	{
-		Request.FlatTarget = Request.ImportRoot;
-	}
 	Submit(Request, bValidate);
 }
 // clang-format on

@@ -1,5 +1,7 @@
 #include "UI/SREAssetBrowser.h"
 #include "UI/ImportOptions/SREImportOptionsWindow.h"
+#include "UI/ImportOptions/REImportOptionLabels.h"
+#include "Widgets/Input/SComboButton.h"
 #include "Integration/REContentBrowserDrop.h"
 #include "RE2UESubsystem.h"
 #include "ContentBrowserDataSubsystem.h"
@@ -20,6 +22,18 @@
 #include "ImageUtils.h"
 #include "RHI.h"
 #include "Misc/FileHelper.h"
+
+static TSharedPtr<SWidget> DialogWidget(const TSharedRef<SWindow>& Window, FName Tag)
+{
+	TArray<TSharedRef<SWidget>> Widgets{Window};
+	for (int32 I = 0; I < Widgets.Num(); ++I)
+	{
+		if (Widgets[I]->GetTag() == Tag) return Widgets[I];
+		auto* Children = Widgets[I]->GetChildren();
+		for (int32 J = 0; J < Children->Num(); ++J) Widgets.Add(Children->GetChildAt(J));
+	}
+	return nullptr;
+}
 
 static void WithImportConfirmation(TFunctionRef<void()> Open, bool bReset = false)
 {
@@ -92,13 +106,14 @@ bool FREImportOptionsTest::RunTest(const FString&)
 		if (Page > 7) return;
 		const auto Dialog = Slate.GetActiveModalWindow().ToSharedRef();
 		TArray<TSharedRef<SWidget>> Widgets = {Dialog};
-		int32 Pages = 0;
+		int32 Pages = 0, MarkedPages = 0;
 		TSharedPtr<SCheckBox> NextPage;
 		const FName NextTag(*FString::Printf(TEXT("RE2UE.ImportPage.%d"), Page + 1));
 		for (int32 I = 0; I < Widgets.Num(); ++I)
 		{
 			if (Widgets[I]->GetTag() == NextTag) NextPage = StaticCastSharedRef<SCheckBox>(Widgets[I]);
 			Pages += Widgets[I]->GetTag().ToString().StartsWith(TEXT("RE2UE.ImportPage."));
+			MarkedPages += Widgets[I]->GetTag().ToString().StartsWith(TEXT("RE2UE.ImportIssue.")) && Widgets[I]->GetVisibility().IsVisible();
 			if (Widgets[I]->GetTag() == TEXT("RE2UE.ConfirmImport"))
 			{
 				TestFalse(TEXT("Chain and locomotion targets are required"), Widgets[I]->IsEnabled());
@@ -107,6 +122,12 @@ bool FREImportOptionsTest::RunTest(const FString&)
 			for (int32 J = 0; J < Children->Num(); ++J) Widgets.Add(Children->GetChildAt(J));
 		}
 		TestEqual(TEXT("Mixed selection groups all seven formats and common settings"), Pages, 8);
+		if (Page == 0)
+		{
+			TestTrue(TEXT("Missing physics, movement and animation inputs mark separate tabs"), MarkedPages >= 3);
+			const FText Problems = StaticCastSharedPtr<STextBlock>(DialogWidget(Dialog, "RE2UE.Validation"))->GetText();
+			TestTrue(TEXT("Simultaneous validation messages are visible together"), Problems.ToString().Contains(TEXT("\n")));
+		}
 		if (!GUsingNullRHI)
 		{
 			TArray<FColor> Pixels;
@@ -134,8 +155,21 @@ bool FREImportOptionsTest::RunTest(const FString&)
 	FString Previous;
 	const bool bHadPreference = GConfig->GetString(*Section, Field, Previous, GEditorPerProjectIni);
 	GConfig->SetBool(*Section, Field, false, GEditorPerProjectIni);
-	WithImportConfirmation([&] { bConfirmed = Browser->ShowImportOptions(Request); });
-	TestTrue(TEXT("Standalone texture opens and confirms"), bConfirmed);
+	// Simulate a real Return press on the dialog's default focus.
+	int32 KeyTicks = 0;
+	const auto PressReturn = Slate.GetOnModalLoopTickEvent().AddLambda([&](float)
+	{
+		if (++KeyTicks == 3)
+		{
+			const FKeyEvent Enter(EKeys::Enter, FModifierKeysState(), 0, false, 0, 0);
+			Slate.ProcessKeyDownEvent(Enter);
+			Slate.ProcessKeyUpEvent(Enter);
+		}
+		if (KeyTicks > 30) Slate.GetActiveModalWindow()->RequestDestroyWindow();
+	});
+	bConfirmed = Browser->ShowImportOptions(Request);
+	Slate.GetOnModalLoopTickEvent().Remove(PressReturn);
+	TestTrue(TEXT("Standalone texture opens and confirms with Return"), bConfirmed);
 	TestFalse(TEXT("Texture panel uses its saved preference"), Request.TextureOptions.bUseStreamingTextures);
 	FString SavedValue;
 	GConfig->GetString(*Section, Field, SavedValue, GEditorPerProjectIni);
@@ -146,6 +180,23 @@ bool FREImportOptionsTest::RunTest(const FString&)
 	if (bHadPreference) GConfig->SetString(*Section, Field, *Previous, GEditorPerProjectIni);
 	else GConfig->RemoveKey(*Section, Field, GEditorPerProjectIni);
 	GConfig->Flush(false, GEditorPerProjectIni);
+	Request.Mode = EREImportMode::Flat;
+	Request.FlatTarget.Reset();
+	int32 FolderTicks = 0;
+	const auto CheckFolder = Slate.GetOnModalLoopTickEvent().AddLambda([&](float)
+	{
+		if (++FolderTicks != 3) return;
+		auto Dialog = Slate.GetActiveModalWindow().ToSharedRef();
+		auto Button = StaticCastSharedPtr<SButton>(DialogWidget(Dialog, "RE2UE.ConfirmImport"));
+		TestFalse(TEXT("Flat import needs an explicitly chosen folder"), Button->IsEnabled());
+		Button->SimulateClick();
+		Dialog->RequestDestroyWindow();
+	});
+	TestFalse(TEXT("An empty flat target cannot submit"), Browser->ShowImportOptions(Request));
+	Slate.GetOnModalLoopTickEvent().Remove(CheckFolder);
+	Request.FlatTarget = TEXT("/Game/Characters/Props");
+	WithImportConfirmation([&] { bConfirmed = Browser->ShowImportOptions(Request); });
+	TestTrue(TEXT("Explicit drop destination is already valid"), bConfirmed && Request.FlatTarget == TEXT("/Game/Characters/Props"));
 	Window->RequestDestroyWindow();
 	return true;
 }
@@ -183,15 +234,18 @@ bool FRESourceOptionsWindowTest::RunTest(const FString&)
 			if (Ticks < 8) return;
 			const auto Dialog = Slate.GetActiveModalWindow().ToSharedRef();
 			TArray<TSharedRef<SWidget>> Widgets{Dialog};
-			bool bClip = false, bConfirmEnabled = false;
+			bool bClip = false, bConfirmEnabled = false, bShowsShadow = false;
 			for (int32 I = 0; I < Widgets.Num(); ++I)
 			{
 				bClip |= Widgets[I]->GetTag() == TEXT("RE2UE.MotionClip");
+				if (Widgets[I]->GetTypeAsString() == TEXT("STextBlock"))
+					bShowsShadow |= StaticCastSharedRef<STextBlock>(Widgets[I])->GetText().EqualTo(RE2UE::ImportOptionLabel(TEXT("bImportShadowMesh")));
 				if (Widgets[I]->GetTag() == TEXT("RE2UE.ConfirmImport")) bConfirmEnabled = Widgets[I]->IsEnabled();
 				auto* Children = Widgets[I]->GetChildren();
 				for (int32 J = 0; J < Children->Num(); ++J) Widgets.Add(Children->GetChildAt(J));
 			}
-			if (bMotion && !bClip && Ticks < 360) return;
+			if ((bMotion ? !bClip : !bConfirmEnabled) && Ticks < 360) return;
+			if (!bMotion) TestFalse(TEXT("MPLY without dedicated shadow never presents a shadow option"), bShowsShadow);
 			TestTrue(TEXT("Source-specific options and required target match the real source"), bMotion ? bClip && !bConfirmEnabled : bConfirmEnabled);
 			if (!GUsingNullRHI)
 			{
@@ -209,7 +263,82 @@ bool FRESourceOptionsWindowTest::RunTest(const FString&)
 		});
 		TestFalse(TEXT("Cancel standalone window"), RE2UE::ShowImportOptionsWindow(Request, Library, Binding, nullptr));
 		Slate.GetOnModalLoopTickEvent().Remove(Handle);
-		if (!bMotion)
+		if (bMotion)
+		{
+			Request.AssetKeys.Add(TEXT("environment/props/sm5x/sm50/sm50_029/sm50_029_00.mesh"));
+			// Open the General tab on real records so the capture shows the three actionable target warnings together.
+			FREOperationRequest FullBatch = Request;
+			for (const FString Path : {FString(TEXT("environment/props/sm5x/sm50/sm50_001/sm50_001_01.mdf2")),
+			                           FString(TEXT("environment/textures/tx_072_albd.tex")), FString(TEXT("editdata/lightcommon.scn")),
+			                           FString(TEXT("character/ch/ch54_000/ch54_000.chain2")), FString(TEXT("appsystem/ch/ch000/motionfsm/ch000000.motfsm2"))})
+			{
+				auto Extra = MakeShared<FREAssetEntry>();
+				Extra->Key = Extra->Path = Path;
+				Extra->Type = FPaths::GetExtension(Path);
+				Library->ByKey.Add(Path, Extra);
+				FullBatch.AssetKeys.Add(Path);
+			}
+			int32 BatchTicks = 0;
+			const auto InspectBatch = Slate.GetOnModalLoopTickEvent().AddLambda([&](float)
+			{
+				const auto Dialog = Slate.GetActiveModalWindow().ToSharedRef();
+				if (++BatchTicks > 360) { AddError(TEXT("Real batch target warnings timed out")); Dialog->RequestDestroyWindow(); return; }
+				const auto Problems = StaticCastSharedPtr<STextBlock>(DialogWidget(Dialog, "RE2UE.Validation"))->GetText().ToString();
+				const FText NeedSkeleton = NSLOCTEXT("RE2UE", "MotionSkeletonNeeded", "Choose an Animation Skeleton for the selected playable clips.");
+				if (!Problems.Contains(NeedSkeleton.ToString())) return;
+				for (const FName Tag : {FName("RE2UE.ImportIssue.4"), FName("RE2UE.ImportIssue.5"), FName("RE2UE.ImportIssue.6")})
+					TestTrue(TEXT("Each missing target marks its format page"), DialogWidget(Dialog, Tag)->GetVisibility().IsVisible());
+				if (!GUsingNullRHI)
+				{
+					TArray<FColor> Pixels;
+					FIntVector Size;
+					if (TestTrue(TEXT("Render mixed-source target warnings"), Slate.TakeScreenshot(Dialog, Pixels, Size)))
+					{
+						TArray64<uint8> Png;
+						FImageUtils::PNGCompressImageArray(Size.X, Size.Y, Pixels, Png);
+						TestTrue(TEXT("Save mixed-source dialog image"), FFileHelper::SaveArrayToFile(Png, *(FPaths::ProjectSavedDir() / TEXT("RealBatchImportOptions.png"))));
+					}
+				}
+				Dialog->RequestDestroyWindow();
+			});
+			TestFalse(TEXT("Cancel mixed-source target preview"), RE2UE::ShowImportOptionsWindow(FullBatch, Library, Binding, nullptr));
+			Slate.GetOnModalLoopTickEvent().Remove(InspectBatch);
+			const FString Section = TEXT("RE2UE.ImportOptions.") + FREAnimationImportSettings::StaticStruct()->GetName();
+			const TCHAR* Field = TEXT("bImportMotionSourceData");
+			FString Previous;
+			const bool bHadValue = GConfig->GetString(*Section, Field, Previous, GEditorPerProjectIni);
+			GConfig->SetBool(*Section, Field, false, GEditorPerProjectIni);
+			int32 Phase = 0, Attempts = 0;
+			const auto CheckMixed = Slate.GetOnModalLoopTickEvent().AddLambda([&](float)
+			{
+				auto Dialog = Slate.GetActiveModalWindow().ToSharedRef();
+				if (++Attempts > 360) { AddError(TEXT("Mixed animation picker timed out")); Dialog->RequestDestroyWindow(); return; }
+				if (Phase == 0)
+				{
+					StaticCastSharedPtr<SCheckBox>(DialogWidget(Dialog, "RE2UE.ImportPage.4"))->ToggleCheckedState();
+					++Phase;
+				}
+				else if (Phase == 1 && DialogWidget(Dialog, "RE2UE.MotionClip"))
+				{
+					StaticCastSharedPtr<SButton>(DialogWidget(Dialog, "RE2UE.MotionSelectNone"))->SimulateClick();
+					++Phase;
+				}
+				else if (Phase == 2)
+				{
+					const FText Problems = StaticCastSharedPtr<STextBlock>(DialogWidget(Dialog, "RE2UE.Validation"))->GetText();
+					if (!Problems.ToString().Contains(Source)) return;
+					auto Button = StaticCastSharedPtr<SButton>(DialogWidget(Dialog, "RE2UE.ConfirmImport"));
+					TestFalse(TEXT("An empty animation selection blocks a mixed mesh and animation batch"), Button->IsEnabled());
+					Button->SimulateClick();
+					Dialog->RequestDestroyWindow();
+				}
+			});
+			TestFalse(TEXT("Empty animation group cannot be submitted"), RE2UE::ShowImportOptionsWindow(Request, Library, Binding, nullptr));
+			Slate.GetOnModalLoopTickEvent().Remove(CheckMixed);
+			if (bHadValue) GConfig->SetString(*Section, Field, *Previous, GEditorPerProjectIni);
+			else GConfig->RemoveKey(*Section, Field, GEditorPerProjectIni);
+		}
+		else
 		{
 			TStrongObjectPtr<USkeleton> Incompatible(NewObject<USkeleton>());
 			Request.MeshSkeleton = Incompatible->GetPathName();

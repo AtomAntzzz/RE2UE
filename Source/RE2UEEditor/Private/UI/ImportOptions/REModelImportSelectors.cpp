@@ -1,5 +1,6 @@
 #include "REModelImportSelectors.h"
-#include "RE2UETypes.h"
+#include "REImportDialogModel.h"
+#include "Widgets/SCompoundWidget.h"
 #include "Async/Async.h"
 #include "Misc/FileHelper.h"
 #include "Widgets/Input/SCheckBox.h"
@@ -13,18 +14,18 @@
 #include "Widgets/Input/SComboButton.h"
 #include "Widgets/Text/STextBlock.h"
 
-TSharedRef<SWidget> RE2UE::MakeMdfPicker(const FREAssetLibrary& Library, const FREAssetEntry& Mesh, const FRESourceBinding& Binding, TSharedRef<IPropertyHandle> PathHandle)
+TSharedRef<SWidget> RE2UE::MakeMdfPicker(TSharedRef<const FREAssetLibrary> Library, const FREAssetEntry& Mesh, const FRESourceBinding& Binding, TSharedRef<IPropertyHandle> PathHandle)
 {
 	const FText Automatic = NSLOCTEXT("RE2UE", "MdfPickerAutomatic", "Automatic");
 	const FString Directory = FPaths::GetPath(Mesh.Path);
 	const FString PhysicalDirectory = Binding.Root / TEXT("natives") / Binding.Platform / Directory;
 	return SNew(SComboButton)
-	    .OnGetMenuContent_Lambda([&Library, Mesh, Binding, Directory, PhysicalDirectory, PathHandle, Automatic]()
+	    .OnGetMenuContent_Lambda([Library, Mesh, Binding, Directory, PhysicalDirectory, PathHandle, Automatic]()
 	    {
 		    FMenuBuilder Menu(true, nullptr);
 		    auto Add = [&](const FString& Path, const FText& Label)
 		    {
-			    Menu.AddMenuEntry(Label, FText::FromString(Path), FSlateIcon(), FUIAction(FExecuteAction::CreateLambda([PathHandle, Path] { PathHandle->SetValue(Path); })));
+			    Menu.AddMenuEntry(Label, FText::FromString(Path), FSlateIcon(), FUIAction(FExecuteAction::CreateLambda([PathHandle, Path] { if (PathHandle->IsValidHandle()) PathHandle->SetValue(Path); })));
 		    };
 		    Add(FString(), Automatic);
 		    TArray<FString> Names;
@@ -40,7 +41,7 @@ TSharedRef<SWidget> RE2UE::MakeMdfPicker(const FREAssetLibrary& Library, const F
 			    if (At == INDEX_NONE) continue;
 			    Candidate.Path = Directory / File.Left(At + 5);
 			    FString Source, Error;
-			    if (!Library.SourcePath(Candidate, Binding.Root, Binding.Platform, Source, Error) ||
+			    if (!Library->SourcePath(Candidate, Binding.Root, Binding.Platform, Source, Error) ||
 			        !FPaths::GetCleanFilename(Source).Equals(File, ESearchCase::IgnoreCase)) continue;
 			    Add(Candidate.Path, FText::FromString(File));
 			    ++Count;
@@ -53,76 +54,185 @@ TSharedRef<SWidget> RE2UE::MakeMdfPicker(const FREAssetLibrary& Library, const F
 		    SNew(STextBlock).Text_Lambda([PathHandle, Automatic]
 		    {
 			    FString Value;
-			    PathHandle->GetValue(Value);
+			    if (PathHandle->IsValidHandle()) PathHandle->GetValue(Value);
 			    return Value.IsEmpty() ? Automatic : FText::FromString(FPaths::GetCleanFilename(Value));
 		    })
 	    ];
 }
 
-TSharedRef<SWidget> RE2UE::MakeMaterialSlotPicker(const FString& Source, TSharedRef<IPropertyHandle> ExcludedSlots)
+namespace
+{
+	FText MaterialModeLabel(EREMeshMaterialMode Mode)
+	{
+		switch (Mode)
+		{
+		case EREMeshMaterialMode::Import: return NSLOCTEXT("RE2UE", "MeshMaterialImport", "Import materials");
+		case EREMeshMaterialMode::BindExisting: return NSLOCTEXT("RE2UE", "MeshMaterialBind", "Bind existing materials");
+		case EREMeshMaterialMode::None: return NSLOCTEXT("RE2UE", "MeshMaterialNone", "No materials");
+		}
+		checkNoEntry();
+		return FText::GetEmpty();
+	}
+
+	struct FMdfRecordList
+	{
+		TArray<TPair<FString, FString>> NamesAndMasters;
+		FText Error;
+	};
+
+	class SREMaterialSlotPicker : public SCompoundWidget
+	{
+	public:
+		SLATE_BEGIN_ARGS(SREMaterialSlotPicker) {}
+			SLATE_ARGUMENT(FString, Source)
+			SLATE_ARGUMENT(TWeakObjectPtr<UREImportDialogModel>, Model)
+		SLATE_END_ARGS()
+
+		void Construct(const FArguments& Args)
+		{
+			Model = Args._Model;
+			Pending = Async(EAsyncExecution::ThreadPool, [Source = Args._Source]
+			{
+				FMdfRecordList Result;
+				TArray<uint8> Bytes;
+				TArray<FREMaterial> Materials;
+				FString Error;
+				if (!FFileHelper::LoadFileToArray(Bytes, *Source))
+					Result.Error = NSLOCTEXT("RE2UE", "CouldNotReadTheSourceFile", "Could not read the source file");
+				else if (!RE2UE::ReadMdf(Bytes, Source, Materials, Error))
+					Result.Error = FText::FromString(Error);
+				else if (Materials.IsEmpty())
+					Result.Error = NSLOCTEXT("RE2UE", "MdfNoRecords", "No material records.");
+				for (auto& Material : Materials)
+					Result.NamesAndMasters.Emplace(MoveTemp(Material.Name), MoveTemp(Material.Master));
+				return Result;
+			});
+			ChildSlot
+			[
+				SNew(SComboButton)
+				.IsEnabled(this, &SREMaterialSlotPicker::CanOpen)
+				.OnGetMenuContent(this, &SREMaterialSlotPicker::MakeMenu)
+				.ButtonContent()
+				[
+					SNew(STextBlock).Tag(TEXT("RE2UE.MaterialRecordSummary")).Text(this, &SREMaterialSlotPicker::Summary)
+				]
+			];
+		}
+
+		void Tick(const FGeometry& Geometry, double Time, float Delta) override
+		{
+			if (Pending.IsValid() && Pending.IsReady())
+			{
+				Records = Pending.Get();
+				Pending.Reset();
+				UpdateSummary();
+			}
+			else if (!Pending.IsValid())
+			{
+				const auto* Owner = Model.Get();
+				if (Owner && Records.Error.IsEmpty() && LastExcluded != Owner->Request.MaterialOptions.ExcludedSlots) UpdateSummary();
+			}
+		}
+
+	private:
+		TFuture<FMdfRecordList> Pending;
+		FMdfRecordList Records;
+		TWeakObjectPtr<UREImportDialogModel> Model;
+
+		int32 SelectedCount = 0;
+		TArray<FString> LastExcluded;
+		FText Status = NSLOCTEXT("RE2UE", "MdfReadingRecords", "Reading material records…");
+
+		bool CanOpen() const { return Model.IsValid() && !Records.NamesAndMasters.IsEmpty(); }
+		FText Summary() const { return Status; }
+
+		void UpdateSummary()
+		{
+			if (!Records.Error.IsEmpty())
+			{
+				Status = Records.Error;
+				return;
+			}
+			const auto* Owner = Model.Get();
+			if (!Owner) return;
+			LastExcluded = Owner->Request.MaterialOptions.ExcludedSlots;
+			SelectedCount = 0;
+			for (const auto& Record : Records.NamesAndMasters)
+				if (!LastExcluded.Contains(Record.Key)) ++SelectedCount;
+			Status = FText::Format(NSLOCTEXT("RE2UE", "MdfSelectedRecords", "{0} of {1} material records selected"),
+			    FText::AsNumber(SelectedCount), FText::AsNumber(Records.NamesAndMasters.Num()));
+		}
+
+		ECheckBoxState IsSelected(FString Name) const
+		{
+			const auto* Owner = Model.Get();
+			return Owner && !Owner->Request.MaterialOptions.ExcludedSlots.Contains(Name) ? ECheckBoxState::Checked : ECheckBoxState::Unchecked;
+		}
+
+		void Select(ECheckBoxState State, FString Name)
+		{
+			if (auto* Owner = Model.Get())
+			{
+				auto& Excluded = Owner->Request.MaterialOptions.ExcludedSlots;
+				if (State == ECheckBoxState::Checked) Excluded.Remove(Name);
+				else Excluded.AddUnique(Name);
+				UpdateSummary();
+			}
+		}
+
+		TSharedRef<SWidget> MakeMenu()
+		{
+			auto List = SNew(SScrollBox);
+			for (const auto& Record : Records.NamesAndMasters)
+			{
+				List->AddSlot().Padding(4, 1)
+				[
+					SNew(SCheckBox)
+					.IsChecked(this, &SREMaterialSlotPicker::IsSelected, Record.Key)
+					.IsEnabled(TAttribute<bool>::CreateSPLambda(this, [this, Name = Record.Key]
+					{ return Model.IsValid() && (IsSelected(Name) == ECheckBoxState::Unchecked || SelectedCount > 1); }))
+					.OnCheckStateChanged(this, &SREMaterialSlotPicker::Select, Record.Key)
+					[SNew(STextBlock).Text(FText::FromString(Record.Key)).ToolTipText(FText::FromString(Record.Value))]
+				];
+			}
+			return SNew(SBox).MaxDesiredHeight(360)[List];
+		}
+	};
+}
+
+TSharedRef<SWidget> RE2UE::MakeMaterialSlotPicker(const FString& Source, TWeakObjectPtr<UREImportDialogModel> Model)
+{
+	return SNew(SREMaterialSlotPicker).Source(Source).Model(Model);
+}
+
+TSharedRef<SWidget> RE2UE::MakeMeshMaterialModePicker(TWeakObjectPtr<UREImportDialogModel> Model, FSimpleDelegate OnChanged)
 {
 	return SNew(SComboButton)
-	    .ButtonContent()[SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "MdfChooseRecords", "Choose material records…"))]
-	    .OnGetMenuContent_Lambda([Source, ExcludedSlots]()
+	    .IsEnabled_Lambda([Model] { return Model.IsValid(); })
+	    .ButtonContent()[SNew(STextBlock).Text_Lambda([Model]
 	    {
-		    auto Panel = SNew(SBox).MaxDesiredHeight(360)
-		        [SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "MdfReadingRecords", "Reading material records…"))];
-		    TWeakPtr<SBox> WeakPanel = Panel;
-		    auto Future = Async(EAsyncExecution::ThreadPool, [Source]
+		    const auto* Owner = Model.Get();
+		    return Owner ? MaterialModeLabel(Owner->Request.MeshOptions.GetMaterialMode()) : FText::GetEmpty();
+	    })]
+	    .OnGetMenuContent_Lambda([Model, OnChanged]
+	    {
+		    FMenuBuilder Menu(true, nullptr);
+		    for (const auto Mode : {EREMeshMaterialMode::Import, EREMeshMaterialMode::BindExisting, EREMeshMaterialMode::None})
 		    {
-			    TArray<uint8> Bytes;
-			    TArray<FREMaterial> Records;
-			    FString Error;
-			    if (!FFileHelper::LoadFileToArray(Bytes, *Source))
-			    {
-				    Error = NSLOCTEXT("RE2UE", "CouldNotReadTheSourceFile", "Could not read the source file").ToString();
-			    }
-			    else
-			    {
-				    ReadMdf(Bytes, Source, Records, Error);
-			    }
-			    return TPair<TArray<FREMaterial>, FString>(MoveTemp(Records), MoveTemp(Error));
-		    });
-		    auto Read = MakeShared<decltype(Future)>(MoveTemp(Future));
-		    Panel->RegisterActiveTimer(0.05f, FWidgetActiveTimerDelegate::CreateLambda([WeakPanel, ExcludedSlots, Read](double, float)
-		    {
-				    if (!Read->IsReady()) return EActiveTimerReturnType::Continue;
-				    auto Result = Read->Get();
-				    const auto& Records = Result.Key;
-				    const auto& Error = Result.Value;
-				    auto Panel = WeakPanel.Pin();
-				    if (!Panel || !ExcludedSlots->IsValidHandle()) return EActiveTimerReturnType::Stop;
-				    if (!Error.IsEmpty() || Records.IsEmpty())
-				    {
-					    Panel->SetContent(SNew(STextBlock).Text(Error.IsEmpty() ? NSLOCTEXT("RE2UE", "MdfNoRecords", "No material records.") : FText::FromString(Error)));
-					    return EActiveTimerReturnType::Stop;
-				    }
-				    auto List = SNew(SScrollBox);
-				    TArray<void*> Data;
-				    ExcludedSlots->AccessRawData(Data);
-				    auto* Excluded = static_cast<TArray<FString>*>(Data[0]);
-				    for (const auto& Material : Records)
-				    {
-					    const FString Name = Material.Name;
-					    List->AddSlot().Padding(4, 1)
-					    [
-						    SNew(SCheckBox)
-						    .IsChecked_Lambda([Name, Excluded] { return Excluded->Contains(Name) ? ECheckBoxState::Unchecked : ECheckBoxState::Checked; })
-						    .IsEnabled_Lambda([Name, Excluded, Count = Records.Num()] { return Excluded->Contains(Name) || Excluded->Num() < Count - 1; })
-						    .OnCheckStateChanged_Lambda([Name, Excluded, ExcludedSlots](ECheckBoxState State)
-						    {
-							    ExcludedSlots->NotifyPreChange();
-							    if (State == ECheckBoxState::Checked) Excluded->Remove(Name);
-							    else Excluded->AddUnique(Name);
-							    ExcludedSlots->NotifyPostChange(EPropertyChangeType::ValueSet);
-							    ExcludedSlots->NotifyFinishedChangingProperties();
-						    })
-						    [SNew(STextBlock).Text(FText::FromString(Name)).ToolTipText(FText::FromString(Material.Master))]
-					    ];
-				    }
-				    Panel->SetContent(List);
-				    return EActiveTimerReturnType::Stop;
-		    }));
-		    return Panel;
+			    Menu.AddMenuEntry(MaterialModeLabel(Mode), FText::GetEmpty(), FSlateIcon(),
+			        FUIAction(FExecuteAction::CreateLambda([Model, OnChanged, Mode]
+			        {
+				        if (auto* Owner = Model.Get())
+				        {
+					        Owner->Request.MeshOptions.SetMaterialMode(Mode);
+					        OnChanged.ExecuteIfBound();
+				        }
+			        }), FCanExecuteAction(), FIsActionChecked::CreateLambda([Model, Mode]
+			        {
+				        const auto* Owner = Model.Get();
+				        return Owner && Owner->Request.MeshOptions.GetMaterialMode() == Mode;
+			        })), NAME_None, EUserInterfaceActionType::RadioButton);
+		    }
+		    return Menu.MakeWidget();
 	    });
 }

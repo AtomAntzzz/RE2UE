@@ -9,6 +9,7 @@
 #include "Animation/AnimData/IAnimationDataModel.h"
 #include "Animation/BlendSpace.h"
 #include "Animation/Skeleton.h"
+#include "UObject/StrongObjectPtr.h"
 #include "AnimationStateMachineGraph.h"
 #include "AnimGraphNode_LayeredBoneBlend.h"
 #include "AnimGraphNode_StateMachine.h"
@@ -37,18 +38,15 @@
 
 namespace
 {
-	FString FsmAcceptanceDirectory()
+	FString FsmManifestPath()
 	{
-		return IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Saved/Acceptance/motfsm-2026-11-13");
+		const FString Custom = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_LOCOMOTION_MANIFEST"));
+		return Custom.IsEmpty() ? IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Saved/Acceptance/motfsm-2026-11-13/real-import-manifest.json") : Custom;
 	}
 
 	bool LoadFsmManifest(FAutomationTestBase& Test, TSharedPtr<FJsonObject>& Manifest)
 	{
-		FString Path = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_LOCOMOTION_MANIFEST"));
-		if (Path.IsEmpty())
-		{
-			Path = FsmAcceptanceDirectory() / TEXT("real-import-manifest.json");
-		}
+		const FString Path = FsmManifestPath();
 		FString Json;
 		return Test.TestTrue(TEXT("Read real locomotion import manifest"), FFileHelper::LoadFileToString(Json, *Path)) &&
 		       Test.TestTrue(TEXT("Parse real locomotion import manifest"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Manifest));
@@ -222,7 +220,9 @@ bool FREMotfsmRealImportTest::RunTest(const FString&)
 		return false;
 	}
 	const TArray<FTransform> OriginalPose = Mesh->GetSkeleton()->GetReferenceSkeleton().GetRefBonePose();
-	Request.AnimationSkeleton = Mesh->GetSkeleton()->GetPathName();
+	// A mixed batch may target an unrelated skeleton for regular motion files.
+	TStrongObjectPtr<USkeleton> AnimationTarget(NewObject<USkeleton>());
+	Request.AnimationSkeleton = AnimationTarget->GetPathName();
 	Request.LocomotionTargetMesh = Mesh->GetPathName();
 	FREAssetLibrary Library;
 	Library.Id = Library.Game = TEXT("DD2");
@@ -325,7 +325,7 @@ bool FREMotfsmRealImportTest::RunTest(const FString&)
 	Manifest->SetStringField(TEXT("source_root"), Root);
 	Manifest->SetStringField(TEXT("target_folder"), Request.FlatTarget);
 	Manifest->SetStringField(TEXT("mesh"), Mesh->GetPathName());
-	Manifest->SetStringField(TEXT("skeleton"), Request.AnimationSkeleton);
+	Manifest->SetStringField(TEXT("skeleton"), Mesh->GetSkeleton()->GetPathName());
 	TArray<TSharedPtr<FJsonValue>> Animations;
 	int32 GraphAssets = 0;
 	for (const auto& Target : RE2UE::Targets(Prepared, Request))
@@ -366,10 +366,11 @@ bool FREMotfsmRealImportTest::RunTest(const FString&)
 	{
 		TestTrue(TEXT("Profile preserves original character reference pose"), OriginalPose[I].Equals(Mesh->GetSkeleton()->GetReferenceSkeleton().GetRefBonePose()[I], 0.));
 	}
-	IFileManager::Get().MakeDirectory(*FsmAcceptanceDirectory(), true);
+	const FString ManifestPath = FsmManifestPath();
+	IFileManager::Get().MakeDirectory(*FPaths::GetPath(ManifestPath), true);
 	FString Json;
 	FJsonSerializer::Serialize(Manifest, TJsonWriterFactory<>::Create(&Json));
-	TestTrue(TEXT("Save fresh-process artifact manifest"), FFileHelper::SaveStringToFile(Json, *(FsmAcceptanceDirectory() / TEXT("real-import-manifest.json"))));
+	TestTrue(TEXT("Save fresh-process artifact manifest"), FFileHelper::SaveStringToFile(Json, *ManifestPath));
 	AddInfo(TEXT("Actual ch00 profile assets: ") + Request.FlatTarget);
 	return CheckSavedLocomotion(*this, Manifest);
 }

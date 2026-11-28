@@ -385,6 +385,24 @@
 				},
 				{
 					"Source": {
+						"Text": "An earlier selected group already simulates the anchor bone."
+					},
+					"Translation": {
+						"Text": "An earlier selected group already simulates the anchor bone."
+					},
+					"Key": "ChainAnchorOverlap"
+				},
+				{
+					"Source": {
+						"Text": "An earlier selected group already uses a bone in this chain."
+					},
+					"Translation": {
+						"Text": "An earlier selected group already uses a bone in this chain."
+					},
+					"Key": "ChainBoneOverlap"
+				},
+				{
+					"Source": {
 						"Text": "An existing animation uses a different Skeleton."
 					},
 					"Translation": {
@@ -652,6 +670,15 @@
 						"Text": "Bind an existing extracted folder"
 					},
 					"Key": "BindAnExistingExtractedFolder"
+				},
+				{
+					"Source": {
+						"Text": "Bind existing materials"
+					},
+					"Translation": {
+						"Text": "Bind existing materials"
+					},
+					"Key": "MeshMaterialBind"
 				},
 				{
 					"Source": {
@@ -1132,12 +1159,39 @@
 				},
 				{
 					"Source": {
+						"Text": "Checking chain groups against the selected Skeletal Mesh…"
+					},
+					"Translation": {
+						"Text": "Checking chain groups against the selected Skeletal Mesh…"
+					},
+					"Key": "CheckingChainCompatibility"
+				},
+				{
+					"Source": {
 						"Text": "Checking source skeletons…"
 					},
 					"Translation": {
 						"Text": "Checking source skeletons…"
 					},
 					"Key": "ReadMeshBones"
+				},
+				{
+					"Source": {
+						"Text": "Checking the selected skeleton against {0}…"
+					},
+					"Translation": {
+						"Text": "Checking the selected skeleton against {0}…"
+					},
+					"Key": "CheckingClipSkeleton"
+				},
+				{
+					"Source": {
+						"Text": "Checking…"
+					},
+					"Translation": {
+						"Text": "Checking…"
+					},
+					"Key": "ClipSkeletonPending"
 				},
 				{
 					"Source": {
@@ -1165,6 +1219,15 @@
 						"Text": "Choose Existing JP2 Thumbnails"
 					},
 					"Key": "CreatorImportFolder"
+				},
+				{
+					"Source": {
+						"Text": "Choose Folder…"
+					},
+					"Translation": {
+						"Text": "Choose Folder…"
+					},
+					"Key": "ChooseDestinationFolder"
 				},
 				{
 					"Source": {
@@ -1366,15 +1429,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose material records…"
-					},
-					"Translation": {
-						"Text": "Choose material records…"
-					},
-					"Key": "MdfChooseRecords"
-				},
-				{
-					"Source": {
 						"Text": "Choose natives or its parent directory, or a list containing natives/<platform>/ paths. Lists index names without verifying local files."
 					},
 					"Translation": {
@@ -1420,12 +1474,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose the folder for this flat import."
+					},
+					"Translation": {
+						"Text": "Choose the folder for this flat import."
+					},
+					"Key": "SelectFlatFolder"
+				},
+				{
+					"Source": {
 						"Text": "Choose thumbnail directory"
 					},
 					"Translation": {
 						"Text": "Choose thumbnail directory"
 					},
 					"Key": "CreatorBrowseThumbnails"
+				},
+				{
+					"Source": {
+						"Text": "Clip Name"
+					},
+					"Translation": {
+						"Text": "Clip Name"
+					},
+					"Key": "ClipColumnName"
 				},
 				{
 					"Source": {
@@ -1516,6 +1588,33 @@
 						"Text": "Compatibility"
 					},
 					"Key": "PanelCompatibility"
+				},
+				{
+					"Source": {
+						"Text": "Compatible"
+					},
+					"Translation": {
+						"Text": "Compatible"
+					},
+					"Key": "ChainGroupCompatible"
+				},
+				{
+					"Source": {
+						"Text": "Compatible"
+					},
+					"Translation": {
+						"Text": "Compatible"
+					},
+					"Key": "ClipMatchesSkeleton"
+				},
+				{
+					"Source": {
+						"Text": "Compatible with notes"
+					},
+					"Translation": {
+						"Text": "Compatible with notes"
+					},
+					"Key": "ClipMatchesWithNotes"
 				},
 				{
 					"Source": {
@@ -1615,6 +1714,15 @@
 						"Text": "Could not read a referenced scene. The containing folder is retained."
 					},
 					"Key": "MissingNestedScene"
+				},
+				{
+					"Source": {
+						"Text": "Could not read all source meshes. All potentially applicable options are shown."
+					},
+					"Translation": {
+						"Text": "Could not read all source meshes. All potentially applicable options are shown."
+					},
+					"Key": "UnreadMeshOptions"
 				},
 				{
 					"Source": {
@@ -2356,6 +2464,15 @@
 				},
 				{
 					"Source": {
+						"Text": "FPS"
+					},
+					"Translation": {
+						"Text": "FPS"
+					},
+					"Key": "ClipColumnRate"
+				},
+				{
+					"Source": {
 						"Text": "Failed"
 					},
 					"Translation": {
@@ -2641,6 +2758,15 @@
 						"Text": "Frame Range Mode"
 					},
 					"Key": "OptionFrameRangeMode"
+				},
+				{
+					"Source": {
+						"Text": "Frames"
+					},
+					"Translation": {
+						"Text": "Frames"
+					},
+					"Key": "ClipColumnFrames"
 				},
 				{
 					"Source": {
@@ -3022,6 +3148,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import materials"
+					},
+					"Translation": {
+						"Text": "Import materials"
+					},
+					"Key": "MeshMaterialImport"
+				},
+				{
+					"Source": {
 						"Text": "Import prepared asset"
 					},
 					"Translation": {
@@ -3118,6 +3253,15 @@
 						"Text": "Included"
 					},
 					"Key": "ExtractDependencyIncluded"
+				},
+				{
+					"Source": {
+						"Text": "Incompatible"
+					},
+					"Translation": {
+						"Text": "Incompatible"
+					},
+					"Key": "ClipSkeletonMismatch"
 				},
 				{
 					"Source": {
@@ -3616,6 +3760,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Material Mode"
+					},
+					"Translation": {
+						"Text": "Material Mode"
+					},
+					"Key": "MeshMaterialMode"
+				},
+				{
+					"Source": {
 						"Text": "Material Records"
 					},
 					"Translation": {
@@ -3742,6 +3895,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Missing terminal bone: {0}."
+					},
+					"Translation": {
+						"Text": "Missing terminal bone: {0}."
+					},
+					"Key": "ChainMissingNamedBone"
+				},
+				{
+					"Source": {
 						"Text": "Missing · "
 					},
 					"Translation": {
@@ -3787,6 +3949,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Motion Bank"
+					},
+					"Translation": {
+						"Text": "Motion Bank"
+					},
+					"Key": "CategoryMotionBank"
+				},
+				{
+					"Source": {
 						"Text": "Motion Bank Output"
 					},
 					"Translation": {
@@ -3802,15 +3973,6 @@
 						"Text": "Motion Clips"
 					},
 					"Key": "OptionClips"
-				},
-				{
-					"Source": {
-						"Text": "Motion Clips"
-					},
-					"Translation": {
-						"Text": "Motion Clips"
-					},
-					"Key": "PanelClips"
 				},
 				{
 					"Source": {
@@ -3874,6 +4036,15 @@
 						"Text": "Multiple material definitions match. All candidates are included; the binding remains unresolved."
 					},
 					"Key": "ExtractMaterialAmbiguous"
+				},
+				{
+					"Source": {
+						"Text": "Multiple target bones match terminal hash {0}."
+					},
+					"Translation": {
+						"Text": "Multiple target bones match terminal hash {0}."
+					},
+					"Key": "ChainAmbiguousHash"
 				},
 				{
 					"Source": {
@@ -4012,6 +4183,15 @@
 				},
 				{
 					"Source": {
+						"Text": "No matching items."
+					},
+					"Translation": {
+						"Text": "No matching items."
+					},
+					"Key": "NoMatchingSceneChainRows"
+				},
+				{
+					"Source": {
 						"Text": "No matching material definitions in this folder."
 					},
 					"Translation": {
@@ -4048,6 +4228,42 @@
 				},
 				{
 					"Source": {
+						"Text": "No materials"
+					},
+					"Translation": {
+						"Text": "No materials"
+					},
+					"Key": "MeshMaterialNone"
+				},
+				{
+					"Source": {
+						"Text": "No selected clip in {0} can bind to the chosen skeleton."
+					},
+					"Translation": {
+						"Text": "No selected clip in {0} can bind to the chosen skeleton."
+					},
+					"Key": "ClipContainerIncompatible"
+				},
+				{
+					"Source": {
+						"Text": "No selected group in {0} can be simulated on the target mesh."
+					},
+					"Translation": {
+						"Text": "No selected group in {0} can be simulated on the target mesh."
+					},
+					"Key": "NoSelectedChainMatches"
+				},
+				{
+					"Source": {
+						"Text": "No skeleton selected"
+					},
+					"Translation": {
+						"Text": "No skeleton selected"
+					},
+					"Key": "ClipNoSkeleton"
+				},
+				{
+					"Source": {
 						"Text": "No source animation bones map to the selected Skeleton"
 					},
 					"Translation": {
@@ -4072,6 +4288,15 @@
 						"Text": "No supported opacity mask is available. The material will be imported as opaque."
 					},
 					"Key": "MissingAlphaUseOpaque"
+				},
+				{
+					"Source": {
+						"Text": "No target bone matches terminal hash {0}."
+					},
+					"Translation": {
+						"Text": "No target bone matches terminal hash {0}."
+					},
+					"Key": "ChainMissingHash"
 				},
 				{
 					"Source": {
@@ -4489,6 +4714,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Placement"
+					},
+					"Translation": {
+						"Text": "Placement"
+					},
+					"Key": "CategoryPlacement"
+				},
+				{
+					"Source": {
 						"Text": "Placement Transform"
 					},
 					"Translation": {
@@ -4864,6 +5098,15 @@
 						"Text": "Reading material records…"
 					},
 					"Key": "MdfReadingRecords"
+				},
+				{
+					"Source": {
+						"Text": "Reading mesh options…"
+					},
+					"Translation": {
+						"Text": "Reading mesh options…"
+					},
+					"Key": "ReadingMeshOptions"
 				},
 				{
 					"Source": {
@@ -5524,6 +5767,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Search chain groups or bones"
+					},
+					"Translation": {
+						"Text": "Search chain groups or bones"
+					},
+					"Key": "SearchChainGroups"
+				},
+				{
+					"Source": {
 						"Text": "Search motion clips"
 					},
 					"Translation": {
@@ -5548,6 +5800,15 @@
 						"Text": "Search preview paths"
 					},
 					"Key": "CreatorSearchPreview"
+				},
+				{
+					"Source": {
+						"Text": "Search scene nodes"
+					},
+					"Translation": {
+						"Text": "Search scene nodes"
+					},
+					"Key": "SearchSceneNodes"
 				},
 				{
 					"Source": {
@@ -5593,15 +5854,6 @@
 						"Text": "Select a library first"
 					},
 					"Key": "SelectALibraryFirst"
-				},
-				{
-					"Source": {
-						"Text": "Select a playable clip or enable available motion reference data."
-					},
-					"Translation": {
-						"Text": "Select a playable clip or enable available motion reference data."
-					},
-					"Key": "MotionOutputNeeded"
 				},
 				{
 					"Source": {
@@ -5911,6 +6163,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Skeleton Compatibility"
+					},
+					"Translation": {
+						"Text": "Skeleton Compatibility"
+					},
+					"Key": "ClipColumnCompatibility"
+				},
+				{
+					"Source": {
 						"Text": "Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced."
 					},
 					"Translation": {
@@ -6151,6 +6412,15 @@
 						"Text": "Source nodes and conditions are preserved. Game action code and MTRE behavior are not executed. The ch00 profile generates an editable UE approximation, including ground movement, weapon stance and jumping."
 					},
 					"Key": "MotionFsmGameLogic"
+				},
+				{
+					"Source": {
+						"Text": "Source settings specify a shooter chain."
+					},
+					"Translation": {
+						"Text": "Source settings specify a shooter chain."
+					},
+					"Key": "UnsupportedChainGroupType"
 				},
 				{
 					"Source": {
@@ -6451,6 +6721,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The chain needs {0} bones. The target path has {1}."
+					},
+					"Translation": {
+						"Text": "The chain needs {0} bones. The target path has {1}."
+					},
+					"Key": "ChainShortAncestorPath"
+				},
+				{
+					"Source": {
 						"Text": "The editor did not return a rendered thumbnail"
 					},
 					"Translation": {
@@ -6502,6 +6781,15 @@
 						"Text": "The game renders this material input at runtime. The descriptor contains no image pixels."
 					},
 					"Key": "Dmc5RuntimeRenderTarget"
+				},
+				{
+					"Source": {
+						"Text": "The group has no nodes."
+					},
+					"Translation": {
+						"Text": "The group has no nodes."
+					},
+					"Key": "ChainGroupHasNoNodes"
 				},
 				{
 					"Source": {
@@ -6604,6 +6892,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The skeleton root is the only node and cannot move."
+					},
+					"Translation": {
+						"Text": "The skeleton root is the only node and cannot move."
+					},
+					"Key": "ChainNoMovableNode"
+				},
+				{
+					"Source": {
 						"Text": "The source SSSScale is retained as a uniform subsurface approximation. SSSTranslucentCavityDetailMaskMap, SSSChannel profiles and distance-dependent scattering are not reproduced."
 					},
 					"Translation": {
@@ -6673,6 +6970,15 @@
 						"Text": "The target file is read-only"
 					},
 					"Key": "TheTargetFileIsReadOnly"
+				},
+				{
+					"Source": {
+						"Text": "The target mesh has no Skeleton."
+					},
+					"Translation": {
+						"Text": "The target mesh has no Skeleton."
+					},
+					"Key": "ChainMeshHasNoSkeleton"
 				},
 				{
 					"Source": {
@@ -7051,6 +7357,15 @@
 						"Text": "Use Source Gravity"
 					},
 					"Key": "OptionbOverrideWorldGravity"
+				},
+				{
+					"Source": {
+						"Text": "Use This Folder"
+					},
+					"Translation": {
+						"Text": "Use This Folder"
+					},
+					"Key": "UseImportFolder"
 				},
 				{
 					"Source": {
@@ -7450,6 +7765,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} has no selected output. Choose a clip or enable available motion reference data."
+					},
+					"Translation": {
+						"Text": "{0} has no selected output. Choose a clip or enable available motion reference data."
+					},
+					"Key": "ClipContainerNoOutput"
+				},
+				{
+					"Source": {
 						"Text": "{0} import locations · {1} problems"
 					},
 					"Translation": {
@@ -7486,15 +7810,6 @@
 				},
 				{
 					"Source": {
-						"Text": "{0} matching playable clips{1}"
-					},
-					"Translation": {
-						"Text": "{0} matching playable clips{1}"
-					},
-					"Key": "MotionClipsShown"
-				},
-				{
-					"Source": {
 						"Text": "{0} messages; see the context menu for the full list\n"
 					},
 					"Translation": {
@@ -7504,12 +7819,39 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} of {1} material records selected"
+					},
+					"Translation": {
+						"Text": "{0} of {1} material records selected"
+					},
+					"Key": "MdfSelectedRecords"
+				},
+				{
+					"Source": {
 						"Text": "{0} of {1} records{2}"
 					},
 					"Translation": {
 						"Text": "{0} of {1} records{2}"
 					},
 					"Key": "LibraryEditorCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} of {1} selected"
+					},
+					"Translation": {
+						"Text": "{0} of {1} selected"
+					},
+					"Key": "ClipSelectionCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} of {1} selected groups compatible"
+					},
+					"Translation": {
+						"Text": "{0} of {1} selected groups compatible"
+					},
+					"Key": "ChainSelectedCompatibility"
 				},
 				{
 					"Source": {
@@ -7554,6 +7896,15 @@
 					"Translation": {
 						"Text": "{0} · {1}"
 					},
+					"Key": "ChainGroupBindingRow"
+				},
+				{
+					"Source": {
+						"Text": "{0} · {1}"
+					},
+					"Translation": {
+						"Text": "{0} · {1}"
+					},
 					"Key": "TaskHeader"
 				},
 				{
@@ -7582,6 +7933,15 @@
 						"Text": "{0} · {1} · {2}\n  {3}\n"
 					},
 					"Key": "TaskDependencyLine"
+				},
+				{
+					"Source": {
+						"Text": "{0} — {1}"
+					},
+					"Translation": {
+						"Text": "{0} — {1}"
+					},
+					"Key": "ClipContainerReadError"
 				},
 				{
 					"Source": {

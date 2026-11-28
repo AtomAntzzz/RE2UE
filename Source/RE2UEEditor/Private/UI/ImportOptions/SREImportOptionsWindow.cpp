@@ -25,11 +25,14 @@
 #include "Editor.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/PackageName.h"
+#include "Widgets/Images/SImage.h"
+#include "Styling/StyleColors.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Input/SCheckBox.h"
 #include "Widgets/Input/SComboButton.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/Layout/SWrapBox.h"
 #include "Widgets/Text/STextBlock.h"
 
@@ -97,17 +100,29 @@ public:
 			Owner.Pin()->RequestDestroyWindow();
 			return FReply::Handled();
 		}
+		if (Event.GetKey() == EKeys::Enter && !Event.IsRepeat()) return Confirm();
 		return SCompoundWidget::OnKeyDown(Geometry, Event);
 	}
 	virtual bool SupportsKeyboardFocus() const override { return true; }
 	virtual void Tick(const FGeometry& Geometry, double Time, float Delta) override;
+
+	void CancelPending()
+	{
+		if (StopReading) StopReading->Store(true);
+		if (SceneNodes) SceneNodes->CancelPending();
+		if (ChainGroups) ChainGroups->CancelPending();
+	}
 
 private:
 	void BuildDetails(IDetailLayoutBuilder& Layout);
 	void LoadOrSavePreferences(bool bSave);
 	void StartMeshPreview();
 	void UpdateSkeletonCheck();
-	FText Validation() const;
+	void RefreshValidation();
+	FReply Confirm();
+	TMap<EImportPage, FText> PageProblems;
+	FText ValidationSummary;
+	TSharedPtr<SComboButton> DestinationButton;
 	bool BankSetup() const { return bPlayerBank && Model->Request.AnimationOptions.MotbankImportMode == EREMotbankImportMode::LocomotionSetup; }
 	bool NeedsLocomotion() const { return BankSetup() || (bCh00 && Model->Request.LocomotionOptions.bGenerateLocomotionSetup); }
 	FString& Target() { return Model->Request.Mode == EREImportMode::Flat ? Model->Request.FlatTarget : Model->Request.ImportRoot; }
@@ -132,8 +147,6 @@ private:
 	bool bMeshReady = false, bUnreadMesh = false, bSkinned = false, bStatic = false, bShadow = false;
 	FText SkeletonStatus;
 	bool bSkeletonConflict = false;
-public:
-	virtual ~SREImportPanel() override { if (StopReading) StopReading->Store(true); }
 };
 
 void SREImportPanel::LoadOrSavePreferences(bool bSave)
@@ -250,57 +263,97 @@ void SREImportPanel::Tick(const FGeometry& Geometry, double Time, float Delta)
 			bShadow |= P.Mesh.bHasDedicatedShadow;
 		}
 		UpdateSkeletonCheck();
-		Details->RequestForceRefresh();
+		if (Current == EImportPage::Mesh) Details->ForceRefresh();
 	}
+	RefreshValidation();
 }
 
 TSharedRef<SWidget> SREImportPanel::FolderPicker()
 {
+	const auto Choice = MakeShared<FString>(Target().IsEmpty() ? Model->Request.ImportRoot : Target());
 	FPathPickerConfig Config;
-	Config.DefaultPath = Target();
+	Config.DefaultPath = *Choice;
 	Config.bAllowReadOnlyFolders = false;
 	Config.bAddDefaultPath = true;
-	Config.OnPathSelected = FOnPathSelected::CreateSPLambda(this, [this](const FString& Path) { Target() = Path; });
+	Config.OnPathSelected = FOnPathSelected::CreateLambda([Choice](const FString& Path) { *Choice = Path; });
 	return SNew(SBox).WidthOverride(420).HeightOverride(340)
-		[FModuleManager::LoadModuleChecked<FContentBrowserModule>("ContentBrowser").Get().CreatePathPicker(Config)];
+		[SNew(SVerticalBox)
+			+ SVerticalBox::Slot().FillHeight(1)
+			[FModuleManager::LoadModuleChecked<FContentBrowserModule>("ContentBrowser").Get().CreatePathPicker(Config)]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(6)
+			[SNew(SButton).Tag("RE2UE.UseImportFolder").Text(LOCTEXT("UseImportFolder", "Use This Folder"))
+				.IsEnabled_Lambda([Choice] { return !Choice->IsEmpty(); })
+				.OnClicked_Lambda([this, Choice]
+				{
+					Target() = *Choice;
+					DestinationButton->SetIsOpen(false);
+					return FReply::Handled();
+				})]];
 }
 
-FText SREImportPanel::Validation() const
+void SREImportPanel::RefreshValidation()
 {
 	const auto& R = Model->Request;
-	const auto& Path = R.Mode == EREImportMode::Flat ? R.FlatTarget : R.ImportRoot;
-	if (!(Path == TEXT("/Game") || (Path.StartsWith(TEXT("/Game/")) && FPackageName::IsValidLongPackageName(Path))))
-		return LOCTEXT("ChooseGameFolder", "Choose a destination under /Game.");
-	if (!R.MeshOptions.bImportAsStaticMesh && !R.MeshSkeleton.IsEmpty() && (!bMeshReady || bSkeletonConflict)) return SkeletonStatus;
-	if (Groups.Contains(EImportPage::Chain))
+	PageProblems.Reset();
+	TArray<FText> Messages;
+	auto Add = [&](EImportPage Page, const FText& Message)
 	{
-		if (R.ChainTargetMesh.IsEmpty()) return LOCTEXT("ChainMeshRequired", "Choose a Skeletal Mesh on the Chain Physics page.");
+		if (Message.IsEmpty()) return;
+		FText& Problem = PageProblems.FindOrAdd(Page);
+		Problem = Problem.IsEmpty() ? Message : FText::Join(FText::FromString(TEXT("\n")), Problem, Message);
+		if (!Messages.ContainsByPredicate([&](const FText& Other){ return Other.EqualTo(Message); })) Messages.Add(Message);
+	};
+	const FString& Path = R.Mode == EREImportMode::Flat ? R.FlatTarget : R.ImportRoot;
+	if (R.Mode == EREImportMode::Flat && Path.IsEmpty())
+		Add(EImportPage::Common, LOCTEXT("SelectFlatFolder", "Choose the folder for this flat import."));
+	else if (!(Path == TEXT("/Game") || (Path.StartsWith(TEXT("/Game/")) && FPackageName::IsValidLongPackageName(Path))))
+		Add(EImportPage::Common, LOCTEXT("ChooseGameFolder", "Choose a destination under /Game."));
+	if (MeshKeys.Num() == 1 && !bMeshReady)
+		Add(EImportPage::Mesh, LOCTEXT("ReadingMeshOptions", "Reading mesh options…"));
+	else if (!R.MeshOptions.bImportAsStaticMesh && !R.MeshSkeleton.IsEmpty() && (!bMeshReady || bSkeletonConflict)) Add(EImportPage::Mesh, SkeletonStatus);
+	if (ChainGroups)
+	{
+		if (R.ChainTargetMesh.IsEmpty()) Add(EImportPage::Chain, LOCTEXT("ChainMeshRequired", "Choose a Skeletal Mesh on the Chain Physics page."));
 		if (R.ChainOptions.bGeneratePostProcessAnimBP && R.ChainOptions.SimulationSpace == EREChainSimulationSpace::BaseBoneSpace && R.ChainOptions.BaseBone.IsNone())
-			return LOCTEXT("ChainBaseBoneRequired", "Choose a base bone for base-bone simulation.");
+			Add(EImportPage::Chain, LOCTEXT("ChainBaseBoneRequired", "Choose a base bone for base-bone simulation."));
+		Add(EImportPage::Chain, ChainGroups->GetValidationError());
 	}
 	if (NeedsLocomotion())
 	{
-		if (R.LocomotionTargetMesh.IsEmpty()) return LOCTEXT("LocomotionMeshNeeded", "Choose a locomotion Skeletal Mesh.");
+		auto AddMovementIssue = [&](const FText& Message)
+		{
+			if (BankSetup()) Add(EImportPage::Animation, Message);
+			if (bCh00 && R.LocomotionOptions.bGenerateLocomotionSetup) Add(EImportPage::Locomotion, Message);
+		};
+		if (R.LocomotionTargetMesh.IsEmpty()) AddMovementIssue(LOCTEXT("LocomotionMeshNeeded", "Choose a locomotion Skeletal Mesh."));
 		const auto& L = R.LocomotionOptions;
-		if (!(0 < L.WalkSpeed && L.WalkSpeed < L.RunSpeed && L.RunSpeed < L.DashSpeed))
-			return LOCTEXT("MoveSpeedOrder", "Speeds must increase from walk to run to dash.");
+		if (!(0 < L.WalkSpeed && L.WalkSpeed < L.RunSpeed && L.RunSpeed < L.DashSpeed)) AddMovementIssue(LOCTEXT("MoveSpeedOrder", "Speeds must increase from walk to run to dash."));
 	}
-	if (Groups.Contains(EImportPage::Scene) && R.SceneOptions.bImportMeshes && !R.SceneOptions.IsValidAssetsSubfolder())
-		return LOCTEXT("InvalidSceneFolder", "Choose a valid relative folder for scene dependencies.");
-	for (const auto& Picker : {SceneNodes, ChainGroups})
+	if (SceneNodes)
 	{
-		if (Picker && !Picker->GetValidationError().IsEmpty()) return Picker->GetValidationError();
+		if (R.SceneOptions.bImportMeshes && !R.SceneOptions.IsValidAssetsSubfolder())
+			Add(EImportPage::Scene, LOCTEXT("InvalidSceneFolder", "Choose a valid relative folder for scene dependencies."));
+		Add(EImportPage::Scene, SceneNodes->GetValidationError());
 	}
 	if (Clips)
 	{
-		const FText Error = Clips->GetValidationError();
-		if (!Error.IsEmpty()) return Error;
-		if (Groups.Num() == 1 && !BankSetup() && !Clips->HasImportableOutput())
-			return LOCTEXT("MotionOutputNeeded", "Select a playable clip or enable available motion reference data.");
+		Add(EImportPage::Animation, Clips->GetValidationError());
 		if (Clips->HasSelectedPlayableClips() && R.AnimationSkeleton.IsEmpty())
-			return LOCTEXT("MotionSkeletonNeeded", "Choose an Animation Skeleton for the selected playable clips.");
+			Add(EImportPage::Animation, LOCTEXT("MotionSkeletonNeeded", "Choose an Animation Skeleton for the selected playable clips."));
 	}
-	return FText::GetEmpty();
+	ValidationSummary = FText::Join(FText::FromString(TEXT("\n")), Messages);
+}
+
+FReply SREImportPanel::Confirm()
+{
+	RefreshValidation();
+	if (PageProblems.IsEmpty())
+	{
+		LoadOrSavePreferences(true);
+		bConfirmed = true;
+		Owner.Pin()->RequestDestroyWindow();
+	}
+	return FReply::Handled();
 }
 
 void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
@@ -310,7 +363,9 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 	Layout.HideProperty(Root);
 	auto Category = [&](FName Name) -> IDetailCategoryBuilder&
 	{
-		return Layout.EditCategory(Name, RE2UE::ImportOptionLabel(Name));
+		const FText Label = Name == TEXT("Placement") ? LOCTEXT("CategoryPlacement", "Placement") :
+		    Name == TEXT("Mode") ? LOCTEXT("CategoryMotionBank", "Motion Bank") : RE2UE::ImportOptionLabel(Name);
+		return Layout.EditCategory(Name, Label);
 	};
 	auto Field = [&](FName Cat, FName Name) -> IDetailPropertyRow&
 	{
@@ -329,8 +384,12 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 		    .OnObjectChanged_Lambda([this, &Path](const FAssetData& Asset)
 		    {
 			    Path = Asset.IsValid() ? Asset.GetSoftObjectPath().ToString() : FString();
-			    UpdateSkeletonCheck();
-			    Details->RequestForceRefresh();
+			    if (Clips && &Path == &Model->Request.AnimationSkeleton) Clips->SetTargetSkeleton(Cast<USkeleton>(Asset.GetAsset()));
+			    if (&Path == &Model->Request.MeshSkeleton)
+			    {
+				    UpdateSkeletonCheck();
+				    Details->RequestForceRefresh();
+			    }
 		    }));
 	};
 	const bool bPageUsesLocomotion = (Current == EImportPage::Animation && BankSetup()) ||
@@ -356,9 +415,16 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 			if ((Name == TEXT("bImportAsStaticMesh") || Name == TEXT("bImportOwnedChainPhysics") || Name == TEXT("bApplyDefaultPartVisibility")) &&
 			    (MeshKeys.IsEmpty() || (bMeshReady && !bSkinned && !bUnreadMesh))) continue;
 			if ((Name == TEXT("bGenerateLightmapUVs") || Name == TEXT("bAutoComputeLODScreenSize")) &&
-			    bMeshReady && !bStatic && !R.MeshOptions.bImportAsStaticMesh) continue;
-			if (Name == TEXT("bImportShadowMesh") && bMeshReady && !bShadow) continue;
+			    bMeshReady && !bUnreadMesh && !bStatic && !R.MeshOptions.bImportAsStaticMesh) continue;
+			if (Name == TEXT("bImportShadowMesh") && bMeshReady && !bUnreadMesh && !bShadow) continue;
 			FName Cat(*P->GetMetaData(TEXT("Category")));
+			if (StructField == TEXT("MeshOptions") && Name == TEXT("bReuseExistingMaterialsOnly")) continue;
+			if (StructField == TEXT("MeshOptions") && Name == TEXT("bImportMaterials"))
+			{
+				Custom(Cat, LOCTEXT("MeshMaterialMode", "Material Mode"),
+				    RE2UE::MakeMeshMaterialModePicker(Model.Get(), FSimpleDelegate::CreateSP(Details.ToSharedRef(), &IDetailsView::RequestForceRefresh)));
+				continue;
+			}
 			if (Name == TEXT("ExcludedSlots"))
 			{
 				if (R.AssetKeys.Num() == 1)
@@ -366,7 +432,7 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 					FString Source, Error;
 					if (Library->SourcePath(*Library->ByKey.FindChecked(R.AssetKeys[0]), Binding.Root, Binding.Platform, Source, Error))
 					{
-						Category(Cat).AddCustomRow(LOCTEXT("PanelMaterialRecords", "Material Records")).WholeRowContent()[RE2UE::MakeMaterialSlotPicker(Source, Handle)];
+						Category(Cat).AddCustomRow(LOCTEXT("PanelMaterialRecords", "Material Records")).WholeRowContent()[RE2UE::MakeMaterialSlotPicker(Source, Model.Get())];
 					}
 				}
 				continue;
@@ -376,7 +442,7 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 			{
 				if (R.AssetKeys.Num() == 1 && R.MeshOptions.bImportMaterials)
 				{
-					Custom(Cat, RE2UE::ImportOptionLabel(Name), RE2UE::MakeMdfPicker(*Library, *Library->ByKey.FindChecked(R.AssetKeys[0]), Binding, Handle));
+					Custom(Cat, RE2UE::ImportOptionLabel(Name), RE2UE::MakeMdfPicker(Library.ToSharedRef(), *Library->ByKey.FindChecked(R.AssetKeys[0]), Binding, Handle));
 				}
 				continue;
 			}
@@ -389,14 +455,25 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 	{
 		Field(TEXT("Destination"), TEXT("Mode"));
 		Custom(TEXT("Destination"), LOCTEXT("ImportDestination", "Destination"),
-		    SNew(SComboButton).OnGetMenuContent(this, &SREImportPanel::FolderPicker)
-		        .ButtonContent()[SNew(STextBlock).Text_Lambda([this]{ return FText::FromString(Target()); })]);
+		    SAssignNew(DestinationButton, SComboButton).Tag("RE2UE.Destination").OnGetMenuContent(this, &SREImportPanel::FolderPicker)
+		        .ButtonContent()[SNew(STextBlock).Text_Lambda([this]{ return Target().IsEmpty() ? LOCTEXT("ChooseDestinationFolder", "Choose Folder…") : FText::FromString(Target()); })]);
 		Field(TEXT("Overwrite"), TEXT("bReplaceExisting"));
 		Field(TEXT("Overwrite"), TEXT("DependencyOverwritePolicy"));
 	}
 	switch (Current)
 	{
 	case EImportPage::Mesh:
+		if (MeshKeys.Num() == 1 && !bMeshReady)
+		{
+			Category(TEXT("Mesh")).AddCustomRow(LOCTEXT("PanelMesh", "Mesh")).WholeRowContent()
+			    [SNew(STextBlock).Tag("RE2UE.ReadingMesh").Text(LOCTEXT("ReadingMeshOptions", "Reading mesh options…"))];
+			break;
+		}
+		if (bUnreadMesh)
+		{
+			Category(TEXT("Mesh")).AddCustomRow(LOCTEXT("PanelMesh", "Mesh")).WholeRowContent()
+			    [SNew(STextBlock).AutoWrapText(true).Text(LOCTEXT("UnreadMeshOptions", "Could not read all source meshes. All potentially applicable options are shown."))];
+		}
 		if (!MeshKeys.IsEmpty() && (!bMeshReady || bSkinned || bUnreadMesh || !R.MeshSkeleton.IsEmpty()) && !R.MeshOptions.bImportAsStaticMesh)
 		{
 			Picker(TEXT("Skeleton"), LOCTEXT("MeshSkeletonLabel", "Mesh Skeleton (optional)"), USkeleton::StaticClass(), R.MeshSkeleton);
@@ -411,15 +488,11 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 	case EImportPage::Material: AddSettings(TEXT("MaterialOptions")); break;
 	case EImportPage::Texture: AddSettings(TEXT("TextureOptions")); break;
 	case EImportPage::Animation:
-		AddSettings(TEXT("AnimationOptions"));
 		if (!BankSetup() || bOtherAnimation)
 		{
 			Picker(TEXT("Animation"), LOCTEXT("AnimationSkeletonLabel", "Animation Skeleton"), USkeleton::StaticClass(), R.AnimationSkeleton);
-			if (Clips && !bSingleMot)
-			{
-				Category(TEXT("Clips")).AddCustomRow(LOCTEXT("PanelClips", "Motion Clips")).WholeRowContent()[Clips.ToSharedRef()];
-			}
 		}
+		AddSettings(TEXT("AnimationOptions"));
 		if (!BankSetup()) break;
 		// A supported player bank can produce the same setup as a character state machine.
 		[[fallthrough]];
@@ -471,8 +544,6 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 	Model.Reset(NewObject<UREImportDialogModel>());
 	auto& R = Model->Request;
 	R = Initial;
-	if (InitialRequest.FlatTarget.IsEmpty()) InitialRequest.FlatTarget = InitialRequest.ImportRoot;
-	R.FlatTarget = InitialRequest.FlatTarget;
 	TArray<FString> ClipKeys;
 	auto* Subsystem = GEditor->GetEditorSubsystem<URE2UESubsystem>();
 	CachedChecked = Subsystem->GetCachedEntryCheckCount(R.BindingId, R.AssetKeys);
@@ -495,7 +566,10 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 	if (!bSingleMot) R.AnimationOptions.FrameRangeMode = EREFrameRangeMode::ExportedTime;
 	if (!bPlayerBank || R.AnimationOptions.MotbankImportMode == EREMotbankImportMode::FromTargetMesh) R.AnimationOptions.MotbankImportMode = EREMotbankImportMode::AnimationClips;
 	if (!ClipKeys.IsEmpty())
+	{
 		Clips = SNew(SREMotionClipPicker).Library(Library).Binding(Binding).AssetKeys(ClipKeys).Settings(&R.AnimationOptions);
+		if (!R.AnimationSkeleton.IsEmpty()) Clips->SetTargetSkeleton(LoadObject<USkeleton>(nullptr, *R.AnimationSkeleton));
+	}
 	if (const auto* Keys = Groups.Find(EImportPage::Scene))
 		SceneNodes = SNew(SRESceneChainPicker).Library(Library).Binding(Binding).AssetKeys(*Keys).SceneSettings(&R.SceneOptions);
 	if (const auto* Keys = Groups.Find(EImportPage::Chain))
@@ -529,6 +603,7 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 		}
 	});
 
+	RefreshValidation();
 	auto Tabs = SNew(SWrapBox).UseAllottedSize(true);
 	if (bMixed)
 	{
@@ -542,8 +617,20 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 			[SNew(SCheckBox).Tag(FName(*FString::Printf(TEXT("RE2UE.ImportPage.%d"), int32(Page))))
 			    .Style(FAppStyle::Get(), "ToggleButtonCheckbox")
 			    .IsChecked_Lambda([this, Page]{ return Current == Page ? ECheckBoxState::Checked : ECheckBoxState::Unchecked; })
-			    .OnCheckStateChanged_Lambda([this, Page](ECheckBoxState){ Current = Page; Details->ForceRefresh(); })
-			    [SNew(STextBlock).Text(Label)]];
+			    .OnCheckStateChanged_Lambda([this, Page](ECheckBoxState)
+			    {
+				    if (Current == Page) return;
+				    Current = Page;
+				    Details->ForceRefresh();
+			    })
+			    .ToolTipText_Lambda([this, Page]{ return PageProblems.FindRef(Page); })
+			    [SNew(SHorizontalBox)
+				    + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+				    [SNew(SImage).Tag(FName(*FString::Printf(TEXT("RE2UE.ImportIssue.%d"), int32(Page))))
+					    .Image(FAppStyle::GetBrush("Icons.Warning")).ColorAndOpacity(FStyleColors::Warning)
+					    .DesiredSizeOverride(FVector2D(13,13))
+					    .Visibility_Lambda([this, Page]{ return PageProblems.Contains(Page) ? EVisibility::Visible : EVisibility::Collapsed; })]
+				    + SHorizontalBox::Slot().AutoWidth().Padding(2,0)[SNew(STextBlock).Text(Label)]]];
 		}
 	}
 	const FText Title = bMixed ? LOCTEXT("BatchOptionsTitle", "RE Batch Import Options") :
@@ -552,6 +639,7 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 	const FText Source = R.AssetKeys.Num() == 1 ? FText::FromString(Library->ByKey.FindChecked(R.AssetKeys[0])->Path) :
 	    FText::Format(LOCTEXT("ImportSelectedCount", "{0} selected assets"), R.AssetKeys.Num());
 
+	TSharedPtr<SButton> ConfirmButton;
 	ChildSlot
 	[SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight().Padding(12,8)
@@ -564,30 +652,39 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 				if (SceneNodes) SceneNodes->RefreshSelection();
 				if (ChainGroups) ChainGroups->RefreshSelection();
 				Model->Request.AnimationOptions.MotbankImportMode = EREMotbankImportMode::AnimationClips;
+				if (Clips)
+				{
+					Clips->SetTargetSkeleton(Model->Request.AnimationSkeleton.IsEmpty() ? nullptr : LoadObject<USkeleton>(nullptr, *Model->Request.AnimationSkeleton));
+					Clips->RefreshSelection();
+				}
 				UpdateSkeletonCheck();
 				Details->ForceRefresh();
 				return FReply::Handled();
 			})]]
 		+ SVerticalBox::Slot().AutoHeight().Padding(8,0)[Tabs]
 		+ SVerticalBox::Slot().FillHeight(1)[Details.ToSharedRef()]
+		+ SVerticalBox::Slot().FillHeight(0.85f).Padding(8,2)
+		[SNew(SBox).Visibility_Lambda([this]{ return Current == EImportPage::Animation && Clips && !bSingleMot && (!BankSetup() || bOtherAnimation) ?
+			EVisibility::Visible : EVisibility::Collapsed; })[Clips ? StaticCastSharedRef<SWidget>(Clips.ToSharedRef()) : SNullWidget::NullWidget]]
 		+ SVerticalBox::Slot().AutoHeight().Padding(12, 8)
 		[SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).Padding(0,0,8,0)
-			[SNew(STextBlock).AutoWrapText(true).Text(this, &SREImportPanel::Validation)]
-			+ SHorizontalBox::Slot().AutoWidth().Padding(4,0)
-			[SNew(SButton).Tag("RE2UE.ConfirmImport").ButtonStyle(FAppStyle::Get(), "PrimaryButton")
-				.Text(LOCTEXT("Import", "Import")).IsEnabled_Lambda([this]{ return Validation().IsEmpty(); })
-				.OnClicked_Lambda([this]
-				{
-					if (!Validation().IsEmpty()) return FReply::Handled();
-					LoadOrSavePreferences(true);
-					bConfirmed = true;
-					Owner.Pin()->RequestDestroyWindow();
-					return FReply::Handled();
-				})]
-			+ SHorizontalBox::Slot().AutoWidth()
+			[SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Top).Padding(0,2,5,0)
+				[SNew(SImage).Image(FAppStyle::GetBrush("Icons.Warning")).ColorAndOpacity(FStyleColors::Warning).DesiredSizeOverride(FVector2D(14,14))
+					.Visibility_Lambda([this]{ return ValidationSummary.IsEmpty() ? EVisibility::Collapsed : EVisibility::Visible; })]
+				+ SHorizontalBox::Slot().FillWidth(1)
+				[SNew(SBox).MaxDesiredHeight(106)
+					[SNew(SScrollBox) + SScrollBox::Slot()
+						[SNew(STextBlock).Tag("RE2UE.Validation").ColorAndOpacity(FStyleColors::Warning).AutoWrapText(true).Text_Lambda([this]{ return ValidationSummary; })]]]]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(4,0)
+			[SAssignNew(ConfirmButton, SButton).Tag("RE2UE.ConfirmImport").ButtonStyle(FAppStyle::Get(), "PrimaryButton")
+				.Text(LOCTEXT("Import", "Import")).IsEnabled_Lambda([this]{ return PageProblems.IsEmpty(); })
+				.OnClicked(this, &SREImportPanel::Confirm)]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 			[SNew(SButton).Text(LOCTEXT("Cancel", "Cancel")).OnClicked_Lambda([this]
 				{ Owner.Pin()->RequestDestroyWindow(); return FReply::Handled(); })]]];
+	Window->SetWidgetToFocusOnActivate(PageProblems.IsEmpty() ? StaticCastSharedRef<SWidget>(ConfirmButton.ToSharedRef()) : AsShared());
 }
 // clang-format on
 } // namespace
@@ -599,6 +696,7 @@ bool RE2UE::ShowImportOptionsWindow(FREOperationRequest& Request, TSharedRef<FRE
 	auto Panel = SNew(SREImportPanel, Request, Library, Binding, Window);
 	Window->SetContent(Panel);
 	FSlateApplication::Get().AddModalWindow(Window, Parent);
+	Panel->CancelPending();
 	if (Panel->bConfirmed) Request = Panel->GetRequest();
 	return Panel->bConfirmed;
 }

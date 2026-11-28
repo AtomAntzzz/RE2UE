@@ -385,6 +385,24 @@
 				},
 				{
 					"Source": {
+						"Text": "An earlier selected group already simulates the anchor bone."
+					},
+					"Translation": {
+						"Text": "源文件中靠前的已选链组已模拟此锚点骨骼。"
+					},
+					"Key": "ChainAnchorOverlap"
+				},
+				{
+					"Source": {
+						"Text": "An earlier selected group already uses a bone in this chain."
+					},
+					"Translation": {
+						"Text": "源文件中靠前的已选链组已占用链中的一根骨骼。"
+					},
+					"Key": "ChainBoneOverlap"
+				},
+				{
+					"Source": {
 						"Text": "An existing animation uses a different Skeleton."
 					},
 					"Translation": {
@@ -652,6 +670,15 @@
 						"Text": "请绑定已有解压目录"
 					},
 					"Key": "BindAnExistingExtractedFolder"
+				},
+				{
+					"Source": {
+						"Text": "Bind existing materials"
+					},
+					"Translation": {
+						"Text": "仅绑定已有材质"
+					},
+					"Key": "MeshMaterialBind"
 				},
 				{
 					"Source": {
@@ -1132,12 +1159,39 @@
 				},
 				{
 					"Source": {
+						"Text": "Checking chain groups against the selected Skeletal Mesh…"
+					},
+					"Translation": {
+						"Text": "正在检查所选链组与目标骨骼网格的兼容性…"
+					},
+					"Key": "CheckingChainCompatibility"
+				},
+				{
+					"Source": {
 						"Text": "Checking source skeletons…"
 					},
 					"Translation": {
 						"Text": "正在检查源骨架…"
 					},
 					"Key": "ReadMeshBones"
+				},
+				{
+					"Source": {
+						"Text": "Checking the selected skeleton against {0}…"
+					},
+					"Translation": {
+						"Text": "正在检查所选骨架与 {0} 的兼容性…"
+					},
+					"Key": "CheckingClipSkeleton"
+				},
+				{
+					"Source": {
+						"Text": "Checking…"
+					},
+					"Translation": {
+						"Text": "正在检查…"
+					},
+					"Key": "ClipSkeletonPending"
 				},
 				{
 					"Source": {
@@ -1165,6 +1219,15 @@
 						"Text": "选择已有 JP2 缩略图"
 					},
 					"Key": "CreatorImportFolder"
+				},
+				{
+					"Source": {
+						"Text": "Choose Folder…"
+					},
+					"Translation": {
+						"Text": "选择目录…"
+					},
+					"Key": "ChooseDestinationFolder"
 				},
 				{
 					"Source": {
@@ -1366,15 +1429,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose material records…"
-					},
-					"Translation": {
-						"Text": "选择材质记录…"
-					},
-					"Key": "MdfChooseRecords"
-				},
-				{
-					"Source": {
 						"Text": "Choose natives or its parent directory, or a list containing natives/<platform>/ paths. Lists index names without verifying local files."
 					},
 					"Translation": {
@@ -1420,12 +1474,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose the folder for this flat import."
+					},
+					"Translation": {
+						"Text": "请为本次平铺导入选择目标目录。"
+					},
+					"Key": "SelectFlatFolder"
+				},
+				{
+					"Source": {
 						"Text": "Choose thumbnail directory"
 					},
 					"Translation": {
 						"Text": "选择缩略图目录"
 					},
 					"Key": "CreatorBrowseThumbnails"
+				},
+				{
+					"Source": {
+						"Text": "Clip Name"
+					},
+					"Translation": {
+						"Text": "片段名称"
+					},
+					"Key": "ClipColumnName"
 				},
 				{
 					"Source": {
@@ -1516,6 +1588,33 @@
 						"Text": "骨架兼容性"
 					},
 					"Key": "PanelCompatibility"
+				},
+				{
+					"Source": {
+						"Text": "Compatible"
+					},
+					"Translation": {
+						"Text": "兼容"
+					},
+					"Key": "ChainGroupCompatible"
+				},
+				{
+					"Source": {
+						"Text": "Compatible"
+					},
+					"Translation": {
+						"Text": "兼容"
+					},
+					"Key": "ClipMatchesSkeleton"
+				},
+				{
+					"Source": {
+						"Text": "Compatible with notes"
+					},
+					"Translation": {
+						"Text": "兼容（有说明）"
+					},
+					"Key": "ClipMatchesWithNotes"
 				},
 				{
 					"Source": {
@@ -1615,6 +1714,15 @@
 						"Text": "无法读取引用的场景，已保留所在文件夹。"
 					},
 					"Key": "MissingNestedScene"
+				},
+				{
+					"Source": {
+						"Text": "Could not read all source meshes. All potentially applicable options are shown."
+					},
+					"Translation": {
+						"Text": "部分源网格无法读取，已显示所有可能适用的选项。"
+					},
+					"Key": "UnreadMeshOptions"
 				},
 				{
 					"Source": {
@@ -2356,6 +2464,15 @@
 				},
 				{
 					"Source": {
+						"Text": "FPS"
+					},
+					"Translation": {
+						"Text": "帧率"
+					},
+					"Key": "ClipColumnRate"
+				},
+				{
+					"Source": {
 						"Text": "Failed"
 					},
 					"Translation": {
@@ -2641,6 +2758,15 @@
 						"Text": "帧范围模式"
 					},
 					"Key": "OptionFrameRangeMode"
+				},
+				{
+					"Source": {
+						"Text": "Frames"
+					},
+					"Translation": {
+						"Text": "帧数"
+					},
+					"Key": "ClipColumnFrames"
 				},
 				{
 					"Source": {
@@ -3022,6 +3148,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import materials"
+					},
+					"Translation": {
+						"Text": "导入材质"
+					},
+					"Key": "MeshMaterialImport"
+				},
+				{
+					"Source": {
 						"Text": "Import prepared asset"
 					},
 					"Translation": {
@@ -3118,6 +3253,15 @@
 						"Text": "已包含"
 					},
 					"Key": "ExtractDependencyIncluded"
+				},
+				{
+					"Source": {
+						"Text": "Incompatible"
+					},
+					"Translation": {
+						"Text": "不兼容"
+					},
+					"Key": "ClipSkeletonMismatch"
 				},
 				{
 					"Source": {
@@ -3616,6 +3760,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Material Mode"
+					},
+					"Translation": {
+						"Text": "材质导入方式"
+					},
+					"Key": "MeshMaterialMode"
+				},
+				{
+					"Source": {
 						"Text": "Material Records"
 					},
 					"Translation": {
@@ -3742,6 +3895,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Missing terminal bone: {0}."
+					},
+					"Translation": {
+						"Text": "缺少末端骨骼：{0}。"
+					},
+					"Key": "ChainMissingNamedBone"
+				},
+				{
+					"Source": {
 						"Text": "Missing · "
 					},
 					"Translation": {
@@ -3787,6 +3949,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Motion Bank"
+					},
+					"Translation": {
+						"Text": "动作库"
+					},
+					"Key": "CategoryMotionBank"
+				},
+				{
+					"Source": {
 						"Text": "Motion Bank Output"
 					},
 					"Translation": {
@@ -3802,15 +3973,6 @@
 						"Text": "动作片段"
 					},
 					"Key": "OptionClips"
-				},
-				{
-					"Source": {
-						"Text": "Motion Clips"
-					},
-					"Translation": {
-						"Text": "动作片段"
-					},
-					"Key": "PanelClips"
 				},
 				{
 					"Source": {
@@ -3874,6 +4036,15 @@
 						"Text": "多个材质定义都匹配，已纳入全部候选；尚未确定对应关系。"
 					},
 					"Key": "ExtractMaterialAmbiguous"
+				},
+				{
+					"Source": {
+						"Text": "Multiple target bones match terminal hash {0}."
+					},
+					"Translation": {
+						"Text": "多根目标骨骼与末端哈希 {0} 匹配。"
+					},
+					"Key": "ChainAmbiguousHash"
 				},
 				{
 					"Source": {
@@ -4012,6 +4183,15 @@
 				},
 				{
 					"Source": {
+						"Text": "No matching items."
+					},
+					"Translation": {
+						"Text": "没有匹配的项目。"
+					},
+					"Key": "NoMatchingSceneChainRows"
+				},
+				{
+					"Source": {
 						"Text": "No matching material definitions in this folder."
 					},
 					"Translation": {
@@ -4048,6 +4228,42 @@
 				},
 				{
 					"Source": {
+						"Text": "No materials"
+					},
+					"Translation": {
+						"Text": "不导入材质"
+					},
+					"Key": "MeshMaterialNone"
+				},
+				{
+					"Source": {
+						"Text": "No selected clip in {0} can bind to the chosen skeleton."
+					},
+					"Translation": {
+						"Text": "{0} 中勾选的片段均无法绑定到所选骨架。"
+					},
+					"Key": "ClipContainerIncompatible"
+				},
+				{
+					"Source": {
+						"Text": "No selected group in {0} can be simulated on the target mesh."
+					},
+					"Translation": {
+						"Text": "{0} 中选中的链组均无法在目标网格上模拟。"
+					},
+					"Key": "NoSelectedChainMatches"
+				},
+				{
+					"Source": {
+						"Text": "No skeleton selected"
+					},
+					"Translation": {
+						"Text": "未选择骨架"
+					},
+					"Key": "ClipNoSkeleton"
+				},
+				{
+					"Source": {
 						"Text": "No source animation bones map to the selected Skeleton"
 					},
 					"Translation": {
@@ -4072,6 +4288,15 @@
 						"Text": "没有可用的受支持透明度遮罩，将按不透明材质导入。"
 					},
 					"Key": "MissingAlphaUseOpaque"
+				},
+				{
+					"Source": {
+						"Text": "No target bone matches terminal hash {0}."
+					},
+					"Translation": {
+						"Text": "没有目标骨骼与末端哈希 {0} 匹配。"
+					},
+					"Key": "ChainMissingHash"
 				},
 				{
 					"Source": {
@@ -4489,6 +4714,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Placement"
+					},
+					"Translation": {
+						"Text": "放置"
+					},
+					"Key": "CategoryPlacement"
+				},
+				{
+					"Source": {
 						"Text": "Placement Transform"
 					},
 					"Translation": {
@@ -4864,6 +5098,15 @@
 						"Text": "正在读取材质记录…"
 					},
 					"Key": "MdfReadingRecords"
+				},
+				{
+					"Source": {
+						"Text": "Reading mesh options…"
+					},
+					"Translation": {
+						"Text": "正在读取模型导入选项…"
+					},
+					"Key": "ReadingMeshOptions"
 				},
 				{
 					"Source": {
@@ -5524,6 +5767,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Search chain groups or bones"
+					},
+					"Translation": {
+						"Text": "搜索链组或骨骼"
+					},
+					"Key": "SearchChainGroups"
+				},
+				{
+					"Source": {
 						"Text": "Search motion clips"
 					},
 					"Translation": {
@@ -5548,6 +5800,15 @@
 						"Text": "搜索预览中的路径"
 					},
 					"Key": "CreatorSearchPreview"
+				},
+				{
+					"Source": {
+						"Text": "Search scene nodes"
+					},
+					"Translation": {
+						"Text": "搜索场景节点"
+					},
+					"Key": "SearchSceneNodes"
 				},
 				{
 					"Source": {
@@ -5593,15 +5854,6 @@
 						"Text": "请先选择库"
 					},
 					"Key": "SelectALibraryFirst"
-				},
-				{
-					"Source": {
-						"Text": "Select a playable clip or enable available motion reference data."
-					},
-					"Translation": {
-						"Text": "请选择可播放的片段，或启用导入源文件中已有的动作参考数据。"
-					},
-					"Key": "MotionOutputNeeded"
 				},
 				{
 					"Source": {
@@ -5911,6 +6163,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Skeleton Compatibility"
+					},
+					"Translation": {
+						"Text": "骨架兼容性"
+					},
+					"Key": "ClipColumnCompatibility"
+				},
+				{
+					"Source": {
 						"Text": "Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced."
 					},
 					"Translation": {
@@ -6151,6 +6412,15 @@
 						"Text": "保留源节点和条件，不执行游戏动作代码或 MTRE 行为。ch00 配置生成可编辑的 UE 近似实现，包含地面移动、持武器姿态和跳跃。"
 					},
 					"Key": "MotionFsmGameLogic"
+				},
+				{
+					"Source": {
+						"Text": "Source settings specify a shooter chain."
+					},
+					"Translation": {
+						"Text": "源设置指定的是发射链。"
+					},
+					"Key": "UnsupportedChainGroupType"
 				},
 				{
 					"Source": {
@@ -6451,6 +6721,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The chain needs {0} bones. The target path has {1}."
+					},
+					"Translation": {
+						"Text": "此链需要 {0} 根骨骼，目标骨骼路径只有 {1} 根。"
+					},
+					"Key": "ChainShortAncestorPath"
+				},
+				{
+					"Source": {
 						"Text": "The editor did not return a rendered thumbnail"
 					},
 					"Translation": {
@@ -6502,6 +6781,15 @@
 						"Text": "游戏运行时才会绘制这个材质输入。描述文件不含图像像素。"
 					},
 					"Key": "Dmc5RuntimeRenderTarget"
+				},
+				{
+					"Source": {
+						"Text": "The group has no nodes."
+					},
+					"Translation": {
+						"Text": "链组没有节点。"
+					},
+					"Key": "ChainGroupHasNoNodes"
 				},
 				{
 					"Source": {
@@ -6604,6 +6892,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The skeleton root is the only node and cannot move."
+					},
+					"Translation": {
+						"Text": "链中只有骨架根节点，无法模拟运动。"
+					},
+					"Key": "ChainNoMovableNode"
+				},
+				{
+					"Source": {
 						"Text": "The source SSSScale is retained as a uniform subsurface approximation. SSSTranslucentCavityDetailMaskMap, SSSChannel profiles and distance-dependent scattering are not reproduced."
 					},
 					"Translation": {
@@ -6673,6 +6970,15 @@
 						"Text": "目标文件只读"
 					},
 					"Key": "TheTargetFileIsReadOnly"
+				},
+				{
+					"Source": {
+						"Text": "The target mesh has no Skeleton."
+					},
+					"Translation": {
+						"Text": "目标网格没有骨架。"
+					},
+					"Key": "ChainMeshHasNoSkeleton"
 				},
 				{
 					"Source": {
@@ -7051,6 +7357,15 @@
 						"Text": "使用源文件重力"
 					},
 					"Key": "OptionbOverrideWorldGravity"
+				},
+				{
+					"Source": {
+						"Text": "Use This Folder"
+					},
+					"Translation": {
+						"Text": "使用此目录"
+					},
+					"Key": "UseImportFolder"
 				},
 				{
 					"Source": {
@@ -7450,6 +7765,15 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} has no selected output. Choose a clip or enable available motion reference data."
+					},
+					"Translation": {
+						"Text": "{0} 没有可导入的内容。请选择片段，或导入该文件包含的动作参考数据。"
+					},
+					"Key": "ClipContainerNoOutput"
+				},
+				{
+					"Source": {
 						"Text": "{0} import locations · {1} problems"
 					},
 					"Translation": {
@@ -7486,15 +7810,6 @@
 				},
 				{
 					"Source": {
-						"Text": "{0} matching playable clips{1}"
-					},
-					"Translation": {
-						"Text": "匹配到 {0} 个可播放片段{1}"
-					},
-					"Key": "MotionClipsShown"
-				},
-				{
-					"Source": {
 						"Text": "{0} messages; see the context menu for the full list\n"
 					},
 					"Translation": {
@@ -7504,12 +7819,39 @@
 				},
 				{
 					"Source": {
+						"Text": "{0} of {1} material records selected"
+					},
+					"Translation": {
+						"Text": "已选择 {0}/{1} 条材质记录"
+					},
+					"Key": "MdfSelectedRecords"
+				},
+				{
+					"Source": {
 						"Text": "{0} of {1} records{2}"
 					},
 					"Translation": {
 						"Text": "{0} / {1} 条记录{2}"
 					},
 					"Key": "LibraryEditorCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} of {1} selected"
+					},
+					"Translation": {
+						"Text": "已勾选 {0} / 共 {1} 条"
+					},
+					"Key": "ClipSelectionCount"
+				},
+				{
+					"Source": {
+						"Text": "{0} of {1} selected groups compatible"
+					},
+					"Translation": {
+						"Text": "所选 {1} 个链组中有 {0} 个兼容。"
+					},
+					"Key": "ChainSelectedCompatibility"
 				},
 				{
 					"Source": {
@@ -7554,6 +7896,15 @@
 					"Translation": {
 						"Text": "{0} · {1}"
 					},
+					"Key": "ChainGroupBindingRow"
+				},
+				{
+					"Source": {
+						"Text": "{0} · {1}"
+					},
+					"Translation": {
+						"Text": "{0} · {1}"
+					},
 					"Key": "TaskHeader"
 				},
 				{
@@ -7582,6 +7933,15 @@
 						"Text": "{0} · {1} · {2}\n  {3}\n"
 					},
 					"Key": "TaskDependencyLine"
+				},
+				{
+					"Source": {
+						"Text": "{0} — {1}"
+					},
+					"Translation": {
+						"Text": "{0} — {1}"
+					},
+					"Key": "ClipContainerReadError"
 				},
 				{
 					"Source": {

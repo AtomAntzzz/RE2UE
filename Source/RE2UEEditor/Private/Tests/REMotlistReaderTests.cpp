@@ -8,6 +8,9 @@
 #include "UI/ImportOptions/SREMotionClipPicker.h"
 #include "Widgets/Input/SCheckBox.h"
 #include "Widgets/SWindow.h"
+#include "Widgets/Text/STextBlock.h"
+#include "Engine/SkeletalMesh.h"
+#include "ReferenceSkeleton.h"
 #include "HAL/FileManager.h"
 
 namespace MotlistReaderTest
@@ -100,12 +103,31 @@ bool FREMotionClipPickerTest::RunTest(const FString&)
 	const auto Window = SNew(SWindow).ClientSize(FVector2D(800, 300))[Picker];
 	auto& Slate = FSlateApplication::Get();
 	const double Deadline = FPlatformTime::Seconds() + 15;
+	enum class EStage { Read, Incompatible, Compatible };
+	EStage Stage = EStage::Read;
 	const auto Handle = Slate.GetOnModalLoopTickEvent().AddLambda([&](float)
 	{
 		if (FPlatformTime::Seconds() >= Deadline)
 		{
-			AddError(TEXT("Timed out waiting for all three fixture rows in the modal clip picker"));
+			AddError(FString::Printf(TEXT("Timed out in clip picker stage %d: %s"), int32(Stage), *Picker->GetValidationError().ToString()));
 			Window->RequestDestroyWindow();
+			return;
+		}
+		if (Stage == EStage::Incompatible)
+		{
+			const FText Expected = FText::Format(NSLOCTEXT("RE2UE", "ClipContainerIncompatible", "No selected clip in {0} can bind to the chosen skeleton."),
+			    FText::FromString(TEXT("clips.motlist")));
+			if (!Picker->GetValidationError().EqualTo(Expected)) return;
+			auto* MatchingSkeleton = NewObject<USkeleton>();
+			auto* MatchingMesh = NewObject<USkeletalMesh>();
+			{
+				FReferenceSkeletonModifier Modifier(MatchingMesh->GetRefSkeleton(), MatchingSkeleton);
+				Modifier.Add(FMeshBoneInfo(TEXT("R"), TEXT("R"), INDEX_NONE), FTransform::Identity);
+			}
+			MatchingMesh->SetSkeleton(MatchingSkeleton);
+			MatchingSkeleton->MergeAllBonesToBoneTree(MatchingMesh, false);
+			Picker->SetTargetSkeleton(MatchingSkeleton);
+			Stage = EStage::Compatible;
 			return;
 		}
 		if (!Picker->GetValidationError().IsEmpty()) return;
@@ -118,16 +140,43 @@ bool FREMotionClipPickerTest::RunTest(const FString&)
 			for (int32 J = 0; J < Children->Num(); ++J) Widgets.Add(Children->GetChildAt(J));
 		}
 		if (Checks.Num() != 3) return;
-		TestTrue(TEXT("All playable rows selected by default"), Picker->HasSelectedPlayableClips());
+		const auto Summary = [&](int32 Count)
+		{
+			return FText::Format(NSLOCTEXT("RE2UE", "ClipSelectionCount", "{0} of {1} selected"), FText::AsNumber(Count), FText::AsNumber(3)).ToString();
+		};
+		if (Stage == EStage::Read)
+		{
+			TestTrue(TEXT("All playable rows selected by default"), Picker->HasSelectedPlayableClips());
+			TestEqual(TEXT("Count covers every active source"), Picker->SelectionSummary().ToString(), Summary(3));
+			Picker->SetTargetSkeleton(NewObject<USkeleton>());
+			Stage = EStage::Incompatible;
+			return;
+		}
+		int32 StatusRows = 0;
+		for (const auto& Widget : Widgets)
+		{
+			if (Widget->GetTag() == TEXT("RE2UE.MotionClipCompatibility"))
+			{
+				++StatusRows;
+				// Wait until Slate has evaluated the row's bound text after the target change.
+				if (!StaticCastSharedRef<STextBlock>(Widget)->GetText().EqualTo(NSLOCTEXT("RE2UE", "ClipMatchesSkeleton", "Compatible"))) return;
+			}
+		}
+		TestEqual(TEXT("One compatibility status for each action"), StatusRows, 3);
 		for (const auto& Check : Checks) Check->ToggleCheckedState();
 		TestFalse(TEXT("All three rows can be unchecked"), Picker->HasSelectedPlayableClips());
-		TestTrue(TEXT("The bank still produces reference data"), Picker->HasImportableOutput());
 		Settings.bImportMotionSourceData = false;
-		TestFalse(TEXT("No output with every clip and reference data disabled"), Picker->HasImportableOutput());
+		TestFalse(TEXT("No output with every clip and reference data disabled"), Picker->GetValidationError().IsEmpty());
 		TestEqual(TEXT("Three distinct identities for the same source action"), Settings.ExcludedClips.Num(), 3);
 		Checks.Last()->ToggleCheckedState();
 		TestTrue(TEXT("One checkbox restores a playable motion"), Picker->HasSelectedPlayableClips());
 		TestEqual(TEXT("Other two rows stay unchecked"), Settings.ExcludedClips.Num(), 2);
+		TestEqual(TEXT("Summary updates on a single checkbox"), Picker->SelectionSummary().ToString(), Summary(1));
+		TestFalse(TEXT("Every active container needs output even if a different source has selected clips"), Picker->GetValidationError().IsEmpty());
+		Settings.ExcludedClips.Reset();
+		Picker->RefreshSelection();
+		TestEqual(TEXT("Dialog reset restores live count"), Picker->SelectionSummary().ToString(), Summary(3));
+		TestTrue(TEXT("Dialog reset clears per-source validation"), Picker->GetValidationError().IsEmpty());
 		Window->RequestDestroyWindow();
 	});
 	Slate.AddModalWindow(Window, nullptr);
