@@ -14,6 +14,9 @@ bool FRESceneChainPickerSelectionTest::RunTest(const FString&)
 {
 	FRESceneImportSettings Settings;
 	auto Picker = SNew(SRESceneChainPicker).SceneSettings(&Settings);
+	TestFalse(TEXT("Source validation is pending before the first Slate update"), Picker->GetValidationError().IsEmpty());
+	Picker->Preview.Wait();
+	Picker->PublishPreview(0.f);
 	using FRow = SRESceneChainPicker::FRow;
 	auto MakeRow = [](const TCHAR* Label, int32 Index)
 	{
@@ -64,12 +67,27 @@ bool FRESceneChainPickerSelectionTest::RunTest(const FString&)
 	TestTrue(TEXT("Selected light keeps its attachment"), Scene.Nodes[1].Parent == 0 && Scene.Nodes[1].Lights.Num() == 1);
 	Picker->SelectSubtree(File, true);
 	TestTrue(TEXT("Restoring the entire selection recovers import defaults"), Settings.NodeSelections.IsEmpty());
+	Picker->ApplySearch(FText::FromString(TEXT("Spot")));
+	Picker->SelectSubtree(File, false);
+	TestEqual(TEXT("Filtered Select None clears the matching leaf"), Picker->CheckState(Spot), ECheckBoxState::Unchecked);
+	TestEqual(TEXT("Filtered Select None preserves a hidden sibling"), Picker->CheckState(Point), ECheckBoxState::Checked);
+	TestEqual(TEXT("Filtered Select None preserves a hidden branch"), Picker->CheckState(Other), ECheckBoxState::Checked);
+	TestFalse(TEXT("A context ancestor keeps its own contents"), Settings.NodeSelections.FindChecked(File->Key).ExcludedIndices.Contains(Parent->Index));
+	Picker->ApplySearch(FText::GetEmpty());
+	Picker->SelectSubtree(File, false);
+	Picker->ApplySearch(FText::FromString(TEXT("Lights")));
+	Picker->SelectSubtree(File, true);
+	TestEqual(TEXT("A matching parent includes its descendants"), Picker->CheckState(Parent), ECheckBoxState::Checked);
+	TestEqual(TEXT("Filtered Select All leaves other branches excluded"), Picker->CheckState(Other), ECheckBoxState::Unchecked);
+	Picker->ApplySearch(FText::GetEmpty());
+	TestEqual(TEXT("Clearing the filter restores the partial source"), Picker->CheckState(File), ECheckBoxState::Undetermined);
 	FREChainImportSettings ChainSettings;
 	auto OldMesh = TStrongObjectPtr<USkeletalMesh>(NewObject<USkeletalMesh>());
 	auto NewMesh = TStrongObjectPtr<USkeletalMesh>(NewObject<USkeletalMesh>());
 	FString Target = OldMesh->GetPathName();
 	auto Chains = SNew(SRESceneChainPicker).ChainSettings(&ChainSettings).TargetMeshPath(&Target);
-	Chains->bLoadingStarted = true;
+	Chains->Preview.Wait();
+	Chains->PublishPreview(0.f);
 	Chains->PreviewMesh.Reset(OldMesh.Get());
 	Chains->PreviewMeshPath = Target;
 	Target = NewMesh->GetPathName();
@@ -79,6 +97,8 @@ bool FRESceneChainPickerSelectionTest::RunTest(const FString&)
 	Source->Chain = MakeShared<FREChainFile>();
 	Source->Chain->Groups.AddDefaulted_GetRef().Index = 0;
 	Source->Children.Add(MakeRow(TEXT("Group 0"), 0));
+	Source->Chain->Groups.AddDefaulted_GetRef().Index = 1;
+	Source->Children.Add(MakeRow(TEXT("Group 1"), 1));
 	TPromise<SRESceneChainPicker::FPreview> Complete;
 	Chains->Preview = Complete.GetFuture();
 	SRESceneChainPicker::FPreview Preview;
@@ -91,6 +111,15 @@ bool FRESceneChainPickerSelectionTest::RunTest(const FString&)
 	TestTrue(TEXT("Unbindable chain reports a concrete failure after reading"), !Chains->GetValidationError().IsEmpty() && !Chains->GetValidationError().EqualTo(PendingError));
 	TestFalse(TEXT("Group explains the target skeleton problem"), Source->Children[0]->Compatibility.IsEmpty());
 
+	Chains->ApplySearch(FText::FromString(TEXT("Group 0")));
+	Chains->SelectSubtree(Source, false);
+	TestEqual(TEXT("Filtered chain group is unchecked"), Chains->CheckState(Source->Children[0]), ECheckBoxState::Unchecked);
+	TestEqual(TEXT("Hidden chain group remains selected"), Chains->CheckState(Source->Children[1]), ECheckBoxState::Checked);
+	Chains->SelectSubtree(Source);
+	TestEqual(TEXT("The source checkbox can restore all matches"), Chains->CheckState(Source->Children[0]), ECheckBoxState::Checked);
+	Chains->SelectSubtree(Source);
+	TestEqual(TEXT("The source checkbox can clear the same matches"), Chains->CheckState(Source->Children[0]), ECheckBoxState::Unchecked);
+	TestEqual(TEXT("Toggling twice preserves the hidden chain group"), Chains->CheckState(Source->Children[1]), ECheckBoxState::Checked);
 	Picker->CancelPending();
 	TestTrue(TEXT("Closing signals the source reader"), Picker->Stop->Load());
 	const FString CaptureFolder = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_PICKER_CAPTURE_DIR"));
@@ -124,7 +153,7 @@ bool FRESceneChainPickerSelectionTest::RunTest(const FString&)
 			{
 				if (FPlatformTime::Seconds() > Deadline)
 				{
-					AddError(TEXT("Timed out waiting for real source selection preview: ") + Name + TEXT(" ") + Actual->Status.ToString());
+					AddError(TEXT("Timed out waiting for real source selection preview: ") + Name + TEXT(" ") + Actual->SourceReadStatus.ToString());
 					Window->RequestDestroyWindow();
 					return;
 				}
@@ -160,7 +189,6 @@ bool FRESceneChainPickerSelectionTest::RunTest(const FString&)
 				}
 				Window->RequestDestroyWindow();
 			});
-			if (bScene) Actual->StartReading.Execute();
 			Slate.AddModalWindow(Window, nullptr);
 			Slate.GetOnModalLoopTickEvent().Remove(Hook);
 			Actual->CancelPending();

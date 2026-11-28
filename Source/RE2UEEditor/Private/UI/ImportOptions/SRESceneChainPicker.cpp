@@ -27,37 +27,31 @@ void SRESceneChainPicker::Construct(const FArguments& Args)
 	TargetMeshPath = Args._TargetMeshPath;
 	NumSources = Args._AssetKeys.Num();
 	Selections = bScene ? &Args._SceneSettings->NodeSelections : &Args._ChainSettings->GroupSelections;
-	const auto Title = bScene ? LOCTEXT("ChooseSceneNodes", "Choose Scene Subtrees") : LOCTEXT("ChooseChainGroups", "Choose Chain Groups");
-	StartReading = FOnClicked::CreateLambda([this, bScene, Library = Args._Library, Binding = Args._Binding, Keys = Args._AssetKeys]()
+	SourceReadStatus = LOCTEXT("ReadingSceneChainSelection", "Reading source selection…");
+	Preview = Async(EAsyncExecution::ThreadPool, [Stop = Stop, bScene, Library = Args._Library, Binding = Args._Binding, Keys = Args._AssetKeys]
 	{
-		bLoadingStarted = true;
-		Status = LOCTEXT("ReadingSceneChainSelection", "Reading source selection…");
-		Preview = Async(EAsyncExecution::ThreadPool, [Stop = Stop, bScene, Library, Binding, Keys]
+		FPreview Result;
+		for (const FString& Key : Keys)
 		{
-			FPreview Result;
-			for (const FString& Key : Keys)
+			if (Stop->Load())
 			{
-				if (Stop->Load())
-				{
-					break;
-				}
-				const auto& Entry = *Library->ByKey.FindChecked(Key);
-				auto Source = MakeShared<FRow>();
-				Source->Key = Key;
-				Source->Label = Entry.Path;
-				FString Error;
-				if (ReadSource(*Library, Binding, Entry, bScene, *Stop, *Source, Error))
-				{
-					Result.Roots.Add(Source);
-				}
-				else if (!Stop->Load())
-				{
-					Result.Errors.Add(Entry.Path + TEXT(" — ") + Error);
-				}
+				break;
 			}
-			return Result;
-		});
-		return FReply::Handled();
+			const auto& Entry = *Library->ByKey.FindChecked(Key);
+			auto Source = MakeShared<FRow>();
+			Source->Key = Key;
+			Source->Label = Entry.Path;
+			FString Error;
+			if (ReadSource(*Library, Binding, Entry, bScene, *Stop, *Source, Error))
+			{
+				Result.Roots.Add(Source);
+			}
+			else if (!Stop->Load())
+			{
+				Result.Errors.Add(Entry.Path + TEXT(" — ") + Error);
+			}
+		}
+		return Result;
 	});
 	FSlateApplication::Get().GetOnModalLoopTickEvent().AddSP(this, &SRESceneChainPicker::PublishPreview);
 
@@ -76,12 +70,10 @@ void SRESceneChainPicker::Construct(const FArguments& Args)
 				return FText::Format(LOCTEXT("ChainAssignmentPreview", "{0}\n{1}"), AssignmentStatus, Action);
 			})
 		]
-		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left)
-		[SNew(SButton).Text(Title).IsEnabled_Lambda([this] { return !bLoadingStarted; }).OnClicked(StartReading)]
 		+ SVerticalBox::Slot().AutoHeight()
 		[SNew(STextBlock).AutoWrapText(true).Text_Lambda([this]
 		{
-			return Status.IsEmpty() && !Search.IsEmpty() && VisibleSources.IsEmpty() ? LOCTEXT("NoMatchingSceneChainRows", "No matching items.") : Status;
+			return SourceReadStatus.IsEmpty() && !Search.IsEmpty() && VisibleSources.IsEmpty() ? LOCTEXT("NoMatchingSceneChainRows", "No matching items.") : SourceReadStatus;
 		})]
 		+ SVerticalBox::Slot().AutoHeight()
 		[
@@ -195,7 +187,7 @@ TSharedRef<ITableRow> SRESceneChainPicker::BuildRow(FItem Row, const TSharedRef<
 		[
 			SNew(SCheckBox)
 			.IsChecked_Lambda([this, Row]{ return CheckState(Row); })
-			.OnCheckStateChanged_Lambda([this, Row](ECheckBoxState) { SelectSubtree(Row, CheckState(Row) != ECheckBoxState::Checked); })
+			.OnCheckStateChanged_Lambda([this, Row](ECheckBoxState) { SelectSubtree(Row); })
 			[
 				SNew(STextBlock).Text_Lambda([Row]
 				{
@@ -213,19 +205,27 @@ TSharedRef<ITableRow> SRESceneChainPicker::BuildRow(FItem Row, const TSharedRef<
 	];
 }
 
-void SRESceneChainPicker::SelectSubtree(FItem Row, bool bSelected)
+void SRESceneChainPicker::SelectSubtree(FItem Row, TOptional<bool> bSelected)
 {
 	auto& Excluded = Selections->FindOrAdd(Row->Key).ExcludedIndices;
 	TArray<FItem> Pending{Row};
+	TArray<int32> Indices;
 	while (!Pending.IsEmpty())
 	{
-		auto Item = Pending.Pop(EAllowShrinking::No);
-		if (Item->Index != INDEX_NONE)
+		const FItem Item = Pending.Pop(EAllowShrinking::No);
+		// Ancestors shown only to locate a search result keep their own selection.
+		if (Item->Index != INDEX_NONE && (Search.IsEmpty() || Item->bMatchesAncestor || Item->Label.Contains(Search)))
 		{
-			if (bSelected) Excluded.Remove(Item->Index);
-			else Excluded.Add(Item->Index);
+			Indices.Add(Item->Index);
 		}
-		Pending.Append(Item->Children);
+		Pending.Append(Item->VisibleChildren);
+	}
+	const bool bSelect = bSelected.IsSet() ? bSelected.GetValue() :
+	    Indices.ContainsByPredicate([&Excluded](int32 Index) { return Excluded.Contains(Index); });
+	for (int32 Index : Indices)
+	{
+		if (bSelect) Excluded.Remove(Index);
+		else Excluded.Add(Index);
 	}
 	if (Excluded.IsEmpty()) Selections->Remove(Row->Key);
 	RefreshSelection();
@@ -233,13 +233,14 @@ void SRESceneChainPicker::SelectSubtree(FItem Row, bool bSelected)
 
 FText SRESceneChainPicker::GetValidationError() const
 {
+	if (!SourceReadStatus.IsEmpty()) return SourceReadStatus;
 	if (ChainSettings && ChainSettings->bAssignToTargetMesh && NumSources > 1)
 	{
 		return LOCTEXT("ChainMultipleMounts", "A Skeletal Mesh has one Physics Asset assignment. Choose one chain file to assign, or turn off Assign to Target Mesh.");
 	}
 	if (TargetMeshPath && !TargetMeshPath->IsEmpty())
 	{
-		if (PreviewMeshPath != *TargetMeshPath || bLoadingMesh || !bLoadingStarted || Preview.IsValid())
+		if (PreviewMeshPath != *TargetMeshPath || bLoadingMesh)
 		{
 			return LOCTEXT("CheckingChainCompatibility", "Checking chain groups against the selected Skeletal Mesh…");
 		}
@@ -274,7 +275,6 @@ void SRESceneChainPicker::RefreshMeshPreview()
 	bLoadingMesh = !PreviewMeshPath.IsEmpty();
 	AssignmentStatus = FText::GetEmpty();
 	if (!bLoadingMesh) return;
-	if (!bLoadingStarted) StartReading.Execute();
 
 	const auto Loaded = [Weak = TWeakPtr<SRESceneChainPicker>(SharedThis(this)), ExpectedPath = PreviewMeshPath](const FSoftObjectPath&, UObject* Object)
 	{
@@ -335,7 +335,7 @@ void SRESceneChainPicker::PublishPreview(float)
 		}
 		RefreshSelection();
 		ApplySearch(FText::FromString(Search));
-		Status = FText::FromString(FString::Join(Result.Errors, TEXT("\n")));
+		SourceReadStatus = FText::FromString(FString::Join(Result.Errors, TEXT("\n")));
 		Tree->RequestTreeRefresh();
 		for (const auto& Source : Sources) Tree->SetItemExpansion(Source, true);
 	}
