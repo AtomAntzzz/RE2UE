@@ -896,6 +896,10 @@ void SREAssetBrowser::MoveHistory(int32 Delta)
 	{
 		CollectionTree->ClearSelection();
 	}
+	if (!bTaskWasRunning)
+	{
+		Status.Reset();
+	}
 	ClearAssetSelection();
 	SyncTreeSelection();
 	RememberPath();

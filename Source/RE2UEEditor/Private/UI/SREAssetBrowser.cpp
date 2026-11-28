@@ -670,8 +670,7 @@ void SREAssetBrowser::Tick(const FGeometry& Geometry, double, float)
 		                          : FString();
 		if (!Result.Warning.IsEmpty())
 		{
-			Status = Result.Warning;
-			UE_LOG(LogRE2UE, Warning, TEXT("%s"), *Status);
+			UE_LOG(LogRE2UE, Warning, TEXT("%s"), *Result.Warning);
 		}
 		if (PendingDirectory)
 		{
@@ -852,6 +851,10 @@ void SREAssetBrowser::Navigate(const FString& CatalogPath)
 	}
 	HistoryIndex = History.Num() - 1;
 	FilterQuery.CatalogPath = CatalogPath;
+	if (!bTaskWasRunning)
+	{
+		Status.Reset();
+	}
 	RememberPath();
 	ClearAssetSelection();
 	SyncTreeSelection();

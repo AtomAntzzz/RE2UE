@@ -392,6 +392,21 @@ bool FREAssetToolTipLayoutTest::RunTest(const FString&)
 	};
 
 	const auto Presentation = Browser->EntryPresentation(Entry->Key);
+	if (Browser->History.IsEmpty())
+	{
+		Browser->History.Add({FString(), {}});
+		Browser->HistoryIndex = 0;
+	}
+	Browser->Status = TEXT("Transient footer message");
+	Browser->Library->Directories.Add(TEXT("Characters"));
+	Browser->Navigate(TEXT("Characters"));
+	TestTrue(TEXT("Navigating clears stale transient footer status"), Browser->Status.IsEmpty());
+	Browser->Status = TEXT("Stale history message");
+	Browser->MoveHistory(-1);
+	TestTrue(TEXT("Moving history clears stale transient footer status"), Browser->Status.IsEmpty());
+	Browser->Status = TEXT("Stale collection message");
+	Browser->SelectCollection(Browser->Collections.Find(Library->Id, LongCollectionA), ESelectInfo::OnMouseClick);
+	TestTrue(TEXT("Selecting a collection clears stale transient footer status"), Browser->Status.IsEmpty());
 	auto ToolTip = SNew(SREAssetToolTip).Browser(Browser).Key(Entry->Key);
 	ToolTip->OnOpening();
 	ToolTip->SlatePrepass(1.f);

@@ -506,6 +506,10 @@ void SREAssetBrowser::SelectCollection(TSharedPtr<FRECollection> Collection, ESe
 	}
 	ActiveCollectionName = Collection->Name;
 	FilterQuery.CatalogPath.Reset();
+	if (!bTaskWasRunning)
+	{
+		Status.Reset();
+	}
 	Tree->ClearSelection();
 	FavoriteTree->ClearSelection();
 	Refresh();
