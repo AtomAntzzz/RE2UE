@@ -375,7 +375,7 @@ namespace
 				// A standalone DMC5 model with competing sibling MDFs needs its renderer owners on disk.
 				const int32 MeshExtension = FMath::Max(Mesh.Path.Find(TEXT(".mesh."), ESearchCase::IgnoreCase, ESearchDir::FromEnd), Mesh.Path.Find(TEXT(".stmesh."), ESearchCase::IgnoreCase, ESearchDir::FromEnd));
 				const FString Exact = Mesh.Path.Left(MeshExtension) + TEXT(".mdf2.");
-				const bool bCompeting = Library.Game == TEXT("DMC5") && Mesh.Candidates.Num() > 1 &&
+				const bool bCompeting = (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4")) && Mesh.Candidates.Num() > 1 &&
 				    !Mesh.Candidates.ContainsByPredicate([&](const FString& Path) { return Path.StartsWith(Exact); });
 				if ((Mesh.Candidates.IsEmpty() || bCompeting) && !Mesh.Names.IsEmpty())
 				{
@@ -489,6 +489,7 @@ namespace
 		bool IsSceneContainer(const FString& Path) const
 		{
 			return Path.EndsWith(TEXT(".pfb.18")) || Path.EndsWith(TEXT(".scn.21")) ||
+			    (Library.Game == TEXT("RE4") && (Path.EndsWith(TEXT(".pfb.17")) || Path.EndsWith(TEXT(".pfb.17.x64")) || Path.EndsWith(TEXT(".pfb.17.stm")) || Path.EndsWith(TEXT(".scn.20")) || Path.EndsWith(TEXT(".scn.20.x64")))) ||
 			    (Library.Game == TEXT("DMC5") && (Path.EndsWith(TEXT(".pfb.16")) || Path.EndsWith(TEXT(".pfb.16.x64")) || Path.EndsWith(TEXT(".scn.19"))));
 		}
 		static bool IsMdf(const FString& Path)
@@ -652,7 +653,7 @@ namespace
 						Candidates.AddUnique(Prefix + Reference + TEXT(".") + Version);
 					}
 				}
-				if (Library.Game == TEXT("DMC5"))
+				if (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4"))
 				{
 					if (MatchingMeshes.IsEmpty()) continue;
 					FREScene Container;

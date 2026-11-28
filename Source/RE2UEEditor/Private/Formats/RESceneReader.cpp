@@ -30,6 +30,7 @@ namespace
 		int32 LightAttenuationOffset = 0;
 		TArray<FSceneField> Fields;
 		TMap<uint32, TSet<FString>> RecordHashes;
+		bool bPreserveBytes = false;
 	};
 	struct FSceneSchema
 	{
@@ -52,6 +53,7 @@ namespace
 					const auto& J = Pair.Value->AsObject();
 					FSceneType Type;
 					Type.Name = J->GetStringField(TEXT("name"));
+					J->TryGetBoolField(TEXT("preserveBytes"), Type.bPreserveBytes);
 					J->TryGetNumberField(TEXT("lightFieldOffset"), Type.LightFieldOffset);
 					J->TryGetNumberField(TEXT("lightAttenuationOffset"), Type.LightAttenuationOffset);
 					for (const auto& Field : J->GetArrayField(TEXT("fields")))
@@ -115,17 +117,20 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	Out = {};
 	FREScene Scene;
 	FREBinaryReader R(Bytes, Source, Error);
-	const bool bPrefab = (Source.EndsWith(TEXT(".pfb.16")) || Source.EndsWith(TEXT(".pfb.16.x64")));
-	const bool bDmc5 = bPrefab || Source.EndsWith(TEXT(".scn.19"));
-	const uint32 HeaderSize = bPrefab ? 40 : 64;
+	const bool bDmc5Prefab = Source.EndsWith(TEXT(".pfb.16")) || Source.EndsWith(TEXT(".pfb.16.x64"));
+	const bool bRe4Prefab = Source.EndsWith(TEXT(".pfb.17")) || Source.EndsWith(TEXT(".pfb.17.x64")) || Source.EndsWith(TEXT(".pfb.17.stm"));
+	const bool bPrefab = bDmc5Prefab || bRe4Prefab;
+	const bool bRe4 = bRe4Prefab || Source.EndsWith(TEXT(".scn.20")) || Source.EndsWith(TEXT(".scn.20.x64"));
+	const bool bDmc5 = bDmc5Prefab || Source.EndsWith(TEXT(".scn.19"));
+	const uint32 HeaderSize = bDmc5Prefab ? 40 : bRe4Prefab ? 56 : 64;
 	const uint32 ObjectStride = bPrefab ? 12 : 32;
 	if (!R.Range(0, 1, HeaderSize, TEXT("scene header")))
 	{
 		return false;
 	}
-	if ((!bDmc5 && !Source.EndsWith(TEXT(".scn.21"))) || R.Read<uint32>(0, TEXT("magic")) != (bPrefab ? 0x00424650u : 0x004e4353u))
+	if ((!bDmc5 && !bRe4 && !Source.EndsWith(TEXT(".scn.21"))) || R.Read<uint32>(0, TEXT("magic")) != (bPrefab ? 0x00424650u : 0x004e4353u))
 	{
-		return R.Fail(TEXT("scene profile"), 0, TEXT("expected SCN19, SCN21 or PFB16 with matching magic"));
+		return R.Fail(TEXT("scene profile"), 0, TEXT("expected SCN19, SCN20, SCN21 or PFB16/17 with matching magic"));
 	}
 	const uint32 Objects = R.Read<uint32>(4, TEXT("objects")), Folders = bPrefab ? 0 : R.Read<uint32>(12, TEXT("folders"));
 	const uint64 FolderTable = bPrefab ? 0 : R.Read<uint64>(24, TEXT("folder table")), Base = R.Read<uint64>(HeaderSize - 8, TEXT("RSZ offset"));
@@ -181,7 +186,8 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	}
 	static const FSceneSchema CurrentSchema({TEXT("DD2Scene.json"), TEXT("AdditionalScenes.json")});
 	static const FSceneSchema Dmc5Schema({TEXT("DMC5Scene.json"), TEXT("DMC5SceneRecords.json")});
-	const FSceneSchema& Schema = bDmc5 ? Dmc5Schema : CurrentSchema;
+	static const FSceneSchema Re4Schema({TEXT("RE4Scene.json")});
+	const FSceneSchema& Schema = bDmc5 ? Dmc5Schema : bRe4 ? Re4Schema : CurrentSchema;
 	if (!Schema.Error.IsEmpty())
 	{
 		Error = Schema.Error;
@@ -204,6 +210,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 		{
 			return R.Fail(TEXT("RSZ layout"), Info + I * 8, *FString::Printf(TEXT("unsupported type %08x / CRC %08x; no exact bundled scene schema"), Instance.Type, CRC));
 		}
+		const uint64 RecordStart = Cursor;
 		Instance.Layout = Type;
 		if (!Type->RecordHashes.IsEmpty())
 		{
@@ -226,8 +233,8 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 			continue;
 		}
 		// Observed Oni SpeedTreeV8 layout: explicit STMESH/MDF resources at fields 13/14.
-		Instance.bStaticSpeedTree = Instance.Type == 0x24b89299 && CRC == 0x45b472cd;
-		Instance.bDmc5Chain = bPrefab && Instance.Type == 0x9d66dbb1 && CRC == 0x42859ad9;
+		Instance.bStaticSpeedTree = Instance.Type == 0x24b89299 && (CRC == 0x45b472cd || (bRe4 && CRC == 0xa7e6668c));
+		Instance.bDmc5Chain = bDmc5Prefab && Instance.Type == 0x9d66dbb1 && CRC == 0x42859ad9;
 		const bool bCapture = Instance.bDmc5Chain || Instance.bStaticSpeedTree || Instance.Type == GameObjectType || Instance.Type == TransformType || Instance.Type == MeshType || Instance.Type == FolderType || IsLight(Instance.Type);
 		for (int32 F = 0; F < Type->Fields.Num(); ++F)
 		{
@@ -289,6 +296,10 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 					Cursor += Field.Size;
 				}
 			}
+		}
+		if (Type->bPreserveBytes && R.Ok())
+		{
+			Scene.PreservedRecords.Add(FString::Printf(TEXT("%s\t%u\t%08x\t%08x\t%s"), *Source, I, Instance.Type, CRC, *BytesToHex(Bytes.GetData() + RecordStart, Cursor - RecordStart)));
 		}
 	}
 	if (!R.Ok() || Cursor != uint64(Bytes.Num()))
@@ -367,14 +378,20 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 			else if (Instance.Type == MeshType || Instance.bStaticSpeedTree)
 			{
 				auto& Mesh = Node->Meshes.AddDefaulted_GetRef();
-				Mesh.Mesh = Instance.Strings.FindChecked(Instance.bStaticSpeedTree ? 13 : bDmc5 ? 20 : 2);
-				Mesh.Material = Instance.Strings.FindChecked(Instance.bStaticSpeedTree ? 14 : bDmc5 ? 21 : 3);
+				Mesh.Mesh = Instance.Strings.FindChecked(Instance.bStaticSpeedTree ? (bRe4 ? 11 : 13) : bDmc5 ? 20 : 2);
+				Mesh.Material = Instance.Strings.FindChecked(Instance.bStaticSpeedTree ? (bRe4 ? 12 : 14) : bDmc5 ? 21 : 3);
 				Mesh.bVisible = R.Read<uint8>(Instance.Fields[bDmc5 ? 0 : 1], TEXT("mesh enabled")) != 0;
 				if (Instance.bStaticSpeedTree)
 				{
-					Mesh.bVisible &= R.Read<uint8>(Instance.Fields[5], TEXT("SpeedTree default draw")) != 0;
+					Mesh.bVisible &= R.Read<uint8>(Instance.Fields[bRe4 ? 4 : 5], TEXT("SpeedTree default draw")) != 0;
 					Scene.Diagnostics.AddUnique(NSLOCTEXT("RE2UE", "SceneSpeedTreeApproximation",
 					    "SpeedTree uses static geometry and source MDF materials. Wind, billboarding, LOD transitions and component material overrides are not recreated.").ToString());
+				}
+				if (bRe4Prefab && Mesh.Material.EndsWith(TEXT(".mesh"), ESearchCase::IgnoreCase))
+				{
+					if (!ScenePath(Mesh.Material, TEXT("mesh"), R)) return false;
+					Scene.Diagnostics.AddUnique(FText::Format(NSLOCTEXT("RE2UE", "Re4RendererMaterialReferencesModel", "The material field references a model. The renderer has no explicit MDF assignment: {0}."), FText::FromString(Mesh.Material)).ToString());
+					Mesh.Material.Reset();
 				}
 				if (!ScenePath(Mesh.Mesh, Mesh.Mesh.EndsWith(TEXT(".stmesh"), ESearchCase::IgnoreCase) ? TEXT("stmesh") : TEXT("mesh"), R) || !ScenePath(Mesh.Material, TEXT("mdf2"), R))
 				{
@@ -403,7 +420,29 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				Light.Temperature = Float(bDmc5 ? 4 : 5);
 				Light.BounceIntensity = Float(bDmc5 ? 5 : 6);
 				if (!bDmc5) Light.SpecularScale = Float(7);
-				if (bDirectional)
+				if (bRe4)
+				{
+					// SCN20 shares the common light prefix but places local-light fields directly after it.
+					if (bDirectional)
+					{
+						const FVector3f Direction = R.Read<FVector3f>(Instance.Fields[15], TEXT("light direction"));
+						Light.Direction = -FVector(ConvertDirectionToUE(Direction));
+						Light.bShadow = Flag(16);
+					}
+					else
+					{
+						Light.Unit = R.Read<int32>(Instance.Fields[15], TEXT("light unit"));
+						Light.SourceRadius = Float(16) * 100.f;
+						Light.Range = Float(17) * 100.f;
+						Light.bShadow = Flag(Instance.Type == PointLightType ? 22 : 25);
+						if (Instance.Type != PointLightType)
+						{
+							Light.Cone = Float(22);
+							Light.Spread = Float(23);
+						}
+					}
+				}
+				else if (bDirectional)
 				{
 					// The dump calls this field v26. Treat it as a vector toward the sun in world space;
 					// its sign/space are inferred from DD2 samples, not a verified runtime API contract.
@@ -457,12 +496,12 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 						    NSLOCTEXT("RE2UE", "SceneUnitlessLight", "RE unitless light intensities are retained as Unreal Engine unitless values; their visual brightness is approximate.")
 						        .ToString());
 					}
-					if (!bDmc5 && Flag(LightField(31)))
+					if (!bDmc5 && Flag(bRe4 ? 18 : LightField(31)))
 					{
 						Scene.Diagnostics.AddUnique(
 						    NSLOCTEXT("RE2UE", "SceneLightAttenuation", "Custom light attenuation is approximated with Unreal Engine falloff and the source reference effective range.").ToString());
 					}
-					if (!bDmc5 && !Instance.Strings.FindChecked(LightField(Instance.Type == PointLightType ? 35 : 38)).IsEmpty())
+					if (!bDmc5 && !bRe4 && !Instance.Strings.FindChecked(LightField(Instance.Type == PointLightType ? 35 : 38)).IsEmpty())
 					{
 						Scene.Diagnostics.AddUnique(NSLOCTEXT("RE2UE", "SceneLightIES", "IES light profiles are not imported. The lights are retained without the profiles.").ToString());
 					}

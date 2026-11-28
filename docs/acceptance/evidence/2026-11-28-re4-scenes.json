@@ -1,0 +1,351 @@
+{
+  "build": 22377325,
+  "scene_count": 24550,
+  "prefab_count": 5257,
+  "reader_failures": 0,
+  "maps": {
+    "pid": 61892,
+    "levels": [
+      {
+        "map": "/Game/RE4Acceptance/Scenes/L_light_st66_100",
+        "nodes": 5,
+        "meshes": 0,
+        "lights": 3
+      },
+      {
+        "map": "/Game/RE4Acceptance/Scenes/L_light",
+        "nodes": 123,
+        "meshes": 0,
+        "lights": 1
+      },
+      {
+        "map": "/Game/RE4Acceptance/Scenes/L_loc4x_chp2_2_AO_Probe00_BakeLight",
+        "nodes": 88,
+        "meshes": 4,
+        "lights": 54
+      },
+      {
+        "map": "/Game/RE4Acceptance/Scenes/L_gimmick_st56_200",
+        "nodes": 63,
+        "meshes": 18,
+        "lights": 1
+      }
+    ]
+  },
+  "dependency_checks": {
+    "archives": 18,
+    "selected_meshes": 20,
+    "initial_missing": 0,
+    "planned_files": 545,
+    "planned_bytes": 727975434,
+    "added_files": 525,
+    "missing_dependencies": 0,
+    "unresolved_meshes": 0,
+    "ambiguous_meshes": 2,
+    "failed_files": 0,
+    "compared_files": 545,
+    "compared_bytes": 727975434,
+    "independent_sha256_matches": 545
+  },
+  "lights": {
+    "Spot": {
+      "pid": 42340,
+      "map": "/Game/RE4Acceptance/Lights/Spot/L_light_st61_000",
+      "native_light": "/Game/RE4Acceptance/Lights/Spot/L_light_st61_000.L_light_st61_000:PersistentLevel.RE_Node_0.Light_0",
+      "native_class": "SpotLightComponent",
+      "intensity": 100000.0,
+      "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+      "light_world_location": [
+        5056.698989868164,
+        -13318.170166015625,
+        4579.861831665039
+      ],
+      "receiver_location": [
+        5069.291199681117,
+        -13382.034423965011,
+        4655.774892521526
+      ],
+      "requested_camera_location": [
+        5061.106263302698,
+        -13340.52265629791,
+        4621.431402964809
+      ],
+      "actual_camera_location": [
+        5061.106263302698,
+        -13340.52265629791,
+        4621.431402964809
+      ],
+      "actual_receiver_location": [
+        5069.291199681117,
+        -13382.034423965011,
+        4655.774892521526
+      ],
+      "units": "<LightUnits.CANDELAS: 1>",
+      "attenuation_radius_cm": 7500.0,
+      "source_selector": {
+        "actor": "RE_Node_0",
+        "component": "Light_0"
+      },
+      "source": {
+        "path": "natives/stm/_anotherorder/environment/scene/light/st61/light_st61_000.scn.20",
+        "actor": "st61_000_S_Big_00",
+        "intensity": 100000.0,
+        "component_index": 4,
+        "type": "Spot",
+        "object": 1,
+        "node_index": 0
+      },
+      "width": 512,
+      "height": 512,
+      "changed": 66837,
+      "maximum": 255
+    },
+    "Directional": {
+      "pid": 42340,
+      "map": "/Game/RE4Acceptance/Lights/Directional/L_light_loc79",
+      "native_light": "/Game/RE4Acceptance/Lights/Directional/L_light_loc79.L_light_loc79:PersistentLevel.RE_Node_0.Light_0",
+      "native_class": "DirectionalLightComponent",
+      "intensity": 8.0,
+      "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+      "light_world_location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "receiver_location": [
+        -37.500012710222606,
+        37.49998365295886,
+        -53.033011160605916
+      ],
+      "requested_camera_location": [
+        -13.125004448577911,
+        13.124994278535603,
+        -7.311553906212069
+      ],
+      "actual_camera_location": [
+        -13.125004448577897,
+        13.12499427853561,
+        -7.311553906212055
+      ],
+      "actual_receiver_location": [
+        -37.50001271022256,
+        37.49998365295892,
+        -53.03301116060592
+      ],
+      "source_selector": {
+        "actor": "RE_Node_0",
+        "component": "Light_0"
+      },
+      "source": {
+        "path": "natives/stm/_chainsaw/environment/scene/location/loc79/light_loc79.scn.20",
+        "actor": "loc42_DirectionalLight",
+        "intensity": 8.0,
+        "component_index": 4,
+        "type": "Directional",
+        "object": 0,
+        "node_index": 0
+      },
+      "width": 512,
+      "height": 512,
+      "changed": 33271,
+      "maximum": 236
+    },
+    "Point": {
+      "pid": 65724,
+      "map": "/Game/RE4Acceptance/Lights/Point/L_light_st58_001",
+      "native_light": "/Game/RE4Acceptance/Lights/Point/L_light_st58_001.L_light_st58_001:PersistentLevel.RE_Node_0.Light_0",
+      "native_class": "PointLightComponent",
+      "intensity": 10000.0,
+      "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+      "light_world_location": [
+        -1923.1470108032227,
+        5.273228883743286,
+        -12676.740264892578
+      ],
+      "receiver_location": [
+        -1923.1470108032227,
+        105.27322888374331,
+        -12676.740264892578
+      ],
+      "requested_camera_location": [
+        -1923.1470108032227,
+        40.2732288837433,
+        -12661.740264892578
+      ],
+      "actual_camera_location": [
+        -1923.1470108032227,
+        40.273228883743286,
+        -12661.740264892578
+      ],
+      "actual_receiver_location": [
+        -1923.1470108032227,
+        105.27322888374329,
+        -12676.740264892578
+      ],
+      "units": "<LightUnits.LUMENS: 2>",
+      "attenuation_radius_cm": 800.0,
+      "source_selector": {
+        "actor": "RE_Node_0",
+        "component": "Light_0"
+      },
+      "source": {
+        "path": "natives/stm/_chainsaw/environment/scene/light/st58/light_st58_001.scn.20",
+        "actor": "st00_000_P_00",
+        "intensity": 10000.0,
+        "component_index": 4,
+        "type": "Point",
+        "object": 0,
+        "node_index": 0
+      },
+      "width": 512,
+      "height": 512,
+      "changed": 43779,
+      "maximum": 255
+    },
+    "ProjectionSpot": {
+      "pid": 65724,
+      "map": "/Game/RE4Acceptance/Lights/ProjectionSpot/L_gimmick_st53_304_p000",
+      "native_light": "/Game/RE4Acceptance/Lights/ProjectionSpot/L_gimmick_st53_304_p000.L_gimmick_st53_304_p000:PersistentLevel.RE_Node_26.Light_0",
+      "native_class": "SpotLightComponent",
+      "intensity": 2500.0,
+      "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+      "light_world_location": [
+        4372.079085931182,
+        7861.61003112793,
+        994.7799891233444
+      ],
+      "receiver_location": [
+        4372.079103812575,
+        7761.6100311279315,
+        994.7799891233444
+      ],
+      "requested_camera_location": [
+        4372.07909218967,
+        7826.610031127931,
+        1009.7799891233444
+      ],
+      "actual_camera_location": [
+        4372.07909218967,
+        7826.61003112793,
+        1009.7799891233444
+      ],
+      "actual_receiver_location": [
+        4372.079103812575,
+        7761.6100311279315,
+        994.7799891233444
+      ],
+      "units": "<LightUnits.CANDELAS: 1>",
+      "attenuation_radius_cm": 600.0,
+      "source_selector": {
+        "actor": "RE_Node_26",
+        "component": "Light_0"
+      },
+      "source": {
+        "path": "natives/stm/_chainsaw/environment/scene/gimmick/st53/gimmick_st53_304_p000.scn.20",
+        "actor": "LightC",
+        "intensity": 2500.0,
+        "component_index": 3,
+        "type": "ProjectionSpot",
+        "object": 187,
+        "node_index": 26
+      },
+      "width": 512,
+      "height": 512,
+      "changed": 43980,
+      "maximum": 255
+    }
+  },
+  "nested_maps": {
+    "pid": 46684,
+    "levels": [
+      {
+        "map": "/Game/RE4Acceptance/Scenes/Nested/L_light_st40_210",
+        "nodes": 71,
+        "meshes": 0,
+        "lights": 29
+      },
+      {
+        "map": "/Game/RE4Acceptance/Scenes/Nested/L_props",
+        "nodes": 57,
+        "meshes": 2,
+        "lights": 0
+      }
+    ]
+  },
+  "large_and_historical": {
+    "pid": 33764,
+    "levels": [
+      {
+        "map": "/Game/RE4Acceptance/SceneProfiles/L_ch2a1z0_00__body_DLC_1005",
+        "nodes": 1,
+        "meshes": 0,
+        "lights": 0,
+        "verified_original_records": 1
+      },
+      {
+        "map": "/Game/RE4Acceptance/SceneProfiles/L_level_st40_505_level_k2",
+        "nodes": 1,
+        "meshes": 0,
+        "lights": 0,
+        "verified_original_records": 1
+      },
+      {
+        "map": "/Game/RE4Acceptance/SceneProfiles/L_LightWork_loc6x_AO",
+        "nodes": 1848,
+        "meshes": 42,
+        "lights": 1183
+      }
+    ]
+  },
+  "memory_working_set_bytes": [
+    {
+      "source": "_chainsaw/event/resource/mesh/mesh07/ch2a1z0_00__body_dlc_1005.pfb",
+      "initial_memory": [
+        4079980544,
+        4322828288
+      ],
+      "memory": [
+        4570140672,
+        5147471872
+      ]
+    },
+    {
+      "source": "_vr/appsystem/leveldesign/stage/st40/st40_505/level_st40_505_level_k2.scn",
+      "initial_memory": [
+        4079980544,
+        4322828288
+      ],
+      "memory": [
+        4620824576,
+        5147471872
+      ]
+    },
+    {
+      "source": "_anotherorder/light/sst/lightwork_loc6x_ao.scn",
+      "initial_memory": [
+        4079980544,
+        4322828288
+      ],
+      "memory": [
+        4921339904,
+        5306236928
+      ]
+    }
+  ],
+  "stage": {
+    "pid": 54372,
+    "levels": [
+      {
+        "map": "/Game/RE4Acceptance/Stage/L_st40_201",
+        "nodes": 89,
+        "meshes": 5,
+        "lights": 0
+      }
+    ]
+  },
+  "isolated_extraction_reload": {
+    "samples": 20,
+    "automation": "isolated-dependencies-final/automation/index.json",
+    "passed": 2
+  }
+}

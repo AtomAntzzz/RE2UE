@@ -32,7 +32,7 @@ static void AppendSourceMotion(FREMotionList& List, FREMotionClip Clip, const FS
 	}
 	else if (!Clip.WeightedMotSource.IsEmpty())
 	{
-		List.Diagnostics.Add({Clip.SlotIndex, Source + TEXT(": source bone weights retained; weighted playback is unsupported")});
+		List.Diagnostics.Add({Clip.SlotIndex, FText::Format(NSLOCTEXT("RE2UE", "RetainedWeightedMotion", "{0}: source bone weights are preserved for inspection. Weighted playback is unavailable."), FText::FromString(Source)).ToString()});
 		List.UnboundActions.Add(MoveTemp(Clip));
 	}
 	else if (Clip.Bones.IsEmpty() || Clip.bAmbiguousSourcePaths)
@@ -132,9 +132,9 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 {
 	FREPreparedAsset Out;
 	Out.Result.Key = Entry.Key;
-	// DMC5's PFB16 stores a standalone object hierarchy. Build it as a level.
-	const bool bDmc5Prefab = Library.Game == TEXT("DMC5") && Entry.Type == TEXT("pfb");
-	Out.Type = bDmc5Prefab ? TEXT("scn") : Entry.Type;
+	// PFB16 and PFB17 store a standalone object hierarchy. Build it as a level.
+	const bool bPrefabScene = (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4")) && Entry.Type == TEXT("pfb");
+	Out.Type = bPrefabScene ? TEXT("scn") : Entry.Type;
 	Out.LogicalPath = Entry.Path;
 	bool bOptionalDependency = false;
 	auto Block = [&](const FString& Code, const FString& Path, const FString& Message)
@@ -788,11 +788,13 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				Block(TEXT("SourcePath"), MdfEntry.Path, Error);
 				return Out;
 			}
-			if (Mode == EREMeshReadMode::StaticThumbnail && ExplicitMdf.IsEmpty() && !IFileManager::Get().FileExists(*MdfSource))
+			const bool bRe4Tree = Library.Game == TEXT("RE4") && Entry.Type == TEXT("stmesh");
+			if ((Mode == EREMeshReadMode::StaticThumbnail || bRe4Tree) && ExplicitMdf.IsEmpty() && !IFileManager::Get().FileExists(*MdfSource))
 			{
-				// NSACloud's preview uses the default named variant when a model has several authored palettes.
+				// Steam RE4 trees use the same-stem _mat. Full previews may also use the authored default palette.
 				const FString Stem = FPaths::GetBaseFilename(Entry.Path, false);
-				for (const TCHAR* Suffix : {TEXT("_mat.mdf2"), TEXT("_v00.mdf2"), TEXT("_a.mdf2")})
+				static constexpr const TCHAR* Suffixes[] = {TEXT("_mat.mdf2"), TEXT("_v00.mdf2"), TEXT("_a.mdf2")};
+				for (const TCHAR* Suffix : MakeArrayView(Suffixes, bRe4Tree ? 1 : UE_ARRAY_COUNT(Suffixes)))
 				{
 					MdfEntry.Path = Stem + Suffix;
 					FString Candidate, CandidateError;

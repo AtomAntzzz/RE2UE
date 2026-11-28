@@ -72,16 +72,24 @@ void FREMaterialResolver::BuildIndex()
 	// DD2 sample profiles: PFB18 and SCN21 share resource count at +8 and
 	// resource table at +32. Their RSZ offsets are +48 and +56 respectively.
 	TArray<FString> Files;
-	IFileManager::Get().FindFilesRecursive(Files, *Root, Library.Game == TEXT("DMC5") ? TEXT("*.pfb.16") : TEXT("*.pfb.18"), true, false);
+	const TCHAR* PrefabPattern = Library.Game == TEXT("RE4") ? TEXT("*.pfb.17") : TEXT("*.pfb.18");
+	IFileManager::Get().FindFilesRecursive(Files, *Root, Library.Game == TEXT("DMC5") ? TEXT("*.pfb.16") : PrefabPattern, true, false);
 	if (Library.Game == TEXT("DMC5"))
 	{
 		IFileManager::Get().FindFilesRecursive(Files, *Root, TEXT("*.pfb.16.x64"), true, false, false);
 	}
-	IFileManager::Get().FindFilesRecursive(Files, *Root, Library.Game == TEXT("DMC5") ? TEXT("*.scn.19") : TEXT("*.scn.21"), true, false, false);
+	const TCHAR* ScenePattern = Library.Game == TEXT("RE4") ? TEXT("*.scn.20") : TEXT("*.scn.21");
+	IFileManager::Get().FindFilesRecursive(Files, *Root, Library.Game == TEXT("DMC5") ? TEXT("*.scn.19") : ScenePattern, true, false, false);
+	if (Library.Game == TEXT("RE4"))
+	{
+		IFileManager::Get().FindFilesRecursive(Files, *Root, TEXT("*.scn.20.x64"), true, false, false);
+		IFileManager::Get().FindFilesRecursive(Files, *Root, TEXT("*.pfb.17.x64"), true, false, false);
+		IFileManager::Get().FindFilesRecursive(Files, *Root, TEXT("*.pfb.17.stm"), true, false, false);
+	}
 	Files.Sort();
 	for (const FString& Path : Files)
 	{
-		IndexResources(Path, Path.EndsWith(TEXT(".scn.19")) || Path.EndsWith(TEXT(".scn.21")));
+		IndexResources(Path, FPaths::GetCleanFilename(Path).Contains(TEXT(".scn.")));
 	}
 }
 
@@ -128,7 +136,7 @@ void FREMaterialResolver::IndexResources(const FString& Path, bool bScene)
 			Owners.FindOrAdd(Resource).AddUnique(Path);
 	}
 
-	if (Library.Game == TEXT("DMC5"))
+	if (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4"))
 	{
 		// These scene and prefab tables list resources across all objects. Resolve their renderer pairs on demand.
 		return;
@@ -263,7 +271,7 @@ bool FREMaterialResolver::Resolve(
 		return false;
 	}
 	TSet<FString> CandidateSet;
-	const bool bRendererPairs = Library.Game == TEXT("DMC5");
+	const bool bRendererPairs = Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4");
 	if (bRendererPairs)
 	{
 		if (!FindRendererMaterials(Mesh, CandidateSet)) return false;

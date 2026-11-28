@@ -1,3 +1,4 @@
+#include "Operations/REValidation.h"
 #include "Misc/AutomationTest.h"
 #include "REMotbankFixture.h"
 #include "Operations/REExtractionDependencies.h"
@@ -618,43 +619,44 @@ bool FREExtractionFailureTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREExtractionDD2SurveyTest, "RE2UE.Pak.DD2DependencySurvey", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
-bool FREExtractionDD2SurveyTest::RunTest(const FString&)
+static bool SurveyExtractionDependencies(FAutomationTestBase& Test, bool bRe4)
 {
 	const FString Mode = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_DEPENDENCY_SURVEY_MODE"));
 	if (Mode.IsEmpty())
 	{
-		AddInfo(TEXT("Set RE2UE_DEPENDENCY_SURVEY_MODE=sample or all to survey the installed DD2 library against real PAK files."));
+		Test.AddInfo(TEXT("Set RE2UE_DEPENDENCY_SURVEY_MODE=sample or all to survey the installed library against real PAK files."));
 		return true;
 	}
-	if (!TestTrue(TEXT("Survey mode is sample or all"), Mode == TEXT("sample") || Mode == TEXT("all")))
+	if (!Test.TestTrue(TEXT("Survey mode is sample or all"), Mode == TEXT("sample") || Mode == TEXT("all")))
 	{
 		return false;
 	}
-	const FString Root = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("RE2UE/DD2DependencySurvey") / FGuid::NewGuid().ToString(EGuidFormats::Digits));
+	const FString Re4Manifest = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE4_DEPENDENCY_PATHS"));
+	const FString Game = bRe4 ? TEXT("RE4") : TEXT("DD2");
+	const FString Root = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("RE2UE") / (Game + TEXT("DependencySurvey")) / FGuid::NewGuid().ToString(EGuidFormats::Digits));
 	FString ReportPath = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_DEPENDENCY_SURVEY_REPORT"));
 	if (ReportPath.IsEmpty())
 	{
 		ReportPath = Root / TEXT("report.json");
 	}
-	const FString LibraryPath = FPlatformMisc::GetEnvironmentVariable(TEXT("LOCALAPPDATA")) / TEXT("RE2UE/Libraries/DD2.reassetlib");
-	const FString GameRoot = TEXT("F:/Program Files (x86)/Steam/steamapps/common/Dragons Dogma 2");
+	const FString LibraryPath = FPlatformMisc::GetEnvironmentVariable(TEXT("LOCALAPPDATA")) / TEXT("RE2UE/Libraries") / (Game + TEXT(".reassetlib"));
+	const FString GameRoot = bRe4 ? FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_DEPENDENCY_GAME_ROOT")) : TEXT("F:/Program Files (x86)/Steam/steamapps/common/Dragons Dogma 2");
 	FREAssetLibrary Library;
 	FRESourceBinding Binding;
-	Binding.Game = TEXT("DD2");
+	Binding.Game = Game;
 	Binding.Platform = TEXT("stm");
 	Binding.Root = Root / TEXT("Extracted");
-	Binding.GameExecutable = GameRoot / TEXT("DD2.exe");
+	Binding.GameExecutable = GameRoot / (bRe4 ? TEXT("re4.exe") : TEXT("DD2.exe"));
 	FString Error;
-	if (!TestTrue(TEXT("Load installed DD2 library"), Library.Load(LibraryPath, TEXT("DD2"), Error)))
+	if (!Test.TestTrue(TEXT("Load installed game library"), Library.Load(LibraryPath, Game, Error)))
 	{
-		AddError(Error);
+		Test.AddError(Error);
 		return false;
 	}
 	// Fixed evidence-driven sample from Saved/Acceptance/materials-2026-11-04:
 	// the reported sm82 failure, female variants, sibling candidates, serialized resource
 	// associations, and known missing definitions. Versions always come from the installed library.
-	const TArray<FString> SamplePaths{TEXT("environment/props/sm8x/sm82/sm82_046/sm82_046_00.mesh"),
+	TArray<FString> SamplePaths{TEXT("environment/props/sm8x/sm82/sm82_046/sm82_046_00.mesh"),
 	    TEXT("character/_kit/_equipment/helm/035/helm_035_f.mesh"),
 	    TEXT("character/_kit/_equipment/helm/035/helm_035_m.mesh"),
 	    TEXT("environment/props/sm8x/sm80/sm80_253/sm80_253_00.mesh"),
@@ -674,18 +676,19 @@ bool FREExtractionDD2SurveyTest::RunTest(const FString&)
 	    TEXT("vfx/mesh/enemy/ch60/100/13_ch60_100_tail_1.mesh"),
 	    TEXT("appdata/extracontents/contents_0014/nrddata/field/env_580/mesh/rivermesh580_sm62_318_00_sm62_318_09.mesh"),
 	    TEXT("appdata/field/env_992/mesh/rivermesh992_sm62_401_01_waterfall_00_1.mesh")};
+	if (bRe4 && !Test.TestTrue(TEXT("Read RE4 evidence paths"), FFileHelper::LoadFileToStringArray(SamplePaths, *Re4Manifest))) return false;
 	TArray<FString> Selected;
 	TSet<FString> SelectedLogical;
 	for (const auto& Entry : Library.Entries)
 	{
-		if (Entry->Type != TEXT("mesh") || (Mode == TEXT("sample") && !SamplePaths.Contains(Entry->Path)))
+		if ((Entry->Type != TEXT("mesh") && !(bRe4 && Entry->Type == TEXT("stmesh"))) || (Mode == TEXT("sample") && !SamplePaths.Contains(Entry->Path)))
 		{
 			continue;
 		}
 		FString Path;
 		if (!Library.SourcePath(*Entry, Binding.Root, Binding.Platform, Path, Error))
 		{
-			AddError(Error);
+			Test.AddError(Error);
 			return false;
 		}
 		FPaths::MakePathRelativeTo(Path, *(Binding.Root / TEXT("")));
@@ -696,11 +699,11 @@ bool FREExtractionDD2SurveyTest::RunTest(const FString&)
 	{
 		for (const FString& Path : SamplePaths)
 		{
-			TestTrue(TEXT("Evidence sample exists in installed catalog: ") + Path, SelectedLogical.Contains(Path));
+			Test.TestTrue(TEXT("Evidence sample exists in installed catalog: ") + Path, SelectedLogical.Contains(Path));
 		}
-		TestEqual(TEXT("Twenty representative meshes selected"), Selected.Num(), 20);
+		Test.TestEqual(TEXT("Every representative mesh selected"), Selected.Num(), SamplePaths.Num());
 	}
-	if (!TestTrue(TEXT("Survey has selected meshes"), !Selected.IsEmpty()))
+	if (!Test.TestTrue(TEXT("Survey has selected meshes"), !Selected.IsEmpty()))
 	{
 		return false;
 	}
@@ -709,27 +712,27 @@ bool FREExtractionDD2SurveyTest::RunTest(const FString&)
 	FREPakExtractPlan Plan;
 	FREPakWorkState State;
 	FREExtractionDependencyReport Report;
-	if (!TestTrue(TEXT("Discover real DD2 archives"), FREPakSet::ScanDirectory(GameRoot, PakPaths, Error)) || !TestTrue(TEXT("Open real DD2 archives"), Archives.Open(PakPaths, Error, &State)) ||
-	    !TestTrue(TEXT("Plan selected meshes using installed versions"), Archives.MakePlan(Selected, Plan, Error)))
+	if (!Test.TestTrue(TEXT("Discover real game archives"), FREPakSet::ScanDirectory(GameRoot, PakPaths, Error)) || !Test.TestTrue(TEXT("Open real game archives"), Archives.Open(PakPaths, Error, &State)) ||
+	    !Test.TestTrue(TEXT("Plan selected meshes using installed versions"), Archives.MakePlan(Selected, Plan, Error)))
 	{
-		AddError(Error);
+		Test.AddError(Error);
 		return false;
 	}
 	const int32 InitiallyMissing = Plan.MissingPaths.Num();
 	const bool bSaveCatalog = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_DEPENDENCY_SAVE_CATALOG")) == TEXT("1");
 	const FString CatalogPath = RE2UE::ExtractionCatalogPath(Library, Binding);
 	TArray<FString> SupplementalPaths;
-	if (bSaveCatalog && !TestTrue(TEXT("Load the existing supplemental catalog before repair"), RE2UE::LoadExtractionCatalog(CatalogPath, Library, Binding, SupplementalPaths, Error)))
+	if (bSaveCatalog && !Test.TestTrue(TEXT("Load the existing supplemental catalog before repair"), RE2UE::LoadExtractionCatalog(CatalogPath, Library, Binding, SupplementalPaths, Error)))
 	{
-		AddError(Error);
+		Test.AddError(Error);
 		return false;
 	}
 	const bool bPreview = RE2UE::AddExtractionDependencies(Archives, Library, Binding, SupplementalPaths, Plan, State, Report, Error);
-	TestTrue(TEXT("Real PAK dependency preview completes: ") + Error, bPreview);
+	Test.TestTrue(TEXT("Real PAK dependency preview completes: ") + Error, bPreview);
 	if (bPreview && bSaveCatalog)
 	{
 		SupplementalPaths.Append(Report.DiscoveredPaths);
-		TestTrue(TEXT("Persist discovered dependencies for subsequent extraction previews"), RE2UE::SaveExtractionCatalog(CatalogPath, Library, Binding, SupplementalPaths, Error));
+		Test.TestTrue(TEXT("Persist discovered dependencies for subsequent extraction previews"), RE2UE::SaveExtractionCatalog(CatalogPath, Library, Binding, SupplementalPaths, Error));
 	}
 	int32 ComparedFiles = 0;
 	uint64 ComparedBytes = 0;
@@ -738,17 +741,18 @@ bool FREExtractionDD2SurveyTest::RunTest(const FString&)
 	if (bPreview && Mode == TEXT("sample"))
 	{
 		const FString Sm82Mdf = TEXT("natives/stm/environment/props/sm8x/sm82/sm82_046/sm82_046_00.mdf2.") + Library.Versions.FindChecked(TEXT("MDF2_VERSION"));
-		TestTrue(TEXT("Original sm82 missing material is recovered from real PAK"), HasDependency(Plan, Sm82Mdf));
-		TestTrue(TEXT("Sample includes recovered texture dependencies"), Plan.Items.ContainsByPredicate([](const FREPakExtractItem& Item) { return Item.ResourcePath.Contains(TEXT(".tex.")); }));
+		if (!bRe4) Test.TestTrue(TEXT("Original sm82 missing material is recovered from real PAK"), HasDependency(Plan, Sm82Mdf));
+		else Test.TestTrue(TEXT("Steam SpeedTree material recovered"), Plan.Items.ContainsByPredicate([](const FREPakExtractItem& Item) { return Item.ResourcePath.EndsWith(TEXT("sm15_518_02_mat.mdf2.32")); }));
+		Test.TestTrue(TEXT("Sample includes recovered texture dependencies"), Plan.Items.ContainsByPredicate([](const FREPakExtractItem& Item) { return Item.ResourcePath.Contains(TEXT(".tex.")); }));
 		bExtracted = FREPakSet::Extract(Plan, Binding.Root, ExtractState, Error);
-		TestTrue(TEXT("Extract representative meshes and dependencies into isolated Saved output: ") + Error, bExtracted);
-		TestEqual(TEXT("No planned sample file fails extraction"), ExtractState.FailedFiles.load(), 0);
+		Test.TestTrue(TEXT("Extract representative meshes and dependencies into isolated Saved output: ") + Error, bExtracted);
+		Test.TestEqual(TEXT("No planned sample file fails extraction"), ExtractState.FailedFiles.load(), 0);
 		for (const FREPakExtractItem& Item : Plan.Items)
 		{
 			TArray<uint8> NativeBytes, ExtractedBytes;
-			if (TestTrue(TEXT("Read native PAK payload: ") + Item.ResourcePath, Archives.Read(Item.ResourcePath, NativeBytes, Error)) &&
-			    TestTrue(TEXT("Read extracted payload: ") + Item.ResourcePath, FFileHelper::LoadFileToArray(ExtractedBytes, *(Binding.Root / Item.ResourcePath))) &&
-			    TestTrue(TEXT("Extracted bytes equal native PAK read: ") + Item.ResourcePath, NativeBytes == ExtractedBytes))
+			if (Test.TestTrue(TEXT("Read native PAK payload: ") + Item.ResourcePath, Archives.Read(Item.ResourcePath, NativeBytes, Error)) &&
+			    Test.TestTrue(TEXT("Read extracted payload: ") + Item.ResourcePath, FFileHelper::LoadFileToArray(ExtractedBytes, *(Binding.Root / Item.ResourcePath))) &&
+			    Test.TestTrue(TEXT("Extracted bytes equal native PAK read: ") + Item.ResourcePath, NativeBytes == ExtractedBytes))
 			{
 				++ComparedFiles;
 				ComparedBytes += NativeBytes.Num();
@@ -759,14 +763,14 @@ bool FREExtractionDD2SurveyTest::RunTest(const FString&)
 					uint32 Magic;
 					FMemory::Memcpy(&Magic, NativeBytes.GetData(), sizeof(Magic));
 					const FString Source = Binding.Root / Item.ResourcePath;
-					const bool bMeshRead = Magic == 0x594c504d ? RE2UE::ReadMply(NativeBytes, Source, ParsedMesh, Error) : RE2UE::ReadMesh(NativeBytes, Source, ParsedMesh, Error);
-					TestTrue(TEXT("Read extracted sample geometry: ") + Source, bMeshRead);
-					TestTrue(TEXT("Read lightweight sample material names"), RE2UE::ReadMeshMaterialNames(NativeBytes, Source, Names, Error));
-					TestTrue(TEXT("Dependency names match the full geometry reader: ") + Item.ResourcePath, Names == ParsedMesh.Materials);
+					const bool bMeshRead = Source.Contains(TEXT(".stmesh.")) ? RE2UE::ReadStmesh(NativeBytes, Source, ParsedMesh, Error) : Magic == 0x594c504d ? RE2UE::ReadMply(NativeBytes, Source, ParsedMesh, Error) : RE2UE::ReadMesh(NativeBytes, Source, ParsedMesh, Error);
+					Test.TestTrue(TEXT("Read extracted sample geometry: ") + Source, bMeshRead);
+					Test.TestTrue(TEXT("Read lightweight sample material names"), RE2UE::ReadMeshMaterialNames(NativeBytes, Source, Names, Error));
+					Test.TestTrue(TEXT("Dependency names match the full geometry reader: ") + Item.ResourcePath, Names == ParsedMesh.Materials);
 				}
 			}
 		}
-		TestEqual(TEXT("Every planned sample file byte-compared"), ComparedFiles, Plan.Items.Num());
+		Test.TestEqual(TEXT("Every planned sample file byte-compared"), ComparedFiles, Plan.Items.Num());
 	}
 	auto Json = MakeShared<FJsonObject>();
 	Json->SetStringField(TEXT("mode"), Mode);
@@ -821,9 +825,9 @@ bool FREExtractionDD2SurveyTest::RunTest(const FString&)
 	FString Text;
 	FJsonSerializer::Serialize(Json, TJsonWriterFactory<>::Create(&Text));
 	IFileManager::Get().MakeDirectory(*FPaths::GetPath(ReportPath), true);
-	TestTrue(TEXT("Save complete dependency survey report"), FFileHelper::SaveStringToFile(Text, *ReportPath));
-	AddInfo(FString::Printf(TEXT("DD2 %s survey: %d meshes, %d planned, %d added, %d missing, %d unresolved, %d ambiguous, %d compared. Report: %s"),
-	    *Mode,
+	Test.TestTrue(TEXT("Save complete dependency survey report"), FFileHelper::SaveStringToFile(Text, *ReportPath));
+	Test.AddInfo(FString::Printf(TEXT("%s %s survey: %d meshes, %d planned, %d added, %d missing, %d unresolved, %d ambiguous, %d compared. Report: %s"),
+	    *Game, *Mode,
 	    Selected.Num(),
 	    Plan.Items.Num(),
 	    Report.AddedFiles,
@@ -833,4 +837,50 @@ bool FREExtractionDD2SurveyTest::RunTest(const FString&)
 	    ComparedFiles,
 	    *ReportPath));
 	return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREExtractionDD2SurveyTest, "RE2UE.Pak.DD2DependencySurvey", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREExtractionDD2SurveyTest::RunTest(const FString&)
+{
+	return SurveyExtractionDependencies(*this, false);
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREExtractionRE4SurveyTest, "RE2UE.RE4.Pak.DependencySurvey", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREExtractionRE4SurveyTest::RunTest(const FString&)
+{
+	return SurveyExtractionDependencies(*this, true);
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRE4ExtractedDependencyReload, "RE2UE.RE4.Pak.ReloadExtractedModels", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE4ExtractedDependencyReload::RunTest(const FString&)
+{
+	FREAssetLibrary Library;
+	FString Error;
+	const FString Package = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE4_LIBRARY"));
+	if (!TestTrue(TEXT("Load formal RE4 catalog"), Library.Load(Package, TEXT("RE4"), Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	FRESourceBinding Binding;
+	Binding.LibraryId = Library.Id;
+	Binding.Game = Library.Game;
+	Binding.Platform = TEXT("stm");
+	Binding.Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE4_EXTRACTED"));
+	TArray<FString> Paths;
+	if (!TestTrue(TEXT("Read small extraction sample"), FFileHelper::LoadFileToStringArray(Paths, *FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE4_DEPENDENCY_PATHS"))))) return false;
+	for (const FString& Path : Paths)
+	{
+		const auto* Entry = Library.ByKey.Find(TEXT("RE4|RE4|") + Path + TEXT("||"));
+		if (!TestNotNull(Path, Entry)) return false;
+		const auto Asset = RE2UE::Prepare(Library, **Entry, Binding, false);
+		if (!TestTrue(TEXT("Fresh process validates extracted geometry: ") + Path, Asset.Result.Check != ERECheckState::Blocked))
+			for (const auto& Issue : Asset.Result.Issues) AddError(Issue.Code + TEXT(": ") + Issue.Message);
+		if (Path.EndsWith(TEXT("sm15_518_02.stmesh")))
+		{
+			TestFalse(TEXT("Rehydrated tree has source materials"), Asset.Materials.IsEmpty());
+			for (const auto& Issue : Asset.Result.Issues)
+				TestFalse(TEXT("No missing or ambiguous material in isolated tree"), Issue.Code == TEXT("MissingMaterial") || Issue.Code == TEXT("AmbiguousMaterial"));
+		}
+	}
+	return TestEqual(TEXT("All representative sources checked"), Paths.Num(), 20);
 }
