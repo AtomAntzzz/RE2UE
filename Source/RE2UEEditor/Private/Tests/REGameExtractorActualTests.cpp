@@ -156,3 +156,66 @@ bool FREGameExtractorActualTest::RunTest(const FString&)
 	}
 	return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRE4ExtractorPurposesTest, "RE2UE.RE4.Pak.ExtractorPurposesAndIsolation", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE4ExtractorPurposesTest::RunTest(const FString&)
+{
+	const FString Input = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_RE4_PAK_PURPOSES"));
+	if (Input.IsEmpty()) { AddInfo(TEXT("Set RE2UE_RE4_PAK_PURPOSES to the real installed fixtures.")); return true; }
+	FString Text, Error;
+	TSharedPtr<FJsonObject> Data;
+	if (!TestTrue(TEXT("Read real PAK samples"), FFileHelper::LoadFileToString(Text, *Input) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Data))) return false;
+	auto Library = MakeShared<FREAssetLibrary>();
+	if (!Library->Load(Data->GetStringField(TEXT("library")), TEXT("RE4"), Error)) { AddError(Error); return false; }
+	FRESourceBinding Binding;
+	Binding.Game = Binding.LibraryId = TEXT("RE4");
+	Binding.Platform = TEXT("stm");
+	Binding.GameExecutable = Data->GetStringField(TEXT("executable"));
+	Binding.Root = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/RE4Pak") / FGuid::NewGuid().ToString());
+	TArray<FString> Keys;
+	const auto& Samples = Data->GetArrayField(TEXT("samples"));
+	for (const auto& Value : Samples) Keys.Add(Value->AsObject()->GetStringField(TEXT("key")));
+	auto Widget = SNew(SREGameExtractor).Library(Library).Binding(Binding).SelectedKeys(Keys);
+	Widget->bOnlySelected = true;
+	Widget->bOpenFolderWhenFinished = false;
+	Widget->CatalogPath = Binding.Root / TEXT("catalog.json");
+	if (!TestEqual(TEXT("Every extractor purpose has a real sample"), Widget->CategoryChoices.Num(), Samples.Num())) return false;
+	auto Finish = [&]() { Widget->Future.Wait(); Widget->Tick(FGeometry(), 0, 0); };
+	for (const auto& Sample : Samples)
+	{
+		const FString Category = Sample->AsObject()->GetStringField(TEXT("category"));
+		for (auto& Choice : Widget->CategoryChoices) Choice->bSelected = Choice->Value == Category;
+		Widget->Preview();
+		if (!TestTrue(Category, Widget->Future.IsValid())) return false;
+		Finish();
+		if (!TestTrue(Category + TEXT(" preview"), Widget->bPreviewReady)) return false;
+		for (const auto& Value : Samples)
+		{
+			const FString Path = Value->AsObject()->GetStringField(TEXT("path"));
+			const bool bFound = Widget->Plan.Items.ContainsByPredicate([&](const auto& Item) { return Item.ResourcePath == Path; });
+			TestEqual(Category + TEXT(" filters ") + Path, bFound, Value == Sample);
+		}
+	}
+	// A directory with the same name as a destination file cannot be replaced by MoveFileExW.
+	// All originals stay read-only. Other actual resources still have writable destinations.
+	for (auto& Choice : Widget->CategoryChoices) Choice->bSelected = true;
+	Widget->Preview();
+	Finish();
+	if (!TestTrue(TEXT("Combined selection ready"), Widget->bPreviewReady)) return false;
+	const FString Blocked = Samples[0]->AsObject()->GetStringField(TEXT("path"));
+	if (!TestTrue(TEXT("Create single blocked output"), IFileManager::Get().MakeDirectory(*(Binding.Root / Blocked), true))) return false;
+	Widget->Extract();
+	Finish();
+	TestEqual(TEXT("One individually failed output"), Widget->Work->FailedFiles.load(), 1);
+	TestEqual(TEXT("Other planned files complete"), Widget->Work->CompletedFiles.load(), Widget->Plan.Items.Num()-1);
+	TestTrue(TEXT("Report identifies blocked output"), Widget->Work->Issues.ContainsByPredicate([&](const auto& Issue) { return Issue.ResourcePath == Blocked && Issue.Message.Contains(TEXT("Cannot install")); }));
+	for (int32 I=1; I<Samples.Num(); ++I)
+	{
+		const auto& Sample = Samples[I]->AsObject();
+		const FString Path = Sample->GetStringField(TEXT("path"));
+		TArray<uint8> Actual, Expected;
+		TestTrue(Path, FFileHelper::LoadFileToArray(Actual, *(Binding.Root / Path)) && FFileHelper::LoadFileToArray(Expected, *Sample->GetStringField(TEXT("reference"))) && Actual == Expected);
+	}
+	AddInfo(FString::Printf(TEXT("RE4 real-purpose report: %s (planned %d, extracted %d, failed %d)"), *Widget->ReportPath, Widget->Plan.Items.Num(), int32(Widget->Work->CompletedFiles.load()), int32(Widget->Work->FailedFiles.load())));
+	return true;
+}

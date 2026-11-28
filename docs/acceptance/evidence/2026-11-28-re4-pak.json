@@ -1,0 +1,167 @@
+{
+  "build": 22377325,
+  "platform": "stm",
+  "paks": [
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/re_chunk_000.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/re_chunk_000.pak.patch_001.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/re_chunk_000.pak.patch_002.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/re_chunk_000.pak.patch_003.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/re_chunk_000.pak.patch_004.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/re_chunk_000.pak.patch_005.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/re_chunk_000.pak.patch_006.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/dlc/re_dlc_stm_2109300.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/dlc/re_dlc_stm_2109301.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/dlc/re_dlc_stm_2109303.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/dlc/re_dlc_stm_2109304.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/dlc/re_dlc_stm_2109305.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/dlc/re_dlc_stm_2109306.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/dlc/re_dlc_stm_2109307.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/dlc/re_dlc_stm_2109308.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/dlc/re_dlc_stm_2109309.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/dlc/re_dlc_stm_2109310.pak",
+    "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/dlc/re_dlc_stm_2109315.pak"
+  ],
+  "file_count": 78,
+  "total_bytes": 966440579,
+  "large": {
+    "resource": "natives/stm/streaming/_chainsaw/movie/mv/mva201/mva201.mov.1.x64",
+    "pak": "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/re_chunk_000.pak",
+    "bytes": 957743697,
+    "reference": "F:/Reverse/REEngine/RE4/22377325/pak-extra/mva201.mov.1.x64",
+    "sha256": "b72693f3b1a6aa175a4915fb6f964cb056277356b75d220d7cc5b081c27686a7"
+  },
+  "native_large_output": "F:/UEProject/G004/Saved/RE2UE/Tests/RealPakWorkflow/DE6212AE4282B11DC410DF9406038C0A/RE4/Extracted/natives/stm/streaming/_chainsaw/movie/mv/mva201/mva201.mov.1.x64",
+  "native_large_sha256": "b72693f3b1a6aa175a4915fb6f964cb056277356b75d220d7cc5b081c27686a7",
+  "tests": [
+    {
+      "fullTestPath": "RE2UE.Pak.RealGameWorkflow",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 1
+    },
+    {
+      "fullTestPath": "RE2UE.UI.GameExtractorSelectionAndOutput",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "fullTestPath": "RE2UE.RE4.Pak.ExtractorPurposesAndIsolation",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "purpose_comparisons": 144,
+  "purposes": [
+    {
+      "category": "Model Files",
+      "path": "natives/stm/_anotherorder/environment/st/st44/st44_801/st44_801_00_occ.mesh.221108797",
+      "key": "RE4|RE4|_anotherorder/environment/st/st44/st44_801/st44_801_00_occ.mesh||",
+      "reference": "F:/Reverse/REEngine/RE4/22377325/pak-extra/reference/natives/stm/_anotherorder/environment/st/st44/st44_801/st44_801_00_occ.mesh.221108797",
+      "bytes": 576,
+      "sha256": "1d64984551c79bb68a0df3885b5a6931d56f77b5776480ad37b6fb7b4f0f7a02"
+    },
+    {
+      "category": "Model Related Files",
+      "path": "natives/stm/_chainsaw/vfx/mesh/mesh_event/cs/mesh_csa041_s00/chain_0015_csa041_s00_blackwater_0000.chain.53",
+      "key": "RE4|RE4|_chainsaw/vfx/mesh/mesh_event/cs/mesh_csa041_s00/chain_0015_csa041_s00_blackwater_0000.chain||",
+      "reference": "F:/Reverse/REEngine/RE4/22377325/pak-extra/reference/natives/stm/_chainsaw/vfx/mesh/mesh_event/cs/mesh_csa041_s00/chain_0015_csa041_s00_blackwater_0000.chain.53",
+      "bytes": 592,
+      "sha256": "9e4615b9c52119f0f6f92b33a13d3418e2961378ad0128188e9540ce7b47894a"
+    },
+    {
+      "category": "Texture Files",
+      "path": "natives/stm/_anotherorder/ui/ui0800/tex/ao_ui0800_acc_07_iam.tex.143221013",
+      "key": "RE4|RE4|_anotherorder/ui/ui0800/tex/ao_ui0800_acc_07_iam.tex||",
+      "reference": "F:/Reverse/REEngine/RE4/22377325/pak-extra/reference/natives/stm/_anotherorder/ui/ui0800/tex/ao_ui0800_acc_07_iam.tex.143221013",
+      "bytes": 312,
+      "sha256": "716d6594db1db57e52dbd49716602c86753149323372fd9e608cda04e40d78ec"
+    },
+    {
+      "category": "Animation Files",
+      "path": "natives/stm/_chainsaw/event/resource/motion/csa154/sm61_612_gpu_after.mot.613",
+      "key": "RE4|RE4|_chainsaw/event/resource/motion/csa154/sm61_612_gpu_after.mot||",
+      "reference": "F:/Reverse/REEngine/RE4/22377325/pak-extra/reference/natives/stm/_chainsaw/event/resource/motion/csa154/sm61_612_gpu_after.mot.613",
+      "bytes": 346,
+      "sha256": "1f268ef2f473886d17e40d7e437ad4093429da6d4a1a6f75797d08dffc9364b0"
+    },
+    {
+      "category": "User Files",
+      "path": "natives/stm/_anotherorder/appsystem/character/ch4d7z0/userdata/ch4d7z0attacktoenemyuserdata.user.2",
+      "key": "RE4|RE4|_anotherorder/appsystem/character/ch4d7z0/userdata/ch4d7z0attacktoenemyuserdata.user||",
+      "reference": "F:/Reverse/REEngine/RE4/22377325/pak-extra/reference/natives/stm/_anotherorder/appsystem/character/ch4d7z0/userdata/ch4d7z0attacktoenemyuserdata.user.2",
+      "bytes": 128,
+      "sha256": "eee76f1f77c940178397bdfc93ca2a791c4b24da3aef54ed4ed2ec1478670eb1"
+    },
+    {
+      "category": "Prefab Files",
+      "path": "natives/stm/_share/appsystem/prefab/device.pfb.17",
+      "key": "RE4|RE4|_share/appsystem/prefab/device.pfb||",
+      "reference": "F:/Reverse/REEngine/RE4/22377325/pak-extra/reference/natives/stm/_share/appsystem/prefab/device.pfb.17",
+      "bytes": 267,
+      "sha256": "23d87e0fc579107e47b530fd37fb6a83f696ba69fa29ae999bb58bb3ab620b59"
+    },
+    {
+      "category": "Scene Files",
+      "path": "natives/stm/_anotherorder/appsystem/navigation/loc40/navigation_loc40.scn.20",
+      "key": "RE4|RE4|_anotherorder/appsystem/navigation/loc40/navigation_loc40.scn||",
+      "reference": "F:/Reverse/REEngine/RE4/22377325/pak-extra/reference/natives/stm/_anotherorder/appsystem/navigation/loc40/navigation_loc40.scn.20",
+      "bytes": 128,
+      "sha256": "362cd948665dd7f7c9e2f5f65719cf2362ba0b65d862ad6eada4d41c4c6b52a1"
+    },
+    {
+      "category": "Text Files",
+      "path": "natives/stm/_anotherorder/message/mes_main_item/ao_mes_main_item_caption_changed.msg.22",
+      "key": "RE4|RE4|_anotherorder/message/mes_main_item/ao_mes_main_item_caption_changed.msg||",
+      "reference": "F:/Reverse/REEngine/RE4/22377325/pak-extra/reference/natives/stm/_anotherorder/message/mes_main_item/ao_mes_main_item_caption_changed.msg.22",
+      "bytes": 216,
+      "sha256": "0781f24682aa5299992a67b44740761255012215b8a44290d76801a00d4646e5"
+    },
+    {
+      "category": "Effect Files",
+      "path": "natives/stm/_chainsaw/vfx/effecteditor/efd_stage/efd_st50/efd_st50_201/efd_0015_st50_401_1000_rt_lightver.efx.3539837",
+      "key": "RE4|RE4|_chainsaw/vfx/effecteditor/efd_stage/efd_st50/efd_st50_201/efd_0015_st50_401_1000_rt_lightver.efx||",
+      "reference": "F:/Reverse/REEngine/RE4/22377325/pak-extra/reference/natives/stm/_chainsaw/vfx/effecteditor/efd_stage/efd_st50/efd_st50_201/efd_0015_st50_401_1000_rt_lightver.efx.3539837",
+      "bytes": 401,
+      "sha256": "fffeebabde530bf2237d4525758b962e9edc10f79fb09d3e41fcb6d78773d459"
+    },
+    {
+      "category": "Audio Files",
+      "path": "natives/stm/_chainsaw/sound/wwise/ao_cha8_media.sbnk.1.x64",
+      "key": "RE4|RE4|_chainsaw/sound/wwise/ao_cha8_media.sbnk|x64|",
+      "reference": "F:/Reverse/REEngine/RE4/22377325/pak-extra/reference/natives/stm/_chainsaw/sound/wwise/ao_cha8_media.sbnk.1.x64",
+      "bytes": 32,
+      "sha256": "bcc24ac9ff8137ce7fb490f5807f76a433330042eb187b5cbcb400f234e4011d"
+    },
+    {
+      "category": "Video Files",
+      "path": "natives/stm/_anotherorder/movie/richtutorial/richtutorial_101/richtutorial_movie_101.mov.1.x64",
+      "key": "RE4|RE4|_anotherorder/movie/richtutorial/richtutorial_101/richtutorial_movie_101.mov|x64|",
+      "reference": "F:/Reverse/REEngine/RE4/22377325/pak-extra/reference/natives/stm/_anotherorder/movie/richtutorial/richtutorial_101/richtutorial_movie_101.mov.1.x64",
+      "bytes": 38,
+      "sha256": "4a1346f7f41df9207332bf5518982359d09e73b5fbecacbdc8dd31a68e6112d0"
+    },
+    {
+      "category": "Other Files",
+      "path": "natives/stm/systems/gui/imageplane_1920x1080.gui.540034",
+      "key": "RE4|RE4|systems/gui/imageplane_1920x1080.gui||",
+      "reference": "F:/Reverse/REEngine/RE4/22377325/pak-extra/reference/natives/stm/systems/gui/imageplane_1920x1080.gui.540034",
+      "bytes": 3677,
+      "sha256": "45f5e09f503cc576f260bb147e4030302ac5527ab3747ad18850085509fefd0d"
+    }
+  ],
+  "combination": {
+    "planned": 14,
+    "extracted": 13,
+    "skipped": 0,
+    "failed": 1,
+    "missing": 0,
+    "preview_issues": 1,
+    "independent_unblocked_selected_files": 11,
+    "blocked": "natives/stm/_anotherorder/environment/st/st44/st44_801/st44_801_00_occ.mesh.221108797",
+    "report": "Finished: 13 extracted, 0 existing files skipped, 1 failed, 0 missing; 1 preview issues. See Open Report for details.\nOutput: F:/UEProject/G004/Saved/RE2UE/Tests/RE4Pak/5634B8EA406E90975010D5B5C53EAF2F\n\nDependencies: 1 added, 0 missing; 1 meshes unresolved, 0 ambiguous\nResource\tReferenced by\tKind\tStatus\tCatalog\nnatives/stm/_anotherorder/environment/scene/occ/st44/occ_st44_201.scn.20\tnatives/stm/_anotherorder/environment/st/st44/st44_801/st44_801_00_occ.mesh.221108797\tResource references\tAdded\tIn catalog\nnatives/stm/_anotherorder/environment/st/st44/st44_801/st44_801_00_occ.mesh.221108797\tnatives/stm/_anotherorder/environment/st/st44/st44_801/st44_801_00_occ.mesh.221108797\tMesh\tNo material definition with matching names was found.\tIn catalog\n\nSource\tArchive\tReason\nnatives/stm/_anotherorder/environment/st/st44/st44_801/st44_801_00_occ.mesh.221108797\t\tNo material definition with matching names was found.\nnatives/stm/_anotherorder/environment/st/st44/st44_801/st44_801_00_occ.mesh.221108797\tF:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL 4  BIOHAZARD RE4/dlc/re_dlc_stm_2109300.pak\tCannot install extracted resource (Windows error 183): F:/UEProject/G004/Saved/RE2UE/Tests/RE4Pak/5634B8EA406E90975010D5B5C53EAF2F/natives/stm/_anotherorder/environment/st/st44/st44_801/st44_801_00_occ.mesh.221108797\n"
+  },
+  "large_run": "F:\\Reverse\\REEngine\\RE4\\22377325\\pak-extra\\native\\index.json",
+  "isolation_run": "F:\\Reverse\\REEngine\\RE4\\22377325\\pak-extra\\purposes-native\\index.json"
+}

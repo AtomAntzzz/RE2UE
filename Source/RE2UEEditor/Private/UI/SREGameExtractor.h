@@ -33,6 +33,7 @@ private:
 	friend class FREGameExtractorInteractionTest;
 	friend class FREGameExtractorDD2Test;
 	friend class FREGameExtractorActualTest;
+	friend class FRE4ExtractorPurposesTest;
 	friend class FREGameExtractorDependencyReportTest;
 	struct FChoice
 	{
