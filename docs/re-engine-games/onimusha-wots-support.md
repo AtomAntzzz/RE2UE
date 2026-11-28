@@ -1,5 +1,7 @@
 # 鬼武者：Way of the Sword：RE2UE 接入状态
 
+[R37 本地库归类](../acceptance/2026-11-28-onimusha-costume-motion.md)补入出云阿国和静御前的六套 DLC 装束，并按角色、装备、任务和过场整理动作与状态机。
+
 **当前按 R20 交付实测范围，画面待用户确认，已知失败项保留。** 本游戏固定集合合并最新结果为 49,696 / 49,708 项通过、12 项失败。此前记录保留当时的结果。本轮复验了原失败的全部 43 项。[用户确认单](../acceptance/三款游戏待确认.md) · [复验结果](../acceptance/evidence/2026-11-18-fixed-library-final-recheck.json)。
 
 - 游戏/build：24769601，25层提取来源见既有 Onimusha 提取记录。
