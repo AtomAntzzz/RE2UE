@@ -698,7 +698,7 @@
 					"Keys": [
 						{
 							"Key": "ChainAssignBothPreview",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(74)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(68)"
 						}
 					]
 				},
@@ -709,7 +709,7 @@
 					"Keys": [
 						{
 							"Key": "ChainAssignPhysicsPreview",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(75)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(69)"
 						}
 					]
 				},
@@ -1385,7 +1385,7 @@
 					"Keys": [
 						{
 							"Key": "CheckingChainCompatibility",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(244)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(245)"
 						}
 					]
 				},
@@ -1430,17 +1430,6 @@
 						{
 							"Key": "CreatorChooseList",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(632)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Choose Chain Groups"
-					},
-					"Keys": [
-						{
-							"Key": "ChooseChainGroups",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(30)"
 						}
 					]
 				},
@@ -1496,17 +1485,6 @@
 						{
 							"Key": "CreatorChooseNativePlatform",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(351)"
-						}
-					]
-				},
-				{
-					"Source": {
-						"Text": "Choose Scene Subtrees"
-					},
-					"Keys": [
-						{
-							"Key": "ChooseSceneNodes",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(30)"
 						}
 					]
 				},
@@ -2104,7 +2082,7 @@
 					"Keys": [
 						{
 							"Key": "SelectionFileUnavailable",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(118)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(110)"
 						}
 					]
 				},
@@ -3436,7 +3414,7 @@
 					"Keys": [
 						{
 							"Key": "ChainGenerateOnlyPreview",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(73)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(67)"
 						}
 					]
 				},
@@ -3491,7 +3469,7 @@
 					"Keys": [
 						{
 							"Key": "ChainGroupRow",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(179)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(171)"
 						}
 					]
 				},
@@ -5018,7 +4996,7 @@
 					"Keys": [
 						{
 							"Key": "NoMatchingSceneChainRows",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(84)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(76)"
 						}
 					]
 				},
@@ -5095,7 +5073,7 @@
 					"Keys": [
 						{
 							"Key": "NoSelectedChainMatches",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(262)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(263)"
 						}
 					]
 				},
@@ -6148,7 +6126,7 @@
 					"Keys": [
 						{
 							"Key": "ReadingSceneChainSelection",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(34)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(30)"
 						}
 					]
 				},
@@ -6926,7 +6904,7 @@
 					"Keys": [
 						{
 							"Key": "SearchChainGroups",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(88)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(80)"
 						}
 					]
 				},
@@ -6970,7 +6948,7 @@
 					"Keys": [
 						{
 							"Key": "SearchSceneNodes",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(88)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(80)"
 						}
 					]
 				},
@@ -6985,7 +6963,7 @@
 						},
 						{
 							"Key": "SourceSelectAll",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(209)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(201)"
 						}
 					]
 				},
@@ -7000,7 +6978,7 @@
 						},
 						{
 							"Key": "SourceSelectNone",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(212)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(204)"
 						}
 					]
 				},
@@ -7176,7 +7154,7 @@
 					"Keys": [
 						{
 							"Key": "EmptySceneChainSourceSelection",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(258)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(259)"
 						}
 					]
 				},
@@ -9223,7 +9201,7 @@
 					"Keys": [
 						{
 							"Key": "ChainAssignmentPreview",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(76)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(70)"
 						}
 					]
 				},
@@ -9487,7 +9465,7 @@
 					"Keys": [
 						{
 							"Key": "ChainGroupBindingRow",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(203)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SRESceneChainPicker.cpp(195)"
 						},
 						{
 							"Key": "TaskHeader",

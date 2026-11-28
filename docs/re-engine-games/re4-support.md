@@ -1,5 +1,7 @@
 # Resident Evil 4 重制版支持页
 
+2026-11-28 本地库补齐角色动作、状态机与里昂、阿什莉的 DLC 装束目录。[目录与安装验收](../acceptance/2026-11-28-local-motion-catalogs.md)
+
 本页对应 [R36 交付标准](delivery-standard.md)，接入起点 `84afb62`，宿主 G004 / UE 5.8 Win64。2026-11-28 实测 Windows Steam App 2050650，Build 22377325，re4.exe 文件及产品版本 1.5.9.0。本页按本机安装内容验收。
 
 ## 版本、输入和复核方法

@@ -201,6 +201,57 @@ bool FREImportOptionsTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRESceneChainSourceErrorsTest, "RE2UE.UI.ImportOptions.SceneChainSourceErrors", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRESceneChainSourceErrorsTest::RunTest(const FString&)
+{
+	auto Library = MakeShared<FREAssetLibrary>();
+	Library->Id = Library->Game = TEXT("DD2");
+	Library->Versions = {{TEXT("SCN_VERSION"), TEXT("21")}, {TEXT("CHAIN2_VERSION"), TEXT("17")}};
+	FRESourceBinding Binding;
+	Binding.LibraryId = Binding.Game = Library->Game;
+	Binding.Platform = TEXT("stm");
+	Binding.Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/SceneChainSourceErrors") / FGuid::NewGuid().ToString();
+	const FString Native = Binding.Root / TEXT("natives/stm");
+	IFileManager::Get().MakeDirectory(*Native, true);
+	const FString RealScene = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT")) / TEXT("natives/stm/editdata/lightcommon.scn.21");
+	if (!TestEqual(TEXT("Copy valid scene fixture"), IFileManager::Get().Copy(*(Native / TEXT("valid.scn.21")), *RealScene), uint32(COPY_OK))) return false;
+	const TArray<uint8> BrokenBytes = {0, 1, 2, 3};
+	if (!TestTrue(TEXT("Write damaged chain fixture"), FFileHelper::SaveArrayToFile(BrokenBytes, *(Native / TEXT("broken.chain2.17"))))) return false;
+
+	FREOperationRequest Request;
+	Request.ImportRoot = TEXT("/Game/RE2UEAcceptance");
+	auto& Slate = FSlateApplication::Get();
+	for (const TCHAR* Path : {TEXT("valid.scn"), TEXT("missing.scn"), TEXT("broken.chain2")})
+	{
+		auto Entry = MakeShared<FREAssetEntry>();
+		Entry->Key = Entry->Path = Path;
+		Entry->Type = FPaths::GetExtension(Entry->Path);
+		Library->ByKey.Add(Path, Entry);
+		Request.AssetKeys.Add(Path);
+		const bool bValid = Request.AssetKeys.Num() == 1;
+		const bool bMixed = Request.AssetKeys.Num() == 3;
+		const double Deadline = FPlatformTime::Seconds() + 5;
+		const auto Hook = Slate.GetOnModalLoopTickEvent().AddLambda([&](float)
+		{
+			const auto Window = Slate.GetActiveModalWindow().ToSharedRef();
+			const auto Button = StaticCastSharedPtr<SButton>(DialogWidget(Window, "RE2UE.ConfirmImport"));
+			const auto Message = StaticCastSharedPtr<STextBlock>(DialogWidget(Window, "RE2UE.Validation"))->GetText().ToString();
+			const bool bReported = Message.Contains(TEXT("missing.scn")) && (!bMixed || Message.Contains(TEXT("broken.chain2")));
+			if ((bValid ? !Button->IsEnabled() : !bReported) && FPlatformTime::Seconds() < Deadline) return;
+			TestEqual(TEXT("Only a batch of readable sources enables Import"), Button->IsEnabled(), bValid);
+			if (!bValid)
+			{
+				TestTrue(TEXT("Every unreadable source is named without opening its page"), bReported);
+				Button->SimulateClick();
+			}
+			Window->RequestDestroyWindow();
+		});
+		TestFalse(TEXT("A failed read cannot confirm the request"), RE2UE::ShowImportOptionsWindow(Request, Library, Binding, nullptr));
+		Slate.GetOnModalLoopTickEvent().Remove(Hook);
+	}
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRESourceOptionsWindowTest, "RE2UE.UI.RealSourceOptions", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
 bool FRESourceOptionsWindowTest::RunTest(const FString&)
@@ -208,6 +259,7 @@ bool FRESourceOptionsWindowTest::RunTest(const FString&)
 	auto Library = MakeShared<FREAssetLibrary>();
 	Library->Game = Library->Id = TEXT("DD2");
 	Library->Versions = {{TEXT("MESH_VERSION"), TEXT("260421070")}, {TEXT("MDF2_VERSION"), TEXT("51")}, {TEXT("MOTBANK_VERSION"), TEXT("4")},
+	    {TEXT("SCN_VERSION"), TEXT("21")}, {TEXT("CHAIN2_VERSION"), TEXT("17")},
 	    {TEXT("MOTLIST_VERSION"), TEXT("1057")}, {TEXT("UVAR_VERSION"), TEXT("3")}, {TEXT("JMAP_VERSION"), TEXT("29")}};
 	FRESourceBinding Binding;
 	Binding.LibraryId = Binding.Game = Library->Game;

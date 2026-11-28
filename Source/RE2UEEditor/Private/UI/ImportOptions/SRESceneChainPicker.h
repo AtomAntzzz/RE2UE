@@ -63,22 +63,20 @@ private:
 	TStrongObjectPtr<USkeletalMesh> PreviewMesh;
 	TSharedPtr<STreeView<FItem>> Tree;
 	TMap<FString, FREImportIndexSelection>* Selections;
-	FText Status;
+	FText SourceReadStatus;
 	const FREChainImportSettings* ChainSettings = nullptr;
 	const FString* TargetMeshPath = nullptr;
 	FString PreviewMeshPath;
 	FText AssignmentStatus;
 	bool bLoadingMesh = false;
 	int32 NumSources = 0;
-	FOnClicked StartReading;
 	void PublishPreview(float DeltaTime);
 	void RefreshMeshPreview();
 	void ApplySearch(const FText& Text);
 	void UpdateCompatibility();
 	ECheckBoxState CheckState(const FItem& Row) const;
 	static bool ReadSource(const FREAssetLibrary& Library, const FRESourceBinding& Binding, const FREAssetEntry& Entry, bool bScene, const TAtomic<bool>& Stop, FRow& Source, FString& Error);
-	bool bLoadingStarted = false;
 
 	TSharedRef<ITableRow> BuildRow(FItem Row, const TSharedRef<STableViewBase>& Owner);
-	void SelectSubtree(FItem Row, bool bSelected);
+	void SelectSubtree(FItem Row, TOptional<bool> bSelected = {});
 };
