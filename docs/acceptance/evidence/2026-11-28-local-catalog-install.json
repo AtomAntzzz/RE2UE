@@ -1,0 +1,91 @@
+{
+  "DD2": {
+    "sha": "12445380d32c907d8f3b09aa7349bec6381c215b027e35e0f014220714068829",
+    "rows": 304575,
+    "motion": 3514,
+    "DLC": {
+      "scn": 13,
+      "user": 20,
+      "msg": 2
+    },
+    "checked": {
+      "appsystem/ch/ch220/motionbank/ch220000.motbank": "Characters/ch20_000/Animations",
+      "appsystem/ch/common/monster/motionfsm/monstercombatstateadd.motfsm2": "Characters/Shared/State Machines",
+      "character/ch/ch20_000/ch20_000.mesh": "Characters/ch20_000"
+    },
+    "native_model_previews_generated": 1
+  },
+  "DMC5": {
+    "sha": "af4d69be91206f076e4c4f95a4d095a64dd9d284a32de25c64aa9b978f577cbc",
+    "rows": 60573,
+    "motion": 5870,
+    "DLC": {
+      "mdf2": 130,
+      "tex": 117,
+      "mesh": 3,
+      "scn": 201
+    },
+    "checked": {
+      "ai/enemy/em0601/m07_triggeringamevoice_neroandv.fsmv2": "Enemies/Proto Angelo/State Machines",
+      "animation/player/pl0000/motlist/pl0000_ev01.motlist": "Characters/Nero/Animations",
+      "character/player/pl0000_c00_nero/pl0000_c00_03_hair/pl0000_c00_03.mdf2": "Characters/Nero/DLC/Alt Hero Colors",
+      "character/player/pl0000_nero/pl0000_01_head/pl0000_01.mesh": "Characters/Nero"
+    },
+    "native_model_previews_generated": 1
+  },
+  "MHWILDS": {
+    "sha": "aa1ab1ca9571c228b0d917e8c924e43281d82605885052054ce0c14e4d8dd306",
+    "rows": 282038,
+    "motion": 20763,
+    "DLC": {
+      "chain2": 23,
+      "clsp": 18,
+      "jcns": 18,
+      "mdf2": 32,
+      "mesh": 32,
+      "tex": 63,
+      "user": 228
+    },
+    "checked": {
+      "art/model/character/ch02/060/000/1/textures/ch02_060_0001_albd.tex": "Armors/Male/DLC/Guild Knight/Arms",
+      "art/model/character/ch90/001/0000/ch90_001_0000.mesh": "Monsters/Large/Rathian",
+      "motion/enemy/em0001/00/em0001_00.motbank": "Monsters/Large/Rathian/Animations"
+    },
+    "native_model_previews_generated": 1
+  },
+  "RE4": {
+    "sha": "e58b320b57036ecf823e7e3a5bcf46102baa4965b611d957de3a88052e683b5f",
+    "rows": 154021,
+    "motion": 6148,
+    "DLC": {
+      "tex": 172,
+      "mdf2": 48,
+      "mesh": 23,
+      "chain": 11,
+      "jcns": 6,
+      "sbd": 5,
+      "strands": 5
+    },
+    "checked": {
+      "_chainsaw/character/ch/cha0/cha004/00/cha004_00_tu1.mesh": "Characters/Leon/DLC/Casual",
+      "_chainsaw/event/cs/csa024/csa024_s00/chara/cha100_00/cha100_10.motlist": "Characters/Ashley/Animations"
+    },
+    "native_model_previews_generated": 1
+  },
+  "PRAGMATA": {
+    "sha": "058b698c2f361a65c2a06434073a737c57da4de57ac22e38acc5f455d4a825b0",
+    "rows": 79274,
+    "motion": 1620,
+    "DLC": {
+      "pfb": 29,
+      "tex": 76,
+      "mesh": 22,
+      "mdf2": 25
+    },
+    "checked": {
+      "character/prefab/ch01000/motion/fsm/ch01000_body.motfsm2": "Characters/Hugh/State Machines",
+      "character/ch/ch00/ch0011/00/ch0011_00.mesh": "Characters/Hugh/DLC/Neo Bushido"
+    },
+    "native_model_previews_generated": 1
+  }
+}
