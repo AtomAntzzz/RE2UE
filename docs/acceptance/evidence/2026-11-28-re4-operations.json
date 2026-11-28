@@ -1,0 +1,476 @@
+{
+  "build": 22377325,
+  "libraryRevision": "2026-04-07 11:39:50",
+  "primaryPid": 23284,
+  "writerPids": [
+    57288,
+    58032
+  ],
+  "reloadPid": 64748,
+  "sourceFilesChecked": 13,
+  "preFixConflictOutcome": "<REItemOutcome.IMPORTED: 2>",
+  "cases": {
+    "Original": [
+      {
+        "outcome": "IMPORTED",
+        "diagnostics": []
+      }
+    ],
+    "Flat": [
+      {
+        "outcome": "IMPORTED",
+        "diagnostics": []
+      }
+    ],
+    "Repeat": [
+      {
+        "outcome": "SKIPPED",
+        "diagnostics": [
+          "KeptExisting"
+        ]
+      }
+    ],
+    "Override": [
+      {
+        "outcome": "IMPORTED",
+        "diagnostics": []
+      }
+    ],
+    "ConflictBatch": [
+      {
+        "outcome": "FAILED",
+        "diagnostics": [
+          "BatchTargetCollision"
+        ]
+      },
+      {
+        "outcome": "FAILED",
+        "diagnostics": [
+          "BatchTargetCollision"
+        ]
+      }
+    ],
+    "ConflictSequential": [
+      {
+        "outcome": "FAILED",
+        "diagnostics": [
+          "MappedSourceConflict"
+        ]
+      }
+    ],
+    "ConflictSequentialKeep": [
+      {
+        "outcome": "FAILED",
+        "diagnostics": [
+          "KeptExisting",
+          "MappedSourceConflict"
+        ]
+      }
+    ],
+    "Partial": [
+      {
+        "outcome": "FAILED",
+        "diagnostics": [
+          "MappedSourceConflict"
+        ]
+      },
+      {
+        "outcome": "IMPORTED",
+        "diagnostics": []
+      }
+    ],
+    "MultiOutput": [
+      {
+        "outcome": "IMPORTED",
+        "diagnostics": []
+      }
+    ],
+    "MultiRepeat": [
+      {
+        "outcome": "SKIPPED",
+        "diagnostics": [
+          "KeptExisting"
+        ]
+      }
+    ],
+    "FailedSave": [
+      {
+        "outcome": "FAILED",
+        "diagnostics": [
+          "ImportFailed"
+        ]
+      }
+    ],
+    "BeforeLocked": [
+      {
+        "outcome": "IMPORTED",
+        "diagnostics": []
+      }
+    ],
+    "LockedOverride": [
+      {
+        "outcome": "FAILED",
+        "diagnostics": [
+          "ImportFailed",
+          "ModifiedNotRolledBack"
+        ]
+      }
+    ],
+    "Cancel": [
+      {
+        "outcome": "IMPORTED",
+        "diagnostics": []
+      },
+      {
+        "outcome": "CANCELLED",
+        "diagnostics": []
+      },
+      {
+        "outcome": "CANCELLED",
+        "diagnostics": []
+      },
+      {
+        "outcome": "CANCELLED",
+        "diagnostics": []
+      }
+    ]
+  },
+  "cancelSnapshot": [
+    "<REItemOutcome.IMPORTED: 2>",
+    "<REItemOutcome.PENDING: 0>",
+    "<REItemOutcome.PENDING: 0>",
+    "<REItemOutcome.PENDING: 0>"
+  ],
+  "failedSaveLeft": [],
+  "parallelIntervals": [
+    [
+      1795849297.0885108,
+      1795849329.1428914
+    ],
+    [
+      1795849296.5324373,
+      1795849324.2856128
+    ]
+  ],
+  "reloaded": [
+    {
+      "mapping": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/Cancel/T_sm61_521_albd",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_chainsaw/environment/texture/sm61_521_albd.tex.143221013",
+        "game": "RE4",
+        "binding": "RE4",
+        "revision": "2026-04-07 11:39:50",
+        "expected": "/Script/Engine.Texture2D"
+      },
+      "asset": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/Cancel/T_sm61_521_albd",
+        "class": "Texture2D",
+        "sha": "a1b1abaada46fb005920c9a90766a17e94f3dd15334f1f2522ef4c7ce2107e57",
+        "width": 2048,
+        "height": 2048,
+        "importSource": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/streaming/_chainsaw/environment/texture/sm61_521_albd.tex.143221013"
+      }
+    },
+    {
+      "mapping": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/Flat/T_Linear_sm61_521_nrrc",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_chainsaw/environment/texture/sm61_521_nrrc.tex.143221013",
+        "game": "RE4",
+        "binding": "RE4",
+        "revision": "2026-04-07 11:39:50",
+        "expected": "/Script/Engine.Texture2D"
+      },
+      "asset": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/Flat/T_Linear_sm61_521_nrrc",
+        "class": "Texture2D",
+        "sha": "0c5de4ac084f236015ecf09da86a6b4de5eb06ab87e758c0293110b2fce6d580",
+        "width": 2048,
+        "height": 2048,
+        "importSource": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/streaming/_chainsaw/environment/texture/sm61_521_nrrc.tex.143221013"
+      }
+    },
+    {
+      "mapping": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/Flat/T_ms_sb0lgcp_albd",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/materiallibrary/megascans/custom/surface/tree_bark_sb0lgcp0/ms_sb0lgcp_albd.tex.143221013",
+        "game": "RE4",
+        "binding": "RE4",
+        "revision": "2026-04-07 11:39:50",
+        "expected": "/Script/Engine.Texture2D"
+      },
+      "asset": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/Flat/T_MS_sb0lgcp_ALBD",
+        "class": "Texture2D",
+        "sha": "94b2b00acbdf357f088e6f3f9ad3f47eb3fec397b85bd81144f13c5bb33e186a",
+        "width": 1024,
+        "height": 1024,
+        "importSource": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/streaming/materiallibrary/megascans/custom/surface/tree_bark_sb0lgcp0/ms_sb0lgcp_albd.tex.143221013"
+      }
+    },
+    {
+      "mapping": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/Locked/T_Linear_sm61_521_occ",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": true,
+        "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_chainsaw/environment/texture/sm61_521_occ.tex.143221013",
+        "game": "RE4",
+        "binding": "RE4",
+        "revision": "2026-04-07 11:39:50",
+        "expected": "/Script/Engine.Texture2D"
+      },
+      "asset": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/Locked/T_Linear_sm61_521_occ",
+        "class": "Texture2D",
+        "sha": "33d21c50dfdf6736ee1ac30e0b7b3331e6ee467d851e3ec254ac6b42f67413ed",
+        "width": 1024,
+        "height": 1024,
+        "importSource": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/streaming/_chainsaw/environment/texture/sm61_521_occ.tex.143221013"
+      }
+    },
+    {
+      "mapping": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/MultiOutput/A_sm61_521_0_48_sm61_521_c48",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_chainsaw/event/cs/csa013/csa013_s00/props/sm61_521_06/sm61_521.motlist.663",
+        "game": "RE4",
+        "binding": "RE4",
+        "revision": "2026-04-07 11:39:50",
+        "expected": "/Script/Engine.AnimSequence"
+      },
+      "asset": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/MultiOutput/A_sm61_521_0_48_sm61_521_c48",
+        "class": "AnimSequence",
+        "sha": "f5ccf29f9cb6d7bc38ae76bdfd220d8722a0ab2985b48d683528a71aa07cdb09",
+        "skeleton": "/Game/RE4Acceptance/Motion/mesh/SKEL_sm61_521_00.SKEL_sm61_521_00",
+        "trackCount": 10,
+        "length": 1.2000000476837158
+      }
+    },
+    {
+      "mapping": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/MultiOutput/A_sm61_521_1_50_sm61_521_c50",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_chainsaw/event/cs/csa013/csa013_s00/props/sm61_521_06/sm61_521.motlist.663",
+        "game": "RE4",
+        "binding": "RE4",
+        "revision": "2026-04-07 11:39:50",
+        "expected": "/Script/Engine.AnimSequence"
+      },
+      "asset": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/MultiOutput/A_sm61_521_1_50_sm61_521_c50",
+        "class": "AnimSequence",
+        "sha": "5078e06a7d8a190f01918bf64e77e27f7d9c725d842137e605b0c237aaf6e28b",
+        "skeleton": "/Game/RE4Acceptance/Motion/mesh/SKEL_sm61_521_00.SKEL_sm61_521_00",
+        "trackCount": 10,
+        "length": 1.7999999523162842
+      }
+    },
+    {
+      "mapping": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/Original/materiallibrary/megascans/custom/surface/tree_bark_sb0lgcp0/T_ms_sb0lgcp_albd",
+        "mode": "Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/materiallibrary/megascans/custom/surface/tree_bark_sb0lgcp0/ms_sb0lgcp_albd.tex.143221013",
+        "game": "RE4",
+        "binding": "RE4",
+        "revision": "2026-04-07 11:39:50",
+        "expected": "/Script/Engine.Texture2D"
+      },
+      "asset": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/Original/materiallibrary/megascans/custom/surface/tree_bark_sb0lgcp0/T_ms_sb0lgcp_albd",
+        "class": "Texture2D",
+        "sha": "8e0b8cf98ec62ec9736c4de89042b11205bdb701481475330b3786fbe22ece86",
+        "width": 1024,
+        "height": 1024,
+        "importSource": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/streaming/materiallibrary/megascans/custom/surface/tree_bark_sb0lgcp0/ms_sb0lgcp_albd.tex.143221013"
+      }
+    },
+    {
+      "mapping": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/ParallelA/T_ms_sb0lgcp_albd",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/materiallibrary/megascans/custom/surface/tree_bark_sb0lgcp0/ms_sb0lgcp_albd.tex.143221013",
+        "game": "RE4",
+        "binding": "RE4",
+        "revision": "2026-04-07 11:39:50",
+        "expected": "/Script/Engine.Texture2D"
+      },
+      "asset": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/ParallelA/T_ms_sb0lgcp_albd",
+        "class": "Texture2D",
+        "sha": "daea14e09b2fde8ba1b291e5c9235609f2624723ded259eeee4990252a8ec48e",
+        "width": 1024,
+        "height": 1024,
+        "importSource": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/streaming/materiallibrary/megascans/custom/surface/tree_bark_sb0lgcp0/ms_sb0lgcp_albd.tex.143221013"
+      }
+    },
+    {
+      "mapping": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/ParallelA/T_sm61_521_albd",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_chainsaw/environment/texture/sm61_521_albd.tex.143221013",
+        "game": "RE4",
+        "binding": "RE4",
+        "revision": "2026-04-07 11:39:50",
+        "expected": "/Script/Engine.Texture2D"
+      },
+      "asset": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/ParallelA/T_sm61_521_albd",
+        "class": "Texture2D",
+        "sha": "648c9b645f791ab2b8189ffa5d234b688043fcdd85de271be1a0fc8da7117d61",
+        "width": 2048,
+        "height": 2048,
+        "importSource": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/streaming/_chainsaw/environment/texture/sm61_521_albd.tex.143221013"
+      }
+    },
+    {
+      "mapping": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/ParallelB/T_Linear_sm61_521_atos",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/_chainsaw/environment/texture/sm61_521_atos.tex.143221013",
+        "game": "RE4",
+        "binding": "RE4",
+        "revision": "2026-04-07 11:39:50",
+        "expected": "/Script/Engine.Texture2D"
+      },
+      "asset": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/ParallelB/T_Linear_sm61_521_atos",
+        "class": "Texture2D",
+        "sha": "b2ad12f93f08b4b2c446984f697673c0605e2241abb745a58a755e45ff358d6a",
+        "width": 1024,
+        "height": 1024,
+        "importSource": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/streaming/_chainsaw/environment/texture/sm61_521_atos.tex.143221013"
+      }
+    },
+    {
+      "mapping": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/ParallelB/T_ms_sb0lgcp_albd",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/materiallibrary/megascans/custom/surface/tree_bark_sb0lgcp0/ms_sb0lgcp_albd.tex.143221013",
+        "game": "RE4",
+        "binding": "RE4",
+        "revision": "2026-04-07 11:39:50",
+        "expected": "/Script/Engine.Texture2D"
+      },
+      "asset": {
+        "target": "/Game/RE4Acceptance/Operations/Verified/ParallelB/T_ms_sb0lgcp_albd",
+        "class": "Texture2D",
+        "sha": "dababb74095dfebf281d996a3f62a9052507726a7e9694239953c41398807ba0",
+        "width": 1024,
+        "height": 1024,
+        "importSource": "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/streaming/materiallibrary/megascans/custom/surface/tree_bark_sb0lgcp0/ms_sb0lgcp_albd.tex.143221013"
+      }
+    }
+  ],
+  "cache": {
+    "pid": 43744,
+    "saved": "../../../../../../UEProject/G004/Saved_RE4OpsCache/",
+    "rows": [
+      {
+        "key": "RE4|RE4|materiallibrary/megascans/custom/surface/tree_bark_sb0lgcp0/ms_sb0lgcp_albd.tex||",
+        "case": "current",
+        "change": [],
+        "before": "<RECheckState.PASSED: 1>",
+        "after": "<RECheckState.PASSED: 1>",
+        "outcome": "<REItemOutcome.VALIDATED: 1>",
+        "issues": []
+      },
+      {
+        "key": "RE4|RE4|_chainsaw/environment/texture/sm61_521_albd.tex||",
+        "case": "staleBinding",
+        "change": [
+          "F:/Reverse/REEngine/RE4/22377325/source",
+          "F:/Reverse/REEngine/RE4/22377325/source_previous"
+        ],
+        "before": "<RECheckState.UNCHECKED: 0>",
+        "after": "<RECheckState.PASSED: 1>",
+        "outcome": "<REItemOutcome.VALIDATED: 1>",
+        "issues": []
+      },
+      {
+        "key": "RE4|RE4|_chainsaw/environment/texture/sm61_521_atos.tex||",
+        "case": "staleRevision",
+        "change": [
+          "2026-04-07 11:39:50",
+          "2026-04-07 11:39:50_previous"
+        ],
+        "before": "<RECheckState.UNCHECKED: 0>",
+        "after": "<RECheckState.PASSED: 1>",
+        "outcome": "<REItemOutcome.VALIDATED: 1>",
+        "issues": []
+      },
+      {
+        "key": "RE4|RE4|_chainsaw/environment/texture/sm61_521_nrrc.tex||",
+        "case": "staleDependencySize",
+        "change": [
+          "5570664",
+          "15570664",
+          "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/streaming/_chainsaw/environment/texture/sm61_521_nrrc.tex.143221013"
+        ],
+        "before": "<RECheckState.UNCHECKED: 0>",
+        "after": "<RECheckState.PASSED: 1>",
+        "outcome": "<REItemOutcome.VALIDATED: 1>",
+        "issues": []
+      },
+      {
+        "key": "RE4|RE4|_chainsaw/environment/texture/sm61_521_occ.tex||",
+        "case": "staleDependencyTime",
+        "change": [
+          "639314423680000000",
+          "639314423690000000",
+          "F:/Reverse/REEngine/RE4/22377325/source/natives/stm/streaming/_chainsaw/environment/texture/sm61_521_occ.tex.143221013"
+        ],
+        "before": "<RECheckState.UNCHECKED: 0>",
+        "after": "<RECheckState.PASSED: 1>",
+        "outcome": "<REItemOutcome.VALIDATED: 1>",
+        "issues": []
+      }
+    ]
+  },
+  "finalConflictMessages": [
+    {
+      "case": "ConflictKeep",
+      "outcome": "FAILED",
+      "issues": [
+        "MappedSourceConflict"
+      ]
+    },
+    {
+      "case": "ConflictOverride",
+      "outcome": "FAILED",
+      "issues": [
+        "MappedSourceConflict"
+      ]
+    },
+    {
+      "case": "OwnerRepeat",
+      "outcome": "SKIPPED",
+      "issues": [
+        "KeptExisting"
+      ]
+    }
+  ]
+}

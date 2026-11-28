@@ -643,6 +643,25 @@ static void AddMappingIssues(FREItemResult& Result, const TArray<FREImportMappin
 	}
 }
 
+// The saved task result identifies the catalog entry that owns this main output.
+static bool CheckMappedSource(const FString& Target, FREItemResult& Result)
+{
+	FString Json;
+	if (!GConfig->GetString(*Target, TEXT("Result"), Json, MappingConfig()) || !FPackageName::DoesPackageExist(Target))
+	{
+		return true;
+	}
+	FREItemResult Recorded;
+	if (FJsonObjectConverter::JsonObjectStringToUStruct(Json, &Recorded) && Recorded.Key == Result.Key)
+	{
+		return true;
+	}
+	RE2UE::Issue(Result, TEXT("MappedSourceConflict"), TEXT("Preflight"), Target,
+	    NSLOCTEXT("RE2UE", "MappedSourceConflict", "The existing asset's recorded source does not match this catalog entry.").ToString(),
+	    NSLOCTEXT("RE2UE", "MappedSourceConflictAction", "Use original-path mode or a different target folder.").ToString());
+	return false;
+}
+
 // Override is off. When the target identifies a single compatible asset, keep it without reading the source.
 static void CheckExistingMainAsset(const FREAssetEntry& Entry, const RE2UE::FREPrepareReuse& Reuse, FREItemResult& Result)
 {
@@ -706,6 +725,11 @@ static void CheckExistingMainAsset(const FREAssetEntry& Entry, const RE2UE::FREP
 		return;
 	}
 
+	if (!CheckMappedSource(Result.MainAsset, Result))
+	{
+		Result.MainAsset.Reset();
+		return;
+	}
 	Result.Outcome = EREItemOutcome::Skipped;
 	RE2UE::Issue(Result, TEXT("KeptExisting"), TEXT("Import"), Result.MainAsset,
 	    NSLOCTEXT("RE2UE", "KeptTheExistingMainAssetWithoutReadingSourcesOr", "Kept the existing main asset without reading sources or dependencies").ToString(),
@@ -848,7 +872,7 @@ bool URE2UESubsystem::Tick(float)
 			if (bKeepExisting)
 			{
 				CheckExistingMainAsset(Entry, Reuse, Seed.Result);
-				if (Seed.Result.Outcome == EREItemOutcome::Skipped && Job->Library->Game == TEXT("DMC5") && Entry.Type == TEXT("mesh"))
+				if (Seed.Result.Outcome == EREItemOutcome::Skipped && (Job->Library->Game == TEXT("DMC5") || Job->Library->Game == TEXT("RE4")) && Entry.Type == TEXT("mesh"))
 				{
 					// Old mappings predate shadow outputs. Inspect the bound source once when it is available.
 					FString Shadow, Source, Error;
@@ -1136,7 +1160,7 @@ bool URE2UESubsystem::Tick(float)
 	}
 	else if (Job->bImport && Result.Outcome == EREItemOutcome::Failed)
 	{
-		if (Job->Request.bReplaceExisting)
+		if (Job->Request.bReplaceExisting && bSourceMatches)
 		{
 			for (const auto& Target : RE2UE::Targets(Prepared, Job->Request))
 			{
