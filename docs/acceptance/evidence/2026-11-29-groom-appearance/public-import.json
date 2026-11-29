@@ -1,0 +1,464 @@
+{
+  "mode": "import",
+  "items": [
+    {
+      "source": "_mercenaries/character/ch/chj0/chj000/21/chj000_21_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Mercenaries/Character/ch/chj0/chj000/21/GR_chj000_21_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Mercenaries/Character/ch/chj0/chj000/21/MI_Groom_chj000_21_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_REGroomRandomColor_Opaque_OneSided_2f6c192c47625471e7553169b120d8ca",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Mercenaries/Character/ch/chj0/chj000/21/GR_chj000_21_strand_Collision",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Mercenaries/Character/ch/chj0/chj000/21/GR_chj000_21_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "_mercenaries/character/ch/cha8/cha800/21/cha800_21_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Mercenaries/Character/ch/cha8/cha800/21/GR_cha800_21_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Mercenaries/Character/ch/cha8/cha800/21/MI_Groom_cha800_21_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_REGroomRegolith_Opaque_OneSided_b7b4f58de15e79df651d002fc8aa1c70",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Mercenaries/Character/ch/cha8/cha800/21/GR_cha800_21_strand_Collision",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Mercenaries/Character/ch/cha8/cha800/21/GR_cha800_21_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "_chainsaw/character/ch/cha3/cha300/21/cha300_21_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha3/cha300/21/GR_cha300_21_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha3/cha300/21/MI_Groom_cha300_21_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_REGroomRandomColor_Opaque_OneSided_2f6c192c47625471e7553169b120d8ca",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha3/cha300/21/GR_cha300_21_strand_Collision",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha3/cha300/21/GR_cha300_21_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "_chainsaw/character/ch/cha3/cha300/22/cha300_22_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha3/cha300/22/GR_cha300_22_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha3/cha300/22/MI_Groom_cha300_22_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_REGroomRandomColor_Opaque_OneSided_2f6c192c47625471e7553169b120d8ca",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha3/cha300/22/GR_cha300_22_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "_chainsaw/character/ch/cha2/cha200/21/cha200_21_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha2/cha200/21/GR_cha200_21_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha2/cha200/21/MI_Groom_cha200_21_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_REGroomRegolith_Opaque_OneSided_b7b4f58de15e79df651d002fc8aa1c70",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha2/cha200/21/GR_cha200_21_strand_Collision",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha2/cha200/21/GR_cha200_21_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "_chainsaw/character/ch/cha1/cha103/21/cha103_21_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha103/21/GR_cha103_21_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha103/21/MI_Groom_cha103_21_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_REGroomRegolith_Opaque_OneSided_b7b4f58de15e79df651d002fc8aa1c70",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha103/21/GR_cha103_21_strand_Collision",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha103/21/GR_cha103_21_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "_chainsaw/character/ch/cha1/cha102/21/cha102_21_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha102/21/GR_cha102_21_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_chainsaw/character/ch/cha1/cha102/21/T_cha102_21_hair_alb",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha102/21/MI_Groom_cha102_21_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_REGroomColorMap_Opaque_OneSided_a9e6780bd2c37b8b88df061e2f24b997",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha102/21/GR_cha102_21_strand_Collision",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha102/21/GR_cha102_21_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": [
+        [
+          "SinglePointStrands",
+          "5 single-point curves have no drawable segments."
+        ]
+      ]
+    },
+    {
+      "source": "_chainsaw/character/ch/cha1/cha100/21/cha100_21_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/GR_cha100_21_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/MI_Groom_cha100_21_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_REGroomRegolith_Opaque_OneSided_b7b4f58de15e79df651d002fc8aa1c70",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/GR_cha100_21_strand_Collision",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/GR_cha100_21_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "_chainsaw/character/ch/cha0/cha007/21/cha007_21_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha007/21/GR_cha007_21_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha007/21/MI_Groom_cha007_21_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_REGroomRegolith_Opaque_OneSided_b7b4f58de15e79df651d002fc8aa1c70",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha007/21/GR_cha007_21_strand_Collision",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha007/21/GR_cha007_21_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": [
+        [
+          "SinglePointStrands",
+          "80 single-point curves have no drawable segments."
+        ]
+      ]
+    },
+    {
+      "source": "_chainsaw/character/ch/cha0/cha006/21/cha006_21_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha006/21/GR_cha006_21_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha006/21/MI_Groom_cha006_21_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_REGroomRandomColor_Opaque_OneSided_2f6c192c47625471e7553169b120d8ca",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha006/21/GR_cha006_21_strand_Collision",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha006/21/GR_cha006_21_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "_chainsaw/character/ch/cha0/cha005/21/cha005_21_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha005/21/GR_cha005_21_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha005/21/MI_Groom_cha005_21_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_REGroomRegolith_Opaque_OneSided_b7b4f58de15e79df651d002fc8aa1c70",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha005/21/GR_cha005_21_strand_Collision",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha005/21/GR_cha005_21_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": [
+        [
+          "SinglePointStrands",
+          "1848 single-point curves have no drawable segments."
+        ]
+      ]
+    },
+    {
+      "source": "_chainsaw/character/ch/cha0/cha000/21/cha000_21_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha000/21/GR_cha000_21_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha000/21/MI_Groom_cha000_21_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_REGroomRegolith_Opaque_OneSided_b7b4f58de15e79df651d002fc8aa1c70",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha000/21/GR_cha000_21_strand_Collision",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha0/cha000/21/GR_cha000_21_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "_chainsaw/character/ch/cha1/cha100/21/cha100_21.mesh",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/SK_cha100_21",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/MI_mat_scalp",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/SK_cha100_21",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/SKEL_cha100_21",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_chainsaw/character/ch/cha1/cha100/21/GR_cha100_21_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_chainsaw/character/ch/cha1/cha100/21/MI_Groom_cha100_21_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/MaterialRoutes/MR_REGroomRegolith_Opaque_OneSided_b7b4f58de15e79df651d002fc8aa1c70",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_chainsaw/character/ch/cha1/cha100/21/GR_cha100_21_strand_Collision",
+        "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/GB_cha100_21_42435434408b"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": [
+        [
+          "DefaultMaterialSlot",
+          "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+        ],
+        [
+          "DefaultOpacity",
+          "No supported opacity mask is available. The material will be imported as opaque."
+        ],
+        [
+          "ApproximateMaterial",
+          "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        ]
+      ]
+    },
+    {
+      "source": "character/ch/ch01/ch0100/22/ch0100_22.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/GR_ch0100_22",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_a_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_b_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_c_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_Linear_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/MI_Groom_ch0100_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/MaterialRoutes/MR_REGroomEmissive_Opaque_OneSided_429d6df8cfa4a6c88bbfd604bd229998",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/GR_ch0100_22"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "character/ch/ch01/ch0106/22/ch0106_22.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0106/22/GR_ch0106_22",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_a_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_b_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_c_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_Linear_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0106/22/MI_Groom_ch0106_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/MaterialRoutes/MR_REGroomEmissive_Opaque_OneSided_429d6df8cfa4a6c88bbfd604bd229998",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0106/22/GR_ch0106_22"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "character/ch/ch01/ch0110/22/ch0110_22.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0110/22/GR_ch0110_22",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_a_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_b_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_c_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_Linear_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0110/22/MI_Groom_ch0110_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/MaterialRoutes/MR_REGroomEmissive_Opaque_OneSided_429d6df8cfa4a6c88bbfd604bd229998",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0110/22/GR_ch0110_22"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "character/ch/ch01/ch0103/22/ch0103_22.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0103/22/GR_ch0103_22",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_a_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_b_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_c_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_Linear_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0103/22/MI_Groom_ch0103_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/MaterialRoutes/MR_REGroomEmissive_Opaque_OneSided_429d6df8cfa4a6c88bbfd604bd229998",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0103/22/GR_ch0103_22"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "character/ch/ch09/ch0900/22/ch0900_22_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch09/ch0900/22/GR_ch0900_22_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_a_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_b_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_c_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_Linear_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch09/ch0900/22/MI_Groom_ch0900_22_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/MaterialRoutes/MR_REGroomGradientTexture_Opaque_OneSided_b9ccfa490a7c1a0d1304bc0ee60d9758",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch09/ch0900/22/GR_ch0900_22_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "character/ch/ch09/ch0950/22/ch0950_22_strand.strands",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch09/ch0950/22/GR_ch0950_22_strand",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch09/ch0950/22/T_ch0950_22_strand_gradienttexture_a",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch09/ch0950/22/T_ch0950_22_strand_gradienttexture_b",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch09/ch0950/22/T_ch0950_22_strand_gradienttexture_c",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_Linear_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch09/ch0950/22/MI_Groom_ch0950_22_strand",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/MaterialRoutes/MR_REGroomGradientTexture_Opaque_OneSided_b9ccfa490a7c1a0d1304bc0ee60d9758",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch09/ch0950/22/GR_ch0950_22_strand"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": []
+    },
+    {
+      "source": "character/ch/ch01/ch0100/10/ch0100_10.mesh",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/SK_ch0100_10",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/T_ch0100_10_head_tooth_albd",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/T_Linear_ch0100_10_head_tooth_nrmr",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_Linear_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/T_ch0100_10_head_face_albd",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/T_Linear_ch0100_10_head_face_nrmr",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/T_ch0100_10_head_eyebrows_albd",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_Linear_nullnormalroughnessocclusion",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/T_Linear_ch0100_10_head_eyebrows_atoc",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/T_ch0100_10_head_eyelash_albd",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/T_Linear_ch0100_10_head_eyelash_atoc",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/T_ch0100_10_head_eyelash_lower_albd",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/mastermaterial/textures/eyetextures/T_Linear_tearline_nrm",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/MI_ch0100_10_Tooth",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/MI_Face_mat",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/MI_ch0100_10_Eyebrows",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/MI_ch0100_10_Eyelash",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_67986f87538356bb16c987b6b5f34512",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/MI_ch0100_10_Eyelash_lower",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/MI_EyeBall_L_Mat",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/MI_EyeBall_R_Mat",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/MI_EyeShell_Mat",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/SK_ch0100_10",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/SKEL_ch0100_10",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/GR_ch0100_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_a_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_b_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_c_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/systems/rendering/T_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/MI_Groom_ch0100_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/MaterialRoutes/MR_REGroomEmissive_Opaque_OneSided_429d6df8cfa4a6c88bbfd604bd229998",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/GB_ch0100_10_fa2cc1a75614",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0103/22/GR_ch0103_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0103/22/MI_Groom_ch0103_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/GB_ch0100_10_deeb5b8874a1",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0106/22/GR_ch0106_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0106/22/MI_Groom_ch0106_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/GB_ch0100_10_be20431a348a",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0110/22/GR_ch0110_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0110/22/MI_Groom_ch0110_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/GB_ch0100_10_77cf4f5a23d1"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": [
+        [
+          "MissingSource",
+          "The specified file version is missing; other versions will not be used automatically"
+        ],
+        [
+          "SharedMaterialFile",
+          "A material file in the same folder was matched by material name."
+        ],
+        [
+          "DefaultMaterialSlot",
+          "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+        ],
+        [
+          "DefaultMaterialSlot",
+          "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+        ],
+        [
+          "SurfaceApproximation",
+          "The observed eye shell uses its source UV0 outline/fill occlusion as translucent background attenuation with native UE surface highlights. Source HDR background blur, depth gating, fake specular, light-list response, SpecularClamp and debug views are not reproduced; normal strength uses a normalized native approximation."
+        ],
+        [
+          "ApproximateMaterial",
+          "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        ]
+      ]
+    },
+    {
+      "source": "character/prefab/ch05000/cospa2010/ch05000_parts_hair_strand2hair_strand_cospa2010.pfb",
+      "main": "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/prefab/ch05000/cospa2010/L_ch05000_parts_hair_strand2hair_strand_cospa2010",
+      "assets": [
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/T_ch0100_10_head_tooth_albd",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/T_Linear_ch0100_10_head_tooth_nrmr",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/systems/rendering/T_Linear_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/T_ch0100_10_head_face_albd",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/T_Linear_ch0100_10_head_face_nrmr",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/T_ch0100_10_head_eyebrows_albd",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/systems/rendering/T_Linear_nullnormalroughnessocclusion",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/T_Linear_ch0100_10_head_eyebrows_atoc",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/T_ch0100_10_head_eyelash_albd",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/T_Linear_ch0100_10_head_eyelash_atoc",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/T_ch0100_10_head_eyelash_lower_albd",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/mastermaterial/textures/eyetextures/T_Linear_tearline_nrm",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/MI_ch0100_10_Tooth",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/MI_Face_mat",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/MI_ch0100_10_Eyebrows",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/MI_ch0100_10_Eyelash",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_67986f87538356bb16c987b6b5f34512",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/MI_ch0100_10_Eyelash_lower",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/MI_EyeBall_L_Mat",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/MI_EyeBall_R_Mat",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/MI_EyeShell_Mat",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/SK_ch0100_10",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/SKEL_ch0100_10",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/22/GR_ch0100_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_a_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_b_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/22/T_ch0100_22_strand_gradienttexture_c_v3",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/systems/rendering/T_nullwhite",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/22/MI_Groom_ch0100_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/MaterialRoutes/MR_REGroomEmissive_Opaque_OneSided_429d6df8cfa4a6c88bbfd604bd229998",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/GB_ch0100_10_7df4e8a6497f",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0103/22/GR_ch0103_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0103/22/MI_Groom_ch0103_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/GB_ch0100_10_8fe0290dae51",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0106/22/GR_ch0106_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0106/22/MI_Groom_ch0106_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/GB_ch0100_10_5c9a3b6b86ac",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0110/22/GR_ch0110_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0110/22/MI_Groom_ch0110_22",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/SceneAssets/character/ch/ch01/ch0100/10/Bindings/96d70f136042d4e7729f74eba785411b/GB_ch0100_10_b8781f95fec7",
+        "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/prefab/ch05000/cospa2010/L_ch05000_parts_hair_strand2hair_strand_cospa2010"
+      ],
+      "outcome": "<REItemOutcome.IMPORTED: 2>",
+      "issues": [
+        [
+          "MissingSource",
+          "The specified file version is missing; other versions will not be used automatically"
+        ],
+        [
+          "SharedMaterialFile",
+          "A material file in the same folder was matched by material name."
+        ],
+        [
+          "DefaultMaterialSlot",
+          "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+        ],
+        [
+          "DefaultMaterialSlot",
+          "A surface input is unavailable. The material will use a constant color or a flat normal for that input."
+        ],
+        [
+          "SurfaceApproximation",
+          "The observed eye shell uses its source UV0 outline/fill occlusion as translucent background attenuation with native UE surface highlights. Source HDR background blur, depth gating, fake specular, light-list response, SpecularClamp and debug views are not reproduced; normal strength uses a normalized native approximation."
+        ],
+        [
+          "ApproximateMaterial",
+          "Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+        ],
+        [
+          "UnsupportedSceneComponent",
+          "app.CharacterHairParts: 1 source components are not recreated. Their scene nodes are retained."
+        ],
+        [
+          "UnsupportedSceneComponent",
+          "app.StrandsConfigure: 1 source components are not recreated. Their scene nodes are retained."
+        ],
+        [
+          "UnsupportedSceneComponent",
+          "app.TimelineEventResetSimulationRegister: 1 source components are not recreated. Their scene nodes are retained."
+        ],
+        [
+          "UnsupportedSceneComponent",
+          "app.WindStrandSetting: 1 source components are not recreated. Their scene nodes are retained."
+        ]
+      ]
+    }
+  ],
+  "done": true
+}
