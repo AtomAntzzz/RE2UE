@@ -393,7 +393,9 @@ void FREImportChanges::Cleanup(FREItemResult& Result) const
 	}
 }
 
-bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& Completed, FREItemResult& Result, FREImportChanges* SceneChanges, TFunctionRef<void(FText, int32, int32)> Progress)
+namespace RE2UE
+{
+static bool ImportPrimary(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& Completed, FREItemResult& Result, FREImportChanges* SceneChanges, TFunctionRef<void(FText, int32, int32)> Progress, const FString* GroomOwner, USkeletalMesh* GroomMesh)
 {
 	if (Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || (IsPlayerLocomotionBank(Prepared.LogicalPath) && Request.AnimationOptions.UsesPlayerLocomotion(Request.LocomotionTargetMesh)))
 	{
@@ -646,7 +648,17 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		    NSLOCTEXT("RE2UE", "SelectMaterialDefinitions", "Select an MDF containing material definitions.").ToString());
 		return false;
 	}
-	const TArray<FREAssetTarget> Plan = Targets(Prepared, Request);
+	TArray<FREAssetTarget> Plan = Targets(Prepared, Request);
+	FString BindingPackage;
+	if (GroomOwner)
+	{
+		Plan.Last().bDependency = true;
+		if (GroomMesh)
+		{
+			BindingPackage = GroomBindingPackage(Request, *GroomOwner, Prepared.LogicalPath);
+			Plan.Insert(FREAssetTarget{BindingPackage, *GroomOwner + TEXT("|") + Prepared.Source, UGroomBindingAsset::StaticClass(), true}, 0);
+		}
+	}
 	TSet<FString> KeptDependencies;
 	for (const auto& Target : Plan)
 	{
@@ -775,7 +787,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		}
 	}
 	const FString MainPackage = Plan.Last().Package;
-	const bool bMultipleOutputs = Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("mdf2") || bChain || !Prepared.OwnedGrooms.IsEmpty();
+	const bool bMultipleOutputs = Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("mdf2") || bChain || GroomMesh;
 	const FString ShadowPackage = Prepared.ShadowMesh ? TargetPackage(Request, Prepared.LogicalPath, TEXT("SH_")) : FString();
 	const bool bShadowExists = !Prepared.ShadowMesh || (ExistingAsset(ShadowPackage) && FPackageName::DoesPackageExist(ShadowPackage));
 	const bool bAllOutputsExist =
@@ -1115,35 +1127,25 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			}
 		}
 	}
-	auto ImportGroom = [&](const FREPreparedAsset& Hair) -> UGroomAsset*
+	if (Prepared.Type == TEXT("strands"))
 	{
 		bool bWrite;
-		auto* Groom = CastChecked<UGroomAsset>(Acquire(GroomPackage(Request, Hair.LogicalPath), UGroomAsset::StaticClass(), bWrite));
-		return !bWrite || BuildGroom(*Groom, Hair) ? Groom : nullptr;
-	};
-	if (Prepared.Type == TEXT("strands") && !ImportGroom(Prepared))
-	{
-		return Fail(Prepared.Source, TEXT("Unreal could not build the groom curves."));
-	}
-	for (const auto& Hair : Prepared.OwnedGrooms)
-	{
-		UGroomAsset* Groom = ImportGroom(*Hair);
-		if (!Groom) return Fail(Hair->Source, TEXT("Unreal could not build the groom curves."));
-		if (Prepared.Mesh.Bones.IsEmpty()) continue;
-		const FString BindingPackage = GroomBindingPackage(Request, Prepared.LogicalPath, Hair->LogicalPath);
-		bool bWrite;
-		auto* Binding = CastChecked<UGroomBindingAsset>(Acquire(BindingPackage, UGroomBindingAsset::StaticClass(), bWrite));
-		if (bWrite)
+		auto* Groom = CastChecked<UGroomAsset>(Acquire(MainPackage, UGroomAsset::StaticClass(), bWrite));
+		if (bWrite && !BuildGroom(*Groom, Prepared)) return Fail(Prepared.Source, TEXT("Unreal could not build the groom curves."));
+		if (GroomMesh)
 		{
-			auto* Mesh = CastChecked<USkeletalMesh>(ExistingAsset(MainPackage));
-			UObject* Inputs[] = {Mesh, Groom};
-			FAssetCompilingManager::Get().FinishCompilationForObjects(Inputs);
-			Binding->SetGroom(Groom);
-			Binding->SetTargetSkeletalMesh(Mesh);
-			Binding->Build();
-			UObject* Outputs[] = {Binding};
-			FAssetCompilingManager::Get().FinishCompilationForObjects(Outputs);
-			if (!Binding->IsValid()) return Fail(BindingPackage, TEXT("Unreal could not bind the groom roots to the skeletal mesh."));
+			auto* Binding = CastChecked<UGroomBindingAsset>(Acquire(BindingPackage, UGroomBindingAsset::StaticClass(), bWrite));
+			if (bWrite)
+			{
+				UObject* Inputs[] = {GroomMesh, Groom};
+				FAssetCompilingManager::Get().FinishCompilationForObjects(Inputs);
+				Binding->SetGroom(Groom);
+				Binding->SetTargetSkeletalMesh(GroomMesh);
+				Binding->Build();
+				UObject* Outputs[] = {Binding};
+				FAssetCompilingManager::Get().FinishCompilationForObjects(Outputs);
+				if (!Binding->IsValid()) return Fail(BindingPackage, TEXT("Unreal could not bind the groom roots to the skeletal mesh."));
+			}
 		}
 	}
 	FAssetCompilingManager::Get().FinishCompilationForObjects(ToSave);
@@ -1196,5 +1198,37 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	}
 	Result.MainAsset = MainPackage;
 	Result.Outcome = EREItemOutcome::Imported;
+	return true;
+}
+} // namespace RE2UE
+
+bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest& Request, TSet<FString>& Completed, FREItemResult& Result, FREImportChanges* SceneChanges, TFunctionRef<void(FText, int32, int32)> Progress)
+{
+	// Save the model before building its optional hairstyles. Each hairstyle has its own rollback set.
+	auto Hairstyles = MoveTemp(Prepared.OwnedGrooms);
+	const bool bImported = ImportPrimary(Prepared, Request, Completed, Result, SceneChanges, Progress, nullptr, nullptr);
+	Prepared.OwnedGrooms = MoveTemp(Hairstyles);
+	if (!bImported || Prepared.OwnedGrooms.IsEmpty()) return bImported;
+
+	Result.Assets.AddUnique(Result.MainAsset);
+	FREOperationRequest Child = Request;
+	Child.bReplaceExisting = Request.ShouldReplaceDependencies();
+	auto* Mesh = Cast<USkeletalMesh>(ExistingAsset(Result.MainAsset));
+	for (const auto& Hair : Prepared.OwnedGrooms)
+	{
+		FREItemResult ChildResult;
+		const bool bBuilt = ImportPrimary(*Hair, Child, Completed, ChildResult, SceneChanges, Progress, &Prepared.LogicalPath, Mesh);
+		for (const auto& IssueDetail : ChildResult.Issues)
+		{
+			if (IssueDetail.Code != TEXT("KeptExisting"))
+				Issue(Result, IssueDetail.Code, IssueDetail.Stage, IssueDetail.Path, IssueDetail.Message, IssueDetail.Action, false);
+		}
+		if (bBuilt)
+		{
+			Result.Assets.AddUnique(ChildResult.MainAsset);
+			for (const FString& Package : ChildResult.Assets) Result.Assets.AddUnique(Package);
+			if (ChildResult.Outcome == EREItemOutcome::Imported) Result.Outcome = EREItemOutcome::Imported;
+		}
+	}
 	return true;
 }

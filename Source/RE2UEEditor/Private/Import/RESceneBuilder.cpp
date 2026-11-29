@@ -124,6 +124,8 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 	TMap<FString, FString> Identities;
 	for (const auto& Target : Plan)
 	{
+		// Each optional hairstyle preflights its own targets without blocking the containing world.
+		if (Target.Class == UGroomAsset::StaticClass() || Target.Class == UGroomBindingAsset::StaticClass()) continue;
 		FText Reason;
 		if (!Target.Package.StartsWith(TEXT("/Game/")) || !FPackageName::IsValidLongPackageName(Target.Package, false, &Reason))
 		{
@@ -169,6 +171,7 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 	const auto ChildRequest = SceneDependencyRequest(Request);
 	FREImportChanges Changes;
 	TMap<FString, UObject*> Meshes;
+	TSet<FString> ImportedGroomOutputs;
 	for (const auto& Pair : Prepared.SceneMeshes)
 	{
 		auto& Child = *Pair.Value;
@@ -177,7 +180,7 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 			continue;
 		}
 		const FString Package = Targets(Child, ChildRequest).Last().Package;
-		if (Completed.Contains(Package))
+		if (Child.OwnedGrooms.IsEmpty() && Completed.Contains(Package))
 		{
 			Meshes.Add(Pair.Key, ExistingAsset(Package));
 			continue;
@@ -189,6 +192,7 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 		if (bReady && ImportPrepared(Child, ChildRequest, Completed, ChildResult, &Changes))
 		{
 			Meshes.Add(Pair.Key, ExistingAsset(ChildResult.MainAsset));
+			if (!Child.OwnedGrooms.IsEmpty()) ImportedGroomOutputs.Append(ChildResult.Assets);
 		}
 		else
 		{
@@ -373,8 +377,10 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 			{
 				const auto& Child = *Prepared.SceneMeshes.FindChecked(SceneMeshIdentity(Ref));
 				const FString BindingPath = GroomBindingPackage(ChildRequest, Child.LogicalPath, Ref.Strands);
-				auto* Binding = Cast<UGroomBindingAsset>(ExistingAsset(BindingPath));
-				if (!Binding || !Binding->IsValid() || Binding->GetTargetSkeletalMesh() != Mesh)
+				const bool bPreparedHair = Child.OwnedGrooms.ContainsByPredicate([&](const auto& Hair) { return Hair->LogicalPath == Ref.Strands; });
+				auto* Binding = bPreparedHair && ImportedGroomOutputs.Contains(BindingPath) ? Cast<UGroomBindingAsset>(ExistingAsset(BindingPath)) : nullptr;
+				if (!Binding || !Binding->IsValid() || Binding->GetTargetSkeletalMesh() != Mesh ||
+				    Binding->GetGroom() != ExistingAsset(GroomPackage(ChildRequest, Ref.Strands)))
 				{
 					Problem(TEXT("UnresolvedSceneGroom"), Ref.Strands,
 					    FString::Printf(TEXT("No valid groom binding for %s on %s (%s)."), *Ref.Strands, *Node.Name, *Ref.Mesh), false);

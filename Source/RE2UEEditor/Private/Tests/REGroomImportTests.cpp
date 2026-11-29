@@ -1,8 +1,16 @@
 #include "Import/REAssetBuilder.h"
 #include "Import/RECoordinates.h"
 #include "Import/REGroomBuilder.h"
+#include "Operations/REScenePreparation.h"
 #include "Engine/SkeletalMesh.h"
 #include "AssetCompilingManager.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/Texture2D.h"
+#include "Engine/World.h"
+#include "Engine/Level.h"
+#include "GroomComponent.h"
+#include "HAL/FileManager.h"
+#include "Misc/PackageName.h"
 #include "GroomAsset.h"
 #include "GroomBindingAsset.h"
 #include "HairDescription.h"
@@ -157,6 +165,91 @@ bool FREGroomMeshBindingTest::RunTest(const FString& Game)
 		for (const auto& Group : Roots->GetGroupInfos()) RenderRoots += Group.RenRootCount;
 		TestEqual(TEXT("Every render strand has a projected root"), RenderRoots, Hair->Strands.CurvePointCounts.Num());
 		AddInfo(FString::Printf(TEXT("%s: %d render roots bound to %s"), *Groom->GetName(), RenderRoots, *Mesh->GetName()));
+	}
+	if (!bRE4)
+	{
+		// A name conflict on one optional binding must leave the model and the other three styles usable.
+		Request.ImportRoot = TEXT("/Game/RE2UEAcceptance/GroomConflict/") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
+		const auto& First = *Owner.OwnedGrooms[0];
+		const FString Conflict = RE2UE::GroomBindingPackage(Request, Owner.LogicalPath, First.LogicalPath);
+		NewObject<UTexture2D>(CreatePackage(*Conflict), *FPackageName::GetShortName(Conflict), RF_Public | RF_Standalone);
+		Result = Owner.Result;
+		Completed.Reset();
+		if (!TestTrue(TEXT("Conflict leaves the mesh import successful"), RE2UE::ImportPrepared(Owner, Request, Completed, Result))) return false;
+		TestTrue(TEXT("Saved main mesh"), FPackageName::DoesPackageExist(Result.MainAsset));
+		TestTrue(TEXT("Reports conflicting binding"), Result.Issues.ContainsByPredicate([&](const FREIssue& I) { return I.Code == TEXT("TypeConflict") && I.Path == Conflict; }));
+		TestFalse(TEXT("Conflicting hairstyle was not partly saved"), FPackageName::DoesPackageExist(RE2UE::GroomPackage(Request, First.LogicalPath)));
+		for (int32 I = 1; I < Owner.OwnedGrooms.Num(); ++I)
+		{
+			const auto& Sibling = *Owner.OwnedGrooms[I];
+			TestTrue(TEXT("Saved sibling groom"), FPackageName::DoesPackageExist(RE2UE::GroomPackage(Request, Sibling.LogicalPath)));
+			TestTrue(TEXT("Saved sibling binding"), FPackageName::DoesPackageExist(RE2UE::GroomBindingPackage(Request, Owner.LogicalPath, Sibling.LogicalPath)));
+		}
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREGroomMissingBindingTest, "RE2UE.Groom.Optional.MissingBindingOnReimport", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREGroomMissingBindingTest::RunTest(const FString&)
+{
+	FREAssetLibrary Library;
+	Library.Game = Library.Id = TEXT("PRAGMATA");
+	Library.Versions = {{TEXT("PFB_VERSION"), TEXT("18")}, {TEXT("MESH_VERSION"), TEXT("251121828")},
+	    {TEXT("STRANDS_VERSION"), TEXT("31")}, {TEXT("SBD_VERSION"), TEXT("251121870")}};
+	FRESourceBinding Binding;
+	Binding.Game = Binding.LibraryId = Library.Id;
+	Binding.Platform = TEXT("stm");
+	const FString Token = FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	Binding.Root = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("GroomFixtures") / Token);
+	const FString Source = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_GROOM_SOURCE_PRAGMATA"));
+	const FString Model = TEXT("character/ch/ch01/ch0100/10/ch0100_10.mesh");
+	const FString Hair = TEXT("character/ch/ch01/ch0106/22/ch0106_22.strands");
+	const FString Sbd = TEXT("character/ch/ch01/ch0106/22/ch0106_22_strandsbindingdata.sbd.251121870");
+	FREAssetEntry Entry;
+	Entry.Type = TEXT("pfb");
+	Entry.Path = Entry.Key = TEXT("character/prefab/ch05000/cospa0010/ch05000_parts_hair_strand2hair_strand_cospa0010.pfb");
+	for (auto Relative : {Model + TEXT(".251121828"), Hair + TEXT(".31"), Sbd, Entry.Path + TEXT(".18")})
+	{
+		Relative = TEXT("natives/stm") / Relative;
+		IFileManager::Get().MakeDirectory(*FPaths::GetPath(Binding.Root / Relative), true);
+		if (!TestEqual(TEXT("Copy costume fixture ") + Relative, IFileManager::Get().Copy(*(Binding.Root / Relative), *(Source / Relative)), COPY_OK)) return false;
+	}
+	FREOperationRequest Request;
+	const FString Destination = TEXT("/Game/RE2UEAcceptance/GroomMissingBinding/") + Token;
+	Request.bReplaceExisting = true;
+	Request.SceneOptions.bImportMeshMaterials = false;
+	Request.SceneOptions.bImportMeshLODs = false;
+	for (int32 Phase = 0; Phase < 3; ++Phase)
+	{
+		const bool bConflict = Phase == 0;
+		const bool bRemoveBinding = Phase == 2;
+		Request.ImportRoot = Destination / (bConflict ? TEXT("TypeConflict") : TEXT("Reimport"));
+		if (bRemoveBinding && !TestTrue(TEXT("Remove only the fixture SBD"), IFileManager::Get().Delete(*(Binding.Root / TEXT("natives/stm") / Sbd)))) return false;
+		auto Scene = RE2UE::Prepare(Library, Entry, Binding, true, nullptr, nullptr, {}, false, EREMeshReadMode::Full, false, &Request);
+		if (bConflict)
+		{
+			if (!TestEqual(TEXT("One costume mesh"), Scene.SceneMeshes.Num(), 1)) return false;
+			const auto& Child = *Scene.SceneMeshes.CreateConstIterator().Value();
+			const FString ConflictingPath = RE2UE::GroomBindingPackage(RE2UE::SceneDependencyRequest(Request), Child.LogicalPath, Hair);
+			NewObject<UTexture2D>(CreatePackage(*ConflictingPath), *FPackageName::GetShortName(ConflictingPath), RF_Public | RF_Standalone);
+		}
+		FREItemResult Result = Scene.Result;
+		TSet<FString> Completed;
+		if (!TestEqual(TEXT("Costume validates"), Result.Outcome, EREItemOutcome::Validated) ||
+		    !TestTrue(TEXT("Costume imports"), RE2UE::ImportPrepared(Scene, Request, Completed, Result))) return false;
+		auto* World = CastChecked<UWorld>(RE2UE::ExistingAsset(Result.MainAsset));
+		int32 Hairs = 0, Meshes = 0;
+		for (AActor* Actor : World->PersistentLevel->Actors)
+		{
+			if (!Actor) continue;
+			TInlineComponentArray<UGroomComponent*> Grooms(Actor);
+			TInlineComponentArray<USkeletalMeshComponent*> MeshComponents(Actor);
+			Hairs += Grooms.Num();
+			Meshes += MeshComponents.Num();
+		}
+		TestEqual(TEXT("Missing source never attaches old binding"), Hairs, bRemoveBinding || bConflict ? 0 : 1);
+		TestEqual(TEXT("Character mesh is retained"), Meshes, 1);
+		if (bRemoveBinding) TestTrue(TEXT("Reports missing selected groom"), Result.Issues.ContainsByPredicate([](const FREIssue& I) { return I.Code == TEXT("UnresolvedSceneGroom"); }));
 	}
 	return true;
 }
