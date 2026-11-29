@@ -14,7 +14,7 @@
 | PRAGMATA，STRANDS v31 / SBD v251121870 | 6/6 份曲线和 6/6 份绑定。合计 101,224 根可绘毛发、3,519,734 个控制点 | SBD 内的路径指定目标模型，八个 PFB18 发型配置指定实际显示的发型。ch0100_10 共享四个独立 Groom。 |
 | DD2、DMC5、MHWILDS、ONIMUSHA | 四个当前正式库的目录和绑定源均为 0 个 STRANDS、0 个 SBD | 此次覆盖结论限于本机库和绑定源。 |
 
-按文件版本读取最高可用细节的逐根点数、位置、直径、发根 UV 和分组。RE4 的 3 份源文件共有 1,933 根单点曲线，没有可绘线段；导入时记录数量。UE 在导入的骨骼模型上重建发根投影绑定。原游戏毛发材质、各级 LOD 切换、物理参数和逐三角形绑定权重未逐项还原。
+按文件版本读取最高可用细节的逐根点数、位置、直径、发根 UV 和分组。RE4 的 3 份源文件共有 1,933 根单点曲线，没有可绘线段；导入时记录数量。UE 在导入的骨骼模型上重建发根投影绑定。首轮只验证了曲线和绑定。各级 LOD 切换和原游戏的逐三角形绑定权重仍未逐项还原。
 
 ## 验证
 
@@ -26,3 +26,28 @@
 - 通过正式库的 StartValidate 和 StartImport 再验 18 项。15 项正常完成，3 项仅报告单点裁剪，失败 0，取消 0。RE4 的 cha005_21、cha007_21、cha102_21 均保留了其余可绘曲线。旧模型再次导入，补出了毛发和绑定，原骨骼模型包的 SHA-256 前后相同。[公开入口记录](evidence/2026-11-29-strands/public-import.json)
 - PRAGMATA 的四款发型在同一个头部组件上逐个切换，每次画面均只有一款。RE4 的 cha300_22 胡须在 16° 转头时随嘴唇、面颊和下巴转动；单独横移头骨 16 cm 的极端测试中，下巴和颈侧可见局部拉伸。[四款发型](evidence/2026-11-29-strands/pragmata-four-styles.jpg) · [头骨平移](evidence/2026-11-29-strands/pragmata-head-motion.jpg) · [胡须转头](evidence/2026-11-29-strands/re4-beard-turn.jpg) · [极端平移](evidence/2026-11-29-strands/re4-beard-stress.jpg)
 - 在隔离夹具中，首次成功导入后移走所选发型的 SBD，再导入同一路径。关卡保留骨骼模型，报告缺失，旧绑定未被重新挂载。另以一个绑定包的类型冲突验证共享模型的其余三款发型仍可生成。
+
+## 毛发材质和物理
+
+游戏的曲线文件保存几何。每款发型使用哪份 MDF、粗糙度和色素等渲染设置，由装扮 PFB 的毛发组件指定。RE4 的模拟参数也在这个组件里；PRAGMATA 从同一装扮的动力学组件读取重力和求解步数，并沿其引用加载 GPUS v13 预设。直接导入曲线或模型时，按已核对的角色配置查找这些文件。毛发提取同时带出拥有者 PFB、绑定、材质、实际纹理和适用的 GPUS。[20 个装扮的源引用和参数](evidence/2026-11-29-strands/source-profiles.json)
+
+| 游戏 | 材质来源 | 物理来源和 UE 表示 |
+| --- | --- | --- |
+| RE4 | 12 份 MDF v32，7 份 Regolith、4 份 RandomColor、1 份 ColorMap；单条 MDF 记录名均为 Material_0 | 12 个装扮开启模拟，每步 5 个子步、5 次迭代。用 UE Angular Springs 近似原求解器；源模量从 Pa 换算为 GPa。 |
+| PRAGMATA | 6 份 MDF v51，4 份 Emissive、2 份 GradientTexture；渐变色带按发根到发梢方向采样 | 8 个装扮开启模拟，每步 10 个子步、6 次迭代。5 份 GPUS 提供半径、密度、阻尼与摩擦等参数。以 UE Cosserat Rods 近似；两套装扮的 ch0110_22 共用 Groom，cospa0040 使用 −980 cm/s²，cospa2010 使用 −3000 cm/s²。 |
+
+在 UE 中打开 Groom 的 Materials 可以找到每组使用的槽位。打开槽位里的 MI 可调该款发型，父级 MR 对应源材质模板，再向上是使用 UE Hair 着色模型的母材质。打开 Groom 的 Physics 可查看每组求解器和外力。旧项目如果已有上一版生成的 GR，请在备份现有手工修改后开启“覆盖已有资产”，重新导入发型或拥有者模型；要更新已生成关卡里的组件，请重新导入装扮。
+
+UE 母材质用发根 UV 读取头皮颜色贴图，用沿发丝的坐标采样 128×1 渐变色带，用逐根随机数近似源分色和色相、饱和度、明度偏移。发光模板接入颜色、强度和发梢衰减。装扮里的色素、红度、粗糙度、随机粗糙度、反照率混合和背光进入材质；宽度倍率写入分组的发根与发梢宽度设置。PRAGMATA 的 Hair_BAB_Index 在样本中均为 0，实际用途未确认。RE 的多重散射和动态着色器逻辑与 UE 的光照结果可能不同。
+
+RE4 的 11 个装扮带有共 30 个启用的胶囊碰撞体，28 个随 Head，2 个随 Neck_1。cha300_11 的胡须没有源胶囊。碰撞体按源骨名和骨骼局部坐标写入该 Groom 的独立物理资产。PRAGMATA 的 8 个发型配置都请求外部碰撞，配置内没有球、盒或胶囊形状；本次映射碰撞开关、摩擦与间距，角色外部 CLSP 的形状与筛选规则仍未还原。GPUS 中的专用约束曲线和无单位刚度不能直接等同 UE 的材料模量。两库使用 UE 原生求解器，原游戏动态的逐帧一致性未验证。
+
+通过正式导入入口，18/18 份独立曲线、RE4 和 PRAGMATA 各一个拥有者模型，以及 cospa2010 装扮全部导入。新开 UE 进程回读 18 个 Groom 的 150 个分组，全部挂上对应 MI，启用了源配置指定的求解器。逐项核对了 320 项标量或向量和 31 处纹理引用及其色彩空间。11 个碰撞资产回读的胶囊总数和骨名与源实例相符；cospa2010 关卡只挂 ch0110_22，组件重力为 −3000 cm/s²。RE4 和 PRAGMATA 的代表样本分别验证了覆盖、保留、再次覆盖和重载。[正式导入](evidence/2026-11-29-groom-appearance/public-import.json) · [18 款重新打开的逐项结果](evidence/2026-11-29-groom-appearance/reload.json) · [材质重载测试](evidence/2026-11-29-groom-appearance/real-material-tests.json) · [模型与装扮](evidence/2026-11-29-groom-appearance/native-level-tests.json)
+
+直接从单份 PRAGMATA 曲线进行 PAK 提取测试，可带出拥有者 PFB、SBD、MDF、GPUS、3 张渐变图和材质使用的白图。隔离测试中移走材质和 GPUS 后，仍能读取曲线，报告两份缺失依赖，并关闭该发型的模拟。另测缺少绑定时的重导，以及既有 CHAIN 胶囊生成回归。[来源与缺依赖测试](evidence/2026-11-29-groom-appearance/source-tests.json) · [回归结果](evidence/2026-11-29-groom-appearance/regression-tests.json)
+
+PRAGMATA 的 ch0100_22 在复制的 LookDev 关卡中，分别挂 UE 默认毛发材质和导入的 MI。固定光线、相机和曝光后，640×640 画面中有 117,059 个像素的颜色差超过 12；对同一材质重复拍摄为 1,227 个像素。游戏预览（PIE）中以同一段动画移动头骨后保持静止，读取 GPU 实际绘制的 30 个分组、17,500 根发丝。比较第 8 和第 90 帧，关闭模拟时发梢相对各自发根的位移第 90 百分位为 0 cm，开启时为 7.64 cm，两组头骨的同期位移均为 0 cm。重复运行时，实际的帧间隔会影响数值。单纯在编辑器中刷新画面不能代替这个动态检查。[PRAGMATA 画面对照](evidence/2026-11-29-groom-appearance/pragmata-comparison.jpg) · [测量结果](evidence/2026-11-29-groom-appearance/pragmata-measurement.json)
+
+RE4 的 cha100_21 采用相同的游戏预览方法。对调默认与导入材质时有 17,742 个像素的颜色差超过 12，重复拍摄为 3 个。头骨横移 8 cm 后保持不动，抽查 2,048 根渲染发丝，第 8 到第 90 帧的根梢相对位移第 90 百分位，关闭模拟为 0 cm，开启为 14.17 cm。宽景拍摄中能看到第 8 帧的侧向摆动及随后的回落。继续保持到第 720 帧，第 180、360、720 帧的发根漂移第 90 百分位均为 0 cm，弧长与静止时的比值第 90 百分位约为 1.003、1.002、1.002。8 cm 瞬移后的第 2 帧曾出现约 17% 的瞬态伸长。[回落过程](evidence/2026-11-29-groom-appearance/re4-settling.jpg) · [发根与弧长](evidence/2026-11-29-groom-appearance/re4-settling.json) · [RE4 画面对照](evidence/2026-11-29-groom-appearance/re4-comparison.jpg) · [测量结果](evidence/2026-11-29-groom-appearance/re4-measurement.json)
+
+再把同样的 8 cm 移动分散到 15 帧，停住后的第 180、360、720 帧，发根漂移第 90 百分位均为 0 cm，弧长相对静止的变化第 90 百分位均在 0.25% 以内。发梢回落后与初始姿态仍有差别。原游戏使用的逐点形变限制、FTL 约束、速度场与原始导向插值没有逐项复现。[平滑头动和回落](evidence/2026-11-29-groom-appearance/re4-smooth-settling.jpg)
