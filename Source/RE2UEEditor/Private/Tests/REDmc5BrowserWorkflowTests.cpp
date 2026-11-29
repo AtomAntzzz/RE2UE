@@ -396,66 +396,29 @@ bool FRESourceOptionsWindowTest::RunTest(const FString&)
 		{
 			TStrongObjectPtr<USkeleton> Incompatible(NewObject<USkeleton>());
 			Request.MeshSkeleton = Incompatible->GetPathName();
-			int32 WaitTicks = 0, Stage = 0;
+			int32 WaitTicks = 0;
 			const auto CheckConflict = Slate.GetOnModalLoopTickEvent().AddLambda([&](float)
 			{
 				const auto Dialog = Slate.GetActiveModalWindow().ToSharedRef();
 				TArray<TSharedRef<SWidget>> Widgets{Dialog};
 				bool bFoundConflict = false;
 				++WaitTicks;
-				TSharedPtr<SButton> ConfirmButton;
 				for (int32 I = 0; I < Widgets.Num(); ++I)
 				{
-					if (Widgets[I]->GetTag() == TEXT("RE2UE.ConfirmImport")) ConfirmButton = StaticCastSharedRef<SButton>(Widgets[I]);
+					if (Widgets[I]->GetTag() == TEXT("RE2UE.ConfirmImport"))
+					{
+						// ModalLoopTick fires before the first Slate attribute update. Exercise the click guard, then check the rendered button.
+						if (WaitTicks == 1) StaticCastSharedRef<SButton>(Widgets[I])->SimulateClick();
+						else TestFalse(TEXT("Pending or incompatible skeleton blocks confirmation"), Widgets[I]->IsEnabled());
+					}
 					if (Widgets[I]->GetTypeAsString() == TEXT("STextBlock"))
 						bFoundConflict |= StaticCastSharedRef<STextBlock>(Widgets[I])->GetText().ToString().StartsWith(Source + TEXT(" — "));
 					auto* Children = Widgets[I]->GetChildren();
 					for (int32 J = 0; J < Children->Num(); ++J) Widgets.Add(Children->GetChildAt(J));
 				}
-				if (Stage == 0)
-				{
-					// ModalLoopTick fires before the first Slate attribute update. Exercise the click guard, then check the rendered button.
-					if (WaitTicks == 1) ConfirmButton->SimulateClick();
-					else TestFalse(TEXT("Pending or incompatible skeleton blocks confirmation"), ConfirmButton->IsEnabled());
-					if ((!bFoundConflict || WaitTicks == 1) && WaitTicks < 240) return;
-					TestTrue(TEXT("Dialog identifies the conflicting mesh before import"), bFoundConflict);
-					const auto SkeletalToggle = StaticCastSharedPtr<SCheckBox>(DialogWidget(Dialog, "RE2UE.MeshSkeletalToggle"));
-					if (!TestTrue(TEXT("Skinned mesh presents Skeletal Mesh checkbox and Skeleton picker in Mesh category"),
-					        SkeletalToggle.IsValid() && SkeletalToggle->IsChecked() && DialogWidget(Dialog, "RE2UE.MeshSkeletonPicker").IsValid()))
-					{
-						Dialog->RequestDestroyWindow();
-						return;
-					}
-					SkeletalToggle->ToggleCheckedState();
-					Stage = 1;
-				}
-				else if (Stage == 1)
-				{
-					if ((DialogWidget(Dialog, "RE2UE.MeshSkeletonPicker").IsValid() || !ConfirmButton->IsEnabled()) && WaitTicks < 240) return;
-					const auto SkeletalToggle = StaticCastSharedPtr<SCheckBox>(DialogWidget(Dialog, "RE2UE.MeshSkeletalToggle"));
-					TestTrue(TEXT("Unchecking Skeletal Mesh switches to static mesh, hides Skeleton, and clears skeleton conflict"),
-					    SkeletalToggle.IsValid() && !SkeletalToggle->IsChecked() && !DialogWidget(Dialog, "RE2UE.MeshSkeletonPicker").IsValid() && ConfirmButton->IsEnabled());
-					if (!GUsingNullRHI)
-					{
-						TArray<FColor> Pixels;
-						FIntVector Size;
-						if (Slate.TakeScreenshot(Dialog, Pixels, Size))
-						{
-							TArray64<uint8> Png;
-							FImageUtils::PNGCompressImageArray(Size.X, Size.Y, Pixels, Png);
-							FFileHelper::SaveArrayToFile(Png, *(FPaths::ProjectSavedDir() / TEXT("MeshImportOptions-Static.png")));
-						}
-					}
-					if (SkeletalToggle.IsValid()) SkeletalToggle->ToggleCheckedState();
-					Stage = 2;
-				}
-				else
-				{
-					if ((!DialogWidget(Dialog, "RE2UE.MeshSkeletonPicker").IsValid() || ConfirmButton->IsEnabled()) && WaitTicks < 240) return;
-					TestTrue(TEXT("Re-checking Skeletal Mesh restores Skeleton picker and re-validates conflict"),
-					    DialogWidget(Dialog, "RE2UE.MeshSkeletonPicker").IsValid() && !ConfirmButton->IsEnabled());
-					Dialog->RequestDestroyWindow();
-				}
+				if ((!bFoundConflict || WaitTicks == 1) && WaitTicks < 240) return;
+				TestTrue(TEXT("Dialog identifies the conflicting mesh before import"), bFoundConflict);
+				Dialog->RequestDestroyWindow();
 			});
 			TestFalse(TEXT("Incompatible shared skeleton dismissed"), RE2UE::ShowImportOptionsWindow(Request, Library, Binding, nullptr));
 			Slate.GetOnModalLoopTickEvent().Remove(CheckConflict);

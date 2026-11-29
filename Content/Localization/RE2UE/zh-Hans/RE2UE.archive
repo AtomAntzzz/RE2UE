@@ -1,4 +1,4 @@
-﻿{
+{
 	"FormatVersion": 2,
 	"Namespace": "",
 	"Subnamespaces": [
@@ -2374,15 +2374,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Extract the matching SBD and validate again."
-					},
-					"Translation": {
-						"Text": "提取匹配的 SBD 后重新验证。"
-					},
-					"Key": "CheckStrandBinding"
-				},
-				{
-					"Source": {
 						"Text": "Extracted Root Folder"
 					},
 					"Translation": {
@@ -3112,6 +3103,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import as Static Mesh"
+					},
+					"Translation": {
+						"Text": "作为静态网格导入"
+					},
+					"Key": "OptionbImportAsStaticMesh"
+				},
+				{
+					"Source": {
 						"Text": "Import existing JP2 thumbnails, or generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
 					},
 					"Translation": {
@@ -3829,6 +3829,15 @@
 						"Text": "网格碰撞"
 					},
 					"Key": "OptionMeshCollisionMode"
+				},
+				{
+					"Source": {
+						"Text": "Mesh Skeleton (optional)"
+					},
+					"Translation": {
+						"Text": "网格骨骼（可选）"
+					},
+					"Key": "MeshSkeletonLabel"
 				},
 				{
 					"Source": {
@@ -6118,15 +6127,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Skeletal Mesh"
-					},
-					"Translation": {
-						"Text": "骨骼网格体"
-					},
-					"Key": "MeshSkeletalMesh"
-				},
-				{
-					"Source": {
 						"Text": "Skeletal mesh placed"
 					},
 					"Translation": {
@@ -6151,15 +6151,6 @@
 						"Text": "骨架兼容性"
 					},
 					"Key": "ClipColumnCompatibility"
-				},
-				{
-					"Source": {
-						"Text": "Skeleton to use for imported asset. Leaving this as None creates a new skeleton."
-					},
-					"Translation": {
-						"Text": "导入资产所使用的骨骼。留空（无）将新建骨骼。"
-					},
-					"Key": "MeshSkeletonTooltip"
 				},
 				{
 					"Source": {
@@ -7618,15 +7609,6 @@
 						"Text": "无法解码 WearMap1。关闭磨损调节，保留原图层遮罩和可用图层贴图。"
 					},
 					"Key": "PragWearInputMissing"
-				},
-				{
-					"Source": {
-						"Text": "Whether to import the incoming mesh as a skeletal mesh. Uncheck to import as a static mesh."
-					},
-					"Translation": {
-						"Text": "是否将导入的网格作为骨骼网格体导入。取消勾选将作为静态网格体导入。"
-					},
-					"Key": "MeshSkeletalMeshTooltip"
 				},
 				{
 					"Source": {

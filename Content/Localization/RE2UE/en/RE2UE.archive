@@ -1,4 +1,4 @@
-﻿{
+{
 	"FormatVersion": 2,
 	"Namespace": "",
 	"Subnamespaces": [
@@ -2374,15 +2374,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Extract the matching SBD and validate again."
-					},
-					"Translation": {
-						"Text": "Extract the matching SBD and validate again."
-					},
-					"Key": "CheckStrandBinding"
-				},
-				{
-					"Source": {
 						"Text": "Extracted Root Folder"
 					},
 					"Translation": {
@@ -3112,6 +3103,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import as Static Mesh"
+					},
+					"Translation": {
+						"Text": "Import as Static Mesh"
+					},
+					"Key": "OptionbImportAsStaticMesh"
+				},
+				{
+					"Source": {
 						"Text": "Import existing JP2 thumbnails, or generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
 					},
 					"Translation": {
@@ -3829,6 +3829,15 @@
 						"Text": "Mesh Collision"
 					},
 					"Key": "OptionMeshCollisionMode"
+				},
+				{
+					"Source": {
+						"Text": "Mesh Skeleton (optional)"
+					},
+					"Translation": {
+						"Text": "Mesh Skeleton (optional)"
+					},
+					"Key": "MeshSkeletonLabel"
 				},
 				{
 					"Source": {
@@ -6118,15 +6127,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Skeletal Mesh"
-					},
-					"Translation": {
-						"Text": "Skeletal Mesh"
-					},
-					"Key": "MeshSkeletalMesh"
-				},
-				{
-					"Source": {
 						"Text": "Skeletal mesh placed"
 					},
 					"Translation": {
@@ -6151,15 +6151,6 @@
 						"Text": "Skeleton Compatibility"
 					},
 					"Key": "ClipColumnCompatibility"
-				},
-				{
-					"Source": {
-						"Text": "Skeleton to use for imported asset. Leaving this as None creates a new skeleton."
-					},
-					"Translation": {
-						"Text": "Skeleton to use for imported asset. Leaving this as None creates a new skeleton."
-					},
-					"Key": "MeshSkeletonTooltip"
 				},
 				{
 					"Source": {
@@ -7618,15 +7609,6 @@
 						"Text": "WearMap1 could not be decoded. Wear modification is disabled; the original layer mask and available layer textures are retained."
 					},
 					"Key": "PragWearInputMissing"
-				},
-				{
-					"Source": {
-						"Text": "Whether to import the incoming mesh as a skeletal mesh. Uncheck to import as a static mesh."
-					},
-					"Translation": {
-						"Text": "Whether to import the incoming mesh as a skeletal mesh. Uncheck to import as a static mesh."
-					},
-					"Key": "MeshSkeletalMeshTooltip"
 				},
 				{
 					"Source": {
