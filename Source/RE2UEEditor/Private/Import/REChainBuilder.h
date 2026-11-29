@@ -7,8 +7,11 @@ class UAnimBlueprint;
 class UPhysicsAsset;
 class USkeletalMesh;
 
+class USkeletalBodySetup;
+
 namespace RE2UE
 {
+	void AddPhysicsCapsule(USkeletalBodySetup& Body, const FVector& Start, const FVector& End, float Radius);
 bool CheckChainMesh(const FREChainFile& Chain, const USkeletalMesh* Mesh,
     FString& Error, TArray<FString>& Warnings, bool bRequireAllGroups = false);
 // Reuses source-order binding. Unchecked groups are evaluated without claiming bones.

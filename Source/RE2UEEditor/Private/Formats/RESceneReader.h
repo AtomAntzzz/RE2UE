@@ -1,11 +1,14 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "Formats/REGroomPhysics.h"
 
 struct FRESceneMesh
 {
 	FString Mesh, Material;
 	bool bVisible = true;
-	FString Strands;
+	FString Strands, GroomMaterial;
+	TMap<FName, float> GroomShading;
+	FREGroomPhysics GroomPhysics;
 };
 
 enum class ERESceneLightType : uint8
