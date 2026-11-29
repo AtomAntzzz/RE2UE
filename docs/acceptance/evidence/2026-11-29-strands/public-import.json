@@ -3,7 +3,7 @@
     {
       "game": "RE4",
       "phase": "validate",
-      "task": "F65B99864F6D2F81F1D445902EC15933",
+      "task": "A39CC51045981C70C5324F80142E35CD",
       "state": "<RETaskState.COMPLETED: 2>",
       "message": "Imported 0 · Validated 12 · Skipped 0 · Failed 0 · Cancelled 0",
       "items": [
@@ -111,25 +111,25 @@
     {
       "game": "RE4",
       "phase": "import",
-      "task": "22CBB8E4496C6CDFA987FBBD114E0ECA",
+      "task": "1E78644348CA99CAD98934B1342212C9",
       "state": "<RETaskState.COMPLETED: 2>",
       "message": "Imported 12 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 0",
       "items": [
         {
           "key": "RE4|RE4|_chainsaw/character/ch/cha0/cha000/21/cha000_21_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha0/cha000/21/GR_cha000_21_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha0/cha000/21/GR_cha000_21_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha0/cha000/21/GR_cha000_21_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha0/cha000/21/GR_cha000_21_strand"
           ],
           "issues": []
         },
         {
           "key": "RE4|RE4|_chainsaw/character/ch/cha0/cha005/21/cha005_21_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha0/cha005/21/GR_cha005_21_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha0/cha005/21/GR_cha005_21_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha0/cha005/21/GR_cha005_21_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha0/cha005/21/GR_cha005_21_strand"
           ],
           "issues": [
             [
@@ -141,18 +141,18 @@
         {
           "key": "RE4|RE4|_chainsaw/character/ch/cha0/cha006/21/cha006_21_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha0/cha006/21/GR_cha006_21_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha0/cha006/21/GR_cha006_21_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha0/cha006/21/GR_cha006_21_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha0/cha006/21/GR_cha006_21_strand"
           ],
           "issues": []
         },
         {
           "key": "RE4|RE4|_chainsaw/character/ch/cha0/cha007/21/cha007_21_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha0/cha007/21/GR_cha007_21_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha0/cha007/21/GR_cha007_21_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha0/cha007/21/GR_cha007_21_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha0/cha007/21/GR_cha007_21_strand"
           ],
           "issues": [
             [
@@ -164,18 +164,18 @@
         {
           "key": "RE4|RE4|_chainsaw/character/ch/cha1/cha100/21/cha100_21_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha1/cha100/21/GR_cha100_21_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha1/cha100/21/GR_cha100_21_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha1/cha100/21/GR_cha100_21_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha1/cha100/21/GR_cha100_21_strand"
           ],
           "issues": []
         },
         {
           "key": "RE4|RE4|_chainsaw/character/ch/cha1/cha102/21/cha102_21_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha1/cha102/21/GR_cha102_21_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha1/cha102/21/GR_cha102_21_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha1/cha102/21/GR_cha102_21_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha1/cha102/21/GR_cha102_21_strand"
           ],
           "issues": [
             [
@@ -187,54 +187,54 @@
         {
           "key": "RE4|RE4|_chainsaw/character/ch/cha1/cha103/21/cha103_21_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha1/cha103/21/GR_cha103_21_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha1/cha103/21/GR_cha103_21_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha1/cha103/21/GR_cha103_21_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha1/cha103/21/GR_cha103_21_strand"
           ],
           "issues": []
         },
         {
           "key": "RE4|RE4|_chainsaw/character/ch/cha2/cha200/21/cha200_21_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha2/cha200/21/GR_cha200_21_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha2/cha200/21/GR_cha200_21_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha2/cha200/21/GR_cha200_21_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha2/cha200/21/GR_cha200_21_strand"
           ],
           "issues": []
         },
         {
           "key": "RE4|RE4|_chainsaw/character/ch/cha3/cha300/21/cha300_21_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha3/cha300/21/GR_cha300_21_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha3/cha300/21/GR_cha300_21_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha3/cha300/21/GR_cha300_21_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha3/cha300/21/GR_cha300_21_strand"
           ],
           "issues": []
         },
         {
           "key": "RE4|RE4|_chainsaw/character/ch/cha3/cha300/22/cha300_22_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha3/cha300/22/GR_cha300_22_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha3/cha300/22/GR_cha300_22_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Chainsaw/Character/ch/cha3/cha300/22/GR_cha300_22_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Chainsaw/Character/ch/cha3/cha300/22/GR_cha300_22_strand"
           ],
           "issues": []
         },
         {
           "key": "RE4|RE4|_mercenaries/character/ch/cha8/cha800/21/cha800_21_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Mercenaries/Character/ch/cha8/cha800/21/GR_cha800_21_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Mercenaries/Character/ch/cha8/cha800/21/GR_cha800_21_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Mercenaries/Character/ch/cha8/cha800/21/GR_cha800_21_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Mercenaries/Character/ch/cha8/cha800/21/GR_cha800_21_strand"
           ],
           "issues": []
         },
         {
           "key": "RE4|RE4|_mercenaries/character/ch/chj0/chj000/21/chj000_21_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Mercenaries/Character/ch/chj0/chj000/21/GR_chj000_21_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Mercenaries/Character/ch/chj0/chj000/21/GR_chj000_21_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/RE4/_Mercenaries/Character/ch/chj0/chj000/21/GR_chj000_21_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/RE4/_Mercenaries/Character/ch/chj0/chj000/21/GR_chj000_21_strand"
           ],
           "issues": []
         }
@@ -243,7 +243,7 @@
     {
       "game": "PRAGMATA",
       "phase": "validate",
-      "task": "4DEDEFD24165ABEDC2250EA7A30687CD",
+      "task": "1E66A2BC4897DC5FA8C160B0A5943C92",
       "state": "<RETaskState.COMPLETED: 2>",
       "message": "Imported 0 · Validated 6 · Skipped 0 · Failed 0 · Cancelled 0",
       "items": [
@@ -294,61 +294,61 @@
     {
       "game": "PRAGMATA",
       "phase": "import",
-      "task": "28B375F8426650D7626827A8429CD7A3",
+      "task": "D5667BCD4948AC84CC955699B9A1DB5F",
       "state": "<RETaskState.COMPLETED: 2>",
       "message": "Imported 6 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 0",
       "items": [
         {
           "key": "PRAGMATA|PRAGMATA|character/ch/ch01/ch0100/22/ch0100_22.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/PRAGMATA/character/ch/ch01/ch0100/22/GR_ch0100_22",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/PRAGMATA/character/ch/ch01/ch0100/22/GR_ch0100_22",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/PRAGMATA/character/ch/ch01/ch0100/22/GR_ch0100_22"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/PRAGMATA/character/ch/ch01/ch0100/22/GR_ch0100_22"
           ],
           "issues": []
         },
         {
           "key": "PRAGMATA|PRAGMATA|character/ch/ch01/ch0103/22/ch0103_22.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/PRAGMATA/character/ch/ch01/ch0103/22/GR_ch0103_22",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/PRAGMATA/character/ch/ch01/ch0103/22/GR_ch0103_22",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/PRAGMATA/character/ch/ch01/ch0103/22/GR_ch0103_22"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/PRAGMATA/character/ch/ch01/ch0103/22/GR_ch0103_22"
           ],
           "issues": []
         },
         {
           "key": "PRAGMATA|PRAGMATA|character/ch/ch01/ch0106/22/ch0106_22.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/PRAGMATA/character/ch/ch01/ch0106/22/GR_ch0106_22",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/PRAGMATA/character/ch/ch01/ch0106/22/GR_ch0106_22",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/PRAGMATA/character/ch/ch01/ch0106/22/GR_ch0106_22"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/PRAGMATA/character/ch/ch01/ch0106/22/GR_ch0106_22"
           ],
           "issues": []
         },
         {
           "key": "PRAGMATA|PRAGMATA|character/ch/ch01/ch0110/22/ch0110_22.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/PRAGMATA/character/ch/ch01/ch0110/22/GR_ch0110_22",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/PRAGMATA/character/ch/ch01/ch0110/22/GR_ch0110_22",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/PRAGMATA/character/ch/ch01/ch0110/22/GR_ch0110_22"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/PRAGMATA/character/ch/ch01/ch0110/22/GR_ch0110_22"
           ],
           "issues": []
         },
         {
           "key": "PRAGMATA|PRAGMATA|character/ch/ch09/ch0900/22/ch0900_22_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/PRAGMATA/character/ch/ch09/ch0900/22/GR_ch0900_22_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/PRAGMATA/character/ch/ch09/ch0900/22/GR_ch0900_22_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/PRAGMATA/character/ch/ch09/ch0900/22/GR_ch0900_22_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/PRAGMATA/character/ch/ch09/ch0900/22/GR_ch0900_22_strand"
           ],
           "issues": []
         },
         {
           "key": "PRAGMATA|PRAGMATA|character/ch/ch09/ch0950/22/ch0950_22_strand.strands||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/PRAGMATA/character/ch/ch09/ch0950/22/GR_ch0950_22_strand",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/PRAGMATA/character/ch/ch09/ch0950/22/GR_ch0950_22_strand",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/PRAGMATA/character/ch/ch09/ch0950/22/GR_ch0950_22_strand"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/PRAGMATA/character/ch/ch09/ch0950/22/GR_ch0950_22_strand"
           ],
           "issues": []
         }
@@ -357,20 +357,25 @@
     {
       "game": "RE4",
       "phase": "repair",
-      "task": "0CE0D96F4977355DBA56FC909C0AA3BB",
+      "task": "473E03E2437761E3A4733EB23B22C85A",
       "state": "<RETaskState.COMPLETED: 2>",
       "message": "Imported 1 · Validated 0 · Skipped 0 · Failed 0 · Cancelled 0",
       "items": [
         {
           "key": "RE4|RE4|_chainsaw/character/ch/cha3/cha300/11/cha300_11.mesh||",
           "outcome": "<REItemOutcome.IMPORTED: 2>",
-          "main": "/Game/RE2UEAcceptance/PublicGroomAPI/Repair/_Chainsaw/Character/ch/cha3/cha300/11/SK_cha300_11",
+          "main": "/Game/RE2UEAcceptance/PublicGroomFinal/Repair/_Chainsaw/Character/ch/cha3/cha300/11/SK_cha300_11",
           "assets": [
-            "/Game/RE2UEAcceptance/PublicGroomAPI/Repair/_Chainsaw/Character/ch/cha3/cha300/11/SK_cha300_11",
-            "/Game/RE2UEAcceptance/PublicGroomAPI/Repair/_chainsaw/character/ch/cha3/cha300/22/GR_cha300_22_strand",
-            "/Game/RE2UEAcceptance/PublicGroomAPI/Repair/_Chainsaw/Character/ch/cha3/cha300/11/GB_cha300_11_0ff7362befdb"
+            "/Game/RE2UEAcceptance/PublicGroomFinal/Repair/_Chainsaw/Character/ch/cha3/cha300/11/SK_cha300_11",
+            "/Game/RE2UEAcceptance/PublicGroomFinal/Repair/_chainsaw/character/ch/cha3/cha300/22/GR_cha300_22_strand",
+            "/Game/RE2UEAcceptance/PublicGroomFinal/Repair/_Chainsaw/Character/ch/cha3/cha300/11/GB_cha300_11_0ff7362befdb"
           ],
-          "issues": []
+          "issues": [
+            [
+              "KeptExisting",
+              "Kept the existing main asset without comparing its content to the source"
+            ]
+          ]
         }
       ]
     }
@@ -379,7 +384,7 @@
     "RE4": "F:/Reverse/REEngine/RE4/22377325/source",
     "PRAGMATA": "F:/Reverse/REEngine/PRAGMATA"
   },
-  "repair_before_hash": "86f133ccd2880f5efea7debc8de74c455faa07fb7df274f44892ea6b47c9ec6a",
-  "repair_after_hash": "86f133ccd2880f5efea7debc8de74c455faa07fb7df274f44892ea6b47c9ec6a",
+  "repair_before_hash": "7ed66a494ae56efb7a5d9ec94df6c9030aa0efea772c102dbf97f1b3351f770a",
+  "repair_after_hash": "7ed66a494ae56efb7a5d9ec94df6c9030aa0efea772c102dbf97f1b3351f770a",
   "result": "passed"
 }
