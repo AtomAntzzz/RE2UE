@@ -11,8 +11,11 @@ class URE2UEBrowserSettings : public UDeveloperSettings
 public:
 	URE2UEBrowserSettings();
 
-	UPROPERTY(Config, EditAnywhere, Category="Asset Browser", meta=(ToolTip="File extensions shown in every RE asset library in this project. Hidden types remain available to import dependencies."))
+	UPROPERTY(Config, EditAnywhere, Category="Asset Browser", meta=(GetOptions="GetVisibleAssetTypeOptions", ToolTip="File extensions shown in every RE asset library in this project. Hidden types remain available to import dependencies."))
 	TArray<FString> DefaultVisibleAssetTypes;
+
+	UFUNCTION()
+	TArray<FString> GetVisibleAssetTypeOptions() const;
 
 	// Accept extension names entered with surrounding spaces or upper-case letters.
 	TArray<FString> VisibleTypes() const;
