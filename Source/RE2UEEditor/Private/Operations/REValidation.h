@@ -5,6 +5,7 @@
 #include "Formats/REMotbankReader.h"
 #include "Formats/REMotfsmReader.h"
 #include "Formats/REChainReader.h"
+#include "Formats/REStrandsReader.h"
 #include "Formats/RESceneReader.h"
 #include "Library/REAssetLibrary.h"
 #include "ImageCore.h"
@@ -62,6 +63,8 @@ struct FREPreparedAsset
 	// Successfully decoded references, in bank order, for bounded batch reloading.
 	TMap<int32, FString> MotionBankSources;
 	TMap<FString, FString> ExternalMotionSources;
+	FREStrandsData Strands;
+	TArray<TSharedPtr<FREPreparedAsset>> OwnedGrooms;
 	FREChainFile Chain;
 	TSharedPtr<FREPreparedAsset> OwnedChain;
 	FREScene Scene;

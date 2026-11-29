@@ -2,6 +2,7 @@
 #include "REMaterialSurface.h"
 #include "REMaterialResolver.h"
 #include "REChainOwnerPreparation.h"
+#include "REGroomOwnerPreparation.h"
 #include "REModelPartsPreparation.h"
 #include "REScenePreparation.h"
 #include "RELocomotionPreparation.h"
@@ -140,8 +141,9 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	const bool bUseStreaming = bStandaloneTexture ? TextureOptions.bUseStreamingTextures : (bStandaloneMaterial ? MaterialOptions.bUseStreamingTextures : MeshOptions.bUseStreamingTextures);
 	FREPreparedAsset Out;
 	Out.Result.Key = Entry.Key;
-	// PFB16 and PFB17 store a standalone object hierarchy. Build it as a level.
-	const bool bPrefabScene = (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4")) && Entry.Type == TEXT("pfb");
+	// Supported prefabs store a standalone object hierarchy. Build it as a level.
+	const bool bPrefabScene = Entry.Type == TEXT("pfb") && (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4") ||
+	    (Library.Game == TEXT("PRAGMATA") && IsPragmataGroomPrefab(Entry.Path)));
 	Out.Type = bPrefabScene ? TEXT("scn") : Entry.Type;
 	Out.LogicalPath = Entry.Path;
 	bool bOptionalDependency = false;
@@ -156,7 +158,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		    !bOptionalDependency);
 	};
 	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("stmesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && (Entry.Type != TEXT("mot") || (Library.Game != TEXT("DMC5") && Library.Game != TEXT("RE4"))) && Entry.Type != TEXT("motlist") && Entry.Type != TEXT("motbank") && Entry.Type != TEXT("chain") &&
-	    Entry.Type != TEXT("chain2") && Out.Type != TEXT("scn") && Entry.Type != TEXT("motfsm2") && Entry.Type != TEXT("fsmv2"))
+	    Entry.Type != TEXT("chain2") && Entry.Type != TEXT("strands") && Out.Type != TEXT("scn") && Entry.Type != TEXT("motfsm2") && Entry.Type != TEXT("fsmv2"))
 	{
 		Block(TEXT("UnsupportedType"), Entry.Path, NSLOCTEXT("RE2UE", "ThisResourceTypeIsNotSupportedInTheFirst", "This resource type is not supported in the first pass").ToString());
 		Out.Result.Check = ERECheckState::Unsupported;
@@ -334,6 +336,22 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		        .ToString(),
 		    NSLOCTEXT("RE2UE", "ReviewMotionFsm", "Review the source data and tune the generated animation blueprint for your character.").ToString(),
 		    false);
+		Out.Result.Outcome = EREItemOutcome::Validated;
+		return Out;
+	}
+	if (Entry.Type == TEXT("strands"))
+	{
+		if (!ReadREStrands(Bytes, Out.Source, Out.Strands, Error))
+		{
+			Block(TEXT("InvalidStrands"), Out.Source, Error);
+			return Out;
+		}
+		if (Out.Strands.NumSinglePointCurves)
+		{
+			Issue(Out.Result, TEXT("SinglePointStrands"), TEXT("Validate"), Out.Source,
+			    FString::Printf(TEXT("%d single-point curves have no drawable segments."), Out.Strands.NumSinglePointCurves),
+			    TEXT("The remaining groom curves can be imported."), false);
+		}
 		Out.Result.Outcome = EREItemOutcome::Validated;
 		return Out;
 	}
@@ -811,6 +829,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	{
 		if (Entry.Type == TEXT("mesh"))
 		{
+			if (Mode == EREMeshReadMode::Full && HasOwnedGrooms(Library.Game, Entry.Path)) PrepareOwnedGrooms(Out, Library, Binding);
 			if (MeshOptions.bImportOwnedChainPhysics && bDecode && !bSceneContext && Mode == EREMeshReadMode::Full && (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4") || Library.Game == TEXT("ONIMUSHA") || Library.Game == TEXT("PRAGMATA")) && !Out.Mesh.Bones.IsEmpty())
 			{
 				PrepareOwnedChain(Out, Library, Binding, MaterialResolver);

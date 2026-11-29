@@ -17,6 +17,7 @@
 #include "UObject/MetaData.h"
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "Engine/StaticMesh.h"
+#include "Operations/REGroomOwnerPreparation.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/Blueprint.h"
 #include "Engine/Texture2D.h"
@@ -58,7 +59,7 @@ static FString BindingSignature(const FRESourceBinding& B, const FREAssetLibrary
 {
 	return B.LibraryId + TEXT("|") + B.Game + TEXT("|") + B.Platform + TEXT("|") + B.Root + TEXT("|") + L.Revision + TEXT("|") +
 	       FString::Printf(TEXT("%lld|%lld|%s"), IFileManager::Get().FileSize(*L.PackagePath), IFileManager::Get().GetTimeStamp(*L.PackagePath).GetTicks(),
-	           L.Game == TEXT("DMC5") ? TEXT("dmc5-r35") : L.Game == TEXT("RE4") ? TEXT("re4-22377325-r36") : TEXT("parser7"));
+	           L.Game == TEXT("DMC5") ? TEXT("dmc5-r35") : L.Game == TEXT("RE4") ? TEXT("re4-22377325-r37") : L.Game == TEXT("PRAGMATA") ? TEXT("pragmata-groom-r1") : TEXT("parser7"));
 }
 
 // Multiple editor processes can import into different folders of the same project.
@@ -901,6 +902,7 @@ bool URE2UESubsystem::Tick(float)
 			const auto& Entry = *Job->Library->ByKey.FindChecked(Job->Request.AssetKeys[I]);
 			auto& Seed = Seeds[I];
 			Seed.Result.Key = Entry.Key;
+			const bool bGroomOwner = Entry.Type == TEXT("mesh") && RE2UE::HasOwnedGrooms(Job->Library->Game, Entry.Path);
 			if (!Job->bImport && !Job->Request.bRecheck && (!Job->Request.AnimationOptions.UsesPlayerLocomotion(Job->Request.LocomotionTargetMesh) || !RE2UE::IsPlayerLocomotionBank(Entry.Path)))
 			{
 				auto Cached = GetEntryStatus(Job->Binding.Id, Entry.Key);
@@ -914,7 +916,7 @@ bool URE2UESubsystem::Tick(float)
 					continue;
 				}
 			}
-			if (bKeepExisting)
+			if (bKeepExisting && !bGroomOwner)
 			{
 				CheckExistingMainAsset(Entry, Reuse, Seed.Result);
 				if (Job->Request.MeshOptions.bImportShadowMesh && Seed.Result.Outcome == EREItemOutcome::Skipped && (Job->Library->Game == TEXT("DMC5") || Job->Library->Game == TEXT("RE4")) && Entry.Type == TEXT("mesh"))
@@ -1112,7 +1114,7 @@ bool URE2UESubsystem::Tick(float)
 	TSet<FString> KeptTargets;
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Validated)
 	{
-		if ((bMultipleOutputs || Prepared.ShadowMesh) && !Job->Request.bReplaceExisting)
+		if ((bMultipleOutputs || Prepared.ShadowMesh || !Prepared.OwnedGrooms.IsEmpty()) && !Job->Request.bReplaceExisting)
 		{
 			for (const auto& Target : RE2UE::Targets(Prepared, Job->Request))
 			{
@@ -1293,6 +1295,8 @@ bool URE2UESubsystem::Tick(float)
 	Job->Result.Items[Job->Next] = MoveTemp(Result);
 	// Animation keys are no longer needed after this item's result is published.
 	Prepared.Motions = FREMotionList();
+	Prepared.Strands = {};
+	Prepared.OwnedGrooms.Reset();
 	++Job->Next;
 	Job->Result.Current = Job->Next;
 	// Validate cached the entire prepared batch above; Finish publishes that change once.

@@ -13,6 +13,10 @@
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "REGroomBuilder.h"
+#include "GroomAsset.h"
+#include "GroomBindingAsset.h"
+#include "GroomComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SpotLightComponent.h"
 #include "Components/DirectionalLightComponent.h"
@@ -181,7 +185,7 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 		auto ChildResult = Child.Result;
 		const int32 PreparedIssueCount = ChildResult.Issues.Num();
 		FString Error;
-		const bool bReady = (!ChildRequest.bReplaceExisting && ExistingAsset(Package)) || LoadSceneMeshPayload(Child, ChildRequest, Completed, Result, Error);
+		const bool bReady = (!ChildRequest.bReplaceExisting && Child.OwnedGrooms.IsEmpty() && ExistingAsset(Package)) || LoadSceneMeshPayload(Child, ChildRequest, Completed, Result, Error);
 		if (bReady && ImportPrepared(Child, ChildRequest, Completed, ChildResult, &Changes))
 		{
 			Meshes.Add(Pair.Key, ExistingAsset(ChildResult.MainAsset));
@@ -365,6 +369,24 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 			Component->SetVisibility(Ref.bVisible);
 			Actor->AddInstanceComponent(Component);
 			Component->RegisterComponent();
+			if (!Ref.Strands.IsEmpty())
+			{
+				const auto& Child = *Prepared.SceneMeshes.FindChecked(SceneMeshIdentity(Ref));
+				const FString BindingPath = GroomBindingPackage(ChildRequest, Child.LogicalPath, Ref.Strands);
+				auto* Binding = Cast<UGroomBindingAsset>(ExistingAsset(BindingPath));
+				if (!Binding || !Binding->IsValid() || Binding->GetTargetSkeletalMesh() != Mesh)
+				{
+					Problem(TEXT("UnresolvedSceneGroom"), Ref.Strands,
+					    FString::Printf(TEXT("No valid groom binding for %s on %s (%s)."), *Ref.Strands, *Node.Name, *Ref.Mesh), false);
+					continue;
+				}
+				auto* Hair = NewObject<UGroomComponent>(Actor, *FString::Printf(TEXT("Groom_%d"), M), RF_Transactional);
+				Hair->SetupAttachment(Component);
+				Hair->SetGroomAsset(Binding->GetGroom(), Binding);
+				Hair->SetVisibility(Ref.bVisible);
+				Actor->AddInstanceComponent(Hair);
+				Hair->RegisterComponent();
+			}
 		}
 	}
 	for (int32 I = 0; I < Actors.Num(); ++I)

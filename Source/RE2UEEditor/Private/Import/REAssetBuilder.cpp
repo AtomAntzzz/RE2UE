@@ -3,6 +3,9 @@
 #include "REMaterialRoute.h"
 #include "REAnimationBuilder.h"
 #include "REOwnedChain.h"
+#include "REGroomBuilder.h"
+#include "GroomAsset.h"
+#include "GroomBindingAsset.h"
 #include "REChainBuilder.h"
 #include "RESceneBuilder.h"
 #include "REMotfsmImporter.h"
@@ -241,6 +244,11 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 		Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("L_")), Prepared.Source, UWorld::StaticClass()});
 		return Out;
 	}
+	if (Prepared.Type == TEXT("strands"))
+	{
+		Out.Add({GroomPackage(Request, Prepared.LogicalPath), Prepared.Source, UGroomAsset::StaticClass()});
+		return Out;
+	}
 	if (Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2"))
 	{
 		Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("PA_")), Prepared.Source + TEXT("|physics"), UPhysicsAsset::StaticClass()});
@@ -288,6 +296,14 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 	if (Prepared.Type == TEXT("mesh") || Prepared.Type == TEXT("stmesh"))
 	{
 		const bool bSkinned = !Prepared.Mesh.Bones.IsEmpty();
+		for (const auto& Hair : Prepared.OwnedGrooms)
+		{
+			Out.Add({GroomPackage(Request, Hair->LogicalPath), Hair->Source, UGroomAsset::StaticClass(), true});
+			if (bSkinned)
+			{
+				Out.Add({GroomBindingPackage(Request, Prepared.LogicalPath, Hair->LogicalPath), Prepared.LogicalPath + TEXT("|") + Hair->Source, UGroomBindingAsset::StaticClass(), true});
+			}
+		}
 		if (bSkinned && Request.MeshSkeleton.IsEmpty())
 		{
 			Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("SKEL_")), Prepared.Source + TEXT("|skeleton"), USkeleton::StaticClass(), true});
@@ -759,7 +775,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 		}
 	}
 	const FString MainPackage = Plan.Last().Package;
-	const bool bMultipleOutputs = Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("mdf2") || bChain;
+	const bool bMultipleOutputs = Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("mdf2") || bChain || !Prepared.OwnedGrooms.IsEmpty();
 	const FString ShadowPackage = Prepared.ShadowMesh ? TargetPackage(Request, Prepared.LogicalPath, TEXT("SH_")) : FString();
 	const bool bShadowExists = !Prepared.ShadowMesh || (ExistingAsset(ShadowPackage) && FPackageName::DoesPackageExist(ShadowPackage));
 	const bool bAllOutputsExist =
@@ -1097,6 +1113,37 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 			{
 				AttachOwnedChain(*Prepared.OwnedChain, Mesh, Request, Completed, Result);
 			}
+		}
+	}
+	auto ImportGroom = [&](const FREPreparedAsset& Hair) -> UGroomAsset*
+	{
+		bool bWrite;
+		auto* Groom = CastChecked<UGroomAsset>(Acquire(GroomPackage(Request, Hair.LogicalPath), UGroomAsset::StaticClass(), bWrite));
+		return !bWrite || BuildGroom(*Groom, Hair) ? Groom : nullptr;
+	};
+	if (Prepared.Type == TEXT("strands") && !ImportGroom(Prepared))
+	{
+		return Fail(Prepared.Source, TEXT("Unreal could not build the groom curves."));
+	}
+	for (const auto& Hair : Prepared.OwnedGrooms)
+	{
+		UGroomAsset* Groom = ImportGroom(*Hair);
+		if (!Groom) return Fail(Hair->Source, TEXT("Unreal could not build the groom curves."));
+		if (Prepared.Mesh.Bones.IsEmpty()) continue;
+		const FString BindingPackage = GroomBindingPackage(Request, Prepared.LogicalPath, Hair->LogicalPath);
+		bool bWrite;
+		auto* Binding = CastChecked<UGroomBindingAsset>(Acquire(BindingPackage, UGroomBindingAsset::StaticClass(), bWrite));
+		if (bWrite)
+		{
+			auto* Mesh = CastChecked<USkeletalMesh>(ExistingAsset(MainPackage));
+			UObject* Inputs[] = {Mesh, Groom};
+			FAssetCompilingManager::Get().FinishCompilationForObjects(Inputs);
+			Binding->SetGroom(Groom);
+			Binding->SetTargetSkeletalMesh(Mesh);
+			Binding->Build();
+			UObject* Outputs[] = {Binding};
+			FAssetCompilingManager::Get().FinishCompilationForObjects(Outputs);
+			if (!Binding->IsValid()) return Fail(BindingPackage, TEXT("Unreal could not bind the groom roots to the skeletal mesh."));
 		}
 	}
 	FAssetCompilingManager::Get().FinishCompilationForObjects(ToSave);
