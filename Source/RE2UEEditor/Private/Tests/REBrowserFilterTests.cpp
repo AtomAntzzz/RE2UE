@@ -9,6 +9,7 @@
 #include "Misc/FileHelper.h"
 #include "Library/RE2UEBrowserSettings.h"
 #include "UObject/UnrealType.h"
+#include "PropertyEditorUtils.h"
 #include "Framework/MultiBox/MultiBox.h"
 #include "Widgets/Text/STextBlock.h"
 #include "Widgets/SBoxPanel.h"
@@ -199,6 +200,13 @@ bool FREBrowserFiltersTest::RunTest(const FString&)
 	TestTrue(TEXT("Parse installed package with extraction-only movies"), Browser->Library->ParseCatalog(
 	    TEXT("File Path\tDisplay Name\tCategory\tTags\tPlatform\tLanguage\n")
 	    TEXT("a.mesh\tMesh\tModels\t\t\t\nb.mov\tMovie\tVideos\t\t\t\nc.tex\tTexture\tTextures\t\t\t\n"), Error));
+	Settings->DefaultVisibleAssetTypes = {TEXT(" customtype ")};
+	TArray<UObject*> Containers{Settings};
+	FString OptionsFunction = Changed.Property->GetMetaData(TEXT("GetOptions"));
+	TArray<FString> Options;
+	PropertyEditorUtils::GetPropertyOptions(Containers, OptionsFunction, Options, nullptr);
+	TestTrue(TEXT("Picker offers unselected formats"), Options.Contains(TEXT("mesh")) && Options.Contains(TEXT("tex")) && Options.Contains(TEXT("strands")));
+	TestTrue(TEXT("Picker retains configured library extensions"), Options.Contains(TEXT("customtype")));
 	Settings->DefaultVisibleAssetTypes = {TEXT("mesh"), TEXT(" MOV ")};
 	Settings->OnSettingChanged().Broadcast(Settings, Changed);
 	TestEqual(TEXT("Existing browser shows model and formerly hidden movie"), Browser->Visible.Num(), 2);
