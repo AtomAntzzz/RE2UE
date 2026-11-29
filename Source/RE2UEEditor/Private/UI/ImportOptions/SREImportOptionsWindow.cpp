@@ -128,6 +128,9 @@ private:
 	TSharedPtr<SBox> BodyBox;
 	TSharedPtr<SWidget> MaterialSlots;
 	bool bShowingClips = false;
+	bool bNeedsRefresh = false;
+	// IDetailsView::RequestForceRefresh schedules on GEditor->GetTimerManager(), which does not tick inside a modal Slate loop.
+	void ScheduleRefresh() { bNeedsRefresh = true; }
 	bool BankSetup() const { return bPlayerBank && Model->Request.AnimationOptions.MotbankImportMode == EREMotbankImportMode::LocomotionSetup; }
 	bool NeedsLocomotion() const { return BankSetup() || (bCh00 && Model->Request.LocomotionOptions.bGenerateLocomotionSetup); }
 	FString& Target() { return Model->Request.Mode == EREImportMode::Flat ? Model->Request.FlatTarget : Model->Request.ImportRoot; }
@@ -268,7 +271,12 @@ void SREImportPanel::Tick(const FGeometry& Geometry, double Time, float Delta)
 			bShadow |= P.Mesh.bHasDedicatedShadow;
 		}
 		UpdateSkeletonCheck();
-		if (Current == EImportPage::Mesh) Details->ForceRefresh();
+		bNeedsRefresh |= Current == EImportPage::Mesh;
+	}
+	if (bNeedsRefresh)
+	{
+		bNeedsRefresh = false;
+		Details->ForceRefresh();
 	}
 	RefreshValidation();
 }
@@ -396,14 +404,14 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 		auto Handle = Root->GetChildHandle(Name).ToSharedRef();
 		return Category(Cat).AddProperty(Handle).DisplayName(RE2UE::ImportOptionLabel(Name));
 	};
-	auto Custom = [&](FName Cat, FText Label, TSharedRef<SWidget> Widget)
+	auto Custom = [&](FName Cat, FText Label, TSharedRef<SWidget> Widget, FText Tooltip = FText::GetEmpty())
 	{
-		Category(Cat).AddCustomRow(Label).NameContent()[SNew(STextBlock).Font(Layout.GetDetailFont()).Text(Label)]
+		Category(Cat).AddCustomRow(Label).NameContent()[SNew(STextBlock).Font(Layout.GetDetailFont()).Text(Label).ToolTipText(Tooltip)]
 			.ValueContent().MinDesiredWidth(240)[Widget];
 	};
-	auto Picker = [&](FName Cat, FText Label, UClass* Class, FString& Path)
+	auto Picker = [&](FName Cat, FText Label, UClass* Class, FString& Path, FText Tooltip = FText::GetEmpty(), FName WidgetTag = NAME_None)
 	{
-		Custom(Cat, Label, SNew(SObjectPropertyEntryBox).AllowedClass(Class)
+		Custom(Cat, Label, SNew(SObjectPropertyEntryBox).Tag(WidgetTag).ToolTipText(Tooltip).AllowedClass(Class)
 		    .ObjectPath_Lambda([&Path]{ return Path; })
 		    .OnObjectChanged_Lambda([this, &Path](const FAssetData& Asset)
 		    {
@@ -412,10 +420,11 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 			    if (&Path == &Model->Request.MeshSkeleton)
 			    {
 				    UpdateSkeletonCheck();
-				    Details->RequestForceRefresh();
+				    ScheduleRefresh();
 			    }
-		    }));
+		    }), Tooltip);
 	};
+	const bool bCanBeSkeletal = !MeshKeys.IsEmpty() && (!bMeshReady || bSkinned || bUnreadMesh);
 	const bool bPageUsesLocomotion = (Current == EImportPage::Animation && BankSetup()) ||
 	    (Current == EImportPage::Locomotion && bCh00 && R.LocomotionOptions.bGenerateLocomotionSetup);
 	auto AddSettings = [&](FName StructField)
@@ -436,8 +445,9 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 				if (Name == TEXT("bGenerateLocomotionSetup") && Current == EImportPage::Animation) continue;
 				if (Name != TEXT("bGenerateLocomotionSetup") && !bPageUsesLocomotion) continue;
 			}
-			if ((Name == TEXT("bImportAsStaticMesh") || Name == TEXT("bImportOwnedChainPhysics") || Name == TEXT("bApplyDefaultPartVisibility")) &&
-			    (MeshKeys.IsEmpty() || (bMeshReady && !bSkinned && !bUnreadMesh))) continue;
+			if (Name == TEXT("bImportAsStaticMesh")) continue;
+			if ((Name == TEXT("bImportOwnedChainPhysics") || Name == TEXT("bApplyDefaultPartVisibility")) &&
+			    (!bCanBeSkeletal || R.MeshOptions.bImportAsStaticMesh)) continue;
 			if ((Name == TEXT("bGenerateLightmapUVs") || Name == TEXT("bAutoComputeLODScreenSize")) &&
 			    bMeshReady && !bUnreadMesh && !bStatic && !R.MeshOptions.bImportAsStaticMesh) continue;
 			if (Name == TEXT("bImportShadowMesh") && bMeshReady && !bUnreadMesh && !bShadow) continue;
@@ -446,7 +456,7 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 			if (StructField == TEXT("MeshOptions") && Name == TEXT("bImportMaterials"))
 			{
 				Custom(Cat, LOCTEXT("MeshMaterialMode", "Material Mode"),
-				    RE2UE::MakeMeshMaterialModePicker(Model.Get(), FSimpleDelegate::CreateSP(Details.ToSharedRef(), &IDetailsView::RequestForceRefresh)));
+				    RE2UE::MakeMeshMaterialModePicker(Model.Get(), FSimpleDelegate::CreateSP(this, &SREImportPanel::ScheduleRefresh)));
 				continue;
 			}
 			if (Name == TEXT("ExcludedSlots"))
@@ -494,13 +504,30 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 			Category(TEXT("Mesh")).AddCustomRow(LOCTEXT("PanelMesh", "Mesh")).WholeRowContent()
 			    [SNew(STextBlock).AutoWrapText(true).Text(LOCTEXT("UnreadMeshOptions", "Could not read all source meshes. All potentially applicable options are shown."))];
 		}
-		if (!MeshKeys.IsEmpty() && (!bMeshReady || bSkinned || bUnreadMesh || !R.MeshSkeleton.IsEmpty()) && !R.MeshOptions.bImportAsStaticMesh)
+		if (bCanBeSkeletal)
 		{
-			Picker(TEXT("Skeleton"), LOCTEXT("MeshSkeletonLabel", "Mesh Skeleton (optional)"), USkeleton::StaticClass(), R.MeshSkeleton);
+			const FText SkeletalTooltip = LOCTEXT("MeshSkeletalMeshTooltip", "Whether to import the incoming mesh as a skeletal mesh. Uncheck to import as a static mesh.");
+			Custom(TEXT("Mesh"), LOCTEXT("MeshSkeletalMesh", "Skeletal Mesh"),
+			    SNew(SCheckBox).Tag("RE2UE.MeshSkeletalToggle").ToolTipText(SkeletalTooltip)
+			        .IsChecked_Lambda([this]{ return Model->Request.MeshOptions.bImportAsStaticMesh ? ECheckBoxState::Unchecked : ECheckBoxState::Checked; })
+			        .OnCheckStateChanged_Lambda([this](ECheckBoxState State)
+			        {
+				        Model->Request.MeshOptions.bImportAsStaticMesh = State != ECheckBoxState::Checked;
+				        UpdateSkeletonCheck();
+				        ScheduleRefresh();
+			        }),
+			    SkeletalTooltip);
+		}
+		if ((bCanBeSkeletal || !R.MeshSkeleton.IsEmpty()) && !R.MeshOptions.bImportAsStaticMesh)
+		{
+			const FText SkeletonTooltip = LOCTEXT("MeshSkeletonTooltip", "Skeleton to use for imported asset. Leaving this as None creates a new skeleton.");
+			Picker(TEXT("Mesh"), RE2UE::ImportOptionLabel(TEXT("Skeleton")), USkeleton::StaticClass(), R.MeshSkeleton, SkeletonTooltip, TEXT("RE2UE.MeshSkeletonPicker"));
 			if (!R.MeshSkeleton.IsEmpty())
 			{
-				Category(TEXT("Skeleton")).AddCustomRow(LOCTEXT("PanelCompatibility", "Compatibility"))
-				    .WholeRowContent()[SNew(STextBlock).AutoWrapText(true).Text_Lambda([this]{ return SkeletonStatus; })];
+				Category(TEXT("Mesh")).AddCustomRow(LOCTEXT("PanelCompatibility", "Compatibility"))
+				    .WholeRowContent()[SNew(STextBlock).AutoWrapText(true)
+				        .ColorAndOpacity_Lambda([this]{ return bSkeletonConflict ? FStyleColors::Warning : FSlateColor::UseForeground(); })
+				        .Text_Lambda([this]{ return SkeletonStatus; })];
 			}
 		}
 		AddSettings(TEXT("MeshOptions"));
@@ -623,12 +650,12 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 		const FName Name = E.GetPropertyName();
 		if (Name == TEXT("MotbankImportMode") && Model->Request.AnimationOptions.MotbankImportMode == EREMotbankImportMode::FromTargetMesh)
 			Model->Request.AnimationOptions.MotbankImportMode = EREMotbankImportMode::AnimationClips;
-		if (Name == TEXT("bImportAsStaticMesh") || Name == TEXT("bPlace") || Name == TEXT("MotbankImportMode") ||
+		if (Name == TEXT("bPlace") || Name == TEXT("MotbankImportMode") ||
 		    Name == TEXT("bGenerateLocomotionSetup") || Name == TEXT("bImportMaterials"))
 		{
 			UpdateSkeletonCheck();
 			UpdateBodyLayout();
-			Details->RequestForceRefresh();
+			ScheduleRefresh();
 		}
 	});
 

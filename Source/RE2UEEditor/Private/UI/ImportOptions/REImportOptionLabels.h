@@ -11,7 +11,6 @@ inline FText ImportOptionLabel(FName Name)
 		{TEXT("DependencyOverwritePolicy"), NSLOCTEXT("RE2UE", "OptionDependencyOverwritePolicy", "Dependency Overwrite Policy")},
 		{TEXT("bPlace"), NSLOCTEXT("RE2UE", "OptionbPlace", "Place in Current Level")},
 		{TEXT("Placement"), NSLOCTEXT("RE2UE", "OptionPlacement", "Placement Transform")},
-		{TEXT("bImportAsStaticMesh"), NSLOCTEXT("RE2UE", "OptionbImportAsStaticMesh", "Import as Static Mesh")},
 		{TEXT("bImportShadowMesh"), NSLOCTEXT("RE2UE", "OptionbImportShadowMesh", "Import Shadow Mesh")},
 		{TEXT("bApplyDefaultPartVisibility"), NSLOCTEXT("RE2UE", "OptionbApplyDefaultPartVisibility", "Apply Default Part Visibility")},
 		{TEXT("NormalImportMethod"), NSLOCTEXT("RE2UE", "OptionNormalImportMethod", "Normal Import Method")},
