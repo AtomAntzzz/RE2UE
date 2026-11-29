@@ -51,3 +51,7 @@ B06 的首轮独立输入在 materials.json，原生结果在 first-native/autom
 ## 正式构建复验
 
 G004Editor Win64 Development 编译成功，常规启动模块为 `UnrealEditor-RE2UEEditor.dll`。在新进程中从当前用户已安装的正式库重新验证目录与双语查找、20 个按依赖提取的模型，以及全部 7,539 份 MDF 的九类材质统计。三项测试均通过，0 个断言错误，编辑器网络探测记录一次超时。构建日志和结果分别位于本机证据目录的 `build-release-final.log` 和 `release-final-tests/index.json`。材质输出的 SHA-256 与之前独立运行一致。
+
+## 2026-11-29 原生 Groom
+
+本机 Steam build 22377325 的 12 份 STRANDS v20 与 12 份 SBD v7 已逐项验证，支持独立导入及随角色 mesh 生成 Groom。[角色关联、缩略图及已验证范围](../acceptance/2026-11-29-strands-groom.md)

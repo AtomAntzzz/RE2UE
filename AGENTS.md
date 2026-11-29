@@ -19,6 +19,7 @@
 | MOTLIST / MOTBANK、角色骨架、AnimSequence | [动画离线补齐](docs/acceptance/2026-11-17-motion-offline.md)、[动画实导](docs/acceptance/2026-11-12-motlist-import.md)、[动作库与依赖](docs/acceptance/2026-11-13-motbank-import.md) | `Private/Formats/`、`Private/Import/` |
 | MOTFSM2、ch00 状态机、移动角色 | [格式与 RSZ](docs/acceptance/2026-11-13-motfsm-format.md)、[移动配置验收](docs/acceptance/2026-11-13-motfsm-locomotion.md) | `Private/Formats/REMotfsmReader.cpp`、`Private/Operations/RELocomotionPreparation.cpp`、`Private/Import/RELocomotionBuilder.cpp` |
 | CHAIN / CHAIN2、骨骼链物理 | [Chain 验收](docs/acceptance/2026-11-12-chain-import.md)，按其中链接查格式和生成器 | `Private/Formats/`、`Private/Import/` |
+| STRANDS / SBD、Groom 与角色发型 | [毛发导入、资源库与画面验收](docs/acceptance/2026-11-29-strands-groom.md) | `Private/Formats/REStrandsReader.cpp`、`Private/Operations/REGroomOwnerPreparation.cpp`、`Private/Import/REGroomBuilder.cpp` |
 | SCN、嵌套场景、独立关卡 | [场景导入](docs/acceptance/2026-11-13-scn-import.md)，改解析再读[格式证据](docs/acceptance/2026-11-13-scn-format.md) | `Private/Formats/RESceneReader.cpp`、`Private/Operations/REScenePreparation.cpp`、`Private/Import/RESceneBuilder.cpp` |
 | SCN 灯光 | [灯光范围与近似](docs/acceptance/2026-11-13-scn-lights.md) | `Private/Formats/RESceneReader.cpp`、`Private/Import/RESceneBuilder.cpp` |
 | 大场景内存、ReferenceSkeleton 断言、特殊骨骼名 | [崩溃修复与验证](docs/acceptance/2026-11-13-scn-crash.md) | `Private/Operations/REScenePreparation.cpp`、`Private/Import/REBoneNames.h` |
