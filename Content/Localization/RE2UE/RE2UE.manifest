@@ -458,6 +458,28 @@
 				},
 				{
 					"Source": {
+						"Text": "Allow chain physics bodies to collide with world static geometry."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbEnableWorldGeometry",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(133)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Also import and bind the mesh's associated chain physics (.chain / .chain2) when available."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbImportOwnedChainPhysics",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(103)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Always Expand Tooltips"
 					},
 					"Keys": [
@@ -566,7 +588,7 @@
 					"Keys": [
 						{
 							"Key": "AnimationSkeletonLabel",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(553)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(565)"
 						}
 					]
 				},
@@ -600,6 +622,17 @@
 						{
 							"Key": "FilterRecursivelyToolTip",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserMenus.cpp(112)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Apply the game's default mesh part visibility flags to hide inactive body or equipment parts."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbApplyDefaultPartVisibility",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(94)"
 						}
 					]
 				},
@@ -704,6 +737,17 @@
 				},
 				{
 					"Source": {
+						"Text": "Assign the imported Physics Asset and Post Process Animation Blueprint directly onto the target Skeletal Mesh."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbAssignToTargetMesh",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(129)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Assign the imported Physics Asset and keep the current Post Process Anim Blueprint."
 					},
 					"Keys": [
@@ -742,7 +786,18 @@
 					"Keys": [
 						{
 							"Key": "MdfPickerAutomatic",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(19)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(23)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Automatically compute LOD transition screen sizes for static meshes."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbAutoComputeLODScreenSize",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(102)"
 						}
 					]
 				},
@@ -830,7 +885,7 @@
 					"Keys": [
 						{
 							"Key": "MeshMaterialBind",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(70)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(78)"
 						}
 					]
 				},
@@ -886,6 +941,17 @@
 						{
 							"Key": "AnimationRetargetModeMismatch",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAnimationBuilder.cpp(139)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Bone defining the simulation coordinate space when Base Bone Space is selected."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipBaseBone",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(132)"
 						}
 					]
 				},
@@ -984,7 +1050,7 @@
 					"Keys": [
 						{
 							"Key": "Cancel",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(775)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(797)"
 						},
 						{
 							"Key": "CancelTask",
@@ -1304,7 +1370,7 @@
 					"Keys": [
 						{
 							"Key": "ChainGroupSelection",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(574)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(590)"
 						},
 						{
 							"Key": "OptionChainGroups",
@@ -1331,6 +1397,39 @@
 						{
 							"Key": "ChainNativeApproximation",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REValidation.cpp(424)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Character dash speed (cm/s) used in the generated locomotion setup."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipDashSpeed",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(126)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Character run speed (cm/s) used in the generated locomotion setup."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipRunSpeed",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(125)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Character walk speed (cm/s) used in the generated locomotion setup."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipWalkSpeed",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(124)"
 						}
 					]
 				},
@@ -1462,7 +1561,7 @@
 					"Keys": [
 						{
 							"Key": "ChooseDestinationFolder",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(587)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(609)"
 						}
 					]
 				},
@@ -1776,6 +1875,39 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose whether shared dependencies (textures, materials, skeletons) follow the main overwrite setting or keep existing UE assets."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipDependencyOverwritePolicy",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(90)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Choose whether to import materials from MDF, bind existing UE materials, or leave default materials."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbImportMaterials",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(104)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Choose which material records in this MDF file to import."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipExcludedSlots",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(108)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Clip Name"
 					},
 					"Keys": [
@@ -1826,6 +1958,17 @@
 						{
 							"Key": "CollectionsTooltipFormat",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetToolTip.cpp(108)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Collision profile applied to imported scene mesh components."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipMeshCollisionMode",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(141)"
 						}
 					]
 				},
@@ -1891,7 +2034,7 @@
 					"Keys": [
 						{
 							"Key": "PanelCompatibility",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(540)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(552)"
 						}
 					]
 				},
@@ -1956,6 +2099,28 @@
 				},
 				{
 					"Source": {
+						"Text": "Compression preset applied to imported textures (automatic BC7 for LDR color maps, DXT, normal map, or uncompressed)."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipTextureCompression",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(109)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Compression preset applied to this texture (automatic BC7 for LDR color maps, DXT, normal map, or uncompressed)."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipCompressionPreset",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(110)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Compute LOD Screen Sizes Automatically"
 					},
 					"Keys": [
@@ -1973,6 +2138,17 @@
 						{
 							"Key": "ConfirmTheTargetAndReimportSourceValidationDoesNot",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(648)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Coordinate space used by the chain physics solver (World, Component, or a specific Base Bone)."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipSimulationSpace",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(131)"
 						}
 					]
 				},
@@ -2049,7 +2225,7 @@
 					"Keys": [
 						{
 							"Key": "UnreadMeshOptions",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(518)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(530)"
 						}
 					]
 				},
@@ -2176,6 +2352,17 @@
 				},
 				{
 					"Source": {
+						"Text": "Create Unreal light actors corresponding to lights in the source scene."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbImportLights",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(137)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Create a collection."
 					},
 					"Keys": [
@@ -2247,7 +2434,7 @@
 					"Keys": [
 						{
 							"Key": "CurrentAssetLabel",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(752)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(774)"
 						}
 					]
 				},
@@ -2412,7 +2599,7 @@
 					"Keys": [
 						{
 							"Key": "ImportDestination",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(585)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(602)"
 						},
 						{
 							"Key": "OptionDestination",
@@ -2862,6 +3049,17 @@
 				},
 				{
 					"Source": {
+						"Text": "Extract root bone displacement as Unreal Engine Root Motion."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbEnableRootMotion",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(118)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Extract the ch00 profile dependencies and validate again."
 					},
 					"Keys": [
@@ -3233,6 +3431,17 @@
 				},
 				{
 					"Source": {
+						"Text": "Follow the source texture's color space, force sRGB for color maps, or force Linear for normal/mask/data maps."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipSRGBMode",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(112)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Force Root Lock"
 					},
 					"Keys": [
@@ -3442,6 +3651,39 @@
 				},
 				{
 					"Source": {
+						"Text": "Generate a Post Process Animation Blueprint with the chain physics simulation graph."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbGeneratePostProcessAnimBP",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(130)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Generate a lightmap UV channel when building static meshes."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbGenerateLightmapUVs",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(97)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Generate a playable BlendSpace, Animation Blueprint, and Character Blueprint from this state machine."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbGenerateLocomotionSetup",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(122)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Generate assets and keep the current mesh assignments."
 					},
 					"Keys": [
@@ -3590,7 +3832,7 @@
 					"Keys": [
 						{
 							"Key": "Import",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(772)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(794)"
 						},
 						{
 							"Key": "ImportHeadingDefault",
@@ -3853,6 +4095,17 @@
 				},
 				{
 					"Source": {
+						"Text": "Import all source LOD levels along with LOD0. Uncheck to import LOD0 only."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbImportMeshLODs",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(100)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Import and place at the current level origin"
 					},
 					"Keys": [
@@ -3864,12 +4117,34 @@
 				},
 				{
 					"Source": {
+						"Text": "Import and spawn meshes referenced by the scene."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbImportMeshes",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(136)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Import existing JP2 thumbnails, or generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
 					},
 					"Keys": [
 						{
 							"Key": "CreatorMaintainThumbnails",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRELibraryCreator.cpp(136)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Import individual animation clips from the motion bank, or build a playable player locomotion setup."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipMotbankImportMode",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(114)"
 						}
 					]
 				},
@@ -3891,7 +4166,18 @@
 					"Keys": [
 						{
 							"Key": "MeshMaterialImport",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(69)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(77)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Import materials and textures for scene meshes instead of using default materials."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbImportMeshMaterials",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(139)"
 						}
 					]
 				},
@@ -3908,12 +4194,45 @@
 				},
 				{
 					"Source": {
+						"Text": "Import textures referenced by the material definitions."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbImportTextures",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(106)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Import the dedicated shadow mesh stored in the source file when present."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbImportShadowMesh",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(93)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Import the full source animation length, or trim to a custom start and end frame."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipFrameRangeMode",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(119)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Import the source state machine and its recorded references."
 					},
 					"Keys": [
 						{
 							"Key": "FSMReferenceOnly",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(568)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(583)"
 						}
 					]
 				},
@@ -3925,6 +4244,17 @@
 						{
 							"Key": "TaskImportToProject",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SRETaskResults.cpp(57)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Import vertex colors stored in the source mesh, or ignore them."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipVertexColorOption",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(96)"
 						}
 					]
 				},
@@ -4013,6 +4343,17 @@
 						{
 							"Key": "ExtractDependencyIncluded",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/REExtractionDependencies.cpp(625)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Inclusive start and end frame numbers to import from the source animation."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipFrameImportRange",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(120)"
 						}
 					]
 				},
@@ -4233,6 +4574,28 @@
 						{
 							"Key": "KeepNewDependenciesReferencedByModifiedObjects",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/Import/REAssetBuilder.cpp(353)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Keep normals from the source mesh, or recompute normals (and optionally tangents) in Unreal Engine."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipNormalImportMethod",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(95)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Keep the source relative directory structure under the import root, or place all imported assets into one folder."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipMode",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(87)"
 						}
 					]
 				},
@@ -4491,6 +4854,28 @@
 				},
 				{
 					"Source": {
+						"Text": "Location, rotation, and scale used when placing the imported asset in the current level."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipPlacement",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(92)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Lock the root bone in place during playback even when root motion is disabled."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbForceRootLock",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(116)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Locomotion"
 					},
 					"Keys": [
@@ -4507,7 +4892,7 @@
 					"Keys": [
 						{
 							"Key": "LocomotionTargetMesh",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(563)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(577)"
 						}
 					]
 				},
@@ -4625,7 +5010,7 @@
 					"Keys": [
 						{
 							"Key": "MeshMaterialMode",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(480)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(487)"
 						}
 					]
 				},
@@ -4636,7 +5021,7 @@
 					"Keys": [
 						{
 							"Key": "PanelMaterialRecords",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(488)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(496)"
 						}
 					]
 				},
@@ -4670,6 +5055,17 @@
 						{
 							"Key": "OptionMaxLODCount",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(22)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Maximum number of LOD levels to import. Set to 0 to import every LOD in the source mesh."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipMaxLODCount",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(101)"
 						}
 					]
 				},
@@ -4738,6 +5134,17 @@
 				},
 				{
 					"Source": {
+						"Text": "Mipmap generation rule used when building the texture."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipMipGenSettings",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(111)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Missing"
 					},
 					"Keys": [
@@ -4777,6 +5184,17 @@
 						{
 							"Key": "Missing",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(2015)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Mobility setting (Static, Stationary, or Movable) assigned to imported scene lights."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipLightMobility",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(140)"
 						}
 					]
 				},
@@ -5121,7 +5539,7 @@
 					"Keys": [
 						{
 							"Key": "MdfPickerNoFiles",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(49)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(57)"
 						}
 					]
 				},
@@ -5154,7 +5572,7 @@
 					"Keys": [
 						{
 							"Key": "MdfNoRecords",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(105)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(113)"
 						}
 					]
 				},
@@ -5165,7 +5583,7 @@
 					"Keys": [
 						{
 							"Key": "MeshMaterialNone",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(71)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(79)"
 						}
 					]
 				},
@@ -5564,12 +5982,34 @@
 				},
 				{
 					"Source": {
+						"Text": "Override the automatically matched MDF file with a specific material variant from the same folder."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipExplicitMdfPath",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(105)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Overwrite"
 					},
 					"Keys": [
 						{
 							"Key": "OptionOverwrite",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(61)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Overwrite existing UE assets at the target path instead of skipping them."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbReplaceExisting",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(89)"
 						}
 					]
 				},
@@ -5701,7 +6141,7 @@
 					"Keys": [
 						{
 							"Key": "ChainPickerLabel",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(572)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(587)"
 						}
 					]
 				},
@@ -5784,6 +6224,17 @@
 				},
 				{
 					"Source": {
+						"Text": "Pose used when locking the root bone (reference pose, first frame, or zero)."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipRootMotionRootLock",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(117)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Post Process Animation Blueprint"
 					},
 					"Keys": [
@@ -5812,6 +6263,17 @@
 						{
 							"Key": "OptionbUseStreamingTextures",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(29)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Prefer high-resolution texture files from the game's streaming/ directory when available."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbUseStreamingTextures",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(107)"
 						}
 					]
 				},
@@ -6097,7 +6559,7 @@
 					"Keys": [
 						{
 							"Key": "BatchOptionsTitle",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(716)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(739)"
 						}
 					]
 				},
@@ -6130,7 +6592,7 @@
 					"Keys": [
 						{
 							"Key": "TypeOptionsTitle",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(717)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(740)"
 						}
 					]
 				},
@@ -6207,7 +6669,7 @@
 					"Keys": [
 						{
 							"Key": "MdfReadingRecords",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(144)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(157)"
 						}
 					]
 				},
@@ -6290,6 +6752,28 @@
 				},
 				{
 					"Source": {
+						"Text": "Recursively expand referenced child .scn and .pfb scenes into the imported level."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbExpandNestedScenes",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(135)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Relative subfolder under the scene destination where imported scene meshes and materials are placed."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipSceneAssetsSubfolder",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(138)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Reload Catalog and Thumbnails"
 					},
 					"Keys": [
@@ -6329,6 +6813,17 @@
 						{
 							"Key": "RemoveFromFavorites",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowserSources.cpp(288)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Remove zero-area or collapsed triangles during mesh build."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbRemoveDegenerates",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(98)"
 						}
 					]
 				},
@@ -6460,7 +6955,7 @@
 					"Keys": [
 						{
 							"Key": "ResetImportDefaults",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(732)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(754)"
 						}
 					]
 				},
@@ -6818,6 +7313,17 @@
 				},
 				{
 					"Source": {
+						"Text": "Save the source motion container metadata asset alongside imported animations."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbImportMotionSourceData",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(115)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Saved catalog changes. The installed package is unchanged."
 					},
 					"Keys": [
@@ -6908,7 +7414,7 @@
 						},
 						{
 							"Key": "SceneObjectSelection",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(578)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(594)"
 						}
 					]
 				},
@@ -7466,7 +7972,18 @@
 					"Keys": [
 						{
 							"Key": "MeshSkeletalMesh",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(523)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(535)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Skeletal Mesh used to build the generated locomotion Animation Blueprint and Character Blueprint."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipLocomotionTargetMesh",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(123)"
 						}
 					]
 				},
@@ -7510,7 +8027,7 @@
 					"Keys": [
 						{
 							"Key": "MeshSkeletonTooltip",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(536)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(548)"
 						}
 					]
 				},
@@ -7668,7 +8185,7 @@
 						},
 						{
 							"Key": "ImportSourceLabel",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(600)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(623)"
 						}
 					]
 				},
@@ -7861,6 +8378,17 @@
 				},
 				{
 					"Source": {
+						"Text": "Spawn the imported asset into the current level after import."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbPlace",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(91)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "SpeedTree uses static geometry and source MDF materials. Wind, billboarding, LOD transitions and component material overrides are not recreated."
 					},
 					"Keys": [
@@ -7916,6 +8444,17 @@
 				},
 				{
 					"Source": {
+						"Text": "Starting bone for upper-body weapon animation blending. Leave empty to use the game's default bone."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipWeaponLayerBone",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(127)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Static mesh placed"
 					},
 					"Keys": [
@@ -7944,6 +8483,17 @@
 						{
 							"Key": "ExtractOutcomeStopped",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREGameExtractor.cpp(399)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Store UV coordinates at 32-bit float precision instead of 16-bit to avoid UV distortion."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbUseFullPrecisionUVs",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(99)"
 						}
 					]
 				},
@@ -8037,6 +8587,17 @@
 				},
 				{
 					"Source": {
+						"Text": "Target Skeletal Mesh that this chain physics asset will bind to."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipChainTargetMesh",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(128)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Target Skeleton omits {0} source bones in complete branches; skipped {1} animation tracks"
 					},
 					"Keys": [
@@ -8048,12 +8609,34 @@
 				},
 				{
 					"Source": {
+						"Text": "Target Skeleton used to import playable animation sequences. Required when playable clips are selected."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipAnimationSkeleton",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(113)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "Target missing"
 					},
 					"Keys": [
 						{
 							"Key": "TargetMissing",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/SREAssetBrowser.cpp(2007)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Target sampling rate in FPS. Set to 0 to keep the source animation frame rate."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipCustomSampleRate",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(121)"
 						}
 					]
 				},
@@ -8804,6 +9387,17 @@
 				},
 				{
 					"Source": {
+						"Text": "UE content folder under /Game used as the original-path import root or single-folder destination."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipDestination",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(88)"
+						}
+					]
+				},
+				{
+					"Source": {
 						"Text": "UE failed to save the asset"
 					},
 					"Keys": [
@@ -8986,6 +9580,17 @@
 						{
 							"Key": "UseOriginalPathModeOrSeparateTargetFolders",
 							"Path": "RE2UE/Source/RE2UEEditor/Private/Operations/RE2UESubsystem.cpp(784)"
+						}
+					]
+				},
+				{
+					"Source": {
+						"Text": "Use the gravity vector recorded in the source chain file instead of Unreal world gravity."
+					},
+					"Keys": [
+						{
+							"Key": "OptionTipbOverrideWorldGravity",
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REImportOptionLabels.h(134)"
 						}
 					]
 				},
@@ -9282,7 +9887,7 @@
 					"Keys": [
 						{
 							"Key": "MeshSkeletalMeshTooltip",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(522)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(534)"
 						}
 					]
 				},
@@ -9381,7 +9986,7 @@
 					"Keys": [
 						{
 							"Key": "ImportCachedSummary",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(598)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(621)"
 						}
 					]
 				},
@@ -9403,7 +10008,7 @@
 					"Keys": [
 						{
 							"Key": "ImportTabCount",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(693)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(716)"
 						}
 					]
 				},
@@ -9524,7 +10129,7 @@
 					"Keys": [
 						{
 							"Key": "MdfSelectedRecords",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(162)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(175)"
 						}
 					]
 				},
@@ -9579,7 +10184,7 @@
 					"Keys": [
 						{
 							"Key": "ImportSelectedCount",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(720)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/SREImportOptionsWindow.cpp(743)"
 						}
 					]
 				},

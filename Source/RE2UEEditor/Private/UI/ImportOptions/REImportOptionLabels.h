@@ -80,4 +80,67 @@ inline FText ImportOptionLabel(FName Name)
 	if (const auto* Label = Labels.Find(Name)) return *Label;
 	return FText::FromName(Name);
 }
+
+inline FText ImportOptionTooltip(FName Name)
+{
+	static const TMap<FName, FText> Tooltips = {
+		{TEXT("Mode"), NSLOCTEXT("RE2UE", "OptionTipMode", "Keep the source relative directory structure under the import root, or place all imported assets into one folder.")},
+		{TEXT("Destination"), NSLOCTEXT("RE2UE", "OptionTipDestination", "UE content folder under /Game used as the original-path import root or single-folder destination.")},
+		{TEXT("bReplaceExisting"), NSLOCTEXT("RE2UE", "OptionTipbReplaceExisting", "Overwrite existing UE assets at the target path instead of skipping them.")},
+		{TEXT("DependencyOverwritePolicy"), NSLOCTEXT("RE2UE", "OptionTipDependencyOverwritePolicy", "Choose whether shared dependencies (textures, materials, skeletons) follow the main overwrite setting or keep existing UE assets.")},
+		{TEXT("bPlace"), NSLOCTEXT("RE2UE", "OptionTipbPlace", "Spawn the imported asset into the current level after import.")},
+		{TEXT("Placement"), NSLOCTEXT("RE2UE", "OptionTipPlacement", "Location, rotation, and scale used when placing the imported asset in the current level.")},
+		{TEXT("bImportShadowMesh"), NSLOCTEXT("RE2UE", "OptionTipbImportShadowMesh", "Import the dedicated shadow mesh stored in the source file when present.")},
+		{TEXT("bApplyDefaultPartVisibility"), NSLOCTEXT("RE2UE", "OptionTipbApplyDefaultPartVisibility", "Apply the game's default mesh part visibility flags to hide inactive body or equipment parts.")},
+		{TEXT("NormalImportMethod"), NSLOCTEXT("RE2UE", "OptionTipNormalImportMethod", "Keep normals from the source mesh, or recompute normals (and optionally tangents) in Unreal Engine.")},
+		{TEXT("VertexColorOption"), NSLOCTEXT("RE2UE", "OptionTipVertexColorOption", "Import vertex colors stored in the source mesh, or ignore them.")},
+		{TEXT("bGenerateLightmapUVs"), NSLOCTEXT("RE2UE", "OptionTipbGenerateLightmapUVs", "Generate a lightmap UV channel when building static meshes.")},
+		{TEXT("bRemoveDegenerates"), NSLOCTEXT("RE2UE", "OptionTipbRemoveDegenerates", "Remove zero-area or collapsed triangles during mesh build.")},
+		{TEXT("bUseFullPrecisionUVs"), NSLOCTEXT("RE2UE", "OptionTipbUseFullPrecisionUVs", "Store UV coordinates at 32-bit float precision instead of 16-bit to avoid UV distortion.")},
+		{TEXT("bImportMeshLODs"), NSLOCTEXT("RE2UE", "OptionTipbImportMeshLODs", "Import all source LOD levels along with LOD0. Uncheck to import LOD0 only.")},
+		{TEXT("MaxLODCount"), NSLOCTEXT("RE2UE", "OptionTipMaxLODCount", "Maximum number of LOD levels to import. Set to 0 to import every LOD in the source mesh.")},
+		{TEXT("bAutoComputeLODScreenSize"), NSLOCTEXT("RE2UE", "OptionTipbAutoComputeLODScreenSize", "Automatically compute LOD transition screen sizes for static meshes.")},
+		{TEXT("bImportOwnedChainPhysics"), NSLOCTEXT("RE2UE", "OptionTipbImportOwnedChainPhysics", "Also import and bind the mesh's associated chain physics (.chain / .chain2) when available.")},
+		{TEXT("bImportMaterials"), NSLOCTEXT("RE2UE", "OptionTipbImportMaterials", "Choose whether to import materials from MDF, bind existing UE materials, or leave default materials.")},
+		{TEXT("ExplicitMdfPath"), NSLOCTEXT("RE2UE", "OptionTipExplicitMdfPath", "Override the automatically matched MDF file with a specific material variant from the same folder.")},
+		{TEXT("bImportTextures"), NSLOCTEXT("RE2UE", "OptionTipbImportTextures", "Import textures referenced by the material definitions.")},
+		{TEXT("bUseStreamingTextures"), NSLOCTEXT("RE2UE", "OptionTipbUseStreamingTextures", "Prefer high-resolution texture files from the game's streaming/ directory when available.")},
+		{TEXT("ExcludedSlots"), NSLOCTEXT("RE2UE", "OptionTipExcludedSlots", "Choose which material records in this MDF file to import.")},
+		{TEXT("TextureCompression"), NSLOCTEXT("RE2UE", "OptionTipTextureCompression", "Compression preset applied to imported textures (automatic BC7 for LDR color maps, DXT, normal map, or uncompressed).")},
+		{TEXT("CompressionPreset"), NSLOCTEXT("RE2UE", "OptionTipCompressionPreset", "Compression preset applied to this texture (automatic BC7 for LDR color maps, DXT, normal map, or uncompressed).")},
+		{TEXT("MipGenSettings"), NSLOCTEXT("RE2UE", "OptionTipMipGenSettings", "Mipmap generation rule used when building the texture.")},
+		{TEXT("SRGBMode"), NSLOCTEXT("RE2UE", "OptionTipSRGBMode", "Follow the source texture's color space, force sRGB for color maps, or force Linear for normal/mask/data maps.")},
+		{TEXT("AnimationSkeleton"), NSLOCTEXT("RE2UE", "OptionTipAnimationSkeleton", "Target Skeleton used to import playable animation sequences. Required when playable clips are selected.")},
+		{TEXT("MotbankImportMode"), NSLOCTEXT("RE2UE", "OptionTipMotbankImportMode", "Import individual animation clips from the motion bank, or build a playable player locomotion setup.")},
+		{TEXT("bImportMotionSourceData"), NSLOCTEXT("RE2UE", "OptionTipbImportMotionSourceData", "Save the source motion container metadata asset alongside imported animations.")},
+		{TEXT("bForceRootLock"), NSLOCTEXT("RE2UE", "OptionTipbForceRootLock", "Lock the root bone in place during playback even when root motion is disabled.")},
+		{TEXT("RootMotionRootLock"), NSLOCTEXT("RE2UE", "OptionTipRootMotionRootLock", "Pose used when locking the root bone (reference pose, first frame, or zero).")},
+		{TEXT("bEnableRootMotion"), NSLOCTEXT("RE2UE", "OptionTipbEnableRootMotion", "Extract root bone displacement as Unreal Engine Root Motion.")},
+		{TEXT("FrameRangeMode"), NSLOCTEXT("RE2UE", "OptionTipFrameRangeMode", "Import the full source animation length, or trim to a custom start and end frame.")},
+		{TEXT("FrameImportRange"), NSLOCTEXT("RE2UE", "OptionTipFrameImportRange", "Inclusive start and end frame numbers to import from the source animation.")},
+		{TEXT("CustomSampleRate"), NSLOCTEXT("RE2UE", "OptionTipCustomSampleRate", "Target sampling rate in FPS. Set to 0 to keep the source animation frame rate.")},
+		{TEXT("bGenerateLocomotionSetup"), NSLOCTEXT("RE2UE", "OptionTipbGenerateLocomotionSetup", "Generate a playable BlendSpace, Animation Blueprint, and Character Blueprint from this state machine.")},
+		{TEXT("LocomotionTargetMesh"), NSLOCTEXT("RE2UE", "OptionTipLocomotionTargetMesh", "Skeletal Mesh used to build the generated locomotion Animation Blueprint and Character Blueprint.")},
+		{TEXT("WalkSpeed"), NSLOCTEXT("RE2UE", "OptionTipWalkSpeed", "Character walk speed (cm/s) used in the generated locomotion setup.")},
+		{TEXT("RunSpeed"), NSLOCTEXT("RE2UE", "OptionTipRunSpeed", "Character run speed (cm/s) used in the generated locomotion setup.")},
+		{TEXT("DashSpeed"), NSLOCTEXT("RE2UE", "OptionTipDashSpeed", "Character dash speed (cm/s) used in the generated locomotion setup.")},
+		{TEXT("WeaponLayerBone"), NSLOCTEXT("RE2UE", "OptionTipWeaponLayerBone", "Starting bone for upper-body weapon animation blending. Leave empty to use the game's default bone.")},
+		{TEXT("ChainTargetMesh"), NSLOCTEXT("RE2UE", "OptionTipChainTargetMesh", "Target Skeletal Mesh that this chain physics asset will bind to.")},
+		{TEXT("bAssignToTargetMesh"), NSLOCTEXT("RE2UE", "OptionTipbAssignToTargetMesh", "Assign the imported Physics Asset and Post Process Animation Blueprint directly onto the target Skeletal Mesh.")},
+		{TEXT("bGeneratePostProcessAnimBP"), NSLOCTEXT("RE2UE", "OptionTipbGeneratePostProcessAnimBP", "Generate a Post Process Animation Blueprint with the chain physics simulation graph.")},
+		{TEXT("SimulationSpace"), NSLOCTEXT("RE2UE", "OptionTipSimulationSpace", "Coordinate space used by the chain physics solver (World, Component, or a specific Base Bone).")},
+		{TEXT("BaseBone"), NSLOCTEXT("RE2UE", "OptionTipBaseBone", "Bone defining the simulation coordinate space when Base Bone Space is selected.")},
+		{TEXT("bEnableWorldGeometry"), NSLOCTEXT("RE2UE", "OptionTipbEnableWorldGeometry", "Allow chain physics bodies to collide with world static geometry.")},
+		{TEXT("bOverrideWorldGravity"), NSLOCTEXT("RE2UE", "OptionTipbOverrideWorldGravity", "Use the gravity vector recorded in the source chain file instead of Unreal world gravity.")},
+		{TEXT("bExpandNestedScenes"), NSLOCTEXT("RE2UE", "OptionTipbExpandNestedScenes", "Recursively expand referenced child .scn and .pfb scenes into the imported level.")},
+		{TEXT("bImportMeshes"), NSLOCTEXT("RE2UE", "OptionTipbImportMeshes", "Import and spawn meshes referenced by the scene.")},
+		{TEXT("bImportLights"), NSLOCTEXT("RE2UE", "OptionTipbImportLights", "Create Unreal light actors corresponding to lights in the source scene.")},
+		{TEXT("SceneAssetsSubfolder"), NSLOCTEXT("RE2UE", "OptionTipSceneAssetsSubfolder", "Relative subfolder under the scene destination where imported scene meshes and materials are placed.")},
+		{TEXT("bImportMeshMaterials"), NSLOCTEXT("RE2UE", "OptionTipbImportMeshMaterials", "Import materials and textures for scene meshes instead of using default materials.")},
+		{TEXT("LightMobility"), NSLOCTEXT("RE2UE", "OptionTipLightMobility", "Mobility setting (Static, Stationary, or Movable) assigned to imported scene lights.")},
+		{TEXT("MeshCollisionMode"), NSLOCTEXT("RE2UE", "OptionTipMeshCollisionMode", "Collision profile applied to imported scene mesh components.")},
+	};
+	if (const auto* Tip = Tooltips.Find(Name)) return *Tip;
+	return FText::GetEmpty();
+}
 }

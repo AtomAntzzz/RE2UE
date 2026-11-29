@@ -376,6 +376,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Allow chain physics bodies to collide with world static geometry."
+					},
+					"Translation": {
+						"Text": "Allow chain physics bodies to collide with world static geometry."
+					},
+					"Key": "OptionTipbEnableWorldGeometry"
+				},
+				{
+					"Source": {
+						"Text": "Also import and bind the mesh's associated chain physics (.chain / .chain2) when available."
+					},
+					"Translation": {
+						"Text": "Also import and bind the mesh's associated chain physics (.chain / .chain2) when available."
+					},
+					"Key": "OptionTipbImportOwnedChainPhysics"
+				},
+				{
+					"Source": {
 						"Text": "Always Expand Tooltips"
 					},
 					"Translation": {
@@ -502,6 +520,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Apply the game's default mesh part visibility flags to hide inactive body or equipment parts."
+					},
+					"Translation": {
+						"Text": "Apply the game's default mesh part visibility flags to hide inactive body or equipment parts."
+					},
+					"Key": "OptionTipbApplyDefaultPartVisibility"
+				},
+				{
+					"Source": {
 						"Text": "Archives (patches take priority)"
 					},
 					"Translation": {
@@ -583,6 +610,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Assign the imported Physics Asset and Post Process Animation Blueprint directly onto the target Skeletal Mesh."
+					},
+					"Translation": {
+						"Text": "Assign the imported Physics Asset and Post Process Animation Blueprint directly onto the target Skeletal Mesh."
+					},
+					"Key": "OptionTipbAssignToTargetMesh"
+				},
+				{
+					"Source": {
 						"Text": "Assign the imported Physics Asset and keep the current Post Process Anim Blueprint."
 					},
 					"Translation": {
@@ -616,6 +652,15 @@
 						"Text": "Automatic"
 					},
 					"Key": "MdfPickerAutomatic"
+				},
+				{
+					"Source": {
+						"Text": "Automatically compute LOD transition screen sizes for static meshes."
+					},
+					"Translation": {
+						"Text": "Automatically compute LOD transition screen sizes for static meshes."
+					},
+					"Key": "OptionTipbAutoComputeLODScreenSize"
 				},
 				{
 					"Source": {
@@ -733,6 +778,15 @@
 						"Text": "Bone '{0}' uses a translation retargeting mode other than Animation; importing without changing the Skeleton cannot guarantee source motion"
 					},
 					"Key": "AnimationRetargetModeMismatch"
+				},
+				{
+					"Source": {
+						"Text": "Bone defining the simulation coordinate space when Base Bone Space is selected."
+					},
+					"Translation": {
+						"Text": "Bone defining the simulation coordinate space when Base Bone Space is selected."
+					},
+					"Key": "OptionTipBaseBone"
 				},
 				{
 					"Source": {
@@ -1123,6 +1177,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Character dash speed (cm/s) used in the generated locomotion setup."
+					},
+					"Translation": {
+						"Text": "Character dash speed (cm/s) used in the generated locomotion setup."
+					},
+					"Key": "OptionTipDashSpeed"
+				},
+				{
+					"Source": {
+						"Text": "Character run speed (cm/s) used in the generated locomotion setup."
+					},
+					"Translation": {
+						"Text": "Character run speed (cm/s) used in the generated locomotion setup."
+					},
+					"Key": "OptionTipRunSpeed"
+				},
+				{
+					"Source": {
+						"Text": "Character walk speed (cm/s) used in the generated locomotion setup."
+					},
+					"Translation": {
+						"Text": "Character walk speed (cm/s) used in the generated locomotion setup."
+					},
+					"Key": "OptionTipWalkSpeed"
+				},
+				{
+					"Source": {
 						"Text": "Check for Updates"
 					},
 					"Translation": {
@@ -1483,6 +1564,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose whether shared dependencies (textures, materials, skeletons) follow the main overwrite setting or keep existing UE assets."
+					},
+					"Translation": {
+						"Text": "Choose whether shared dependencies (textures, materials, skeletons) follow the main overwrite setting or keep existing UE assets."
+					},
+					"Key": "OptionTipDependencyOverwritePolicy"
+				},
+				{
+					"Source": {
+						"Text": "Choose whether to import materials from MDF, bind existing UE materials, or leave default materials."
+					},
+					"Translation": {
+						"Text": "Choose whether to import materials from MDF, bind existing UE materials, or leave default materials."
+					},
+					"Key": "OptionTipbImportMaterials"
+				},
+				{
+					"Source": {
+						"Text": "Choose which material records in this MDF file to import."
+					},
+					"Translation": {
+						"Text": "Choose which material records in this MDF file to import."
+					},
+					"Key": "OptionTipExcludedSlots"
+				},
+				{
+					"Source": {
 						"Text": "Clip Name"
 					},
 					"Translation": {
@@ -1525,6 +1633,15 @@
 						"Text": "Collections: {0}"
 					},
 					"Key": "CollectionsTooltipFormat"
+				},
+				{
+					"Source": {
+						"Text": "Collision profile applied to imported scene mesh components."
+					},
+					"Translation": {
+						"Text": "Collision profile applied to imported scene mesh components."
+					},
+					"Key": "OptionTipMeshCollisionMode"
 				},
 				{
 					"Source": {
@@ -1636,6 +1753,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Compression preset applied to imported textures (automatic BC7 for LDR color maps, DXT, normal map, or uncompressed)."
+					},
+					"Translation": {
+						"Text": "Compression preset applied to imported textures (automatic BC7 for LDR color maps, DXT, normal map, or uncompressed)."
+					},
+					"Key": "OptionTipTextureCompression"
+				},
+				{
+					"Source": {
+						"Text": "Compression preset applied to this texture (automatic BC7 for LDR color maps, DXT, normal map, or uncompressed)."
+					},
+					"Translation": {
+						"Text": "Compression preset applied to this texture (automatic BC7 for LDR color maps, DXT, normal map, or uncompressed)."
+					},
+					"Key": "OptionTipCompressionPreset"
+				},
+				{
+					"Source": {
 						"Text": "Compute LOD Screen Sizes Automatically"
 					},
 					"Translation": {
@@ -1651,6 +1786,15 @@
 						"Text": "Confirm the target and reimport; source validation does not clear incomplete overwrite warnings"
 					},
 					"Key": "ConfirmTheTargetAndReimportSourceValidationDoesNot"
+				},
+				{
+					"Source": {
+						"Text": "Coordinate space used by the chain physics solver (World, Component, or a specific Base Bone)."
+					},
+					"Translation": {
+						"Text": "Coordinate space used by the chain physics solver (World, Component, or a specific Base Bone)."
+					},
+					"Key": "OptionTipSimulationSpace"
 				},
 				{
 					"Source": {
@@ -1813,6 +1957,15 @@
 						"Text": "Create Library"
 					},
 					"Key": "CreatorCreate"
+				},
+				{
+					"Source": {
+						"Text": "Create Unreal light actors corresponding to lights in the source scene."
+					},
+					"Translation": {
+						"Text": "Create Unreal light actors corresponding to lights in the source scene."
+					},
+					"Key": "OptionTipbImportLights"
 				},
 				{
 					"Source": {
@@ -2383,6 +2536,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Extract root bone displacement as Unreal Engine Root Motion."
+					},
+					"Translation": {
+						"Text": "Extract root bone displacement as Unreal Engine Root Motion."
+					},
+					"Key": "OptionTipbEnableRootMotion"
+				},
+				{
+					"Source": {
 						"Text": "Extract the ch00 profile dependencies and validate again."
 					},
 					"Translation": {
@@ -2698,6 +2860,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Follow the source texture's color space, force sRGB for color maps, or force Linear for normal/mask/data maps."
+					},
+					"Translation": {
+						"Text": "Follow the source texture's color space, force sRGB for color maps, or force Linear for normal/mask/data maps."
+					},
+					"Key": "OptionTipSRGBMode"
+				},
+				{
+					"Source": {
 						"Text": "Force Root Lock"
 					},
 					"Translation": {
@@ -2866,6 +3037,33 @@
 						"Text": "Generate Post Process Animation Blueprint"
 					},
 					"Key": "OptionbGeneratePostProcessAnimBP"
+				},
+				{
+					"Source": {
+						"Text": "Generate a Post Process Animation Blueprint with the chain physics simulation graph."
+					},
+					"Translation": {
+						"Text": "Generate a Post Process Animation Blueprint with the chain physics simulation graph."
+					},
+					"Key": "OptionTipbGeneratePostProcessAnimBP"
+				},
+				{
+					"Source": {
+						"Text": "Generate a lightmap UV channel when building static meshes."
+					},
+					"Translation": {
+						"Text": "Generate a lightmap UV channel when building static meshes."
+					},
+					"Key": "OptionTipbGenerateLightmapUVs"
+				},
+				{
+					"Source": {
+						"Text": "Generate a playable BlendSpace, Animation Blueprint, and Character Blueprint from this state machine."
+					},
+					"Translation": {
+						"Text": "Generate a playable BlendSpace, Animation Blueprint, and Character Blueprint from this state machine."
+					},
+					"Key": "OptionTipbGenerateLocomotionSetup"
 				},
 				{
 					"Source": {
@@ -3211,6 +3409,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import all source LOD levels along with LOD0. Uncheck to import LOD0 only."
+					},
+					"Translation": {
+						"Text": "Import all source LOD levels along with LOD0. Uncheck to import LOD0 only."
+					},
+					"Key": "OptionTipbImportMeshLODs"
+				},
+				{
+					"Source": {
 						"Text": "Import and place at the current level origin"
 					},
 					"Translation": {
@@ -3220,12 +3427,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Import and spawn meshes referenced by the scene."
+					},
+					"Translation": {
+						"Text": "Import and spawn meshes referenced by the scene."
+					},
+					"Key": "OptionTipbImportMeshes"
+				},
+				{
+					"Source": {
 						"Text": "Import existing JP2 thumbnails, or generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
 					},
 					"Translation": {
 						"Text": "Import existing JP2 thumbnails, or generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
 					},
 					"Key": "CreatorMaintainThumbnails"
+				},
+				{
+					"Source": {
+						"Text": "Import individual animation clips from the motion bank, or build a playable player locomotion setup."
+					},
+					"Translation": {
+						"Text": "Import individual animation clips from the motion bank, or build a playable player locomotion setup."
+					},
+					"Key": "OptionTipMotbankImportMode"
 				},
 				{
 					"Source": {
@@ -3247,12 +3472,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Import materials and textures for scene meshes instead of using default materials."
+					},
+					"Translation": {
+						"Text": "Import materials and textures for scene meshes instead of using default materials."
+					},
+					"Key": "OptionTipbImportMeshMaterials"
+				},
+				{
+					"Source": {
 						"Text": "Import prepared asset"
 					},
 					"Translation": {
 						"Text": "Import prepared asset"
 					},
 					"Key": "TaskStageImport"
+				},
+				{
+					"Source": {
+						"Text": "Import textures referenced by the material definitions."
+					},
+					"Translation": {
+						"Text": "Import textures referenced by the material definitions."
+					},
+					"Key": "OptionTipbImportTextures"
+				},
+				{
+					"Source": {
+						"Text": "Import the dedicated shadow mesh stored in the source file when present."
+					},
+					"Translation": {
+						"Text": "Import the dedicated shadow mesh stored in the source file when present."
+					},
+					"Key": "OptionTipbImportShadowMesh"
+				},
+				{
+					"Source": {
+						"Text": "Import the full source animation length, or trim to a custom start and end frame."
+					},
+					"Translation": {
+						"Text": "Import the full source animation length, or trim to a custom start and end frame."
+					},
+					"Key": "OptionTipFrameRangeMode"
 				},
 				{
 					"Source": {
@@ -3271,6 +3532,15 @@
 						"Text": "Import to Project"
 					},
 					"Key": "TaskImportToProject"
+				},
+				{
+					"Source": {
+						"Text": "Import vertex colors stored in the source mesh, or ignore them."
+					},
+					"Translation": {
+						"Text": "Import vertex colors stored in the source mesh, or ignore them."
+					},
+					"Key": "OptionTipVertexColorOption"
 				},
 				{
 					"Source": {
@@ -3343,6 +3613,15 @@
 						"Text": "Included"
 					},
 					"Key": "ExtractDependencyIncluded"
+				},
+				{
+					"Source": {
+						"Text": "Inclusive start and end frame numbers to import from the source animation."
+					},
+					"Translation": {
+						"Text": "Inclusive start and end frame numbers to import from the source animation."
+					},
+					"Key": "OptionTipFrameImportRange"
 				},
 				{
 					"Source": {
@@ -3523,6 +3802,24 @@
 						"Text": "Keep new dependencies referenced by modified objects"
 					},
 					"Key": "KeepNewDependenciesReferencedByModifiedObjects"
+				},
+				{
+					"Source": {
+						"Text": "Keep normals from the source mesh, or recompute normals (and optionally tangents) in Unreal Engine."
+					},
+					"Translation": {
+						"Text": "Keep normals from the source mesh, or recompute normals (and optionally tangents) in Unreal Engine."
+					},
+					"Key": "OptionTipNormalImportMethod"
+				},
+				{
+					"Source": {
+						"Text": "Keep the source relative directory structure under the import root, or place all imported assets into one folder."
+					},
+					"Translation": {
+						"Text": "Keep the source relative directory structure under the import root, or place all imported assets into one folder."
+					},
+					"Key": "OptionTipMode"
 				},
 				{
 					"Source": {
@@ -3733,6 +4030,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Location, rotation, and scale used when placing the imported asset in the current level."
+					},
+					"Translation": {
+						"Text": "Location, rotation, and scale used when placing the imported asset in the current level."
+					},
+					"Key": "OptionTipPlacement"
+				},
+				{
+					"Source": {
+						"Text": "Lock the root bone in place during playback even when root motion is disabled."
+					},
+					"Translation": {
+						"Text": "Lock the root bone in place during playback even when root motion is disabled."
+					},
+					"Key": "OptionTipbForceRootLock"
+				},
+				{
+					"Source": {
 						"Text": "Locomotion"
 					},
 					"Translation": {
@@ -3895,6 +4210,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Maximum number of LOD levels to import. Set to 0 to import every LOD in the source mesh."
+					},
+					"Translation": {
+						"Text": "Maximum number of LOD levels to import. Set to 0 to import every LOD in the source mesh."
+					},
+					"Key": "OptionTipMaxLODCount"
+				},
+				{
+					"Source": {
 						"Text": "Medium"
 					},
 					"Translation": {
@@ -3958,6 +4282,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Mipmap generation rule used when building the texture."
+					},
+					"Translation": {
+						"Text": "Mipmap generation rule used when building the texture."
+					},
+					"Key": "OptionTipMipGenSettings"
+				},
+				{
+					"Source": {
 						"Text": "Missing"
 					},
 					"Translation": {
@@ -3991,6 +4324,15 @@
 						"Text": "Missing · "
 					},
 					"Key": "Missing"
+				},
+				{
+					"Source": {
+						"Text": "Mobility setting (Static, Stationary, or Movable) assigned to imported scene lights."
+					},
+					"Translation": {
+						"Text": "Mobility setting (Static, Stationary, or Movable) assigned to imported scene lights."
+					},
+					"Key": "OptionTipLightMobility"
 				},
 				{
 					"Source": {
@@ -4651,12 +4993,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Override the automatically matched MDF file with a specific material variant from the same folder."
+					},
+					"Translation": {
+						"Text": "Override the automatically matched MDF file with a specific material variant from the same folder."
+					},
+					"Key": "OptionTipExplicitMdfPath"
+				},
+				{
+					"Source": {
 						"Text": "Overwrite"
 					},
 					"Translation": {
 						"Text": "Overwrite"
 					},
 					"Key": "OptionOverwrite"
+				},
+				{
+					"Source": {
+						"Text": "Overwrite existing UE assets at the target path instead of skipping them."
+					},
+					"Translation": {
+						"Text": "Overwrite existing UE assets at the target path instead of skipping them."
+					},
+					"Key": "OptionTipbReplaceExisting"
 				},
 				{
 					"Source": {
@@ -4831,6 +5191,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Pose used when locking the root bone (reference pose, first frame, or zero)."
+					},
+					"Translation": {
+						"Text": "Pose used when locking the root bone (reference pose, first frame, or zero)."
+					},
+					"Key": "OptionTipRootMotionRootLock"
+				},
+				{
+					"Source": {
 						"Text": "Post Process Animation Blueprint"
 					},
 					"Translation": {
@@ -4855,6 +5224,15 @@
 						"Text": "Prefer High-resolution Streaming Textures"
 					},
 					"Key": "OptionbUseStreamingTextures"
+				},
+				{
+					"Source": {
+						"Text": "Prefer high-resolution texture files from the game's streaming/ directory when available."
+					},
+					"Translation": {
+						"Text": "Prefer high-resolution texture files from the game's streaming/ directory when available."
+					},
+					"Key": "OptionTipbUseStreamingTextures"
 				},
 				{
 					"Source": {
@@ -5245,6 +5623,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Recursively expand referenced child .scn and .pfb scenes into the imported level."
+					},
+					"Translation": {
+						"Text": "Recursively expand referenced child .scn and .pfb scenes into the imported level."
+					},
+					"Key": "OptionTipbExpandNestedScenes"
+				},
+				{
+					"Source": {
+						"Text": "Relative subfolder under the scene destination where imported scene meshes and materials are placed."
+					},
+					"Translation": {
+						"Text": "Relative subfolder under the scene destination where imported scene meshes and materials are placed."
+					},
+					"Key": "OptionTipSceneAssetsSubfolder"
+				},
+				{
+					"Source": {
 						"Text": "Reload Catalog and Thumbnails"
 					},
 					"Translation": {
@@ -5278,6 +5674,15 @@
 						"Text": "Remove from Favorites"
 					},
 					"Key": "RemoveFromFavorites"
+				},
+				{
+					"Source": {
+						"Text": "Remove zero-area or collapsed triangles during mesh build."
+					},
+					"Translation": {
+						"Text": "Remove zero-area or collapsed triangles during mesh build."
+					},
+					"Key": "OptionTipbRemoveDegenerates"
 				},
 				{
 					"Source": {
@@ -5674,6 +6079,15 @@
 						"Text": "Save asset packages"
 					},
 					"Key": "TaskStageSave"
+				},
+				{
+					"Source": {
+						"Text": "Save the source motion container metadata asset alongside imported animations."
+					},
+					"Translation": {
+						"Text": "Save the source motion container metadata asset alongside imported animations."
+					},
+					"Key": "OptionTipbImportMotionSourceData"
 				},
 				{
 					"Source": {
@@ -6235,6 +6649,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Skeletal Mesh used to build the generated locomotion Animation Blueprint and Character Blueprint."
+					},
+					"Translation": {
+						"Text": "Skeletal Mesh used to build the generated locomotion Animation Blueprint and Character Blueprint."
+					},
+					"Key": "OptionTipLocomotionTargetMesh"
+				},
+				{
+					"Source": {
 						"Text": "Skeletal mesh placed"
 					},
 					"Translation": {
@@ -6559,6 +6982,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Spawn the imported asset into the current level after import."
+					},
+					"Translation": {
+						"Text": "Spawn the imported asset into the current level after import."
+					},
+					"Key": "OptionTipbPlace"
+				},
+				{
+					"Source": {
 						"Text": "SpeedTree uses static geometry and source MDF materials. Wind, billboarding, LOD transitions and component material overrides are not recreated."
 					},
 					"Translation": {
@@ -6604,6 +7036,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Starting bone for upper-body weapon animation blending. Leave empty to use the game's default bone."
+					},
+					"Translation": {
+						"Text": "Starting bone for upper-body weapon animation blending. Leave empty to use the game's default bone."
+					},
+					"Key": "OptionTipWeaponLayerBone"
+				},
+				{
+					"Source": {
 						"Text": "Static mesh placed"
 					},
 					"Translation": {
@@ -6628,6 +7069,15 @@
 						"Text": "Stopped"
 					},
 					"Key": "ExtractOutcomeStopped"
+				},
+				{
+					"Source": {
+						"Text": "Store UV coordinates at 32-bit float precision instead of 16-bit to avoid UV distortion."
+					},
+					"Translation": {
+						"Text": "Store UV coordinates at 32-bit float precision instead of 16-bit to avoid UV distortion."
+					},
+					"Key": "OptionTipbUseFullPrecisionUVs"
 				},
 				{
 					"Source": {
@@ -6703,6 +7153,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Target Skeletal Mesh that this chain physics asset will bind to."
+					},
+					"Translation": {
+						"Text": "Target Skeletal Mesh that this chain physics asset will bind to."
+					},
+					"Key": "OptionTipChainTargetMesh"
+				},
+				{
+					"Source": {
 						"Text": "Target Skeleton omits {0} source bones in complete branches; skipped {1} animation tracks"
 					},
 					"Translation": {
@@ -6712,12 +7171,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Target Skeleton used to import playable animation sequences. Required when playable clips are selected."
+					},
+					"Translation": {
+						"Text": "Target Skeleton used to import playable animation sequences. Required when playable clips are selected."
+					},
+					"Key": "OptionTipAnimationSkeleton"
+				},
+				{
+					"Source": {
 						"Text": "Target missing"
 					},
 					"Translation": {
 						"Text": "Target missing"
 					},
 					"Key": "TargetMissing"
+				},
+				{
+					"Source": {
+						"Text": "Target sampling rate in FPS. Set to 0 to keep the source animation frame rate."
+					},
+					"Translation": {
+						"Text": "Target sampling rate in FPS. Set to 0 to keep the source animation frame rate."
+					},
+					"Key": "OptionTipCustomSampleRate"
 				},
 				{
 					"Source": {
@@ -7342,6 +7819,15 @@
 				},
 				{
 					"Source": {
+						"Text": "UE content folder under /Game used as the original-path import root or single-folder destination."
+					},
+					"Translation": {
+						"Text": "UE content folder under /Game used as the original-path import root or single-folder destination."
+					},
+					"Key": "OptionTipDestination"
+				},
+				{
+					"Source": {
 						"Text": "UE failed to save the asset"
 					},
 					"Translation": {
@@ -7492,6 +7978,15 @@
 						"Text": "Use original-path mode or separate target folders"
 					},
 					"Key": "UseOriginalPathModeOrSeparateTargetFolders"
+				},
+				{
+					"Source": {
+						"Text": "Use the gravity vector recorded in the source chain file instead of Unreal world gravity."
+					},
+					"Translation": {
+						"Text": "Use the gravity vector recorded in the source chain file instead of Unreal world gravity."
+					},
+					"Key": "OptionTipbOverrideWorldGravity"
 				},
 				{
 					"Source": {

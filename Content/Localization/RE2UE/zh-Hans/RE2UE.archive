@@ -1,4 +1,4 @@
-{
+﻿{
 	"FormatVersion": 2,
 	"Namespace": "",
 	"Subnamespaces": [
@@ -376,6 +376,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Allow chain physics bodies to collide with world static geometry."
+					},
+					"Translation": {
+						"Text": "允许骨骼链物理刚体与场景静态几何体发生碰撞。"
+					},
+					"Key": "OptionTipbEnableWorldGeometry"
+				},
+				{
+					"Source": {
+						"Text": "Also import and bind the mesh's associated chain physics (.chain / .chain2) when available."
+					},
+					"Translation": {
+						"Text": "存在关联的骨骼链物理文件（.chain / .chain2）时，一并导入并绑定到模型。"
+					},
+					"Key": "OptionTipbImportOwnedChainPhysics"
+				},
+				{
+					"Source": {
 						"Text": "Always Expand Tooltips"
 					},
 					"Translation": {
@@ -502,6 +520,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Apply the game's default mesh part visibility flags to hide inactive body or equipment parts."
+					},
+					"Translation": {
+						"Text": "按游戏默认的模型部件显隐标记，隐藏默认未启用的身体或装备部件。"
+					},
+					"Key": "OptionTipbApplyDefaultPartVisibility"
+				},
+				{
+					"Source": {
 						"Text": "Archives (patches take priority)"
 					},
 					"Translation": {
@@ -583,6 +610,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Assign the imported Physics Asset and Post Process Animation Blueprint directly onto the target Skeletal Mesh."
+					},
+					"Translation": {
+						"Text": "导入完成后直接将物理资产和后处理动画蓝图挂载到目标骨骼网格体上。"
+					},
+					"Key": "OptionTipbAssignToTargetMesh"
+				},
+				{
+					"Source": {
 						"Text": "Assign the imported Physics Asset and keep the current Post Process Anim Blueprint."
 					},
 					"Translation": {
@@ -616,6 +652,15 @@
 						"Text": "自动匹配"
 					},
 					"Key": "MdfPickerAutomatic"
+				},
+				{
+					"Source": {
+						"Text": "Automatically compute LOD transition screen sizes for static meshes."
+					},
+					"Translation": {
+						"Text": "由虚幻引擎自动计算静态网格体各 LOD 切换的屏幕尺寸阈值。"
+					},
+					"Key": "OptionTipbAutoComputeLODScreenSize"
 				},
 				{
 					"Source": {
@@ -733,6 +778,15 @@
 						"Text": "骨骼“{0}”的平移重定向模式不是 Animation；在不修改目标骨架的情况下，无法保证保留源动画的位移。"
 					},
 					"Key": "AnimationRetargetModeMismatch"
+				},
+				{
+					"Source": {
+						"Text": "Bone defining the simulation coordinate space when Base Bone Space is selected."
+					},
+					"Translation": {
+						"Text": "选择「基准骨骼空间」时用于作为模拟参考坐标系的骨骼名称。"
+					},
+					"Key": "OptionTipBaseBone"
 				},
 				{
 					"Source": {
@@ -1123,6 +1177,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Character dash speed (cm/s) used in the generated locomotion setup."
+					},
+					"Translation": {
+						"Text": "生成的角色移动配置中使用的冲刺速度（厘米/秒）。"
+					},
+					"Key": "OptionTipDashSpeed"
+				},
+				{
+					"Source": {
+						"Text": "Character run speed (cm/s) used in the generated locomotion setup."
+					},
+					"Translation": {
+						"Text": "生成的角色移动配置中使用的奔跑速度（厘米/秒）。"
+					},
+					"Key": "OptionTipRunSpeed"
+				},
+				{
+					"Source": {
+						"Text": "Character walk speed (cm/s) used in the generated locomotion setup."
+					},
+					"Translation": {
+						"Text": "生成的角色移动配置中使用的步行速度（厘米/秒）。"
+					},
+					"Key": "OptionTipWalkSpeed"
+				},
+				{
+					"Source": {
 						"Text": "Check for Updates"
 					},
 					"Translation": {
@@ -1483,6 +1564,33 @@
 				},
 				{
 					"Source": {
+						"Text": "Choose whether shared dependencies (textures, materials, skeletons) follow the main overwrite setting or keep existing UE assets."
+					},
+					"Translation": {
+						"Text": "控制贴图、材质、骨骼等共享依赖资产是跟随主资产一起覆盖，还是保留工程中已有的资产不变。"
+					},
+					"Key": "OptionTipDependencyOverwritePolicy"
+				},
+				{
+					"Source": {
+						"Text": "Choose whether to import materials from MDF, bind existing UE materials, or leave default materials."
+					},
+					"Translation": {
+						"Text": "选择是从 MDF 导入材质、仅绑定工程中已有的同名材质，还是保留默认材质。"
+					},
+					"Key": "OptionTipbImportMaterials"
+				},
+				{
+					"Source": {
+						"Text": "Choose which material records in this MDF file to import."
+					},
+					"Translation": {
+						"Text": "勾选此 MDF 文件中需要导入的材质记录。"
+					},
+					"Key": "OptionTipExcludedSlots"
+				},
+				{
+					"Source": {
 						"Text": "Clip Name"
 					},
 					"Translation": {
@@ -1525,6 +1633,15 @@
 						"Text": "集合：{0}"
 					},
 					"Key": "CollectionsTooltipFormat"
+				},
+				{
+					"Source": {
+						"Text": "Collision profile applied to imported scene mesh components."
+					},
+					"Translation": {
+						"Text": "为导入的场景模型组件设置的碰撞模式。"
+					},
+					"Key": "OptionTipMeshCollisionMode"
 				},
 				{
 					"Source": {
@@ -1636,6 +1753,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Compression preset applied to imported textures (automatic BC7 for LDR color maps, DXT, normal map, or uncompressed)."
+					},
+					"Translation": {
+						"Text": "导入贴图时应用的压缩预设（LDR 颜色贴图自动用 BC7、默认 DXT、法线贴图或无压缩）。"
+					},
+					"Key": "OptionTipTextureCompression"
+				},
+				{
+					"Source": {
+						"Text": "Compression preset applied to this texture (automatic BC7 for LDR color maps, DXT, normal map, or uncompressed)."
+					},
+					"Translation": {
+						"Text": "此贴图使用的压缩预设（LDR 颜色贴图自动用 BC7、默认 DXT、法线贴图或无压缩）。"
+					},
+					"Key": "OptionTipCompressionPreset"
+				},
+				{
+					"Source": {
 						"Text": "Compute LOD Screen Sizes Automatically"
 					},
 					"Translation": {
@@ -1651,6 +1786,15 @@
 						"Text": "确认目标后重新导入；来源检查不会清除覆盖疑点"
 					},
 					"Key": "ConfirmTheTargetAndReimportSourceValidationDoesNot"
+				},
+				{
+					"Source": {
+						"Text": "Coordinate space used by the chain physics solver (World, Component, or a specific Base Bone)."
+					},
+					"Translation": {
+						"Text": "骨骼链物理模拟所采用的坐标空间（世界空间、组件空间或指定基准骨骼空间）。"
+					},
+					"Key": "OptionTipSimulationSpace"
 				},
 				{
 					"Source": {
@@ -1813,6 +1957,15 @@
 						"Text": "创建资产库"
 					},
 					"Key": "CreatorCreate"
+				},
+				{
+					"Source": {
+						"Text": "Create Unreal light actors corresponding to lights in the source scene."
+					},
+					"Translation": {
+						"Text": "按源场景中的灯光数据在关卡中创建对应的虚幻引擎灯光。"
+					},
+					"Key": "OptionTipbImportLights"
 				},
 				{
 					"Source": {
@@ -2383,6 +2536,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Extract root bone displacement as Unreal Engine Root Motion."
+					},
+					"Translation": {
+						"Text": "将根骨位移提取为虚幻引擎的根运动（Root Motion）。"
+					},
+					"Key": "OptionTipbEnableRootMotion"
+				},
+				{
+					"Source": {
 						"Text": "Extract the ch00 profile dependencies and validate again."
 					},
 					"Translation": {
@@ -2698,6 +2860,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Follow the source texture's color space, force sRGB for color maps, or force Linear for normal/mask/data maps."
+					},
+					"Translation": {
+						"Text": "跟随源贴图的色彩空间，或强制使用 sRGB（颜色贴图）/ 线性空间（法线、遮罩等数据贴图）。"
+					},
+					"Key": "OptionTipSRGBMode"
+				},
+				{
+					"Source": {
 						"Text": "Force Root Lock"
 					},
 					"Translation": {
@@ -2866,6 +3037,33 @@
 						"Text": "生成后处理动画蓝图"
 					},
 					"Key": "OptionbGeneratePostProcessAnimBP"
+				},
+				{
+					"Source": {
+						"Text": "Generate a Post Process Animation Blueprint with the chain physics simulation graph."
+					},
+					"Translation": {
+						"Text": "生成包含骨骼链物理模拟节点的后处理动画蓝图。"
+					},
+					"Key": "OptionTipbGeneratePostProcessAnimBP"
+				},
+				{
+					"Source": {
+						"Text": "Generate a lightmap UV channel when building static meshes."
+					},
+					"Translation": {
+						"Text": "构建静态网格体时自动生成用于光照贴图的 UV 通道。"
+					},
+					"Key": "OptionTipbGenerateLightmapUVs"
+				},
+				{
+					"Source": {
+						"Text": "Generate a playable BlendSpace, Animation Blueprint, and Character Blueprint from this state machine."
+					},
+					"Translation": {
+						"Text": "基于此状态机生成可直接运行的混合空间、动画蓝图与角色蓝图。"
+					},
+					"Key": "OptionTipbGenerateLocomotionSetup"
 				},
 				{
 					"Source": {
@@ -3211,6 +3409,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import all source LOD levels along with LOD0. Uncheck to import LOD0 only."
+					},
+					"Translation": {
+						"Text": "一并导入源模型中的所有 LOD 层级；取消勾选则仅导入 LOD0。"
+					},
+					"Key": "OptionTipbImportMeshLODs"
+				},
+				{
+					"Source": {
 						"Text": "Import and place at the current level origin"
 					},
 					"Translation": {
@@ -3220,12 +3427,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Import and spawn meshes referenced by the scene."
+					},
+					"Translation": {
+						"Text": "导入并在关卡中生成场景引用的模型。"
+					},
+					"Key": "OptionTipbImportMeshes"
+				},
+				{
+					"Source": {
 						"Text": "Import existing JP2 thumbnails, or generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
 					},
 					"Translation": {
 						"Text": "导入已有的 JP2 缩略图，或为模型、场景、动画和视频生成缺失的缩略图。保留已有文件。"
 					},
 					"Key": "CreatorMaintainThumbnails"
+				},
+				{
+					"Source": {
+						"Text": "Import individual animation clips from the motion bank, or build a playable player locomotion setup."
+					},
+					"Translation": {
+						"Text": "选择仅导入动作库中的动画片段，或直接生成可运行的玩家角色移动配置。"
+					},
+					"Key": "OptionTipMotbankImportMode"
 				},
 				{
 					"Source": {
@@ -3247,12 +3472,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Import materials and textures for scene meshes instead of using default materials."
+					},
+					"Translation": {
+						"Text": "为场景模型一并导入材质和贴图；取消勾选则使用默认材质。"
+					},
+					"Key": "OptionTipbImportMeshMaterials"
+				},
+				{
+					"Source": {
 						"Text": "Import prepared asset"
 					},
 					"Translation": {
 						"Text": "导入已准备的资源"
 					},
 					"Key": "TaskStageImport"
+				},
+				{
+					"Source": {
+						"Text": "Import textures referenced by the material definitions."
+					},
+					"Translation": {
+						"Text": "一并导入材质定义中引用的贴图；取消勾选则材质不绑定贴图。"
+					},
+					"Key": "OptionTipbImportTextures"
+				},
+				{
+					"Source": {
+						"Text": "Import the dedicated shadow mesh stored in the source file when present."
+					},
+					"Translation": {
+						"Text": "当源文件中包含专用阴影网格时，一并导入阴影网格。"
+					},
+					"Key": "OptionTipbImportShadowMesh"
+				},
+				{
+					"Source": {
+						"Text": "Import the full source animation length, or trim to a custom start and end frame."
+					},
+					"Translation": {
+						"Text": "导入源动画的完整时长，或按自定义起止帧裁剪导入。"
+					},
+					"Key": "OptionTipFrameRangeMode"
 				},
 				{
 					"Source": {
@@ -3271,6 +3532,15 @@
 						"Text": "导入到项目"
 					},
 					"Key": "TaskImportToProject"
+				},
+				{
+					"Source": {
+						"Text": "Import vertex colors stored in the source mesh, or ignore them."
+					},
+					"Translation": {
+						"Text": "导入源模型中存储的顶点颜色，或忽略顶点颜色。"
+					},
+					"Key": "OptionTipVertexColorOption"
 				},
 				{
 					"Source": {
@@ -3343,6 +3613,15 @@
 						"Text": "已包含"
 					},
 					"Key": "ExtractDependencyIncluded"
+				},
+				{
+					"Source": {
+						"Text": "Inclusive start and end frame numbers to import from the source animation."
+					},
+					"Translation": {
+						"Text": "从源动画导入的起止帧号（含首尾帧）。"
+					},
+					"Key": "OptionTipFrameImportRange"
 				},
 				{
 					"Source": {
@@ -3523,6 +3802,24 @@
 						"Text": "保留已修改对象实际引用的新依赖"
 					},
 					"Key": "KeepNewDependenciesReferencedByModifiedObjects"
+				},
+				{
+					"Source": {
+						"Text": "Keep normals from the source mesh, or recompute normals (and optionally tangents) in Unreal Engine."
+					},
+					"Translation": {
+						"Text": "保留源模型中的法线，或在虚幻引擎中重新计算法线（以及切线）。"
+					},
+					"Key": "OptionTipNormalImportMethod"
+				},
+				{
+					"Source": {
+						"Text": "Keep the source relative directory structure under the import root, or place all imported assets into one folder."
+					},
+					"Translation": {
+						"Text": "在导入根目录下保留原包相对目录结构，或将所有导入的资产统一放到同一个文件夹中。"
+					},
+					"Key": "OptionTipMode"
 				},
 				{
 					"Source": {
@@ -3733,6 +4030,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Location, rotation, and scale used when placing the imported asset in the current level."
+					},
+					"Translation": {
+						"Text": "将导入的资产放置到当前关卡时使用的位置、旋转和缩放变换。"
+					},
+					"Key": "OptionTipPlacement"
+				},
+				{
+					"Source": {
+						"Text": "Lock the root bone in place during playback even when root motion is disabled."
+					},
+					"Translation": {
+						"Text": "即使未启用根运动，也在播放动画时锁定根骨位置。"
+					},
+					"Key": "OptionTipbForceRootLock"
+				},
+				{
+					"Source": {
 						"Text": "Locomotion"
 					},
 					"Translation": {
@@ -3895,6 +4210,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Maximum number of LOD levels to import. Set to 0 to import every LOD in the source mesh."
+					},
+					"Translation": {
+						"Text": "最多导入的 LOD 层级数量；设为 0 表示导入源模型中的全部 LOD。"
+					},
+					"Key": "OptionTipMaxLODCount"
+				},
+				{
+					"Source": {
 						"Text": "Medium"
 					},
 					"Translation": {
@@ -3958,6 +4282,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Mipmap generation rule used when building the texture."
+					},
+					"Translation": {
+						"Text": "构建贴图时采用的 Mipmap 生成方式。"
+					},
+					"Key": "OptionTipMipGenSettings"
+				},
+				{
+					"Source": {
 						"Text": "Missing"
 					},
 					"Translation": {
@@ -3991,6 +4324,15 @@
 						"Text": "缺失 · "
 					},
 					"Key": "Missing"
+				},
+				{
+					"Source": {
+						"Text": "Mobility setting (Static, Stationary, or Movable) assigned to imported scene lights."
+					},
+					"Translation": {
+						"Text": "导入场景灯光使用的移动性设置（静态、固定或可移动）。"
+					},
+					"Key": "OptionTipLightMobility"
 				},
 				{
 					"Source": {
@@ -4651,12 +4993,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Override the automatically matched MDF file with a specific material variant from the same folder."
+					},
+					"Translation": {
+						"Text": "手动指定同目录下的某个 MDF 材质变体文件，覆盖自动匹配结果。"
+					},
+					"Key": "OptionTipExplicitMdfPath"
+				},
+				{
+					"Source": {
 						"Text": "Overwrite"
 					},
 					"Translation": {
 						"Text": "覆盖"
 					},
 					"Key": "OptionOverwrite"
+				},
+				{
+					"Source": {
+						"Text": "Overwrite existing UE assets at the target path instead of skipping them."
+					},
+					"Translation": {
+						"Text": "目标路径已存在同名 UE 资产时直接覆盖，取消勾选则跳过已有资产。"
+					},
+					"Key": "OptionTipbReplaceExisting"
 				},
 				{
 					"Source": {
@@ -4831,6 +5191,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Pose used when locking the root bone (reference pose, first frame, or zero)."
+					},
+					"Translation": {
+						"Text": "锁定根骨时使用的基准姿势（参考姿势、首帧或归零）。"
+					},
+					"Key": "OptionTipRootMotionRootLock"
+				},
+				{
+					"Source": {
 						"Text": "Post Process Animation Blueprint"
 					},
 					"Translation": {
@@ -4855,6 +5224,15 @@
 						"Text": "优先使用高清流式贴图"
 					},
 					"Key": "OptionbUseStreamingTextures"
+				},
+				{
+					"Source": {
+						"Text": "Prefer high-resolution texture files from the game's streaming/ directory when available."
+					},
+					"Translation": {
+						"Text": "当游戏的 streaming/ 目录存在对应高清贴图时优先使用高清版本。"
+					},
+					"Key": "OptionTipbUseStreamingTextures"
 				},
 				{
 					"Source": {
@@ -5245,6 +5623,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Recursively expand referenced child .scn and .pfb scenes into the imported level."
+					},
+					"Translation": {
+						"Text": "递归展开场景中引用的子 .scn 与 .pfb 嵌套场景。"
+					},
+					"Key": "OptionTipbExpandNestedScenes"
+				},
+				{
+					"Source": {
+						"Text": "Relative subfolder under the scene destination where imported scene meshes and materials are placed."
+					},
+					"Translation": {
+						"Text": "场景导入目录下方用于存放场景模型与材质依赖的相对子目录名。"
+					},
+					"Key": "OptionTipSceneAssetsSubfolder"
+				},
+				{
+					"Source": {
 						"Text": "Reload Catalog and Thumbnails"
 					},
 					"Translation": {
@@ -5278,6 +5674,15 @@
 						"Text": "从收藏夹移除"
 					},
 					"Key": "RemoveFromFavorites"
+				},
+				{
+					"Source": {
+						"Text": "Remove zero-area or collapsed triangles during mesh build."
+					},
+					"Translation": {
+						"Text": "构建网格时移除面积为零或塌陷的退化三角形。"
+					},
+					"Key": "OptionTipbRemoveDegenerates"
 				},
 				{
 					"Source": {
@@ -5674,6 +6079,15 @@
 						"Text": "保存资产包"
 					},
 					"Key": "TaskStageSave"
+				},
+				{
+					"Source": {
+						"Text": "Save the source motion container metadata asset alongside imported animations."
+					},
+					"Translation": {
+						"Text": "在导入动画的同时保存源动作容器的参考元数据资产。"
+					},
+					"Key": "OptionTipbImportMotionSourceData"
 				},
 				{
 					"Source": {
@@ -6235,6 +6649,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Skeletal Mesh used to build the generated locomotion Animation Blueprint and Character Blueprint."
+					},
+					"Translation": {
+						"Text": "用于构建角色移动动画蓝图和角色蓝图的目标骨骼网格体。"
+					},
+					"Key": "OptionTipLocomotionTargetMesh"
+				},
+				{
+					"Source": {
 						"Text": "Skeletal mesh placed"
 					},
 					"Translation": {
@@ -6559,6 +6982,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Spawn the imported asset into the current level after import."
+					},
+					"Translation": {
+						"Text": "导入完成后自动将主资产放置到当前打开的关卡中。"
+					},
+					"Key": "OptionTipbPlace"
+				},
+				{
+					"Source": {
 						"Text": "SpeedTree uses static geometry and source MDF materials. Wind, billboarding, LOD transitions and component material overrides are not recreated."
 					},
 					"Translation": {
@@ -6604,6 +7036,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Starting bone for upper-body weapon animation blending. Leave empty to use the game's default bone."
+					},
+					"Translation": {
+						"Text": "上半身武器动作混合的起始骨骼名；留空则使用该游戏的默认骨骼。"
+					},
+					"Key": "OptionTipWeaponLayerBone"
+				},
+				{
+					"Source": {
 						"Text": "Static mesh placed"
 					},
 					"Translation": {
@@ -6628,6 +7069,15 @@
 						"Text": "已停止"
 					},
 					"Key": "ExtractOutcomeStopped"
+				},
+				{
+					"Source": {
+						"Text": "Store UV coordinates at 32-bit float precision instead of 16-bit to avoid UV distortion."
+					},
+					"Translation": {
+						"Text": "使用 32 位浮点而非 16 位存储 UV 坐标，避免大尺寸贴图下出现 UV 失真。"
+					},
+					"Key": "OptionTipbUseFullPrecisionUVs"
 				},
 				{
 					"Source": {
@@ -6703,6 +7153,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Target Skeletal Mesh that this chain physics asset will bind to."
+					},
+					"Translation": {
+						"Text": "此骨骼链物理资产将绑定到的目标骨骼网格体（必填）。"
+					},
+					"Key": "OptionTipChainTargetMesh"
+				},
+				{
+					"Source": {
 						"Text": "Target Skeleton omits {0} source bones in complete branches; skipped {1} animation tracks"
 					},
 					"Translation": {
@@ -6712,12 +7171,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Target Skeleton used to import playable animation sequences. Required when playable clips are selected."
+					},
+					"Translation": {
+						"Text": "导入可播放动画序列所绑定的目标骨骼；勾选了任意可播放片段时必填。"
+					},
+					"Key": "OptionTipAnimationSkeleton"
+				},
+				{
+					"Source": {
 						"Text": "Target missing"
 					},
 					"Translation": {
 						"Text": "目标缺失"
 					},
 					"Key": "TargetMissing"
+				},
+				{
+					"Source": {
+						"Text": "Target sampling rate in FPS. Set to 0 to keep the source animation frame rate."
+					},
+					"Translation": {
+						"Text": "目标动画采样帧率（FPS）；设为 0 表示保持源动画帧率。"
+					},
+					"Key": "OptionTipCustomSampleRate"
 				},
 				{
 					"Source": {
@@ -7342,6 +7819,15 @@
 				},
 				{
 					"Source": {
+						"Text": "UE content folder under /Game used as the original-path import root or single-folder destination."
+					},
+					"Translation": {
+						"Text": "位于 /Game 下的目标目录，作为「保留原始目录」的根目录或「单一目录」的导入位置。"
+					},
+					"Key": "OptionTipDestination"
+				},
+				{
+					"Source": {
 						"Text": "UE failed to save the asset"
 					},
 					"Translation": {
@@ -7492,6 +7978,15 @@
 						"Text": "选择原路径模式或分开目标目录"
 					},
 					"Key": "UseOriginalPathModeOrSeparateTargetFolders"
+				},
+				{
+					"Source": {
+						"Text": "Use the gravity vector recorded in the source chain file instead of Unreal world gravity."
+					},
+					"Translation": {
+						"Text": "使用源物理链文件中记录的重力向量，覆盖虚幻引擎默认世界重力。"
+					},
+					"Key": "OptionTipbOverrideWorldGravity"
 				},
 				{
 					"Source": {

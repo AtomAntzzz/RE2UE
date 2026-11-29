@@ -11,15 +11,23 @@
 #include "HAL/FileManager.h"
 #include "Misc/Paths.h"
 #include "PropertyHandle.h"
+#include "DetailLayoutBuilder.h"
+#include "Styling/AppStyle.h"
+#include "Styling/SlateTypes.h"
 #include "Widgets/Input/SComboButton.h"
 #include "Widgets/Text/STextBlock.h"
 
 TSharedRef<SWidget> RE2UE::MakeMdfPicker(TSharedRef<const FREAssetLibrary> Library, const FREAssetEntry& Mesh, const FRESourceBinding& Binding, TSharedRef<IPropertyHandle> PathHandle)
 {
+	const FComboBoxStyle& ComboStyle = FAppStyle::Get().GetWidgetStyle<FComboBoxStyle>("ComboBox");
 	const FText Automatic = NSLOCTEXT("RE2UE", "MdfPickerAutomatic", "Automatic");
 	const FString Directory = FPaths::GetPath(Mesh.Path);
 	const FString PhysicalDirectory = Binding.Root / TEXT("natives") / Binding.Platform / Directory;
 	return SNew(SComboButton)
+	    .ComboButtonStyle(&ComboStyle.ComboButtonStyle)
+	    .ButtonStyle(&ComboStyle.ComboButtonStyle.ButtonStyle)
+	    .ContentPadding(ComboStyle.ContentPadding)
+	    .ForegroundColor(FSlateColor::UseStyle())
 	    .OnGetMenuContent_Lambda([Library, Mesh, Binding, Directory, PhysicalDirectory, PathHandle, Automatic]()
 	    {
 		    FMenuBuilder Menu(true, nullptr);
@@ -51,7 +59,7 @@ TSharedRef<SWidget> RE2UE::MakeMdfPicker(TSharedRef<const FREAssetLibrary> Libra
 	    })
 	    .ButtonContent()
 	    [
-		    SNew(STextBlock).Text_Lambda([PathHandle, Automatic]
+		    SNew(STextBlock).Font(IDetailLayoutBuilder::GetDetailFont()).Text_Lambda([PathHandle, Automatic]
 		    {
 			    FString Value;
 			    if (PathHandle->IsValidHandle()) PathHandle->GetValue(Value);
@@ -107,14 +115,19 @@ namespace
 					Result.NamesAndMasters.Emplace(MoveTemp(Material.Name), MoveTemp(Material.Master));
 				return Result;
 			});
+			const FComboBoxStyle& ComboStyle = FAppStyle::Get().GetWidgetStyle<FComboBoxStyle>("ComboBox");
 			ChildSlot
 			[
 				SNew(SComboButton)
+				.ComboButtonStyle(&ComboStyle.ComboButtonStyle)
+				.ButtonStyle(&ComboStyle.ComboButtonStyle.ButtonStyle)
+				.ContentPadding(ComboStyle.ContentPadding)
+				.ForegroundColor(FSlateColor::UseStyle())
 				.IsEnabled(this, &SREMaterialSlotPicker::CanOpen)
 				.OnGetMenuContent(this, &SREMaterialSlotPicker::MakeMenu)
 				.ButtonContent()
 				[
-					SNew(STextBlock).Tag(TEXT("RE2UE.MaterialRecordSummary")).Text(this, &SREMaterialSlotPicker::Summary)
+					SNew(STextBlock).Font(IDetailLayoutBuilder::GetDetailFont()).Tag(TEXT("RE2UE.MaterialRecordSummary")).Text(this, &SREMaterialSlotPicker::Summary)
 				]
 			];
 		}
@@ -207,9 +220,14 @@ TSharedRef<SWidget> RE2UE::MakeMaterialSlotPicker(const FString& Source, TWeakOb
 
 TSharedRef<SWidget> RE2UE::MakeMeshMaterialModePicker(TWeakObjectPtr<UREImportDialogModel> Model, FSimpleDelegate OnChanged)
 {
+	const FComboBoxStyle& ComboStyle = FAppStyle::Get().GetWidgetStyle<FComboBoxStyle>("ComboBox");
 	return SNew(SComboButton)
+	    .ComboButtonStyle(&ComboStyle.ComboButtonStyle)
+	    .ButtonStyle(&ComboStyle.ComboButtonStyle.ButtonStyle)
+	    .ContentPadding(ComboStyle.ContentPadding)
+	    .ForegroundColor(FSlateColor::UseStyle())
 	    .IsEnabled_Lambda([Model] { return Model.IsValid(); })
-	    .ButtonContent()[SNew(STextBlock).Text_Lambda([Model]
+	    .ButtonContent()[SNew(STextBlock).Font(IDetailLayoutBuilder::GetDetailFont()).Text_Lambda([Model]
 	    {
 		    const auto* Owner = Model.Get();
 		    return Owner ? MaterialModeLabel(Owner->Request.MeshOptions.GetMaterialMode()) : FText::GetEmpty();

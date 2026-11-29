@@ -424,12 +424,16 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 	auto Field = [&](FName Cat, FName Name) -> IDetailPropertyRow&
 	{
 		auto Handle = Root->GetChildHandle(Name).ToSharedRef();
-		return Category(Cat).AddProperty(Handle).DisplayName(RE2UE::ImportOptionLabel(Name));
+		auto& Row = Category(Cat).AddProperty(Handle).DisplayName(RE2UE::ImportOptionLabel(Name));
+		const FText Tip = RE2UE::ImportOptionTooltip(Name);
+		if (!Tip.IsEmpty()) Row.ToolTip(Tip);
+		return Row;
 	};
 	auto Custom = [&](FName Cat, FText Label, TSharedRef<SWidget> Widget, FText Tooltip = FText::GetEmpty())
 	{
+		if (!Tooltip.IsEmpty()) Widget->SetToolTipText(Tooltip);
 		Category(Cat).AddCustomRow(Label).NameContent()[SNew(STextBlock).Font(Layout.GetDetailFont()).Text(Label).ToolTipText(Tooltip)]
-			.ValueContent().MinDesiredWidth(160).MaxDesiredWidth(TOptional<float>())[Widget];
+			.ValueContent().MinDesiredWidth(125.f).MaxDesiredWidth(400.f)[Widget];
 	};
 	auto Picker = [&](FName Cat, FText Label, UClass* Class, FString& Path, FText Tooltip = FText::GetEmpty(), FName WidgetTag = NAME_None)
 	{
@@ -481,14 +485,15 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 			if (StructField == TEXT("MeshOptions") && Name == TEXT("bImportMaterials"))
 			{
 				Custom(Cat, LOCTEXT("MeshMaterialMode", "Material Mode"),
-				    RE2UE::MakeMeshMaterialModePicker(Model.Get(), FSimpleDelegate::CreateSP(this, &SREImportPanel::ScheduleRefresh)));
+				    RE2UE::MakeMeshMaterialModePicker(Model.Get(), FSimpleDelegate::CreateSP(this, &SREImportPanel::ScheduleRefresh)),
+				    RE2UE::ImportOptionTooltip(Name));
 				continue;
 			}
 			if (Name == TEXT("ExcludedSlots"))
 			{
 				if (MaterialSlots)
 				{
-					Category(Cat).AddCustomRow(LOCTEXT("PanelMaterialRecords", "Material Records")).WholeRowContent()[MaterialSlots.ToSharedRef()];
+					Custom(Cat, LOCTEXT("PanelMaterialRecords", "Material Records"), MaterialSlots.ToSharedRef(), RE2UE::ImportOptionTooltip(Name));
 				}
 				continue;
 			}
@@ -497,13 +502,17 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 			{
 				if (R.AssetKeys.Num() == 1 && R.MeshOptions.bImportMaterials)
 				{
-					Custom(Cat, RE2UE::ImportOptionLabel(Name), RE2UE::MakeMdfPicker(Library.ToSharedRef(), *Library->ByKey.FindChecked(R.AssetKeys[0]), Binding, Handle));
+					Custom(Cat, RE2UE::ImportOptionLabel(Name),
+					    RE2UE::MakeMdfPicker(Library.ToSharedRef(), *Library->ByKey.FindChecked(R.AssetKeys[0]), Binding, Handle),
+					    RE2UE::ImportOptionTooltip(Name));
 				}
 				continue;
 			}
 			if (StructField == TEXT("AnimationOptions") && BankSetup() && !bOtherAnimation && Name != TEXT("MotbankImportMode")) continue;
-			Category(Cat).AddProperty(Handle, P->HasAnyPropertyFlags(CPF_AdvancedDisplay) ? EPropertyLocation::Advanced : EPropertyLocation::Default)
+			auto& Row = Category(Cat).AddProperty(Handle, P->HasAnyPropertyFlags(CPF_AdvancedDisplay) ? EPropertyLocation::Advanced : EPropertyLocation::Default)
 				.DisplayName(RE2UE::ImportOptionLabel(Name));
+			const FText Tip = RE2UE::ImportOptionTooltip(Name);
+			if (!Tip.IsEmpty()) Row.ToolTip(Tip);
 		}
 	};
 	switch (Current)
@@ -553,7 +562,8 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 	case EImportPage::Animation:
 		if (!BankSetup() || bOtherAnimation)
 		{
-			Picker(TEXT("Animation"), LOCTEXT("AnimationSkeletonLabel", "Animation Skeleton"), USkeleton::StaticClass(), R.AnimationSkeleton);
+			Picker(TEXT("Animation"), LOCTEXT("AnimationSkeletonLabel", "Animation Skeleton"), USkeleton::StaticClass(), R.AnimationSkeleton,
+			    RE2UE::ImportOptionTooltip(TEXT("AnimationSkeleton")));
 		}
 		AddSettings(TEXT("AnimationOptions"));
 		if (!BankSetup()) break;
@@ -563,7 +573,9 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 		if (Current == EImportPage::Animation || bCh00)
 		{
 			AddSettings(TEXT("LocomotionOptions"));
-			if (bPageUsesLocomotion) Picker(TEXT("Locomotion"), LOCTEXT("LocomotionTargetMesh", "Locomotion Skeletal Mesh"), USkeletalMesh::StaticClass(), R.LocomotionTargetMesh);
+			if (bPageUsesLocomotion)
+				Picker(TEXT("Locomotion"), LOCTEXT("LocomotionTargetMesh", "Locomotion Skeletal Mesh"), USkeletalMesh::StaticClass(), R.LocomotionTargetMesh,
+				    RE2UE::ImportOptionTooltip(TEXT("LocomotionTargetMesh")));
 		}
 		else
 		{
@@ -572,7 +584,8 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 		}
 		break;
 	case EImportPage::Chain:
-		Picker(TEXT("Target"), LOCTEXT("ChainPickerLabel", "Physics Mesh (required)"), USkeletalMesh::StaticClass(), R.ChainTargetMesh);
+		Picker(TEXT("Target"), LOCTEXT("ChainPickerLabel", "Physics Mesh (required)"), USkeletalMesh::StaticClass(), R.ChainTargetMesh,
+		    RE2UE::ImportOptionTooltip(TEXT("ChainTargetMesh")));
 		AddSettings(TEXT("ChainOptions"));
 		Category(TEXT("Chain Groups")).AddCustomRow(LOCTEXT("ChainGroupSelection", "Chain Groups")).WholeRowContent()[ChainGroups.ToSharedRef()];
 		break;
@@ -584,10 +597,17 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 	}
 	if (!bMixed || Current == EImportPage::Common)
 	{
+		const FComboBoxStyle& ComboStyle = FAppStyle::Get().GetWidgetStyle<FComboBoxStyle>("ComboBox");
 		Field(TEXT("Destination"), TEXT("Mode"));
 		Custom(TEXT("Destination"), LOCTEXT("ImportDestination", "Destination"),
-		    SAssignNew(DestinationButton, SComboButton).Tag("RE2UE.Destination").OnGetMenuContent(this, &SREImportPanel::FolderPicker)
-		        .ButtonContent()[SNew(STextBlock).Text_Lambda([this]{ return Target().IsEmpty() ? LOCTEXT("ChooseDestinationFolder", "Choose Folder…") : FText::FromString(Target()); })]);
+		    SAssignNew(DestinationButton, SComboButton).Tag("RE2UE.Destination")
+		        .ComboButtonStyle(&ComboStyle.ComboButtonStyle)
+		        .ButtonStyle(&ComboStyle.ComboButtonStyle.ButtonStyle)
+		        .ContentPadding(ComboStyle.ContentPadding)
+		        .ForegroundColor(FSlateColor::UseStyle())
+		        .OnGetMenuContent(this, &SREImportPanel::FolderPicker)
+		        .ButtonContent()[SNew(STextBlock).Font(Layout.GetDetailFont()).Text_Lambda([this]{ return Target().IsEmpty() ? LOCTEXT("ChooseDestinationFolder", "Choose Folder…") : FText::FromString(Target()); })],
+		    RE2UE::ImportOptionTooltip(TEXT("Destination")));
 		Field(TEXT("Overwrite"), TEXT("bReplaceExisting"));
 		Field(TEXT("Overwrite"), TEXT("DependencyOverwritePolicy"));
 	}
