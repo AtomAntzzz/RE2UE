@@ -429,22 +429,25 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 	auto Custom = [&](FName Cat, FText Label, TSharedRef<SWidget> Widget, FText Tooltip = FText::GetEmpty())
 	{
 		Category(Cat).AddCustomRow(Label).NameContent()[SNew(STextBlock).Font(Layout.GetDetailFont()).Text(Label).ToolTipText(Tooltip)]
-			.ValueContent().MinDesiredWidth(240)[Widget];
+			.ValueContent().MinDesiredWidth(160).MaxDesiredWidth(TOptional<float>())[Widget];
 	};
 	auto Picker = [&](FName Cat, FText Label, UClass* Class, FString& Path, FText Tooltip = FText::GetEmpty(), FName WidgetTag = NAME_None)
 	{
-		Custom(Cat, Label, SNew(SObjectPropertyEntryBox).Tag(WidgetTag).ToolTipText(Tooltip).AllowedClass(Class)
-		    .ObjectPath_Lambda([&Path]{ return Path; })
-		    .OnObjectChanged_Lambda([this, &Path](const FAssetData& Asset)
-		    {
-			    Path = Asset.IsValid() ? Asset.GetSoftObjectPath().ToString() : FString();
-			    if (Clips && &Path == &Model->Request.AnimationSkeleton) Clips->SetTargetSkeleton(Cast<USkeleton>(Asset.GetAsset()));
-			    if (&Path == &Model->Request.MeshSkeleton)
-			    {
-				    UpdateSkeletonCheck();
-				    ScheduleRefresh();
-			    }
-		    }), Tooltip);
+		Category(Cat).AddCustomRow(Label).NameContent()[SNew(STextBlock).Font(Layout.GetDetailFont()).Text(Label).ToolTipText(Tooltip)]
+		    .ValueContent().HAlign(HAlign_Fill).MinDesiredWidth(180).MaxDesiredWidth(TOptional<float>())
+		    [SNew(SObjectPropertyEntryBox).Tag(WidgetTag).ToolTipText(Tooltip).AllowedClass(Class)
+		        .ThumbnailPool(Layout.GetThumbnailPool()).DisplayThumbnail(true)
+		        .ObjectPath_Lambda([&Path]{ return Path; })
+		        .OnObjectChanged_Lambda([this, &Path](const FAssetData& Asset)
+		        {
+			        Path = Asset.IsValid() ? Asset.GetSoftObjectPath().ToString() : FString();
+			        if (Clips && &Path == &Model->Request.AnimationSkeleton) Clips->SetTargetSkeleton(Cast<USkeleton>(Asset.GetAsset()));
+			        if (&Path == &Model->Request.MeshSkeleton)
+			        {
+				        UpdateSkeletonCheck();
+				        ScheduleRefresh();
+			        }
+		        })];
 	};
 	const bool bCanBeSkeletal = !MeshKeys.IsEmpty() && (!bMeshReady || bSkinned || bUnreadMesh);
 	const bool bPageUsesLocomotion = (Current == EImportPage::Animation && BankSetup()) ||
@@ -722,12 +725,11 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 	TSharedPtr<SPrimaryButton> ConfirmButton;
 	ChildSlot
 	[SNew(SVerticalBox)
-		+ SVerticalBox::Slot().AutoHeight().Padding(4, 4, 4, 2)
-		[SNew(SBorder).Padding(FMargin(8, 5)).BorderImage(FAppStyle::GetBrush("ToolPanel.GroupBorder"))
+		+ SVerticalBox::Slot().AutoHeight().Padding(2, 2)
+		[SNew(SBorder).Padding(FMargin(6, 3)).BorderImage(FAppStyle::GetBrush("ToolPanel.GroupBorder"))
 		    [SNew(SHorizontalBox)
 			    + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
-			    [SNew(STextBlock).Tag("RE2UE.ImportTypeHeading").Font(FAppStyle::GetFontStyle("HeadingExtraSmall"))
-			        .Text_Lambda([this]{ return ImportTypeHeading(); })]
+			    [SNew(STextBlock).Tag("RE2UE.ImportTypeHeading").Text_Lambda([this]{ return ImportTypeHeading(); })]
 			    + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 			    [SNew(SButton).Tag("RE2UE.ResetImportOptions").Text(LOCTEXT("ResetImportDefaults", "Reset to Defaults")).OnClicked_Lambda([this]
 			    {
@@ -745,17 +747,17 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 				    Details->ForceRefresh();
 				    return FReply::Handled();
 			    })]]]
-		+ SVerticalBox::Slot().AutoHeight().Padding(4, 0, 4, 2)
-		[SNew(SBorder).Padding(FMargin(8, 4)).BorderImage(FAppStyle::GetBrush("ToolPanel.GroupBorder"))
+		+ SVerticalBox::Slot().AutoHeight().Padding(2, 0, 2, 2)
+		[SNew(SBorder).Padding(FMargin(6, 3)).BorderImage(FAppStyle::GetBrush("ToolPanel.GroupBorder"))
 		    [SNew(SHorizontalBox)
-			    + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 6, 0)
-			    [SNew(STextBlock).ColorAndOpacity(FSlateColor::UseSubduedForeground()).Text(LOCTEXT("CurrentAssetLabel", "Current Asset:"))]
+			    + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 5, 0)
+			    [SNew(STextBlock).Text(LOCTEXT("CurrentAssetLabel", "Current Asset:"))]
 			    + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
 			    [SNew(STextBlock).AutoWrapText(true).Text(Source).ToolTipText(Source)]]]
-		+ SVerticalBox::Slot().AutoHeight().Padding(4, 0, 4, 2)
+		+ SVerticalBox::Slot().AutoHeight().Padding(2, 0, 2, 2)
 		[SNew(SBorder).BorderImage(FAppStyle::Get().GetBrush("Brushes.Panel")).Padding(FMargin(8, 5))
 		    .Visibility(bMixed ? EVisibility::Visible : EVisibility::Collapsed)[Tabs]]
-		+ SVerticalBox::Slot().FillHeight(1).Padding(4, 0)[SAssignNew(BodyBox, SBox)[Details.ToSharedRef()]]
+		+ SVerticalBox::Slot().FillHeight(1).Padding(2, 0)[SAssignNew(BodyBox, SBox)[Details.ToSharedRef()]]
 		+ SVerticalBox::Slot().AutoHeight().Padding(8, 6)
 		[SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).Padding(0,0,8,0)
@@ -783,7 +785,19 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 bool RE2UE::ShowImportOptionsWindow(FREOperationRequest& Request, TSharedRef<FREAssetLibrary> Library,
     const FRESourceBinding& Binding, const TSharedPtr<SWindow>& Parent)
 {
-	auto Window = SNew(SWindow).ClientSize(FVector2D(680, 620)).SupportsMaximize(true).SupportsMinimize(false);
+	TSet<EImportPage> Pages;
+	bool bWideTable = false;
+	for (const FString& Key : Request.AssetKeys)
+	{
+		const auto& Entry = *Library->ByKey.FindChecked(Key);
+		const EImportPage Page = PageFor(Entry.Type);
+		Pages.Add(Page);
+		bWideTable |= Page == EImportPage::Scene || Page == EImportPage::Chain ||
+		    (Page == EImportPage::Animation && !(Request.AssetKeys.Num() == 1 && Entry.Type == TEXT("mot")));
+	}
+	// Match UE 5.4 SFbxOptionWindow default size (450x750) for single-asset panels; widen when batch tabs or multi-column tables are shown.
+	const FVector2D Size = (Pages.Num() > 1 || bWideTable) ? FVector2D(680, 750) : FVector2D(450, 750);
+	auto Window = SNew(SWindow).ClientSize(Size).SupportsMaximize(true).SupportsMinimize(false);
 	auto Panel = SNew(SREImportPanel, Request, Library, Binding, Window);
 	Window->SetContent(Panel);
 	FSlateApplication::Get().AddModalWindow(Window, Parent);
