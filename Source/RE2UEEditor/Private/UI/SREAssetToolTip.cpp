@@ -1,4 +1,5 @@
 #include "SREAssetToolTip.h"
+#include "Textures/SlateIcon.h"
 #include "SREAssetBrowser.h"
 #include "SDocumentationToolTip.h"
 #include "Settings/ContentBrowserSettings.h"
@@ -73,7 +74,7 @@ void SREAssetToolTip::OnOpening()
 			[
 				SNew(SBox).WidthOverride(16).HeightOverride(16)
 				[
-					SNew(SImage).Image(FAppStyle::GetBrush(TEXT("ContentBrowser.ColumnViewAssetIcon")))
+					SNew(SImage).Image(Entry.Type == TEXT("strands") ? FSlateIcon(TEXT("Groom"), TEXT("ClassIcon.GroomAsset")).GetIcon() : FAppStyle::GetBrush(TEXT("ContentBrowser.ColumnViewAssetIcon")))
 				]
 			]
 			+ SHorizontalBox::Slot().AutoWidth()

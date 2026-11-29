@@ -56,6 +56,7 @@ private:
 	friend class FREImportOptionsTest;
 	friend class FREBrowserFiltersTest;
 	friend class FRE4BrowserAcceptance;
+	friend class FREStrandsCatalogTest;
 	friend class FREBrowserStatusCommand;
 	friend class FREAssetToolTipLayoutTest;
 	friend class SREAssetToolTip;

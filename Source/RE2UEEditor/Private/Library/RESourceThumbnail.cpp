@@ -1,4 +1,5 @@
 #include "RESourceThumbnail.h"
+#include "Formats/REStrandsReader.h"
 #include "Import/REAnimationBuilder.h"
 #include "Import/RECoordinates.h"
 #include "Library/RELibraryThumbnailScene.h"
@@ -65,6 +66,66 @@ bool DrawMotion(const FREMotionClip& Clip, bool bRequireMovement, TArray<FColor>
 		}
 	}
 	return bHasSegment;
+}
+
+bool DrawStrands(const FString& File, const FRELibraryWork& Work, TArray<FColor>& Pixels, FString& Error)
+{
+	TArray<uint8> Bytes;
+	if (!FFileHelper::LoadFileToArray(Bytes, *File))
+	{
+		Error = TEXT("Cannot read strands source: ") + File;
+		return false;
+	}
+	FREStrandsData Hair;
+	if (!ReadREStrands(Bytes, File, Hair, Error)) return false;
+	TArray<FVector3f> Screen;
+	Screen.Reserve(Hair.Positions.Num());
+	FBox3f Bounds(ForceInit);
+	for (const auto& Position : Hair.Positions)
+	{
+		const FVector3f P(FRELibraryThumbnailScene::ProjectOrthographic(FVector(RE2UE::ConvertPositionToUE(Position))));
+		Screen.Add(P);
+		Bounds += P;
+	}
+	const FVector3f Span = Bounds.GetSize();
+	const float Extent = FMath::Max(Span.X, Span.Y);
+	if (Extent <= UE_SMALL_NUMBER)
+	{
+		Error = TEXT("No drawable strands in ") + File;
+		return false;
+	}
+	const float Scale = (SourceThumbnailSize - 12.f) / Extent;
+	const FVector3f Center = Bounds.GetCenter();
+	const FVector3f Offset(SourceThumbnailSize / 2.f, SourceThumbnailSize / 2.f, 0);
+	for (auto& P : Screen) P = (P - Center) * Scale + Offset;
+
+	Pixels.Init(FColor::Transparent, SourceThumbnailSize * SourceThumbnailSize);
+	TArray<float> Depth;
+	Depth.Init(-TNumericLimits<float>::Max(), Pixels.Num());
+	int32 First = 0;
+	for (const int32 Count : Hair.CurvePointCounts)
+	{
+		if (Work.CheckCancelled(Error)) return false;
+		for (int32 I = First + 1; I < First + Count; ++I)
+		{
+			const auto& A = Screen[I - 1];
+			const auto Delta = Screen[I] - A;
+			const int32 Steps = FMath::Max(1, FMath::CeilToInt(FMath::Max(FMath::Abs(Delta.X), FMath::Abs(Delta.Y))));
+			const float Light = FMath::Abs(FVector3f::DotProduct(Delta.GetSafeNormal(), FVector3f(-0.45f, -0.72f, 0.53f)));
+			for (int32 J = 0; J <= Steps; ++J)
+			{
+				const auto P = A + Delta * (float(J) / Steps);
+				const int32 Index = FMath::RoundToInt(P.X) + FMath::RoundToInt(P.Y) * SourceThumbnailSize;
+				if (P.Z < Depth[Index]) continue;
+				Depth[Index] = P.Z;
+				const float Distance = Span.Z > UE_SMALL_NUMBER ? 0.5f + P.Z / (Scale * Span.Z) : 0.5f;
+				const uint8 Shade = uint8(60 + 88 * Light + 82 * Distance);
+				Pixels[Index] = FColor(Shade, Shade, Shade);
+			}
+		}
+		First += Count;
+	}
+	return true;
 }
 
 struct FThumbnailGeometry
@@ -225,6 +286,7 @@ bool DrawScene(const FREAssetLibrary& Library, const FREAssetEntry& Entry, const
 bool RE2UE::RenderSourceThumbnail(const FREAssetLibrary& Library, const FREAssetEntry& Entry, const FRESourceBinding& Binding, const FString& NativeFile,
     const FRELibraryWork& Work, TArray<FColor>& Pixels, FString& Error)
 {
+	if (Entry.Type == TEXT("strands")) return DrawStrands(NativeFile, Work, Pixels, Error);
 	if (Entry.Type == TEXT("mov")) return RenderMovieThumbnail(NativeFile, Pixels, Error);
 	if (Entry.Type == TEXT("scn")) return DrawScene(Library, Entry, Binding, NativeFile, Work, Pixels, Error);
 

@@ -1,0 +1,332 @@
+{
+  "DD2": {
+    "catalog_rows": 304575,
+    "catalog_counts": {
+      "strands": 0,
+      "sbd": 0
+    },
+    "bound_source_counts": {
+      "strands": 0,
+      "sbd": 0
+    },
+    "installed_sha256": "12445380d32c907d8f3b09aa7349bec6381c215b027e35e0f014220714068829"
+  },
+  "DMC5": {
+    "catalog_rows": 60573,
+    "catalog_counts": {
+      "strands": 0,
+      "sbd": 0
+    },
+    "bound_source_counts": {
+      "strands": 0,
+      "sbd": 0
+    },
+    "installed_sha256": "af4d69be91206f076e4c4f95a4d095a64dd9d284a32de25c64aa9b978f577cbc"
+  },
+  "MHWILDS": {
+    "catalog_rows": 282038,
+    "catalog_counts": {
+      "strands": 0,
+      "sbd": 0
+    },
+    "bound_source_counts": {
+      "strands": 0,
+      "sbd": 0
+    },
+    "installed_sha256": "aa1ab1ca9571c228b0d917e8c924e43281d82605885052054ce0c14e4d8dd306"
+  },
+  "ONIMUSHA": {
+    "catalog_rows": 109453,
+    "catalog_counts": {
+      "strands": 0,
+      "sbd": 0
+    },
+    "bound_source_counts": {
+      "strands": 0,
+      "sbd": 0
+    },
+    "installed_sha256": "df003ea1a1a1bde77523fd3ae70b99338cd0b7ced17e5ad008657a9ad61ae665"
+  },
+  "PRAGMATA": {
+    "catalog_rows": 79274,
+    "catalog_counts": {
+      "strands": 6,
+      "sbd": 6
+    },
+    "bound_source_counts": {
+      "strands": 6,
+      "sbd": 6
+    },
+    "installed_sha256": "3d936a64c45da98cc918cfb8df831c559403abb15feaaedd6a53802ee22fe549",
+    "previous_sha256": "058b698c2f361a65c2a06434073a737c57da4de57ac22e38acc5f455d4a825b0",
+    "items": [
+      {
+        "path": "character/ch/ch01/ch0100/22/ch0100_22.strands",
+        "name": "Diana Hair · ch0100_22",
+        "name_zh": "戴安娜毛发 · ch0100_22",
+        "category": "Characters/Diana/Hair",
+        "category_zh": "角色/戴安娜/毛发",
+        "preview_sha256": "dbfd215c139443f8688cd91253eea90cfdacc07b9a85139f3cdf977a04a780ee",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "character/ch/ch01/ch0103/22/ch0103_22.strands",
+        "name": "Diana Hair · ch0103_22",
+        "name_zh": "戴安娜毛发 · ch0103_22",
+        "category": "Characters/Diana/Hair",
+        "category_zh": "角色/戴安娜/毛发",
+        "preview_sha256": "c3b6faea06c45579e69cf26cf733bf473f5a81de7fdf0da65417816db1496619",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "character/ch/ch01/ch0106/22/ch0106_22.strands",
+        "name": "Diana Hair · ch0106_22",
+        "name_zh": "戴安娜毛发 · ch0106_22",
+        "category": "Characters/Diana/Hair",
+        "category_zh": "角色/戴安娜/毛发",
+        "preview_sha256": "30b53109487996556c6c7d5d406df151ffb0c2209d0a0f488655126b5801ffb2",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "character/ch/ch01/ch0110/22/ch0110_22.strands",
+        "name": "Diana Hair · ch0110_22",
+        "name_zh": "戴安娜毛发 · ch0110_22",
+        "category": "Characters/Diana/Hair",
+        "category_zh": "角色/戴安娜/毛发",
+        "preview_sha256": "ca9261c794e902b82d510974018460a5f6c7192a4b4b4f2c5c40a7258a525a3b",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "character/ch/ch09/ch0900/22/ch0900_22_strand.strands",
+        "name": "ch0900 Hair · ch0900_22",
+        "name_zh": "ch0900毛发 · ch0900_22",
+        "category": "Characters/ch0900/Hair",
+        "category_zh": "角色/ch0900/毛发",
+        "preview_sha256": "5a530f6bbf5a6b774d0515c3922833e5492436ec4add950db483006fb81a2a26",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "character/ch/ch09/ch0950/22/ch0950_22_strand.strands",
+        "name": "ch0950 Hair · ch0950_22",
+        "name_zh": "ch0950毛发 · ch0950_22",
+        "category": "Characters/ch0950/Hair",
+        "category_zh": "角色/ch0950/毛发",
+        "preview_sha256": "7858a61dad19d7111f9885ccf110f93a23b13cc5dc57f54b92871c566569e011",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      }
+    ]
+  },
+  "RE4": {
+    "catalog_rows": 154021,
+    "catalog_counts": {
+      "strands": 12,
+      "sbd": 12
+    },
+    "bound_source_counts": {
+      "strands": 12,
+      "sbd": 12
+    },
+    "installed_sha256": "bb3696cdd230d4973741d6f11b0471047422fc12c1bdf10c9b4092b0101c28fd",
+    "previous_sha256": "e58b320b57036ecf823e7e3a5bcf46102baa4965b611d957de3a88052e683b5f",
+    "items": [
+      {
+        "path": "_Chainsaw/Character/ch/cha0/cha000/21/cha000_21_strand.strands",
+        "name": "Leon Hair · cha000_21",
+        "name_zh": "里昂毛发 · cha000_21",
+        "category": "Characters/Leon/Hair",
+        "category_zh": "角色/里昂/毛发",
+        "preview_sha256": "df4f11e0575fe47ccb4896e454d39bc7fdfb68f41a79cca52f5dc39689ea1f87",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "_Chainsaw/Character/ch/cha0/cha005/21/cha005_21_strand.strands",
+        "name": "Leon Hair · cha005_21",
+        "name_zh": "里昂毛发 · cha005_21",
+        "category": "Characters/Leon/DLC/Romantic/Hair",
+        "category_zh": "角色/里昂/DLC/浪漫/毛发",
+        "preview_sha256": "2e64be443e79f1e9fee3b8e98a7afc35f9459a9ccb684e0a8067c7bc6a2079f0",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "_Chainsaw/Character/ch/cha0/cha006/21/cha006_21_strand.strands",
+        "name": "Leon Hair · cha006_21",
+        "name_zh": "里昂毛发 · cha006_21",
+        "category": "Characters/Leon/DLC/Villain/Hair",
+        "category_zh": "角色/里昂/DLC/反派/毛发",
+        "preview_sha256": "c6123948a4667760d7b764efe288ff14a5f4274657b7aeb6446297558f2a4167",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "_Chainsaw/Character/ch/cha0/cha007/21/cha007_21_strand.strands",
+        "name": "Leon Hair · cha007_21",
+        "name_zh": "里昂毛发 · cha007_21",
+        "category": "Characters/Leon/DLC/Hero/Hair",
+        "category_zh": "角色/里昂/DLC/英雄/毛发",
+        "preview_sha256": "c0b63637aab2d2fe8a6b52e9f3073b61d71f44a390692af78a86280ae1e5fe1d",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "_Chainsaw/Character/ch/cha1/cha100/21/cha100_21_strand.strands",
+        "name": "Ashley Hair · cha100_21",
+        "name_zh": "阿什莉毛发 · cha100_21",
+        "category": "Characters/Ashley/Hair",
+        "category_zh": "角色/阿什莉/毛发",
+        "preview_sha256": "b1317dbfe95305c7ff9b511b264cd7aff4c6e3c511e60009c1648c4a19923183",
+        "visible_bounds": [
+          12,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "_Chainsaw/Character/ch/cha1/cha102/21/cha102_21_strand.strands",
+        "name": "Ashley Hair · cha102_21",
+        "name_zh": "阿什莉毛发 · cha102_21",
+        "category": "Characters/Ashley/DLC/Casual/Hair",
+        "category_zh": "角色/阿什莉/DLC/休闲/毛发",
+        "preview_sha256": "1230035e8a0a68538d607ffd5c9ad86412757b9fbfdb12ebc89f3f6c4662074c",
+        "visible_bounds": [
+          8,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "_Chainsaw/Character/ch/cha1/cha103/21/cha103_21_strand.strands",
+        "name": "Ashley Hair · cha103_21",
+        "name_zh": "阿什莉毛发 · cha103_21",
+        "category": "Characters/Ashley/DLC/Romantic/Hair",
+        "category_zh": "角色/阿什莉/DLC/浪漫/毛发",
+        "preview_sha256": "b1317dbfe95305c7ff9b511b264cd7aff4c6e3c511e60009c1648c4a19923183",
+        "visible_bounds": [
+          12,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "_Chainsaw/Character/ch/cha2/cha200/21/cha200_21_strand.strands",
+        "name": "Ada Hair · cha200_21",
+        "name_zh": "艾达毛发 · cha200_21",
+        "category": "Characters/Ada/Hair",
+        "category_zh": "角色/艾达/毛发",
+        "preview_sha256": "82f872954ae4e3f3df66d51197c3e4d183af7a2a1425ebc3d7ed31dacf19f32c",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "_Chainsaw/Character/ch/cha3/cha300/21/cha300_21_strand.strands",
+        "name": "Luis Hair · cha300_21",
+        "name_zh": "路易斯毛发 · cha300_21",
+        "category": "Characters/Luis/Hair",
+        "category_zh": "角色/路易斯/毛发",
+        "preview_sha256": "8bc72ae1cca5fc7b81faa783f3ed35c1b4a575c32bec3a05c767b434a87648b3",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "_Chainsaw/Character/ch/cha3/cha300/22/cha300_22_strand.strands",
+        "name": "Luis Hair · cha300_22",
+        "name_zh": "路易斯毛发 · cha300_22",
+        "category": "Characters/Luis/Hair",
+        "category_zh": "角色/路易斯/毛发",
+        "preview_sha256": "d3f9df8c7c6ae7da1dbc7e1db1da9d1aa2a61c58bec59e099ceb0ed0ae8a3377",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "_Mercenaries/Character/ch/cha8/cha800/21/cha800_21_strand.strands",
+        "name": "Ada Hair · cha800_21",
+        "name_zh": "艾达毛发 · cha800_21",
+        "category": "Characters/Ada/Hair",
+        "category_zh": "角色/艾达/毛发",
+        "preview_sha256": "82f872954ae4e3f3df66d51197c3e4d183af7a2a1425ebc3d7ed31dacf19f32c",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      {
+        "path": "_Mercenaries/Character/ch/chj0/chj000/21/chj000_21_strand.strands",
+        "name": "Wesker Hair · chj000_21",
+        "name_zh": "威斯克毛发 · chj000_21",
+        "category": "Characters/Wesker/Hair",
+        "category_zh": "角色/威斯克/毛发",
+        "preview_sha256": "8b19101927b91d5d95c6e66574014be680830cd00caffd4e457419247c82419e",
+        "visible_bounds": [
+          0,
+          0,
+          256,
+          256
+        ]
+      }
+    ]
+  }
+}

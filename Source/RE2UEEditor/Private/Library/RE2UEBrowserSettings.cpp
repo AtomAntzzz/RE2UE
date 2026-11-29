@@ -4,7 +4,7 @@ URE2UEBrowserSettings::URE2UEBrowserSettings()
 {
 	CategoryName = TEXT("Plugins");
 	SectionName = TEXT("RE2UE");
-	DefaultVisibleAssetTypes = {TEXT("mesh"), TEXT("stmesh"), TEXT("scn"), TEXT("mov"), TEXT("motlist"), TEXT("motbank")};
+	DefaultVisibleAssetTypes = {TEXT("mesh"), TEXT("stmesh"), TEXT("strands"), TEXT("scn"), TEXT("mov"), TEXT("motlist"), TEXT("motbank")};
 }
 
 TArray<FString> URE2UEBrowserSettings::VisibleTypes() const

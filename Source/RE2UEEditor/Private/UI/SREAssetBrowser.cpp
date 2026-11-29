@@ -6,6 +6,7 @@
 #include "SRETaskResults.h"
 #include "SPositiveActionButton.h"
 #include "SActionButton.h"
+#include "Textures/SlateIcon.h"
 #include "Styling/SlateStyleRegistry.h"
 #include "Styling/ToolBarStyle.h"
 #include "Widgets/Layout/SWrapBox.h"
@@ -1195,7 +1196,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeListRow(TSharedPtr<FREAssetEntry> Ite
 {
 	const bool bFolder = Item->Type == TEXT("folder");
 	auto Thumbnail = UsesTypeIcon(Item->Type) ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
-	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder                                                            ? TEXT("ContentBrowser.ListViewFolderIcon")
+	const FSlateBrush* Icon = Item->Type == TEXT("strands") ? FSlateIcon(TEXT("Groom"), TEXT("ClassIcon.GroomAsset")).GetIcon() : FAppStyle::GetBrush(bFolder                                                            ? TEXT("ContentBrowser.ListViewFolderIcon")
 	                                              : (Item->Type == TEXT("mesh") || Item->Type == TEXT("stmesh"))                                       ? TEXT("ClassIcon.StaticMesh")
 	                                              : (Item->Type == TEXT("scn") || Item->Type == TEXT("pfb"))          ? TEXT("ClassIcon.World")
 	                                              : IsStandaloneSkeleton(Item->Type)                                     ? TEXT("ClassIcon.Skeleton")
@@ -1257,7 +1258,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
 {
 	const bool bFolder = Item->Type == TEXT("folder");
 	auto Thumbnail = UsesTypeIcon(Item->Type) ? MakeShared<FREThumbnail>() : Thumbnails->Request(Library->PackagePath, Library->ThumbnailMember(*Item));
-	const FSlateBrush* Icon = FAppStyle::GetBrush(bFolder ? TEXT("ContentBrowser.ListViewFolderIcon") :
+	const FSlateBrush* Icon = Item->Type == TEXT("strands") ? FSlateIcon(TEXT("Groom"), TEXT("ClassThumbnail.GroomAsset")).GetIcon() : FAppStyle::GetBrush(bFolder ? TEXT("ContentBrowser.ListViewFolderIcon") :
 	    (Item->Type == TEXT("mesh") || Item->Type == TEXT("stmesh")) ? TEXT("ClassThumbnail.StaticMesh") :
 	    (Item->Type == TEXT("scn") || Item->Type == TEXT("pfb")) ? TEXT("ClassThumbnail.World") :
 	    IsStandaloneSkeleton(Item->Type) ? TEXT("ClassThumbnail.Skeleton") :

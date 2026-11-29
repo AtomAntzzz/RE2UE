@@ -77,7 +77,7 @@ namespace
 	}
 	bool IsThumbnailType(const FString& Type)
 	{
-		return Type == TEXT("mesh") || Type == TEXT("stmesh") || Type == TEXT("scn") ||
+		return Type == TEXT("mesh") || Type == TEXT("stmesh") || Type == TEXT("strands") || Type == TEXT("scn") ||
 		    Type == TEXT("mot") || Type == TEXT("motlist") || Type == TEXT("motbank") || Type == TEXT("mov");
 	}
 
