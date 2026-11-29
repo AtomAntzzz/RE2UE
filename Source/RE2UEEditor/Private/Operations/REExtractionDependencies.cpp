@@ -1,4 +1,5 @@
 #include "REExtractionDependencies.h"
+#include "REGroomOwnerPreparation.h"
 #include "Formats/REDependencyReader.h"
 #include "Formats/REModelPartsReader.h"
 #include "Formats/RESceneReader.h"
@@ -231,6 +232,17 @@ namespace
 					else Plan.Issues.Add({Source, FString(), ContainerError});
 				}
 
+				if (Library.Game == TEXT("PRAGMATA") && bScene && RE2UE::IsPragmataGroomPrefab(FPaths::GetBaseFilename(Source.Mid(Prefix.Len()), false)))
+				{
+					TArray<FString> BoundMeshes;
+					for (const FString& Ref : References)
+					{
+						if (!Ref.EndsWith(TEXT(".strands"), ESearchCase::IgnoreCase)) continue;
+						const FString Mesh = RE2UE::GroomOwnerMesh(Library.Game, Ref);
+						if (!Mesh.IsEmpty()) BoundMeshes.AddUnique(Mesh);
+					}
+					References.Append(BoundMeshes);
+				}
 				for (FString Path : References)
 				{
 					Path.ReplaceInline(TEXT("\\"), TEXT("/"));
@@ -269,6 +281,30 @@ namespace
 					if (Resource.EndsWith(TEXT(".mot.65")) || Type == TEXT("motbank") || Type == TEXT("motfsm2") || Type == TEXT("fsmv2") || Type == TEXT("motlist") || Type == TEXT("scn") || Type == TEXT("pfb") || (Library.Game == TEXT("ONIMUSHA") && Type == TEXT("user")))
 					{
 						Containers.AddUnique(Resource);
+					}
+				}
+			}
+			if (Library.Game == TEXT("RE4") || Library.Game == TEXT("PRAGMATA"))
+			{
+				TArray<FString> GroomSources;
+				for (const FREPakExtractItem& Item : Plan.Items)
+				{
+					if (Item.ResourcePath.Contains(TEXT(".strands."))) GroomSources.Add(Item.ResourcePath);
+				}
+				for (const FMeshDependencies& Mesh : Meshes) GroomSources.Add(Mesh.Path);
+				for (const FString& Source : GroomSources)
+				{
+					if (Cancelled()) return false;
+					const FString Logical = FPaths::GetBaseFilename(Source.Mid(Prefix.Len()), false);
+					for (const FString& Path : RE2UE::GroomDependencies(Library.Game, Logical))
+					{
+						FREAssetEntry Entry;
+						Entry.Path = Path;
+						Entry.Type = FPaths::GetExtension(Path);
+						FString Version, VersionError;
+						if (Library.ResolveVersion(Entry, Version, VersionError))
+							Add(Prefix + Path + TEXT(".") + Version, Source, TEXT("Groom"), false);
+						else Plan.Issues.Add({Path, Source, VersionError});
 					}
 				}
 			}

@@ -884,3 +884,38 @@ bool FRE4ExtractedDependencyReload::RunTest(const FString&)
 	}
 	return TestEqual(TEXT("All representative sources checked"), Paths.Num(), 20);
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREExtractionGroomTest, "RE2UE.Pak.DependencyGroom", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREExtractionGroomTest::RunTest(const FString&)
+{
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/GroomExtract") / FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	ON_SCOPE_EXIT { IFileManager::Get().DeleteDirectory(*Root, false, true); };
+	const FString Mesh = TEXT("natives/stm/character/ch/ch01/ch0100/10/ch0100_10.mesh.251121828");
+	TMap<FString, TArray<uint8>> Resources{{Mesh, DependencyMesh({})}};
+	for (const FString Id : {TEXT("ch0100"), TEXT("ch0103"), TEXT("ch0106"), TEXT("ch0110")})
+	{
+		const FString Part = TEXT("natives/stm/character/ch/ch01/") + Id + TEXT("/22/") + Id + TEXT("_22");
+		Resources.Add(Part + TEXT(".strands.31"), {1});
+		Resources.Add(Part + TEXT("_strandsbindingdata.sbd.251121870"), {2});
+	}
+	FREAssetLibrary Library;
+	Library.Id = Library.Game = TEXT("PRAGMATA");
+	Library.Versions = {{TEXT("STRANDS_VERSION"), TEXT("31")}, {TEXT("SBD_VERSION"), TEXT("251121870")}};
+	FRESourceBinding Binding;
+	Binding.Game = Library.Game;
+	Binding.Platform = TEXT("stm");
+	Binding.Root = Root;
+	FREPakWorkState State;
+	FREPakSet Archives;
+	FREPakExtractPlan Plan;
+	FREExtractionDependencyReport Report;
+	FString Error;
+	if (!SaveDependencyPak(Root / TEXT("hair.pak"), Resources) || !Archives.Open({Root / TEXT("hair.pak")}, Error)
+	    || !Archives.MakePlan({Mesh}, Plan, Error) || !RE2UE::AddExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error))
+	{
+		AddError(Error);
+		return false;
+	}
+	for (const auto& Resource : Resources) TestTrue(*Resource.Key, HasDependency(Plan, Resource.Key));
+	return true;
+}

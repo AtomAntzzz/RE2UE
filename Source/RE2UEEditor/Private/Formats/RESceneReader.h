@@ -5,6 +5,7 @@ struct FRESceneMesh
 {
 	FString Mesh, Material;
 	bool bVisible = true;
+	FString Strands;
 };
 
 enum class ERESceneLightType : uint8

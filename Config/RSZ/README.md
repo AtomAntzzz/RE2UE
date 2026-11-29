@@ -42,3 +42,9 @@ The format, sample SHA256 values and declared limitations are in [MOTFSM format 
 ## RE4 SCN20 / PFB17 and MOTFSM43
 
 The RE4 tables use the [MIT REasy RE4 dump](https://github.com/kagenocookie/REasy/blob/955cfdcc90c4f621c367e31010a2c1e71326af3e/resources/data/dumps/rszre4.json), SHA-256 5f841b5eddf9c7f5767a0971cc5fe5f46b1f0b1fec73c691c17ddb4533e15792. Regenerate the full scene subset with `python scripts/build_scene_schema.py --re4 --re4-history RE_RSZ_CHECKOUT DUMP SOURCE OUTPUT`. The type-plus-CRC scene keys also cover historical layouts with exact CRCs from the [pre-DLC dump](https://github.com/alphazolam/RE_RSZ/blob/56f45a82001a05d6fc9f6c2dc2b97f00a64acf6e/rszre4.json) and the [later RE_RSZ dump](https://github.com/alphazolam/RE_RSZ/blob/33a5bdede5e050a5e66cbf33f90e4126161475bf/rszre4.json). The gun component of two prefabs uses [another pinned RE_RSZ revision](https://github.com/alphazolam/RE_RSZ/blob/208fbcf031ff48ff54fbe3d87aef075e1af575cc/rszre4.json). Their MIT notice is in LICENSE-RE_RSZ.txt. Source counts and native results are recorded on the [RE4 support page](../../docs/re-engine-games/re4-support.md).
+
+## PRAGMATA 毛发装扮 PFB18
+
+PragmataGroomPrefabs.json 描述六款发型的八个装扮预制体使用的 RSZ 布局。字段顺序与实际类型 CRC 匹配；via.render.Strands 的第 13 项保存曲线路径，第 1 项保存启用状态。RE4 的 PFB17 使用 RE4Scene.json，相应字段为第 11 项和第 1 项。
+
+除 app.CharacterHairParts 外，字段取自 [REasy 3fe0ad9](https://github.com/seifhassine/REasy/blob/3fe0ad9baa168bdea1b48fb133080a6e9c0a9aea/resources/data/dumps/rszpragmata.json)。app.CharacterHairParts 的实际 CRC 为 6a350fe6，采用 [RE_RSZ 871a1d5](https://github.com/alphazolam/RE_RSZ/blob/871a1d5c4c7b81c60c966d73ee63f4c4413ab56e/rszpragmata.json)。许可证见同目录 LICENSE.txt 与 LICENSE-RE_RSZ.txt。
