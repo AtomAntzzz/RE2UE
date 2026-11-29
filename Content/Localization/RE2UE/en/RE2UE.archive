@@ -1,4 +1,4 @@
-{
+﻿{
 	"FormatVersion": 2,
 	"Namespace": "",
 	"Subnamespaces": [
@@ -652,6 +652,15 @@
 						"Text": "BaseAlphaMap could not be decoded. Only its unique color overlay is disabled; the available foundation and layer are retained."
 					},
 					"Key": "PragUniqueColorInputMissing"
+				},
+				{
+					"Source": {
+						"Text": "Batch Import"
+					},
+					"Translation": {
+						"Text": "Batch Import"
+					},
+					"Key": "ImportHeadingBatch"
 				},
 				{
 					"Source": {
@@ -1861,6 +1870,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Current Asset:"
+					},
+					"Translation": {
+						"Text": "Current Asset:"
+					},
+					"Key": "CurrentAssetLabel"
+				},
+				{
+					"Source": {
 						"Text": "Current Physics Asset: {0}\nCurrent Post Process Anim Blueprint: {1}"
 					},
 					"Translation": {
@@ -2371,6 +2389,15 @@
 						"Text": "Extract the ch00 profile dependencies and validate again."
 					},
 					"Key": "ExtractLocomotionDependencies"
+				},
+				{
+					"Source": {
+						"Text": "Extract the matching SBD and validate again."
+					},
+					"Translation": {
+						"Text": "Extract the matching SBD and validate again."
+					},
+					"Key": "CheckStrandBinding"
 				},
 				{
 					"Source": {
@@ -2968,12 +2995,39 @@
 				},
 				{
 					"Source": {
+						"Text": "Import"
+					},
+					"Translation": {
+						"Text": "Import"
+					},
+					"Key": "ImportHeadingDefault"
+				},
+				{
+					"Source": {
+						"Text": "Import Animation"
+					},
+					"Translation": {
+						"Text": "Import Animation"
+					},
+					"Key": "ImportHeadingAnimation"
+				},
+				{
+					"Source": {
 						"Text": "Import Associated Chain Physics"
 					},
 					"Translation": {
 						"Text": "Import Associated Chain Physics"
 					},
 					"Key": "OptionbImportOwnedChainPhysics"
+				},
+				{
+					"Source": {
+						"Text": "Import Chain Physics"
+					},
+					"Translation": {
+						"Text": "Import Chain Physics"
+					},
+					"Key": "ImportHeadingChain"
 				},
 				{
 					"Source": {
@@ -2995,12 +3049,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Material"
+					},
+					"Translation": {
+						"Text": "Import Material"
+					},
+					"Key": "ImportHeadingMaterial"
+				},
+				{
+					"Source": {
 						"Text": "Import Materials"
 					},
 					"Translation": {
 						"Text": "Import Materials"
 					},
 					"Key": "OptionbImportMaterials"
+				},
+				{
+					"Source": {
+						"Text": "Import Mesh"
+					},
+					"Translation": {
+						"Text": "Import Mesh"
+					},
+					"Key": "ImportHeadingMesh"
 				},
 				{
 					"Source": {
@@ -3049,6 +3121,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Motion State Machine"
+					},
+					"Translation": {
+						"Text": "Import Motion State Machine"
+					},
+					"Key": "ImportHeadingLocomotion"
+				},
+				{
+					"Source": {
 						"Text": "Import Options"
 					},
 					"Translation": {
@@ -3076,12 +3157,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Scene"
+					},
+					"Translation": {
+						"Text": "Import Scene"
+					},
+					"Key": "ImportHeadingScene"
+				},
+				{
+					"Source": {
 						"Text": "Import Shadow Mesh"
 					},
 					"Translation": {
 						"Text": "Import Shadow Mesh"
 					},
 					"Key": "OptionbImportShadowMesh"
+				},
+				{
+					"Source": {
+						"Text": "Import Skeletal Mesh"
+					},
+					"Translation": {
+						"Text": "Import Skeletal Mesh"
+					},
+					"Key": "ImportHeadingSkeletalMesh"
+				},
+				{
+					"Source": {
+						"Text": "Import Static Mesh"
+					},
+					"Translation": {
+						"Text": "Import Static Mesh"
+					},
+					"Key": "ImportHeadingStaticMesh"
+				},
+				{
+					"Source": {
+						"Text": "Import Texture"
+					},
+					"Translation": {
+						"Text": "Import Texture"
+					},
+					"Key": "ImportHeadingTexture"
 				},
 				{
 					"Source": {
@@ -3100,15 +3217,6 @@
 						"Text": "Import and place at the current level origin"
 					},
 					"Key": "ImportAndPlaceAtTheCurrentLevelOrigin"
-				},
-				{
-					"Source": {
-						"Text": "Import as Static Mesh"
-					},
-					"Translation": {
-						"Text": "Import as Static Mesh"
-					},
-					"Key": "OptionbImportAsStaticMesh"
 				},
 				{
 					"Source": {
@@ -3829,15 +3937,6 @@
 						"Text": "Mesh Collision"
 					},
 					"Key": "OptionMeshCollisionMode"
-				},
-				{
-					"Source": {
-						"Text": "Mesh Skeleton (optional)"
-					},
-					"Translation": {
-						"Text": "Mesh Skeleton (optional)"
-					},
-					"Key": "MeshSkeletonLabel"
 				},
 				{
 					"Source": {
@@ -6127,6 +6226,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Skeletal Mesh"
+					},
+					"Translation": {
+						"Text": "Skeletal Mesh"
+					},
+					"Key": "MeshSkeletalMesh"
+				},
+				{
+					"Source": {
 						"Text": "Skeletal mesh placed"
 					},
 					"Translation": {
@@ -6151,6 +6259,15 @@
 						"Text": "Skeleton Compatibility"
 					},
 					"Key": "ClipColumnCompatibility"
+				},
+				{
+					"Source": {
+						"Text": "Skeleton to use for imported asset. Leaving this as None creates a new skeleton."
+					},
+					"Translation": {
+						"Text": "Skeleton to use for imported asset. Leaving this as None creates a new skeleton."
+					},
+					"Key": "MeshSkeletonTooltip"
 				},
 				{
 					"Source": {
@@ -7609,6 +7726,15 @@
 						"Text": "WearMap1 could not be decoded. Wear modification is disabled; the original layer mask and available layer textures are retained."
 					},
 					"Key": "PragWearInputMissing"
+				},
+				{
+					"Source": {
+						"Text": "Whether to import the incoming mesh as a skeletal mesh. Uncheck to import as a static mesh."
+					},
+					"Translation": {
+						"Text": "Whether to import the incoming mesh as a skeletal mesh. Uncheck to import as a static mesh."
+					},
+					"Key": "MeshSkeletalMeshTooltip"
 				},
 				{
 					"Source": {

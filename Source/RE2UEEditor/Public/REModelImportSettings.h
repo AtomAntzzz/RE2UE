@@ -48,7 +48,7 @@ struct RE2UEEDITOR_API FREMeshImportSettings
 {
 	GENERATED_BODY()
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mesh")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mesh", meta=(SkipImportPreference))
 	bool bImportAsStaticMesh = false;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mesh")

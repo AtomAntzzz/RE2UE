@@ -655,6 +655,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Batch Import"
+					},
+					"Translation": {
+						"Text": "批量导入"
+					},
+					"Key": "ImportHeadingBatch"
+				},
+				{
+					"Source": {
 						"Text": "Bind Existing Materials"
 					},
 					"Translation": {
@@ -1861,6 +1870,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Current Asset:"
+					},
+					"Translation": {
+						"Text": "当前资产："
+					},
+					"Key": "CurrentAssetLabel"
+				},
+				{
+					"Source": {
 						"Text": "Current Physics Asset: {0}\nCurrent Post Process Anim Blueprint: {1}"
 					},
 					"Translation": {
@@ -2371,6 +2389,15 @@
 						"Text": "请提取 ch00 移动配置需要的依赖，然后重新验证。"
 					},
 					"Key": "ExtractLocomotionDependencies"
+				},
+				{
+					"Source": {
+						"Text": "Extract the matching SBD and validate again."
+					},
+					"Translation": {
+						"Text": "提取匹配的 SBD 后重新验证。"
+					},
+					"Key": "CheckStrandBinding"
 				},
 				{
 					"Source": {
@@ -2968,12 +2995,39 @@
 				},
 				{
 					"Source": {
+						"Text": "Import"
+					},
+					"Translation": {
+						"Text": "导入"
+					},
+					"Key": "ImportHeadingDefault"
+				},
+				{
+					"Source": {
+						"Text": "Import Animation"
+					},
+					"Translation": {
+						"Text": "导入动画"
+					},
+					"Key": "ImportHeadingAnimation"
+				},
+				{
+					"Source": {
 						"Text": "Import Associated Chain Physics"
 					},
 					"Translation": {
 						"Text": "导入模型配套物理"
 					},
 					"Key": "OptionbImportOwnedChainPhysics"
+				},
+				{
+					"Source": {
+						"Text": "Import Chain Physics"
+					},
+					"Translation": {
+						"Text": "导入骨骼链物理"
+					},
+					"Key": "ImportHeadingChain"
 				},
 				{
 					"Source": {
@@ -2995,12 +3049,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Material"
+					},
+					"Translation": {
+						"Text": "导入材质"
+					},
+					"Key": "ImportHeadingMaterial"
+				},
+				{
+					"Source": {
 						"Text": "Import Materials"
 					},
 					"Translation": {
 						"Text": "导入材质"
 					},
 					"Key": "OptionbImportMaterials"
+				},
+				{
+					"Source": {
+						"Text": "Import Mesh"
+					},
+					"Translation": {
+						"Text": "导入模型"
+					},
+					"Key": "ImportHeadingMesh"
 				},
 				{
 					"Source": {
@@ -3049,6 +3121,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Motion State Machine"
+					},
+					"Translation": {
+						"Text": "导入动作状态机"
+					},
+					"Key": "ImportHeadingLocomotion"
+				},
+				{
+					"Source": {
 						"Text": "Import Options"
 					},
 					"Translation": {
@@ -3076,12 +3157,48 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Scene"
+					},
+					"Translation": {
+						"Text": "导入场景"
+					},
+					"Key": "ImportHeadingScene"
+				},
+				{
+					"Source": {
 						"Text": "Import Shadow Mesh"
 					},
 					"Translation": {
 						"Text": "导入独立阴影网格"
 					},
 					"Key": "OptionbImportShadowMesh"
+				},
+				{
+					"Source": {
+						"Text": "Import Skeletal Mesh"
+					},
+					"Translation": {
+						"Text": "导入骨骼网格体"
+					},
+					"Key": "ImportHeadingSkeletalMesh"
+				},
+				{
+					"Source": {
+						"Text": "Import Static Mesh"
+					},
+					"Translation": {
+						"Text": "导入静态网格体"
+					},
+					"Key": "ImportHeadingStaticMesh"
+				},
+				{
+					"Source": {
+						"Text": "Import Texture"
+					},
+					"Translation": {
+						"Text": "导入贴图"
+					},
+					"Key": "ImportHeadingTexture"
 				},
 				{
 					"Source": {
@@ -3100,15 +3217,6 @@
 						"Text": "导入并放置到当前关卡原点"
 					},
 					"Key": "ImportAndPlaceAtTheCurrentLevelOrigin"
-				},
-				{
-					"Source": {
-						"Text": "Import as Static Mesh"
-					},
-					"Translation": {
-						"Text": "作为静态网格导入"
-					},
-					"Key": "OptionbImportAsStaticMesh"
 				},
 				{
 					"Source": {
@@ -3829,15 +3937,6 @@
 						"Text": "网格碰撞"
 					},
 					"Key": "OptionMeshCollisionMode"
-				},
-				{
-					"Source": {
-						"Text": "Mesh Skeleton (optional)"
-					},
-					"Translation": {
-						"Text": "网格骨骼（可选）"
-					},
-					"Key": "MeshSkeletonLabel"
 				},
 				{
 					"Source": {
@@ -6127,6 +6226,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Skeletal Mesh"
+					},
+					"Translation": {
+						"Text": "骨骼网格体"
+					},
+					"Key": "MeshSkeletalMesh"
+				},
+				{
+					"Source": {
 						"Text": "Skeletal mesh placed"
 					},
 					"Translation": {
@@ -6151,6 +6259,15 @@
 						"Text": "骨架兼容性"
 					},
 					"Key": "ClipColumnCompatibility"
+				},
+				{
+					"Source": {
+						"Text": "Skeleton to use for imported asset. Leaving this as None creates a new skeleton."
+					},
+					"Translation": {
+						"Text": "导入资产所使用的骨骼。留空（无）将新建骨骼。"
+					},
+					"Key": "MeshSkeletonTooltip"
 				},
 				{
 					"Source": {
@@ -7609,6 +7726,15 @@
 						"Text": "无法解码 WearMap1。关闭磨损调节，保留原图层遮罩和可用图层贴图。"
 					},
 					"Key": "PragWearInputMissing"
+				},
+				{
+					"Source": {
+						"Text": "Whether to import the incoming mesh as a skeletal mesh. Uncheck to import as a static mesh."
+					},
+					"Translation": {
+						"Text": "是否将导入的网格作为骨骼网格体导入。取消勾选将作为静态网格体导入。"
+					},
+					"Key": "MeshSkeletalMeshTooltip"
 				},
 				{
 					"Source": {
