@@ -21,7 +21,8 @@
 - 对 18 份曲线、18 份 SBD 做实际格式验证，并与独立读取结果核对。八个 PRAGMATA 装扮配置全部读取，每个配置各选一个发型。共享 mesh 的提取测试从单个模型扩展为四份毛发与四份绑定；既有 MOTBANK 和角色配置依赖回归通过。
 - 在 UE 5.8 DX12 下独立导入 RE4 面部毛发和 PRAGMATA 发型，分别执行覆盖、保留和再次覆盖。重载后核对发根 UV、点数、坐标、宽度及分组。RE4 的 cha300_11 绑定 9,762 根。PRAGMATA 共享模型四款绑定分别为 17,500、16,691、16,596、16,816 根，保存重载后的计数均与各自源文件相符。
 - PRAGMATA cospa0010 装扮实导为关卡，只显示 ch0106_22 的双丸子发型。固定角色和相机，对头骨施加 16 cm 平移并回位，D3D12 SM6 下毛发显隐差分测得 241 像素水平位移，预期为 241.3 像素。这一检查验证发根跟随骨骼。
-- 六库重新打开、18 项真实曲线缩略图和缺图时的 Groom 图标均经浏览器检查。两个 RE4 条目对各自共用相同的源文件内容，18 项对应 16 种不同图像。[逐库记录](evidence/2026-11-29-strands-catalogs.json) · [RE4 浏览器](evidence/2026-11-29-strands-re4-browser.png) · [PRAGMATA 浏览器](evidence/2026-11-29-strands-pragmata-browser.png) · [Groom 默认图标](evidence/2026-11-29-strands-pragmata-icon.png)
+- 六库重新打开、18 项真实曲线缩略图和缺图时的 Groom 图标均经浏览器检查。RE4 有两对条目分别使用内容相同的源文件，18 项对应 16 种不同图像。[逐库记录](evidence/2026-11-29-strands-catalogs.json) · [RE4 浏览器](evidence/2026-11-29-strands-re4-browser.png) · [PRAGMATA 浏览器](evidence/2026-11-29-strands-pragmata-browser.png) · [Groom 默认图标](evidence/2026-11-29-strands-pragmata-icon.png)
 
 - 通过正式库的 StartValidate 和 StartImport 再验 18 项。15 项正常完成，3 项仅报告单点裁剪，失败 0，取消 0。RE4 的 cha005_21、cha007_21、cha102_21 均保留了其余可绘曲线。旧模型再次导入，补出了毛发和绑定，原骨骼模型包的 SHA-256 前后相同。[公开入口记录](evidence/2026-11-29-strands/public-import.json)
 - PRAGMATA 的四款发型在同一个头部组件上逐个切换，每次画面均只有一款。RE4 的 cha300_22 胡须在 16° 转头时随嘴唇、面颊和下巴转动；单独横移头骨 16 cm 的极端测试中，下巴和颈侧可见局部拉伸。[四款发型](evidence/2026-11-29-strands/pragmata-four-styles.jpg) · [头骨平移](evidence/2026-11-29-strands/pragmata-head-motion.jpg) · [胡须转头](evidence/2026-11-29-strands/re4-beard-turn.jpg) · [极端平移](evidence/2026-11-29-strands/re4-beard-stress.jpg)
+- 在隔离夹具中，首次成功导入后移走所选发型的 SBD，再导入同一路径。关卡保留骨骼模型，报告缺失，旧绑定未被重新挂载。另以一个绑定包的类型冲突验证共享模型的其余三款发型仍可生成。
