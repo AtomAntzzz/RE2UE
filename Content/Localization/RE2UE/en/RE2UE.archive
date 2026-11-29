@@ -4615,15 +4615,6 @@
 				},
 				{
 					"Source": {
-						"Text": "No matching material definitions in this folder."
-					},
-					"Translation": {
-						"Text": "No matching material definitions in this folder."
-					},
-					"Key": "MdfPickerNoFiles"
-				},
-				{
-					"Source": {
 						"Text": "No material definition was found for {0}. A default material will be used."
 					},
 					"Translation": {

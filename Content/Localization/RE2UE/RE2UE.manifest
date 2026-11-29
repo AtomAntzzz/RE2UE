@@ -786,7 +786,7 @@
 					"Keys": [
 						{
 							"Key": "MdfPickerAutomatic",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(23)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(64)"
 						}
 					]
 				},
@@ -885,7 +885,7 @@
 					"Keys": [
 						{
 							"Key": "MeshMaterialBind",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(78)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(138)"
 						}
 					]
 				},
@@ -4166,7 +4166,7 @@
 					"Keys": [
 						{
 							"Key": "MeshMaterialImport",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(77)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(137)"
 						}
 					]
 				},
@@ -5534,17 +5534,6 @@
 				},
 				{
 					"Source": {
-						"Text": "No matching material definitions in this folder."
-					},
-					"Keys": [
-						{
-							"Key": "MdfPickerNoFiles",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(57)"
-						}
-					]
-				},
-				{
-					"Source": {
 						"Text": "No material definition was found for {0}. A default material will be used."
 					},
 					"Keys": [
@@ -5572,7 +5561,7 @@
 					"Keys": [
 						{
 							"Key": "MdfNoRecords",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(113)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(173)"
 						}
 					]
 				},
@@ -5583,7 +5572,7 @@
 					"Keys": [
 						{
 							"Key": "MeshMaterialNone",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(79)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(139)"
 						}
 					]
 				},
@@ -6669,7 +6658,7 @@
 					"Keys": [
 						{
 							"Key": "MdfReadingRecords",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(157)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(217)"
 						}
 					]
 				},
@@ -10129,7 +10118,7 @@
 					"Keys": [
 						{
 							"Key": "MdfSelectedRecords",
-							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(175)"
+							"Path": "RE2UE/Source/RE2UEEditor/Private/UI/ImportOptions/REModelImportSelectors.cpp(235)"
 						}
 					]
 				},
