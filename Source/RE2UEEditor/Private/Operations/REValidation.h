@@ -64,6 +64,9 @@ struct FREPreparedAsset
 	TMap<int32, FString> MotionBankSources;
 	TMap<FString, FString> ExternalMotionSources;
 	FREStrandsData Strands;
+	FString GroomMaterialPath;
+	TMap<FName, float> GroomShading;
+	FREGroomPhysics GroomPhysics;
 	TArray<TSharedPtr<FREPreparedAsset>> OwnedGrooms;
 	FREChainFile Chain;
 	TSharedPtr<FREPreparedAsset> OwnedChain;

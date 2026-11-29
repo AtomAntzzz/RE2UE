@@ -17,6 +17,7 @@
 #include "GroomAsset.h"
 #include "GroomBindingAsset.h"
 #include "GroomComponent.h"
+#include "PhysicsEngine/PhysicsAsset.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SpotLightComponent.h"
 #include "Components/DirectionalLightComponent.h"
@@ -28,6 +29,38 @@
 #include "UObject/MetaData.h"
 #include "UObject/SavePackage.h"
 #include "UObject/StrongObjectPtr.h"
+
+// A costume can select a different gravity for the same Groom (PRAGMATA cospa2010).
+// UE enables all component overrides together, so carry over the asset's other forces and constraints.
+static void ApplyCostumeGroomPhysics(UGroomComponent& Component, const FREGroomPhysics& Source)
+{
+	const auto& Groups = Component.GroomAsset->GetHairGroupsPhysics();
+	if (!Source.bPresent || Groups.IsEmpty()) return;
+	if (!Source.bEnabled)
+	{
+		Component.SimulationSettings.bOverrideSettings = true;
+		Component.SimulationSettings.SolverSettings.bEnableSimulation = false;
+		return;
+	}
+	if (Groups[0].ExternalForces.GravityVector.Equals(Source.Gravity)) return;
+	const auto& Group = Groups[0]; // Source profiles apply one solver configuration to every group.
+	auto& Settings = Component.SimulationSettings;
+	Settings.bOverrideSettings = true;
+	Settings.SolverSettings.bEnableSimulation = Group.SolverSettings.EnableSimulation;
+	Settings.ExternalForces.GravityVector = Source.Gravity;
+	Settings.ExternalForces.AirDrag = Group.ExternalForces.AirDrag;
+	Settings.ExternalForces.AirVelocity = Group.ExternalForces.AirVelocity;
+	auto& Constraints = Settings.MaterialConstraints;
+	Constraints.BendDamping = Group.MaterialConstraints.BendConstraint.BendDamping;
+	Constraints.BendStiffness = Group.MaterialConstraints.BendConstraint.BendStiffness;
+	Constraints.StretchDamping = Group.MaterialConstraints.StretchConstraint.StretchDamping;
+	Constraints.StretchStiffness = Group.MaterialConstraints.StretchConstraint.StretchStiffness;
+	const auto& Collision = Group.MaterialConstraints.CollisionConstraint;
+	Constraints.StaticFriction = Collision.StaticFriction;
+	Constraints.KineticFriction = Collision.KineticFriction;
+	Constraints.StrandsViscosity = Collision.StrandsViscosity;
+	Constraints.CollisionRadius = Collision.CollisionRadius;
+}
 
 static bool LoadSceneMeshPayload(FREPreparedAsset& Child, const FREOperationRequest& Request, const TSet<FString>& Completed, FREItemResult& Result, FString& Error)
 {
@@ -125,7 +158,7 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 	for (const auto& Target : Plan)
 	{
 		// Each optional hairstyle preflights its own targets without blocking the containing world.
-		if (Target.Class == UGroomAsset::StaticClass() || Target.Class == UGroomBindingAsset::StaticClass()) continue;
+		if (Target.bOptionalGroom) continue;
 		FText Reason;
 		if (!Target.Package.StartsWith(TEXT("/Game/")) || !FPackageName::IsValidLongPackageName(Target.Package, false, &Reason))
 		{
@@ -389,6 +422,13 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 				auto* Hair = NewObject<UGroomComponent>(Actor, *FString::Printf(TEXT("Groom_%d"), M), RF_Transactional);
 				Hair->SetupAttachment(Component);
 				Hair->SetGroomAsset(Binding->GetGroom(), Binding);
+				if (!Ref.GroomPhysics.Capsules.IsEmpty())
+				{
+					const FString CollisionPackage = GroomPackage(ChildRequest, Ref.Strands) + TEXT("_Collision");
+					if (auto* Physics = Cast<UPhysicsAsset>(ExistingAsset(CollisionPackage))) Hair->SetPhysicsAsset(Physics);
+					else Problem(TEXT("MissingGroomCollision"), Ref.Strands, TEXT("No groom collision asset at ") + CollisionPackage, false);
+				}
+				ApplyCostumeGroomPhysics(*Hair, Ref.GroomPhysics);
 				Hair->SetVisibility(Ref.bVisible);
 				Actor->AddInstanceComponent(Hair);
 				Hair->RegisterComponent();

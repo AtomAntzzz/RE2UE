@@ -1,7 +1,9 @@
 #include "REGroomBuilder.h"
+#include "REGroomPhysicsBuilder.h"
 #include "RECoordinates.h"
 #include "Operations/REValidation.h"
 #include "GroomAsset.h"
+#include "Materials/MaterialInterface.h"
 #include "EditorFramework/AssetImportData.h"
 #include "HairDescription.h"
 #include "Misc/SecureHash.h"
@@ -19,7 +21,7 @@ FString RE2UE::GroomBindingPackage(const FREOperationRequest& Request, const FSt
 	return TargetPackage(Request, MeshLogicalPath, TEXT("GB_")) + TEXT("_") + FMD5::HashAnsiString(*(MeshLogicalPath + TEXT("|") + StrandsLogicalPath).ToLower()).Left(12);
 }
 
-bool RE2UE::BuildGroom(UGroomAsset& Groom, const FREPreparedAsset& Prepared)
+bool RE2UE::BuildGroom(UGroomAsset& Groom, const FREPreparedAsset& Prepared, UMaterialInterface* Material)
 {
 	const auto& Data = Prepared.Strands;
 	FHairDescription Description;
@@ -49,6 +51,21 @@ bool RE2UE::BuildGroom(UGroomAsset& Groom, const FREPreparedAsset& Prepared)
 	}
 
 	Groom.SetNumGroup(Groups.Num());
+	ApplyGroomPhysics(Groom, Prepared.GroomPhysics);
+	Groom.GetHairGroupsMaterials().Reset();
+	const FName Slot = Material ? FName(*Prepared.Materials[0].Data.Name) : NAME_None;
+	if (Material)
+	{
+		auto& Assignment = Groom.GetHairGroupsMaterials().AddDefaulted_GetRef();
+		Assignment.Material = Material;
+		Assignment.SlotName = Slot;
+	}
+	for (auto& Group : Groom.GetHairGroupsRendering())
+	{
+		Group.MaterialSlotName = Slot;
+		const float* WidthScale = Prepared.GroomShading.Find(TEXT("HairWidthScale"));
+		Group.GeometrySettings.HairRootScale = Group.GeometrySettings.HairTipScale = WidthScale ? *WidthScale : 1.f;
+	}
 	Groom.CommitHairDescription(MoveTemp(Description), EHairDescriptionType::Source);
 	Groom.AssetImportData->Update(Prepared.Source);
 	Groom.GetOutermost()->GetMetaData().SetValue(&Groom, TEXT("RE2UE.Strands.Source"), *Prepared.LogicalPath);

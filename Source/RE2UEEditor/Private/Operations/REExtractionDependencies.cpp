@@ -292,19 +292,48 @@ namespace
 					if (Item.ResourcePath.Contains(TEXT(".strands."))) GroomSources.Add(Item.ResourcePath);
 				}
 				for (const FMeshDependencies& Mesh : Meshes) GroomSources.Add(Mesh.Path);
+				auto AddGroomResource = [&](const FString& Path, const FString& Source) -> FString
+				{
+					FREAssetEntry Entry;
+					Entry.Path = Path;
+					Entry.Type = FPaths::GetExtension(Path);
+					FString Version, VersionError;
+					if (!Library.ResolveVersion(Entry, Version, VersionError))
+					{
+						Plan.Issues.Add({Path, Source, VersionError});
+						return {};
+					}
+					const FString Resource = Prefix + Path + TEXT(".") + Version;
+					Add(Resource, Source, TEXT("Groom"), false);
+					if (!Archives.Find(Resource)) return {};
+					if (IsMdf(Resource)) MaterialsToExpand.Add(Resource);
+					return Resource;
+				};
 				for (const FString& Source : GroomSources)
 				{
 					if (Cancelled()) return false;
 					const FString Logical = FPaths::GetBaseFilename(Source.Mid(Prefix.Len()), false);
 					for (const FString& Path : RE2UE::GroomDependencies(Library.Game, Logical))
 					{
-						FREAssetEntry Entry;
-						Entry.Path = Path;
-						Entry.Type = FPaths::GetExtension(Path);
-						FString Version, VersionError;
-						if (Library.ResolveVersion(Entry, Version, VersionError))
-							Add(Prefix + Path + TEXT(".") + Version, Source, TEXT("Groom"), false);
-						else Plan.Issues.Add({Path, Source, VersionError});
+						const FString Resource = AddGroomResource(Path, Source);
+						if (Resource.IsEmpty() || !Path.EndsWith(TEXT(".pfb"))) continue;
+						TArray<uint8> Bytes;
+						FString ParseError;
+						FREScene Scene;
+						if (!Archives.Read(Resource, Bytes, ParseError) ||
+						    !RE2UE::ReadScene(Bytes, Resource.Mid(Prefix.Len()), Scene, ParseError))
+						{
+							Plan.Issues.Add({Resource, Source, ParseError});
+							continue;
+						}
+						for (const auto& Node : Scene.Nodes)
+							for (const auto& Renderer : Node.Meshes)
+							{
+								if (Renderer.Strands.IsEmpty() || !(Renderer.Strands == Logical ||
+								    RE2UE::GroomOwnerMesh(Library.Game, Renderer.Strands) == Logical)) continue;
+								if (!Renderer.GroomMaterial.IsEmpty()) AddGroomResource(Renderer.GroomMaterial, Resource);
+								if (!Renderer.GroomPhysics.Preset.IsEmpty()) AddGroomResource(Renderer.GroomPhysics.Preset, Resource);
+							}
 					}
 				}
 			}
