@@ -13,6 +13,8 @@
 #include "Misc/PackageName.h"
 #include "GroomAsset.h"
 #include "GroomBindingAsset.h"
+#include "Materials/MaterialInstanceConstant.h"
+#include "Materials/Material.h"
 #include "HairDescription.h"
 #include "HAL/PlatformMisc.h"
 #include "Misc/AutomationTest.h"
@@ -30,7 +32,8 @@ bool FREGroomImportTest::RunTest(const FString& Game)
 	const bool bRE4 = Game == TEXT("RE4");
 	FREAssetLibrary Library;
 	Library.Game = Library.Id = Game;
-	Library.Versions.Add(TEXT("STRANDS_VERSION"), bRE4 ? TEXT("20") : TEXT("31"));
+	Library.Versions = {{TEXT("STRANDS_VERSION"), bRE4 ? TEXT("20") : TEXT("31")}, {TEXT("PFB_VERSION"), bRE4 ? TEXT("17") : TEXT("18")},
+	    {TEXT("MDF2_VERSION"), bRE4 ? TEXT("32") : TEXT("51")}, {TEXT("TEX_VERSION"), bRE4 ? TEXT("143221013") : TEXT("251111100")}};
 	FRESourceBinding Binding;
 	Binding.Game = Binding.LibraryId = Game;
 	Binding.Platform = TEXT("stm");
@@ -71,6 +74,34 @@ bool FREGroomImportTest::RunTest(const FString& Game)
 		return false;
 	}
 	Groom = CastChecked<UGroomAsset>(RE2UE::ExistingAsset(Result.MainAsset));
+	if (!TestEqual(TEXT("One source shader"), Hair.Materials.Num(), 1) || !TestEqual(TEXT("Reloaded native groom material"), Groom->GetHairGroupsMaterials().Num(), 1)) return false;
+	const auto& Assignment = Groom->GetHairGroupsMaterials()[0];
+	auto* Instance = Cast<UMaterialInstanceConstant>(Assignment.Material);
+	if (!TestNotNull(TEXT("Groom uses an editable material instance"), Instance)) return false;
+	TestEqual(TEXT("Material source master"), Instance->GetMaterial()->GetName(), bRE4 ? FString(TEXT("M_REGroomRandomColor")) : FString(TEXT("M_REGroomGradientTexture")));
+	TestTrue(TEXT("Route instance is the immediate parent"), Instance->Parent && Instance->Parent->GetName().StartsWith(TEXT("MR_")));
+	for (const auto& Group : Groom->GetHairGroupsRendering())
+	{
+		TestEqual(TEXT("Every strand group selects its material"), Group.MaterialSlotName, Assignment.SlotName);
+		TestEqual(TEXT("Source width scale"), Group.GeometrySettings.HairRootScale, Hair.GroomShading.FindChecked(TEXT("HairWidthScale")));
+	}
+	for (const auto& Pair : Hair.Materials[0].Vectors)
+	{
+		FLinearColor Value;
+		TestTrue(TEXT("Source vector ") + Pair.Key.ToString(), Instance->GetVectorParameterValue(FMaterialParameterInfo(Pair.Key), Value) && Value.Equals(Pair.Value));
+	}
+	for (const auto& Pair : Hair.Materials[0].Scalars)
+	{
+		float Value;
+		TestTrue(TEXT("Source scalar ") + Pair.Key.ToString(), Instance->GetScalarParameterValue(FMaterialParameterInfo(Pair.Key), Value) && FMath::IsNearlyEqual(Value, Pair.Value));
+	}
+	for (const auto& Pair : Hair.Materials[0].ExtraTextures)
+	{
+		UTexture* Texture = nullptr;
+		const bool bColor = Hair.Materials[0].ExtraSRGBTextures.Contains(Pair.Key);
+		auto* Expected = RE2UE::ExistingAsset(RE2UE::TextureTargetPackage(Request, Pair.Value, bColor));
+		TestTrue(TEXT("Source texture ") + Pair.Key.ToString(), Expected && Instance->GetTextureParameterValue(FMaterialParameterInfo(Pair.Key), Texture) && Texture == Expected);
+	}
 	const FHairDescription Description = Groom->GetHairDescription();
 	if (!TestEqual(TEXT("Saved point count"), Description.GetNumVertices(), Hair.Strands.Positions.Num()) ||
 	    !TestEqual(TEXT("Saved strand count"), Description.GetNumStrands(), Hair.Strands.CurvePointCounts.Num())) return false;

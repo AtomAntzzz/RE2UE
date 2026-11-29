@@ -339,22 +339,6 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Out.Result.Outcome = EREItemOutcome::Validated;
 		return Out;
 	}
-	if (Entry.Type == TEXT("strands"))
-	{
-		if (!ReadREStrands(Bytes, Out.Source, Out.Strands, Error))
-		{
-			Block(TEXT("InvalidStrands"), Out.Source, Error);
-			return Out;
-		}
-		if (Out.Strands.NumSinglePointCurves)
-		{
-			Issue(Out.Result, TEXT("SinglePointStrands"), TEXT("Validate"), Out.Source,
-			    FString::Printf(TEXT("%d single-point curves have no drawable segments."), Out.Strands.NumSinglePointCurves),
-			    TEXT("The remaining groom curves can be imported."), false);
-		}
-		Out.Result.Outcome = EREItemOutcome::Validated;
-		return Out;
-	}
 	if (Out.Type == TEXT("scn"))
 	{
 		if (!ReadScene(Bytes, Out.Source, Out.Scene, Error))
@@ -811,6 +795,79 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		Out.Textures.Add(MoveTemp(Prepared));
 		return true;
 	};
+	if (Entry.Type == TEXT("strands"))
+	{
+		if (!ReadREStrands(Bytes, Out.Source, Out.Strands, Error))
+		{
+			Block(TEXT("InvalidStrands"), Out.Source, Error);
+			return Out;
+		}
+		if (Out.Strands.NumSinglePointCurves)
+		{
+			Issue(Out.Result, TEXT("SinglePointStrands"), TEXT("Validate"), Out.Source,
+			    FString::Printf(TEXT("%d single-point curves have no drawable segments."), Out.Strands.NumSinglePointCurves),
+			    TEXT("The remaining groom curves can be imported."), false);
+		}
+		PrepareGroomProfile(Out, Library, Binding);
+		Out.Result.Outcome = EREItemOutcome::Validated;
+		if (Out.GroomMaterialPath.IsEmpty()) return Out;
+
+		bOptionalDependency = true;
+		FREAssetEntry Definition;
+		Definition.Type = TEXT("mdf2");
+		Definition.Path = Out.GroomMaterialPath;
+		FString Source;
+		if (!Library.SourcePath(Definition, Binding.Root, Binding.Platform, Source, Error))
+		{
+			Block(TEXT("GroomMaterialSource"), Definition.Path, Error);
+			return Out;
+		}
+		if (!RecordSource(Source, Definition.Type, &Bytes)) return Out;
+		TArray<FREMaterial> Records;
+		if (!ReadMdf(Bytes, Source, Records, Error) || Records.Num() != 1)
+		{
+			Block(TEXT("InvalidGroomMaterial"), Source, Error.IsEmpty() ? TEXT("Expected one strand shading record.") : Error);
+			return Out;
+		}
+		FREPreparedMaterial M;
+		M.Data = MoveTemp(Records[0]);
+		const FString Master = FPaths::GetBaseFilename(M.Data.Master);
+		static const TMap<FString, FString> Parents = {
+		    {TEXT("StrandHairShader_Test_Regolith"), TEXT("M_REGroomRegolith")},
+		    {TEXT("StrandHairShader_Test_RandomColor"), TEXT("M_REGroomRandomColor")},
+		    {TEXT("StrandHairShader_Test_ColorMap"), TEXT("M_REGroomColorMap")},
+		    {TEXT("StrandHairShader_GradientTexture"), TEXT("M_REGroomGradientTexture")},
+		    {TEXT("StrandHairShader_Emissive"), TEXT("M_REGroomEmissive")}};
+		const FString* Parent = Parents.Find(Master);
+		if (!Parent)
+		{
+			Block(TEXT("UnknownGroomShader"), Source, M.Data.Master);
+			return Out;
+		}
+		M.Parent = *Parent;
+		M.Scalars = Out.GroomShading;
+		M.Scalars.Remove(TEXT("HairWidthScale"));
+		for (const auto& Pair : M.Data.Parameters)
+		{
+			const auto& V = Pair.Value;
+			if (V.Num() == 1) M.Scalars.Add(FName(*Pair.Key), V[0]);
+			else if (V.Num() == 4) M.Vectors.Add(FName(*Pair.Key), FLinearColor(V[0], V[1], V[2], V[3]));
+			else Block(TEXT("UnsupportedGroomParameter"), Source, Pair.Key);
+		}
+		for (const auto& Pair : M.Data.Textures)
+		{
+			const FString Logical = Pair.Value.ToLower();
+			const bool bColor = Pair.Key != TEXT("TransColorMaskMap");
+			if (Texture(Logical, bColor, {}, {}))
+			{
+				const FName Slot(*Pair.Key);
+				M.ExtraTextures.Add(Slot, Logical);
+				if (bColor) M.ExtraSRGBTextures.Add(Slot);
+			}
+		}
+		Out.Materials.Add(MoveTemp(M));
+		return Out;
+	}
 	if (Entry.Type == TEXT("tex"))
 	{
 		FRETexture Header;
