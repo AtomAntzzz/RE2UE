@@ -2,7 +2,7 @@
 
 2026-11-28 本地库补齐怪物动作、任务状态机与三组 DLC 防具及饰品目录。[目录与安装验收](../acceptance/2026-11-28-local-motion-catalogs.md)
 
-**当前按 R20 交付实测范围，画面待用户确认，已知失败项保留。** 本游戏固定集合合并最新结果为 60,506 / 60,526 项通过、20 项失败。此前记录保留当时的结果。本轮复验了原失败的全部 43 项。[用户确认单](../acceptance/三款游戏待确认.md) · [复验结果](../acceptance/evidence/2026-11-18-fixed-library-final-recheck.json)。
+**当前按 R20 交付实测范围，五处画面已确认保留现状，已知失败项保留。** 本游戏固定集合合并最新结果为 60,506 / 60,526 项通过、20 项失败。此前记录保留当时的结果。本轮复验了原失败的全部 43 项。[用户确认单](../acceptance/三款游戏待确认.md) · [复验结果](../acceptance/evidence/2026-11-18-fixed-library-final-recheck.json)。
 
 材质 Initial07 的[暗色发光专项复核](../acceptance/2026-11-18-mhw-unlit-screen.md)已确认独立源、保存纹理与实际 GPU 发光值一致：RGB 恒定 `0.003955841064453125`、强度 1。近黑不构成缺图或映射错误证据；仍未验证场景/游戏曝光，不代表整体视觉通过。本次无产品或能力变更，维持 R10。
 
@@ -38,7 +38,7 @@
 | B03 | PAK选择性提取 | 真实Slate流程已执行三游戏177文件、预览/提取/已有跳过/运行取消，独立字节一致；[PAK证据](../acceptance/2026-11-17-three-game-pak.md) | 对三作 67 个当前 PAK 完成 40 次预览，每作逐项核对 12 种用途。PRAGMATA 原固定库缺少视频，补入实际路径后能定位普通及流式文件。[逐用途结果](../acceptance/2026-11-18-three-game-library-upgrade-and-category-filters.md)。 |
 | B04 | 主动补提依赖 | MDF、贴图/streaming、SCN/PFB和动作引用递归与版本歧义已接；MOTBANK 前导 @ 保留原值并按32个实际PAK证据查找，补提去重回归通过；荒野场景补提517文件，材质再补58文件，均与实际PAK独立字节一致 | 当前版系统模型在单独资源库中可用。河面实际场景又补回 92 个基础文件及 90 个配套文件，缺文件提示已清零。 [实际场景及依赖](../acceptance/2026-11-18-model-structure-reload.md)、[语言贴图](../acceptance/2026-11-18-pragmata-localized-textures.md)。 |
 | B05 | MESH/MPLY/STMESH模型 | MESH两轮合并可读8,728/8,734，STMESH全293份独立全部LOD数值通过并已代表实导；[证据](../acceptance/2026-11-17-three-game-mesh.md)  R9：当前 PAK it8074 type-6 确认第三 UV，5 LOD/69,369 顶点逐点对照与原生 Static 构建通过，合成 Static/Skeletal 3UV/2UV LOD 保留通过；真实服务实导及保存PID124456→独立NullRHI PID79148与正常RHI PID82224的全部UV重载通过。| 7 件、25 级。含旧格式、第三组贴图坐标与超宽骨架。主要结构代表已实际覆盖、独立重载并拍照。12 骨权重受 G004 项目设置影响。[结构与差异](../acceptance/2026-11-18-model-structure-reload.md)。 |
-| B06 | MDF/TEX与材质 | MDF代表全部字段、48 TEX代表、41材质配置样本已过；九张更新母图已保存，源shader数学5,030组独立核对；非空MDF独立导入、多输出补建/保留/Override回归及无模型UV引用回归已过；[独立MDF](../acceptance/2026-11-17-standalone-mdf.md)，39组/41槽指定MDF实导绑定与41MI/40MR当前SM6检查已过；[材质证据](../acceptance/2026-11-17-three-game-materials.md)；R17 本游戏4个当前PAK非二维代表已服务实导/无源保留/覆盖、正常RHI重载与全部层面采样；[证据](../acceptance/2026-11-18-three-game-texture-shapes.md) | 39 组、41 个材质槽已独立重载，36 个模型与三份贴花已实拍。04 已按实际过场装配查清，剩余 01、02、03、05、06 五处在同一确认单。特效、动态水面等近似见专项。[材质重载](../acceptance/2026-11-18-material-stmesh-reload.md)、[画面确认](../acceptance/三款游戏待确认.md)。 |
+| B06 | MDF/TEX与材质 | MDF代表全部字段、48 TEX代表、41材质配置样本已过；九张更新母图已保存，源shader数学5,030组独立核对；非空MDF独立导入、多输出补建/保留/Override回归及无模型UV引用回归已过；[独立MDF](../acceptance/2026-11-17-standalone-mdf.md)，39组/41槽指定MDF实导绑定与41MI/40MR当前SM6检查已过；[材质证据](../acceptance/2026-11-17-three-game-materials.md)；R17 本游戏4个当前PAK非二维代表已服务实导/无源保留/覆盖、正常RHI重载与全部层面采样；[证据](../acceptance/2026-11-18-three-game-texture-shapes.md) | 39 组、41 个材质槽已独立重载，36 个模型与三份贴花已实拍。04 已按实际过场装配查清，01、02、03、05、06 五处已确认保留现状。特效、动态水面等近似见专项。[材质重载](../acceptance/2026-11-18-material-stmesh-reload.md)、[画面确认](../acceptance/三款游戏待确认.md)。 |
 | B07 | MOTLIST/MOT动画 | 9,987个MOTLIST结构与149,046槽分类已对账，136文件修正复扫完成；独立数值与显式源骨补齐通过，真实角色已实导运行；新增153个真实空容器/7,720空槽独立对照及混合2动作/269空槽输出规划通过，空槽保留原ID记录；[动画证据](../acceptance/2026-11-17-three-game-motion.md) | 荒野 NPC 的身体动作已按所属模型实导。脸部使用原始的 372 骨独立骨架，保存的是 240 帧相同的表情姿势。 [所属角色与装备](../acceptance/2026-11-18-owner-motion-rigs.md)、[源索引和独立重载](../acceptance/2026-11-18-indexed-motion-branches.md)。 |
 | B08 | MOTBANK动作库 | 动作身份、UVAR/JMAP源数据和外部MOT引用已接；208份独立元数据代表通过；合法空bank/重复空引用/标记路径由5个合成源资产实导并在不同PID完整JSON重载通过，真实@bank两引用解析通过；[证据](../acceptance/2026-11-17-three-game-motion.md) | 荒野 NPC 的身体动作已按所属模型实导。脸部使用原始的 372 骨独立骨架，保存的是 240 帧相同的表情姿势。 [所属角色与装备](../acceptance/2026-11-18-owner-motion-rigs.md)、[源索引和独立重载](../acceptance/2026-11-18-indexed-motion-branches.md)。 |
 | B09 | 状态图与可控角色 | FSM结构3,512/3,512；25角色用途/20去重动作已组成可控BP、ABP与混合空间，保存L_PlayerDemo；Snapshot、Movement、Runtime、新进程Reload已过 | 可见关卡中实测键鼠移动、转向和姿态切换，另测四向持续按键、三档速度和跳跃。[实拍与逐帧记录](../acceptance/2026-11-18-three-game-demo-input.md)。已补演示头部并验证跑动随动，演示使用动态灯光。方向和持械规则采用 UE 近似。 |
@@ -98,7 +98,7 @@ R18 B06：218 份荒野 VolumeDecal_Base 真实来源通过映射检查。中性
 
 B07/B08 和 B13 已补验真实源与目标配对、动作输出重载，以及三游戏 27 项非纹理导入的取消、覆盖、冲突、失败清理和原位重试。详见[动作来源与结果](../acceptance/2026-11-18-motion-source-reloads.md)、[175 个输出的重载检查](../acceptance/2026-11-18-nontexture-service.md)。
 
-本轮用户指定以 UE 实拍是否看起来自然作为画面判断依据。36 个模型的双视角实拍和 3 份贴花的开关结果已整理，原始六处位置见[实拍复核](../acceptance/2026-11-18-three-game-visual-review.md)。其中 04 已查清，最新五处画面和一项工程设置见[用户确认单](../acceptance/三款游戏待确认.md)。
+本轮用户指定以 UE 实拍是否看起来自然作为画面判断依据。36 个模型的双视角实拍和 3 份贴花的开关结果已整理，原始六处位置见[实拍复核](../acceptance/2026-11-18-three-game-visual-review.md)。其中 04 已查清，五处画面和一项工程设置的决定见[用户确认单](../acceptance/三款游戏待确认.md)。
 
 ## NPC 过场身体动作（2026-11-18）
 

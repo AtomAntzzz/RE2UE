@@ -4,6 +4,7 @@
 #include "GroomAsset.h"
 #include "EditorFramework/AssetImportData.h"
 #include "HairDescription.h"
+#include "Misc/PackageName.h"
 #include "Misc/SecureHash.h"
 #include "UObject/MetaData.h"
 
@@ -19,9 +20,18 @@ FString RE2UE::GroomBindingPackage(const FREOperationRequest& Request, const FSt
 	return TargetPackage(Request, MeshLogicalPath, TEXT("GB_")) + TEXT("_") + FMD5::HashAnsiString(*(MeshLogicalPath + TEXT("|") + StrandsLogicalPath).ToLower()).Left(12);
 }
 
-bool RE2UE::BuildGroom(UGroomAsset& Groom, const FREPreparedAsset& Prepared)
+FString RE2UE::StandaloneGroomBindingPackage(const FREOperationRequest& Request, const FString& StrandsLogicalPath, const FString& TargetMeshPath)
+{
+	const FString MeshPackage = FPackageName::ObjectPathToPackageName(TargetMeshPath);
+	return TargetPackage(Request, StrandsLogicalPath, TEXT("GB_")) + TEXT("_") + FMD5::HashAnsiString(*(MeshPackage + TEXT("|") + StrandsLogicalPath).ToLower()).Left(12);
+}
+
+bool RE2UE::BuildGroom(UGroomAsset& Groom, const FREPreparedAsset& Prepared, const FREGroomImportSettings& Settings)
 {
 	const auto& Data = Prepared.Strands;
+	const float WidthScale = FMath::Clamp(Settings.WidthScale, 0.01f, 10.0f);
+	const float CurveDecimation = FMath::Clamp(Settings.CurveDecimation, 0.01f, 1.0f);
+	const float VertexDecimation = FMath::Clamp(Settings.VertexDecimation, 0.01f, 1.0f);
 	FHairDescription Description;
 	Description.InitializeVertices(Data.Positions.Num());
 	Description.InitializeStrands(Data.CurvePointCounts.Num());
@@ -37,18 +47,24 @@ bool RE2UE::BuildGroom(UGroomAsset& Groom, const FREPreparedAsset& Prepared)
 	TSet<int32> Groups;
 	for (int32 Curve = 0; Curve < Data.CurvePointCounts.Num(); ++Curve)
 	{
+		const int32 GroupId = Settings.bMergeGroups ? 0 : Data.CurveGroupIds[Curve];
 		Counts[FStrandID(Curve)] = Data.CurvePointCounts[Curve];
-		GroupIds[FStrandID(Curve)] = Data.CurveGroupIds[Curve];
+		GroupIds[FStrandID(Curve)] = GroupId;
 		UVs[FStrandID(Curve)] = Data.CurveRootUVs[Curve];
-		Groups.Add(Data.CurveGroupIds[Curve]);
+		Groups.Add(GroupId);
 	}
 	for (int32 Point = 0; Point < Data.Positions.Num(); ++Point)
 	{
-		Widths[FVertexID(Point)] = Data.PointWidths[Point] * 100.f;
+		Widths[FVertexID(Point)] = Data.PointWidths[Point] * 100.f * WidthScale;
 		Positions[FVertexID(Point)] = ConvertPositionToUE(Data.Positions[Point]);
 	}
 
 	Groom.SetNumGroup(Groups.Num());
+	for (FHairGroupsInterpolation& Interpolation : Groom.GetHairGroupsInterpolation())
+	{
+		Interpolation.DecimationSettings.CurveDecimation = CurveDecimation;
+		Interpolation.DecimationSettings.VertexDecimation = VertexDecimation;
+	}
 	Groom.CommitHairDescription(MoveTemp(Description), EHairDescriptionType::Source);
 	Groom.AssetImportData->Update(Prepared.Source);
 	Groom.GetOutermost()->GetMetaData().SetValue(&Groom, TEXT("RE2UE.Strands.Source"), *Prepared.LogicalPath);

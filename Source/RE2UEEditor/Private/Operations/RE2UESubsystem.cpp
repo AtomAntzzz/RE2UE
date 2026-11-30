@@ -807,6 +807,7 @@ static bool CanCacheSourceCheck(const FREAssetEntry& Entry, const FREOperationRe
 	if (Entry.Type == TEXT("mdf2")) return IsDefault(R.MaterialOptions);
 	if (Entry.Type == TEXT("scn") || Entry.Type == TEXT("pfb")) return IsDefault(R.SceneOptions);
 	if (Entry.Type == TEXT("chain") || Entry.Type == TEXT("chain2")) return IsDefault(R.ChainOptions);
+	if (Entry.Type == TEXT("strands")) return IsDefault(R.GroomOptions);
 	return true;
 }
 
@@ -902,7 +903,9 @@ bool URE2UESubsystem::Tick(float)
 			const auto& Entry = *Job->Library->ByKey.FindChecked(Job->Request.AssetKeys[I]);
 			auto& Seed = Seeds[I];
 			Seed.Result.Key = Entry.Key;
-			const bool bGroomOwner = Entry.Type == TEXT("mesh") && RE2UE::HasOwnedGrooms(Job->Library->Game, Entry.Path);
+			const bool bGroomOwner = Entry.Type == TEXT("mesh") && Job->Request.MeshOptions.bImportOwnedGrooms && !Job->Request.MeshOptions.bImportAsStaticMesh &&
+			                         RE2UE::HasOwnedGrooms(Job->Library->Game, Entry.Path);
+			const bool bStrandsBinding = Entry.Type == TEXT("strands") && !Job->Request.GroomTargetMesh.IsEmpty();
 			if (!Job->bImport && !Job->Request.bRecheck && (!Job->Request.AnimationOptions.UsesPlayerLocomotion(Job->Request.LocomotionTargetMesh) || !RE2UE::IsPlayerLocomotionBank(Entry.Path)))
 			{
 				auto Cached = GetEntryStatus(Job->Binding.Id, Entry.Key);
@@ -916,7 +919,7 @@ bool URE2UESubsystem::Tick(float)
 					continue;
 				}
 			}
-			if (bKeepExisting && !bGroomOwner)
+			if (bKeepExisting && !bGroomOwner && !bStrandsBinding)
 			{
 				CheckExistingMainAsset(Entry, Reuse, Seed.Result);
 				if (Job->Request.MeshOptions.bImportShadowMesh && Seed.Result.Outcome == EREItemOutcome::Skipped && (Job->Library->Game == TEXT("DMC5") || Job->Library->Game == TEXT("RE4")) && Entry.Type == TEXT("mesh"))
@@ -1095,7 +1098,7 @@ bool URE2UESubsystem::Tick(float)
 	auto& Prepared = Job->Prepared[Job->Next];
 	FREItemResult Result = Prepared.Result;
 	const bool bMultipleOutputs =
-	    Prepared.Type == TEXT("mdf2") || Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2");
+	    Prepared.Type == TEXT("mdf2") || Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("motfsm2") || Prepared.Type == TEXT("fsmv2") || Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2") || (Prepared.Type == TEXT("strands") && !Job->Request.GroomTargetMesh.IsEmpty());
 	const FString ShadowTarget = Prepared.ShadowMesh ? RE2UE::TargetPackage(Job->Request, Prepared.LogicalPath, TEXT("SH_")) : FString();
 	bool bSourceMatches = true;
 	if (Job->bImport && Result.Outcome == EREItemOutcome::Validated)

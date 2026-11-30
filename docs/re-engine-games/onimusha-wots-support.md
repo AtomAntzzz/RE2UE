@@ -2,7 +2,7 @@
 
 [R37 本地库归类](../acceptance/2026-11-28-onimusha-costume-motion.md)补入出云阿国和静御前的六套 DLC 装束，并按角色、装备、任务和过场整理动作与状态机。
 
-**当前按 R20 交付实测范围，画面待用户确认，已知失败项保留。** 本游戏固定集合合并最新结果为 49,696 / 49,708 项通过、12 项失败。此前记录保留当时的结果。本轮复验了原失败的全部 43 项。[用户确认单](../acceptance/三款游戏待确认.md) · [复验结果](../acceptance/evidence/2026-11-18-fixed-library-final-recheck.json)。
+**当前按 R20 交付实测范围，五处画面已确认保留现状，已知失败项保留。** 本游戏固定集合合并最新结果为 49,696 / 49,708 项通过、12 项失败。此前记录保留当时的结果。本轮复验了原失败的全部 43 项。[用户确认单](../acceptance/三款游戏待确认.md) · [复验结果](../acceptance/evidence/2026-11-18-fixed-library-final-recheck.json)。
 
 - 游戏/build：24769601，25层提取来源见既有 Onimusha 提取记录。
 - UE：5.8 / Win64；代码起点 b9dc784。
@@ -33,7 +33,7 @@
 | B03 | PAK选择性提取 | 真实Slate流程已执行三游戏177文件、预览/提取/已有跳过/运行取消，独立字节一致；[PAK证据](../acceptance/2026-11-17-three-game-pak.md) | 对三作 67 个当前 PAK 完成 40 次预览，每作逐项核对 12 种用途。PRAGMATA 原固定库缺少视频，补入实际路径后能定位普通及流式文件。[逐用途结果](../acceptance/2026-11-18-three-game-library-upgrade-and-category-filters.md)。 |
 | B04 | 主动补提依赖 | MDF、贴图/streaming、SCN/PFB和动作引用递归与版本歧义已接；两份动作依赖按当前25PAK补提并重检通过 | 两份 DLC 动作已补齐并配对到手甲和剑鞘。场景中的鬼武者道具按实际组件明确选择 A 或 B 材质。 [实际场景及依赖](../acceptance/2026-11-18-model-structure-reload.md)、[语言贴图](../acceptance/2026-11-18-pragmata-localized-textures.md)。 |
 | B05 | MESH/MPLY/STMESH模型 | MESH两轮合并可读5,469/5,470，STMESH全187份独立全部LOD数值通过并已代表实导；[证据](../acceptance/2026-11-17-three-game-mesh.md)  R12真实头部默认部件、同材质分段、6LOD实导与正常RHI独立重载通过；[证据](../acceptance/2026-11-18-onimusha-modelparts.md)。| 5 件、21 级。抽查主文件未见荒野已观察的第三组贴图坐标。主要结构代表已实际覆盖、独立重载并拍照。12 骨权重受 G004 项目设置影响。[结构与差异](../acceptance/2026-11-18-model-structure-reload.md)。 |
-| B06 | MDF/TEX与材质 | MDF代表全部字段、48 TEX代表、41材质配置样本已过；九张更新母图已保存，源shader数学5,030组独立核对；非空MDF独立导入、多输出补建/保留/Override回归及无模型UV引用回归已过；[独立MDF](../acceptance/2026-11-17-standalone-mdf.md)，39组/41槽指定MDF实导绑定与41MI/40MR当前SM6检查已过；[材质证据](../acceptance/2026-11-17-three-game-materials.md)；R17 本游戏5个当前PAK非二维代表已服务实导/无源保留/覆盖、正常RHI重载与全部层面采样；[证据](../acceptance/2026-11-18-three-game-texture-shapes.md) | 39 组、41 个材质槽已独立重载，36 个模型与三份贴花已实拍。04 已按实际过场装配查清，剩余 01、02、03、05、06 五处在同一确认单。特效、动态水面等近似见专项。[材质重载](../acceptance/2026-11-18-material-stmesh-reload.md)、[画面确认](../acceptance/三款游戏待确认.md)。 |
+| B06 | MDF/TEX与材质 | MDF代表全部字段、48 TEX代表、41材质配置样本已过；九张更新母图已保存，源shader数学5,030组独立核对；非空MDF独立导入、多输出补建/保留/Override回归及无模型UV引用回归已过；[独立MDF](../acceptance/2026-11-17-standalone-mdf.md)，39组/41槽指定MDF实导绑定与41MI/40MR当前SM6检查已过；[材质证据](../acceptance/2026-11-17-three-game-materials.md)；R17 本游戏5个当前PAK非二维代表已服务实导/无源保留/覆盖、正常RHI重载与全部层面采样；[证据](../acceptance/2026-11-18-three-game-texture-shapes.md) | 39 组、41 个材质槽已独立重载，36 个模型与三份贴花已实拍。04 已按实际过场装配查清，01、02、03、05、06 五处已确认保留现状。特效、动态水面等近似见专项。[材质重载](../acceptance/2026-11-18-material-stmesh-reload.md)、[画面确认](../acceptance/三款游戏待确认.md)。 |
 | B07 | MOTLIST/MOT动画 | 9,987个MOTLIST结构与149,046槽分类已对账，136文件修正复扫完成；独立数值与显式源骨补齐通过，真实角色已实导运行；[动画证据](../acceptance/2026-11-17-three-game-motion.md) | 两份尾部列表已按索引及父链拆开同名骨，正式来源复验通过。真实模型分别接收 51/51 和 50/55 组轨道。 [所属角色与装备](../acceptance/2026-11-18-owner-motion-rigs.md)、[源索引和独立重载](../acceptance/2026-11-18-indexed-motion-branches.md)。 |
 | B08 | MOTBANK动作库 | 动作身份、UVAR/JMAP源数据和外部MOT引用已接；208份独立元数据代表通过；[证据](../acceptance/2026-11-17-three-game-motion.md) | 两份尾部列表已按索引及父链拆开同名骨，正式来源复验通过。真实模型分别接收 51/51 和 50/55 组轨道。 [所属角色与装备](../acceptance/2026-11-18-owner-motion-rigs.md)、[源索引和独立重载](../acceptance/2026-11-18-indexed-motion-branches.md)。 |
 | B09 | 状态图与可控角色 | FSM结构1,539/1,539；23角色用途/23动作已组成可控BP、ABP与混合空间，保存L_PlayerDemo；Snapshot、Movement、Runtime、四状态RHI与新进程Reload已过 | 可见关卡中实测键鼠移动、转向和姿态切换，另测四向持续按键、三档速度和跳跃。[实拍与逐帧记录](../acceptance/2026-11-18-three-game-demo-input.md)。已补演示头部并验证跑动随动，演示使用动态灯光。方向和持械规则采用 UE 近似。 |
@@ -111,7 +111,7 @@ B07/B08 和 B13 已补验真实源与目标配对、动作输出重载，以及�
 
 鬼武者两份 DLC 装备已按预制体组件绑定配套骨架，20 个动作完成独立重载及源关键帧采样。[小库与动作对照](../acceptance/2026-11-18-onimusha-dlc-motion-owners.md)。
 
-本轮用户指定以 UE 实拍是否看起来自然作为画面判断依据。36 个模型的双视角实拍和 3 份贴花的开关结果已整理，原始六处位置见[实拍复核](../acceptance/2026-11-18-three-game-visual-review.md)。其中 04 已查清，最新五处画面和一项工程设置见[用户确认单](../acceptance/三款游戏待确认.md)。
+本轮用户指定以 UE 实拍是否看起来自然作为画面判断依据。36 个模型的双视角实拍和 3 份贴花的开关结果已整理，原始六处位置见[实拍复核](../acceptance/2026-11-18-three-game-visual-review.md)。其中 04 已查清，五处画面和一项工程设置的决定见[用户确认单](../acceptance/三款游戏待确认.md)。
 
 ## 尾部动作骨身份（2026-11-18）
 

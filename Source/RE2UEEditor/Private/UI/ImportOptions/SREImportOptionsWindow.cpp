@@ -8,6 +8,7 @@
 #include "SRESceneChainPicker.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Import/REMeshBuilder.h"
+#include "Operations/REGroomOwnerPreparation.h"
 #include "Operations/RELocomotionPreparation.h"
 #include "RE2UESubsystem.h"
 #include "Animation/Skeleton.h"
@@ -42,7 +43,7 @@
 
 namespace
 {
-enum class EImportPage { Common, Mesh, Material, Texture, Animation, Locomotion, Chain, Scene };
+enum class EImportPage { Common, Mesh, Material, Texture, Animation, Locomotion, Chain, Scene, Groom };
 
 FText PageTitle(EImportPage Page)
 {
@@ -55,6 +56,7 @@ FText PageTitle(EImportPage Page)
 	case EImportPage::Locomotion: return LOCTEXT("PanelFSM", "Motion State Machine");
 	case EImportPage::Chain: return LOCTEXT("PanelPhysics", "Chain Physics");
 	case EImportPage::Scene: return LOCTEXT("PanelScene", "Scene");
+	case EImportPage::Groom: return LOCTEXT("PanelGroom", "Groom");
 	default: return LOCTEXT("PanelGeneral", "General");
 	}
 }
@@ -66,6 +68,7 @@ EImportPage PageFor(const FString& Type)
 	if (Type == TEXT("chain") || Type == TEXT("chain2")) return EImportPage::Chain;
 	if (Type == TEXT("motfsm2") || Type == TEXT("fsmv2")) return EImportPage::Locomotion;
 	if (Type == TEXT("scn") || Type == TEXT("pfb")) return EImportPage::Scene;
+	if (Type == TEXT("strands")) return EImportPage::Groom;
 	if (Type == TEXT("mdf2")) return EImportPage::Material;
 	if (Type == TEXT("tex")) return EImportPage::Texture;
 	return EImportPage::Common;
@@ -120,6 +123,7 @@ private:
 	void LoadOrSavePreferences(bool bSave);
 	void StartMeshPreview();
 	void UpdateSkeletonCheck();
+	void UpdateGroomTargetCheck();
 	void UpdateBodyLayout();
 	void RefreshValidation();
 	FReply Confirm();
@@ -154,9 +158,10 @@ private:
 	TFuture<TArray<FMeshPreview>> MeshWork;
 	TSharedPtr<TAtomic<bool>> StopReading;
 	TArray<FMeshPreview> Previews;
-	bool bMeshReady = false, bUnreadMesh = false, bSkinned = false, bStatic = false, bShadow = false;
+	bool bMeshReady = false, bUnreadMesh = false, bSkinned = false, bStatic = false, bShadow = false, bHasOwnedGrooms = false;
 	FText SkeletonStatus;
 	bool bSkeletonConflict = false;
+	bool bGroomTargetInvalid = false;
 };
 
 void SREImportPanel::LoadOrSavePreferences(bool bSave)
@@ -188,6 +193,7 @@ void SREImportPanel::LoadOrSavePreferences(bool bSave)
 	if (bCh00 || bPlayerBank) Transfer(FRELocomotionImportSettings::StaticStruct(), &R.LocomotionOptions);
 	if (Groups.Contains(EImportPage::Scene)) Transfer(FRESceneImportSettings::StaticStruct(), &R.SceneOptions);
 	if (Groups.Contains(EImportPage::Chain)) Transfer(FREChainImportSettings::StaticStruct(), &R.ChainOptions);
+	if (Groups.Contains(EImportPage::Groom)) Transfer(FREGroomImportSettings::StaticStruct(), &R.GroomOptions);
 	bool bKeep = R.DependencyOverwritePolicy == EREDependencyOverwritePolicy::KeepExisting;
 	if (bSave)
 	{
@@ -255,6 +261,12 @@ void SREImportPanel::UpdateSkeletonCheck()
 		Checked += !P.Mesh.Bones.IsEmpty();
 	}
 	SkeletonStatus = FText::Format(LOCTEXT("SkeletonPreviewMatches", "Matching bone hierarchy on {0} skeletal meshes."), Checked);
+}
+
+void SREImportPanel::UpdateGroomTargetCheck()
+{
+	const auto& Path = Model->Request.GroomTargetMesh;
+	bGroomTargetInvalid = Groups.Contains(EImportPage::Groom) && !Path.IsEmpty() && !LoadObject<USkeletalMesh>(nullptr, *Path);
 }
 
 void SREImportPanel::Tick(const FGeometry& Geometry, double Time, float Delta)
@@ -375,6 +387,10 @@ void SREImportPanel::RefreshValidation()
 		if (Clips->HasSelectedPlayableClips() && R.AnimationSkeleton.IsEmpty())
 			Add(EImportPage::Animation, LOCTEXT("MotionSkeletonNeeded", "Choose an Animation Skeleton for the selected playable clips."));
 	}
+	if (bGroomTargetInvalid)
+	{
+		Add(EImportPage::Groom, LOCTEXT("GroomTargetMeshMissing", "Could not load the selected Skeletal Mesh."));
+	}
 	ValidationSummary = FText::Join(FText::FromString(TEXT("\n")), Messages);
 }
 
@@ -406,6 +422,7 @@ FText SREImportPanel::ImportTypeHeading() const
 	case EImportPage::Locomotion: return LOCTEXT("ImportHeadingLocomotion", "Import Motion State Machine");
 	case EImportPage::Chain: return LOCTEXT("ImportHeadingChain", "Import Chain Physics");
 	case EImportPage::Scene: return LOCTEXT("ImportHeadingScene", "Import Scene");
+	case EImportPage::Groom: return LOCTEXT("ImportHeadingGroom", "Import Groom");
 	default: return LOCTEXT("ImportHeadingDefault", "Import");
 	}
 }
@@ -451,6 +468,10 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 				        UpdateSkeletonCheck();
 				        ScheduleRefresh();
 			        }
+			        if (&Path == &Model->Request.GroomTargetMesh)
+			        {
+				        UpdateGroomTargetCheck();
+			        }
 		        })];
 	};
 	const bool bCanBeSkeletal = !MeshKeys.IsEmpty() && (!bMeshReady || bSkinned || bUnreadMesh);
@@ -477,6 +498,7 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 			if (Name == TEXT("bImportAsStaticMesh")) continue;
 			if ((Name == TEXT("bImportOwnedChainPhysics") || Name == TEXT("bApplyDefaultPartVisibility")) &&
 			    (!bCanBeSkeletal || R.MeshOptions.bImportAsStaticMesh)) continue;
+			if (Name == TEXT("bImportOwnedGrooms") && (!bHasOwnedGrooms || !bCanBeSkeletal || R.MeshOptions.bImportAsStaticMesh)) continue;
 			if ((Name == TEXT("bGenerateLightmapUVs") || Name == TEXT("bAutoComputeLODScreenSize")) &&
 			    bMeshReady && !bUnreadMesh && !bStatic && !R.MeshOptions.bImportAsStaticMesh) continue;
 			if (Name == TEXT("bImportShadowMesh") && bMeshReady && !bUnreadMesh && !bShadow) continue;
@@ -593,6 +615,11 @@ void SREImportPanel::BuildDetails(IDetailLayoutBuilder& Layout)
 		AddSettings(TEXT("SceneOptions"));
 		Category(TEXT("Scene Objects")).AddCustomRow(LOCTEXT("SceneObjectSelection", "Scene Objects")).WholeRowContent()[SceneNodes.ToSharedRef()];
 		break;
+	case EImportPage::Groom:
+		Picker(TEXT("Target"), LOCTEXT("GroomTargetMeshLabel", "Target Skeletal Mesh"), USkeletalMesh::StaticClass(), R.GroomTargetMesh,
+		    RE2UE::ImportOptionTooltip(TEXT("GroomTargetMesh")), TEXT("RE2UE.GroomTargetMeshPicker"));
+		AddSettings(TEXT("GroomOptions"));
+		break;
 	default: break;
 	}
 	if (!bMixed || Current == EImportPage::Common)
@@ -644,7 +671,11 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 		const auto& Entry = *Library->ByKey.FindChecked(Key);
 		const EImportPage Page = PageFor(Entry.Type);
 		Groups.FindOrAdd(Page).Add(Key);
-		if (Entry.Type == TEXT("mesh")) MeshKeys.Add(Key);
+		if (Entry.Type == TEXT("mesh"))
+		{
+			MeshKeys.Add(Key);
+			bHasOwnedGrooms |= RE2UE::HasOwnedGrooms(Library->Game, Entry.Path);
+		}
 		bStatic |= Entry.Type == TEXT("stmesh");
 		bCh00 |= Entry.Type == TEXT("motfsm2") && RE2UE::IsCh00Locomotion(Entry.Path);
 		const bool bPlayer = Entry.Type == TEXT("motbank") && RE2UE::IsPlayerLocomotionBank(Entry.Path);
@@ -678,6 +709,7 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 	Current = bMixed ? EImportPage::Common : Groups.CreateConstIterator().Key();
 	if (MeshKeys.Num() == 1) StartMeshPreview();
 	UpdateSkeletonCheck();
+	UpdateGroomTargetCheck();
 
 	FDetailsViewArgs Args;
 	Args.NameAreaSettings = FDetailsViewArgs::HideNameArea;
@@ -709,7 +741,7 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 	if (bMixed)
 	{
 		for (const auto Page : {EImportPage::Common, EImportPage::Mesh, EImportPage::Material, EImportPage::Texture,
-		    EImportPage::Animation, EImportPage::Locomotion, EImportPage::Chain, EImportPage::Scene})
+		    EImportPage::Animation, EImportPage::Locomotion, EImportPage::Chain, EImportPage::Scene, EImportPage::Groom})
 		{
 			if (Page != EImportPage::Common && !Groups.Contains(Page)) continue;
 			const auto Label = Page == EImportPage::Common ? PageTitle(Page) :
@@ -763,6 +795,7 @@ void SREImportPanel::Construct(const FArguments&, const FREOperationRequest& Ini
 					    Clips->RefreshSelection();
 				    }
 				    UpdateSkeletonCheck();
+				    UpdateGroomTargetCheck();
 				    UpdateBodyLayout();
 				    Details->ForceRefresh();
 				    return FReply::Handled();

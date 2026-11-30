@@ -20,11 +20,14 @@ FREOperationRequest RE2UE::SceneDependencyRequest(const FREOperationRequest& Req
 	Child.MeshOptions = {};
 	Child.MaterialOptions = {};
 	Child.TextureOptions = {};
+	Child.GroomOptions = {};
 	Child.MeshOptions.bImportMaterials = Request.SceneOptions.bImportMeshMaterials;
 	Child.MeshOptions.bImportMeshLODs = Request.SceneOptions.bImportMeshLODs;
 	Child.MeshOptions.bUseStreamingTextures = Request.SceneOptions.bUseStreamingTextures;
+	Child.MeshOptions.bImportOwnedGrooms = Request.SceneOptions.bImportGrooms;
 	Child.Mode = EREImportMode::OriginalPath;
 	Child.MeshSkeleton.Reset();
+	Child.GroomTargetMesh.Reset();
 	Child.bPlace = false;
 	return Child;
 }

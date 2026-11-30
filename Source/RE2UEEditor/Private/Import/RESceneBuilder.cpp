@@ -373,7 +373,7 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 			Component->SetVisibility(Ref.bVisible);
 			Actor->AddInstanceComponent(Component);
 			Component->RegisterComponent();
-			if (!Ref.Strands.IsEmpty())
+			if (Request.SceneOptions.bImportGrooms && !Ref.Strands.IsEmpty())
 			{
 				const auto& Child = *Prepared.SceneMeshes.FindChecked(SceneMeshIdentity(Ref));
 				const FString BindingPath = GroomBindingPackage(ChildRequest, Child.LogicalPath, Ref.Strands);

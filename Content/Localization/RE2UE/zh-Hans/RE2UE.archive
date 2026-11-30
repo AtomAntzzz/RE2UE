@@ -394,6 +394,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Also import and bind the mesh's associated hair strands (.strands / .sbd) when available."
+					},
+					"Translation": {
+						"Text": "存在配套毛发曲线（.strands / .sbd）时，同时导入并生成绑定资产。"
+					},
+					"Key": "OptionTipbImportOwnedGrooms"
+				},
+				{
+					"Source": {
 						"Text": "Always Expand Tooltips"
 					},
 					"Translation": {
@@ -1672,6 +1681,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Combine all source hair groups into a single groom group and material slot."
+					},
+					"Translation": {
+						"Text": "将源文件中的全部毛发分组合并为单个分组和材质槽。"
+					},
+					"Key": "OptionTipbMergeGroups"
+				},
+				{
+					"Source": {
 						"Text": "Comma-separated extensions for the package preview. An empty list includes all types. The installed browser uses the project setting. All types stay indexed for dependencies."
 					},
 					"Translation": {
@@ -1822,6 +1840,15 @@
 						"Text": "无法创建临时下载文件"
 					},
 					"Key": "CouldNotCreateTheTemporaryDownloadFile"
+				},
+				{
+					"Source": {
+						"Text": "Could not load the selected Skeletal Mesh."
+					},
+					"Translation": {
+						"Text": "无法加载所选骨骼网格。"
+					},
+					"Key": "GroomTargetMeshMissing"
 				},
 				{
 					"Source": {
@@ -2038,6 +2065,15 @@
 						"Text": "当前物理资产：{0}\n当前后处理动画蓝图：{1}"
 					},
 					"Key": "CurrentChainAssignments"
+				},
+				{
+					"Source": {
+						"Text": "Curve Decimation"
+					},
+					"Translation": {
+						"Text": "曲线抽稀比例"
+					},
+					"Key": "OptionCurveDecimation"
 				},
 				{
 					"Source": {
@@ -2923,6 +2959,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Fraction of control points per strand to keep during Unreal groom build (1.0 keeps all points)."
+					},
+					"Translation": {
+						"Text": "构建 UE 毛发资产时每根发丝保留的控制点比例（1.0 为保留全部）。"
+					},
+					"Key": "OptionTipVertexDecimation"
+				},
+				{
+					"Source": {
+						"Text": "Fraction of hair strands to keep during Unreal groom build (1.0 keeps all strands)."
+					},
+					"Translation": {
+						"Text": "构建 UE 毛发资产时保留的发丝曲线比例（1.0 为保留全部）。"
+					},
+					"Key": "OptionTipCurveDecimation"
+				},
+				{
+					"Source": {
 						"Text": "Fractional end frame {0} is rounded up to {1}; the last source pose is stored at the final UE key, extending duration by less than one source frame"
 					},
 					"Translation": {
@@ -3112,6 +3166,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Groom"
+					},
+					"Translation": {
+						"Text": "毛发"
+					},
+					"Key": "OptionGroom"
+				},
+				{
+					"Source": {
+						"Text": "Groom"
+					},
+					"Translation": {
+						"Text": "毛发"
+					},
+					"Key": "PanelGroom"
+				},
+				{
+					"Source": {
 						"Text": "Group {0} · {1} · {2} nodes"
 					},
 					"Translation": {
@@ -3127,6 +3199,15 @@
 						"Text": "HTTP 文件流不可用"
 					},
 					"Key": "HTTPFileStreamingIsUnavailable"
+				},
+				{
+					"Source": {
+						"Text": "Hair Width Scale"
+					},
+					"Translation": {
+						"Text": "发丝宽度倍率"
+					},
+					"Key": "OptionWidthScale"
 				},
 				{
 					"Source": {
@@ -3220,6 +3301,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Associated Grooms"
+					},
+					"Translation": {
+						"Text": "导入模型配套毛发"
+					},
+					"Key": "OptionbImportOwnedGrooms"
+				},
+				{
+					"Source": {
 						"Text": "Import Chain Physics"
 					},
 					"Translation": {
@@ -3235,6 +3325,24 @@
 						"Text": "导入文件夹…"
 					},
 					"Key": "UEImportTarget"
+				},
+				{
+					"Source": {
+						"Text": "Import Groom"
+					},
+					"Translation": {
+						"Text": "导入毛发"
+					},
+					"Key": "ImportHeadingGroom"
+				},
+				{
+					"Source": {
+						"Text": "Import Grooms"
+					},
+					"Translation": {
+						"Text": "导入毛发"
+					},
+					"Key": "OptionbImportGrooms"
 				},
 				{
 					"Source": {
@@ -3415,6 +3523,15 @@
 						"Text": "一并导入源模型中的所有 LOD 层级；取消勾选则仅导入 LOD0。"
 					},
 					"Key": "OptionTipbImportMeshLODs"
+				},
+				{
+					"Source": {
+						"Text": "Import and attach groom hair assets referenced by meshes in this scene."
+					},
+					"Translation": {
+						"Text": "导入并挂载场景中模型引用的毛发资产。"
+					},
+					"Key": "OptionTipbImportGrooms"
 				},
 				{
 					"Source": {
@@ -4228,6 +4345,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Merge Hair Groups"
+					},
+					"Translation": {
+						"Text": "合并毛发分组"
+					},
+					"Key": "OptionbMergeGroups"
+				},
+				{
+					"Source": {
 						"Text": "Mesh"
 					},
 					"Translation": {
@@ -4468,6 +4594,15 @@
 						"Text": "多根目标骨骼与末端哈希 {0} 匹配。"
 					},
 					"Key": "ChainAmbiguousHash"
+				},
+				{
+					"Source": {
+						"Text": "Multiplier applied to the source hair strand widths when building the groom asset."
+					},
+					"Translation": {
+						"Text": "构建毛发资产时对源发丝宽度应用的缩放倍率。"
+					},
+					"Key": "OptionTipWidthScale"
 				},
 				{
 					"Source": {
@@ -4918,6 +5053,15 @@
 						"Text": "可选"
 					},
 					"Key": "TaskDependencyOptional"
+				},
+				{
+					"Source": {
+						"Text": "Optional Skeletal Mesh to bind the imported groom to. When set, also builds a Groom Binding asset."
+					},
+					"Translation": {
+						"Text": "可选的目标骨骼网格。指定后会在导入毛发时同时生成 Groom 绑定资产。"
+					},
+					"Key": "OptionTipGroomTargetMesh"
 				},
 				{
 					"Source": {
@@ -6406,6 +6550,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select an imported Skeletal Mesh in Import Options, or clear the field to import only the Groom asset."
+					},
+					"Translation": {
+						"Text": "在导入选项中选择已导入的骨骼网格，或清空该项以仅导入毛发资产。"
+					},
+					"Key": "ChooseGroomTargetMesh"
+				},
+				{
+					"Source": {
 						"Text": "Select another folder"
 					},
 					"Translation": {
@@ -7141,6 +7294,15 @@
 						"Text": "目标"
 					},
 					"Key": "OptionTarget"
+				},
+				{
+					"Source": {
+						"Text": "Target Skeletal Mesh"
+					},
+					"Translation": {
+						"Text": "目标骨骼网格"
+					},
+					"Key": "GroomTargetMeshLabel"
 				},
 				{
 					"Source": {
@@ -8113,6 +8275,15 @@
 						"Text": "顶点颜色"
 					},
 					"Key": "OptionVertexColorOption"
+				},
+				{
+					"Source": {
+						"Text": "Vertex Decimation"
+					},
+					"Translation": {
+						"Text": "控制点抽稀比例"
+					},
+					"Key": "OptionVertexDecimation"
 				},
 				{
 					"Source": {

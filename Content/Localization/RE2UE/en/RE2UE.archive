@@ -394,6 +394,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Also import and bind the mesh's associated hair strands (.strands / .sbd) when available."
+					},
+					"Translation": {
+						"Text": "Also import and bind the mesh's associated hair strands (.strands / .sbd) when available."
+					},
+					"Key": "OptionTipbImportOwnedGrooms"
+				},
+				{
+					"Source": {
 						"Text": "Always Expand Tooltips"
 					},
 					"Translation": {
@@ -1672,6 +1681,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Combine all source hair groups into a single groom group and material slot."
+					},
+					"Translation": {
+						"Text": "Combine all source hair groups into a single groom group and material slot."
+					},
+					"Key": "OptionTipbMergeGroups"
+				},
+				{
+					"Source": {
 						"Text": "Comma-separated extensions for the package preview. An empty list includes all types. The installed browser uses the project setting. All types stay indexed for dependencies."
 					},
 					"Translation": {
@@ -1822,6 +1840,15 @@
 						"Text": "Could not create the temporary download file"
 					},
 					"Key": "CouldNotCreateTheTemporaryDownloadFile"
+				},
+				{
+					"Source": {
+						"Text": "Could not load the selected Skeletal Mesh."
+					},
+					"Translation": {
+						"Text": "Could not load the selected Skeletal Mesh."
+					},
+					"Key": "GroomTargetMeshMissing"
 				},
 				{
 					"Source": {
@@ -2038,6 +2065,15 @@
 						"Text": "Current Physics Asset: {0}\nCurrent Post Process Anim Blueprint: {1}"
 					},
 					"Key": "CurrentChainAssignments"
+				},
+				{
+					"Source": {
+						"Text": "Curve Decimation"
+					},
+					"Translation": {
+						"Text": "Curve Decimation"
+					},
+					"Key": "OptionCurveDecimation"
 				},
 				{
 					"Source": {
@@ -2923,6 +2959,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Fraction of control points per strand to keep during Unreal groom build (1.0 keeps all points)."
+					},
+					"Translation": {
+						"Text": "Fraction of control points per strand to keep during Unreal groom build (1.0 keeps all points)."
+					},
+					"Key": "OptionTipVertexDecimation"
+				},
+				{
+					"Source": {
+						"Text": "Fraction of hair strands to keep during Unreal groom build (1.0 keeps all strands)."
+					},
+					"Translation": {
+						"Text": "Fraction of hair strands to keep during Unreal groom build (1.0 keeps all strands)."
+					},
+					"Key": "OptionTipCurveDecimation"
+				},
+				{
+					"Source": {
 						"Text": "Fractional end frame {0} is rounded up to {1}; the last source pose is stored at the final UE key, extending duration by less than one source frame"
 					},
 					"Translation": {
@@ -3112,6 +3166,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Groom"
+					},
+					"Translation": {
+						"Text": "Groom"
+					},
+					"Key": "OptionGroom"
+				},
+				{
+					"Source": {
+						"Text": "Groom"
+					},
+					"Translation": {
+						"Text": "Groom"
+					},
+					"Key": "PanelGroom"
+				},
+				{
+					"Source": {
 						"Text": "Group {0} · {1} · {2} nodes"
 					},
 					"Translation": {
@@ -3127,6 +3199,15 @@
 						"Text": "HTTP file streaming is unavailable"
 					},
 					"Key": "HTTPFileStreamingIsUnavailable"
+				},
+				{
+					"Source": {
+						"Text": "Hair Width Scale"
+					},
+					"Translation": {
+						"Text": "Hair Width Scale"
+					},
+					"Key": "OptionWidthScale"
 				},
 				{
 					"Source": {
@@ -3220,6 +3301,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Import Associated Grooms"
+					},
+					"Translation": {
+						"Text": "Import Associated Grooms"
+					},
+					"Key": "OptionbImportOwnedGrooms"
+				},
+				{
+					"Source": {
 						"Text": "Import Chain Physics"
 					},
 					"Translation": {
@@ -3235,6 +3325,24 @@
 						"Text": "Import Folder…"
 					},
 					"Key": "UEImportTarget"
+				},
+				{
+					"Source": {
+						"Text": "Import Groom"
+					},
+					"Translation": {
+						"Text": "Import Groom"
+					},
+					"Key": "ImportHeadingGroom"
+				},
+				{
+					"Source": {
+						"Text": "Import Grooms"
+					},
+					"Translation": {
+						"Text": "Import Grooms"
+					},
+					"Key": "OptionbImportGrooms"
 				},
 				{
 					"Source": {
@@ -3415,6 +3523,15 @@
 						"Text": "Import all source LOD levels along with LOD0. Uncheck to import LOD0 only."
 					},
 					"Key": "OptionTipbImportMeshLODs"
+				},
+				{
+					"Source": {
+						"Text": "Import and attach groom hair assets referenced by meshes in this scene."
+					},
+					"Translation": {
+						"Text": "Import and attach groom hair assets referenced by meshes in this scene."
+					},
+					"Key": "OptionTipbImportGrooms"
 				},
 				{
 					"Source": {
@@ -4228,6 +4345,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Merge Hair Groups"
+					},
+					"Translation": {
+						"Text": "Merge Hair Groups"
+					},
+					"Key": "OptionbMergeGroups"
+				},
+				{
+					"Source": {
 						"Text": "Mesh"
 					},
 					"Translation": {
@@ -4468,6 +4594,15 @@
 						"Text": "Multiple target bones match terminal hash {0}."
 					},
 					"Key": "ChainAmbiguousHash"
+				},
+				{
+					"Source": {
+						"Text": "Multiplier applied to the source hair strand widths when building the groom asset."
+					},
+					"Translation": {
+						"Text": "Multiplier applied to the source hair strand widths when building the groom asset."
+					},
+					"Key": "OptionTipWidthScale"
 				},
 				{
 					"Source": {
@@ -4918,6 +5053,15 @@
 						"Text": "Optional"
 					},
 					"Key": "TaskDependencyOptional"
+				},
+				{
+					"Source": {
+						"Text": "Optional Skeletal Mesh to bind the imported groom to. When set, also builds a Groom Binding asset."
+					},
+					"Translation": {
+						"Text": "Optional Skeletal Mesh to bind the imported groom to. When set, also builds a Groom Binding asset."
+					},
+					"Key": "OptionTipGroomTargetMesh"
 				},
 				{
 					"Source": {
@@ -6406,6 +6550,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select an imported Skeletal Mesh in Import Options, or clear the field to import only the Groom asset."
+					},
+					"Translation": {
+						"Text": "Select an imported Skeletal Mesh in Import Options, or clear the field to import only the Groom asset."
+					},
+					"Key": "ChooseGroomTargetMesh"
+				},
+				{
+					"Source": {
 						"Text": "Select another folder"
 					},
 					"Translation": {
@@ -7141,6 +7294,15 @@
 						"Text": "Target"
 					},
 					"Key": "OptionTarget"
+				},
+				{
+					"Source": {
+						"Text": "Target Skeletal Mesh"
+					},
+					"Translation": {
+						"Text": "Target Skeletal Mesh"
+					},
+					"Key": "GroomTargetMeshLabel"
 				},
 				{
 					"Source": {
@@ -8113,6 +8275,15 @@
 						"Text": "Vertex Colors"
 					},
 					"Key": "OptionVertexColorOption"
+				},
+				{
+					"Source": {
+						"Text": "Vertex Decimation"
+					},
+					"Translation": {
+						"Text": "Vertex Decimation"
+					},
+					"Key": "OptionVertexDecimation"
 				},
 				{
 					"Source": {

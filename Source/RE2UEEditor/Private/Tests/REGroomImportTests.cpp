@@ -2,21 +2,31 @@
 #include "Import/RECoordinates.h"
 #include "Import/REGroomBuilder.h"
 #include "Operations/REScenePreparation.h"
+#include "UI/ImportOptions/SREImportOptionsWindow.h"
 #include "Engine/SkeletalMesh.h"
 #include "AssetCompilingManager.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/Texture2D.h"
 #include "Engine/World.h"
 #include "Engine/Level.h"
+#include "Framework/Application/SlateApplication.h"
 #include "GroomComponent.h"
 #include "HAL/FileManager.h"
+#include "ImageUtils.h"
+#include "Misc/ConfigCacheIni.h"
+#include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
+#include "Misc/ScopeExit.h"
 #include "GroomAsset.h"
 #include "GroomBindingAsset.h"
 #include "HairDescription.h"
 #include "HAL/PlatformMisc.h"
 #include "Misc/AutomationTest.h"
 #include "PackageTools.h"
+#include "RHI.h"
+#include "Widgets/Input/SButton.h"
+#include "Widgets/Input/SCheckBox.h"
+#include "Widgets/Text/STextBlock.h"
 
 IMPLEMENT_COMPLEX_AUTOMATION_TEST(FREGroomImportTest, "RE2UE.Groom.RealImport", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 void FREGroomImportTest::GetTests(TArray<FString>& Names, TArray<FString>& Commands) const
@@ -250,6 +260,316 @@ bool FREGroomMissingBindingTest::RunTest(const FString&)
 		TestEqual(TEXT("Missing source never attaches old binding"), Hairs, bRemoveBinding || bConflict ? 0 : 1);
 		TestEqual(TEXT("Character mesh is retained"), Meshes, 1);
 		if (bRemoveBinding) TestTrue(TEXT("Reports missing selected groom"), Result.Issues.ContainsByPredicate([](const FREIssue& I) { return I.Code == TEXT("UnresolvedSceneGroom"); }));
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREGroomBuildSettingsTest, "RE2UE.Groom.ImportOptions.BuildSettings", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREGroomBuildSettingsTest::RunTest(const FString&)
+{
+	FREPreparedAsset Prepared;
+	Prepared.Type = TEXT("strands");
+	Prepared.LogicalPath = TEXT("character/ch/test/hair.strands");
+	Prepared.Source = TEXT("hair.strands.31");
+	Prepared.Strands.Version = 31;
+	Prepared.Strands.SourceLOD = 0;
+	Prepared.Strands.CurvePointCounts = {3, 3};
+	Prepared.Strands.CurveGroupIds = {0, 1};
+	Prepared.Strands.CurveRootUVs = {FVector2f(0.1f, 0.2f), FVector2f(0.5f, 0.6f)};
+	Prepared.Strands.Positions = {
+	    FVector3f(0.f, 0.f, 0.f), FVector3f(0.f, 0.01f, 0.01f), FVector3f(0.f, 0.02f, 0.02f),
+	    FVector3f(0.05f, 0.f, 0.f), FVector3f(0.05f, 0.01f, 0.01f), FVector3f(0.05f, 0.02f, 0.02f)};
+	Prepared.Strands.PointWidths = {0.001f, 0.001f, 0.0005f, 0.002f, 0.002f, 0.001f};
+
+	auto* Groom = NewObject<UGroomAsset>(GetTransientPackage(), NAME_None, RF_Transient);
+	FREGroomImportSettings Settings;
+	Settings.WidthScale = 2.5f;
+	Settings.bMergeGroups = true;
+	Settings.CurveDecimation = 0.5f;
+	Settings.VertexDecimation = 0.75f;
+	if (!TestTrue(TEXT("Build groom with custom settings"), RE2UE::BuildGroom(*Groom, Prepared, Settings))) return false;
+	TestEqual(TEXT("Merge groups combines into one hair group"), Groom->GetNumHairGroups(), 1);
+	const FHairDescription Merged = Groom->GetHairDescription();
+	const auto MergedWidths = Merged.VertexAttributes().GetAttributesRef<float>(HairAttribute::Vertex::Width);
+	const auto MergedGroups = Merged.StrandAttributes().GetAttributesRef<int32>(HairAttribute::Strand::GroupID);
+	TestEqual(TEXT("Width scaled on point 0"), MergedWidths[FVertexID(0)], 0.001f * 100.f * 2.5f);
+	TestEqual(TEXT("Width scaled on point 3"), MergedWidths[FVertexID(3)], 0.002f * 100.f * 2.5f);
+	TestEqual(TEXT("Merged curve 0 group is zero"), MergedGroups[FStrandID(0)], 0);
+	TestEqual(TEXT("Merged curve 1 group is zero"), MergedGroups[FStrandID(1)], 0);
+	if (TestEqual(TEXT("One interpolation group"), Groom->GetHairGroupsInterpolation().Num(), 1))
+	{
+		TestEqual(TEXT("Curve decimation persisted"), Groom->GetHairGroupsInterpolation()[0].DecimationSettings.CurveDecimation, 0.5f);
+		TestEqual(TEXT("Vertex decimation persisted"), Groom->GetHairGroupsInterpolation()[0].DecimationSettings.VertexDecimation, 0.75f);
+	}
+
+	FREGroomImportSettings Defaults;
+	if (!TestTrue(TEXT("Rebuild groom with default settings"), RE2UE::BuildGroom(*Groom, Prepared, Defaults))) return false;
+	TestEqual(TEXT("Default settings restore both source groups"), Groom->GetNumHairGroups(), 2);
+	if (TestEqual(TEXT("Two interpolation groups"), Groom->GetHairGroupsInterpolation().Num(), 2))
+	{
+		TestEqual(TEXT("Curve decimation reset"), Groom->GetHairGroupsInterpolation()[0].DecimationSettings.CurveDecimation, 1.0f);
+		TestEqual(TEXT("Vertex decimation reset"), Groom->GetHairGroupsInterpolation()[1].DecimationSettings.VertexDecimation, 1.0f);
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREGroomImportDialogTest, "RE2UE.Groom.ImportOptions.Dialog", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREGroomImportDialogTest::RunTest(const FString&)
+{
+	auto FindByTag = [](TSharedRef<SWidget> Root, FName Tag) -> TSharedPtr<SWidget>
+	{
+		TArray<TSharedRef<SWidget>> Queue = {Root};
+		for (int32 I = 0; I < Queue.Num(); ++I)
+		{
+			if (Queue[I]->GetTag() == Tag) return Queue[I];
+			FChildren* Children = Queue[I]->GetChildren();
+			for (int32 J = 0; J < Children->Num(); ++J) Queue.Add(Children->GetChildAt(J));
+		}
+		return nullptr;
+	};
+	auto Library = MakeShared<FREAssetLibrary>();
+	Library->Game = Library->Id = TEXT("PRAGMATA");
+	auto Hair = MakeShared<FREAssetEntry>();
+	Hair->Key = Hair->Path = TEXT("character/ch/ch01/ch0100/22/ch0100_22.strands");
+	Hair->Type = TEXT("strands");
+	Library->ByKey.Add(Hair->Key, Hair);
+	auto Mesh = MakeShared<FREAssetEntry>();
+	Mesh->Key = Mesh->Path = TEXT("character/ch/ch01/ch0100/10/ch0100_10.mesh");
+	Mesh->Type = TEXT("mesh");
+	Library->ByKey.Add(Mesh->Key, Mesh);
+	FRESourceBinding Binding;
+	Binding.Game = Binding.LibraryId = Library->Id;
+
+	const FString Section = TEXT("RE2UE.ImportOptions.") + FREGroomImportSettings::StaticStruct()->GetName();
+	TMap<FString, FString> SavedPrefs;
+	for (const TCHAR* Key : {TEXT("WidthScale"), TEXT("bMergeGroups"), TEXT("CurveDecimation"), TEXT("VertexDecimation")})
+	{
+		FString Old;
+		if (GConfig->GetString(*Section, Key, Old, GEditorPerProjectIni)) SavedPrefs.Add(Key, Old);
+	}
+	ON_SCOPE_EXIT
+	{
+		for (const TCHAR* Key : {TEXT("WidthScale"), TEXT("bMergeGroups"), TEXT("CurveDecimation"), TEXT("VertexDecimation")})
+		{
+			if (const FString* Old = SavedPrefs.Find(Key)) GConfig->SetString(*Section, Key, **Old, GEditorPerProjectIni);
+			else GConfig->RemoveKey(*Section, Key, GEditorPerProjectIni);
+		}
+	};
+	GConfig->SetString(*Section, TEXT("WidthScale"), TEXT("1.5"), GEditorPerProjectIni);
+	GConfig->SetString(*Section, TEXT("bMergeGroups"), TEXT("True"), GEditorPerProjectIni);
+	GConfig->SetString(*Section, TEXT("CurveDecimation"), TEXT("0.6"), GEditorPerProjectIni);
+	GConfig->SetString(*Section, TEXT("VertexDecimation"), TEXT("0.8"), GEditorPerProjectIni);
+
+	auto& Slate = FSlateApplication::Get();
+	FREOperationRequest Request;
+	Request.ImportRoot = TEXT("/Game/GroomDialogTest");
+	Request.AssetKeys = {Hair->Key};
+	bool bSawHeading = false, bSawPicker = false;
+	int32 ConfirmTicks = 0;
+	const auto ConfirmHandle = Slate.GetOnModalLoopTickEvent().AddLambda([&](float)
+	{
+		const auto Dialog = Slate.GetActiveModalWindow();
+		if (!Dialog || ++ConfirmTicks < 3) return;
+		if (const auto Heading = FindByTag(Dialog.ToSharedRef(), TEXT("RE2UE.ImportTypeHeading")))
+		{
+			bSawHeading = StaticCastSharedPtr<STextBlock>(Heading)->GetText().EqualTo(NSLOCTEXT("RE2UE", "ImportHeadingGroom", "Import Groom"));
+		}
+		bSawPicker = FindByTag(Dialog.ToSharedRef(), TEXT("RE2UE.GroomTargetMeshPicker")).IsValid();
+		if (!GUsingNullRHI)
+		{
+			TArray<FColor> Pixels;
+			FIntVector Size;
+			if (Slate.TakeScreenshot(Dialog.ToSharedRef(), Pixels, Size))
+			{
+				TArray64<uint8> Png;
+				FImageUtils::PNGCompressImageArray(Size.X, Size.Y, Pixels, Png);
+				FFileHelper::SaveArrayToFile(Png, *(FPaths::ProjectSavedDir() / TEXT("GroomImportOptions.png")));
+			}
+		}
+		if (const auto Button = FindByTag(Dialog.ToSharedRef(), TEXT("RE2UE.ConfirmImport")))
+		{
+			StaticCastSharedPtr<SButton>(Button)->SimulateClick();
+		}
+	});
+	const bool bConfirmed = RE2UE::ShowImportOptionsWindow(Request, Library, Binding, nullptr);
+	Slate.GetOnModalLoopTickEvent().Remove(ConfirmHandle);
+	TestTrue(TEXT("Standalone strands dialog confirms cleanly"), bConfirmed);
+	TestTrue(TEXT("Standalone strands shows Import Groom heading"), bSawHeading);
+	if (!GUsingNullRHI) TestTrue(TEXT("Standalone strands exposes optional target mesh picker"), bSawPicker);
+	TestEqual(TEXT("Loaded WidthScale preference"), Request.GroomOptions.WidthScale, 1.5f);
+	TestTrue(TEXT("Loaded bMergeGroups preference"), Request.GroomOptions.bMergeGroups);
+	TestEqual(TEXT("Loaded CurveDecimation preference"), Request.GroomOptions.CurveDecimation, 0.6f);
+	TestEqual(TEXT("Loaded VertexDecimation preference"), Request.GroomOptions.VertexDecimation, 0.8f);
+
+	// Invalid target skeletal mesh must block confirmation on the Groom page.
+	FREOperationRequest BadTarget = Request;
+	BadTarget.GroomTargetMesh = TEXT("/Game/DoesNotExist/SK_Missing.SK_Missing");
+	bool bBlockedConfirm = false, bSawValidation = false;
+	int32 BadTicks = 0;
+	const auto BadHandle = Slate.GetOnModalLoopTickEvent().AddLambda([&](float)
+	{
+		const auto Dialog = Slate.GetActiveModalWindow();
+		if (!Dialog || ++BadTicks < 3) return;
+		if (const auto Button = FindByTag(Dialog.ToSharedRef(), TEXT("RE2UE.ConfirmImport")))
+		{
+			Button->UpdateAllAttributes();
+			bBlockedConfirm = !Button->IsEnabled();
+			StaticCastSharedPtr<SButton>(Button)->SimulateClick();
+		}
+		if (const auto Validation = FindByTag(Dialog.ToSharedRef(), TEXT("RE2UE.Validation")))
+		{
+			Validation->UpdateAllAttributes();
+			bSawValidation = StaticCastSharedPtr<STextBlock>(Validation)->GetText().EqualTo(
+			    NSLOCTEXT("RE2UE", "GroomTargetMeshMissing", "Could not load the selected Skeletal Mesh."));
+		}
+		Dialog->RequestDestroyWindow();
+	});
+	TestFalse(TEXT("Invalid groom target mesh cannot confirm"), RE2UE::ShowImportOptionsWindow(BadTarget, Library, Binding, nullptr));
+	Slate.GetOnModalLoopTickEvent().Remove(BadHandle);
+	TestTrue(TEXT("Confirm button disabled for unloadable GroomTargetMesh"), bBlockedConfirm);
+	TestTrue(TEXT("Validation message explains missing GroomTargetMesh"), bSawValidation);
+
+	// Mixed selection with strands must display the dedicated Groom page tab (RE2UE.ImportPage.8).
+	FREOperationRequest Mixed;
+	Mixed.ImportRoot = TEXT("/Game/GroomDialogTest");
+	Mixed.AssetKeys = {Mesh->Key, Hair->Key};
+	bool bHasGroomTab = false;
+	const auto MixedHandle = Slate.GetOnModalLoopTickEvent().AddLambda([&](float)
+	{
+		const auto Dialog = Slate.GetActiveModalWindow();
+		if (!Dialog) return;
+		bHasGroomTab = FindByTag(Dialog.ToSharedRef(), TEXT("RE2UE.ImportPage.8")).IsValid();
+		Dialog->RequestDestroyWindow();
+	});
+	TestFalse(TEXT("Mixed mesh + strands dialog dismissed"), RE2UE::ShowImportOptionsWindow(Mixed, Library, Binding, nullptr));
+	Slate.GetOnModalLoopTickEvent().Remove(MixedHandle);
+	TestTrue(TEXT("Mixed batch shows dedicated Groom tab"), bHasGroomTab);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREGroomPipelineOptionsTest, "RE2UE.Groom.ImportOptions.Pipeline", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREGroomPipelineOptionsTest::RunTest(const FString&)
+{
+	FREOperationRequest Request;
+	Request.ImportRoot = TEXT("/Game/RE2UEAcceptance/GroomPipelineOptions");
+	Request.SceneOptions.bImportGrooms = false;
+	Request.GroomTargetMesh = TEXT("/Game/SomeMesh/SK_Head.SK_Head");
+	const FREOperationRequest SceneChild = RE2UE::SceneDependencyRequest(Request);
+	TestFalse(TEXT("Scene dependency request propagates bImportGrooms=false"), SceneChild.MeshOptions.bImportOwnedGrooms);
+	TestTrue(TEXT("Scene dependency request clears standalone GroomTargetMesh"), SceneChild.GroomTargetMesh.IsEmpty());
+
+	FREPreparedAsset Prepared;
+	Prepared.Type = TEXT("strands");
+	Prepared.LogicalPath = TEXT("character/ch/test/hair.strands");
+	Prepared.Source = TEXT("hair.strands.31");
+	Prepared.Strands.CurvePointCounts = {2};
+	Prepared.Strands.CurveGroupIds = {0};
+	Prepared.Strands.CurveRootUVs = {FVector2f::ZeroVector};
+	Prepared.Strands.Positions = {FVector3f::ZeroVector, FVector3f(0.f, 0.f, 0.05f)};
+	Prepared.Strands.PointWidths = {0.001f, 0.001f};
+	const auto TargetsWithMesh = RE2UE::Targets(Prepared, Request);
+	TestEqual(TEXT("Standalone strands with target mesh plans Groom + GroomBinding"), TargetsWithMesh.Num(), 2);
+	if (TargetsWithMesh.Num() == 2)
+	{
+		TestEqual(TEXT("Binding package matches StandaloneGroomBindingPackage"),
+		    TargetsWithMesh[0].Package, RE2UE::StandaloneGroomBindingPackage(Request, Prepared.LogicalPath, Request.GroomTargetMesh));
+		TestEqual(TEXT("Main package stays GR_ groom"), TargetsWithMesh[1].Package, RE2UE::GroomPackage(Request, Prepared.LogicalPath));
+	}
+
+	FREItemResult InvalidResult;
+	TSet<FString> Completed;
+	TestFalse(TEXT("Unloadable GroomTargetMesh fails preflight cleanly"), RE2UE::ImportPrepared(Prepared, Request, Completed, InvalidResult));
+	TestTrue(TEXT("Reports InvalidGroomTargetMesh"), InvalidResult.Issues.ContainsByPredicate([](const FREIssue& I) { return I.Code == TEXT("InvalidGroomTargetMesh"); }));
+
+	const FString PragSource = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_GROOM_SOURCE_PRAGMATA"));
+	if (!PragSource.IsEmpty())
+	{
+		FREAssetLibrary Library;
+		Library.Game = Library.Id = TEXT("PRAGMATA");
+		Library.Versions = {{TEXT("PFB_VERSION"), TEXT("18")}, {TEXT("MESH_VERSION"), TEXT("251121828")},
+		    {TEXT("STRANDS_VERSION"), TEXT("31")}, {TEXT("SBD_VERSION"), TEXT("251121870")}};
+		FRESourceBinding Binding;
+		Binding.Game = Binding.LibraryId = Library.Id;
+		Binding.Platform = TEXT("stm");
+		Binding.Root = PragSource;
+
+		FREAssetEntry MeshEntry;
+		MeshEntry.Path = MeshEntry.Key = TEXT("character/ch/ch01/ch0100/10/ch0100_10.mesh");
+		MeshEntry.Type = TEXT("mesh");
+		FREOperationRequest NoGroomMeshReq;
+		NoGroomMeshReq.ImportRoot = TEXT("/Game/RE2UEAcceptance/GroomOptionsReal/") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
+		NoGroomMeshReq.bReplaceExisting = true;
+		NoGroomMeshReq.MeshOptions.bImportMaterials = false;
+		NoGroomMeshReq.MeshOptions.bImportOwnedChainPhysics = false;
+		NoGroomMeshReq.MeshOptions.bApplyDefaultPartVisibility = false;
+		NoGroomMeshReq.MeshOptions.bImportOwnedGrooms = false;
+		auto MeshOnly = RE2UE::Prepare(Library, MeshEntry, Binding, true, nullptr, nullptr, {}, false, EREMeshReadMode::Full, false, &NoGroomMeshReq);
+		if (!TestEqual(TEXT("Mesh without owned grooms validates"), MeshOnly.Result.Outcome, EREItemOutcome::Validated)) return false;
+		TestEqual(TEXT("Disabling bImportOwnedGrooms skips preparing owned grooms"), MeshOnly.OwnedGrooms.Num(), 0);
+		FREItemResult MeshResult = MeshOnly.Result;
+		Completed.Reset();
+		if (!TestTrue(TEXT("Mesh imports without owned grooms"), RE2UE::ImportPrepared(MeshOnly, NoGroomMeshReq, Completed, MeshResult))) return false;
+		auto* ImportedMesh = Cast<USkeletalMesh>(RE2UE::ExistingAsset(MeshResult.MainAsset));
+		if (!TestNotNull(TEXT("Imported target skeletal mesh exists"), ImportedMesh)) return false;
+
+		// Standalone strands import targeting the imported skeletal mesh must build both GR_ and GB_.
+		FREAssetEntry StrandsEntry;
+		StrandsEntry.Path = StrandsEntry.Key = TEXT("character/ch/ch01/ch0100/22/ch0100_22.strands");
+		StrandsEntry.Type = TEXT("strands");
+		auto HairOnly = RE2UE::Prepare(Library, StrandsEntry, Binding, true);
+		if (!TestEqual(TEXT("Standalone strands validates"), HairOnly.Result.Outcome, EREItemOutcome::Validated)) return false;
+		FREOperationRequest BoundStrandsReq;
+		BoundStrandsReq.ImportRoot = NoGroomMeshReq.ImportRoot;
+		BoundStrandsReq.bReplaceExisting = true;
+		BoundStrandsReq.GroomTargetMesh = ImportedMesh->GetPathName();
+		BoundStrandsReq.GroomOptions.bMergeGroups = true;
+		BoundStrandsReq.GroomOptions.WidthScale = 1.25f;
+		BoundStrandsReq.GroomOptions.CurveDecimation = 0.5f;
+		FREItemResult HairResult = HairOnly.Result;
+		Completed.Reset();
+		if (!TestTrue(TEXT("Standalone strands with GroomTargetMesh builds groom and binding"), RE2UE::ImportPrepared(HairOnly, BoundStrandsReq, Completed, HairResult))) return false;
+		auto* Groom = Cast<UGroomAsset>(RE2UE::ExistingAsset(HairResult.MainAsset));
+		const FString BindingPkg = RE2UE::StandaloneGroomBindingPackage(BoundStrandsReq, StrandsEntry.Path, ImportedMesh->GetPathName());
+		auto* GroomBinding = Cast<UGroomBindingAsset>(RE2UE::ExistingAsset(BindingPkg));
+		if (TestNotNull(TEXT("Built standalone groom"), Groom) && TestNotNull(TEXT("Built standalone groom binding"), GroomBinding))
+		{
+			TestEqual(TEXT("Merged groups applied on real strands"), Groom->GetNumHairGroups(), 1);
+			TestEqual(TEXT("Standalone binding targets chosen skeletal mesh"), GroomBinding->GetTargetSkeletalMesh(), ImportedMesh);
+			TestEqual(TEXT("Standalone binding references imported groom"), GroomBinding->GetGroom(), Groom);
+			TestTrue(TEXT("Standalone binding is valid"), GroomBinding->IsValid());
+		}
+
+		// Scene import with bImportGrooms = false imports mesh without groom component or unresolved warning.
+		FREAssetEntry PfbEntry;
+		PfbEntry.Type = TEXT("pfb");
+		PfbEntry.Path = PfbEntry.Key = TEXT("character/prefab/ch05000/cospa0010/ch05000_parts_hair_strand2hair_strand_cospa0010.pfb");
+		FREOperationRequest NoGroomSceneReq;
+		NoGroomSceneReq.ImportRoot = NoGroomMeshReq.ImportRoot / TEXT("SceneNoGroom");
+		NoGroomSceneReq.bReplaceExisting = true;
+		NoGroomSceneReq.SceneOptions.bImportMeshMaterials = false;
+		NoGroomSceneReq.SceneOptions.bImportMeshLODs = false;
+		NoGroomSceneReq.SceneOptions.bImportGrooms = false;
+		auto ScenePrepared = RE2UE::Prepare(Library, PfbEntry, Binding, true, nullptr, nullptr, {}, false, EREMeshReadMode::Full, false, &NoGroomSceneReq);
+		FREItemResult SceneResult = ScenePrepared.Result;
+		Completed.Reset();
+		if (TestEqual(TEXT("Scene without grooms validates"), SceneResult.Outcome, EREItemOutcome::Validated) &&
+		    TestTrue(TEXT("Scene without grooms imports"), RE2UE::ImportPrepared(ScenePrepared, NoGroomSceneReq, Completed, SceneResult)))
+		{
+			auto* World = CastChecked<UWorld>(RE2UE::ExistingAsset(SceneResult.MainAsset));
+			int32 Hairs = 0, Meshes = 0;
+			for (AActor* Actor : World->PersistentLevel->Actors)
+			{
+				if (!Actor) continue;
+				TInlineComponentArray<UGroomComponent*> Grooms(Actor);
+				TInlineComponentArray<USkeletalMeshComponent*> MeshComponents(Actor);
+				Hairs += Grooms.Num();
+				Meshes += MeshComponents.Num();
+			}
+			TestEqual(TEXT("No groom components attached when bImportGrooms is false"), Hairs, 0);
+			TestEqual(TEXT("Character skeletal mesh still imported"), Meshes, 1);
+			TestFalse(TEXT("No UnresolvedSceneGroom warning when bImportGrooms is false"),
+			    SceneResult.Issues.ContainsByPredicate([](const FREIssue& I) { return I.Code == TEXT("UnresolvedSceneGroom"); }));
+		}
 	}
 	return true;
 }

@@ -83,6 +83,9 @@ struct RE2UEEDITOR_API FRESceneImportSettings
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, AdvancedDisplay, Category = "Scene", meta = (EditCondition = "bImportMeshes && bImportMeshMaterials"))
 	bool bUseStreamingTextures = true;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, AdvancedDisplay, Category = "Scene", meta = (EditCondition = "bImportMeshes"))
+	bool bImportGrooms = true;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Components", meta = (EditCondition = "bImportLights"))
 	TEnumAsByte<EComponentMobility::Type> LightMobility = EComponentMobility::Movable;
 

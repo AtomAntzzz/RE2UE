@@ -2,7 +2,7 @@
 
 2026-11-28 本地库补入两款已安装 DLC 的 22 个模型及其预览，归类角色动作和状态机。[目录与安装验收](../acceptance/2026-11-28-local-motion-catalogs.md)
 
-**当前按 R20 交付实测范围，画面待用户确认，已知失败项保留。** 本游戏固定集合合并最新结果为 45,347 / 45,356 项通过、9 项失败。此前记录保留当时的结果。本轮复验了原失败的全部 43 项。[用户确认单](../acceptance/三款游戏待确认.md) · [复验结果](../acceptance/evidence/2026-11-18-fixed-library-final-recheck.json)。
+**当前按 R20 交付实测范围，五处画面已确认保留现状，已知失败项保留。** 本游戏固定集合合并最新结果为 45,347 / 45,356 项通过、9 项失败。此前记录保留当时的结果。本轮复验了原失败的全部 43 项。[用户确认单](../acceptance/三款游戏待确认.md) · [复验结果](../acceptance/evidence/2026-11-18-fixed-library-final-recheck.json)。
 
 - 游戏/build：当前安装24543093；现有提取集与安装build的逐项来源待核对。
 - UE：5.8 / Win64；代码起点 b9dc784。
@@ -35,7 +35,7 @@
 | B03 | PAK选择性提取 | 真实Slate流程已执行三游戏177文件、预览/提取/已有跳过/运行取消，独立字节一致；[PAK证据](../acceptance/2026-11-17-three-game-pak.md) | 12 种用途已逐项预览。新版完整库另外补入 112 段视频，224 个文件已实际提取并核对。[分类检查](../acceptance/2026-11-18-three-game-library-upgrade-and-category-filters.md)、[视频库](../acceptance/2026-11-18-pragmata-movies.md)。 |
 | B04 | 主动补提依赖 | MDF、贴图/streaming、SCN/PFB和动作引用递归与版本歧义已接；wakeup两源及14个语言纹理与当前10PAK胜出字节一致 | 两个开场流程现能找到 14 种语言的源贴图，已逐一导入并在新进程打开。流程本身未指定运行时显示语言。 [实际场景及依赖](../acceptance/2026-11-18-model-structure-reload.md)、[语言贴图](../acceptance/2026-11-18-pragmata-localized-textures.md)。 |
 | B05 | MESH/MPLY/STMESH模型 | MESH两轮合并可读13,055/13,064，STMESH全28份独立全部LOD数值通过并已代表实导；[证据](../acceptance/2026-11-17-three-game-mesh.md) | 11 件、36 级。包括全部五个具有骨表的压缩网格与遮挡网格。主要结构代表已实际覆盖、独立重载并拍照。12 骨权重受 G004 项目设置影响。[结构与差异](../acceptance/2026-11-18-model-structure-reload.md)。 |
-| B06 | MDF/TEX与材质 | MDF代表全部字段、48 TEX代表、41材质配置样本已过；九张更新母图已保存，源shader数学5,030组独立核对；非空MDF独立导入、多输出补建/保留/Override回归及无模型UV引用回归已过；[独立MDF](../acceptance/2026-11-17-standalone-mdf.md)，39组/41槽指定MDF实导绑定与41MI/40MR当前SM6检查已过；[材质证据](../acceptance/2026-11-17-three-game-materials.md)；R17 本游戏4个当前PAK非二维代表已服务实导/无源保留/覆盖、正常RHI重载与全部层面采样；[证据](../acceptance/2026-11-18-three-game-texture-shapes.md) | 39 组、41 个材质槽已独立重载，36 个模型与三份贴花已实拍。04 已按实际过场装配查清，剩余 01、02、03、05、06 五处在同一确认单。特效、动态水面等近似见专项。[材质重载](../acceptance/2026-11-18-material-stmesh-reload.md)、[画面确认](../acceptance/三款游戏待确认.md)。 |
+| B06 | MDF/TEX与材质 | MDF代表全部字段、48 TEX代表、41材质配置样本已过；九张更新母图已保存，源shader数学5,030组独立核对；非空MDF独立导入、多输出补建/保留/Override回归及无模型UV引用回归已过；[独立MDF](../acceptance/2026-11-17-standalone-mdf.md)，39组/41槽指定MDF实导绑定与41MI/40MR当前SM6检查已过；[材质证据](../acceptance/2026-11-17-three-game-materials.md)；R17 本游戏4个当前PAK非二维代表已服务实导/无源保留/覆盖、正常RHI重载与全部层面采样；[证据](../acceptance/2026-11-18-three-game-texture-shapes.md) | 39 组、41 个材质槽已独立重载，36 个模型与三份贴花已实拍。04 已按实际过场装配查清，01、02、03、05、06 五处已确认保留现状。特效、动态水面等近似见专项。[材质重载](../acceptance/2026-11-18-material-stmesh-reload.md)、[画面确认](../acceptance/三款游戏待确认.md)。 |
 | B07 | MOTLIST/MOT动画 | 9,987个MOTLIST结构与149,046槽分类已对账，136文件修正复扫完成；独立数值与显式源骨补齐通过，真实角色已实导运行；[动画证据](../acceptance/2026-11-17-three-game-motion.md) | 角色脸部动作已在配套模型上实导并核对 21 个保存的序列。目标缺少的 117 根分支骨有导入诊断。 [所属角色与装备](../acceptance/2026-11-18-owner-motion-rigs.md)、[源索引和独立重载](../acceptance/2026-11-18-indexed-motion-branches.md)。 |
 | B08 | MOTBANK动作库 | 动作身份、UVAR/JMAP源数据和外部MOT引用已接；208份独立元数据代表通过；[证据](../acceptance/2026-11-17-three-game-motion.md) | 角色脸部动作已在配套模型上实导并核对 21 个保存的序列。目标缺少的 117 根分支骨有导入诊断。 [所属角色与装备](../acceptance/2026-11-18-owner-motion-rigs.md)、[源索引和独立重载](../acceptance/2026-11-18-indexed-motion-branches.md)。 |
 | B09 | 状态图与可控角色 | FSM结构74/74；真实25角色用途/22动作和27输出资产已实导，Movement、Runtime、RHI、Snapshot与新进程Reload已过 | 可见关卡中实测键鼠移动、转向和姿态切换，另测四向持续按键、三档速度和跳跃。[实拍与逐帧记录](../acceptance/2026-11-18-three-game-demo-input.md)。演示已改用动态灯光。方向和持械规则采用 UE 近似。 |
@@ -106,7 +106,7 @@ R18 B06 的荒野贴花源映射仅适用于已确认的 Master 和输入组合�
 
 B07/B08 和 B13 已补验真实源与目标配对、动作输出重载，以及三游戏 27 项非纹理导入的取消、覆盖、冲突、失败清理和原位重试。详见[动作来源与结果](../acceptance/2026-11-18-motion-source-reloads.md)、[175 个输出的重载检查](../acceptance/2026-11-18-nontexture-service.md)。
 
-本轮用户指定以 UE 实拍是否看起来自然作为画面判断依据。36 个模型的双视角实拍和 3 份贴花的开关结果已整理，原始六处位置见[实拍复核](../acceptance/2026-11-18-three-game-visual-review.md)。其中 04 已查清，最新五处画面和一项工程设置见[用户确认单](../acceptance/三款游戏待确认.md)。
+本轮用户指定以 UE 实拍是否看起来自然作为画面判断依据。36 个模型的双视角实拍和 3 份贴花的开关结果已整理，原始六处位置见[实拍复核](../acceptance/2026-11-18-three-game-visual-review.md)。其中 04 已查清，五处画面和一项工程设置的决定见[用户确认单](../acceptance/三款游戏待确认.md)。
 
 ## 玩家面部动作（2026-11-18）
 

@@ -829,7 +829,10 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	{
 		if (Entry.Type == TEXT("mesh"))
 		{
-			if (Mode == EREMeshReadMode::Full && HasOwnedGrooms(Library.Game, Entry.Path)) PrepareOwnedGrooms(Out, Library, Binding);
+			if (MeshOptions.bImportOwnedGrooms && !MeshOptions.bImportAsStaticMesh && Mode == EREMeshReadMode::Full && HasOwnedGrooms(Library.Game, Entry.Path))
+			{
+				PrepareOwnedGrooms(Out, Library, Binding);
+			}
 			if (MeshOptions.bImportOwnedChainPhysics && bDecode && !bSceneContext && Mode == EREMeshReadMode::Full && (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4") || Library.Game == TEXT("ONIMUSHA") || Library.Game == TEXT("PRAGMATA")) && !Out.Mesh.Bones.IsEmpty())
 			{
 				PrepareOwnedChain(Out, Library, Binding, MaterialResolver);

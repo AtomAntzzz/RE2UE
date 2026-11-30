@@ -84,6 +84,9 @@ struct RE2UEEDITOR_API FREMeshImportSettings
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Physics", meta=(EditCondition="!bImportAsStaticMesh"))
 	bool bImportOwnedChainPhysics = true;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Groom", meta=(EditCondition="!bImportAsStaticMesh"))
+	bool bImportOwnedGrooms = true;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Material")
 	bool bImportMaterials = true;
 
@@ -152,4 +155,22 @@ struct RE2UEEDITOR_API FRETextureImportSettings
 
 	UPROPERTY(EditAnywhere, Category="Texture", AdvancedDisplay)
 	TEnumAsByte<TextureMipGenSettings> MipGenSettings = TMGS_FromTextureGroup;
+};
+
+USTRUCT(BlueprintType)
+struct RE2UEEDITOR_API FREGroomImportSettings
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Groom", meta=(ClampMin="0.01", ClampMax="10.0", UIMin="0.1", UIMax="4.0"))
+	float WidthScale = 1.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Groom")
+	bool bMergeGroups = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Groom", AdvancedDisplay, meta=(ClampMin="0.01", ClampMax="1.0", UIMin="0.05", UIMax="1.0"))
+	float CurveDecimation = 1.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Groom", AdvancedDisplay, meta=(ClampMin="0.01", ClampMax="1.0", UIMin="0.05", UIMax="1.0"))
+	float VertexDecimation = 1.0f;
 };

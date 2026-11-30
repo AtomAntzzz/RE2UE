@@ -246,6 +246,11 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 	}
 	if (Prepared.Type == TEXT("strands"))
 	{
+		if (!Request.GroomTargetMesh.IsEmpty())
+		{
+			Out.Add({StandaloneGroomBindingPackage(Request, Prepared.LogicalPath, Request.GroomTargetMesh),
+			    FPackageName::ObjectPathToPackageName(Request.GroomTargetMesh) + TEXT("|") + Prepared.Source, UGroomBindingAsset::StaticClass()});
+		}
 		Out.Add({GroomPackage(Request, Prepared.LogicalPath), Prepared.Source, UGroomAsset::StaticClass()});
 		return Out;
 	}
@@ -450,6 +455,20 @@ static bool ImportPrimary(FREPreparedAsset& Prepared, const FREOperationRequest&
 			    Prepared.Source,
 			    Error,
 			    NSLOCTEXT("RE2UE", "ChooseMatchingChainMesh", "Choose a Skeletal Mesh with matching source bone names and hierarchy.").ToString());
+			return false;
+		}
+	}
+	if (!GroomOwner && Prepared.Type == TEXT("strands") && !Request.GroomTargetMesh.IsEmpty())
+	{
+		GroomMesh = LoadObject<USkeletalMesh>(nullptr, *Request.GroomTargetMesh);
+		if (!GroomMesh)
+		{
+			Issue(Result,
+			    TEXT("InvalidGroomTargetMesh"),
+			    TEXT("Preflight"),
+			    Request.GroomTargetMesh,
+			    NSLOCTEXT("RE2UE", "GroomTargetMeshMissing", "Could not load the selected Skeletal Mesh.").ToString(),
+			    NSLOCTEXT("RE2UE", "ChooseGroomTargetMesh", "Select an imported Skeletal Mesh in Import Options, or clear the field to import only the Groom asset.").ToString());
 			return false;
 		}
 	}
@@ -658,6 +677,10 @@ static bool ImportPrimary(FREPreparedAsset& Prepared, const FREOperationRequest&
 			BindingPackage = GroomBindingPackage(Request, *GroomOwner, Prepared.LogicalPath);
 			Plan.Insert(FREAssetTarget{BindingPackage, *GroomOwner + TEXT("|") + Prepared.Source, UGroomBindingAsset::StaticClass(), true}, 0);
 		}
+	}
+	else if (Prepared.Type == TEXT("strands") && GroomMesh)
+	{
+		BindingPackage = StandaloneGroomBindingPackage(Request, Prepared.LogicalPath, GroomMesh->GetPathName());
 	}
 	TSet<FString> KeptDependencies;
 	for (const auto& Target : Plan)
@@ -1131,7 +1154,7 @@ static bool ImportPrimary(FREPreparedAsset& Prepared, const FREOperationRequest&
 	{
 		bool bWrite;
 		auto* Groom = CastChecked<UGroomAsset>(Acquire(MainPackage, UGroomAsset::StaticClass(), bWrite));
-		if (bWrite && !BuildGroom(*Groom, Prepared)) return Fail(Prepared.Source, TEXT("Unreal could not build the groom curves."));
+		if (bWrite && !BuildGroom(*Groom, Prepared, Request.GroomOptions)) return Fail(Prepared.Source, TEXT("Unreal could not build the groom curves."));
 		if (GroomMesh)
 		{
 			auto* Binding = CastChecked<UGroomBindingAsset>(Acquire(BindingPackage, UGroomBindingAsset::StaticClass(), bWrite));
@@ -1213,6 +1236,7 @@ bool RE2UE::ImportPrepared(FREPreparedAsset& Prepared, const FREOperationRequest
 	Result.Assets.AddUnique(Result.MainAsset);
 	FREOperationRequest Child = Request;
 	Child.bReplaceExisting = Request.ShouldReplaceDependencies();
+	Child.GroomTargetMesh.Reset();
 	auto* Mesh = Cast<USkeletalMesh>(ExistingAsset(Result.MainAsset));
 	for (const auto& Hair : Prepared.OwnedGrooms)
 	{

@@ -189,6 +189,8 @@ struct RE2UEEDITOR_API FREOperationRequest
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FRETextureImportSettings TextureOptions;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FREGroomImportSettings GroomOptions;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FREAnimationImportSettings AnimationOptions;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FRELocomotionImportSettings LocomotionOptions;
@@ -205,6 +207,9 @@ struct RE2UEEDITOR_API FREOperationRequest
 	// ch00 locomotion uses the selected mesh and its Skeleton.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString LocomotionTargetMesh;
+	// Optional Skeletal Mesh for standalone strands import; when set, also builds a Groom Binding asset.
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString GroomTargetMesh;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bReplaceExisting = false;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
