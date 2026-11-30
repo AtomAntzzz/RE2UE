@@ -67,6 +67,8 @@ private:
 	TWeakPtr<SWindow> ExtractWindow, CreatorWindow;
 	TWeakPtr<SWindow> LibraryEditorWindow, ThumbnailWindow;
 	TWeakPtr<class SREGameExtractor> Extractor;
+	TSharedPtr<class SRELibraryCreator> InlineThumbnailRunner;
+	TArray<FString> InlineThumbnailMembers;
 	bool bShutdown = false;
 	TSharedPtr<FREAssetLibrary> Library;
 	TSharedPtr<FREThumbnailCache> Thumbnails;
@@ -162,7 +164,6 @@ private:
 	int32 ThumbnailPreset = 3;
 	float ZoomScale = 1;
 	float TreeWidth = 230, FilterWidth = 180;
-	void ChooseImportTarget();
 
 	struct FStatusPresentation
 	{
@@ -219,11 +220,13 @@ private:
 	void LoadAssetLibrary(const FString& Path, bool bInstall);
 	void Refresh();
 	void BuildTree();
-	void BindSource();
+	void BindSource(FSimpleDelegate OnSaved = FSimpleDelegate());
+	bool SaveSourceRootBinding(const FString& Root);
 	void ExtractGameFiles();
 	void CreateLibrary();
 	void EditLibrary();
 	void ManageThumbnails();
+	void RegenerateSelectedThumbnails();
 	void InstallLocal();
 
 	struct FInstalledLibrary

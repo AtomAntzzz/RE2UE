@@ -295,7 +295,7 @@ TSharedPtr<SWidget> SREAssetBrowser::DirectoryMenu(bool bFavorites)
 		Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "SetGameExtractPaths", "Set Game Extract Paths"),
 		    FText(),
 		    FSlateIcon(),
-		    FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::BindSource),
+		    FUIAction(FExecuteAction::CreateSPLambda(this, [this] { BindSource(); }),
 		        FCanExecuteAction::CreateSPLambda(
 		            this, [this, Item] { return Library && Item->LibraryId == Library->Id && !Loading.IsValid(); })));
 	}

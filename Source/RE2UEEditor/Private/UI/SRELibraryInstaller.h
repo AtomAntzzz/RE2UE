@@ -11,7 +11,6 @@ public:
 		{
 		}
 
-		SLATE_EVENT(FOnREBrowseLibrary, OnBrowse)
 		SLATE_EVENT(FOnREBrowseLibrary, OnInstalled)
 	SLATE_END_ARGS()
 
@@ -33,11 +32,13 @@ private:
 	TArray<TSharedPtr<FCard>> Cards, VisibleCards;
 	TSharedPtr<FCard> Selected, ActiveDownload;
 	TSharedPtr<STileView<TSharedPtr<FCard>>> TileView;
-	FOnREBrowseLibrary Browse, Installed;
+	FOnREBrowseLibrary Installed;
 	bool bCloseRequested = false, bWindowHooked = false;
 	TSharedRef<ITableRow> MakeCard(TSharedPtr<FCard> Card, const TSharedRef<STableViewBase>& Owner);
 	static FLinearColor CardStatusColor(const TSharedPtr<FCard>& Card);
 	static const FSlateBrush* CardStatusIcon(const TSharedPtr<FCard>& Card);
 	FReply PrimaryAction();
+	FReply RefreshAll();
 	bool IsDownloading() const;
+	bool CanRefreshAll() const;
 };

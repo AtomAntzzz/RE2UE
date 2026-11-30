@@ -27,6 +27,11 @@ TSharedPtr<FREThumbnail> FREThumbnailCache::Request(const FString& Package, cons
 	return Thumbnail;
 }
 
+void FREThumbnailCache::Invalidate(const FString& Member)
+{
+	Images.Remove(Member);
+}
+
 void FREThumbnailCache::Tick()
 {
 	for (int32 I = Pending.Num() - 1; I >= 0; --I)

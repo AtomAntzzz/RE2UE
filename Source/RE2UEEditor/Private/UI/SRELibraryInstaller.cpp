@@ -78,7 +78,6 @@ namespace
 // clang-format off
 void SRELibraryInstaller::Construct(const FArguments& Args)
 {
-	Browse = Args._OnBrowse;
 	Installed = Args._OnInstalled;
 	const FString PluginDir = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir();
 	for (const auto& Info : FRELibraryDownload::ConfiguredCards())
@@ -106,11 +105,26 @@ void SRELibraryInstaller::Construct(const FArguments& Args)
 					SNew(SVerticalBox)
 					+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
 					[
-						SNew(SSearchBox).HintText(NSLOCTEXT("RE2UE", "SearchAssetLibraries", "Search asset libraries")).OnTextChanged_Lambda([this](const FText& Text)
-						{
-							VisibleCards = Cards.FilterByPredicate([&](const auto& Card) { return Card->Info.Name.Contains(Text.ToString()); });
-							TileView->RequestListRefresh();
-						})
+						SNew(SHorizontalBox)
+						+ SHorizontalBox::Slot().FillWidth(1)
+						[
+							SNew(SSearchBox).HintText(NSLOCTEXT("RE2UE", "SearchAssetLibraries", "Search asset libraries")).OnTextChanged_Lambda([this](const FText& Text)
+							{
+								VisibleCards = Cards.FilterByPredicate([&](const auto& Card) { return Card->Info.Name.Contains(Text.ToString()); });
+								TileView->RequestListRefresh();
+							})
+						]
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(4, 0, 0, 0)
+						[
+							SNew(SButton)
+							.ButtonStyle(FAppStyle::Get(), TEXT("SimpleButton"))
+							.ToolTipText(NSLOCTEXT("RE2UE", "CheckAllLibrariesForUpdates", "Check all libraries for updates"))
+							.IsEnabled(this, &SRELibraryInstaller::CanRefreshAll)
+							.OnClicked(this, &SRELibraryInstaller::RefreshAll)
+							[
+								SNew(SImage).Image(FAppStyle::GetBrush(TEXT("Icons.Refresh")))
+							]
+						]
 					]
 					+ SVerticalBox::Slot().FillHeight(1)
 					[
@@ -181,18 +195,6 @@ void SRELibraryInstaller::Construct(const FArguments& Args)
 							                     Info.UncompressedSize > 0 ? FText::AsMemory(Info.UncompressedSize) : NSLOCTEXT("RE2UE", "SizeUnknown", "Unknown"));
 						})
 					]
-					+ SScrollBox::Slot().Padding(10, 0, 0, 5).HAlign(HAlign_Left)
-					[
-						SNew(SButton)
-						.ButtonStyle(FAppStyle::Get(),TEXT("SimpleButton"))
-						.Text(NSLOCTEXT("RE2UE", "CheckForUpdates", "Check for Updates"))
-						.IsEnabled_Lambda([this] { return Selected && !Selected->Job->bBusy; })
-						.OnClicked_Lambda([this]
-						{
-							Selected->Job->Start(Selected->Info, false);
-							return FReply::Handled();
-						})
-					]
 				]
 			]
 			+ SVerticalBox::Slot().AutoHeight()
@@ -205,7 +207,7 @@ void SRELibraryInstaller::Construct(const FArguments& Args)
 				+ SHorizontalBox::Slot().AutoWidth()
 				[
 					SNew(SPrimaryButton)
-					.Text_Lambda([this] { return !Selected ? NSLOCTEXT("RE2UE", "Download", "Download") : Selected->Job->bUpdateAvailable ? NSLOCTEXT("RE2UE", "Update", "Update") : Selected->Job->bInstalled ? NSLOCTEXT("RE2UE", "ShowInBrowser", "Show in Browser") : NSLOCTEXT("RE2UE", "Download", "Download"); })
+					.Text_Lambda([this] { return !Selected ? NSLOCTEXT("RE2UE", "Download", "Download") : Selected->Job->bUpdateAvailable ? NSLOCTEXT("RE2UE", "Update", "Update") : Selected->Job->bInstalled ? NSLOCTEXT("RE2UE", "CheckForUpdates", "Check for Updates") : NSLOCTEXT("RE2UE", "Download", "Download"); })
 					.IsEnabled_Lambda([this] { return Selected && !Selected->Job->bBusy && !IsDownloading(); })
 					.OnClicked(this, &SRELibraryInstaller::PrimaryAction)
 				]
@@ -213,7 +215,7 @@ void SRELibraryInstaller::Construct(const FArguments& Args)
 				[
 					SNew(SButton)
 					.TextStyle(FAppStyle::Get(),TEXT("DialogButtonText"))
-					.Text(NSLOCTEXT("RE2UE", "Cancel", "Cancel"))
+					.Text_Lambda([this] { return IsDownloading() ? NSLOCTEXT("RE2UE", "Cancel", "Cancel") : NSLOCTEXT("RE2UE", "Close", "Close"); })
 					.IsEnabled_Lambda([this] { return !IsDownloading() || ActiveDownload->Job->CanCancel(); })
 					.OnClicked_Lambda([this]
 					{
@@ -234,11 +236,36 @@ bool SRELibraryInstaller::IsDownloading() const
 	return ActiveDownload && ActiveDownload->Job->bBusy;
 }
 
+bool SRELibraryInstaller::CanRefreshAll() const
+{
+	if (IsDownloading())
+	{
+		return false;
+	}
+	return Cards.ContainsByPredicate([](const TSharedPtr<FCard>& Card) { return Card && !Card->Job->bBusy; });
+}
+
+FReply SRELibraryInstaller::RefreshAll()
+{
+	if (IsDownloading())
+	{
+		return FReply::Handled();
+	}
+	for (const TSharedPtr<FCard>& Card : Cards)
+	{
+		if (Card && !Card->Job->bBusy)
+		{
+			Card->Job->Start(Card->Info, false);
+		}
+	}
+	return FReply::Handled();
+}
+
 FReply SRELibraryInstaller::PrimaryAction()
 {
 	if (Selected->Job->bInstalled && !Selected->Job->bUpdateAvailable)
 	{
-		Browse.ExecuteIfBound(Selected->Job->InstalledPath);
+		Selected->Job->Start(Selected->Info, false);
 	}
 	else
 	{

@@ -106,6 +106,15 @@
 				},
 				{
 					"Source": {
+						"Text": "({0})"
+					},
+					"Translation": {
+						"Text": "（{0}）"
+					},
+					"Key": "ExtractSelectedCount"
+				},
+				{
+					"Source": {
 						"Text": "1 item"
 					},
 					"Translation": {
@@ -1069,6 +1078,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Cannot regenerate thumbnails: check the extracted natives directory for this library."
+					},
+					"Translation": {
+						"Text": "无法重新生成缩略图：请检查该库对应的已解包 natives 目录。"
+					},
+					"Key": "RegenerateThumbnailNeedsNatives"
+				},
+				{
+					"Source": {
 						"Text": "Cannot save catalog: {0}"
 					},
 					"Translation": {
@@ -1123,12 +1141,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Categories, paths and browser selection choose the starting files. DD2 material and texture dependencies are included automatically."
+						"Text": "Categories, paths and browser selection choose the starting files. Material, texture and related dependencies are included automatically."
 					},
 					"Translation": {
-						"Text": "类别、路径和浏览器中的选择用于确定起始文件。DD2 的材质和贴图依赖会自动包含在内。"
+						"Text": "分类、路径筛选和浏览器选中项决定起始文件；材质、贴图及相关依赖会自动一并包含。"
 					},
-					"Key": "ExtractDependencyFilterHint"
+					"Key": "ExtractDependencyFilterHintGeneral"
 				},
 				{
 					"Source": {
@@ -1210,6 +1228,15 @@
 						"Text": "生成的角色移动配置中使用的步行速度（厘米/秒）。"
 					},
 					"Key": "OptionTipWalkSpeed"
+				},
+				{
+					"Source": {
+						"Text": "Check all libraries for updates"
+					},
+					"Translation": {
+						"Text": "检查全部资产库更新"
+					},
+					"Key": "CheckAllLibrariesForUpdates"
 				},
 				{
 					"Source": {
@@ -1429,10 +1456,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose a natives directory (or its parent) containing a platform folder such as stm. JP2 import does not need model files."
+						"Text": "Choose a natives directory (or its parent) containing a platform folder such as stm."
 					},
 					"Translation": {
-						"Text": "请选择包含 stm 等平台文件夹的 natives 目录（或其上级目录）。导入 JP2 不需要模型文件。"
+						"Text": "请选择包含 stm 等平台文件夹的 natives 目录（或其上级目录）。"
 					},
 					"Key": "CreatorNoNativePlatforms"
 				},
@@ -1501,12 +1528,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose categories and archives, then preview the extraction."
+						"Text": "Choose categories and archives, then preview or extract."
 					},
 					"Translation": {
-						"Text": "请选择分类和 PAK 文件，然后预览解压内容。"
+						"Text": "选择分类和归档包后，可直接预览或提取。"
 					},
-					"Key": "ExtractChoose"
+					"Key": "ExtractChooseReady"
 				},
 				{
 					"Source": {
@@ -1525,15 +1552,6 @@
 						"Text": "选择来源"
 					},
 					"Key": "CreatorBrowseSource"
-				},
-				{
-					"Source": {
-						"Text": "Choose the Content Browser folder for original-path imports. Flat Import asks for its own folder."
-					},
-					"Translation": {
-						"Text": "选择按原路径导入时使用的内容浏览器文件夹。平铺导入会单独选择文件夹。"
-					},
-					"Key": "RootFolderForOriginalPathImportsFlatImportAsks"
 				},
 				{
 					"Source": {
@@ -1561,6 +1579,15 @@
 						"Text": "请为本次平铺导入选择目标目录。"
 					},
 					"Key": "SelectFlatFolder"
+				},
+				{
+					"Source": {
+						"Text": "Choose the game EXE and extract folder to scan archives."
+					},
+					"Translation": {
+						"Text": "请先选择游戏 EXE 和解包输出文件夹以扫描归档包。"
+					},
+					"Key": "ExtractChooseExeFirst"
 				},
 				{
 					"Source": {
@@ -1606,6 +1633,15 @@
 						"Text": "片段名称"
 					},
 					"Key": "ClipColumnName"
+				},
+				{
+					"Source": {
+						"Text": "Close"
+					},
+					"Translation": {
+						"Text": "关闭"
+					},
+					"Key": "Close"
 				},
 				{
 					"Source": {
@@ -2554,6 +2590,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Extract Folder"
+					},
+					"Translation": {
+						"Text": "解包目录"
+					},
+					"Key": "ExtractFolderLabel"
+				},
+				{
+					"Source": {
 						"Text": "Extract Game Files"
 					},
 					"Translation": {
@@ -2605,6 +2650,15 @@
 						"Text": "解压根目录"
 					},
 					"Key": "ExtractedRootFolder"
+				},
+				{
+					"Source": {
+						"Text": "Extracted game folder is not set yet; click to choose it first"
+					},
+					"Translation": {
+						"Text": "尚未设置游戏解包目录；点击后将先引导配置"
+					},
+					"Key": "ClickToSetExtractedFolderFirst"
 				},
 				{
 					"Source": {
@@ -3013,6 +3067,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Game EXE"
+					},
+					"Translation": {
+						"Text": "游戏 EXE"
+					},
+					"Key": "ExtractGameExeLabel"
+				},
+				{
+					"Source": {
 						"Text": "Game EXE (optional for extracted files)"
 					},
 					"Translation": {
@@ -3145,6 +3208,24 @@
 						"Text": "为此资产库中的模型、场景、动画和视频生成缺失的缩略图。"
 					},
 					"Key": "CreatorRenderMissingTip"
+				},
+				{
+					"Source": {
+						"Text": "Generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
+					},
+					"Translation": {
+						"Text": "为模型、场景、动画和视频生成缺失的缩略图。保留已有文件。"
+					},
+					"Key": "CreatorMaintainThumbnails"
+				},
+				{
+					"Source": {
+						"Text": "Generate or overwrite thumbnails for the selected assets."
+					},
+					"Translation": {
+						"Text": "为选中的资产生成或覆盖重新生成缩略图。"
+					},
+					"Key": "RegenerateThumbnailTooltip"
 				},
 				{
 					"Source": {
@@ -3319,15 +3400,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Import Folder…"
-					},
-					"Translation": {
-						"Text": "导入文件夹…"
-					},
-					"Key": "UEImportTarget"
-				},
-				{
-					"Source": {
 						"Text": "Import Groom"
 					},
 					"Translation": {
@@ -3343,6 +3415,15 @@
 						"Text": "导入毛发"
 					},
 					"Key": "OptionbImportGrooms"
+				},
+				{
+					"Source": {
+						"Text": "Import JP2 Folder…"
+					},
+					"Translation": {
+						"Text": "导入 JP2 目录…"
+					},
+					"Key": "CreatorImportJp2Folder"
 				},
 				{
 					"Source": {
@@ -3436,15 +3517,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Import Options"
-					},
-					"Translation": {
-						"Text": "导入选项"
-					},
-					"Key": "ImportOptionsHeading"
-				},
-				{
-					"Source": {
 						"Text": "Import RE animation"
 					},
 					"Translation": {
@@ -3508,15 +3580,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Import Thumbnails…"
-					},
-					"Translation": {
-						"Text": "导入缩略图…"
-					},
-					"Key": "CreatorImportThumbnails"
-				},
-				{
-					"Source": {
 						"Text": "Import all source LOD levels along with LOD0. Uncheck to import LOD0 only."
 					},
 					"Translation": {
@@ -3550,15 +3613,6 @@
 						"Text": "导入并在关卡中生成场景引用的模型。"
 					},
 					"Key": "OptionTipbImportMeshes"
-				},
-				{
-					"Source": {
-						"Text": "Import existing JP2 thumbnails, or generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
-					},
-					"Translation": {
-						"Text": "导入已有的 JP2 缩略图，或为模型、场景、动画和视频生成缺失的缩略图。保留已有文件。"
-					},
-					"Key": "CreatorMaintainThumbnails"
 				},
 				{
 					"Source": {
@@ -3670,12 +3724,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Imported {0} thumbnails. {1} files skipped with errors."
+						"Text": "Imported {0} thumbnails."
 					},
 					"Translation": {
-						"Text": "已导入 {0} 张缩略图。{1} 个文件因错误被跳过。"
+						"Text": "已导入 {0} 个缩略图。"
 					},
-					"Key": "CreatorImportedThumbnails"
+					"Key": "CreatorImportedThumbnailsClean"
+				},
+				{
+					"Source": {
+						"Text": "Imported {0} thumbnails. {1} files skipped with errors (see Output Log)."
+					},
+					"Translation": {
+						"Text": "已导入 {0} 个缩略图，{1} 个文件因错误跳过（详见输出日志）。"
+					},
+					"Key": "CreatorImportedThumbnailsLog"
 				},
 				{
 					"Source": {
@@ -4741,6 +4804,15 @@
 				},
 				{
 					"Source": {
+						"Text": "No matching files found in the selected archives."
+					},
+					"Translation": {
+						"Text": "所选归档包中未找到匹配的文件。"
+					},
+					"Key": "ExtractNoMatchingFiles"
+				},
+				{
+					"Source": {
 						"Text": "No matching items."
 					},
 					"Translation": {
@@ -4975,12 +5047,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Open"
+					},
+					"Translation": {
+						"Text": "打开"
+					},
+					"Key": "OpenExtractFolderShort"
+				},
+				{
+					"Source": {
 						"Text": "Open Extract Folder"
 					},
 					"Translation": {
 						"Text": "打开解压目录"
 					},
 					"Key": "OpenExtractFolder"
+				},
+				{
+					"Source": {
+						"Text": "Open Output Log"
+					},
+					"Translation": {
+						"Text": "打开输出日志"
+					},
+					"Key": "OpenOutputLog"
 				},
 				{
 					"Source": {
@@ -5107,6 +5197,15 @@
 						"Text": "按原路径导入的根目录：{0}"
 					},
 					"Key": "OriginalPathDestination"
+				},
+				{
+					"Source": {
+						"Text": "Output folder for extracted natives"
+					},
+					"Translation": {
+						"Text": "用于存放已解包 natives 文件的目录"
+					},
+					"Key": "ExtractFolderHint"
 				},
 				{
 					"Source": {
@@ -5764,6 +5863,24 @@
 						"Text": "递归展开场景中引用的子 .scn 与 .pfb 嵌套场景。"
 					},
 					"Key": "OptionTipbExpandNestedScenes"
+				},
+				{
+					"Source": {
+						"Text": "Regenerate Thumbnail"
+					},
+					"Translation": {
+						"Text": "重新生成缩略图"
+					},
+					"Key": "RegenerateThumbnail"
+				},
+				{
+					"Source": {
+						"Text": "Regenerating thumbnails ({0})…"
+					},
+					"Translation": {
+						"Text": "正在重新生成缩略图（{0}）…"
+					},
+					"Key": "RegeneratingThumbnailsStatus"
 				},
 				{
 					"Source": {
@@ -6658,6 +6775,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select the game executable containing the PAK files"
+					},
+					"Translation": {
+						"Text": "选择包含 PAK 归档文件的游戏主程序 EXE"
+					},
+					"Key": "ExtractGameExeHint"
+				},
+				{
+					"Source": {
 						"Text": "Select the imported ch00 Skeletal Mesh for the locomotion profile."
 					},
 					"Translation": {
@@ -6694,15 +6820,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Set the game EXE and extract folder before extracting files."
-					},
-					"Translation": {
-						"Text": "请先设置游戏 EXE 和解压目录，再解压文件。"
-					},
-					"Key": "ExtractionNeedsPaths"
-				},
-				{
-					"Source": {
 						"Text": "Settings"
 					},
 					"Translation": {
@@ -6736,15 +6853,6 @@
 						"Text": "在视图中同时显示文件夹和资产？"
 					},
 					"Key": "ShowFoldersOptionToolTip"
-				},
-				{
-					"Source": {
-						"Text": "Show in Browser"
-					},
-					"Translation": {
-						"Text": "在浏览器中显示"
-					},
-					"Key": "ShowInBrowser"
 				},
 				{
 					"Source": {
@@ -7927,12 +8035,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Thumbnails: {0} generated, {1} existing, {2} skipped (see details above)."
+						"Text": "Thumbnails: {0} generated, {1} existing, {2} skipped (see Output Log)."
 					},
 					"Translation": {
-						"Text": "缩略图：已生成 {0} 张，已有 {1} 张，跳过 {2} 张（详见上方）。"
+						"Text": "缩略图：已生成 {0}，已有 {1}，已跳过 {2}（详见输出日志）。"
 					},
-					"Key": "CreatorThumbnailSummary"
+					"Key": "CreatorThumbnailSummaryLog"
+				},
+				{
+					"Source": {
+						"Text": "Thumbnails: {0} generated, {1} existing."
+					},
+					"Translation": {
+						"Text": "缩略图：已生成 {0}，已有 {1}。"
+					},
+					"Key": "CreatorThumbnailSummaryClean"
 				},
 				{
 					"Source": {
@@ -7987,15 +8104,6 @@
 						"Text": "UE 保存资产失败"
 					},
 					"Key": "UEFailedToSaveTheAsset"
-				},
-				{
-					"Source": {
-						"Text": "UE import target"
-					},
-					"Translation": {
-						"Text": "UE 导入目标"
-					},
-					"Key": "UEImportTarget2"
 				},
 				{
 					"Source": {
@@ -8068,15 +8176,6 @@
 						"Text": "上游库信息缺字段或超出支持范围"
 					},
 					"Key": "UpstreamLibraryMetadataIsMissingFieldsOrOutsideThe"
-				},
-				{
-					"Source": {
-						"Text": "Use Add → Set Game Extract Paths to configure the game; choose the UE import target in Settings → Import Options"
-					},
-					"Translation": {
-						"Text": "使用“添加”→“设置游戏解压路径”配置游戏；在“设置”→“导入选项”中选择 UE 导入目标"
-					},
-					"Key": "UseAddBindExistingExtractedFolder"
 				},
 				{
 					"Source": {
@@ -8716,15 +8815,6 @@
 						"Text": "{0} — {1}"
 					},
 					"Key": "SkeletonPreviewConflict"
-				},
-				{
-					"Source": {
-						"Text": "{0} → {1}"
-					},
-					"Translation": {
-						"Text": "{0} → {1}"
-					},
-					"Key": "ExtractTarget"
 				},
 				{
 					"Source": {

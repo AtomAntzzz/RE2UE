@@ -9,6 +9,7 @@
 #include "Widgets/Views/SListView.h"
 
 DECLARE_DELEGATE_OneParam(FOnRELibraryCreated, const FString&);
+DECLARE_DELEGATE_OneParam(FOnREThumbnailSourceChanged, const FString&);
 
 class SRELibraryCreator : public SCompoundWidget
 {
@@ -23,11 +24,19 @@ public:
 		SLATE_ARGUMENT(FString, NativePlatform)
 		SLATE_ARGUMENT(FString, ThumbnailDirectory)
 		SLATE_EVENT(FSimpleDelegate, OnThumbnailsUpdated)
+		SLATE_EVENT(FOnREThumbnailSourceChanged, OnSourceRootChanged)
 	SLATE_END_ARGS()
 
 	void Construct(const FArguments& Args);
+	static bool IsSupportedThumbnailType(const FString& Type);
 	static void RenderThumbnailList(const TArray<FString>& Args);
 	static void StopThumbnailList();
+	bool IsBusy() const;
+	bool CanGenerateThumbnails() const;
+	bool StartSelectedThumbnails(const TArray<TSharedPtr<FREAssetEntry>>& Entries, bool bOverwriteExisting);
+	const FText& GetStatusText() const { return Status; }
+	int32 GetGeneratedThumbnails() const { return GeneratedThumbnails; }
+	int32 GetFailedThumbnails() const { return ThumbnailErrors.Num(); }
 	virtual void Tick(const FGeometry& Geometry, double Time, float DeltaTime) override;
 	virtual ~SRELibraryCreator() override;
 
@@ -68,6 +77,7 @@ private:
 	TArray<TSharedPtr<FGameOption>> GameOptions;
 	TSharedPtr<FREAssetLibrary> MaintenanceLibrary;
 	FSimpleDelegate ThumbnailsUpdated;
+	FOnREThumbnailSourceChanged SourceRootChanged;
 	FString NativePlatform;
 	TArray<TSharedPtr<FString>> NativePlatformOptions;
 	TSharedPtr<SComboBox<TSharedPtr<FString>>> NativePlatformCombo;
@@ -79,9 +89,7 @@ private:
 	TArray<TSharedPtr<ERELibraryCreationSource>> SourceOptions;
 	TArray<TSharedPtr<FREAssetEntry>> VisibleEntries, ThumbnailEntries;
 	TArray<TSharedPtr<FString>> ThumbnailErrors, SourceWarnings;
-	TSharedPtr<SListView<TSharedPtr<FString>>> WarningList;
 	TSharedPtr<SListView<TSharedPtr<FREAssetEntry>>> EntryList;
-	TSharedPtr<SListView<TSharedPtr<FString>>> ErrorList;
 	TSharedPtr<FRELibraryWork, ESPMode::ThreadSafe> Work;
 	TSharedPtr<FREMaterialResolver> ThumbnailMaterialResolver;
 	TSharedPtr<class FRELibraryThumbnailScene> ThumbnailScene;
@@ -90,12 +98,11 @@ private:
 	EOperation Operation = EOperation::Idle;
 	FString Search;
 	int32 ThumbnailIndex = 0, GeneratedThumbnails = 0, ExistingThumbnails = 0;
-	bool bHasPreview = false, bGenerateThumbnails = false;
+	bool bHasPreview = false, bGenerateThumbnails = false, bOverwriteThumbnails = false;
 	bool bCloseRequested = false, bWindowHooked = false;
 
-	bool IsBusy() const;
-	bool CanGenerateThumbnails() const;
 	void InvalidatePreview();
+	void NotifySourceRootChanged();
 	void RefreshNativePlatforms();
 	void RefreshEntries();
 	FText PreviewSummary() const;

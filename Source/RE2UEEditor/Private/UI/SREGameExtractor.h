@@ -8,17 +8,21 @@
 #include "Widgets/SCompoundWidget.h"
 
 DECLARE_DELEGATE(FOnREGameExtracted);
+DECLARE_DELEGATE_RetVal_TwoParams(bool, FOnREBindingChanged, const FRESourceBinding&, FString&);
 
 class SREGameExtractor : public SCompoundWidget
 {
 public:
 	SLATE_BEGIN_ARGS(SREGameExtractor)
+		: _DefaultToSelected(false)
 		{
 		}
 		SLATE_ARGUMENT(TSharedPtr<FREAssetLibrary>, Library)
 		SLATE_ARGUMENT(FRESourceBinding, Binding)
 		SLATE_ARGUMENT(TArray<FString>, SelectedKeys)
+		SLATE_ARGUMENT(bool, DefaultToSelected)
 		SLATE_EVENT(FOnREGameExtracted, OnExtracted)
+		SLATE_EVENT(FOnREBindingChanged, OnBindingChanged)
 	SLATE_END_ARGS()
 
 	void Construct(const FArguments& Args);
@@ -62,17 +66,31 @@ private:
 	FString DependencyDetails;
 	FString CatalogPath;
 	FOnREGameExtracted OnExtracted;
+	FOnREBindingChanged OnBindingChanged;
+	TSharedPtr<class SBox> PakChoicesContainer;
 	FString PathFilter;
+	FString PathError;
 	FString ReportPath;
 	FText Status;
 	bool bOnlySelected = false;
 	bool bReplaceExisting = false;
 	bool bExtracting = false;
 	bool bPreviewReady = false;
+	bool bAutoExtractAfterPreview = false;
 	bool bOpenFolderWhenFinished = true;
+	bool bWindowHooked = false;
+	bool bCloseRequested = false;
 
 	FReply Preview();
 	FReply Extract();
+	FReply StartExtractAction();
+	FReply BrowseExecutable();
+	FReply BrowseExtractFolder();
+	void RefreshArchives();
+	void ApplyPathChanges(bool bRescanPaks);
+	bool CanRunPreview() const;
+	bool CanRunExtract() const;
+	bool HasDependencySummary() const;
 	void InvalidatePreview();
 	void WriteReport(const FString& OverallError);
 	TSharedRef<SWidget> MakeChoices(const TArray<TSharedPtr<FChoice>>& Choices);

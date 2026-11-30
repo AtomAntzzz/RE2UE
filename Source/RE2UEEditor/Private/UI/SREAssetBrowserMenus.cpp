@@ -1,5 +1,6 @@
 #include "SREAssetBrowser.h"
 #include "SREGameExtractor.h"
+#include "SRELibraryCreator.h"
 #include "RE2UESubsystem.h"
 #include "Editor.h"
 #include "Framework/MultiBox/MultiBoxBuilder.h"
@@ -11,9 +12,6 @@
 #include "ISettingsModule.h"
 #include "HAL/PlatformProcess.h"
 #include "Framework/Application/SlateApplication.h"
-#include "ContentBrowserModule.h"
-#include "IContentBrowserSingleton.h"
-#include "Misc/PackageName.h"
 #include "Widgets/Layout/SWrapBox.h"
 #include "Widgets/Text/STextBlock.h"
 
@@ -21,8 +19,7 @@ bool SREAssetBrowser::CanRunSelection() const
 {
 	const TSharedPtr<SREGameExtractor> ExtractWidget = Extractor.Pin();
 	return Library && !Loading.IsValid() && !bTaskWasRunning && (!ExtractWidget || !ExtractWidget->IsBusy()) &&
-	       !GEditor->GetEditorSubsystem<URE2UESubsystem>()->GetBinding(BindingId).Root.IsEmpty() &&
-	       !SelectionRequest().ImportRoot.IsEmpty() && !SelectionRequest().AssetKeys.IsEmpty();
+	       (!InlineThumbnailRunner || !InlineThumbnailRunner->IsBusy()) && !SelectionRequest().AssetKeys.IsEmpty();
 }
 
 FText SREAssetBrowser::ActionHint(bool bImport) const
@@ -32,7 +29,7 @@ FText SREAssetBrowser::ActionHint(bool bImport) const
 		return NSLOCTEXT("RE2UE", "WaitForTheLibraryToFinishLoading", "Wait for the library to finish loading");
 	}
 	const TSharedPtr<SREGameExtractor> ExtractWidget = Extractor.Pin();
-	if (bTaskWasRunning || (ExtractWidget && ExtractWidget->IsBusy()))
+	if (bTaskWasRunning || (ExtractWidget && ExtractWidget->IsBusy()) || (InlineThumbnailRunner && InlineThumbnailRunner->IsBusy()))
 	{
 		return NSLOCTEXT("RE2UE",
 		    "ATaskIsRunningWaitOrCancelBeforeRunning",
@@ -42,16 +39,15 @@ FText SREAssetBrowser::ActionHint(bool bImport) const
 	{
 		return NSLOCTEXT("RE2UE", "SelectAnAssetLibraryFirst", "Select an asset library first");
 	}
-	if (GEditor->GetEditorSubsystem<URE2UESubsystem>()->GetBinding(BindingId).Root.IsEmpty() ||
-	    SelectionRequest().ImportRoot.IsEmpty())
-	{
-		return NSLOCTEXT("RE2UE",
-		    "UseAddBindExistingExtractedFolder",
-		    "Use Add → Set Game Extract Paths to configure the game; choose the UE import target in Settings → Import Options");
-	}
 	if (SelectionRequest().AssetKeys.IsEmpty())
 	{
 		return NSLOCTEXT("RE2UE", "SelectAssetsFirst", "Select assets first");
+	}
+	if (GEditor->GetEditorSubsystem<URE2UESubsystem>()->GetBinding(BindingId).Root.IsEmpty())
+	{
+		return NSLOCTEXT("RE2UE",
+		    "ClickToSetExtractedFolderFirst",
+		    "Extracted game folder is not set yet; click to choose it first");
 	}
 	if (!bImport)
 	{
@@ -557,17 +553,6 @@ TSharedRef<SWidget> SREAssetBrowser::SettingsMenu()
 	    EUserInterfaceActionType::ToggleButton);
 	Menu.EndSection();
 
-	Menu.BeginSection(TEXT("ImportOptions"),
-	    NSLOCTEXT("RE2UE", "ImportOptionsHeading", "Import Options"));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "UEImportTarget", "Import Folder…"),
-	    NSLOCTEXT("RE2UE",
-	        "RootFolderForOriginalPathImportsFlatImportAsks",
-	        "Choose the Content Browser folder for original-path imports. Flat Import asks for its own folder."),
-	    FSlateIcon(),
-	    FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::ChooseImportTarget),
-	        FCanExecuteAction::CreateSPLambda(this, [this] { return Library && !Loading.IsValid(); })));
-	Menu.EndSection();
-
 	return Menu.MakeWidget();
 }
 
@@ -945,44 +930,3 @@ TSharedRef<SWidget> SREAssetBrowser::PathMenu(const FString& Parent, bool bRecen
 	}
 	return Menu.MakeWidget();
 }
-
-// clang-format off
-void SREAssetBrowser::ChooseImportTarget()
-{
-	auto Window = SNew(SWindow).Title(NSLOCTEXT("RE2UE", "UEImportTarget2", "UE import target")).ClientSize(FVector2D(500, 500));
-	const FString Id = BindingId;
-	auto Selected = MakeShared<FString>(GEditor->GetEditorSubsystem<URE2UESubsystem>()->GetBinding(Id).ImportRoot);
-	auto Error = MakeShared<FString>();
-	FPathPickerConfig Config;
-	Config.DefaultPath = *Selected;
-	Config.bAllowReadOnlyFolders = false;
-	Config.bAddDefaultPath = true;
-	Config.OnPathSelected = FOnPathSelected::CreateLambda([Selected](const FString& Path) { *Selected = Path; });
-	Window->SetContent(SNew(SVerticalBox)
-	+ SVerticalBox::Slot().AutoHeight().Padding(8)
-	[
-		SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "RootFolderForOriginalPathImportsFlatImportAsks", "Choose the Content Browser folder for original-path imports. Flat Import asks for its own folder."))
-	]
-	+ SVerticalBox::Slot().FillHeight(1)
-	[
-		FModuleManager::LoadModuleChecked<FContentBrowserModule>(TEXT("ContentBrowser")).Get().CreatePathPicker(Config)
-	]
-	+ SVerticalBox::Slot().AutoHeight().Padding(8)
-	[
-		SNew(STextBlock).Text_Lambda([Error] { return FText::FromString(*Error); })
-	]
-	+ SVerticalBox::Slot().AutoHeight().Padding(8)
-	[
-		SNew(SButton).Text(NSLOCTEXT("RE2UE", "Save", "Save")).OnClicked_Lambda([Id,Selected,Error,Weak=TWeakPtr<SWindow>(Window)]
-		{
-			auto* Service = GEditor->GetEditorSubsystem<URE2UESubsystem>();
-			auto Binding = Service->GetBinding(Id);
-			Binding.ImportRoot = *Selected;
-			if (Service->SetBinding(Binding, *Error))Weak.Pin()->RequestDestroyWindow();
-			return FReply::Handled();
-		})
-	]);
-	Windows.Add(Window);
-	FSlateApplication::Get().AddWindow(Window);
-}
-// clang-format on

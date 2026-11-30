@@ -36,16 +36,16 @@ namespace
 		return false;
 	}
 
-	TSharedPtr<SWidget> FindControl(const TSharedRef<SWidget>& Widget, const FString& Type, const FText& Label = FText::GetEmpty())
+	TSharedPtr<SWidget> FindControl(const TSharedRef<SWidget>& Widget, const FString& Type, const FText& Label = FText::GetEmpty(), FName Tag = NAME_None)
 	{
-		if (Widget->GetTypeAsString() == Type && (Label.IsEmpty() || ContainsText(Widget, Label)))
+		if (Widget->GetTypeAsString() == Type && (Label.IsEmpty() || ContainsText(Widget, Label)) && (Tag.IsNone() || Widget->GetTag() == Tag))
 		{
 			return Widget;
 		}
 		FChildren* Children = Widget->GetChildren();
 		for (int32 Index = 0; Index < Children->Num(); ++Index)
 		{
-			TSharedPtr<SWidget> Found = FindControl(Children->GetChildAt(Index), Type, Label);
+			TSharedPtr<SWidget> Found = FindControl(Children->GetChildAt(Index), Type, Label, Tag);
 			if (Found)
 			{
 				return Found;
@@ -137,7 +137,7 @@ bool FREGameExtractorInteractionTest::RunTest(const FString&)
 	auto SelectedToggle = StaticCastSharedPtr<SCheckBox>(FindControl(Extractor, TEXT("SCheckBox"), NSLOCTEXT("RE2UE", "ExtractSelectedOnly", "Only assets selected in the browser")));
 	auto ReplaceToggle = StaticCastSharedPtr<SCheckBox>(FindControl(Extractor, TEXT("SCheckBox"), NSLOCTEXT("RE2UE", "ExtractReplaceExisting", "Replace existing files")));
 	auto PakToggle = StaticCastSharedPtr<SCheckBox>(FindControl(Extractor, TEXT("SCheckBox"), FText::FromString(FPaths::GetCleanFilename(PakPath))));
-	auto Filter = StaticCastSharedPtr<SEditableTextBox>(FindControl(Extractor, TEXT("SEditableTextBox")));
+	auto Filter = StaticCastSharedPtr<SEditableTextBox>(FindControl(Extractor, TEXT("SEditableTextBox"), FText::GetEmpty(), TEXT("RE2UE.ExtractPathFilter")));
 	if (!TestTrue(TEXT("Find user-facing extraction controls"), MeshToggle && SelectedToggle && ReplaceToggle && PakToggle && Filter))
 	{
 		return false;
@@ -287,6 +287,29 @@ bool FREGameExtractorInteractionTest::RunTest(const FString&)
 	TestTrue(TEXT("Original malformed supplement still exists"), FFileHelper::LoadFileToString(PreservedCatalog, *CatalogPath));
 	TestEqual(TEXT("Catalog load failure never overwrites original contents"), PreservedCatalog, BrokenCatalog);
 	TestTrue(TEXT("Ignored supplemental catalog is reported"), InvalidCatalogExtractor->Plan.Issues.ContainsByPredicate([&](const FREPakIssue& Issue) { return Issue.ResourcePath == CatalogPath; }));
+
+	// Verify browser-selected default and direct one-click Extract (auto-preview then extract).
+	FRESourceBinding DirectBinding = Binding;
+	DirectBinding.Game = TEXT("TEST");
+	DirectBinding.Root = Root / TEXT("DirectExtract");
+	auto DirectExtractor = SNew(SREGameExtractor).Library(Library).Binding(DirectBinding).SelectedKeys(TArray<FString>{(*Selected)->Key}).DefaultToSelected(true);
+	DirectExtractor->bOpenFolderWhenFinished = false;
+	TestTrue(TEXT("Browser selection defaults to Only Selected when requested"), DirectExtractor->bOnlySelected);
+	TestFalse(TEXT("Preview is not ready initially"), DirectExtractor->bPreviewReady);
+	TestTrue(TEXT("Direct Extract is enabled before manual Preview"), DirectExtractor->CanRunExtract());
+	DirectExtractor->StartExtractAction();
+	TestTrue(TEXT("Direct Extract starts preview phase"), DirectExtractor->Future.IsValid() && DirectExtractor->bAutoExtractAfterPreview);
+	DirectExtractor->Future.Wait();
+	DirectExtractor->Tick(FGeometry(), 0, 0);
+	TestTrue(TEXT("Preview phase transitions automatically into Extract"), DirectExtractor->Future.IsValid() && DirectExtractor->bExtracting);
+	DirectExtractor->Future.Wait();
+	DirectExtractor->Tick(FGeometry(), 0, 0);
+	TestFalse(TEXT("Direct Extract finishes cleanly"), DirectExtractor->IsBusy());
+	TestEqual(TEXT("Direct Extract writes selected texture and streaming companion"), DirectExtractor->Work->CompletedFiles.load(), 2);
+	if (!DirectExtractor->ReportPath.IsEmpty())
+	{
+		IFileManager::Get().Delete(*DirectExtractor->ReportPath);
+	}
 	return true;
 }
 

@@ -3,12 +3,18 @@
 #include "Formats/REPakCategories.h"
 #include "Operations/REExtractionDependencies.h"
 #include "Operations/REExtractionCatalog.h"
+#include "DesktopPlatformModule.h"
+#include "Framework/Application/SlateApplication.h"
+#include "IDesktopPlatform.h"
 #include "Misc/FileHelper.h"
 #include "HAL/FileManager.h"
 #include "Async/Async.h"
 #include "HAL/PlatformProcess.h"
 #include "Misc/Paths.h"
+#include "SPrimaryButton.h"
 #include "Styling/AppStyle.h"
+#include "Styling/StyleColors.h"
+#include "Widgets/Images/SImage.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Input/SCheckBox.h"
 #include "Widgets/Input/SEditableTextBox.h"
@@ -16,7 +22,9 @@
 #include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SExpandableArea.h"
+#include "Widgets/Layout/SSeparator.h"
 #include "Widgets/Notifications/SProgressBar.h"
+#include "Widgets/SWindow.h"
 #include "Widgets/Text/STextBlock.h"
 
 // clang-format off
@@ -26,17 +34,9 @@ void SREGameExtractor::Construct(const FArguments& Args)
 	Binding = Args._Binding;
 	CatalogPath = RE2UE::ExtractionCatalogPath(*Library, Binding);
 	SelectedKeys.Append(Args._SelectedKeys);
+	bOnlySelected = Args._DefaultToSelected && !SelectedKeys.IsEmpty();
 	OnExtracted = Args._OnExtracted;
-	TArray<FString> PakPaths;
-	FString Error;
-	FREPakSet::ScanDirectory(FPaths::GetPath(Binding.GameExecutable), PakPaths, Error);
-	for (const FString& Path : PakPaths)
-	{
-		auto Choice = MakeShared<FChoice>();
-		Choice->Value = Path;
-		Choice->Label = FText::FromString(FPaths::GetCleanFilename(Path));
-		PakChoices.Add(Choice);
-	}
+	OnBindingChanged = Args._OnBindingChanged;
 	TArray<FString> Categories;
 	RE2UE::PakCategories().GetKeys(Categories);
 	Categories.Sort();
@@ -47,7 +47,6 @@ void SREGameExtractor::Construct(const FArguments& Args)
 		Choice->Label = FText::FromString(Category);
 		CategoryChoices.Add(Choice);
 	}
-	Status = Error.IsEmpty() ? NSLOCTEXT("RE2UE", "ExtractChoose", "Choose categories and archives, then preview the extraction.") : FText::FromString(Error);
 	ChildSlot
 	[
 		SNew(SBorder).Padding(16).BorderImage(FAppStyle::GetBrush("Brushes.Panel"))
@@ -55,11 +54,79 @@ void SREGameExtractor::Construct(const FArguments& Args)
 			SNew(SVerticalBox)
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
 			[
-				SNew(STextBlock).Text(FText::Format(NSLOCTEXT("RE2UE", "ExtractTarget", "{0} → {1}"), FText::FromString(Binding.Game), FText::FromString(Binding.Root)))
+				SNew(SVerticalBox).IsEnabled_Lambda([this] { return !Future.IsValid(); })
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)
+					[
+						SNew(SBox).WidthOverride(110).HAlign(HAlign_Right)
+						[
+							SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractGameExeLabel", "Game EXE"))
+						]
+					]
+					+ SHorizontalBox::Slot().FillWidth(1)
+					[
+						SNew(SEditableTextBox)
+						.HintText(NSLOCTEXT("RE2UE", "ExtractGameExeHint", "Select the game executable containing the PAK files"))
+						.Text_Lambda([this] { return FText::FromString(Binding.GameExecutable); })
+						.OnTextChanged_Lambda([this](const FText& Text) { Binding.GameExecutable = Text.ToString().TrimStartAndEnd().TrimQuotes(); })
+						.OnTextCommitted_Lambda([this](const FText&, ETextCommit::Type) { ApplyPathChanges(true); })
+					]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0, 0, 0)
+					[
+						SNew(SButton).Text(FText::FromString(TEXT("…")))
+						.ToolTipText(NSLOCTEXT("RE2UE", "SelectGameExecutable", "Select the game executable"))
+						.OnClicked(this, &SREGameExtractor::BrowseExecutable)
+					]
+				]
+				+ SVerticalBox::Slot().AutoHeight()
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)
+					[
+						SNew(SBox).WidthOverride(110).HAlign(HAlign_Right)
+						[
+							SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractFolderLabel", "Extract Folder"))
+						]
+					]
+					+ SHorizontalBox::Slot().FillWidth(1)
+					[
+						SNew(SEditableTextBox)
+						.HintText(NSLOCTEXT("RE2UE", "ExtractFolderHint", "Output folder for extracted natives"))
+						.Text_Lambda([this] { return FText::FromString(Binding.Root); })
+						.OnTextChanged_Lambda([this](const FText& Text) { Binding.Root = Text.ToString().TrimStartAndEnd().TrimQuotes(); })
+						.OnTextCommitted_Lambda([this](const FText&, ETextCommit::Type) { ApplyPathChanges(false); })
+					]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0, 0, 0)
+					[
+						SNew(SButton).ButtonStyle(FAppStyle::Get(), TEXT("SimpleButton"))
+						.ToolTipText(NSLOCTEXT("RE2UE", "SelectTheExtractedRootFolderContainingNatives", "Select the Extracted Root Folder Containing Natives"))
+						.OnClicked(this, &SREGameExtractor::BrowseExtractFolder)
+						[
+							SNew(SImage).Image(FAppStyle::GetBrush(TEXT("Icons.FolderOpen")))
+						]
+					]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0, 0, 0)
+					[
+						SNew(SButton).ButtonStyle(FAppStyle::Get(), TEXT("SimpleButton"))
+						.Text(NSLOCTEXT("RE2UE", "OpenExtractFolderShort", "Open"))
+						.ToolTipText(NSLOCTEXT("RE2UE", "OpenExtractFolder", "Open Extract Folder"))
+						.IsEnabled_Lambda([this] { return !Binding.Root.IsEmpty() && IFileManager::Get().DirectoryExists(*Binding.Root); })
+						.OnClicked_Lambda([this] { FPlatformProcess::ExploreFolder(*Binding.Root); return FReply::Handled(); })
+					]
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(120, 4, 0, 0)
+				[
+					SNew(STextBlock).AutoWrapText(true).ColorAndOpacity(FStyleColors::Warning)
+					.Visibility_Lambda([this] { return PathError.IsEmpty() ? EVisibility::Collapsed : EVisibility::Visible; })
+					.Text_Lambda([this] { return FText::FromString(PathError); })
+				]
 			]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
 			[
 				SNew(SEditableTextBox)
+				.Tag(TEXT("RE2UE.ExtractPathFilter"))
 				.IsEnabled_Lambda([this] { return !Future.IsValid(); })
 				.HintText(NSLOCTEXT("RE2UE", "ExtractPathFilter", "Filter by source path (optional)"))
 				.OnTextChanged_Lambda([this](const FText& Text) { PathFilter = Text.ToString(); InvalidatePreview(); })
@@ -77,21 +144,34 @@ void SREGameExtractor::Construct(const FArguments& Args)
 				[
 					SNew(SVerticalBox)
 					+ SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractArchives", "Archives (patches take priority)"))]
-					+ SVerticalBox::Slot().FillHeight(1)[MakeChoices(PakChoices)]
+					+ SVerticalBox::Slot().FillHeight(1)[SAssignNew(PakChoicesContainer, SBox)]
 				]
 			]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 4)
 			[
 				SNew(STextBlock).AutoWrapText(true)
-				.Text(NSLOCTEXT("RE2UE", "ExtractDependencyFilterHint", "Categories, paths and browser selection choose the starting files. DD2 material and texture dependencies are included automatically."))
+				.Text(NSLOCTEXT("RE2UE", "ExtractDependencyFilterHintGeneral", "Categories, paths and browser selection choose the starting files. Material, texture and related dependencies are included automatically."))
 			]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 6)
 			[
 				SNew(SCheckBox)
 				.IsEnabled_Lambda([this] { return !Future.IsValid() && !SelectedKeys.IsEmpty(); })
 				.IsChecked_Lambda([this] { return bOnlySelected ? ECheckBoxState::Checked : ECheckBoxState::Unchecked; })
 				.OnCheckStateChanged_Lambda([this](ECheckBoxState State) { bOnlySelected = State == ECheckBoxState::Checked; InvalidatePreview(); })
-				[SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractSelectedOnly", "Only assets selected in the browser"))]
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth()
+					[
+						SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractSelectedOnly", "Only assets selected in the browser"))
+					]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(6, 0, 0, 0)
+					[
+						SNew(STextBlock)
+						.Visibility(SelectedKeys.IsEmpty() ? EVisibility::Collapsed : EVisibility::Visible)
+						.ColorAndOpacity(FSlateColor::UseSubduedForeground())
+						.Text(FText::Format(NSLOCTEXT("RE2UE", "ExtractSelectedCount", "({0})"), FText::AsNumber(SelectedKeys.Num())))
+					]
+				]
 			]
 			+ SVerticalBox::Slot().AutoHeight()
 			[
@@ -100,14 +180,14 @@ void SREGameExtractor::Construct(const FArguments& Args)
 				.OnCheckStateChanged_Lambda([this](ECheckBoxState State) { bReplaceExisting = State == ECheckBoxState::Checked; })
 				[SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractReplaceExisting", "Replace existing files"))]
 			]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 6)
 			[
 				SNew(SCheckBox)
 				.IsChecked(ECheckBoxState::Checked)
 				.OnCheckStateChanged_Lambda([this](ECheckBoxState State) { bOpenFolderWhenFinished = State == ECheckBoxState::Checked; })
 				[SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractOpenWhenFinished", "Open extract folder when finished"))]
 			]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 6)
 			[
 				SNew(SProgressBar)
 				.Visibility_Lambda([this] { return Future.IsValid() ? EVisibility::Visible : EVisibility::Collapsed; })
@@ -132,7 +212,7 @@ void SREGameExtractor::Construct(const FArguments& Args)
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 4)
 			[
 				SNew(SExpandableArea)
-				.Visibility_Lambda([this] { return bPreviewReady && Binding.Game.Equals(TEXT("DD2"), ESearchCase::IgnoreCase) ? EVisibility::Visible : EVisibility::Collapsed; })
+				.Visibility_Lambda([this] { return HasDependencySummary() ? EVisibility::Visible : EVisibility::Collapsed; })
 				.InitiallyCollapsed(true)
 				.HeaderContent()
 				[
@@ -146,52 +226,76 @@ void SREGameExtractor::Construct(const FArguments& Args)
 				]
 				.BodyContent()
 				[
-					SNew(SBox).MaxDesiredHeight(160)
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0, 0, 0, 4)
 					[
-						SNew(SScrollBox)
-						+ SScrollBox::Slot()[SNew(STextBlock).AutoWrapText(true).Text_Lambda([this] { return FText::FromString(DependencyDetails); })]
+						SNew(SButton).ButtonStyle(FAppStyle::Get(), TEXT("SimpleButton"))
+						.Text(NSLOCTEXT("RE2UE", "ExtractOpenCatalog", "Open Supplemental Catalog"))
+						.Visibility_Lambda([this] { return IFileManager::Get().FileExists(*CatalogPath) ? EVisibility::Visible : EVisibility::Collapsed; })
+						.OnClicked_Lambda([this] { FPlatformProcess::LaunchFileInDefaultExternalApplication(*CatalogPath); return FReply::Handled(); })
+					]
+					+ SVerticalBox::Slot().AutoHeight()
+					[
+						SNew(SBox).MaxDesiredHeight(160)
+						[
+							SNew(SScrollBox)
+							+ SScrollBox::Slot()[SNew(STextBlock).AutoWrapText(true).Text_Lambda([this] { return FText::FromString(DependencyDetails); })]
+						]
 					]
 				]
 			]
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0, 8, 0, 0)
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
+			[
+				SNew(SSeparator)
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)
 			[
 				SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 				[
-					SNew(SButton).Text(NSLOCTEXT("RE2UE", "ExtractOpenCatalog", "Open Supplemental Catalog"))
-					.IsEnabled_Lambda([this] { return IFileManager::Get().FileExists(*CatalogPath); })
-					.OnClicked_Lambda([this] { FPlatformProcess::LaunchFileInDefaultExternalApplication(*CatalogPath); return FReply::Handled(); })
-				]
-				+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0)
-				[
-					SNew(SButton).Text(NSLOCTEXT("RE2UE", "ExtractOpenReport", "Open Report"))
-					.IsEnabled_Lambda([this] { return !ReportPath.IsEmpty(); })
+					SNew(SButton).ButtonStyle(FAppStyle::Get(), TEXT("SimpleButton"))
+					.Text(NSLOCTEXT("RE2UE", "ExtractOpenReport", "Open Report"))
+					.Visibility_Lambda([this] { return ReportPath.IsEmpty() ? EVisibility::Collapsed : EVisibility::Visible; })
 					.OnClicked_Lambda([this] { FPlatformProcess::LaunchFileInDefaultExternalApplication(*ReportPath); return FReply::Handled(); })
+				]
+				+ SHorizontalBox::Slot().FillWidth(1)
+				[
+					SNullWidget::NullWidget
 				]
 				+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0)
 				[
 					SNew(SButton).Text(NSLOCTEXT("RE2UE", "ExtractPreview", "Preview"))
-					.IsEnabled_Lambda([this] { return !Future.IsValid() && !PakChoices.IsEmpty(); }).OnClicked(this, &SREGameExtractor::Preview)
+					.IsEnabled(this, &SREGameExtractor::CanRunPreview)
+					.OnClicked_Lambda([this] { bAutoExtractAfterPreview = false; return Preview(); })
 				]
 				+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0)
 				[
-					SNew(SButton).ButtonStyle(FAppStyle::Get(), "PrimaryButton").Text(NSLOCTEXT("RE2UE", "ExtractNow", "Extract"))
-					.IsEnabled_Lambda([this] { return !Future.IsValid() && bPreviewReady && !Plan.Items.IsEmpty(); }).OnClicked(this, &SREGameExtractor::Extract)
+					SNew(SPrimaryButton).Text(NSLOCTEXT("RE2UE", "ExtractNow", "Extract"))
+					.IsEnabled(this, &SREGameExtractor::CanRunExtract)
+					.OnClicked(this, &SREGameExtractor::StartExtractAction)
 				]
-				+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0)
+				+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0, 0, 0)
 				[
-					SNew(SButton).Text(NSLOCTEXT("RE2UE", "CancelTask", "Cancel"))
-					.IsEnabled_Lambda([this] { return Future.IsValid() && !Work->bCancel.load(); })
-					.OnClicked_Lambda([this] { Work->bCancel = true; return FReply::Handled(); })
-				]
-				+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0)
-				[
-					SNew(SButton).Text(NSLOCTEXT("RE2UE", "OpenExtractFolder", "Open Extract Folder"))
-					.OnClicked_Lambda([this] { FPlatformProcess::ExploreFolder(*Binding.Root); return FReply::Handled(); })
+					SNew(SButton)
+					.Text_Lambda([this] { return Future.IsValid() ? NSLOCTEXT("RE2UE", "CancelTask", "Cancel") : NSLOCTEXT("RE2UE", "Close", "Close"); })
+					.IsEnabled_Lambda([this] { return !Future.IsValid() || !Work->bCancel.load(); })
+					.OnClicked_Lambda([this]
+					{
+						if (Future.IsValid())
+						{
+							Work->bCancel = true;
+						}
+						else if (const TSharedPtr<SWindow> Window = FSlateApplication::Get().FindWidgetWindow(SharedThis(this)))
+						{
+							Window->RequestDestroyWindow();
+						}
+						return FReply::Handled();
+					})
 				]
 			]
 		]
 	];
+	RefreshArchives();
 }
 
 TSharedRef<SWidget> SREGameExtractor::MakeChoices(const TArray<TSharedPtr<FChoice>>& Choices)
@@ -261,6 +365,7 @@ SREGameExtractor::~SREGameExtractor()
 void SREGameExtractor::InvalidatePreview()
 {
 	bPreviewReady = false;
+	bAutoExtractAfterPreview = false;
 	Plan = FREPakExtractPlan();
 	DependencyReport = FREExtractionDependencyReport();
 	DependencyDetails.Reset();
@@ -273,6 +378,140 @@ void SREGameExtractor::InvalidatePreview()
 	{
 		Choice->Bytes = 0;
 	}
+}
+
+void SREGameExtractor::RefreshArchives()
+{
+	PakChoices.Reset();
+	FString Error;
+	if (Binding.GameExecutable.IsEmpty())
+	{
+		Status = NSLOCTEXT("RE2UE", "ExtractChooseExeFirst", "Choose the game EXE and extract folder to scan archives.");
+	}
+	else
+	{
+		TArray<FString> PakPaths;
+		FREPakSet::ScanDirectory(FPaths::GetPath(Binding.GameExecutable), PakPaths, Error);
+		for (const FString& Path : PakPaths)
+		{
+			auto Choice = MakeShared<FChoice>();
+			Choice->Value = Path;
+			Choice->Label = FText::FromString(FPaths::GetCleanFilename(Path));
+			PakChoices.Add(Choice);
+		}
+		Status = Error.IsEmpty()
+		             ? NSLOCTEXT("RE2UE", "ExtractChooseReady", "Choose categories and archives, then preview or extract.")
+		             : FText::FromString(Error);
+	}
+	if (PakChoicesContainer)
+	{
+		PakChoicesContainer->SetContent(MakeChoices(PakChoices));
+	}
+}
+
+void SREGameExtractor::ApplyPathChanges(bool bRescanPaks)
+{
+	CatalogPath = RE2UE::ExtractionCatalogPath(*Library, Binding);
+	InvalidatePreview();
+	PathError.Reset();
+	if (OnBindingChanged.IsBound() && !Binding.Root.IsEmpty())
+	{
+		OnBindingChanged.Execute(Binding, PathError);
+	}
+	if (bRescanPaks)
+	{
+		RefreshArchives();
+	}
+}
+
+FReply SREGameExtractor::BrowseExecutable()
+{
+	IDesktopPlatform* Desktop = FDesktopPlatformModule::Get();
+	if (!Desktop)
+	{
+		return FReply::Handled();
+	}
+	TArray<FString> Files;
+	if (Desktop->OpenFileDialog(FSlateApplication::Get().FindBestParentWindowHandleForDialogs(SharedThis(this)),
+	        NSLOCTEXT("RE2UE", "SelectGameExecutable", "Select the game executable").ToString(),
+	        FPaths::GetPath(Binding.GameExecutable),
+	        TEXT(""),
+	        TEXT("Game EXE|*.exe"),
+	        0,
+	        Files))
+	{
+		Binding.GameExecutable = FPaths::ConvertRelativePathToFull(Files[0]);
+		if (Binding.Root.IsEmpty())
+		{
+			Binding.Root = FPaths::GetPath(Binding.GameExecutable) / (Binding.Game + TEXT("_EXTRACT")) / TEXT("re_chunk_000");
+		}
+		ApplyPathChanges(true);
+	}
+	return FReply::Handled();
+}
+
+FReply SREGameExtractor::BrowseExtractFolder()
+{
+	IDesktopPlatform* Desktop = FDesktopPlatformModule::Get();
+	if (!Desktop)
+	{
+		return FReply::Handled();
+	}
+	FString Selected;
+	if (Desktop->OpenDirectoryDialog(FSlateApplication::Get().FindBestParentWindowHandleForDialogs(SharedThis(this)),
+	        NSLOCTEXT("RE2UE", "SelectTheExtractedRootFolderContainingNatives", "Select the Extracted Root Folder Containing Natives").ToString(),
+	        Binding.Root,
+	        Selected))
+	{
+		Binding.Root = Selected;
+		ApplyPathChanges(false);
+	}
+	return FReply::Handled();
+}
+
+bool SREGameExtractor::CanRunPreview() const
+{
+	return !Future.IsValid() && !PakChoices.IsEmpty() && !Binding.Root.IsEmpty() && PathError.IsEmpty();
+}
+
+bool SREGameExtractor::CanRunExtract() const
+{
+	if (!CanRunPreview())
+	{
+		return false;
+	}
+	const bool bHasPak = PakChoices.ContainsByPredicate([](const TSharedPtr<FChoice>& Choice) { return Choice->bSelected; });
+	const bool bHasCategory = CategoryChoices.ContainsByPredicate([](const TSharedPtr<FChoice>& Choice) { return Choice->bSelected; });
+	return bHasPak && bHasCategory;
+}
+
+bool SREGameExtractor::HasDependencySummary() const
+{
+	return bPreviewReady &&
+	       (Binding.Game.Equals(TEXT("DD2"), ESearchCase::IgnoreCase) || DependencyReport.AddedFiles > 0 || DependencyReport.MissingFiles > 0 ||
+	           !DependencyReport.Records.IsEmpty() || DependencyReport.UnresolvedMeshes > 0 || DependencyReport.AmbiguousMeshes > 0);
+}
+
+FReply SREGameExtractor::StartExtractAction()
+{
+	if (bPreviewReady && !Plan.Items.IsEmpty())
+	{
+		return Extract();
+	}
+	if (OnBindingChanged.IsBound() && !Binding.Root.IsEmpty())
+	{
+		PathError.Reset();
+		if (!OnBindingChanged.Execute(Binding, PathError))
+		{
+			return FReply::Handled();
+		}
+	}
+	Preview();
+	if (Future.IsValid())
+	{
+		bAutoExtractAfterPreview = true;
+	}
+	return FReply::Handled();
 }
 
 FReply SREGameExtractor::Preview()
@@ -387,110 +626,149 @@ FReply SREGameExtractor::Extract()
 void SREGameExtractor::Tick(const FGeometry& Geometry, double CurrentTime, float DeltaTime)
 {
 	SCompoundWidget::Tick(Geometry, CurrentTime, DeltaTime);
-	if (!Future.IsValid() || !Future.IsReady())
+	const TSharedPtr<SWindow> Window = FSlateApplication::Get().FindWidgetWindow(SharedThis(this));
+	if (Window && !bWindowHooked)
 	{
-		return;
-	}
-	FResult Result = Future.Get();
-	Future = TFuture<FResult>();
-	if (bExtracting)
-	{
-		const FText Outcome = Work->bCancel.load() ? NSLOCTEXT("RE2UE", "ExtractOutcomeCancelled", "Cancelled")
-		                                           : (!Result.bSuccess ? NSLOCTEXT("RE2UE", "ExtractOutcomeStopped", "Stopped") : NSLOCTEXT("RE2UE", "ExtractOutcomeFinished", "Finished"));
-		Status = FText::Format(NSLOCTEXT("RE2UE", "ExtractResultSummary", "{0}: {1} extracted, {2} existing files skipped, {3} failed, {4} missing; {5} preview issues. See Open Report for details."),
-		    Outcome,
-		    FText::AsNumber(Work->CompletedFiles.load()),
-		    FText::AsNumber(Work->SkippedFiles.load()),
-		    FText::AsNumber(Work->FailedFiles.load()),
-		    FText::AsNumber(Plan.MissingPaths.Num()),
-		    FText::AsNumber(Plan.Issues.Num()));
-		WriteReport(Result.Error);
-		if (Work->CompletedFiles.load() > 0)
+		Window->SetRequestDestroyWindowOverride(FRequestDestroyWindowOverride::CreateSPLambda(this,
+		    [this](const TSharedRef<SWindow>& Closing)
 		{
-			OnExtracted.ExecuteIfBound();
-		}
-		if (Result.bSuccess && bOpenFolderWhenFinished)
-		{
-			FPlatformProcess::ExploreFolder(*Binding.Root);
-		}
-	}
-	else if (Work->bCancel.load())
-	{
-		Status = NSLOCTEXT("RE2UE", "ExtractionCancelled", "Extraction cancelled.");
-	}
-	else if (!Result.bSuccess)
-	{
-		Plan = MoveTemp(Result.Plan);
-		Status = FText::FromString(Result.Error);
-		WriteReport(Result.Error);
-	}
-	else
-	{
-		Plan = MoveTemp(Result.Plan);
-		DependencyReport = MoveTemp(Result.DependencyReport);
-		for (int32 Index = 0; Index < FMath::Min(DependencyReport.Records.Num(), 100); ++Index)
-		{
-			const FREExtractionDependency& Dependency = DependencyReport.Records[Index];
-			DependencyDetails += Dependency.Kind + TEXT(" | ") + Dependency.Status + TEXT(" | ") + Dependency.ResourcePath + TEXT("\n  ") + Dependency.ReferencedBy + TEXT("\n");
-		}
-		if (DependencyReport.Records.Num() > 100)
-		{
-			DependencyDetails += NSLOCTEXT("RE2UE", "ExtractDependencyMore", "Showing the first 100 dependency records. Choose Open Report to view all records.").ToString();
-		}
-		if (Result.bCatalogLoaded)
-		{
-			FString CatalogError;
-			if (!RE2UE::SaveExtractionCatalog(CatalogPath, *Library, Binding, Result.CatalogPaths, CatalogError))
+			if (Future.IsValid())
 			{
-				Plan.Issues.Add({CatalogPath, FString(), CatalogError});
+				bCloseRequested = true;
+				bAutoExtractAfterPreview = false;
+				Work->bCancel = true;
+			}
+			else
+			{
+				Closing->SetRequestDestroyWindowOverride(FRequestDestroyWindowOverride());
+				Closing->RequestDestroyWindow();
+			}
+		}));
+		bWindowHooked = true;
+	}
+	if (Future.IsValid() && Future.IsReady())
+	{
+		FResult Result = Future.Get();
+		Future = TFuture<FResult>();
+		if (bExtracting)
+		{
+			const FText Outcome = Work->bCancel.load() ? NSLOCTEXT("RE2UE", "ExtractOutcomeCancelled", "Cancelled")
+			                                           : (!Result.bSuccess ? NSLOCTEXT("RE2UE", "ExtractOutcomeStopped", "Stopped") : NSLOCTEXT("RE2UE", "ExtractOutcomeFinished", "Finished"));
+			Status = FText::Format(NSLOCTEXT("RE2UE", "ExtractResultSummary", "{0}: {1} extracted, {2} existing files skipped, {3} failed, {4} missing; {5} preview issues. See Open Report for details."),
+			    Outcome,
+			    FText::AsNumber(Work->CompletedFiles.load()),
+			    FText::AsNumber(Work->SkippedFiles.load()),
+			    FText::AsNumber(Work->FailedFiles.load()),
+			    FText::AsNumber(Plan.MissingPaths.Num()),
+			    FText::AsNumber(Plan.Issues.Num()));
+			WriteReport(Result.Error);
+			if (Work->CompletedFiles.load() > 0)
+			{
+				OnExtracted.ExecuteIfBound();
+			}
+			if (Result.bSuccess && bOpenFolderWhenFinished)
+			{
+				FPlatformProcess::ExploreFolder(*Binding.Root);
 			}
 		}
-		bPreviewReady = true;
-		for (const FREPakExtractItem& Item : Plan.Items)
+		else if (Work->bCancel.load())
 		{
-			const FString* Type = nullptr;
-			// Match the logical extension before the numeric version and optional variants.
-			TArray<FString> Parts;
-			FPaths::GetCleanFilename(Item.ResourcePath).ParseIntoArray(Parts, TEXT("."));
-			for (int32 Index = Parts.Num() - 1; Index >= 2; --Index)
+			bAutoExtractAfterPreview = false;
+			Status = NSLOCTEXT("RE2UE", "ExtractionCancelled", "Extraction cancelled.");
+		}
+		else if (!Result.bSuccess)
+		{
+			bAutoExtractAfterPreview = false;
+			Plan = MoveTemp(Result.Plan);
+			Status = FText::FromString(Result.Error);
+			WriteReport(Result.Error);
+		}
+		else
+		{
+			const bool bRunExtractNow = bAutoExtractAfterPreview;
+			bAutoExtractAfterPreview = false;
+			Plan = MoveTemp(Result.Plan);
+			DependencyReport = MoveTemp(Result.DependencyReport);
+			for (int32 Index = 0; Index < FMath::Min(DependencyReport.Records.Num(), 100); ++Index)
 			{
-				if (Parts[Index].IsNumeric())
+				const FREExtractionDependency& Dependency = DependencyReport.Records[Index];
+				DependencyDetails += Dependency.Kind + TEXT(" | ") + Dependency.Status + TEXT(" | ") + Dependency.ResourcePath + TEXT("\n  ") + Dependency.ReferencedBy + TEXT("\n");
+			}
+			if (DependencyReport.Records.Num() > 100)
+			{
+				DependencyDetails += NSLOCTEXT("RE2UE", "ExtractDependencyMore", "Showing the first 100 dependency records. Choose Open Report to view all records.").ToString();
+			}
+			if (Result.bCatalogLoaded)
+			{
+				FString CatalogError;
+				if (!RE2UE::SaveExtractionCatalog(CatalogPath, *Library, Binding, Result.CatalogPaths, CatalogError))
 				{
-					Type = &Parts[Index - 1];
-					break;
+					Plan.Issues.Add({CatalogPath, FString(), CatalogError});
 				}
 			}
-			const FString Category = Type ? RE2UE::PakCategory(*Type) : TEXT("Other Files");
-			for (const auto& Choice : CategoryChoices)
+			bPreviewReady = true;
+			for (const FREPakExtractItem& Item : Plan.Items)
 			{
-				if (Choice->Value == Category)
+				const FString* Type = nullptr;
+				// Match the logical extension before the numeric version and optional variants.
+				TArray<FString> Parts;
+				FPaths::GetCleanFilename(Item.ResourcePath).ParseIntoArray(Parts, TEXT("."));
+				for (int32 Index = Parts.Num() - 1; Index >= 2; --Index)
 				{
-					Choice->Bytes += Item.Entry.UncompressedSize;
-					break;
+					if (Parts[Index].IsNumeric())
+					{
+						Type = &Parts[Index - 1];
+						break;
+					}
+				}
+				const FString Category = Type ? RE2UE::PakCategory(*Type) : TEXT("Other Files");
+				for (const auto& Choice : CategoryChoices)
+				{
+					if (Choice->Value == Category)
+					{
+						Choice->Bytes += Item.Entry.UncompressedSize;
+						break;
+					}
+				}
+				for (const auto& Choice : PakChoices)
+				{
+					if (Choice->Value == Item.PakPath)
+					{
+						Choice->Bytes += Item.Entry.UncompressedSize;
+						break;
+					}
 				}
 			}
-			for (const auto& Choice : PakChoices)
+			Status = FText::Format(NSLOCTEXT("RE2UE", "ExtractPreviewWithIssues", "{0} files, {1} unpacked. {2} missing, {3} issues. Available files can still be extracted."),
+			    FText::AsNumber(Plan.Items.Num()),
+			    FText::AsMemory(Plan.TotalBytes),
+			    FText::AsNumber(Plan.MissingPaths.Num()),
+			    FText::AsNumber(Plan.Issues.Num()));
+			for (const FREPakIssue& Issue : Plan.Issues)
 			{
-				if (Choice->Value == Item.PakPath)
+				if (Issue.ResourcePath == CatalogPath)
 				{
-					Choice->Bytes += Item.Entry.UncompressedSize;
-					break;
+					Status = FText::FromString(Status.ToString() + TEXT("\n") + Issue.Message);
+				}
+			}
+			WriteReport(FString());
+			if (bRunExtractNow && !bCloseRequested)
+			{
+				if (!Plan.Items.IsEmpty())
+				{
+					Extract();
+				}
+				else
+				{
+					Status = NSLOCTEXT("RE2UE", "ExtractNoMatchingFiles", "No matching files found in the selected archives.");
 				}
 			}
 		}
-		Status = FText::Format(NSLOCTEXT("RE2UE", "ExtractPreviewWithIssues", "{0} files, {1} unpacked. {2} missing, {3} issues. Available files can still be extracted."),
-		    FText::AsNumber(Plan.Items.Num()),
-		    FText::AsMemory(Plan.TotalBytes),
-		    FText::AsNumber(Plan.MissingPaths.Num()),
-		    FText::AsNumber(Plan.Issues.Num()));
-		for (const FREPakIssue& Issue : Plan.Issues)
-		{
-			if (Issue.ResourcePath == CatalogPath)
-			{
-				Status = FText::FromString(Status.ToString() + TEXT("\n") + Issue.Message);
-			}
-		}
-		WriteReport(FString());
+	}
+	if (bCloseRequested && !Future.IsValid() && Window)
+	{
+		Window->SetRequestDestroyWindowOverride(FRequestDestroyWindowOverride());
+		Window->RequestDestroyWindow();
 	}
 }
 

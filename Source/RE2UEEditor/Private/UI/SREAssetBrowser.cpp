@@ -505,11 +505,13 @@ void SREAssetBrowser::Shutdown()
 		}
 	}
 	Windows.Reset();
+	InlineThumbnailRunner.Reset();
+	InlineThumbnailMembers.Reset();
 	ChildSlot[SNullWidget::NullWidget];
 	Thumbnails.Reset();
 }
 
-void SREAssetBrowser::Tick(const FGeometry& Geometry, double, float)
+void SREAssetBrowser::Tick(const FGeometry& Geometry, double CurrentTime, float DeltaTime)
 {
 	if (bShutdown)
 	{
@@ -527,6 +529,21 @@ void SREAssetBrowser::Tick(const FGeometry& Geometry, double, float)
 		}
 	}
 	Thumbnails->Tick();
+	if (InlineThumbnailRunner)
+	{
+		InlineThumbnailRunner->Tick(Geometry, CurrentTime, DeltaTime);
+		if (!InlineThumbnailRunner->IsBusy())
+		{
+			for (const FString& Member : InlineThumbnailMembers)
+			{
+				Thumbnails->Invalidate(Member);
+			}
+			Status = InlineThumbnailRunner->GetStatusText().ToString();
+			InlineThumbnailMembers.Reset();
+			InlineThumbnailRunner.Reset();
+			RebuildAssetList();
+		}
+	}
 	if (bResultsDirty && !Loading.IsValid())
 	{
 		bResultsDirty = false;
@@ -707,6 +724,8 @@ void SREAssetBrowser::LoadAssetLibrary(const FString& Path, bool bInstall)
 	{
 		return;
 	}
+	InlineThumbnailRunner.Reset();
+	InlineThumbnailMembers.Reset();
 	bInstallingLocal = bInstall;
 	LibraryWork = MakeShared<FRELibraryWork, ESPMode::ThreadSafe>();
 	Status = NSLOCTEXT("RE2UE", "ReadingLibrary", "Reading library…").ToString();
@@ -1394,7 +1413,6 @@ TSharedRef<SWidget> SREAssetBrowser::AddMenu()
 			return;
 		}
 		auto Installer = SNew(SRELibraryInstaller)
-			.OnBrowse(FOnREBrowseLibrary::CreateSPLambda(this, [this](const FString& Path) { LoadAssetLibrary(Path, false); }))
 			.OnInstalled(FOnREBrowseLibrary::CreateSP(this, &SREAssetBrowser::LibraryInstalled));
 		auto Window = SNew(SWindow).Title(NSLOCTEXT("RE2UE", "AddREAssetLibraries", "Add RE Asset Libraries")).ClientSize(FVector2D(900, 500)).SupportsMinimize(false).SupportsMaximize(false)
 			[
@@ -1408,6 +1426,14 @@ TSharedRef<SWidget> SREAssetBrowser::AddMenu()
 	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "InstallLocalLibraryPackage", "Install Library Package…"), NSLOCTEXT("RE2UE", "UseAddToInstallAnExistingReassetlibPackage", "Install a .reassetlib file."), FSlateIcon(), FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::InstallLocal)));
 	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "CreateNewAssetLibrary", "Create Asset Library"), FText(), FSlateIcon(), FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::CreateLibrary)));
 	Menu.EndSection();
+	Menu.BeginSection(TEXT("Unpack"), NSLOCTEXT("RE2UE", "Unpack", "Unpack"));
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ExtractGameFiles", "Extract Game Files"), FText(), FSlateIcon(), FUIAction(
+		FExecuteAction::CreateSP(this, &SREAssetBrowser::ExtractGameFiles),
+		FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid() && !bTaskWasRunning && !Loading.IsValid(); })));
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "OpenExtractFolder", "Open Extract Folder"), FText(), FSlateIcon(), FUIAction(
+		FExecuteAction::CreateSPLambda(this, [this] { FPlatformProcess::ExploreFolder(*Operations()->GetBinding(BindingId).Root); }),
+		FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid() && IFileManager::Get().DirectoryExists(*Operations()->GetBinding(BindingId).Root); })));
+	Menu.EndSection();
 	Menu.BeginSection(TEXT("MaintainLibrary"), NSLOCTEXT("RE2UE", "MaintainLibrary", "Library"));
 	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "EditLibraryCatalog", "Edit Library Catalog"), FText(), FSlateIcon(), FUIAction(
 		FExecuteAction::CreateSP(this, &SREAssetBrowser::EditLibrary),
@@ -1418,15 +1444,6 @@ TSharedRef<SWidget> SREAssetBrowser::AddMenu()
 	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ReloadLibraryCatalog", "Reload Catalog and Thumbnails"), FText(), FSlateIcon(), FUIAction(
 		FExecuteAction::CreateSPLambda(this, [this] { LoadAssetLibrary(Library->PackagePath, false); }),
 		FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid() && !Loading.IsValid(); })));
-	Menu.EndSection();
-	Menu.BeginSection(TEXT("Unpack"), NSLOCTEXT("RE2UE", "Unpack", "Unpack"));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "SetGameExtractPaths", "Set Game Extract Paths"), FText(), FSlateIcon(), FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::BindSource), FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid(); })));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ExtractGameFiles", "Extract Game Files"), FText(), FSlateIcon(), FUIAction(
-		FExecuteAction::CreateSP(this, &SREAssetBrowser::ExtractGameFiles),
-		FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid() && !bTaskWasRunning && !Loading.IsValid(); })));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "OpenExtractFolder", "Open Extract Folder"), FText(), FSlateIcon(), FUIAction(
-		FExecuteAction::CreateSPLambda(this, [this] { FPlatformProcess::ExploreFolder(*Operations()->GetBinding(BindingId).Root); }),
-		FCanExecuteAction::CreateSPLambda(this, [this] { return Library.IsValid() && IFileManager::Get().DirectoryExists(*Operations()->GetBinding(BindingId).Root); })));
 	Menu.EndSection();
 	return Menu.MakeWidget();
 }
@@ -1482,6 +1499,33 @@ void SREAssetBrowser::EditLibrary()
 	FSlateApplication::Get().AddWindow(Window);
 }
 
+bool SREAssetBrowser::SaveSourceRootBinding(const FString& Root)
+{
+	if (!Library || Root.IsEmpty())
+	{
+		return false;
+	}
+	FRESourceBinding Binding = Operations()->GetBinding(BindingId);
+	Binding.Id = BindingId;
+	Binding.LibraryId = Library->Id;
+	Binding.Game = Library->Game;
+	Binding.Platform = Library->NativePlatform();
+	Binding.Root = Root;
+	if (Binding.ImportRoot.IsEmpty())
+	{
+		Binding.ImportRoot = TEXT("/Game/") + Library->Game;
+	}
+	FString Error;
+	if (!Operations()->SetBinding(Binding, Error))
+	{
+		Status = Error;
+		return false;
+	}
+	Refresh();
+	Status = NSLOCTEXT("RE2UE", "SourceBindingSaved", "Source binding saved").ToString();
+	return true;
+}
+
 void SREAssetBrowser::ManageThumbnails()
 {
 	if (const TSharedPtr<SWindow> Existing = ThumbnailWindow.Pin())
@@ -1491,12 +1535,17 @@ void SREAssetBrowser::ManageThumbnails()
 	}
 	const FRESourceBinding Binding = Operations()->GetBinding(BindingId);
 	const FString Path = Library->PackagePath;
-	const TSharedRef<SWindow> Window = SNew(SWindow).Title(NSLOCTEXT("RE2UE", "ManageLibraryThumbnails", "Manage Thumbnails")).ClientSize(FVector2D(900, 820));
+	const TSharedRef<SWindow> Window = SNew(SWindow)
+		.Title(NSLOCTEXT("RE2UE", "ManageLibraryThumbnails", "Manage Thumbnails"))
+		.SizingRule(ESizingRule::Autosized)
+		.SupportsMinimize(false)
+		.SupportsMaximize(false);
 	Window->SetContent(SNew(SRELibraryCreator)
 	        .MaintenanceLibrary(Library)
 	        .MeshSourceRoot(Binding.Root)
 	        .NativePlatform(Binding.Platform)
 	        .ThumbnailDirectory(Path + TEXT(".workspace/Thumbnails"))
+	        .OnSourceRootChanged(FOnREThumbnailSourceChanged::CreateSPLambda(this, [this](const FString& Root) { SaveSourceRootBinding(Root); }))
 	        .OnThumbnailsUpdated(FSimpleDelegate::CreateSPLambda(this,
 	            [this, Path]
 	{
@@ -1514,6 +1563,55 @@ void SREAssetBrowser::ManageThumbnails()
 	FSlateApplication::Get().AddWindow(Window);
 }
 
+void SREAssetBrowser::RegenerateSelectedThumbnails()
+{
+	if (!Library || Loading.IsValid() || bTaskWasRunning || (InlineThumbnailRunner && InlineThumbnailRunner->IsBusy()))
+	{
+		return;
+	}
+	TArray<TSharedPtr<FREAssetEntry>> Entries;
+	for (const TSharedPtr<FREAssetEntry>& Item : GetSelectedAssets())
+	{
+		if (Item && SRELibraryCreator::IsSupportedThumbnailType(Item->Type))
+		{
+			Entries.Add(Item);
+		}
+	}
+	if (Entries.IsEmpty())
+	{
+		return;
+	}
+	const FRESourceBinding Binding = Operations()->GetBinding(BindingId);
+	if (Binding.Root.IsEmpty())
+	{
+		BindSource(FSimpleDelegate::CreateSP(this, &SREAssetBrowser::RegenerateSelectedThumbnails));
+		return;
+	}
+	auto Runner = SNew(SRELibraryCreator)
+	                  .MaintenanceLibrary(Library)
+	                  .MeshSourceRoot(Binding.Root)
+	                  .NativePlatform(Binding.Platform)
+	                  .ThumbnailDirectory(Library->PackagePath + TEXT(".workspace/Thumbnails"));
+	if (!Runner->CanGenerateThumbnails())
+	{
+		Status = NSLOCTEXT("RE2UE", "RegenerateThumbnailNeedsNatives", "Cannot regenerate thumbnails: check the extracted natives directory for this library.").ToString();
+		return;
+	}
+	InlineThumbnailMembers.Reset();
+	for (const TSharedPtr<FREAssetEntry>& Entry : Entries)
+	{
+		InlineThumbnailMembers.AddUnique(Library->ThumbnailMember(*Entry));
+	}
+	if (!Runner->StartSelectedThumbnails(Entries, true))
+	{
+		Status = Runner->GetStatusText().ToString();
+		InlineThumbnailMembers.Reset();
+		return;
+	}
+	InlineThumbnailRunner = Runner;
+	Status = FText::Format(NSLOCTEXT("RE2UE", "RegeneratingThumbnailsStatus", "Regenerating thumbnails ({0})…"), FText::AsNumber(Entries.Num())).ToString();
+}
+
 void SREAssetBrowser::ExtractGameFiles()
 {
 	if (const TSharedPtr<SWindow> Existing = ExtractWindow.Pin())
@@ -1521,18 +1619,43 @@ void SREAssetBrowser::ExtractGameFiles()
 		Existing->BringToFront();
 		return;
 	}
-	const FRESourceBinding Binding = Operations()->GetBinding(BindingId);
-	if (Binding.GameExecutable.IsEmpty() || Binding.Root.IsEmpty())
+	FRESourceBinding Binding = Operations()->GetBinding(BindingId);
+	Binding.Id = BindingId;
+	Binding.LibraryId = Library->Id;
+	Binding.Game = Library->Game;
+	Binding.Platform = Library->NativePlatform();
+	if (Binding.ImportRoot.IsEmpty())
 	{
-		Status = NSLOCTEXT("RE2UE", "ExtractionNeedsPaths", "Set the game EXE and extract folder before extracting files.").ToString();
-		BindSource();
-		return;
+		Binding.ImportRoot = TEXT("/Game/") + Library->Game;
 	}
+	const TArray<FString> SelectedKeys = GetSelectedAssetKeys();
 	const TSharedRef<SWindow> Window = SNew(SWindow)
 		.Title(NSLOCTEXT("RE2UE", "ExtractGameFiles", "Extract Game Files"))
-		.ClientSize(FVector2D(780, 600)).SupportsMinimize(false).SupportsMaximize(true);
+		.ClientSize(FVector2D(780, 640)).SupportsMinimize(false).SupportsMaximize(true);
 	const TSharedRef<SREGameExtractor> ExtractWidget = SNew(SREGameExtractor)
-		.Library(Library).Binding(Binding).SelectedKeys(GetSelectedAssetKeys())
+		.Library(Library)
+		.Binding(Binding)
+		.SelectedKeys(SelectedKeys)
+		.DefaultToSelected(!SelectedKeys.IsEmpty())
+		.OnBindingChanged(FOnREBindingChanged::CreateSPLambda(this, [this](const FRESourceBinding& Updated, FString& Error)
+		{
+			FRESourceBinding Saved = Updated;
+			const FRESourceBinding Current = Operations()->GetBinding(Saved.Id);
+			if (!Current.ImportRoot.IsEmpty())
+			{
+				Saved.ImportRoot = Current.ImportRoot;
+			}
+			else if (Saved.ImportRoot.IsEmpty() && Library)
+			{
+				Saved.ImportRoot = TEXT("/Game/") + Library->Game;
+			}
+			if (!Operations()->SetBinding(Saved, Error))
+			{
+				return false;
+			}
+			Refresh();
+			return true;
+		}))
 		.OnExtracted(FOnREGameExtracted::CreateSPLambda(this, [this, LibraryId = Library->Id]
 		{
 			Operations()->InvalidateLibrary(LibraryId);
@@ -1583,7 +1706,7 @@ TArray<SREAssetBrowser::FInstalledLibrary> SREAssetBrowser::GetInstalledLibrarie
 	return Result;
 }
 
-void SREAssetBrowser::BindSource()
+void SREAssetBrowser::BindSource(FSimpleDelegate OnSaved)
 {
 	if (auto Existing = BindingWindow.Pin())
 	{
@@ -1596,6 +1719,7 @@ void SREAssetBrowser::BindSource()
 		return;
 	}
 	auto Binding = MakeShared<FRESourceBinding>(Operations()->GetBinding(BindingId));
+	Binding->Id = BindingId;
 	Binding->LibraryId = Library->Id;
 	Binding->Game = Library->Game;
 	Binding->Platform = Library->NativePlatform();
@@ -1696,9 +1820,9 @@ void SREAssetBrowser::BindSource()
 					.ButtonStyle(FAppStyle::Get(),TEXT("PrimaryButton"))
 					.TextStyle(FAppStyle::Get(),TEXT("DialogButtonText"))
 					.Text(NSLOCTEXT("RE2UE", "Save", "Save"))
-					.OnClicked_Lambda([Weak=TWeakPtr<SREAssetBrowser>(SharedThis(this)),Binding,Error,WeakWindow=TWeakPtr<SWindow>(Window)]
+					.OnClicked_Lambda([Weak=TWeakPtr<SREAssetBrowser>(SharedThis(this)),Binding,Error,WeakWindow=TWeakPtr<SWindow>(Window),OnSaved]
 					{
-						// Preserve a target changed through Settings while this source draft was open.
+						// Preserve a target changed while this source draft was open.
 						const auto Current = Operations()->GetBinding(Binding->Id);
 						if (!Current.ImportRoot.IsEmpty())Binding->ImportRoot = Current.ImportRoot;
 						if (Operations()->SetBinding(*Binding, *Error))
@@ -1709,6 +1833,7 @@ void SREAssetBrowser::BindSource()
 								Browser->Status = NSLOCTEXT("RE2UE", "SourceBindingSaved", "Source binding saved").ToString();
 							}
 							WeakWindow.Pin()->RequestDestroyWindow();
+							OnSaved.ExecuteIfBound();
 						}
 						return FReply::Handled();
 					})
@@ -1763,6 +1888,10 @@ FREOperationRequest SREAssetBrowser::SelectionRequest() const
 	Request.LibraryId = Library->Id;
 	Request.BindingId = BindingId;
 	Request.ImportRoot = Operations()->GetBinding(BindingId).ImportRoot;
+	if (Request.ImportRoot.IsEmpty())
+	{
+		Request.ImportRoot = TEXT("/Game/") + Library->Game;
+	}
 	Request.bReplaceExisting = true;
 	for (const auto& Item : GetSelectedAssets())
 	{
@@ -1793,12 +1922,28 @@ void SREAssetBrowser::RunSelection(bool bValidate, bool bFlat, const FString& Ta
 
 void SREAssetBrowser::Submit(FREOperationRequest Request, bool bValidate)
 {
-	if (bTaskWasRunning || Loading.IsValid())
+	if (bTaskWasRunning || Loading.IsValid() || (InlineThumbnailRunner && InlineThumbnailRunner->IsBusy()))
 	{
 		Status = NSLOCTEXT("RE2UE",
 		    "ATaskIsAlreadyRunningWaitOrCancelBefore",
 		    "A task is already running; wait or cancel before running again")
 		             .ToString();
+		return;
+	}
+	if (Operations()->GetBinding(Request.BindingId).Root.IsEmpty())
+	{
+		BindSource(FSimpleDelegate::CreateSPLambda(this, [this, Request, bValidate]() mutable
+		{
+			const FRESourceBinding Saved = Operations()->GetBinding(Request.BindingId);
+			if (!Saved.Root.IsEmpty())
+			{
+				if (Request.ImportRoot.IsEmpty())
+				{
+					Request.ImportRoot = Saved.ImportRoot;
+				}
+				Submit(Request, bValidate);
+			}
+		}));
 		return;
 	}
 	if (!bValidate && !ShowImportOptions(Request))
@@ -1867,6 +2012,22 @@ TSharedPtr<SWidget> SREAssetBrowser::SelectionMenu()
 	    FText(),
 	    FSlateIcon(),
 	    FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::ShowEntryResults), CanSelect));
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "RegenerateThumbnail", "Regenerate Thumbnail"),
+	    NSLOCTEXT("RE2UE", "RegenerateThumbnailTooltip", "Generate or overwrite thumbnails for the selected assets."),
+	    FSlateIcon(),
+	    FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::RegenerateSelectedThumbnails),
+	        FCanExecuteAction::CreateSPLambda(this,
+	            [this]
+	{
+		if (!Library || Loading.IsValid() || bTaskWasRunning || (InlineThumbnailRunner && InlineThumbnailRunner->IsBusy()))
+		{
+			return false;
+		}
+		return GetSelectedAssets().ContainsByPredicate([](const TSharedPtr<FREAssetEntry>& Item)
+		{
+			return Item && SRELibraryCreator::IsSupportedThumbnailType(Item->Type);
+		});
+	})));
 	if (!LastTask.IsEmpty())
 	{
 		Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ViewLatestTask", "View latest task"),

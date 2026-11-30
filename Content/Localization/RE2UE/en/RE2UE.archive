@@ -106,6 +106,15 @@
 				},
 				{
 					"Source": {
+						"Text": "({0})"
+					},
+					"Translation": {
+						"Text": "({0})"
+					},
+					"Key": "ExtractSelectedCount"
+				},
+				{
+					"Source": {
 						"Text": "1 item"
 					},
 					"Translation": {
@@ -1069,6 +1078,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Cannot regenerate thumbnails: check the extracted natives directory for this library."
+					},
+					"Translation": {
+						"Text": "Cannot regenerate thumbnails: check the extracted natives directory for this library."
+					},
+					"Key": "RegenerateThumbnailNeedsNatives"
+				},
+				{
+					"Source": {
 						"Text": "Cannot save catalog: {0}"
 					},
 					"Translation": {
@@ -1123,12 +1141,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Categories, paths and browser selection choose the starting files. DD2 material and texture dependencies are included automatically."
+						"Text": "Categories, paths and browser selection choose the starting files. Material, texture and related dependencies are included automatically."
 					},
 					"Translation": {
-						"Text": "Categories, paths and browser selection choose the starting files. DD2 material and texture dependencies are included automatically."
+						"Text": "Categories, paths and browser selection choose the starting files. Material, texture and related dependencies are included automatically."
 					},
-					"Key": "ExtractDependencyFilterHint"
+					"Key": "ExtractDependencyFilterHintGeneral"
 				},
 				{
 					"Source": {
@@ -1210,6 +1228,15 @@
 						"Text": "Character walk speed (cm/s) used in the generated locomotion setup."
 					},
 					"Key": "OptionTipWalkSpeed"
+				},
+				{
+					"Source": {
+						"Text": "Check all libraries for updates"
+					},
+					"Translation": {
+						"Text": "Check all libraries for updates"
+					},
+					"Key": "CheckAllLibrariesForUpdates"
 				},
 				{
 					"Source": {
@@ -1429,10 +1456,10 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose a natives directory (or its parent) containing a platform folder such as stm. JP2 import does not need model files."
+						"Text": "Choose a natives directory (or its parent) containing a platform folder such as stm."
 					},
 					"Translation": {
-						"Text": "Choose a natives directory (or its parent) containing a platform folder such as stm. JP2 import does not need model files."
+						"Text": "Choose a natives directory (or its parent) containing a platform folder such as stm."
 					},
 					"Key": "CreatorNoNativePlatforms"
 				},
@@ -1501,12 +1528,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Choose categories and archives, then preview the extraction."
+						"Text": "Choose categories and archives, then preview or extract."
 					},
 					"Translation": {
-						"Text": "Choose categories and archives, then preview the extraction."
+						"Text": "Choose categories and archives, then preview or extract."
 					},
-					"Key": "ExtractChoose"
+					"Key": "ExtractChooseReady"
 				},
 				{
 					"Source": {
@@ -1525,15 +1552,6 @@
 						"Text": "Choose source"
 					},
 					"Key": "CreatorBrowseSource"
-				},
-				{
-					"Source": {
-						"Text": "Choose the Content Browser folder for original-path imports. Flat Import asks for its own folder."
-					},
-					"Translation": {
-						"Text": "Choose the Content Browser folder for original-path imports. Flat Import asks for its own folder."
-					},
-					"Key": "RootFolderForOriginalPathImportsFlatImportAsks"
 				},
 				{
 					"Source": {
@@ -1561,6 +1579,15 @@
 						"Text": "Choose the folder for this flat import."
 					},
 					"Key": "SelectFlatFolder"
+				},
+				{
+					"Source": {
+						"Text": "Choose the game EXE and extract folder to scan archives."
+					},
+					"Translation": {
+						"Text": "Choose the game EXE and extract folder to scan archives."
+					},
+					"Key": "ExtractChooseExeFirst"
 				},
 				{
 					"Source": {
@@ -1606,6 +1633,15 @@
 						"Text": "Clip Name"
 					},
 					"Key": "ClipColumnName"
+				},
+				{
+					"Source": {
+						"Text": "Close"
+					},
+					"Translation": {
+						"Text": "Close"
+					},
+					"Key": "Close"
 				},
 				{
 					"Source": {
@@ -2554,6 +2590,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Extract Folder"
+					},
+					"Translation": {
+						"Text": "Extract Folder"
+					},
+					"Key": "ExtractFolderLabel"
+				},
+				{
+					"Source": {
 						"Text": "Extract Game Files"
 					},
 					"Translation": {
@@ -2605,6 +2650,15 @@
 						"Text": "Extracted Root Folder"
 					},
 					"Key": "ExtractedRootFolder"
+				},
+				{
+					"Source": {
+						"Text": "Extracted game folder is not set yet; click to choose it first"
+					},
+					"Translation": {
+						"Text": "Extracted game folder is not set yet; click to choose it first"
+					},
+					"Key": "ClickToSetExtractedFolderFirst"
 				},
 				{
 					"Source": {
@@ -3013,6 +3067,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Game EXE"
+					},
+					"Translation": {
+						"Text": "Game EXE"
+					},
+					"Key": "ExtractGameExeLabel"
+				},
+				{
+					"Source": {
 						"Text": "Game EXE (optional for extracted files)"
 					},
 					"Translation": {
@@ -3145,6 +3208,24 @@
 						"Text": "Generate missing model, scene, animation, and video thumbnails in this library."
 					},
 					"Key": "CreatorRenderMissingTip"
+				},
+				{
+					"Source": {
+						"Text": "Generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
+					},
+					"Translation": {
+						"Text": "Generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
+					},
+					"Key": "CreatorMaintainThumbnails"
+				},
+				{
+					"Source": {
+						"Text": "Generate or overwrite thumbnails for the selected assets."
+					},
+					"Translation": {
+						"Text": "Generate or overwrite thumbnails for the selected assets."
+					},
+					"Key": "RegenerateThumbnailTooltip"
 				},
 				{
 					"Source": {
@@ -3319,15 +3400,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Import Folder…"
-					},
-					"Translation": {
-						"Text": "Import Folder…"
-					},
-					"Key": "UEImportTarget"
-				},
-				{
-					"Source": {
 						"Text": "Import Groom"
 					},
 					"Translation": {
@@ -3343,6 +3415,15 @@
 						"Text": "Import Grooms"
 					},
 					"Key": "OptionbImportGrooms"
+				},
+				{
+					"Source": {
+						"Text": "Import JP2 Folder…"
+					},
+					"Translation": {
+						"Text": "Import JP2 Folder…"
+					},
+					"Key": "CreatorImportJp2Folder"
 				},
 				{
 					"Source": {
@@ -3436,15 +3517,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Import Options"
-					},
-					"Translation": {
-						"Text": "Import Options"
-					},
-					"Key": "ImportOptionsHeading"
-				},
-				{
-					"Source": {
 						"Text": "Import RE animation"
 					},
 					"Translation": {
@@ -3508,15 +3580,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Import Thumbnails…"
-					},
-					"Translation": {
-						"Text": "Import Thumbnails…"
-					},
-					"Key": "CreatorImportThumbnails"
-				},
-				{
-					"Source": {
 						"Text": "Import all source LOD levels along with LOD0. Uncheck to import LOD0 only."
 					},
 					"Translation": {
@@ -3550,15 +3613,6 @@
 						"Text": "Import and spawn meshes referenced by the scene."
 					},
 					"Key": "OptionTipbImportMeshes"
-				},
-				{
-					"Source": {
-						"Text": "Import existing JP2 thumbnails, or generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
-					},
-					"Translation": {
-						"Text": "Import existing JP2 thumbnails, or generate missing thumbnails for models, scenes, animations, and videos. Existing files are preserved."
-					},
-					"Key": "CreatorMaintainThumbnails"
 				},
 				{
 					"Source": {
@@ -3670,12 +3724,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Imported {0} thumbnails. {1} files skipped with errors."
+						"Text": "Imported {0} thumbnails."
 					},
 					"Translation": {
-						"Text": "Imported {0} thumbnails. {1} files skipped with errors."
+						"Text": "Imported {0} thumbnails."
 					},
-					"Key": "CreatorImportedThumbnails"
+					"Key": "CreatorImportedThumbnailsClean"
+				},
+				{
+					"Source": {
+						"Text": "Imported {0} thumbnails. {1} files skipped with errors (see Output Log)."
+					},
+					"Translation": {
+						"Text": "Imported {0} thumbnails. {1} files skipped with errors (see Output Log)."
+					},
+					"Key": "CreatorImportedThumbnailsLog"
 				},
 				{
 					"Source": {
@@ -4741,6 +4804,15 @@
 				},
 				{
 					"Source": {
+						"Text": "No matching files found in the selected archives."
+					},
+					"Translation": {
+						"Text": "No matching files found in the selected archives."
+					},
+					"Key": "ExtractNoMatchingFiles"
+				},
+				{
+					"Source": {
 						"Text": "No matching items."
 					},
 					"Translation": {
@@ -4975,12 +5047,30 @@
 				},
 				{
 					"Source": {
+						"Text": "Open"
+					},
+					"Translation": {
+						"Text": "Open"
+					},
+					"Key": "OpenExtractFolderShort"
+				},
+				{
+					"Source": {
 						"Text": "Open Extract Folder"
 					},
 					"Translation": {
 						"Text": "Open Extract Folder"
 					},
 					"Key": "OpenExtractFolder"
+				},
+				{
+					"Source": {
+						"Text": "Open Output Log"
+					},
+					"Translation": {
+						"Text": "Open Output Log"
+					},
+					"Key": "OpenOutputLog"
 				},
 				{
 					"Source": {
@@ -5107,6 +5197,15 @@
 						"Text": "Original-path import root: {0}"
 					},
 					"Key": "OriginalPathDestination"
+				},
+				{
+					"Source": {
+						"Text": "Output folder for extracted natives"
+					},
+					"Translation": {
+						"Text": "Output folder for extracted natives"
+					},
+					"Key": "ExtractFolderHint"
 				},
 				{
 					"Source": {
@@ -5764,6 +5863,24 @@
 						"Text": "Recursively expand referenced child .scn and .pfb scenes into the imported level."
 					},
 					"Key": "OptionTipbExpandNestedScenes"
+				},
+				{
+					"Source": {
+						"Text": "Regenerate Thumbnail"
+					},
+					"Translation": {
+						"Text": "Regenerate Thumbnail"
+					},
+					"Key": "RegenerateThumbnail"
+				},
+				{
+					"Source": {
+						"Text": "Regenerating thumbnails ({0})…"
+					},
+					"Translation": {
+						"Text": "Regenerating thumbnails ({0})…"
+					},
+					"Key": "RegeneratingThumbnailsStatus"
 				},
 				{
 					"Source": {
@@ -6658,6 +6775,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Select the game executable containing the PAK files"
+					},
+					"Translation": {
+						"Text": "Select the game executable containing the PAK files"
+					},
+					"Key": "ExtractGameExeHint"
+				},
+				{
+					"Source": {
 						"Text": "Select the imported ch00 Skeletal Mesh for the locomotion profile."
 					},
 					"Translation": {
@@ -6694,15 +6820,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Set the game EXE and extract folder before extracting files."
-					},
-					"Translation": {
-						"Text": "Set the game EXE and extract folder before extracting files."
-					},
-					"Key": "ExtractionNeedsPaths"
-				},
-				{
-					"Source": {
 						"Text": "Settings"
 					},
 					"Translation": {
@@ -6736,15 +6853,6 @@
 						"Text": "Show folders in the view as well as assets?"
 					},
 					"Key": "ShowFoldersOptionToolTip"
-				},
-				{
-					"Source": {
-						"Text": "Show in Browser"
-					},
-					"Translation": {
-						"Text": "Show in Browser"
-					},
-					"Key": "ShowInBrowser"
 				},
 				{
 					"Source": {
@@ -7927,12 +8035,21 @@
 				},
 				{
 					"Source": {
-						"Text": "Thumbnails: {0} generated, {1} existing, {2} skipped (see details above)."
+						"Text": "Thumbnails: {0} generated, {1} existing, {2} skipped (see Output Log)."
 					},
 					"Translation": {
-						"Text": "Thumbnails: {0} generated, {1} existing, {2} skipped (see details above)."
+						"Text": "Thumbnails: {0} generated, {1} existing, {2} skipped (see Output Log)."
 					},
-					"Key": "CreatorThumbnailSummary"
+					"Key": "CreatorThumbnailSummaryLog"
+				},
+				{
+					"Source": {
+						"Text": "Thumbnails: {0} generated, {1} existing."
+					},
+					"Translation": {
+						"Text": "Thumbnails: {0} generated, {1} existing."
+					},
+					"Key": "CreatorThumbnailSummaryClean"
 				},
 				{
 					"Source": {
@@ -7987,15 +8104,6 @@
 						"Text": "UE failed to save the asset"
 					},
 					"Key": "UEFailedToSaveTheAsset"
-				},
-				{
-					"Source": {
-						"Text": "UE import target"
-					},
-					"Translation": {
-						"Text": "UE import target"
-					},
-					"Key": "UEImportTarget2"
 				},
 				{
 					"Source": {
@@ -8068,15 +8176,6 @@
 						"Text": "Upstream library metadata is missing fields or outside the supported range"
 					},
 					"Key": "UpstreamLibraryMetadataIsMissingFieldsOrOutsideThe"
-				},
-				{
-					"Source": {
-						"Text": "Use Add → Set Game Extract Paths to configure the game; choose the UE import target in Settings → Import Options"
-					},
-					"Translation": {
-						"Text": "Use Add → Set Game Extract Paths to configure the game; choose the UE import target in Settings → Import Options"
-					},
-					"Key": "UseAddBindExistingExtractedFolder"
 				},
 				{
 					"Source": {
@@ -8716,15 +8815,6 @@
 						"Text": "{0} — {1}"
 					},
 					"Key": "SkeletonPreviewConflict"
-				},
-				{
-					"Source": {
-						"Text": "{0} → {1}"
-					},
-					"Translation": {
-						"Text": "{0} → {1}"
-					},
-					"Key": "ExtractTarget"
 				},
 				{
 					"Source": {

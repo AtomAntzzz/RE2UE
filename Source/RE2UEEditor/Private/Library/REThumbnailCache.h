@@ -34,5 +34,6 @@ class FREThumbnailCache
 public:
 	~FREThumbnailCache();
 	TSharedPtr<FREThumbnail> Request(const FString& Package, const FString& Member);
+	void Invalidate(const FString& Member);
 	void Tick();
 };
