@@ -58,8 +58,9 @@ bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	const bool bDmc5Water = D.Master.Equals(TEXT("MasterMaterial/Master/Env_WaterfallTrans2.mmtr"), ESearchCase::IgnoreCase) &&
 		D.Textures.Contains(TEXT("WaterBaseAlphaMap")) && D.Textures.Contains(TEXT("WaterNormalRoughnessMap"));
 	const bool bDmc5Hair = D.Master.StartsWith(TEXT("MasterMaterial/Master/"), ESearchCase::IgnoreCase) &&
-		Family(TEXT("Character_Hair")) && D.Textures.Contains(TEXT("BaseShiftMap"));
-	const bool bDmc5Iris = D.Master.Equals(TEXT("MasterMaterial/Master/Character_EyeParallax.mmtr"), ESearchCase::IgnoreCase) && D.Textures.Contains(TEXT("BaseHightMap"));
+		(Family(TEXT("Character_Hair")) || Family(TEXT("Character_Enemy_Hair"))) && D.Textures.Contains(TEXT("BaseShiftMap"));
+	const bool bDmc5Iris = D.Master.StartsWith(TEXT("MasterMaterial/Master/"), ESearchCase::IgnoreCase) &&
+	    Family(TEXT("Character_EyeParallax")) && D.Textures.Contains(TEXT("BaseHightMap"));
 	M.BaseSlot = FirstSlot({TEXT("BaseDielectricMap"),
 	    TEXT("BaseDielectricMap1"),
 	    TEXT("BaseDielectricMap_LM"),
@@ -274,14 +275,21 @@ bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	const bool bWildsSkin = bATOS && Scalar(TEXT("SSSProfile"), -1) == 1 && D.Parameters.Contains(TEXT("SSSParam"));
 	const bool bOnimushaSkin = Master.StartsWith(TEXT("V_Chara_")) && Master.Contains(TEXT("_Skin")) &&
 	    D.Textures.Contains(TEXT("SSSTranslucentCavityDetailMaskMap")) && D.Parameters.Contains(TEXT("SSSScale"));
-	const bool bRe4RigLogicSkin = D.Master.StartsWith(TEXT("_Chainsaw/MasterMaterial/Master/"), ESearchCase::IgnoreCase) &&
-	    Family(TEXT("BlendTexture_RigLogic")) && bATOC && Scalar(TEXT("SSS_Channel"), 0.f) > 0.f;
+	const bool bRe4RigLogicSkin = bATOC && Scalar(TEXT("SSS_Channel"), 0.f) > 0.f &&
+	    ((D.Master.StartsWith(TEXT("_Chainsaw/MasterMaterial/Master/"), ESearchCase::IgnoreCase) && Family(TEXT("BlendTexture_RigLogic"))) ||
+	        D.Master.Equals(TEXT("_Mercenaries/MasterMaterial/Master/MC_BlendTexture_RigLogic_Tier2.mmtr"), ESearchCase::IgnoreCase) ||
+	        D.Master.Equals(TEXT("_AnotherOrder/MasterMaterial/Master/AO_BlendTexture_RigLogic_Tier2.mmtr"), ESearchCase::IgnoreCase));
 	const bool bRe4Skin = D.Master.Equals(TEXT("_Chainsaw/MasterMaterial/Master/Character_Default.mmtr"), ESearchCase::IgnoreCase) && bATOC && Scalar(TEXT("SSS_Channel"), 0.f) > 0.f;
 	const bool bPragmataRigLogicSkin = Family(TEXT("BlendTexture_RigLogic")) &&
 	    D.Textures.Contains(TEXT("SSSSheenOcclusionCavityMap")) && Scalar(TEXT("SSS_Channel"), 0.f) > 0.f;
 	const bool bSkin = bRe4Skin || bRe4RigLogicSkin || bDmc5Subsurface || bPragmataRigLogicSkin || Family(TEXT("Character_Skin")) || Family(TEXT("Event_Character_Skin")) || bWildsSkin || bOnimushaSkin;
 	const bool bObservedHair = (Master.StartsWith(TEXT("Base_")) || Master.StartsWith(TEXT("V_Chara_"))) && Master.Contains(TEXT("Hair")) && D.Textures.Contains(TEXT("HairFlowMap"));
-	const bool bHair = Family(TEXT("Character_Hair")) || Family(TEXT("Character_HairCap")) || Family(TEXT("Event_Character_Hair")) || Family(TEXT("Event_Character_HairCap")) || bRe4Hair || bObservedHair;
+	const bool bDd2EnemyHair = D.Master.StartsWith(TEXT("MaterialShader/Master/Character_Enemy"), ESearchCase::IgnoreCase) &&
+	    Master.Contains(TEXT("_Hair")) && M.BaseSlot == TEXT("BaseDielectricMap") && bATOC;
+	const bool bWildsStandHair = D.Master.StartsWith(TEXT("MaterialShader/Variation/"), ESearchCase::IgnoreCase) &&
+	    Master.Contains(TEXT("Hair")) && D.Textures.Contains(TEXT("Hair_Height_SpecMask_Shift_Map")) && D.Textures.Contains(TEXT("HairOverMap"));
+	const bool bHair = Family(TEXT("Character_Hair")) || Family(TEXT("Character_HairCap")) || Family(TEXT("Event_Character_Hair")) || Family(TEXT("Event_Character_HairCap")) ||
+	    bDmc5Hair || bRe4Hair || bDd2EnemyHair || bWildsStandHair || bObservedHair;
 	const bool bObservedEye = (Family(TEXT("Base_eye")) && D.Textures.Contains(TEXT("NormalRoughnessOcclusionMap"))) ||
 	    (Master.StartsWith(TEXT("V_Chara_")) && Master.Contains(TEXT("Eye")) && D.Parameters.Contains(TEXT("UseEyeRefraction")) && D.Textures.Contains(TEXT("BaseDielectricMap")));
 	const bool bPragmataEye = (Master == TEXT("EyeballShader_Master") || Master == TEXT("EyeballShader_Regolith_Master") || Master == TEXT("EyeballShader_Customizable")) &&
@@ -827,7 +835,11 @@ bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		if (bOnimushaSkin)
 			M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "UnverifiedOnimushaSkinMask", "The source SSSScale is retained as a uniform subsurface approximation. SSSTranslucentCavityDetailMaskMap, SSSChannel profiles and distance-dependent scattering are not reproduced.").ToString());
 	}
-	if (D.Master.Equals(TEXT("MaterialShader/Master/Character/Variation/PL/V_Chara_PL_Face.mmtr"), ESearchCase::IgnoreCase))
+	// NPC, event and enemy faces also store neutral color and RGB normal in the first wrinkle atlas.
+	const bool bOnimushaWrinkleAtlas = D.Master.StartsWith(TEXT("MaterialShader/Master/Character/Variation/"), ESearchCase::IgnoreCase) &&
+	    D.Textures.Contains(TEXT("Wrinkle_ALBMap01")) && D.Textures.Contains(TEXT("Wrinkle_NRMMap01")) &&
+	    D.Textures.Contains(TEXT("RoughnessCavityTranslucentOcclusionMap"));
+	if (bOnimushaWrinkleAtlas || D.Master.Equals(TEXT("MaterialShader/Master/Character/Variation/PL/V_Chara_PL_Face.mmtr"), ESearchCase::IgnoreCase))
 	{
 		M.Parent = TEXT("M_DD2SurfaceV3_Skin");
 		M.BaseSlot = FirstSlot({TEXT("Wrinkle_ALBMap01")});
@@ -860,7 +872,7 @@ bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		for (const auto& Slot : {TPair<FName, FString>(TEXT("FaceMicroMap"), TEXT("MicroSkin_NRRC")),
 			TPair<FName, FString>(TEXT("FaceMicroMaskMap"), TEXT("MicroSkin_MaskTex")), TPair<FName, FString>(TEXT("FaceSweatMap"), TEXT("SweatMaskMap"))})
 			if (D.Textures.Contains(Slot.Value)) M.ExtraTextureSlots.Add(Slot.Key, Slot.Value);
-		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "OnimushaNeutralFaceScope", "PL_Face uses the source neutral atlas, RGB normal, RCTO, MicroSkin and static sweat inputs. Non-zero wrinkle weights are reported and retained but the imported face remains neutral. Runtime expression/state drivers are not executed. Source cavity remains metadata rather than native AO; native UE skin scattering approximates source SSSChannel and distance/FOV-dependent lighting.").ToString());
+		M.SurfaceWarnings.Add(NSLOCTEXT("RE2UE", "OnimushaNeutralFaceScope", "The face uses the neutral atlas, RGB normal, RCTO and available micro-skin and sweat inputs. Non-zero wrinkle weights are reported and retained but the imported face remains neutral. Native UE skin approximates source scattering; runtime expressions and variant-specific effects are not reproduced.").ToString());
 	}
 	if (M.Parent == TEXT("M_DD2SurfaceV3_Unlit"))
 	{
@@ -921,28 +933,34 @@ void RE2UE::FinalizeMaterialInputs(FREPreparedMaterial& Material, FREItemResult&
 			bNonNeutral |= Parameter.Key.StartsWith(TEXT("Wrinkle_Mask")) && Parameter.Value.ContainsByPredicate([](float V) { return V != 0; });
 		if (bNonNeutral)
 			Issue(Result, TEXT("UnsupportedOnimushaFaceExpression"), TEXT("Material"), Material.Data.Name,
-				NSLOCTEXT("RE2UE", "OnimushaFaceNonNeutralWarning", "PL_Face has non-zero wrinkle weights. They are retained in source metadata; the imported face uses the neutral atlas and does not reproduce that expression.").ToString(),
+				NSLOCTEXT("RE2UE", "OnimushaFaceNonNeutralWarning", "The face has non-zero wrinkle weights. They are retained in source metadata; the imported face uses the neutral atlas and does not reproduce that expression.").ToString(),
 				NSLOCTEXT("RE2UE", "OnimushaFaceReviewNeutralAction", "Review the neutral approximation and retained source expression values.").ToString(), false);
 		if (Material.BaseTexture.IsEmpty() || Material.NormalTexture.IsEmpty() || Material.MaskTexture.IsEmpty())
 		{
 			Material.Scalars.Add(TEXT("UseFaceRCTO"), Material.MaskTexture.IsEmpty() ? 0.f : 1.f);
 			Issue(Result, TEXT("MissingOnimushaFaceInput"), TEXT("Material"), Material.Data.Name,
-				NSLOCTEXT("RE2UE", "OnimushaFaceCoreMissingWarning", "A PL_Face core input could not be decoded. Available inputs retain their source mapping. Missing base uses the source color without alpha-derived metal; missing normal is flat; missing RCTO uses uniform roughness/translucency and unoccluded AO.").ToString(),
+				NSLOCTEXT("RE2UE", "OnimushaFaceCoreMissingWarning", "A face core input could not be decoded. Available inputs retain their source mapping. Missing base uses the source color without alpha-derived metal; missing normal is flat; missing RCTO uses uniform roughness/translucency and unoccluded AO.").ToString(),
 				NSLOCTEXT("RE2UE", "OnimushaFaceRestoreCoreAction", "Provide the exact missing source textures to restore the complete neutral face inputs.").ToString(), false);
 		}
 		if (!Material.ExtraTextures.Contains(TEXT("FaceMicroMap")) || !Material.ExtraTextures.Contains(TEXT("FaceMicroMaskMap")))
 		{
 			Material.Scalars.Add(TEXT("FaceMicroSkin_BlendRate"), 0);
-			Issue(Result, TEXT("MissingOnimushaFaceMicroInput"), TEXT("Material"), Material.Data.Name,
-				NSLOCTEXT("RE2UE", "OnimushaFaceMicroMissingWarning", "A MicroSkin texture could not be decoded. Only the micro-skin layer is disabled; available face inputs are retained.").ToString(),
-				NSLOCTEXT("RE2UE", "OnimushaFaceRestoreMicroAction", "Provide the exact micro-skin texture and mask to restore this layer.").ToString(), false);
+			if (Material.ExtraTextureSlots.Contains(TEXT("FaceMicroMap")) || Material.ExtraTextureSlots.Contains(TEXT("FaceMicroMaskMap")))
+			{
+				Issue(Result, TEXT("MissingOnimushaFaceMicroInput"), TEXT("Material"), Material.Data.Name,
+					NSLOCTEXT("RE2UE", "OnimushaFaceMicroMissingWarning", "A MicroSkin texture could not be decoded. Only the micro-skin layer is disabled; available face inputs are retained.").ToString(),
+					NSLOCTEXT("RE2UE", "OnimushaFaceRestoreMicroAction", "Provide the exact micro-skin texture and mask to restore this layer.").ToString(), false);
+			}
 		}
 		if (!Material.ExtraTextures.Contains(TEXT("FaceSweatMap")))
 		{
 			Material.Scalars.Add(TEXT("FaceSweat_Volume"), 0);
-			Issue(Result, TEXT("MissingOnimushaFaceSweatInput"), TEXT("Material"), Material.Data.Name,
-				NSLOCTEXT("RE2UE", "OnimushaFaceSweatMissingWarning", "The static sweat mask could not be decoded. Only sweat roughness modulation is disabled.").ToString(),
-				NSLOCTEXT("RE2UE", "OnimushaFaceRestoreSweatAction", "Provide the exact sweat mask to restore this modulation.").ToString(), false);
+			if (Material.ExtraTextureSlots.Contains(TEXT("FaceSweatMap")))
+			{
+				Issue(Result, TEXT("MissingOnimushaFaceSweatInput"), TEXT("Material"), Material.Data.Name,
+					NSLOCTEXT("RE2UE", "OnimushaFaceSweatMissingWarning", "The static sweat mask could not be decoded. Only sweat roughness modulation is disabled.").ToString(),
+					NSLOCTEXT("RE2UE", "OnimushaFaceRestoreSweatAction", "Provide the exact sweat mask to restore this modulation.").ToString(), false);
+			}
 		}
 	}
 	auto Warn = [&](const FString& Code, const FString& Path, const FText& Message)

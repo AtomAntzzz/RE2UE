@@ -218,3 +218,52 @@ bool FREMaterialSurfaceImportTest::RunTest(const FString&)
 	}
 	return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREOnimushaNpcFaceImportTest, "RE2UE.Materials.OnimushaNpcFace.RealMeshImport", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREOnimushaNpcFaceImportTest::RunTest(const FString&)
+{
+	FREAssetLibrary Library;
+	Library.Id = Library.Game = TEXT("ONIMUSHA");
+	Library.Versions = {{TEXT("MESH_VERSION"), TEXT("260209350")}, {TEXT("MDF2_VERSION"), TEXT("51")}, {TEXT("TEX_VERSION"), TEXT("251111100")}};
+	FRESourceBinding Binding;
+	Binding.Id = Binding.Game = Binding.LibraryId = Library.Id;
+	Binding.Platform = TEXT("stm");
+	Binding.Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_ONIMUSHA_SOURCE_ROOT"));
+	if (!TestFalse(TEXT("Onimusha source root is configured"), Binding.Root.IsEmpty())) return false;
+	FREAssetEntry Entry;
+	Entry.Type = TEXT("mesh");
+	Entry.Key = Entry.Path = TEXT("art/model/character/ch0/ch004_00/10/ch004_00_10.mesh");
+	auto Prepared = RE2UE::Prepare(Library, Entry, Binding, true);
+	if (!TestEqual(TEXT("Prepare the real NPC head"), Prepared.Result.Outcome, EREItemOutcome::Validated)) return false;
+
+	FREOperationRequest Request;
+	Request.Mode = EREImportMode::Flat;
+	Request.FlatTarget = TEXT("/Game/RE2UEAcceptance/NpcFace_") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	TSet<FString> Completed;
+	FREItemResult Result = Prepared.Result;
+	if (!TestTrue(TEXT("Import NPC head"), RE2UE::ImportPrepared(Prepared, Request, Completed, Result))) return false;
+	auto* Mesh = Cast<USkeletalMesh>(RE2UE::ExistingAsset(Result.MainAsset));
+	if (!TestNotNull(TEXT("Skeletal mesh created"), Mesh)) return false;
+	const FString SkinName = TEXT("ch004_00_10_skin_Mat");
+	const auto* Slot = Mesh->GetMaterials().FindByPredicate([&](const FSkeletalMaterial& M) { return M.MaterialSlotName == FName(*SkinName); });
+	if (!TestNotNull(TEXT("Skin slot on the imported mesh"), Slot)) return false;
+	const auto* MI = Cast<UMaterialInstanceConstant>(Slot->MaterialInterface);
+	if (!TestNotNull(TEXT("Skin slot has an MI"), MI)) return false;
+	const auto* MR = Cast<UMaterialInstanceConstant>(MI->Parent.Get());
+	if (!TestNotNull(TEXT("MI inherits the route instance"), MR) || !TestNotNull(TEXT("Route has a parent"), MR->Parent.Get())) return false;
+	TestEqual(TEXT("Bound mesh material inherits Skin"), MR->Parent->GetName(), FString(TEXT("M_DD2SurfaceV3_Skin")));
+	bool bFace = false;
+	FGuid Id;
+	TestTrue(TEXT("Neutral face switch enabled on the bound MI"), MI->GetStaticSwitchParameterValue(FMaterialParameterInfo(TEXT("UseOnimushaFace")), bFace, Id) && bFace);
+	const FString Textures = FPaths::GetPath(Entry.Path) / TEXT("textures");
+	for (const auto& Pair : {TPair<FName, FString>(TEXT("BaseMap"), TEXT("ch004_00_10_skin_fw_01_alb.tex")),
+	         TPair<FName, FString>(TEXT("PackedMap"), TEXT("ch004_00_10_skin_fw_01_nrm.tex")), TPair<FName, FString>(TEXT("MaskMap"), TEXT("ch004_00_10_skin_rcto.tex"))})
+	{
+		const bool bColor = Pair.Key == TEXT("BaseMap");
+		UTexture* Texture = nullptr;
+		if (!TestTrue(TEXT("Bound texture: ") + Pair.Key.ToString(), MI->GetTextureParameterValue(FMaterialParameterInfo(Pair.Key), Texture) && Texture)) return false;
+		TestEqual(TEXT("Exact source texture on MI"), Texture->GetOutermost()->GetName(), RE2UE::TextureTargetPackage(Request, Textures / Pair.Value, bColor));
+		TestEqual(TEXT("Correct texture color space"), bool(Texture->SRGB), bColor);
+	}
+	return true;
+}

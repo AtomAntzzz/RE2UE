@@ -1,5 +1,6 @@
 #include "Misc/AutomationTest.h"
 #include "Operations/REMaterialSurface.h"
+#include "Import/REMaterialRoute.h"
 #include "HAL/PlatformMisc.h"
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
@@ -538,6 +539,43 @@ bool FREObservedHairCoverageTest::RunTest(const FString&)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRECharacterAutoRoutingTest, "RE2UE.Materials.CharacterAutoRouting", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FRECharacterAutoRoutingTest::RunTest(const FString&)
 {
+	FREPreparedMaterial Npc;
+	Npc.Data.Master = TEXT("MaterialShader/Master/Character/Variation/NPC/V_Chara_HNPC_Face.mmtr");
+	Npc.Data.Textures = {{TEXT("Wrinkle_ALBMap01"), TEXT("ch004_00_10_skin_FW_01_ALB.tex")},
+	    {TEXT("Wrinkle_NRMMap01"), TEXT("ch004_00_10_skin_FW_01_NRM.tex")},
+	    {TEXT("RoughnessCavityTranslucentOcclusionMap"), TEXT("ch004_00_10_skin_RCTO.tex")}};
+	Npc.Data.Parameters = {{TEXT("BaseColor"), {1, 1, 1, 1}}, {TEXT("SSSScale"), {.4f}}, {TEXT("MicroSkin_Tiling"), {80.f}}};
+	RE2UE::DescribeSurface(Npc, 2);
+	const auto FaceRoute = RE2UE::DescribeMaterialRoute(Npc);
+	TestEqual(TEXT("HNPC face routes to Skin"), FaceRoute.Parent, FString(TEXT("M_DD2SurfaceV3_Skin")));
+	TestTrue(TEXT("HNPC enables neutral face graph"), FaceRoute.Switches.FindRef(TEXT("UseOnimushaFace")));
+	TestTrue(TEXT("White MDF tint retains authored base texture"), FaceRoute.Switches.FindRef(TEXT("UseBaseMap")));
+	TestEqual(TEXT("HNPC neutral color"), Npc.BaseSlot, FString(TEXT("Wrinkle_ALBMap01")));
+	TestEqual(TEXT("HNPC neutral normal"), Npc.NormalSlot, FString(TEXT("Wrinkle_NRMMap01")));
+	TestEqual(TEXT("HNPC packed mask"), Npc.MaskSlot, FString(TEXT("RoughnessCavityTranslucentOcclusionMap")));
+	TestEqual(TEXT("HNPC source scattering"), Npc.Scalars.FindRef(TEXT("FaceSSSScale")), .4f);
+	TestEqual(TEXT("HNPC micro tiling"), Npc.Scalars.FindRef(TEXT("FaceMicroSkin_Tiling")), 80.f);
+
+	FREPreparedMaterial Iris;
+	Iris.Data.Master = TEXT("MasterMaterial/Master/Character_EyeParallax_Emissive.mmtr");
+	Iris.Data.Textures.Add(TEXT("BaseHightMap"), TEXT("wp01_004_00_ALBM.tex"));
+	RE2UE::DescribeSurface(Iris, 2);
+	TestEqual(TEXT("DMC5 emissive iris routes to Eye"), Iris.Parent, FString(TEXT("M_DD2SurfaceV3_Eye")));
+	TestEqual(TEXT("DMC5 emissive iris binds its color"), Iris.BaseSlot, FString(TEXT("BaseHightMap")));
+
+	FREPreparedMaterial Fur;
+	Fur.Data.Master = TEXT("MaterialShader/Master/Character_EnemyLarge_Hair_RDL.mmtr");
+	Fur.Data.Textures = {{TEXT("BaseDielectricMap"), TEXT("fur_ALBD.tex")}, {TEXT("AlphaTranslucentOcclusionCavityMap"), TEXT("fur_ATOC.tex")}};
+	RE2UE::DescribeSurface(Fur, 2);
+	TestEqual(TEXT("DD2 enemy fur routes to Hair"), Fur.Parent, FString(TEXT("M_DD2SurfaceV3_Hair")));
+
+	FREPreparedMaterial WildsHair;
+	WildsHair.Data.Master = TEXT("MaterialShader/Variation/Dynamic_ch90_150_0000_Hair_Low.mmtr");
+	WildsHair.Data.Textures = {{TEXT("BaseDielectricMap"), TEXT("ch90_150_0000_hair_ALBD.tex")},
+	    {TEXT("Hair_Height_SpecMask_Shift_Map"), TEXT("hair_HSSM.tex")}, {TEXT("HairOverMap"), TEXT("hair_over.tex")}};
+	RE2UE::DescribeSurface(WildsHair, 2);
+	TestEqual(TEXT("Wilds low-detail hair routes to Hair"), WildsHair.Parent, FString(TEXT("M_DD2SurfaceV3_Hair")));
+
 	for (const TCHAR* EyeMaster : {
 	         TEXT("MaterialShader/MasterMaterial/Master/Character/EyeballShader_Regolith_Master.mmtr"),
 	         TEXT("MaterialShader/MasterMaterial/Master/Character/EyeballShader_Customizable.mmtr")})
@@ -573,6 +611,15 @@ bool FRECharacterAutoRoutingTest::RunTest(const FString&)
 	RE2UE::DescribeSurface(Re4Face, 2);
 	TestEqual(TEXT("RE4 RigLogic face routes to Skin"), Re4Face.Parent, FString(TEXT("M_DD2SurfaceV3_Skin")));
 	TestEqual(TEXT("RE4 RigLogic face defaults subsurface strength when Translucency is omitted"), Re4Face.Scalars.FindChecked(TEXT("SubsurfaceStrength")), 1.f);
+	for (const TCHAR* Master : {TEXT("_Mercenaries/MasterMaterial/Master/MC_BlendTexture_RigLogic_Tier2.mmtr"),
+	         TEXT("_AnotherOrder/MasterMaterial/Master/AO_BlendTexture_RigLogic_Tier2.mmtr")})
+	{
+		FREPreparedMaterial DlcFace;
+		DlcFace.Data = Re4Face.Data;
+		DlcFace.Data.Master = Master;
+		RE2UE::DescribeSurface(DlcFace, 2);
+		TestEqual(FString(Master) + TEXT(" routes to Skin"), DlcFace.Parent, FString(TEXT("M_DD2SurfaceV3_Skin")));
+	}
 	Re4Face.Data.Parameters[TEXT("SSS_Channel")] = {0.f};
 	Re4Face.Parent = TEXT("M_DD2SurfaceV3");
 	RE2UE::DescribeSurface(Re4Face, 2);
@@ -595,6 +642,7 @@ bool FRECharacterAutoRoutingTest::RunTest(const FString&)
 
 	for (const TCHAR* HairMaster : {
 	         TEXT("MasterMaterial/Master/Character_Hair_Wet.mmtr"),
+	         TEXT("MasterMaterial/Master/Character_Enemy_Hair_Todome.mmtr"),
 	         TEXT("_Chainsaw/MasterMaterial/Master/Character_Hair_NonDither.mmtr"),
 	         TEXT("_Chainsaw/MasterMaterial/Master/Character_Enemy_Hair.mmtr")})
 	{
