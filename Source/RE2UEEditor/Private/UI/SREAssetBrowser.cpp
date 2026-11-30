@@ -1074,6 +1074,27 @@ SREAssetBrowser::FStatusPresentation SREAssetBrowser::EntryPresentation(const FS
 	return Result;
 }
 
+FLinearColor SREAssetBrowser::AssetTypeColor(const FString& Type)
+{
+	const FString Lower = Type.ToLower();
+	if (Lower == TEXT("mesh")) return FLinearColor(FColor(0, 200, 215));
+	if (Lower == TEXT("stmesh")) return FLinearColor(FColor(35, 165, 225));
+	if (Lower == TEXT("mdf2")) return FLinearColor(FColor(64, 192, 64));
+	if (Lower == TEXT("tex")) return FLinearColor(FColor(192, 64, 64));
+	if (Lower == TEXT("mot")) return FLinearColor(FColor(95, 200, 140));
+	if (Lower == TEXT("motlist")) return FLinearColor(FColor(70, 185, 125));
+	if (Lower == TEXT("motbank")) return FLinearColor(FColor(50, 165, 115));
+	if (Lower == TEXT("motfsm2") || Lower == TEXT("fsmv2")) return FLinearColor(FColor(220, 140, 40));
+	if (Lower == TEXT("scn")) return FLinearColor(FColor(245, 160, 40));
+	if (Lower == TEXT("pfb")) return FLinearColor(FColor(230, 120, 45));
+	if (Lower == TEXT("chain") || Lower == TEXT("chain2")) return FLinearColor(FColor(235, 115, 70));
+	if (Lower == TEXT("strands")) return FLinearColor(FColor(195, 90, 210));
+	if (IsStandaloneSkeleton(Lower)) return FLinearColor(FColor(145, 175, 235));
+	if (Lower == TEXT("mov")) return FLinearColor(FColor(120, 105, 220));
+	const uint32 Hash = FCrc::StrCrc32(*Lower);
+	return FLinearColor::MakeFromHSV8(uint8(Hash % 256), 145, 195);
+}
+
 // clang-format off
 TSharedRef<SWidget> SREAssetBrowser::StatusIcon(const FStatusPresentation& State) const
 {
@@ -1229,6 +1250,9 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeListRow(TSharedPtr<FREAssetEntry> Ite
 	    SNew(SHorizontalBox) +
 	    SHorizontalBox::Slot()
 	        .AutoWidth()
+	        .Padding(0.f, 1.f, 2.f, 1.f)[SNew(SBox).WidthOverride(2.f).Visibility(bFolder ? EVisibility::Collapsed : EVisibility::HitTestInvisible)[SNew(SColorBlock).Color(AssetTypeColor(Item->Type))]] +
+	    SHorizontalBox::Slot()
+	        .AutoWidth()
 	        .VAlign(VAlign_Center)
 	        .Padding(4.f, 0.f)[SNew(SBox).WidthOverride(20.f).HeightOverride(20.f)[SNew(SImage).Image_Lambda([Thumbnail, Icon] { return Thumbnail->Brush ? Thumbnail->Brush.Get() : Icon; })]] +
 	    SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)[SNew(STextBlock).Text(FText::FromString(Item->GetDisplayName())).OverflowPolicy(ETextOverflowPolicy::Ellipsis)] +
@@ -1337,7 +1361,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
 		ImageArea->AddSlot().VAlign(VAlign_Bottom).Padding(2, 0, 2, 0)
 		[SNew(SBox).HeightOverride(2).Visibility(EVisibility::HitTestInvisible)
 		[
-			SNew(SColorBlock).Color_Lambda([] { return FStyleColors::Foreground.GetSpecifiedColor(); })
+			SNew(SColorBlock).Color(AssetTypeColor(Item->Type))
 		]];
 		ImageArea->AddSlot().HAlign(HAlign_Left).VAlign(VAlign_Bottom).Padding(4)
 		[SNew(SBorder).Padding(2).Visibility(EVisibility::HitTestInvisible).BorderImage(FAppStyle::GetBrush(TEXT("AssetThumbnail.AssetThumbnailStatusBar")))
@@ -1864,12 +1888,26 @@ FReply SREAssetBrowser::BeginDrag(const FGeometry&, const FPointerEvent& Event)
 	{
 		return FReply::Unhandled();
 	}
+	const TArray<TSharedPtr<FREAssetEntry>> Items = GetSelectedAssets();
+	const bool bCanPlace = !Items.IsEmpty() &&
+	    !Items.ContainsByPredicate([](const TSharedPtr<FREAssetEntry>& Item) { return !Item || (Item->Type != TEXT("mesh") && Item->Type != TEXT("stmesh")); });
 	auto Op = FREAssetDragDropOp::New(Request.AssetKeys.Num(),
 	    Request.ImportRoot,
 	    [Weak = TWeakPtr<SREAssetBrowser>(SharedThis(this)), Request](bool bFlat, const FString& Target) mutable
 	{
 		Request.Mode = bFlat ? EREImportMode::Flat : EREImportMode::OriginalPath;
 		Request.FlatTarget = Target;
+		if (auto Browser = Weak.Pin())
+		{
+			Browser->Submit(Request, false);
+		}
+	},
+	    bCanPlace,
+	    [Weak = TWeakPtr<SREAssetBrowser>(SharedThis(this)), Request](const FTransform& DropTransform) mutable
+	{
+		Request.Mode = EREImportMode::OriginalPath;
+		Request.bPlace = true;
+		Request.Placement = DropTransform;
 		if (auto Browser = Weak.Pin())
 		{
 			Browser->Submit(Request, false);
@@ -1995,8 +2033,8 @@ TSharedPtr<SWidget> SREAssetBrowser::SelectionMenu()
 
 	Menu.BeginSection(TEXT("ImportAndValidate"), NSLOCTEXT("RE2UE", "MenuSectionImportValidate", "Import & Validate"));
 	Menu.AddMenuEntry(
+	    NSLOCTEXT("RE2UE", "ImportAndPlaceShort", "Import & Place"),
 	    NSLOCTEXT("RE2UE", "ImportAndPlaceAtTheCurrentLevelOrigin", "Import and place at the current level origin"),
-	    FText(),
 	    FSlateIcon(),
 	    FUIAction(FExecuteAction::CreateSPLambda(this, [this] { RunSelection(false, false, FString(), false, true); }),
 	        FCanExecuteAction::CreateSPLambda(this,
@@ -2006,19 +2044,19 @@ TSharedPtr<SWidget> SREAssetBrowser::SelectionMenu()
 		return !Items.IsEmpty() &&
 		       !Items.ContainsByPredicate([](const auto& Item) { return Item->Type != TEXT("mesh") && Item->Type != TEXT("stmesh"); });
 	})));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ValidateAgainBypassCache", "Validate again (bypass cache)"),
-	    FText(),
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "RevalidateShort", "Revalidate"),
+	    NSLOCTEXT("RE2UE", "ValidateAgainBypassCache", "Validate again (bypass cache)"),
 	    FSlateIcon(),
 	    FUIAction(
 	        FExecuteAction::CreateSPLambda(this, [this] { RunSelection(true, false, FString(), true); }), CanSelect));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ViewValidationDependencyResults", "View validation / dependency results"),
-	    FText(),
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ValidationDetailsShort", "Validation Details"),
+	    NSLOCTEXT("RE2UE", "ViewValidationDependencyResults", "View validation / dependency results"),
 	    FSlateIcon(),
 	    FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::ShowEntryResults), CanSelect));
 	if (!LastTask.IsEmpty())
 	{
-		Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ViewLatestTask", "View latest task"),
-		    FText(),
+		Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "LatestTaskShort", "Latest Task"),
+		    NSLOCTEXT("RE2UE", "ViewLatestTask", "View latest task"),
 		    FSlateIcon(),
 		    FUIAction(
 		        FExecuteAction::CreateSPLambda(this, [this] { ShowTask(LastTask, LastRequest, bLastValidate); })));

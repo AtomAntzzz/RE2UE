@@ -61,7 +61,6 @@ namespace
 // clang-format off
 void SRELibraryEditor::Construct(const FArguments& Args)
 {
-	const bool bHasTranslations = Args._Library->HasLocalizedMetadata();
 	const FText NameLabel = NSLOCTEXT("RE2UE", "LibraryEditorName", "Display name");
 	const FText CategoryLabel = NSLOCTEXT("RE2UE", "Category", "Category");
 	const FText CategoryTooltip = NSLOCTEXT("RE2UE", "LibraryEditorCategory", "Category / subcategory");
@@ -109,10 +108,10 @@ void SRELibraryEditor::Construct(const FArguments& Args)
 			(
 				SNew(SHeaderRow)
 				+ SHeaderRow::Column(TEXT("Path")).DefaultLabel(NSLOCTEXT("RE2UE", "LibraryEditorPath", "File / variant")).FillWidth(.4f)
-				+ SHeaderRow::Column(TEXT("Name")).DefaultLabel(bHasTranslations ? LanguageLabel(NameLabel, TEXT("en")) : NameLabel).FillWidth(.2f)
-				+ SHeaderRow::Column(TEXT("NameZhHans")).ShouldGenerateWidget(bHasTranslations).DefaultLabel(LanguageLabel(NameLabel, TEXT("zh-Hans"))).FillWidth(.2f)
-				+ SHeaderRow::Column(TEXT("Category")).DefaultLabel(bHasTranslations ? LanguageLabel(CategoryLabel, TEXT("en")) : CategoryLabel).DefaultTooltip(CategoryTooltip).FillWidth(.2f)
-				+ SHeaderRow::Column(TEXT("CategoryZhHans")).ShouldGenerateWidget(bHasTranslations).DefaultLabel(LanguageLabel(CategoryLabel, TEXT("zh-Hans"))).DefaultTooltip(CategoryTooltip).FillWidth(.2f)
+				+ SHeaderRow::Column(TEXT("Name")).DefaultLabel(LanguageLabel(NameLabel, TEXT("en"))).FillWidth(.2f)
+				+ SHeaderRow::Column(TEXT("NameZhHans")).DefaultLabel(LanguageLabel(NameLabel, TEXT("zh-Hans"))).FillWidth(.2f)
+				+ SHeaderRow::Column(TEXT("Category")).DefaultLabel(LanguageLabel(CategoryLabel, TEXT("en"))).DefaultTooltip(CategoryTooltip).FillWidth(.2f)
+				+ SHeaderRow::Column(TEXT("CategoryZhHans")).DefaultLabel(LanguageLabel(CategoryLabel, TEXT("zh-Hans"))).DefaultTooltip(CategoryTooltip).FillWidth(.2f)
 				+ SHeaderRow::Column(TEXT("Tags")).DefaultLabel(NSLOCTEXT("RE2UE", "Tags", "Tags")).DefaultTooltip(NSLOCTEXT("RE2UE", "LibraryEditorTags", "Tags (comma-separated)")).FillWidth(.2f)
 			)
 		]

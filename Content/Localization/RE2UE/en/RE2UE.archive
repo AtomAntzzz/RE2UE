@@ -160,15 +160,6 @@
 				},
 				{
 					"Source": {
-						"Text": "A PL_Face core input could not be decoded. Available inputs retain their source mapping. Missing base uses the source color without alpha-derived metal; missing normal is flat; missing RCTO uses uniform roughness/translucency and unoccluded AO."
-					},
-					"Translation": {
-						"Text": "A PL_Face core input could not be decoded. Available inputs retain their source mapping. Missing base uses the source color without alpha-derived metal; missing normal is flat; missing RCTO uses uniform roughness/translucency and unoccluded AO."
-					},
-					"Key": "OnimushaFaceCoreMissingWarning"
-				},
-				{
-					"Source": {
 						"Text": "A Skeletal Mesh has one Physics Asset assignment. Choose one chain file to assign, or turn off Assign to Target Mesh."
 					},
 					"Translation": {
@@ -193,6 +184,15 @@
 						"Text": "A different asset type already exists at the target"
 					},
 					"Key": "ADifferentAssetTypeAlreadyExistsAtTheTarget"
+				},
+				{
+					"Source": {
+						"Text": "A face core input could not be decoded. Available inputs retain their source mapping. Missing base uses the source color without alpha-derived metal; missing normal is flat; missing RCTO uses uniform roughness/translucency and unoccluded AO."
+					},
+					"Translation": {
+						"Text": "A face core input could not be decoded. Available inputs retain their source mapping. Missing base uses the source color without alpha-derived metal; missing normal is flat; missing RCTO uses uniform roughness/translucency and unoccluded AO."
+					},
+					"Key": "OnimushaFaceCoreMissingWarning"
 				},
 				{
 					"Source": {
@@ -3355,6 +3355,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Import & Place"
+					},
+					"Translation": {
+						"Text": "Import & Place"
+					},
+					"Key": "ImportAndPlaceShort"
+				},
+				{
+					"Source": {
+						"Text": "Import & Place {0} RE assets"
+					},
+					"Translation": {
+						"Text": "Import & Place {0} RE assets"
+					},
+					"Key": "DropViewportImportPlace"
+				},
+				{
+					"Source": {
 						"Text": "Import & Validate"
 					},
 					"Translation": {
@@ -4081,6 +4099,15 @@
 						"Text": "Large"
 					},
 					"Key": "Large"
+				},
+				{
+					"Source": {
+						"Text": "Latest Task"
+					},
+					"Translation": {
+						"Text": "Latest Task"
+					},
+					"Key": "LatestTaskShort"
 				},
 				{
 					"Source": {
@@ -5290,24 +5317,6 @@
 				},
 				{
 					"Source": {
-						"Text": "PL_Face has non-zero wrinkle weights. They are retained in source metadata; the imported face uses the neutral atlas and does not reproduce that expression."
-					},
-					"Translation": {
-						"Text": "PL_Face has non-zero wrinkle weights. They are retained in source metadata; the imported face uses the neutral atlas and does not reproduce that expression."
-					},
-					"Key": "OnimushaFaceNonNeutralWarning"
-				},
-				{
-					"Source": {
-						"Text": "PL_Face uses the source neutral atlas, RGB normal, RCTO, MicroSkin and static sweat inputs. Non-zero wrinkle weights are reported and retained but the imported face remains neutral. Runtime expression/state drivers are not executed. Source cavity remains metadata rather than native AO; native UE skin scattering approximates source SSSChannel and distance/FOV-dependent lighting."
-					},
-					"Translation": {
-						"Text": "PL_Face uses the source neutral atlas, RGB normal, RCTO, MicroSkin and static sweat inputs. Non-zero wrinkle weights are reported and retained but the imported face remains neutral. Runtime expression/state drivers are not executed. Source cavity remains metadata rather than native AO; native UE skin scattering approximates source SSSChannel and distance/FOV-dependent lighting."
-					},
-					"Key": "OnimushaNeutralFaceScope"
-				},
-				{
-					"Source": {
 						"Text": "Package Library…"
 					},
 					"Translation": {
@@ -6178,6 +6187,15 @@
 						"Text": "Reused an existing texture without validating its source"
 					},
 					"Key": "ReusedAnExistingTextureWithoutValidatingItsSource"
+				},
+				{
+					"Source": {
+						"Text": "Revalidate"
+					},
+					"Translation": {
+						"Text": "Revalidate"
+					},
+					"Key": "RevalidateShort"
 				},
 				{
 					"Source": {
@@ -7297,15 +7315,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Standalone .mot import is not enabled for this game. Import animations from motlist or motbank instead."
-					},
-					"Translation": {
-						"Text": "Standalone .mot import is not enabled for this game. Import animations from motlist or motbank instead."
-					},
-					"Key": "StandaloneMotNotSupportedForGame"
-				},
-				{
-					"Source": {
 						"Text": "Start the import again"
 					},
 					"Translation": {
@@ -7627,6 +7636,24 @@
 						"Text": "The eye-shadow AlphaMap could not be decoded. Only this shadow layer becomes transparent; the underlying eyeball and other materials are retained."
 					},
 					"Key": "OnimushaEyeAOMissingAlpha"
+				},
+				{
+					"Source": {
+						"Text": "The face has non-zero wrinkle weights. They are retained in source metadata; the imported face uses the neutral atlas and does not reproduce that expression."
+					},
+					"Translation": {
+						"Text": "The face has non-zero wrinkle weights. They are retained in source metadata; the imported face uses the neutral atlas and does not reproduce that expression."
+					},
+					"Key": "OnimushaFaceNonNeutralWarning"
+				},
+				{
+					"Source": {
+						"Text": "The face uses the neutral atlas, RGB normal, RCTO and available micro-skin and sweat inputs. Non-zero wrinkle weights are reported and retained but the imported face remains neutral. Native UE skin approximates source scattering; runtime expressions and variant-specific effects are not reproduced."
+					},
+					"Translation": {
+						"Text": "The face uses the neutral atlas, RGB normal, RCTO and available micro-skin and sweat inputs. Non-zero wrinkle weights are reported and retained but the imported face remains neutral. Native UE skin approximates source scattering; runtime expressions and variant-specific effects are not reproduced."
+					},
+					"Key": "OnimushaNeutralFaceScope"
 				},
 				{
 					"Source": {
@@ -8356,6 +8383,15 @@
 						"Text": "Validated"
 					},
 					"Key": "OutcomeValidated"
+				},
+				{
+					"Source": {
+						"Text": "Validation Details"
+					},
+					"Translation": {
+						"Text": "Validation Details"
+					},
+					"Key": "ValidationDetailsShort"
 				},
 				{
 					"Source": {

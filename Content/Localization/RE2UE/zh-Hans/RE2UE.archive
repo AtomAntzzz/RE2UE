@@ -3355,6 +3355,24 @@
 				},
 				{
 					"Source": {
+						"Text": "Import & Place"
+					},
+					"Translation": {
+						"Text": "导入并放置"
+					},
+					"Key": "ImportAndPlaceShort"
+				},
+				{
+					"Source": {
+						"Text": "Import & Place {0} RE assets"
+					},
+					"Translation": {
+						"Text": "导入并放置 {0} 个 RE 资产"
+					},
+					"Key": "DropViewportImportPlace"
+				},
+				{
+					"Source": {
 						"Text": "Import & Validate"
 					},
 					"Translation": {
@@ -4081,6 +4099,15 @@
 						"Text": "大"
 					},
 					"Key": "Large"
+				},
+				{
+					"Source": {
+						"Text": "Latest Task"
+					},
+					"Translation": {
+						"Text": "最近任务"
+					},
+					"Key": "LatestTaskShort"
 				},
 				{
 					"Source": {
@@ -6181,6 +6208,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Revalidate"
+					},
+					"Translation": {
+						"Text": "重新校验"
+					},
+					"Key": "RevalidateShort"
+				},
+				{
+					"Source": {
 						"Text": "Review the changes and retry the import"
 					},
 					"Translation": {
@@ -7297,15 +7333,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Standalone .mot import is not enabled for this game. Import animations from motlist or motbank instead."
-					},
-					"Translation": {
-						"Text": "当前游戏暂未启用单独导入 .mot 文件，请从 motlist 或 motbank 导入动画。"
-					},
-					"Key": "StandaloneMotNotSupportedForGame"
-				},
-				{
-					"Source": {
 						"Text": "Start the import again"
 					},
 					"Translation": {
@@ -8356,6 +8383,15 @@
 						"Text": "已验证"
 					},
 					"Key": "OutcomeValidated"
+				},
+				{
+					"Source": {
+						"Text": "Validation Details"
+					},
+					"Translation": {
+						"Text": "校验详情"
+					},
+					"Key": "ValidationDetailsShort"
 				},
 				{
 					"Source": {

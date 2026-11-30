@@ -7,10 +7,19 @@ class FREAssetDragDropOp : public FDecoratedDragDropOp
 {
 public:
 	DRAG_DROP_OPERATOR_TYPE(FREAssetDragDropOp, FDecoratedDragDropOp)
+	int32 AssetCount = 0;
+	bool bCanPlaceInLevel = false;
 	FString ImportRoot;
 	TFunction<void(bool, const FString&)> Import;
+	TFunction<void(const FTransform&)> PlaceInLevel;
+	virtual void OnDragged(const FDragDropEvent& DragDropEvent) override;
+	virtual void OnDrop(bool bDropWasHandled, const FPointerEvent& MouseEvent) override;
 	static TSharedRef<FREAssetDragDropOp> New(
-	    int32 Count, const FString& Root, TFunction<void(bool, const FString&)> Callback);
+	    int32 Count,
+	    const FString& Root,
+	    TFunction<void(bool, const FString&)> Callback,
+	    bool bCanPlace = false,
+	    TFunction<void(const FTransform&)> PlaceCallback = nullptr);
 };
 
 class FREContentBrowserDrop

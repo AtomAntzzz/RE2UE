@@ -615,8 +615,9 @@ TSharedRef<SWidget> SREAssetBrowser::MakeFilterPill(int32 Index, const FString& 
 	    FStyleColors::AccentPurple.GetSpecifiedColor(),
 	    FStyleColors::AccentOrange.GetSpecifiedColor(),
 	    FStyleColors::AccentGreen.GetSpecifiedColor()};
+	const FLinearColor PillColor = Index == 0 ? AssetTypeColor(Value) : Colors[Index];
 	const FString Label = Index == 1 ? Library->GetDisplayDirectory(Value) : Value;
-	auto Pill = SNew(SREFilter, Label, Colors[Index])
+	auto Pill = SNew(SREFilter, Label, PillColor)
 		.FilterPillStyle(EFilterPillStyle::Default)
 		.OnFilterChanged_Lambda([this, Index, Value]
 		{
