@@ -5,6 +5,7 @@
 #include "REOwnedChain.h"
 #include "REGroomBuilder.h"
 #include "GroomAsset.h"
+#include "REGroomPhysicsBuilder.h"
 #include "GroomBindingAsset.h"
 #include "REChainBuilder.h"
 #include "RESceneBuilder.h"
@@ -220,6 +221,16 @@ static FString MotionLogicalPath(const FREPreparedAsset& Prepared, const FREMoti
 	       (FPaths::GetBaseFilename(Prepared.LogicalPath) + BankPart + FString::Printf(TEXT("_%d_%u_"), Clip.SlotIndex, Clip.MotionId) + ObjectTools::SanitizeObjectName(Clip.Name) + TEXT(".anim"));
 }
 
+static FString PreparedMaterialPackage(const FREOperationRequest& Request, const FREPreparedAsset& Prepared, const FString& Slot)
+{
+	if (Prepared.Type == TEXT("strands"))
+	{
+		const FString Package = RE2UE::GroomPackage(Request, Prepared.LogicalPath);
+		return FPaths::GetPath(Package) / (TEXT("MI_Groom_") + FPaths::GetCleanFilename(Package).RightChop(3));
+	}
+	return RE2UE::MaterialTargetPackage(Request, Prepared.LogicalPath, Slot);
+}
+
 TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FREOperationRequest& Request)
 {
 	TArray<FREAssetTarget> Out;
@@ -242,16 +253,6 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 			}
 		}
 		Out.Add({TargetPackage(Request, Prepared.LogicalPath, TEXT("L_")), Prepared.Source, UWorld::StaticClass()});
-		return Out;
-	}
-	if (Prepared.Type == TEXT("strands"))
-	{
-		if (!Request.GroomTargetMesh.IsEmpty())
-		{
-			Out.Add({StandaloneGroomBindingPackage(Request, Prepared.LogicalPath, Request.GroomTargetMesh),
-			    FPackageName::ObjectPathToPackageName(Request.GroomTargetMesh) + TEXT("|") + Prepared.Source, UGroomBindingAsset::StaticClass()});
-		}
-		Out.Add({GroomPackage(Request, Prepared.LogicalPath), Prepared.Source, UGroomAsset::StaticClass()});
 		return Out;
 	}
 	if (Prepared.Type == TEXT("chain") || Prepared.Type == TEXT("chain2"))
@@ -296,17 +297,36 @@ TArray<FREAssetTarget> RE2UE::Targets(const FREPreparedAsset& Prepared, const FR
 		}
 		// A directly selected MDF and a mesh referencing its record produce the same MI.
 		const FString& Definition = M.Data.DefinitionSource.IsEmpty() ? Prepared.LogicalPath : M.Data.DefinitionSource;
-		Out.Add({MaterialTargetPackage(Request, Prepared.LogicalPath, M.Data.Name), Definition + TEXT("|") + M.Data.Name, UMaterialInstanceConstant::StaticClass(), Prepared.Type != TEXT("mdf2")});
+		Out.Add({PreparedMaterialPackage(Request, Prepared, M.Data.Name), Definition + TEXT("|") + M.Data.Name, UMaterialInstanceConstant::StaticClass(), Prepared.Type != TEXT("mdf2")});
+	}
+	if (Prepared.Type == TEXT("strands"))
+	{
+		if (!Prepared.GroomPhysics.Capsules.IsEmpty())
+		{
+			Out.Add({GroomPackage(Request, Prepared.LogicalPath) + TEXT("_Collision"), Prepared.Source + TEXT("|groom collision"), UPhysicsAsset::StaticClass(), true});
+		}
+		if (!Request.GroomTargetMesh.IsEmpty())
+		{
+			Out.Add({StandaloneGroomBindingPackage(Request, Prepared.LogicalPath, Request.GroomTargetMesh),
+			    FPackageName::ObjectPathToPackageName(Request.GroomTargetMesh) + TEXT("|") + Prepared.Source, UGroomBindingAsset::StaticClass()});
+		}
+		Out.Add({GroomPackage(Request, Prepared.LogicalPath), Prepared.Source, UGroomAsset::StaticClass()});
+		return Out;
 	}
 	if (Prepared.Type == TEXT("mesh") || Prepared.Type == TEXT("stmesh"))
 	{
 		const bool bSkinned = !Prepared.Mesh.Bones.IsEmpty();
 		for (const auto& Hair : Prepared.OwnedGrooms)
 		{
-			Out.Add({GroomPackage(Request, Hair->LogicalPath), Hair->Source, UGroomAsset::StaticClass(), true});
+			for (auto Target : Targets(*Hair, Request))
+			{
+				Target.bDependency = true;
+				Target.bOptionalGroom = true;
+				Out.Add(MoveTemp(Target));
+			}
 			if (bSkinned)
 			{
-				Out.Add({GroomBindingPackage(Request, Prepared.LogicalPath, Hair->LogicalPath), Prepared.LogicalPath + TEXT("|") + Hair->Source, UGroomBindingAsset::StaticClass(), true});
+				Out.Add({GroomBindingPackage(Request, Prepared.LogicalPath, Hair->LogicalPath), Prepared.LogicalPath + TEXT("|") + Hair->Source, UGroomBindingAsset::StaticClass(), true, true});
 			}
 		}
 		if (bSkinned && Request.MeshSkeleton.IsEmpty())
@@ -702,7 +722,7 @@ static bool ImportPrimary(FREPreparedAsset& Prepared, const FREOperationRequest&
 	{
 		if (M.bReuseExisting)
 		{
-			KeptDependencies.Add(MaterialTargetPackage(Request, Prepared.LogicalPath, M.Data.Name));
+			KeptDependencies.Add(PreparedMaterialPackage(Request, Prepared, M.Data.Name));
 		}
 	}
 	const bool bRepairKeptChainBlueprint = bChain && !Request.bReplaceExisting && !ExistingAsset(Plan[0].Package);
@@ -721,7 +741,7 @@ static bool ImportPrimary(FREPreparedAsset& Prepared, const FREOperationRequest&
 	}
 	for (const auto& M : Prepared.Materials)
 	{
-		if (M.bReuseExisting && !ExistingAsset(MaterialTargetPackage(Request, Prepared.LogicalPath, M.Data.Name)))
+		if (M.bReuseExisting && !ExistingAsset(PreparedMaterialPackage(Request, Prepared, M.Data.Name)))
 		{
 			Issue(Result,
 			    TEXT("DependencyChanged"),
@@ -810,7 +830,7 @@ static bool ImportPrimary(FREPreparedAsset& Prepared, const FREOperationRequest&
 		}
 	}
 	const FString MainPackage = Plan.Last().Package;
-	const bool bMultipleOutputs = Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("mdf2") || bChain || GroomMesh;
+	const bool bMultipleOutputs = Prepared.Type == TEXT("mot") || Prepared.Type == TEXT("motlist") || Prepared.Type == TEXT("motbank") || Prepared.Type == TEXT("mdf2") || bChain || GroomMesh || (Prepared.Type == TEXT("strands") && Plan.Num() > 1);
 	const FString ShadowPackage = Prepared.ShadowMesh ? TargetPackage(Request, Prepared.LogicalPath, TEXT("SH_")) : FString();
 	const bool bShadowExists = !Prepared.ShadowMesh || (ExistingAsset(ShadowPackage) && FPackageName::DoesPackageExist(ShadowPackage));
 	const bool bAllOutputsExist =
@@ -962,7 +982,7 @@ static bool ImportPrimary(FREPreparedAsset& Prepared, const FREOperationRequest&
 			Materials.Add(UMaterial::GetDefaultMaterial(MD_Surface));
 			continue;
 		}
-		const FString Package = MaterialTargetPackage(Request, Prepared.LogicalPath, M.Data.Name);
+		const FString Package = PreparedMaterialPackage(Request, Prepared, M.Data.Name);
 		bool bWrite;
 		auto* Material = CastChecked<UMaterialInstanceConstant>(Acquire(Package, UMaterialInstanceConstant::StaticClass(), bWrite));
 		Materials.Add(Material);
@@ -1153,8 +1173,15 @@ static bool ImportPrimary(FREPreparedAsset& Prepared, const FREOperationRequest&
 	if (Prepared.Type == TEXT("strands"))
 	{
 		bool bWrite;
+		if (!Prepared.GroomPhysics.Capsules.IsEmpty())
+		{
+			const FString CollisionPackage = MainPackage + TEXT("_Collision");
+			auto* Asset = CastChecked<UPhysicsAsset>(Acquire(CollisionPackage, UPhysicsAsset::StaticClass(), bWrite));
+			FString CollisionError;
+			if (bWrite && !BuildGroomCollision(*Asset, GroomMesh, Prepared.GroomPhysics.Capsules, CollisionError)) return Fail(CollisionPackage, CollisionError);
+		}
 		auto* Groom = CastChecked<UGroomAsset>(Acquire(MainPackage, UGroomAsset::StaticClass(), bWrite));
-		if (bWrite && !BuildGroom(*Groom, Prepared, Request.GroomOptions)) return Fail(Prepared.Source, TEXT("Unreal could not build the groom curves."));
+		if (bWrite && !BuildGroom(*Groom, Prepared, Materials.IsEmpty() ? nullptr : Materials[0], Request.GroomOptions)) return Fail(Prepared.Source, TEXT("Unreal could not build the groom curves."));
 		if (GroomMesh)
 		{
 			auto* Binding = CastChecked<UGroomBindingAsset>(Acquire(BindingPackage, UGroomBindingAsset::StaticClass(), bWrite));

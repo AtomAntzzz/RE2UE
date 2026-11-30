@@ -241,7 +241,8 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 		// Observed Oni SpeedTreeV8 layout: explicit STMESH/MDF resources at fields 13/14.
 		Instance.bStaticSpeedTree = Instance.Type == 0x24b89299 && (CRC == 0x45b472cd || (bRe4 && CRC == 0xa7e6668c));
 		Instance.bDmc5Chain = bDmc5Prefab && Instance.Type == 0x9d66dbb1 && CRC == 0x42859ad9;
-		const bool bCapture = Instance.Type == 0x39541a84 || Instance.bDmc5Chain || Instance.bStaticSpeedTree || Instance.Type == GameObjectType || Instance.Type == TransformType || Instance.Type == MeshType || Instance.Type == FolderType || IsLight(Instance.Type);
+		const bool bCapture = Instance.Type == 0x39541a84 || Instance.Type == 0xbff8d396 || Instance.Type == 0xee3d7146 || Instance.bDmc5Chain || Instance.bStaticSpeedTree ||
+		                      Instance.Type == GameObjectType || Instance.Type == TransformType || Instance.Type == MeshType || Instance.Type == FolderType || IsLight(Instance.Type);
 		for (int32 F = 0; F < Type->Fields.Num(); ++F)
 		{
 			const auto& Field = Type->Fields[F];
@@ -366,7 +367,8 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 		{
 			return R.Fail(TEXT("component IDs"), At, TEXT("out of bounds"));
 		}
-		TArray<FString> EnabledGrooms;
+		TArray<FRESceneMesh> EnabledGrooms;
+		FREGroomPhysics ModernPhysics;
 		for (uint32 C = 1; C <= Count; ++C)
 		{
 			if (Cancel && Cancel->Load()) return false;
@@ -415,9 +417,132 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				if (R.Read<uint8>(Instance.Fields[1], TEXT("strands enabled")))
 				{
 					FString Hair = Instance.Strings.FindChecked(bRe4 ? 11 : 13);
-					if (!ScenePath(Hair, TEXT("strands"), R)) return false;
-					if (!Hair.IsEmpty()) EnabledGrooms.AddUnique(MoveTemp(Hair));
+					if (!ScenePath(Hair, TEXT("strands"), R))
+					{
+						return false;
+					}
+					if (!Hair.IsEmpty())
+					{
+						auto& Ref = EnabledGrooms.AddDefaulted_GetRef();
+						Ref.Strands = MoveTemp(Hair);
+						Ref.GroomMaterial = Instance.Strings.FindChecked(bRe4 ? 12 : 14);
+						if (!ScenePath(Ref.GroomMaterial, TEXT("mdf2"), R))
+						{
+							return false;
+						}
+						struct FShadingField
+						{
+							const TCHAR* Name;
+							int32 RE4, Prag;
+						};
+						for (const auto& F : {FShadingField{TEXT("Melanin"), 25, 31},
+						         {TEXT("MelaninRedness"), 26, 32},
+						         {TEXT("Roughness"), 27, 33},
+						         {TEXT("HairWidthScale"), 33, 41},
+						         {TEXT("RandomRoughness"), 35, 44},
+						         {TEXT("BackScatterScale"), 39, 48},
+						         {TEXT("AlbedoBlendRate"), 62, 74}})
+						{
+							const float V = R.Read<float>(Instance.Fields[bRe4 ? F.RE4 : F.Prag], F.Name);
+							if (!FMath::IsFinite(V))
+							{
+								return R.Fail(F.Name, Instance.Fields[bRe4 ? F.RE4 : F.Prag], TEXT("nonfinite value"));
+							}
+							Ref.GroomShading.Add(FName(F.Name), V);
+						}
+						if (bRe4)
+						{
+							auto& P = Ref.GroomPhysics;
+							const auto& F = Instance.Fields;
+							P.bPresent = true;
+							P.bEnabled = R.Read<int32>(F[67], TEXT("simulation mode")) == 1;
+							P.Radius = R.Read<float>(F[71], TEXT("radius"));
+							P.Density = R.Read<float>(F[72], TEXT("density"));
+							P.LinearDamping = P.AngularDamping = R.Read<float>(F[74], TEXT("damping"));
+							P.Stretch = R.Read<float>(F[75], TEXT("stretch modulus"));
+							P.Bend = R.Read<float>(F[76], TEXT("bend modulus"));
+							P.Gravity = FVector(ConvertPositionToUE(R.Read<FVector3f>(F[77], TEXT("gravity"))));
+							P.AirVelocity = FVector(ConvertPositionToUE(R.Read<FVector3f>(F[78], TEXT("wind"))));
+							P.AirDrag = R.Read<float>(F[80], TEXT("air drag"));
+							P.StaticFriction = R.Read<float>(F[86], TEXT("static friction"));
+							P.KineticFriction = R.Read<float>(F[87], TEXT("kinetic friction"));
+							P.bSolveStretch = R.Read<uint8>(F[91], TEXT("solve stretch")) != 0;
+							P.bSolveBend = R.Read<uint8>(F[92], TEXT("solve bending")) != 0;
+							P.SubSteps = R.Read<uint32>(F[96], TEXT("substeps"));
+							P.Iterations = R.Read<uint32>(F[97], TEXT("iterations"));
+							P.Size = R.Read<uint32>(F[100], TEXT("guide size enum"));
+							const uint32 CapsuleCount = R.Read<uint32>(F[102] - 4, TEXT("capsule count"));
+							for (uint32 Capsule = 0; Capsule < CapsuleCount; ++Capsule)
+							{
+								const uint32 ID = R.Read<uint32>(F[102] + 4ull * Capsule, TEXT("capsule wrapper"));
+								if (!Instances.IsValidIndex(ID) || Instances[ID].Type != 0xee3d7146 || Instances[ID].Fields.Num() != 7)
+								{
+									return R.Fail(TEXT("capsule wrapper"), F[102], TEXT("incorrect instance type"));
+								}
+								const auto& Wrapper = Instances[ID];
+								const auto& W = Wrapper.Fields;
+								if (!R.Read<uint8>(W[1], TEXT("capsule enabled")))
+								{
+									continue;
+								}
+								if (!R.Read<uint8>(W[5], TEXT("capsule follows transform")))
+								{
+									return R.Fail(TEXT("capsule"), W[5], TEXT("world-space collider is unsupported"));
+								}
+								auto& Shape = P.Capsules.AddDefaulted_GetRef();
+								Shape.Bone = FName(*Wrapper.Strings.FindChecked(6));
+								Shape.Start = FVector(ConvertPositionToUE(R.Read<FVector3f>(W[2], TEXT("capsule local start"))));
+								Shape.End = FVector(ConvertPositionToUE(R.Read<FVector3f>(W[3], TEXT("capsule local end"))));
+								Shape.Radius = 100.f * R.Read<float>(W[4], TEXT("capsule radius"));
+								if (Shape.Start.ContainsNaN() || Shape.End.ContainsNaN() || !FMath::IsFinite(Shape.Radius) || Shape.Radius <= 0)
+								{
+									return R.Fail(TEXT("capsule shape"), W[2], TEXT("invalid dimensions"));
+								}
+							}
+							P.bSolveCollision = !P.Capsules.IsEmpty();
+						}
+						else
+						{
+							// SimulationOverridden delegates solver updates to the sibling dynamics component.
+							Ref.GroomPhysics.bEnabled = R.Read<int32>(Instance.Fields[85], TEXT("simulation mode")) == 3;
+						}
+					}
 				}
+			}
+			else if (Instance.Type == 0xbff8d396 && bGroomPrefab)
+			{
+				const auto& F = Instance.Fields;
+				auto& P = ModernPhysics;
+				P.bPresent = P.bModern = true;
+				P.bEnabled = R.Read<uint8>(F[1], TEXT("component enabled")) && R.Read<uint8>(F[72], TEXT("solver enabled")) && !R.Read<uint8>(F[73], TEXT("paused"));
+				P.Size = R.Read<uint32>(F[15], TEXT("guide size enum"));
+				P.Preset = Instance.Strings.FindChecked(16);
+				if (!ScenePath(P.Preset, TEXT("gpus"), R))
+				{
+					return false;
+				}
+				if (R.Read<uint32>(F[18] - 4, TEXT("additional presets")))
+				{
+					return R.Fail(TEXT("physics presets"), F[18], TEXT("blended presets are unsupported"));
+				}
+				// When no GPUS is assigned the component supplies these physical constants itself.
+				P.Radius = R.Read<float>(F[20], TEXT("radius"));
+				P.Density = R.Read<float>(F[21], TEXT("density"));
+				P.Stretch = R.Read<float>(F[22], TEXT("stretch stiffness"));
+				P.Bend = R.Read<float>(F[23], TEXT("bend stiffness"));
+				P.LinearDamping = R.Read<float>(F[26], TEXT("linear damping"));
+				P.AngularDamping = R.Read<float>(F[27], TEXT("angular damping"));
+				P.StaticFriction = R.Read<float>(F[60], TEXT("static friction"));
+				P.KineticFriction = R.Read<float>(F[61], TEXT("kinetic friction"));
+				P.Gravity = FVector(ConvertPositionToUE(R.Read<FVector3f>(F[36], TEXT("gravity"))));
+				P.AirVelocity = FVector(ConvertPositionToUE(R.Read<FVector3f>(F[38], TEXT("wind"))));
+				P.AirDrag = R.Read<uint8>(F[37], TEXT("air drag enabled")) ? R.Read<float>(F[40], TEXT("air drag")) : 0.f;
+				P.SubSteps = R.Read<uint32>(F[81], TEXT("substeps"));
+				P.Iterations = R.Read<uint32>(F[82], TEXT("iterations"));
+				P.bSolveStretch = R.Read<uint8>(F[88], TEXT("solve stretch")) != 0;
+				P.bSolveBend = R.Read<uint8>(F[89], TEXT("solve bending")) != 0;
+				P.bSolveCollision = R.Read<uint8>(F[90], TEXT("solve collision")) != 0;
+				P.CollisionMargin = R.Read<float>(F[103], TEXT("collision margin"));
 			}
 			else if (IsLight(Instance.Type))
 			{
@@ -549,8 +674,9 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				if (Instance.Layout->RecordHashes.IsEmpty()) ++Scene.UnsupportedComponents.FindOrAdd(Instance.Layout->Name);
 			}
 		}
-		for (const FString& Hair : EnabledGrooms)
+		for (auto& Ref : EnabledGrooms)
 		{
+			const FString& Hair = Ref.Strands;
 			const FString Owner = GroomOwnerMesh(bRe4 ? TEXT("RE4") : TEXT("PRAGMATA"), Hair);
 			auto* Mesh = Owner.IsEmpty() ? nullptr : Node->Meshes.FindByPredicate([&](const FRESceneMesh& Candidate) { return Candidate.Mesh == Owner; });
 			// These costume PFBs contain only a strand renderer. Its binding references an external head mesh.
@@ -559,8 +685,30 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				Mesh = &Node->Meshes.AddDefaulted_GetRef();
 				Mesh->Mesh = Owner;
 			}
-			if (Mesh && Mesh->Strands.IsEmpty()) Mesh->Strands = Hair;
-			else Scene.Diagnostics.Add(FString::Printf(TEXT("No unique groom target on %s for %s"), *Node->Name, *Hair));
+			if (Mesh && Mesh->Strands.IsEmpty())
+			{
+				Mesh->Strands = Hair;
+				Mesh->GroomMaterial = MoveTemp(Ref.GroomMaterial);
+				Mesh->GroomShading = MoveTemp(Ref.GroomShading);
+				if (bGroomPrefab)
+				{
+					Mesh->GroomPhysics = ModernPhysics;
+					Mesh->GroomPhysics.bEnabled &= Ref.GroomPhysics.bEnabled;
+				}
+				else
+				{
+					Mesh->GroomPhysics = MoveTemp(Ref.GroomPhysics);
+				}
+				const auto& P = Mesh->GroomPhysics;
+				if (P.bPresent && (P.Size > 2 || !P.SubSteps || !P.Iterations || P.Gravity.ContainsNaN() || P.AirVelocity.ContainsNaN() || !FMath::IsFinite(P.AirDrag)))
+				{
+					return R.Fail(TEXT("strand solver"), At, TEXT("invalid solver size, counts or forces"));
+				}
+			}
+			else
+			{
+				Scene.Diagnostics.Add(FString::Printf(TEXT("No unique groom target on %s for %s"), *Node->Name, *Hair));
+			}
 		}
 	}
 	for (uint32 I = 0; I < Folders; ++I)

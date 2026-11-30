@@ -55,3 +55,5 @@ G004Editor Win64 Development 编译成功，常规启动模块为 `UnrealEditor-
 ## 2026-11-29 原生 Groom
 
 本机 Steam build 22377325 的 12 份 STRANDS v20 与 12 份 SBD v7 已逐项验证，支持独立导入及随角色 mesh 生成 Groom。[角色关联、缩略图及已验证范围](../acceptance/2026-11-29-strands-groom.md)
+
+本机 12 款毛发分别使用 3 种源模板，通过原生 Hair 母材质生成 MR 和可编辑的 MI。装扮物理采用 5 个子步、5 次迭代。11 个装扮声明 30 个随骨骼运动的胶囊，可生成 Groom 专用碰撞资产。[毛发材质与物理记录](../acceptance/2026-11-29-strands-groom.md#毛发材质和物理)

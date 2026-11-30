@@ -1,0 +1,96 @@
+{
+  "material_change_pixels_gt_12": 117059,
+  "repeat_change_pixels_gt_12": 1227,
+  "material_change_exceeds_repeat": true,
+  "off": {
+    "2": {
+      "render_strands": 17500,
+      "head_xyz": [
+        8.0,
+        -0.6019954890544945,
+        90.7677160963507
+      ],
+      "tip_relative_to_root_p50_cm": 0.0,
+      "tip_relative_to_root_p90_cm": 0.0
+    },
+    "8": {
+      "render_strands": 17500,
+      "head_xyz": [
+        8.0,
+        -0.6019954890544945,
+        90.7677160963507
+      ],
+      "tip_relative_to_root_p50_cm": 0.0,
+      "tip_relative_to_root_p90_cm": 0.0
+    },
+    "24": {
+      "render_strands": 17500,
+      "head_xyz": [
+        8.0,
+        -0.6019954890544945,
+        90.7677160963507
+      ],
+      "tip_relative_to_root_p50_cm": 0.0,
+      "tip_relative_to_root_p90_cm": 0.0
+    },
+    "90": {
+      "render_strands": 17500,
+      "head_xyz": [
+        8.0,
+        -0.6019954890544945,
+        90.7677160963507
+      ],
+      "tip_relative_to_root_p50_cm": 0.0,
+      "tip_relative_to_root_p90_cm": 0.0
+    }
+  },
+  "on": {
+    "2": {
+      "render_strands": 17500,
+      "head_xyz": [
+        8.0,
+        -0.6019954890544945,
+        90.7677160963507
+      ],
+      "tip_relative_to_root_p50_cm": 0.0,
+      "tip_relative_to_root_p90_cm": 4.138579336116486
+    },
+    "8": {
+      "render_strands": 17500,
+      "head_xyz": [
+        8.0,
+        -0.6019954890544945,
+        90.7677160963507
+      ],
+      "tip_relative_to_root_p50_cm": 0.0,
+      "tip_relative_to_root_p90_cm": 11.737064251816218
+    },
+    "24": {
+      "render_strands": 17500,
+      "head_xyz": [
+        8.0,
+        -0.6019954890544945,
+        90.7677160963507
+      ],
+      "tip_relative_to_root_p50_cm": 0.0,
+      "tip_relative_to_root_p90_cm": 4.365790600431322
+    },
+    "90": {
+      "render_strands": 17500,
+      "head_xyz": [
+        8.0,
+        -0.6019954890544945,
+        90.7677160963507
+      ],
+      "tip_relative_to_root_p50_cm": 0.0,
+      "tip_relative_to_root_p90_cm": 5.073459568808224
+    }
+  },
+  "off_held_head_motion_cm": 0.0,
+  "off_held_root_motion_max_cm": 0.0,
+  "off_held_tip_motion_p90_cm": 0.0,
+  "on_held_head_motion_cm": 0.0,
+  "on_held_root_motion_max_cm": 0.0,
+  "on_held_tip_motion_p90_cm": 7.6385457267660515,
+  "resolved_dynamic_motion": true
+}

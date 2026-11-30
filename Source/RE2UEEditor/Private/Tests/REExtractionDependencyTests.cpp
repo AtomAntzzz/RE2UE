@@ -919,3 +919,42 @@ bool FREExtractionGroomTest::RunTest(const FString&)
 	for (const auto& Resource : Resources) TestTrue(*Resource.Key, HasDependency(Plan, Resource.Key));
 	return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREExtractionGroomProfileTest, "RE2UE.Pak.DependencyGroomProfile", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FREExtractionGroomProfileTest::RunTest(const FString&)
+{
+	const FString SourceRoot = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_GROOM_SOURCE_PRAGMATA"));
+	const FString Root = FPaths::ProjectSavedDir() / TEXT("RE2UE/GroomExtract") / FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	ON_SCOPE_EXIT { IFileManager::Get().DeleteDirectory(*Root, false, true); };
+	const FString Part = TEXT("natives/stm/character/ch/ch09/ch0900/22/ch0900_22");
+	const FString Hair = Part + TEXT("_strand.strands.31");
+	const FString Gradient = TEXT("natives/stm/character/ch/ch01/ch0100/22/ch0100_22_strand_gradienttexture_");
+	const TArray<FString> Paths = {Hair, Part + TEXT("_strandsbindingdata.sbd.251121870"), Part + TEXT("_strand_mat.mdf2.51"),
+	    Part + TEXT("_default.gpus.13"), TEXT("natives/stm/character/prefab/ch09000/ch09000_hair_strands.pfb.18"),
+	    Gradient + TEXT("a_v3.tex.251111100"), Gradient + TEXT("b_v3.tex.251111100"), Gradient + TEXT("c_v3.tex.251111100"),
+	    TEXT("natives/stm/systems/rendering/nullwhite.tex.251111100")};
+	TMap<FString, TArray<uint8>> Resources;
+	for (const FString& Path : Paths)
+		if (!TestTrue(*Path, FFileHelper::LoadFileToArray(Resources.Add(Path), *(SourceRoot / Path)))) return false;
+	FREAssetLibrary Library;
+	Library.Id = Library.Game = TEXT("PRAGMATA");
+	Library.Versions = {{TEXT("STRANDS_VERSION"), TEXT("31")}, {TEXT("PFB_VERSION"), TEXT("18")}, {TEXT("SBD_VERSION"), TEXT("251121870")},
+	    {TEXT("MDF2_VERSION"), TEXT("51")}, {TEXT("GPUS_VERSION"), TEXT("13")}, {TEXT("TEX_VERSION"), TEXT("251111100")}};
+	FRESourceBinding Binding;
+	Binding.Game = Library.Game;
+	Binding.Platform = TEXT("stm");
+	Binding.Root = Root;
+	FREPakWorkState State;
+	FREPakSet Archives;
+	FREPakExtractPlan Plan;
+	FREExtractionDependencyReport Report;
+	FString Error;
+	if (!SaveDependencyPak(Root / TEXT("profile.pak"), Resources) || !Archives.Open({Root / TEXT("profile.pak")}, Error)
+	    || !Archives.MakePlan({Hair}, Plan, Error) || !RE2UE::AddExtractionDependencies(Archives, Library, Binding, {}, Plan, State, Report, Error))
+	{
+		AddError(Error);
+		return false;
+	}
+	for (const auto& Path : Paths) TestTrue(*Path, HasDependency(Plan, Path));
+	return true;
+}

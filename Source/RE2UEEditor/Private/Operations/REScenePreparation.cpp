@@ -1,4 +1,5 @@
 #include "REScenePreparation.h"
+#include "REGroomOwnerPreparation.h"
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -171,18 +172,19 @@ void RE2UE::PrepareSceneDependencies(FREPreparedAsset& Out, const FREAssetLibrar
 		ExpandNestedScenes(Out, Library, Binding);
 	}
 	const auto ChildRequest = SceneDependencyRequest(Request);
-	for (const auto& Node : Out.Scene.Nodes)
+	for (auto& Node : Out.Scene.Nodes)
 	{
 		if (!Request.SceneOptions.bImportMeshes)
 		{
 			break;
 		}
-		for (const auto& Ref : Node.Meshes)
+		for (auto& Ref : Node.Meshes)
 		{
 			if (Ref.Mesh.IsEmpty())
 			{
 				continue;
 			}
+			PrepareGroomPhysicsPreset(Out, Library, Binding, Ref.GroomPhysics);
 			const FString Identity = SceneMeshIdentity(Ref);
 			if (Out.SceneMeshes.Contains(Identity))
 			{

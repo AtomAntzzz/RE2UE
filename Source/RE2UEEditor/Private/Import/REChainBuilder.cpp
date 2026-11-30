@@ -141,25 +141,6 @@ bool BindGroups(const FREChainFile& Chain, const USkeletalMesh* Mesh, TArray<FBo
     return true;
 }
 
-void AddSegment(USkeletalBodySetup* Body, const FVector& Start, const FVector& End, float Radius)
-{
-    const FVector Delta = End - Start;
-    if (Delta.IsNearlyZero())
-    {
-        FKSphereElem& Sphere = Body->AggGeom.SphereElems.AddDefaulted_GetRef();
-        Sphere.Center = Start;
-        Sphere.Radius = Radius;
-    }
-    else
-    {
-        FKSphylElem& Capsule = Body->AggGeom.SphylElems.AddDefaulted_GetRef();
-        Capsule.Center = (Start + End) * 0.5;
-        Capsule.Rotation = FQuat::FindBetweenNormals(FVector::UpVector, Delta.GetSafeNormal()).Rotator();
-        Capsule.Length = Delta.Size();
-        Capsule.Radius = Radius;
-    }
-}
-
 template<typename T> T* AddAnimNode(UEdGraph* Graph, int32 X)
 {
     FGraphNodeCreator<T> Creator(*Graph);
@@ -211,6 +192,25 @@ bool RE2UE::CheckChainMesh(const FREChainFile& Chain, const USkeletalMesh* Mesh,
         return false;
     }
     return true;
+}
+
+void RE2UE::AddPhysicsCapsule(USkeletalBodySetup& Body, const FVector& Start, const FVector& End, float Radius)
+{
+    const FVector Delta = End - Start;
+    if (Delta.IsNearlyZero())
+    {
+        FKSphereElem& Sphere = Body.AggGeom.SphereElems.AddDefaulted_GetRef();
+        Sphere.Center = Start;
+        Sphere.Radius = Radius;
+    }
+    else
+    {
+        FKSphylElem& Capsule = Body.AggGeom.SphylElems.AddDefaulted_GetRef();
+        Capsule.Center = (Start + End) * 0.5;
+        Capsule.Rotation = FQuat::FindBetweenNormals(FVector::UpVector, Delta.GetSafeNormal()).Rotator();
+        Capsule.Length = Delta.Size();
+        Capsule.Radius = Radius;
+    }
 }
 
 bool RE2UE::BuildChainPhysics(UPhysicsAsset* Asset, USkeletalMesh* Mesh, const FREChainFile& Chain,
@@ -281,7 +281,7 @@ bool RE2UE::BuildChainPhysics(UPhysicsAsset* Asset, USkeletalMesh* Mesh, const F
             // Zero-radius nodes still need non-degenerate inertia for the native rigid-body solver.
             const float Radius = Node.CollisionRadius > 0 ? Node.CollisionRadius * 100.f : 0.1f;
             bUsedProxyRadius |= Node.CollisionRadius <= 0;
-            AddSegment(Body, FVector::ZeroVector, End, Radius);
+            AddPhysicsCapsule(*Body, FVector::ZeroVector, End, Radius);
             if (Node.CollisionShape == 0 || Node.CollisionRadius <= 0) NonCollidingBodies.Add(BodyIndex);
 
             UPhysicsConstraintTemplate* Constraint = NewObject<UPhysicsConstraintTemplate>(Asset, NAME_None, RF_Transactional);
@@ -349,14 +349,14 @@ bool RE2UE::BuildChainPhysics(UPhysicsAsset* Asset, USkeletalMesh* Mesh, const F
             }
         }
         USkeletalBodySetup* Body = Asset->SkeletalBodySetups[AddBody(*Bone, false)];
-        AddSegment(Body, Start, End, Collision.Radius * 100.f);
+        AddPhysicsCapsule(*Body, Start, End, Collision.Radius * 100.f);
     }
     for (int32 A = 0; A < Asset->SkeletalBodySetups.Num(); ++A)
     {
         USkeletalBodySetup* Body = Asset->SkeletalBodySetups[A];
         if (Body->AggGeom.GetElementCount() == 0)
         {
-            AddSegment(Body, FVector::ZeroVector, FVector::ZeroVector, 0.1f);
+            AddPhysicsCapsule(*Body, FVector::ZeroVector, FVector::ZeroVector, 0.1f);
             // An anchor without a source collider is only an attachment, not an invented obstacle.
             NonCollidingBodies.Add(A);
         }

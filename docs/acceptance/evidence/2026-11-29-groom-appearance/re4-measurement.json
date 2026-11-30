@@ -1,0 +1,96 @@
+{
+  "material_change_pixels_gt_12": 17742,
+  "repeat_change_pixels_gt_12": 3,
+  "material_change_exceeds_repeat": true,
+  "off": {
+    "2": {
+      "render_strands": 2048,
+      "head_xyz": [
+        7.999999999999946,
+        -0.2114247035826704,
+        154.82725653744208
+      ],
+      "tip_relative_to_root_p50_cm": 0.0,
+      "tip_relative_to_root_p90_cm": 0.0
+    },
+    "8": {
+      "render_strands": 2048,
+      "head_xyz": [
+        7.999999999999946,
+        -0.2114247035826704,
+        154.82725653744208
+      ],
+      "tip_relative_to_root_p50_cm": 0.0,
+      "tip_relative_to_root_p90_cm": 0.0
+    },
+    "24": {
+      "render_strands": 2048,
+      "head_xyz": [
+        7.999999999999946,
+        -0.2114247035826704,
+        154.82725653744208
+      ],
+      "tip_relative_to_root_p50_cm": 0.0,
+      "tip_relative_to_root_p90_cm": 0.0
+    },
+    "90": {
+      "render_strands": 2048,
+      "head_xyz": [
+        7.999999999999946,
+        -0.2114247035826704,
+        154.82725653744208
+      ],
+      "tip_relative_to_root_p50_cm": 0.0,
+      "tip_relative_to_root_p90_cm": 0.0
+    }
+  },
+  "on": {
+    "2": {
+      "render_strands": 2048,
+      "head_xyz": [
+        7.999999999999946,
+        -0.2114247035826704,
+        154.82725653744208
+      ],
+      "tip_relative_to_root_p50_cm": 6.322119426465154,
+      "tip_relative_to_root_p90_cm": 6.651025862190828
+    },
+    "8": {
+      "render_strands": 2048,
+      "head_xyz": [
+        7.999999999999946,
+        -0.2114247035826704,
+        154.82725653744208
+      ],
+      "tip_relative_to_root_p50_cm": 11.251752474793157,
+      "tip_relative_to_root_p90_cm": 13.728133875559022
+    },
+    "24": {
+      "render_strands": 2048,
+      "head_xyz": [
+        7.999999999999946,
+        -0.2114247035826704,
+        154.82725653744208
+      ],
+      "tip_relative_to_root_p50_cm": 13.701365537153968,
+      "tip_relative_to_root_p90_cm": 21.545313198932902
+    },
+    "90": {
+      "render_strands": 2048,
+      "head_xyz": [
+        7.999999999999946,
+        -0.2114247035826704,
+        154.82725653744208
+      ],
+      "tip_relative_to_root_p50_cm": 1.3074790497062028,
+      "tip_relative_to_root_p90_cm": 3.2944596187334976
+    }
+  },
+  "off_held_head_motion_cm": 0.0,
+  "off_held_root_motion_max_cm": 0.0,
+  "off_held_tip_motion_p90_cm": 0.0,
+  "on_held_head_motion_cm": 0.0,
+  "on_held_root_motion_max_cm": 0.0,
+  "on_held_tip_motion_p90_cm": 14.168180191920742,
+  "resolved_dynamic_motion": true
+}

@@ -1,0 +1,114 @@
+{
+  "groom": "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/GR_ch0100_22.GR_ch0100_22",
+  "binding": "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/10/GB_ch0100_10_fa2cc1a75614.GB_ch0100_10_fa2cc1a75614",
+  "material": "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/MI_Groom_ch0100_22.MI_Groom_ch0100_22",
+  "template": "/Game/RE2UEAcceptance/GroomAppearance/LookDev",
+  "head": "Head",
+  "width_cm": 66.1194010734558,
+  "actor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "frames": {
+    "material-neutral": [
+      1.943870842069373e-08,
+      -0.6019954890544945,
+      90.7677160963507
+    ],
+    "material-source": [
+      1.943870842069373e-08,
+      -0.6019954890544945,
+      90.7677160963507
+    ],
+    "material-repeat": [
+      1.943870842069373e-08,
+      -0.6019954890544945,
+      90.7677160963507
+    ],
+    "off-rest": [
+      1.943870842069373e-08,
+      -0.6019954890544945,
+      90.7677160963507
+    ],
+    "off-hold2": [
+      8.0,
+      -0.6019954890544945,
+      90.7677160963507
+    ],
+    "off-hold8": [
+      8.0,
+      -0.6019954890544945,
+      90.7677160963507
+    ],
+    "off-hold24": [
+      8.0,
+      -0.6019954890544945,
+      90.7677160963507
+    ],
+    "off-hold90": [
+      8.0,
+      -0.6019954890544945,
+      90.7677160963507
+    ],
+    "on-rest": [
+      1.943870842069373e-08,
+      -0.6019954890544945,
+      90.7677160963507
+    ],
+    "on-hold2": [
+      8.0,
+      -0.6019954890544945,
+      90.7677160963507
+    ],
+    "on-hold8": [
+      8.0,
+      -0.6019954890544945,
+      90.7677160963507
+    ],
+    "on-hold24": [
+      8.0,
+      -0.6019954890544945,
+      90.7677160963507
+    ],
+    "on-hold90": [
+      8.0,
+      -0.6019954890544945,
+      90.7677160963507
+    ]
+  },
+  "world": "/Game/RE2UEAcceptance/GroomAppearance/UEDPIE_0_LookDev.LookDev",
+  "bounds": [
+    [
+      0.02635669708251953,
+      0.7023603916168213,
+      94.58332443237305
+    ],
+    [
+      34.579819202423096,
+      35.95861220359802,
+      36.6324462890625
+    ],
+    61.892826080322266
+  ],
+  "camera_center": [
+    4.723780691623688,
+    -7.1418870240449905,
+    83.20282399654388
+  ],
+  "neutral_effective": "/HairStrands/Materials/HairDefaultMaterial.HairDefaultMaterial",
+  "imported_effective": "/Game/RE2UEAcceptance/GroomAppearance/PRAGMATA/character/ch/ch01/ch0100/22/MI_Groom_ch0100_22.MI_Groom_ch0100_22",
+  "gpu_files": {
+    "off-rest": 30,
+    "off-hold2": 30,
+    "off-hold8": 30,
+    "off-hold24": 30,
+    "off-hold90": 30,
+    "on-rest": 30,
+    "on-hold2": 30,
+    "on-hold8": 30,
+    "on-hold24": 30,
+    "on-hold90": 30
+  },
+  "done": true
+}

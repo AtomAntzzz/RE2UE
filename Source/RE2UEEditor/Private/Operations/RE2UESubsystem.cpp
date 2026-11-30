@@ -59,7 +59,7 @@ static FString BindingSignature(const FRESourceBinding& B, const FREAssetLibrary
 {
 	return B.LibraryId + TEXT("|") + B.Game + TEXT("|") + B.Platform + TEXT("|") + B.Root + TEXT("|") + L.Revision + TEXT("|") +
 	       FString::Printf(TEXT("%lld|%lld|%s"), IFileManager::Get().FileSize(*L.PackagePath), IFileManager::Get().GetTimeStamp(*L.PackagePath).GetTicks(),
-	           L.Game == TEXT("DMC5") ? TEXT("dmc5-r35") : L.Game == TEXT("RE4") ? TEXT("re4-22377325-r37") : L.Game == TEXT("PRAGMATA") ? TEXT("pragmata-groom-r1") : TEXT("parser7"));
+	           L.Game == TEXT("DMC5") ? TEXT("dmc5-r35") : L.Game == TEXT("RE4") ? TEXT("re4-22377325-groom-r2") : L.Game == TEXT("PRAGMATA") ? TEXT("pragmata-groom-r2") : TEXT("parser7"));
 }
 
 // Multiple editor processes can import into different folders of the same project.

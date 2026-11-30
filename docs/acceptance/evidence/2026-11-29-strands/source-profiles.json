@@ -1,0 +1,420 @@
+[
+  {
+    "game": "RE4",
+    "costume": "_anotherorder/appsystem/character/ch2a6z0/costume/chj000_21.pfb.17",
+    "strands": "_Mercenaries/Character/ch/chj0/chj000/21/chj000_21_strand.strands",
+    "mdf": "_Mercenaries/Character/ch/chj0/chj000/21/chj000_21_strand.mdf2",
+    "shader": "_Chainsaw/Test/Personal/Shader/Aso/StrandHair/_MasterMaterial/StrandHairShader_Test_RandomColor.mmtr",
+    "textures": {},
+    "gpus": null,
+    "solver": {
+      "Gravity": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "SubStep": 5,
+      "IterationTime": 5
+    }
+  },
+  {
+    "game": "RE4",
+    "costume": "_mercenaries/appsystem/character/ch3a8z0/costume/cha800_21.pfb.17",
+    "strands": "_Mercenaries/Character/ch/cha8/cha800/21/cha800_21_strand.strands",
+    "mdf": "_Mercenaries/Character/ch/cha8/cha800/21/cha800_21_strand.mdf2",
+    "shader": "_Chainsaw/Test/Personal/Shader/Aso/StrandHair/_MasterMaterial/StrandHairShader_Test_Regolith.mmtr",
+    "textures": {},
+    "gpus": null,
+    "solver": {
+      "Gravity": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "SubStep": 5,
+      "IterationTime": 5
+    }
+  },
+  {
+    "game": "RE4",
+    "costume": "_chainsaw/appsystem/character/ch2a3z0/costume/cha300_21.pfb.17",
+    "strands": "_Chainsaw/Character/ch/cha3/cha300/21/cha300_21_strand.strands",
+    "mdf": "_Chainsaw/Character/ch/cha3/cha300/21/cha300_21_strand.mdf2",
+    "shader": "_Chainsaw/Test/Personal/Shader/Aso/StrandHair/_MasterMaterial/StrandHairShader_Test_RandomColor.mmtr",
+    "textures": {},
+    "gpus": null,
+    "solver": {
+      "Gravity": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "SubStep": 5,
+      "IterationTime": 5
+    }
+  },
+  {
+    "game": "RE4",
+    "costume": "_chainsaw/appsystem/character/ch2a3z0/costume/cha300_11.pfb.17",
+    "strands": "_Chainsaw/Character/ch/cha3/cha300/22/cha300_22_strand.strands",
+    "mdf": "_Chainsaw/Character/ch/cha3/cha300/22/cha300_22_strand.mdf2",
+    "shader": "_Chainsaw/Test/Personal/Shader/Aso/StrandHair/_MasterMaterial/StrandHairShader_Test_RandomColor.mmtr",
+    "textures": {},
+    "gpus": null,
+    "solver": {
+      "Gravity": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "SubStep": 5,
+      "IterationTime": 5
+    }
+  },
+  {
+    "game": "RE4",
+    "costume": "_chainsaw/appsystem/character/ch2a200/costume/cha200_21.pfb.17",
+    "strands": "_Chainsaw/Character/ch/cha2/cha200/21/cha200_21_strand.strands",
+    "mdf": "_Chainsaw/Character/ch/cha2/cha200/21/cha200_21_strand.mdf2",
+    "shader": "_Chainsaw/Test/Personal/Shader/Aso/StrandHair/_MasterMaterial/StrandHairShader_Test_Regolith.mmtr",
+    "textures": {},
+    "gpus": null,
+    "solver": {
+      "Gravity": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "SubStep": 5,
+      "IterationTime": 5
+    }
+  },
+  {
+    "game": "RE4",
+    "costume": "_chainsaw/appsystem/character/ch2a1z0/costume/cha103_21.pfb.17",
+    "strands": "_Chainsaw/Character/ch/cha1/cha103/21/cha103_21_strand.strands",
+    "mdf": "_Chainsaw/Character/ch/cha1/cha103/21/cha103_21_strand.mdf2",
+    "shader": "_Chainsaw/Test/Personal/Shader/Aso/StrandHair/_MasterMaterial/StrandHairShader_Test_Regolith.mmtr",
+    "textures": {},
+    "gpus": null,
+    "solver": {
+      "Gravity": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "SubStep": 5,
+      "IterationTime": 5
+    }
+  },
+  {
+    "game": "RE4",
+    "costume": "_chainsaw/appsystem/character/ch2a1z0/costume/cha102_21.pfb.17",
+    "strands": "_Chainsaw/Character/ch/cha1/cha102/21/cha102_21_strand.strands",
+    "mdf": "_Chainsaw/Character/ch/cha1/cha102/21/cha102_21_strand.mdf2",
+    "shader": "_Chainsaw/Test/Personal/Shader/Aso/StrandHair/_MasterMaterial/StrandHairShader_Test_ColorMap.mmtr",
+    "textures": {
+      "ColorMap": "_Chainsaw/Character/ch/cha1/cha102/21/cha102_21_hair_ALB.tex"
+    },
+    "gpus": null,
+    "solver": {
+      "Gravity": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "SubStep": 5,
+      "IterationTime": 5
+    }
+  },
+  {
+    "game": "RE4",
+    "costume": "_chainsaw/appsystem/character/ch2a1z0/costume/cha100_21.pfb.17",
+    "strands": "_Chainsaw/Character/ch/cha1/cha100/21/cha100_21_strand.strands",
+    "mdf": "_Chainsaw/Character/ch/cha1/cha100/21/cha100_21_strand.mdf2",
+    "shader": "_Chainsaw/Test/Personal/Shader/Aso/StrandHair/_MasterMaterial/StrandHairShader_Test_Regolith.mmtr",
+    "textures": {},
+    "gpus": null,
+    "solver": {
+      "Gravity": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "SubStep": 5,
+      "IterationTime": 5
+    }
+  },
+  {
+    "game": "RE4",
+    "costume": "_chainsaw/appsystem/character/ch0a0z0/costume/cha007_21.pfb.17",
+    "strands": "_Chainsaw/Character/ch/cha0/cha007/21/cha007_21_strand.strands",
+    "mdf": "_Chainsaw/Character/ch/cha0/cha007/21/cha007_21_strand.mdf2",
+    "shader": "_Chainsaw/Test/Personal/Shader/Aso/StrandHair/_MasterMaterial/StrandHairShader_Test_Regolith.mmtr",
+    "textures": {},
+    "gpus": null,
+    "solver": {
+      "Gravity": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "SubStep": 5,
+      "IterationTime": 5
+    }
+  },
+  {
+    "game": "RE4",
+    "costume": "_chainsaw/appsystem/character/ch0a0z0/costume/cha006_21.pfb.17",
+    "strands": "_Chainsaw/Character/ch/cha0/cha006/21/cha006_21_strand.strands",
+    "mdf": "_Chainsaw/Character/ch/cha0/cha006/21/cha006_21_strand.mdf2",
+    "shader": "_Chainsaw/Test/Personal/Shader/Aso/StrandHair/_MasterMaterial/StrandHairShader_Test_RandomColor.mmtr",
+    "textures": {},
+    "gpus": null,
+    "solver": {
+      "Gravity": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "SubStep": 5,
+      "IterationTime": 5
+    }
+  },
+  {
+    "game": "RE4",
+    "costume": "_chainsaw/appsystem/character/ch0a0z0/costume/cha005_21.pfb.17",
+    "strands": "_Chainsaw/Character/ch/cha0/cha005/21/cha005_21_strand.strands",
+    "mdf": "_Chainsaw/Character/ch/cha0/cha005/21/cha005_21_strand.mdf2",
+    "shader": "_Chainsaw/Test/Personal/Shader/Aso/StrandHair/_MasterMaterial/StrandHairShader_Test_Regolith.mmtr",
+    "textures": {},
+    "gpus": null,
+    "solver": {
+      "Gravity": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "SubStep": 5,
+      "IterationTime": 5
+    }
+  },
+  {
+    "game": "RE4",
+    "costume": "_chainsaw/appsystem/character/ch0a0z0/costume/cha000_21.pfb.17",
+    "strands": "_Chainsaw/Character/ch/cha0/cha000/21/cha000_21_strand.strands",
+    "mdf": "_Chainsaw/Character/ch/cha0/cha000/21/cha000_21_strand.mdf2",
+    "shader": "_Chainsaw/Test/Personal/Shader/Aso/StrandHair/_MasterMaterial/StrandHairShader_Test_Regolith.mmtr",
+    "textures": {},
+    "gpus": null,
+    "solver": {
+      "Gravity": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "SubStep": 5,
+      "IterationTime": 5
+    }
+  },
+  {
+    "game": "PRAGMATA",
+    "costume": "character/prefab/ch05000/cospa0000/ch05000_parts_hair_strand2.pfb.18",
+    "strands": "Character/ch/ch01/ch0100/22/ch0100_22.strands",
+    "mdf": "Character/ch/ch01/ch0100/22/ch0100_22_Mat.mdf2",
+    "shader": "MaterialShader/MasterMaterial/Master/Character/StrandHairShader_Emissive.mmtr",
+    "textures": {
+      "ColorGradient_A": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_A_v3.tex",
+      "ColorGradient_B": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_B_v3.tex",
+      "ColorGradient_C": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_C_v3.tex",
+      "ColorMap": "systems/rendering/NullWhite.tex",
+      "TransColorMaskMap": "systems/rendering/NullWhite.tex"
+    },
+    "gpus": "character/ch/ch01/ch0100/22/ch0100_22_default.gpus",
+    "solver": {
+      "Gravity": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "PauseSimulation": false,
+      "SubStep": 10,
+      "IterationTime": 6
+    }
+  },
+  {
+    "game": "PRAGMATA",
+    "costume": "character/prefab/ch05000/cospa0010/ch05000_parts_hair_strand2hair_strand_cospa0010.pfb.18",
+    "strands": "Character/ch/ch01/ch0106/22/ch0106_22.strands",
+    "mdf": "Character/ch/ch01/ch0106/22/ch0106_22_Mat.mdf2",
+    "shader": "MaterialShader/MasterMaterial/Master/Character/StrandHairShader_Emissive.mmtr",
+    "textures": {
+      "ColorGradient_A": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_A_v3.tex",
+      "ColorGradient_B": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_B_v3.tex",
+      "ColorGradient_C": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_C_v3.tex",
+      "ColorMap": "systems/rendering/NullWhite.tex",
+      "TransColorMaskMap": "systems/rendering/NullWhite.tex"
+    },
+    "gpus": "character/ch/ch01/ch0106/22/ch0106_22_default.gpus",
+    "solver": {
+      "Gravity": [
+        0.0,
+        -9.800000190734863,
+        0.0
+      ],
+      "PauseSimulation": false,
+      "SubStep": 10,
+      "IterationTime": 6
+    }
+  },
+  {
+    "game": "PRAGMATA",
+    "costume": "character/prefab/ch05000/cospa0040/ch05000_parts_hair_strand2hair_strand_cospa0040.pfb.18",
+    "strands": "Character/ch/ch01/ch0110/22/ch0110_22.strands",
+    "mdf": "Character/ch/ch01/ch0110/22/ch0110_22_Mat.mdf2",
+    "shader": "MaterialShader/MasterMaterial/Master/Character/StrandHairShader_Emissive.mmtr",
+    "textures": {
+      "ColorGradient_A": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_A_v3.tex",
+      "ColorGradient_B": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_B_v3.tex",
+      "ColorGradient_C": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_C_v3.tex",
+      "ColorMap": "systems/rendering/NullWhite.tex",
+      "TransColorMaskMap": "systems/rendering/NullWhite.tex"
+    },
+    "gpus": "character/ch/ch01/ch0103/22/ch0103_22_default.gpus",
+    "solver": {
+      "Gravity": [
+        0.0,
+        -9.800000190734863,
+        0.0
+      ],
+      "PauseSimulation": false,
+      "SubStep": 10,
+      "IterationTime": 6
+    }
+  },
+  {
+    "game": "PRAGMATA",
+    "costume": "character/prefab/ch05000/cospa1010/ch05000_parts_hair_strand2hair_strand_cospa1010.pfb.18",
+    "strands": "Character/ch/ch01/ch0103/22/ch0103_22.strands",
+    "mdf": "Character/ch/ch01/ch0103/22/ch0103_22_Mat.mdf2",
+    "shader": "MaterialShader/MasterMaterial/Master/Character/StrandHairShader_Emissive.mmtr",
+    "textures": {
+      "ColorGradient_A": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_A_v3.tex",
+      "ColorGradient_B": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_B_v3.tex",
+      "ColorGradient_C": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_C_v3.tex",
+      "ColorMap": "systems/rendering/NullWhite.tex",
+      "TransColorMaskMap": "systems/rendering/NullWhite.tex"
+    },
+    "gpus": "character/ch/ch01/ch0103/22/ch0103_22_default.gpus",
+    "solver": {
+      "Gravity": [
+        0.0,
+        -9.800000190734863,
+        0.0
+      ],
+      "PauseSimulation": false,
+      "SubStep": 10,
+      "IterationTime": 6
+    }
+  },
+  {
+    "game": "PRAGMATA",
+    "costume": "character/prefab/ch05000/cospa2000/ch05000_parts_hair_strand2hair_strand_cospa2000.pfb.18",
+    "strands": "Character/ch/ch01/ch0103/22/ch0103_22.strands",
+    "mdf": "Character/ch/ch01/ch0103/22/ch0103_22_Mat.mdf2",
+    "shader": "MaterialShader/MasterMaterial/Master/Character/StrandHairShader_Emissive.mmtr",
+    "textures": {
+      "ColorGradient_A": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_A_v3.tex",
+      "ColorGradient_B": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_B_v3.tex",
+      "ColorGradient_C": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_C_v3.tex",
+      "ColorMap": "systems/rendering/NullWhite.tex",
+      "TransColorMaskMap": "systems/rendering/NullWhite.tex"
+    },
+    "gpus": "character/ch/ch01/ch0103/22/ch0103_22_default.gpus",
+    "solver": {
+      "Gravity": [
+        0.0,
+        -9.800000190734863,
+        0.0
+      ],
+      "PauseSimulation": false,
+      "SubStep": 10,
+      "IterationTime": 6
+    }
+  },
+  {
+    "game": "PRAGMATA",
+    "costume": "character/prefab/ch05000/cospa2010/ch05000_parts_hair_strand2hair_strand_cospa2010.pfb.18",
+    "strands": "Character/ch/ch01/ch0110/22/ch0110_22.strands",
+    "mdf": "Character/ch/ch01/ch0110/22/ch0110_22_Mat.mdf2",
+    "shader": "MaterialShader/MasterMaterial/Master/Character/StrandHairShader_Emissive.mmtr",
+    "textures": {
+      "ColorGradient_A": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_A_v3.tex",
+      "ColorGradient_B": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_B_v3.tex",
+      "ColorGradient_C": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_C_v3.tex",
+      "ColorMap": "systems/rendering/NullWhite.tex",
+      "TransColorMaskMap": "systems/rendering/NullWhite.tex"
+    },
+    "gpus": "character/ch/ch01/ch0100/22/ch0100_22_default.gpus",
+    "solver": {
+      "Gravity": [
+        0.0,
+        -30.0,
+        0.0
+      ],
+      "PauseSimulation": false,
+      "SubStep": 10,
+      "IterationTime": 6
+    }
+  },
+  {
+    "game": "PRAGMATA",
+    "costume": "character/prefab/ch09000/ch09000_hair_strands.pfb.18",
+    "strands": "Character/ch/ch09/ch0900/22/ch0900_22_Strand.strands",
+    "mdf": "Character/ch/ch09/ch0900/22/ch0900_22_Strand_Mat.mdf2",
+    "shader": "MaterialShader/MasterMaterial/Master/Character/StrandHairShader_GradientTexture.mmtr",
+    "textures": {
+      "ColorGradient_A": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_A_v3.tex",
+      "ColorGradient_B": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_B_v3.tex",
+      "ColorGradient_C": "Character/ch/ch01/ch0100/22/ch0100_22_Strand_GradientTexture_C_v3.tex",
+      "ColorMap": "systems/rendering/NullWhite.tex",
+      "TransColorMaskMap": "systems/rendering/NullWhite.tex"
+    },
+    "gpus": "character/ch/ch09/ch0900/22/ch0900_22_default.gpus",
+    "solver": {
+      "Gravity": [
+        0.0,
+        -9.800000190734863,
+        0.0
+      ],
+      "PauseSimulation": false,
+      "SubStep": 10,
+      "IterationTime": 6
+    }
+  },
+  {
+    "game": "PRAGMATA",
+    "costume": "character/prefab/ch09001/ch09001_hair_strands.pfb.18",
+    "strands": "Character/ch/ch09/ch0950/22/ch0950_22_Strand.strands",
+    "mdf": "Character/ch/ch09/ch0950/22/ch0950_22_Strand_Mat.mdf2",
+    "shader": "MaterialShader/MasterMaterial/Master/Character/StrandHairShader_GradientTexture.mmtr",
+    "textures": {
+      "ColorGradient_A": "Character/ch/ch09/ch0950/22/ch0950_22_Strand_GradientTexture_A.tex",
+      "ColorGradient_B": "Character/ch/ch09/ch0950/22/ch0950_22_Strand_GradientTexture_B.tex",
+      "ColorGradient_C": "Character/ch/ch09/ch0950/22/ch0950_22_Strand_GradientTexture_C.tex",
+      "ColorMap": "systems/rendering/NullWhite.tex",
+      "TransColorMaskMap": "systems/rendering/NullWhite.tex"
+    },
+    "gpus": "character/ch/ch09/ch0950/22/ch0950_22_default.gpus",
+    "solver": {
+      "Gravity": [
+        0.0,
+        -9.800000190734863,
+        0.0
+      ],
+      "PauseSimulation": false,
+      "SubStep": 10,
+      "IterationTime": 6
+    }
+  }
+]

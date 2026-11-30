@@ -62,44 +62,55 @@ bool FREGroomCostumeWorldTest::RunTest(const FString&)
 	FREAssetLibrary Library;
 	Library.Id = Library.Game = TEXT("PRAGMATA");
 	Library.Versions = {{TEXT("PFB_VERSION"), TEXT("18")}, {TEXT("MESH_VERSION"), TEXT("251121828")},
-	    {TEXT("STRANDS_VERSION"), TEXT("31")}, {TEXT("SBD_VERSION"), TEXT("251121870")}};
+	    {TEXT("STRANDS_VERSION"), TEXT("31")}, {TEXT("SBD_VERSION"), TEXT("251121870")}, {TEXT("GPUS_VERSION"), TEXT("13")},
+	    {TEXT("MDF2_VERSION"), TEXT("51")}, {TEXT("TEX_VERSION"), TEXT("251111100")}};
 	FRESourceBinding Binding;
 	Binding.LibraryId = Binding.Game = Library.Id;
 	Binding.Platform = TEXT("stm");
 	Binding.Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_GROOM_SOURCE_PRAGMATA"));
-	FREAssetEntry Entry;
-	Entry.Key = Entry.Path = TEXT("character/prefab/ch05000/cospa0010/ch05000_parts_hair_strand2hair_strand_cospa0010.pfb");
-	Entry.Type = TEXT("pfb");
-	FREOperationRequest Request;
-	Request.ImportRoot = TEXT("/Game/RE2UEAcceptance/GroomCostume");
-	Request.bReplaceExisting = true;
-	Request.SceneOptions.bImportMeshMaterials = false;
-	Request.SceneOptions.bImportMeshLODs = false;
-	auto Prepared = RE2UE::Prepare(Library, Entry, Binding, true, nullptr, nullptr, {}, false, EREMeshReadMode::Full, false, &Request);
-	FREItemResult Result = Prepared.Result;
-	TSet<FString> Completed;
-	if (Result.Outcome != EREItemOutcome::Validated || !RE2UE::ImportPrepared(Prepared, Request, Completed, Result))
+	for (const FString Costume : {TEXT("cospa0010"), TEXT("cospa2010")})
 	{
-		for (const auto& Detail : Result.Issues) AddError(Detail.Message);
-		return false;
-	}
-	auto* World = Cast<UWorld>(RE2UE::ExistingAsset(Result.MainAsset));
-	if (!TestNotNull(TEXT("Saved costume level"), World)) return false;
-	int32 NumHair = 0;
-	for (AActor* Actor : World->PersistentLevel->Actors)
-	{
-		if (!Actor) continue;
-		TInlineComponentArray<UGroomComponent*> Components(Actor);
-		for (auto* Component : Components)
+		const bool bAlternateGravity = Costume == TEXT("cospa2010");
+		FREAssetEntry Entry;
+		Entry.Key = Entry.Path = FString::Printf(TEXT("character/prefab/ch05000/%s/ch05000_parts_hair_strand2hair_strand_%s.pfb"), *Costume, *Costume);
+		Entry.Type = TEXT("pfb");
+		FREOperationRequest Request;
+		Request.ImportRoot = TEXT("/Game/RE2UEAcceptance/GroomCostume");
+		Request.bReplaceExisting = true;
+		Request.SceneOptions.bImportMeshMaterials = false;
+		Request.SceneOptions.bImportMeshLODs = false;
+		auto Prepared = RE2UE::Prepare(Library, Entry, Binding, true, nullptr, nullptr, {}, false, EREMeshReadMode::Full, false, &Request);
+		FREItemResult Result = Prepared.Result;
+		TSet<FString> Completed;
+		if (Result.Outcome != EREItemOutcome::Validated || !RE2UE::ImportPrepared(Prepared, Request, Completed, Result))
 		{
-			++NumHair;
-			TestNotNull(TEXT("Bound to skeletal mesh component"), Cast<USkeletalMeshComponent>(Component->GetAttachParent()));
-			TestNotNull(TEXT("Valid groom binding"), Component->BindingAsset.Get());
-			TestTrue(TEXT("Selected hair is visible"), Component->IsVisible());
-			TestTrue(TEXT("Correct costume hair"), Component->GroomAsset && Component->GroomAsset->GetName().Contains(TEXT("ch0106_22")));
+			for (const auto& Detail : Result.Issues) AddError(Detail.Message);
+			return false;
 		}
+		auto* World = Cast<UWorld>(RE2UE::ExistingAsset(Result.MainAsset));
+		if (!TestNotNull(TEXT("Saved costume level"), World)) return false;
+		int32 NumHair = 0;
+		for (AActor* Actor : World->PersistentLevel->Actors)
+		{
+			if (!Actor) continue;
+			TInlineComponentArray<UGroomComponent*> Components(Actor);
+			for (auto* Component : Components)
+			{
+				++NumHair;
+				TestNotNull(TEXT("Bound to skeletal mesh component"), Cast<USkeletalMeshComponent>(Component->GetAttachParent()));
+				TestNotNull(TEXT("Valid groom binding"), Component->BindingAsset.Get());
+				TestTrue(TEXT("Selected hair is visible"), Component->IsVisible());
+				TestEqual(TEXT("Costume-specific simulation override"), Component->SimulationSettings.bOverrideSettings, bAlternateGravity);
+				if (bAlternateGravity)
+				{
+					TestTrue(TEXT("Costume gravity in cm/s2"), Component->SimulationSettings.ExternalForces.GravityVector.Equals(FVector(0, 0, -3000), 0.01));
+					TestTrue(TEXT("Simulation stays enabled"), Component->SimulationSettings.SolverSettings.bEnableSimulation);
+				}
+				TestTrue(TEXT("Correct costume hair"), Component->GroomAsset && Component->GroomAsset->GetName().Contains(bAlternateGravity ? TEXT("ch0110_22") : TEXT("ch0106_22")));
+			}
+		}
+		for (const auto& Detail : Result.Issues) AddInfo(Detail.Message);
+		TestEqual(TEXT("One visible groom"), NumHair, 1);
 	}
-	for (const auto& Detail : Result.Issues) AddInfo(Detail.Message);
-	TestEqual(TEXT("One visible groom"), NumHair, 1);
 	return true;
 }

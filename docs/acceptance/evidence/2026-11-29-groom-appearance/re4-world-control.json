@@ -1,0 +1,95 @@
+{
+  "collision": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/GR_cha100_21_strand_Collision.GR_cha100_21_strand_Collision",
+  "groom": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/GR_cha100_21_strand.GR_cha100_21_strand",
+  "binding": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/GB_cha100_21_42435434408b.GB_cha100_21_42435434408b",
+  "material": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/MI_Groom_cha100_21_strand.MI_Groom_cha100_21_strand",
+  "template": "/Game/RE2UEAcceptance/GroomRE4QA/LookDev",
+  "head": "Head",
+  "width_cm": 41.88852789402008,
+  "actor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "frames": {
+    "editor-before-play": [
+      -5.405263990542473e-14,
+      -0.2114247035826704,
+      154.82725653744208
+    ],
+    "diagnostic-initial": [
+      -5.405263990542473e-14,
+      -0.2114247035826704,
+      154.82725653744208
+    ]
+  },
+  "gpu_files": {
+    "editor-before-play": 0,
+    "diagnostic-initial": 1
+  },
+  "editor_component": "/Game/RE2UEAcceptance/GroomRE4QA/LookDev.LookDev:PersistentLevel.GroomActor_0.GroomComponent0",
+  "editor_groom": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/GR_cha100_21_strand.GR_cha100_21_strand",
+  "editor_bounds": [
+    [
+      0.14298629760742188,
+      1.4097673892974854,
+      160.68477630615234
+    ],
+    [
+      11.99859094619751,
+      13.77305293083191,
+      14.237735748291016
+    ],
+    23.159799575805664
+  ],
+  "world": "/Game/RE2UEAcceptance/GroomRE4QA/UEDPIE_0_LookDev.LookDev",
+  "bounds": [
+    [
+      0.14298629760742188,
+      1.4097673892974854,
+      160.68477630615234
+    ],
+    [
+      11.99859094619751,
+      13.77305293083191,
+      14.237735748291016
+    ],
+    23.159799575805664
+  ],
+  "camera_center": [
+    3.9279655516147614,
+    0.5101867020130157,
+    159.64437127113342
+  ],
+  "mesh_bounds": [
+    [
+      0.14298629760742188,
+      1.4097673892974854,
+      160.68477630615234
+    ],
+    [
+      7.305525302886963,
+      9.079987287521362,
+      9.544670104980469
+    ],
+    15.0637845993042
+  ],
+  "root": [
+    -2.432598368142598e-13,
+    -2.9427681118249893,
+    124.64519739151001
+  ],
+  "heading": [
+    -1.1685715774110387e-13,
+    -0.21142468409784132,
+    154.82725662470003
+  ],
+  "capture_position": [
+    3.9279655516147614,
+    150.51018670201302,
+    159.64437127113342
+  ],
+  "PIE_component": "/Game/RE2UEAcceptance/GroomRE4QA/UEDPIE_0_LookDev.LookDev:PersistentLevel.GroomActor_0.GroomComponent0",
+  "PIE_groom": "/Game/RE2UEAcceptance/GroomAppearance/RE4/_Chainsaw/Character/ch/cha1/cha100/21/GR_cha100_21_strand.GR_cha100_21_strand",
+  "done": true
+}
