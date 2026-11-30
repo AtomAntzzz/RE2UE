@@ -186,5 +186,19 @@ class GraphMathTests(unittest.TestCase):
         self.assertAlmostEqual(g.outputs['UV'][0],0.6)
         self.assertAlmostEqual(g.outputs['UV'][1],2.45)
 
+    def test_eye_refraction_graph_exposes_iris_mask_distance_and_refract_params(self):
+        g = RecordedGraph()
+        uv = g.op('UV0')
+        radius = g.param('EyeIrisUVRadius', 0.24)
+        limbus = g.param('EyeLimbusWidth', 0.03)
+        self.module.unreal = SimpleNamespace(
+            MaterialVectorCoordTransformSource=SimpleNamespace(TRANSFORMSOURCE_WORLD=0),
+            MaterialVectorCoordTransform=SimpleNamespace(TRANSFORM_TANGENT=1))
+        iris_mask, iris_dist, refracted_uv, centered = self.module.eye_iris_mask_and_refraction(g, uv, radius, limbus)
+        self.assertEqual(iris_mask[0].cls, 'OneMinus')
+        self.assertEqual(iris_dist[0].cls, 'Saturate')
+        self.assertEqual(refracted_uv[0].cls, 'Add')
+        self.assertEqual(centered[0].cls, 'Subtract')
+
 
 if __name__=='__main__': unittest.main()

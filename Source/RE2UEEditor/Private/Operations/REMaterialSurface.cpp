@@ -57,7 +57,8 @@ bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		D.Textures.Contains(TEXT("MatB_BaseMetalMap")) && D.Textures.Contains(TEXT("MatB_NormalRoughnessMap")) && D.Textures.Contains(TEXT("BlendMaskMap"));
 	const bool bDmc5Water = D.Master.Equals(TEXT("MasterMaterial/Master/Env_WaterfallTrans2.mmtr"), ESearchCase::IgnoreCase) &&
 		D.Textures.Contains(TEXT("WaterBaseAlphaMap")) && D.Textures.Contains(TEXT("WaterNormalRoughnessMap"));
-	const bool bDmc5Hair = D.Master.Equals(TEXT("MasterMaterial/Master/Character_Hair.mmtr"), ESearchCase::IgnoreCase) && D.Textures.Contains(TEXT("BaseShiftMap"));
+	const bool bDmc5Hair = D.Master.StartsWith(TEXT("MasterMaterial/Master/"), ESearchCase::IgnoreCase) &&
+		Family(TEXT("Character_Hair")) && D.Textures.Contains(TEXT("BaseShiftMap"));
 	const bool bDmc5Iris = D.Master.Equals(TEXT("MasterMaterial/Master/Character_EyeParallax.mmtr"), ESearchCase::IgnoreCase) && D.Textures.Contains(TEXT("BaseHightMap"));
 	M.BaseSlot = FirstSlot({TEXT("BaseDielectricMap"),
 	    TEXT("BaseDielectricMap1"),
@@ -95,7 +96,10 @@ bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 		M.BaseSlot = TEXT("WaterBaseAlphaMap");
 		M.NormalSlot = TEXT("WaterNormalRoughnessMap");
 	}
-	const bool bRe4Hair = D.Master.Equals(TEXT("_Chainsaw/MasterMaterial/Master/Character_Hair.mmtr"), ESearchCase::IgnoreCase) && D.Textures.Contains(TEXT("BaseShiftMap"));
+	const bool bRe4Hair = D.Master.StartsWith(TEXT("_Chainsaw/MasterMaterial/Master/"), ESearchCase::IgnoreCase) &&
+		(Family(TEXT("Character_Hair")) || Family(TEXT("Character_Enemy_Hair")) ||
+		 Family(TEXT("Character_Enemy_Higante_Hair")) || Family(TEXT("Character_Enemy_Main_Hair"))) &&
+		D.Textures.Contains(TEXT("BaseShiftMap"));
 	if (bDmc5Hair || bRe4Hair) M.BaseSlot = TEXT("BaseShiftMap");
 	if (bDmc5Iris) M.BaseSlot = TEXT("BaseHightMap");
 	const bool bVolumeDecalNRRH = D.Master.Equals(TEXT("MaterialShader/Variation/VolumeDecal_Base.mmtr"), ESearchCase::IgnoreCase) && D.Textures.Contains(TEXT("NormalRoughnessHeightMap"));
@@ -259,20 +263,29 @@ bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	const bool bOnimushaFoliage = Master.StartsWith(TEXT("V_Env_")) && Master.Contains(TEXT("SpeedTree")) && M.NormalSlot == TEXT("NormalRoughnessTranslucentMap");
 	const bool bPragmataFoliage = Family(TEXT("Env_SpeedTree_AlphaTest")) && M.NormalSlot == TEXT("NormalRoughnessTranslucencyMap");
 	const bool bDmc5Foliage = D.Master.Equals(TEXT("MasterMaterial/Master/Env_Swing.mmtr"), ESearchCase::IgnoreCase) && bBaseAlpha && Scalar(TEXT("Translucency"), 0.f) > 0.f;
-	const bool bDmc5Subsurface = D.Master.Equals(TEXT("MasterMaterial/Master/Character_Default.mmtr"), ESearchCase::IgnoreCase) && bATOS && Scalar(TEXT("SSS_Channel"), 0.f) > 0.f;
+	const bool bDmc5RigLogicSkin = D.Master.StartsWith(TEXT("MasterMaterial/Master/"), ESearchCase::IgnoreCase) &&
+	    Family(TEXT("BlendTexture_RigLogic")) && bATOS &&
+	    (Scalar(TEXT("SSS_Channel"), 0.f) > 0.f || Scalar(TEXT("SSSChannel"), 0.f) > 0.f);
+	const bool bDmc5Subsurface = bDmc5RigLogicSkin ||
+	    (D.Master.Equals(TEXT("MasterMaterial/Master/Character_Default.mmtr"), ESearchCase::IgnoreCase) && bATOS && Scalar(TEXT("SSS_Channel"), 0.f) > 0.f);
 	const bool bFoliage = bDmc5Foliage || bWildsFoliage || bOnimushaFoliage || bPragmataFoliage || Family(TEXT("Env_SwingGrass")) || Family(TEXT("Env_Grass")) || Family(TEXT("Env_GrassAlphaTest")) || Family(TEXT("Env_GrassWheet")) ||
 	    Family(TEXT("Env_Foliage")) || Family(TEXT("Env_SpeedTree_Leaf")) ||
 	    (Family(TEXT("V_Env_SpeedTree_Leaf")) && D.Textures.Contains(TEXT("NormalRoughnessTranslucentMap")));
 	const bool bWildsSkin = bATOS && Scalar(TEXT("SSSProfile"), -1) == 1 && D.Parameters.Contains(TEXT("SSSParam"));
 	const bool bOnimushaSkin = Master.StartsWith(TEXT("V_Chara_")) && Master.Contains(TEXT("_Skin")) &&
 	    D.Textures.Contains(TEXT("SSSTranslucentCavityDetailMaskMap")) && D.Parameters.Contains(TEXT("SSSScale"));
+	const bool bRe4RigLogicSkin = D.Master.StartsWith(TEXT("_Chainsaw/MasterMaterial/Master/"), ESearchCase::IgnoreCase) &&
+	    Family(TEXT("BlendTexture_RigLogic")) && bATOC && Scalar(TEXT("SSS_Channel"), 0.f) > 0.f;
 	const bool bRe4Skin = D.Master.Equals(TEXT("_Chainsaw/MasterMaterial/Master/Character_Default.mmtr"), ESearchCase::IgnoreCase) && bATOC && Scalar(TEXT("SSS_Channel"), 0.f) > 0.f;
-	const bool bSkin = bRe4Skin || bDmc5Subsurface || Family(TEXT("Character_Skin")) || Family(TEXT("Event_Character_Skin")) || bWildsSkin || bOnimushaSkin;
+	const bool bPragmataRigLogicSkin = Family(TEXT("BlendTexture_RigLogic")) &&
+	    D.Textures.Contains(TEXT("SSSSheenOcclusionCavityMap")) && Scalar(TEXT("SSS_Channel"), 0.f) > 0.f;
+	const bool bSkin = bRe4Skin || bRe4RigLogicSkin || bDmc5Subsurface || bPragmataRigLogicSkin || Family(TEXT("Character_Skin")) || Family(TEXT("Event_Character_Skin")) || bWildsSkin || bOnimushaSkin;
 	const bool bObservedHair = (Master.StartsWith(TEXT("Base_")) || Master.StartsWith(TEXT("V_Chara_"))) && Master.Contains(TEXT("Hair")) && D.Textures.Contains(TEXT("HairFlowMap"));
-	const bool bHair = Family(TEXT("Character_Hair")) || Family(TEXT("Character_HairCap")) || Family(TEXT("Event_Character_Hair")) || Family(TEXT("Event_Character_HairCap")) || bObservedHair;
+	const bool bHair = Family(TEXT("Character_Hair")) || Family(TEXT("Character_HairCap")) || Family(TEXT("Event_Character_Hair")) || Family(TEXT("Event_Character_HairCap")) || bRe4Hair || bObservedHair;
 	const bool bObservedEye = (Family(TEXT("Base_eye")) && D.Textures.Contains(TEXT("NormalRoughnessOcclusionMap"))) ||
 	    (Master.StartsWith(TEXT("V_Chara_")) && Master.Contains(TEXT("Eye")) && D.Parameters.Contains(TEXT("UseEyeRefraction")) && D.Textures.Contains(TEXT("BaseDielectricMap")));
-	const bool bPragmataEye = Master == TEXT("EyeballShader_Master") && D.Textures.Contains(TEXT("IrisBaseMap")) && D.Textures.Contains(TEXT("ScleraMap")) && D.Parameters.Contains(TEXT("IrisRadius"));
+	const bool bPragmataEye = (Master == TEXT("EyeballShader_Master") || Master == TEXT("EyeballShader_Regolith_Master") || Master == TEXT("EyeballShader_Customizable")) &&
+	    D.Textures.Contains(TEXT("IrisBaseMap")) && D.Textures.Contains(TEXT("ScleraMap")) && D.Parameters.Contains(TEXT("IrisRadius"));
 	const bool bEye = bDmc5Iris || bOnimushaEye || bPragmataEye || Family(TEXT("Character_Eye")) || Family(TEXT("Character_Enemy_Eye")) || Family(TEXT("Event_Character_Eye")) || bObservedEye;
 	if (bFoliage)
 	{
@@ -304,6 +317,11 @@ bool RE2UE::DescribeSurface(FREPreparedMaterial& M, int32 UVChannels)
 	const float SSS = Scalar(TEXT("SSS_BlendRate"), Scalar(TEXT("SSSBlendRate"), Scalar(TEXT("Translucency"), 0)));
 	M.Scalars.Add(TEXT("SubsurfaceStrength"), bSkin ? SSS * Scalar(TEXT("Translucency"), 0) : (bFoliage ? SSS : 0));
 	if (bRe4Skin) M.Scalars.Add(TEXT("SubsurfaceStrength"), Scalar(TEXT("Translucency"), 0));
+	if (bRe4RigLogicSkin) M.Scalars.Add(TEXT("SubsurfaceStrength"), Scalar(TEXT("Translucency"), 1.f));
+	if (bPragmataRigLogicSkin || (bSkin && D.Textures.Contains(TEXT("SSSSheenOcclusionCavityMap"))))
+	{
+		M.Scalars.Add(TEXT("SubsurfaceStrength"), Scalar(TEXT("SSS_BlendRate"), 1.f));
+	}
 	if (bDmc5Subsurface)
 	{
 		// GBuffer o3.w stores a profile selector. ATOS alpha on Character_Default controls specular reflectance.

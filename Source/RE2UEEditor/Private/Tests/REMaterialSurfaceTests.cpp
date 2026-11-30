@@ -534,3 +534,77 @@ bool FREObservedHairCoverageTest::RunTest(const FString&)
 	TestEqual(TEXT("Missing alpha inputs disable complete coverage equation"), Hair.Scalars.FindChecked(TEXT("UseWildsHairAlpha")), 0.f);
 	return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRECharacterAutoRoutingTest, "RE2UE.Materials.CharacterAutoRouting", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRECharacterAutoRoutingTest::RunTest(const FString&)
+{
+	for (const TCHAR* EyeMaster : {
+	         TEXT("MaterialShader/MasterMaterial/Master/Character/EyeballShader_Regolith_Master.mmtr"),
+	         TEXT("MaterialShader/MasterMaterial/Master/Character/EyeballShader_Customizable.mmtr")})
+	{
+		FREPreparedMaterial Eye;
+		Eye.Data.Master = EyeMaster;
+		Eye.Data.Textures = {{TEXT("IrisBaseMap"), TEXT("iris.tex")}, {TEXT("ScleraMap"), TEXT("sclera.tex")}};
+		Eye.Data.Parameters = {{TEXT("IrisRadius"), {.56f}}, {TEXT("IrisEndUV"), {.83f}}, {TEXT("Roughness"), {.01f}}};
+		RE2UE::DescribeSurface(Eye, 2);
+		TestEqual(FString(EyeMaster) + TEXT(" routes to Eye"), Eye.Parent, FString(TEXT("M_DD2SurfaceV3_Eye")));
+		TestEqual(TEXT("PRAGMATA eye branch active"), Eye.Scalars.FindChecked(TEXT("UsePragmataEye")), 1.f);
+		TestEqual(TEXT("Iris map bound"), Eye.ExtraTextureSlots.FindRef(TEXT("PragEyeIrisMap")), FString(TEXT("IrisBaseMap")));
+	}
+
+	FREPreparedMaterial PragFace;
+	PragFace.Data.Master = TEXT("MaterialShader/MasterMaterial/Master/Character/BlendTexture_RigLogic_Tier2_12weight.mmtr");
+	PragFace.Data.Textures = {
+	    {TEXT("BaseDielectricMap"), TEXT("face_ALBD.tex")}, {TEXT("NormalRoughnessMap"), TEXT("face_NRMR.tex")}, {TEXT("SSSSheenOcclusionCavityMap"), TEXT("face_SSOC.tex")}};
+	PragFace.Data.Parameters = {{TEXT("SSS_Channel"), {3.f}}, {TEXT("SSS_BlendRate"), {1.f}}, {TEXT("Translucency"), {0.f}}};
+	RE2UE::DescribeSurface(PragFace, 2);
+	TestEqual(TEXT("PRAGMATA RigLogic face routes to Skin"), PragFace.Parent, FString(TEXT("M_DD2SurfaceV3_Skin")));
+	TestEqual(TEXT("PRAGMATA face retains SSS_BlendRate when Translucency is zero"), PragFace.Scalars.FindChecked(TEXT("SubsurfaceStrength")), 1.f);
+	PragFace.Data.Parameters[TEXT("SSS_Channel")] = {0.f};
+	PragFace.Parent = TEXT("M_DD2SurfaceV3");
+	RE2UE::DescribeSurface(PragFace, 2);
+	TestEqual(TEXT("PRAGMATA RigLogic without SSS stays ordinary surface"), PragFace.Parent, FString(TEXT("M_DD2SurfaceV3")));
+
+	FREPreparedMaterial Re4Face;
+	Re4Face.Data.Master = TEXT("_Chainsaw/MasterMaterial/Master/BlendTexture_RigLogic_Tier2.mmtr");
+	Re4Face.Data.Textures = {
+	    {TEXT("BaseDielectricMap"), TEXT("face_ALBD.tex")}, {TEXT("NormalRoughnessMap"), TEXT("face_NRMR.tex")}, {TEXT("AlphaTranslucentOcclusionCavityMap"), TEXT("face_ATOC.tex")}};
+	Re4Face.Data.Parameters = {{TEXT("SSS_Channel"), {3.f}}};
+	RE2UE::DescribeSurface(Re4Face, 2);
+	TestEqual(TEXT("RE4 RigLogic face routes to Skin"), Re4Face.Parent, FString(TEXT("M_DD2SurfaceV3_Skin")));
+	TestEqual(TEXT("RE4 RigLogic face defaults subsurface strength when Translucency is omitted"), Re4Face.Scalars.FindChecked(TEXT("SubsurfaceStrength")), 1.f);
+	Re4Face.Data.Parameters[TEXT("SSS_Channel")] = {0.f};
+	Re4Face.Parent = TEXT("M_DD2SurfaceV3");
+	RE2UE::DescribeSurface(Re4Face, 2);
+	TestEqual(TEXT("RE4 RigLogic without SSS stays ordinary surface"), Re4Face.Parent, FString(TEXT("M_DD2SurfaceV3")));
+
+	FREPreparedMaterial Dmc5Face;
+	Dmc5Face.Data.Master = TEXT("MasterMaterial/Master/BlendTexture_RigLogic_People.mmtr");
+	Dmc5Face.Data.Textures = {
+	    {TEXT("BaseMetalMap"), TEXT("head_ALBM.tex")}, {TEXT("NormalRoughnessMap"), TEXT("head_NRMR.tex")}, {TEXT("AlphaTranslucentOcclusionSSSMap"), TEXT("head_ATOS.tex")}};
+	Dmc5Face.Data.Parameters = {{TEXT("SSSChannel"), {1.f}}};
+	RE2UE::DescribeSurface(Dmc5Face, 2);
+	TestEqual(TEXT("DMC5 RigLogic People head routes to Skin"), Dmc5Face.Parent, FString(TEXT("M_DD2SurfaceV3_Skin")));
+	TestEqual(TEXT("DMC5 RigLogic head uses uniform subsurface approximation"), Dmc5Face.Scalars.FindChecked(TEXT("SubsurfaceStrength")), 1.f);
+	TestEqual(TEXT("DMC5 ATOS alpha is not misread as translucency"), Dmc5Face.Scalars.FindChecked(TEXT("UseMaskTranslucency")), 0.f);
+	Dmc5Face.Data.Master = TEXT("MasterMaterial/Master/BlendTexture_RigLogic_Astral.mmtr");
+	Dmc5Face.Data.Parameters[TEXT("SSSChannel")] = {0.f};
+	Dmc5Face.Parent = TEXT("M_DD2SurfaceV3");
+	RE2UE::DescribeSurface(Dmc5Face, 2);
+	TestEqual(TEXT("DMC5 Astral RigLogic without SSS stays ordinary surface"), Dmc5Face.Parent, FString(TEXT("M_DD2SurfaceV3")));
+
+	for (const TCHAR* HairMaster : {
+	         TEXT("MasterMaterial/Master/Character_Hair_Wet.mmtr"),
+	         TEXT("_Chainsaw/MasterMaterial/Master/Character_Hair_NonDither.mmtr"),
+	         TEXT("_Chainsaw/MasterMaterial/Master/Character_Enemy_Hair.mmtr")})
+	{
+		FREPreparedMaterial VariantHair;
+		VariantHair.Data.Master = HairMaster;
+		VariantHair.Data.Textures = {{TEXT("BaseShiftMap"), TEXT("hair_ALBS.tex")}, {TEXT("NormalRoughnessMap"), TEXT("hair_NRMR.tex")}};
+		RE2UE::DescribeSurface(VariantHair, 2);
+		TestEqual(FString(HairMaster) + TEXT(" routes to Hair"), VariantHair.Parent, FString(TEXT("M_DD2SurfaceV3_Hair")));
+		TestEqual(TEXT("Hair variant binds BaseShiftMap"), VariantHair.BaseSlot, FString(TEXT("BaseShiftMap")));
+		TestEqual(TEXT("Hair variant enables base texture"), VariantHair.Scalars.FindChecked(TEXT("UseBaseMap")), 1.f);
+	}
+	return true;
+}

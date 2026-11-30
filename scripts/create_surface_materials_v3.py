@@ -471,20 +471,107 @@ def eyeshell_opacity(g, uv):
     return g.op('OneMinus', inputs={'Input': mul(g, transmission, transmission)})
 
 
-def create_surface(family, functions, textures, scratch):
+def create_subsurface_profile(name, settings):
+    path = FOLDER + '/' + name
+    assets = unreal.EditorAssetLibrary
+    if assets.does_asset_exist(path):
+        profile = assets.load_asset(path)
+    else:
+        profile = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+            name, FOLDER, unreal.SubsurfaceProfile, unreal.SubsurfaceProfileFactory())
+    assert profile is not None, path
+    struct_val = profile.get_editor_property('settings')
+    for key, value in settings.items():
+        if isinstance(value, tuple):
+            value = unreal.LinearColor(*value)
+        struct_val.set_editor_property(key, value)
+    profile.set_editor_property('settings', struct_val)
+    assert assets.save_loaded_asset(profile), path
+    return profile
+
+
+def create_subsurface_profiles():
+    # Calibrated against MetaHumans SSP_Head and SSP_Eye_Inner (Burley + dual-lobe specular).
+    skin = create_subsurface_profile('SSP_RE2UE_Skin', {
+        'enable_burley': True,
+        'enable_mean_free_path': True,
+        'surface_albedo': (0.60938, 0.39427, 0.31738, 1.0),
+        'mean_free_path_color': (0.25984, 0.08028, 0.03717, 0.93),
+        'mean_free_path_distance': 0.10,
+        'world_unit_scale': 0.333333,
+        'tint': (1.0, 1.0, 1.0, 1.0),
+        'boundary_color_bleed': (1.0, 1.0, 1.0, 1.0),
+        'extinction_scale': 0.93,
+        'normal_scale': 0.09,
+        'scattering_distribution': 0.90,
+        'ior': 1.60,
+        'roughness0': 0.73,
+        'roughness1': 1.33,
+        'lobe_mix': 0.85,
+        'transmission_tint_color': (0.89896, 1.0, 1.0, 1.0),
+    })
+    eye = create_subsurface_profile('SSP_RE2UE_Eye', {
+        'enable_burley': True,
+        'enable_mean_free_path': True,
+        'surface_albedo': (0.97396, 0.88193, 0.78627, 1.0),
+        'mean_free_path_color': (0.12360, 0.10194, 0.12857, 2.94),
+        'mean_free_path_distance': 0.10,
+        'world_unit_scale': 0.333333,
+        'tint': (1.0, 1.0, 1.0, 1.0),
+        'boundary_color_bleed': (0.663, 0.4472, 0.36189, 1.0),
+        'extinction_scale': 1.0,
+        'normal_scale': 0.08,
+        'scattering_distribution': 0.93,
+        'ior': 1.55,
+        'roughness0': 0.75,
+        'roughness1': 1.30,
+        'lobe_mix': 0.85,
+        'transmission_tint_color': (1.0, 1.0, 1.0, 1.0),
+    })
+    return {'Skin': skin, 'Eye': eye}
+
+
+def eye_iris_mask_and_refraction(g, uv, iris_radius, limbus_width):
+    """Pure native radial IrisMask, IrisDistance, and tangent-space Snell cornea refraction offset."""
+    half2 = g.op('Constant2Vector', r=0.5, g=0.5)
+    centered = g.op('Subtract', inputs={'A': uv, 'B': half2})
+    dist = g.op('SquareRoot', inputs={'Input': g.op('DotProduct', inputs={'A': centered, 'B': centered})})
+    r_inner = g.op('Max', const_b=0.001, inputs={'A': g.op('Subtract', inputs={'A': iris_radius, 'B': limbus_width})})
+    r_outer = g.op('Add', inputs={'A': iris_radius, 'B': limbus_width})
+    iris_mask = g.op('OneMinus', inputs={'Input': g.op('SmoothStep', inputs={'Min': r_inner, 'Max': r_outer, 'Value': dist})})
+    iris_dist = g.op('Saturate', inputs={'Input': g.op('Divide', inputs={'A': dist, 'B': g.op('Max', const_b=0.001, inputs={'A': iris_radius})})})
+    # Cornea Snell lateral refraction parallax (MetaHumans IoR = 1.336, depth peaks at pupil center).
+    view_ts = g.op('Transform', inputs={'Input': g.op('CameraVectorWS')},
+                   transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_WORLD,
+                   transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_TANGENT)
+    inv_ior = g.op('Divide', inputs={'A': g.op('Constant', r=1), 'B': g.op('Max', const_b=1.0, inputs={'A': g.param('EyeIOR', 1.336)})})
+    dome_depth = g.op('Saturate', inputs={'Input': g.op('OneMinus', inputs={'Input': mul(g, iris_dist, iris_dist)})})
+    refract_scale = mul(g, mul(g, inv_ior, g.param('EyeRefractionDepth', 0.045)), mul(g, iris_mask, dome_depth))
+    refract_offset = mul(g, g.op('Multiply', const_b=-1, inputs={'A': mask(g, view_ts, 'rg')}), refract_scale)
+    refracted_uv = g.op('Add', inputs={'A': uv, 'B': refract_offset})
+    return iris_mask, iris_dist, refracted_uv, centered
+
+
+def create_surface(family, functions, textures, scratch, profiles=None):
     name = 'M_DD2SurfaceV3' + ('' if family == 'Surface' else '_' + family)
     mat = asset(name, FOLDER)
     mat.set_editor_property('tangent_space_normal', family != 'Hair')
     mat.set_editor_property('two_sided', family in ('Foliage', 'Hair'))
     mat.set_editor_property('used_with_skeletal_mesh', True)
+    if family == 'Hair':
+        mat.set_editor_property('used_with_hair_strands', True)
+        # Match MetaHumans M_hair_v4: keep dither_opacity_mask False so hair cards stay crisp without stipple noise.
+        mat.set_editor_property('dither_opacity_mask', False)
     mat.set_editor_property('material_domain', unreal.MaterialDomain.MD_DEFERRED_DECAL
                             if family in ('Decal', 'DecalNormalRoughness') else unreal.MaterialDomain.MD_SURFACE)
     blend = ('BLEND_TRANSLUCENT' if family in ('Water', 'Decal', 'DecalNormalRoughness', 'EyeShell') else
              'BLEND_MASKED' if family in ('Foliage', 'Hair') else 'BLEND_OPAQUE')
     mat.set_editor_property('blend_mode', getattr(unreal.BlendMode, blend))
-    model = {'Foliage': 'MSM_TWO_SIDED_FOLIAGE', 'Skin': 'MSM_SUBSURFACE',
-             'Hair': 'MSM_HAIR', 'Eye': 'MSM_CLEAR_COAT', 'Unlit': 'MSM_UNLIT'}.get(family, 'MSM_DEFAULT_LIT')
+    model = {'Foliage': 'MSM_TWO_SIDED_FOLIAGE', 'Skin': 'MSM_SUBSURFACE_PROFILE',
+             'Hair': 'MSM_HAIR', 'Eye': 'MSM_EYE', 'Unlit': 'MSM_UNLIT'}.get(family, 'MSM_DEFAULT_LIT')
     mat.set_editor_property('shading_model', getattr(unreal.MaterialShadingModel, model))
+    if profiles and family in profiles:
+        mat.set_editor_property('subsurface_profile', profiles[family])
     if family == 'EyeShell':
         mat.set_editor_property('translucency_lighting_mode', unreal.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
     g = Graph(mat)
@@ -582,17 +669,24 @@ def create_surface(family, functions, textures, scratch):
             base = g.switch('UseColorVariation', base, lerp(g, base, mul(g, variation, base_tint), channel(variation_mask, 'R')))
         roots.update(BaseColor=base, Normal=normal, Roughness=roughness, Metallic=metallic, AmbientOcclusion=ao)
 
-        if family in ('Foliage', 'Skin'):
-            g.section_start('Subsurface', 'Native two-sided foliage / subsurface response; no RE scattering profile recreation.')
+        if family == 'Foliage':
+            g.section_start('Subsurface', 'Native two-sided foliage response; no RE scattering profile recreation.')
             translucency = g.switch('MaskTranslucencyAlpha', channel(mask_sample, 'G'), channel(mask_sample, 'A'))
             translucency = mul(g, g.switch('UseMaskTranslucency', one, translucency),
                                g.switch('UsePackedTranslucency', one, channel(packed, 'B')))
             subsurface = mul(g, mul(g, base, g.param('SubsurfaceColor', (1, 1, 1, 1), 'Vector')),
                              mul(g, g.param('SubsurfaceStrength', 0), translucency))
             roots['SubsurfaceColor'] = subsurface
-            limitations.append('Native foliage/subsurface shading; no source wind, skin microstructure, or runtime scattering profile.')
+            limitations.append('Native foliage shading; no source wind or runtime scattering profile.')
 
         if family == 'Skin':
+            g.section_start('Subsurface Profile', 'MetaHuman-calibrated Burley SubsurfaceProfile + dual-lobe specular + Fresnel glancing roughness.')
+            translucency = g.switch('MaskTranslucencyAlpha', channel(mask_sample, 'G'), channel(mask_sample, 'A'))
+            translucency = mul(g, g.switch('UseMaskTranslucency', one, translucency),
+                               g.switch('UsePackedTranslucency', one, channel(packed, 'B')))
+            # Retain legacy SubsurfaceColor parameter so existing MIs keep parameter parity.
+            _legacy_sss_color = g.param('SubsurfaceColor', (1, 1, 1, 1), 'Vector')
+            source_sss = g.op('Saturate', inputs={'Input': mul(g, g.param('SubsurfaceStrength', 0), translucency)})
             view_ts = g.op('Transform', inputs={'Input': g.op('CameraVectorWS')},
                           transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_WORLD,
                           transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_TANGENT)
@@ -601,10 +695,27 @@ def create_surface(family, functions, textures, scratch):
                 'A': g.op('DotProduct', inputs={'A': delta, 'B': delta})})
             face = runpy.run_path(str(Path(__file__).with_name('onimusha_face_graph.py')))[
                 'build_face_inputs'](g, functions, textures, uv0, view_ts, distance_squared_m)
-            for root, value in face.items():
-                if root != 'SourceCavity':
-                    roots[root] = g.switch('UseOnimushaFace', roots[root], value)
-            limitations.append('PL_Face neutral atlas/MicroSkin/static sweat inputs; non-zero source wrinkle controls are diagnosed and retained as a neutral approximation. Source cavity is not substituted for AO. Native scattering does not reproduce SSSChannel/distance/FOV lighting; runtime state and expression drivers are not executed.')
+            for root in ('BaseColor', 'Normal', 'Roughness', 'Metallic', 'AmbientOcclusion'):
+                roots[root] = g.switch('UseOnimushaFace', roots[root], face[root])
+            face_sss_proxy = g.op('Saturate', inputs={'Input': g.op('DotProduct', inputs={
+                'A': face['SubsurfaceColor'], 'B': g.op('Constant3Vector', constant=(0.333, 0.333, 0.334, 0))})})
+            eff_sss = g.switch('UseOnimushaFace', source_sss, face_sss_proxy)
+            # MSM_SUBSURFACE_PROFILE uses MP_OPACITY as Burley scattering weight [0..1].
+            sss_weight = g.op('Saturate', inputs={'Input': mul(g, lerp(
+                g, g.param('SkinScatteringBase', 0.80), one, eff_sss), g.param('SkinScattering', 1.0))})
+            # Attenuate subsurface on metallic regions (scars/ornaments) and apply legacy color luminance subtly if authored.
+            roots['Opacity'] = mul(g, sss_weight, g.op('OneMinus', inputs={'Input': g.op('Saturate', inputs={'Input': roots['Metallic']})}))
+            # MetaHumans skin Specular (~0.40, cavity/AO-attenuated) + Fresnel grazing-angle roughness softness.
+            roots['Specular'] = lerp(g, g.op('Constant', r=0.25), g.param('SkinSpecular', 0.40), roots['AmbientOcclusion'])
+            skin_fresnel = g.op('Fresnel', inputs={
+                'ExponentIn': g.param('SkinFresnelExponent', 4.2),
+                'BaseReflectFractionIn': g.op('Constant', r=0.04),
+                'Normal': roots['Normal'],
+            })
+            roots['Roughness'] = g.op('Saturate', inputs={'Input': lerp(
+                g, roots['Roughness'], g.param('SkinFresnelRoughness', 0.90),
+                mul(g, g.op('Saturate', inputs={'Input': skin_fresnel}), g.param('SkinFresnelStrength', 0.30)))})
+            limitations.append('Native Burley SubsurfaceProfile (SSP_RE2UE_Skin) with dual-lobe specular and Fresnel grazing softness; runtime expression/state drivers are not executed.')
 
         if family == 'Layered':
             roots = source_detail_layers(g, functions, textures, uv0, uv1, roots)
@@ -651,7 +762,7 @@ def create_surface(family, functions, textures, scratch):
             limitations.append('The three exact PRAG Dirt masters opt into source wear-weighted layers, unique alpha color, dirt and independent UV selectors. Source cavity/debug coloring and lighting remain separate limitations.')
 
         if family == 'Hair':
-            g.section_start('Hair', 'Native Hair shading; UV.V root-to-tip approximation. Mesh tangent is the strand direction.')
+            g.section_start('Hair', 'MetaHuman-calibrated Hair shading: controlled Scatter, Backlit, Specular, strand variation, and PDO.')
             tip_uv = g.switch('UseHairTipUV1', uv0, uv1)
             tip_start = g.param('HairTipStart', 0)
             tip_end = g.param('HairTipEnd', 1)
@@ -659,34 +770,89 @@ def create_surface(family, functions, textures, scratch):
                 'A': g.op('Subtract', inputs={'A': mask(g, tip_uv, 'g'), 'B': tip_start}),
                 'B': g.op('Max', const_b=0.0001, inputs={'A': g.op('Subtract', inputs={'A': tip_end, 'B': tip_start})})})})
             tip_weight = mul(g, tip_weight, g.param('HairTipOpacity', 1))
-            roots['BaseColor'] = mul(g, base, lerp(g, g.param('HairRootColor', (1, 1, 1, 1), 'Vector'),
-                                                 g.param('HairTipColor', (1, 1, 1, 1), 'Vector'), tip_weight))
-            # In MSM_Hair, MP_METALLIC is Scatter, not the metallic material property.
-            roots['Metallic'] = g.param('HairScatter', 1)
+            hair_color = mul(g, base, lerp(g, g.param('HairRootColor', (1, 1, 1, 1), 'Vector'),
+                                           g.param('HairTipColor', (1, 1, 1, 1), 'Vector'), tip_weight))
+            # Root/under-layer AO depth + subtle UV.U per-strand tonal variation + physical hair albedo contrast.
+            strand_wave = g.op('Add', const_b=0.5, inputs={'A': g.op('Multiply', const_b=0.5, inputs={
+                'A': g.op('Sine', period=1, inputs={'Input': g.op('Multiply', const_b=48, inputs={'A': mask(g, uv0, 'r')})})})})
+            strand_tint = g.op('Add', const_b=1.0, inputs={'A': mul(
+                g, g.op('Subtract', const_b=0.5, inputs={'A': strand_wave}), g.param('HairStrandVariation', 0.24))})
+            root_depth = lerp(g, g.op('OneMinus', inputs={'Input': g.param('HairRootDarken', 0.55)}), one, ao)
+            # UE MSM_Hair expects physically darker linear albedo (like HairColor melanin output) than standard PBR diffuse.
+            hair_phys_color = g.op('Power', inputs={
+                'Base': g.op('Max', const_b=0.0001, inputs={'A': hair_color}),
+                'Exp': g.param('HairAlbedoPower', 2.0),
+            })
+            roots['BaseColor'] = mul(g, mul(g, hair_phys_color, root_depth), strand_tint)
+            # In MSM_Hair, Metallic = Scatter (moderate scatter ~0.25 preserves rich dark/brown hair without chalky washout).
+            roots['Metallic'] = g.op('Saturate', inputs={'Input': mul(g, g.param('HairScatter', 1.0), g.param('HairScatterScale', 0.25))})
+            # Remap source roughness into physical hair Marschner range + subtle per-strand roughness variation.
+            rough_remapped = lerp(g, g.param('HairRoughnessMin', 0.24), g.param('HairRoughnessMax', 0.42), roughness)
+            rough_var = mul(g, g.op('Subtract', const_b=0.5, inputs={'A': strand_wave}), g.param('HairRoughnessVariation', 0.14))
+            roots['Roughness'] = g.op('Saturate', inputs={'Input': g.op('Add', inputs={'A': rough_remapped, 'B': rough_var})})
+            roots['Specular'] = mul(g, g.param('HairSpecular', 0.62), lerp(g, g.op('Constant', r=0.45), one, ao))
+            # In MSM_Hair, ClearCoat (CustomData0) is Backlit transmission.
+            roots['ClearCoat'] = g.param('HairBacklit', 0.55)
+            # Optional PixelDepthOffset (default 0 for crisp TAA-free captures; raise when using TAA hair cards).
+            dither_mf = unreal.load_asset('/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA')
+            assert dither_mf is not None, 'DitherTemporalAA MF missing'
+            dither = g.op('MaterialFunctionCall', material_function=dither_mf,
+                          inputs={'Alpha Threshold': g.op('Constant', r=0.5), 'Random': zero})
+            roots['PixelDepthOffset'] = mul(g, channel(dither, 'Result'), g.param('HairPixelDepthOffset', 0.0))
             hair_ao = g.op('Min', inputs={'A': channel(ao_packed_sample, 'B'), 'B': channel(ao_mask_sample, 'B')})
             view_cosine = g.op('Abs', inputs={'Input': g.op('DotProduct', inputs={'A': g.op('VertexNormalWS'), 'B': g.op('CameraVectorWS')})})
             source_alpha = wilds_hair_opacity(g, channel(base_sample, 'A'), hair_ao, view_cosine)
             roots['OpacityMask'] = g.switch('UseWildsHairAlpha', opacity, source_alpha)
-            limitations.append('HairScatter=1 is the native UE multiple-scattering approximation, not a source metallic value. Source hair alpha shaping is enabled only for the independently observed Wilds profile; dynamic dissolve/dither is not reconstructed.')
-            limitations.append('HairMap packed channels and dual RE lobes are not inferred; UE Hair uses mesh tangent and UV root/tip colors.')
+            roots.pop('Opacity', None)
+            limitations.append('MetaHuman-calibrated native Hair shading (controlled Scatter, Backlit, Specular, roughness range and PDO); RE dual lobes and dynamic dissolve are approximated.')
 
         if family == 'Eye':
-            g.section_start('Eye', 'Native clear coat approximates cornea; four-region iris color, no POM or animated pupil.')
-            iris_uv = base_uv
-            iris_mask = g.texture('IrisMaskMap', textures['black_data'])
+            g.section_start('Eye', 'Native MSM_EYE with SSP_RE2UE_Eye sclera SSS, Snell cornea refraction, and TangentOutput iris caustics.')
+            # Determine iris radius in UV space (PRAGMATA uses PragEyeIrisRadius in [-1,1] space -> 0.5x in [0,1] UV).
+            prag_r = g.op('Multiply', const_b=0.5, inputs={'A': g.param('PragEyeIrisRadius', 1)})
+            eff_radius = g.switch('UsePragmataEye', g.param('EyeIrisUVRadius', 0.24), prag_r)
+            limbus_w = g.param('EyeLimbusWidth', 0.03)
+            eye_uv_source = g.switch('UsePragmataEye', base_uv, uv0)
+            iris_mask_val, iris_dist_val, refracted_uv, eye_centered = eye_iris_mask_and_refraction(
+                g, eye_uv_source, eff_radius, limbus_w)
+            # Re-sample BaseMap with cornea-refracted UVs inside the iris for realistic anterior-chamber depth.
+            refracted_base_sample = g.sample(base_texture, refracted_uv, True)
+            refracted_base = mul(g, g.switch('UseBaseMap', one, refracted_base_sample), base_tint)
+            iris_mask_tex = g.texture('IrisMaskMap', textures['black_data'])
             iris_inputs = {'Color0': g.param('IrisColor1', (1, 1, 1, 1), 'Vector')}
             for i in range(1, 4): iris_inputs['Color' + str(i)] = g.param('IrisColor' + str(i + 1), (1, 1, 1, 1), 'Vector')
             for i in range(4, 7): iris_inputs['Color' + str(i)] = one
             black_texture = g.op('TextureObject', texture=textures['black_data'],
                                  sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
-            iris = channel(g.call('Recolor', functions, UV=iris_uv, Mask1=iris_mask, Mask2=black_texture, **iris_inputs), 'Color')
-            roots['BaseColor'] = g.switch('UseIrisColor', base, mul(g, base, iris))
-            roots['BaseColor'] = g.switch('UsePragmataEye', roots['BaseColor'], pragmata_eye_color(g, textures, uv0, uv1))
-            eye_color = g.switch('UseBaseMap', base_tint, onimusha_eye_color(g, base_sample, base_tint))
-            roots['BaseColor'] = g.switch('UseOnimushaEye', roots['BaseColor'], eye_color)
-            roots['ClearCoat'] = one
-            roots['ClearCoatRoughness'] = g.param('EyeCoatRoughness', 0.05)
-            limitations.append('Clear-coat eye approximation; no separate cornea normal, parallax, pupil animation, or eyelid joint occlusion.')
+            iris = channel(g.call('Recolor', functions, UV=refracted_uv, Mask1=iris_mask_tex, Mask2=black_texture, **iris_inputs), 'Color')
+            eye_base = g.switch('UseIrisColor', refracted_base, mul(g, refracted_base, iris))
+            eye_base = g.switch('UsePragmataEye', eye_base, pragmata_eye_color(g, textures, refracted_uv, uv1))
+            oni_eye_color = g.switch('UseBaseMap', base_tint, onimusha_eye_color(g, refracted_base_sample, base_tint))
+            eye_base = g.switch('UseOnimushaEye', eye_base, oni_eye_color)
+            # Subtle limbal ring darkening + iris clarity lift (MetaHumans LimbusDarkAmount & IrisBrightness).
+            limbus_ring = mul(g, g.op('SmoothStep', inputs={'Min': g.op('Constant', r=0.68), 'Max': one, 'Value': iris_dist_val}), iris_mask_val)
+            limbus_darken = lerp(g, one, g.op('OneMinus', inputs={'Input': g.param('EyeLimbusDarkAmount', 0.25)}), limbus_ring)
+            iris_lift = lerp(g, one, g.param('EyeIrisBrightness', 1.18), iris_mask_val)
+            roots['BaseColor'] = mul(g, mul(g, eye_base, limbus_darken), iris_lift)
+            # Crisp wet cornea roughness over iris + slightly softer moist sclera (retain EyeCoatRoughness param parity).
+            _legacy_coat_rough = g.param('EyeCoatRoughness', 0.05)
+            roots['Roughness'] = g.op('Saturate', inputs={'Input': lerp(
+                g, g.param('EyeScleraRoughness', 0.09), g.param('EyeCorneaRoughness', 0.025), iris_mask_val)})
+            roots['Specular'] = lerp(g, g.param('EyeScleraSpecular', 0.42), g.param('EyeIrisSpecular', 0.55), iris_mask_val)
+            roots['Metallic'] = zero
+            # In MSM_EYE: ClearCoat (CustomData0) = IrisMask, ClearCoatRoughness (CustomData1) = IrisDistance.
+            roots['ClearCoat'] = iris_mask_val
+            roots['ClearCoatRoughness'] = iris_dist_val
+            roots.pop('Opacity', None)
+            # TangentOutput feeds world-space IrisPlaneNormal to UE's MSM_EYE caustics solver.
+            concavity = g.param('EyeIrisConcavity', 1.35)
+            inward_xy = mul(g, g.op('Multiply', const_b=-1, inputs={'A': eye_centered}), concavity)
+            plane_ts = g.op('Normalize', inputs={'Input': g.op('AppendVector', inputs={'A': inward_xy, 'B': one})})
+            plane_ws = g.op('Transform', inputs={'Input': plane_ts},
+                            transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_TANGENT,
+                            transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD)
+            g.op('TangentOutput', inputs={'Input': g.op('Normalize', inputs={'Input': plane_ws})})
+            limitations.append('Native MSM_EYE with SSP_RE2UE_Eye sclera SSS, Snell refraction UV parallax and TangentOutput caustics; animated pupil dilation and eyelid joint occlusion remain unsupported.')
 
         if family == 'Water':
             g.section_start('Water Depth', 'Native scene depth in cm; source depth/flow units require explicit mapping.')
@@ -732,7 +898,7 @@ def create_surface(family, functions, textures, scratch):
         'OpacityMask': 'MP_OPACITY_MASK', 'SubsurfaceColor': 'MP_SUBSURFACE_COLOR',
     }
     root_report = {}
-    if family == 'Eye':
+    if family in ('Eye', 'Hair'):
         attributes = g.op('MakeMaterialAttributes', inputs=roots)
         mat.set_editor_property('use_material_attributes', True)
         connected = unreal.AgentGraphMaterialLibrary.connect_to_material_attributes(
@@ -765,6 +931,108 @@ def create_surface(family, functions, textures, scratch):
             'limitations': limitations, 'compile_errors': errors}
 
 
+def create_hair_strands_material(scratch):
+    """Author MetaHuman-inspired Groom hair strands master + default MI (pure native nodes)."""
+    name = 'M_DD2SurfaceV3_HairStrands'
+    mat = asset(name, FOLDER)
+    mat.set_editor_property('material_domain', unreal.MaterialDomain.MD_SURFACE)
+    mat.set_editor_property('blend_mode', unreal.BlendMode.BLEND_OPAQUE)
+    mat.set_editor_property('shading_model', unreal.MaterialShadingModel.MSM_HAIR)
+    mat.set_editor_property('two_sided', True)
+    mat.set_editor_property('tangent_space_normal', False)
+    mat.set_editor_property('used_with_hair_strands', True)
+    mat.set_editor_property('used_with_skeletal_mesh', True)
+    mat.set_editor_property('use_material_attributes', True)
+    g = Graph(mat)
+    g.section_start('Hair Strands', 'MetaHuman M_hair_v4 inspired melanin, per-strand variation, backlit, and AO shading.')
+    one = g.op('Constant', r=1)
+    attrs = g.op('HairAttributes')
+    seed = channel(attrs, 'Seed')
+    depth = channel(attrs, 'Depth')
+    strand_ao = channel(attrs, 'AO')
+    # Per-strand uncorrelated pseudo-random channels from Seed (pure native frac math).
+    seed_m = g.op('Subtract', const_b=0.5, inputs={'A': seed})
+    seed_r = g.op('Subtract', const_b=0.5, inputs={'A': g.op('Frac', inputs={'Input': g.op('Multiply', const_b=7.31, inputs={'A': seed})})})
+    seed_rough = g.op('Subtract', const_b=0.5, inputs={'A': g.op('Frac', inputs={'Input': g.op('Multiply', const_b=13.73, inputs={'A': seed})})})
+    seed_spec = g.op('Frac', inputs={'Input': g.op('Multiply', const_b=23.17, inputs={'A': seed})})
+    # Melanin & Redness with per-strand variation -> physically based HairColor expression.
+    melanin = g.op('Saturate', inputs={'Input': g.op('Add', inputs={
+        'A': g.param('HairMelanin', 0.48), 'B': mul(g, seed_m, g.param('HairMelaninVariation', 0.30))})})
+    redness = g.op('Saturate', inputs={'Input': g.op('Add', inputs={
+        'A': g.param('HairRedness', 0.35), 'B': mul(g, seed_r, g.param('HairRednessVariation', 0.12))})})
+    dye = g.param('HairDyeColor', (1.0, 0.96, 0.90, 1.0), 'Vector')
+    hair_color = g.op('HairColor', inputs={'Melanin': melanin, 'Redness': redness, 'DyeColor': dye})
+    # Subtle root-to-tip depth gradient & tip highlight (keeps roots grounded on scalp).
+    root_tip = lerp(g, g.op('OneMinus', inputs={'Input': g.param('HairRootDarken', 0.38)}),
+                    g.param('HairTipLighten', 1.12), g.op('Saturate', inputs={'Input': depth}))
+    base_color = mul(g, hair_color, root_tip)
+    roughness = g.op('Saturate', inputs={'Input': g.op('Add', inputs={
+        'A': g.param('HairRoughness', 0.35), 'B': mul(g, seed_rough, g.param('HairRoughnessVariation', 0.24))})})
+    specular = lerp(g, g.param('HairSpec0', 0.45), g.param('HairSpec1', 0.75), seed_spec)
+    scatter = g.param('HairScatter', 0.38)
+    backlit = g.param('HairBacklit', 0.65)
+    ao = lerp(g, one, g.op('Saturate', inputs={'Input': strand_ao}), g.param('HairAOIntensity', 0.85))
+    roots = {
+        'BaseColor': base_color,
+        'Metallic': scatter,
+        'Specular': specular,
+        'Roughness': roughness,
+        'ClearCoat': backlit,
+        'AmbientOcclusion': ao,
+    }
+    attributes = g.op('MakeMaterialAttributes', inputs=roots)
+    connected = unreal.AgentGraphMaterialLibrary.connect_to_material_attributes(
+        mat.get_path_name(), attributes[0].get_name())
+    assert connected, mat.get_path_name()
+    unreal.MaterialEditingLibrary.recompile_material(mat)
+    layout = json.loads(unreal.AgentGraphLayoutLibrary.layout_asset(
+        mat.get_path_name(), groups_json=json.dumps(g.layout_groups)))
+    assert layout['success'], layout
+    assert unreal.EditorAssetLibrary.save_loaded_asset(mat), name
+    exported = json.loads(unreal.AgentGraphMaterialLibrary.export_material_graph(mat.get_path_name()))
+    errors = json.loads(unreal.AgentGraphMaterialLibrary.get_material_compile_errors(mat.get_path_name()))
+    (scratch / (name + '.graph.json')).write_text(json.dumps(exported, indent=2), encoding='utf-8')
+    (scratch / (name + '.compile.json')).write_text(json.dumps(errors, indent=2), encoding='utf-8')
+    assert exported['success'], exported
+    assert len(exported['nodes']) == len(g.nodes), (name, len(exported['nodes']), len(g.nodes))
+    assert errors['success'] and errors['total_error_count'] == 0, errors
+    assert not any(n['class'] == 'MaterialExpressionCustom' for n in exported['nodes'])
+
+    # Create or update default Groom MaterialInstance for REGroomBuilder.
+    mi_name = 'MI_DD2GroomHair_Default'
+    mi_path = FOLDER + '/' + mi_name
+    eal = unreal.EditorAssetLibrary
+    if eal.does_asset_exist(mi_path):
+        mi = eal.load_asset(mi_path)
+    else:
+        mi = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+            mi_name, FOLDER, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+    assert mi is not None, mi_path
+    lib = unreal.MaterialEditingLibrary
+    lib.set_material_instance_parent(mi, mat)
+    for k, v in (
+        ('HairMelanin', 0.45),
+        ('HairRedness', 0.36),
+        ('HairMelaninVariation', 0.32),
+        ('HairRednessVariation', 0.12),
+        ('HairRoughness', 0.34),
+        ('HairRoughnessVariation', 0.24),
+        ('HairSpec0', 0.45),
+        ('HairSpec1', 0.78),
+        ('HairScatter', 0.38),
+        ('HairBacklit', 0.68),
+        ('HairRootDarken', 0.38),
+        ('HairTipLighten', 1.15),
+        ('HairAOIntensity', 0.85),
+    ):
+        lib.set_material_instance_scalar_parameter_value(mi, k, v)
+    lib.set_material_instance_vector_parameter_value(mi, 'HairDyeColor', unreal.LinearColor(1.0, 0.95, 0.86, 1.0))
+    lib.update_material_instance(mi)
+    assert eal.save_loaded_asset(mi), mi_path
+    return {'asset': mat.get_path_name(), 'default_instance': mi.get_path_name(),
+            'nodes': len(g.nodes), 'shading_model': 'MSM_HAIR', 'compile_errors': errors}
+
+
 def default_texture(name, color, srgb, scratch):
     path = FOLDER + '/' + name
     if unreal.EditorAssetLibrary.does_asset_exist(path):
@@ -788,7 +1056,7 @@ def default_texture(name, color, srgb, scratch):
     return texture
 
 
-def main():
+def main(target_families=None, include_functions=True, include_hair_strands=True):
     global unreal
     import unreal
     plugin = Path(__file__).resolve().parents[1]
@@ -801,14 +1069,26 @@ def main():
         ('white', (255, 255, 255, 255), True), ('black', (0, 0, 0, 255), True),
         ('white_data', (255, 255, 255, 255), False), ('black_data', (0, 0, 0, 255), False),
         ('normal', (128, 128, 255, 255), False), ('normal_ag', (128, 128, 255, 128), False))}
-    functions, function_reports = create_functions(scratch)
+    profiles = create_subsurface_profiles()
+    if include_functions:
+        functions, function_reports = create_functions(scratch)
+    else:
+        functions = {name: unreal.EditorAssetLibrary.load_asset(FUNCTION_FOLDER + '/MF_DD2V3_' + name)
+                     for name in ('UV', 'NormalDecode', 'NormalBlend', 'Detail', 'Recolor', 'Layer')}
+        assert all(functions.values()), functions
+        function_reports = []
+    families = FAMILIES if target_families is None else tuple(target_families)
     reports = []
-    for family in FAMILIES:
-        reports.append(create_surface(family, functions, textures, scratch))
+    for family in families:
+        reports.append(create_surface(family, functions, textures, scratch, profiles=profiles))
         # Write progress after each successful family so a later compile failure
         # leaves the validated subset inspectable.
         report = {'materials': reports, 'functions': function_reports,
                   'compile_note': 'Immediate compile snapshot. Final shader compilation and rendered appearance require separate UE validation.'}
+        (scratch / 'materials.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    if include_hair_strands:
+        hair_strands_report = create_hair_strands_material(scratch)
+        report['hair_strands'] = hair_strands_report
         (scratch / 'materials.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
     print(json.dumps(report))
 

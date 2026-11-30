@@ -73,9 +73,9 @@ static bool SurveySourceRoutes(FAutomationTestBase& Test, bool bRe4)
 	}
 	struct FFamilyCount { const TCHAR* Parent; int32 Dmc5; int32 Re4; };
 	const FFamilyCount ExpectedFamilies[] = {
-		{TEXT("M_DD2SurfaceV3"), 20666, 20764}, {TEXT("M_DD2SurfaceV3_Unlit"), 280, 2},
-		{TEXT("M_DD2SurfaceV3_Hair"), 264, 191}, {TEXT("M_DD2SurfaceV3_Decal"), 191, 916},
-		{TEXT("M_DD2SurfaceV3_Skin"), 172, 122}, {TEXT("M_DD2SurfaceV3_Layered"), 72, 5608},
+		{TEXT("M_DD2SurfaceV3"), 20501, 20492}, {TEXT("M_DD2SurfaceV3_Unlit"), 280, 2},
+		{TEXT("M_DD2SurfaceV3_Hair"), 264, 379}, {TEXT("M_DD2SurfaceV3_Decal"), 191, 916},
+		{TEXT("M_DD2SurfaceV3_Skin"), 337, 206}, {TEXT("M_DD2SurfaceV3_Layered"), 72, 5608},
 		{TEXT("M_DD2SurfaceV3_Eye"), 48, 327}, {TEXT("M_DD2SurfaceV3_Water"), 6, 3},
 		{TEXT("M_DD2SurfaceV3_Foliage"), 1, 139}
 	};

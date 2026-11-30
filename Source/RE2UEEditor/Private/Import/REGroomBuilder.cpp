@@ -4,6 +4,7 @@
 #include "GroomAsset.h"
 #include "EditorFramework/AssetImportData.h"
 #include "HairDescription.h"
+#include "Materials/MaterialInterface.h"
 #include "Misc/PackageName.h"
 #include "Misc/SecureHash.h"
 #include "UObject/MetaData.h"
@@ -64,6 +65,33 @@ bool RE2UE::BuildGroom(UGroomAsset& Groom, const FREPreparedAsset& Prepared, con
 	{
 		Interpolation.DecimationSettings.CurveDecimation = CurveDecimation;
 		Interpolation.DecimationSettings.VertexDecimation = VertexDecimation;
+	}
+	if (UMaterialInterface* DefaultHairMaterial = LoadObject<UMaterialInterface>(nullptr, TEXT("/RE2UE/Materials/MI_DD2GroomHair_Default.MI_DD2GroomHair_Default")))
+	{
+		TArray<FHairGroupsMaterial>& Materials = Groom.GetHairGroupsMaterials();
+		if (Materials.IsEmpty())
+		{
+			FHairGroupsMaterial& Slot = Materials.AddDefaulted_GetRef();
+			Slot.Material = DefaultHairMaterial;
+			Slot.SlotName = TEXT("RE2UE_HairStrands");
+		}
+		else
+		{
+			for (FHairGroupsMaterial& Slot : Materials)
+			{
+				if (!Slot.Material)
+				{
+					Slot.Material = DefaultHairMaterial;
+				}
+			}
+		}
+		for (FHairGroupsRendering& Rendering : Groom.GetHairGroupsRendering())
+		{
+			if (Rendering.MaterialSlotName.IsNone())
+			{
+				Rendering.MaterialSlotName = Materials[0].SlotName;
+			}
+		}
 	}
 	Groom.CommitHairDescription(MoveTemp(Description), EHairDescriptionType::Source);
 	Groom.AssetImportData->Update(Prepared.Source);
