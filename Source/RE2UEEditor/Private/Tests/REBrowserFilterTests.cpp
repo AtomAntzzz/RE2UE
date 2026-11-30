@@ -120,7 +120,8 @@ bool FREBrowserFiltersTest::RunTest(const FString&)
 		}
 	};
 	FindActions(Browser->FilterMenu());
-	if (TestEqual(TEXT("Type, selection and both Advanced groups have actions"), Actions.Num(), 7))
+	TestFalse(TEXT("Tags submenu is omitted from Filter menu"), Actions.Contains(TEXT("Hero")) || Actions.Contains(TEXT("Weapon")));
+	if (TestEqual(TEXT("Type, selection and Advanced Category have actions"), Actions.Num(), 5))
 	{
 		Actions[TEXT("mesh")].ExecuteAction.Execute();
 		Actions[TEXT("tex")].ExecuteAction.Execute();
@@ -135,7 +136,7 @@ bool FREBrowserFiltersTest::RunTest(const FString&)
 		{
 			TestEqual(TEXT("Remaining asset type"), Browser->Visible[0]->Type, FString(TEXT("mesh")));
 		}
-		// Return to the unfiltered state before exercising the two Advanced submenus.
+		// Return to the unfiltered state before exercising the Advanced Category submenu.
 		if (Actions[TEXT("mesh")].GetCheckState() == ECheckBoxState::Checked)
 		{
 			Actions[TEXT("mesh")].Execute();
@@ -144,44 +145,40 @@ bool FREBrowserFiltersTest::RunTest(const FString&)
 		Actions[TEXT("Items")].Execute();
 		TestEqual(TEXT("Advanced Category retains its first selection"), Actions[TEXT("Characters")].GetCheckState(), ECheckBoxState::Checked);
 		TestEqual(TEXT("Both categories contribute results"), Browser->Visible.Num(), 2);
-		Actions[TEXT("Hero")].Execute();
-		Actions[TEXT("Weapon")].Execute();
-		TestEqual(TEXT("Advanced Tags retains its first selection"), Actions[TEXT("Hero")].GetCheckState(), ECheckBoxState::Checked);
-		TestEqual(TEXT("Both tags match within the selected categories"), Browser->Visible.Num(), 2);
-		TestEqual(TEXT("All four Advanced selections have independent chips"), Browser->FilterChips->GetChildren()->Num(), 4);
-		if (Browser->FilterChips->GetChildren()->Num() == 4)
+		TestEqual(TEXT("Both Advanced selections have independent chips"), Browser->FilterChips->GetChildren()->Num(), 2);
+		if (Browser->FilterChips->GetChildren()->Num() == 2)
 		{
 			auto First = StaticCastSharedRef<FRETestFilterBar::FNativeFilter>(Browser->FilterChips->GetChildren()->GetChildAt(0));
 			First->SetEnabled(false);
 			TestEqual(TEXT("Disabling a chip retains its menu check"), Actions[TEXT("Characters")].GetCheckState(), ECheckBoxState::Checked);
-			TestEqual(TEXT("Disabled chip remains pinned"), Browser->FilterChips->GetChildren()->Num(), 4);
+			TestEqual(TEXT("Disabled chip remains pinned"), Browser->FilterChips->GetChildren()->Num(), 2);
 			TestEqual(TEXT("Disabling one category keeps the other active"), Browser->Visible.Num(), 1);
 			FRETestFilter::EnableAll(*First);
 			TestEqual(TEXT("Enable all restores both matching assets"), Browser->Visible.Num(), 2);
 			FRETestFilter::EnableOnlyThis(*First);
-			TestEqual(TEXT("Enable only leaves every chip pinned"), Browser->FilterChips->GetChildren()->Num(), 4);
+			TestEqual(TEXT("Enable only leaves every chip pinned"), Browser->FilterChips->GetChildren()->Num(), 2);
 			TestEqual(TEXT("Enable only restricts to one category"), Browser->Visible.Num(), 1);
 			FRETestFilter::EnableAll(*First);
 			FRETestFilter::Remove(*First);
-			TestEqual(TEXT("Removing a chip removes only that value"), Browser->FilterChips->GetChildren()->Num(), 3);
+			TestEqual(TEXT("Removing a chip removes only that value"), Browser->FilterChips->GetChildren()->Num(), 1);
 			TestEqual(TEXT("Removing a chip unchecks its menu item"), Actions[TEXT("Characters")].GetCheckState(), ECheckBoxState::Unchecked);
 			TestEqual(TEXT("Other value in the same group stays checked"), Actions[TEXT("Items")].GetCheckState(), ECheckBoxState::Checked);
 			Actions[TEXT("Characters")].Execute();
 			Browser->bHorizontalFilterLayout = true;
 			Browser->UpdateNavigation();
-			TestEqual(TEXT("Horizontal layout preserves all four selections"), Browser->HorizontalFilterChips->GetChildren()->Num(), 4);
+			TestEqual(TEXT("Horizontal layout preserves both selections"), Browser->HorizontalFilterChips->GetChildren()->Num(), 2);
 			Browser->bHorizontalFilterLayout = false;
 			Browser->UpdateNavigation();
 		}
+		Actions[TEXT("mesh")].Execute();
 		Actions[TEXT("Items")].Execute();
 		TestEqual(TEXT("Different groups intersect"), Browser->Visible.Num(), 1);
 		if (Browser->Visible.Num() == 1)
 		{
 			TestEqual(TEXT("Remaining category"), Browser->Visible[0]->Category, FString(TEXT("Characters")));
 		}
+		Actions[TEXT("mesh")].Execute();
 		Actions[TEXT("Characters")].Execute();
-		Actions[TEXT("Hero")].Execute();
-		Actions[TEXT("Weapon")].Execute();
 		for (const auto& Entry : Browser->Visible)
 		{
 			Browser->SetAssetItemSelection(Entry, Entry->Type == TEXT("mesh") || Entry->Type == TEXT("tex"));

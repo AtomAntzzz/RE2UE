@@ -61,29 +61,17 @@ FText SREAssetBrowser::ActionHint(bool bImport) const
 void SREAssetBrowser::BuildFilterOptions()
 {
 	CategoryOptions.Reset();
-	TagOptions.Reset();
 	for (const auto& Entry : Library->BrowseEntries)
 	{
 		if (!Entry->Category.IsEmpty())
 		{
 			CategoryOptions.AddUnique(Entry->Category);
 		}
-		TArray<FString> Tags;
-		Entry->Tags.ParseIntoArray(Tags, TEXT(","), true);
-		for (FString& TagValue : Tags)
-		{
-			TagValue.TrimStartAndEndInline();
-			if (!TagValue.IsEmpty())
-			{
-				TagOptions.AddUnique(TagValue);
-			}
-		}
 	}
 	CategoryOptions.Sort([this](const FString& A, const FString& B)
 	{
 		return Library->GetDisplayDirectory(A) < Library->GetDisplayDirectory(B);
 	});
-	TagOptions.Sort();
 }
 
 TSharedRef<SWidget> SREAssetBrowser::FilterMenu()
@@ -272,7 +260,6 @@ TSharedRef<SWidget> SREAssetBrowser::FilterMenu()
 		}));
 	};
 	AddOptionSubMenu(NSLOCTEXT("RE2UE", "Category", "Category"), 1, &CategoryOptions);
-	AddOptionSubMenu(NSLOCTEXT("RE2UE", "Tags", "Tags"), 2, &TagOptions);
 	Menu.EndSection();
 
 	return Menu.MakeWidget();

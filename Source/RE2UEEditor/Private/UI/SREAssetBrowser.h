@@ -173,7 +173,7 @@ private:
 
 	FStatusPresentation EntryPresentation(const FString& Key) const;
 	TSharedRef<SWidget> StatusIcon(const FStatusPresentation&) const;
-	TArray<FString> CategoryOptions, TagOptions;
+	TArray<FString> CategoryOptions;
 	float ThumbnailSize = 128;
 	bool CanRunSelection() const;
 	FText ActionHint(bool bImport) const;

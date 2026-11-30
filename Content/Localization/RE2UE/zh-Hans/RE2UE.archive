@@ -106,15 +106,6 @@
 				},
 				{
 					"Source": {
-						"Text": "({0})"
-					},
-					"Translation": {
-						"Text": "（{0}）"
-					},
-					"Key": "ExtractSelectedCount"
-				},
-				{
-					"Source": {
 						"Text": "1 item"
 					},
 					"Translation": {
@@ -547,12 +538,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Archives (patches take priority)"
+						"Text": "Archives"
 					},
 					"Translation": {
-						"Text": "PAK 文件（补丁优先）"
+						"Text": "归档包"
 					},
-					"Key": "ExtractArchives"
+					"Key": "ExtractArchivesClean"
 				},
 				{
 					"Source": {
@@ -1138,15 +1129,6 @@
 						"Text": "分类"
 					},
 					"Key": "ExtractCategories"
-				},
-				{
-					"Source": {
-						"Text": "Categories, paths and browser selection choose the starting files. Material, texture and related dependencies are included automatically."
-					},
-					"Translation": {
-						"Text": "分类、路径筛选和浏览器选中项决定起始文件；材质、贴图及相关依赖会自动一并包含。"
-					},
-					"Key": "ExtractDependencyFilterHintGeneral"
 				},
 				{
 					"Source": {
@@ -2815,15 +2797,6 @@
 				},
 				{
 					"Source": {
-						"Text": "Filter by source path (optional)"
-					},
-					"Translation": {
-						"Text": "按源文件路径筛选（可选）"
-					},
-					"Key": "ExtractPathFilter"
-				},
-				{
-					"Source": {
 						"Text": "Filter the view by the type of the selected assets"
 					},
 					"Translation": {
@@ -3157,6 +3130,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Generate Thumbnail"
+					},
+					"Translation": {
+						"Text": "生成缩略图"
+					},
+					"Key": "GenerateThumbnail"
+				},
+				{
+					"Source": {
 						"Text": "Generate a Post Process Animation Blueprint with the chain physics simulation graph."
 					},
 					"Translation": {
@@ -3223,9 +3205,9 @@
 						"Text": "Generate or overwrite thumbnails for the selected assets."
 					},
 					"Translation": {
-						"Text": "为选中的资产生成或覆盖重新生成缩略图。"
+						"Text": "为选中的资产生成或覆盖缩略图。"
 					},
-					"Key": "RegenerateThumbnailTooltip"
+					"Key": "GenerateThumbnailTooltip"
 				},
 				{
 					"Source": {
@@ -3310,6 +3292,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Higher-numbered patch archives override earlier archives automatically."
+					},
+					"Translation": {
+						"Text": "编号更高的补丁归档包会自动覆盖较早归档包中的同名文件。"
+					},
+					"Key": "ExtractArchivesTooltip"
+				},
+				{
+					"Source": {
 						"Text": "Hold"
 					},
 					"Translation": {
@@ -3361,6 +3352,15 @@
 						"Text": "导入"
 					},
 					"Key": "ImportHeadingDefault"
+				},
+				{
+					"Source": {
+						"Text": "Import & Validate"
+					},
+					"Translation": {
+						"Text": "导入与校验"
+					},
+					"Key": "MenuSectionImportValidate"
 				},
 				{
 					"Source": {
@@ -3748,6 +3748,15 @@
 						"Text": "导入 {0} · 检查 {1} · 跳过 {2} · 失败 {3} · 取消 {4}"
 					},
 					"Key": "TaskCountSummary"
+				},
+				{
+					"Source": {
+						"Text": "Importing .{0} files is not supported."
+					},
+					"Translation": {
+						"Text": "暂不支持导入 .{0} 文件。"
+					},
+					"Key": "UnsupportedResourceType"
 				},
 				{
 					"Source": {
@@ -5002,6 +5011,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Not imported into Unreal yet."
+					},
+					"Translation": {
+						"Text": "尚未导入到 Unreal。"
+					},
+					"Key": "NoImportedUEAsset"
+				},
+				{
+					"Source": {
 						"Text": "Not recorded"
 					},
 					"Translation": {
@@ -5047,12 +5065,12 @@
 				},
 				{
 					"Source": {
-						"Text": "Open"
+						"Text": "Only extract archive files whose internal source path contains this text."
 					},
 					"Translation": {
-						"Text": "打开"
+						"Text": "仅提取归档包内源路径包含此关键词的文件。"
 					},
-					"Key": "OpenExtractFolderShort"
+					"Key": "ExtractPathFilterTooltip"
 				},
 				{
 					"Source": {
@@ -5332,6 +5350,15 @@
 						"Text": "路径"
 					},
 					"Key": "ColumnPath"
+				},
+				{
+					"Source": {
+						"Text": "Path Filter"
+					},
+					"Translation": {
+						"Text": "路径筛选"
+					},
+					"Key": "ExtractPathFilterLabel"
 				},
 				{
 					"Source": {
@@ -5863,15 +5890,6 @@
 						"Text": "递归展开场景中引用的子 .scn 与 .pfb 嵌套场景。"
 					},
 					"Key": "OptionTipbExpandNestedScenes"
-				},
-				{
-					"Source": {
-						"Text": "Regenerate Thumbnail"
-					},
-					"Translation": {
-						"Text": "重新生成缩略图"
-					},
-					"Key": "RegenerateThumbnail"
 				},
 				{
 					"Source": {
@@ -7279,6 +7297,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Standalone .mot import is not enabled for this game. Import animations from motlist or motbank instead."
+					},
+					"Translation": {
+						"Text": "当前游戏暂未启用单独导入 .mot 文件，请从 motlist 或 motbank 导入动画。"
+					},
+					"Key": "StandaloneMotNotSupportedForGame"
+				},
+				{
+					"Source": {
 						"Text": "Start the import again"
 					},
 					"Translation": {
@@ -7963,15 +7990,6 @@
 				},
 				{
 					"Source": {
-						"Text": "This resource type is not supported in the first pass"
-					},
-					"Translation": {
-						"Text": "首轮未支持此资源类型"
-					},
-					"Key": "ThisResourceTypeIsNotSupportedInTheFirst"
-				},
-				{
-					"Source": {
 						"Text": "This source imports reference data only; it contains no playable skeletal animation clips."
 					},
 					"Translation": {
@@ -7987,6 +8005,15 @@
 						"Text": "此水面配置使用源水体颜色作为常量表面近似。不还原源深度混合、泡沫和波浪输入。"
 					},
 					"Key": "StaticWaterColorApproximation"
+				},
+				{
+					"Source": {
+						"Text": "Thumbnail"
+					},
+					"Translation": {
+						"Text": "缩略图"
+					},
+					"Key": "MenuSectionThumbnail"
 				},
 				{
 					"Source": {
@@ -8131,6 +8158,15 @@
 						"Text": "解压"
 					},
 					"Key": "Unpack"
+				},
+				{
+					"Source": {
+						"Text": "Unreal Asset"
+					},
+					"Translation": {
+						"Text": "UE 资产"
+					},
+					"Key": "MenuSectionUnrealAsset"
 				},
 				{
 					"Source": {
@@ -8521,6 +8557,15 @@
 				},
 				{
 					"Source": {
+						"Text": "e.g. character/ch00"
+					},
+					"Translation": {
+						"Text": "例如 character/ch00"
+					},
+					"Key": "ExtractPathFilterExample"
+				},
+				{
+					"Source": {
 						"Text": "for more information"
 					},
 					"Translation": {
@@ -8887,6 +8932,15 @@
 						"Text": "{0}：未重建 {1} 个源组件，已保留其场景节点。"
 					},
 					"Key": "UnsupportedSceneComponentCount"
+				},
+				{
+					"Source": {
+						"Text": "· {0}"
+					},
+					"Translation": {
+						"Text": "· {0}"
+					},
+					"Key": "ExtractSelectedBadge"
 				}
 			]
 		},

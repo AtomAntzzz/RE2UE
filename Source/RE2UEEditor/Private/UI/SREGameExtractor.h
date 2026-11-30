@@ -93,5 +93,5 @@ private:
 	bool HasDependencySummary() const;
 	void InvalidatePreview();
 	void WriteReport(const FString& OverallError);
-	TSharedRef<SWidget> MakeChoices(const TArray<TSharedPtr<FChoice>>& Choices);
+	TSharedRef<SWidget> MakeChoicePanel(const FText& Title, const FText& HeaderTooltip, const TArray<TSharedPtr<FChoice>>& Choices);
 };

@@ -23,6 +23,7 @@
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SExpandableArea.h"
 #include "Widgets/Layout/SSeparator.h"
+#include "Widgets/Layout/SSplitter.h"
 #include "Widgets/Notifications/SProgressBar.h"
 #include "Widgets/SWindow.h"
 #include "Widgets/Text/STextBlock.h"
@@ -49,143 +50,150 @@ void SREGameExtractor::Construct(const FArguments& Args)
 	}
 	ChildSlot
 	[
-		SNew(SBorder).Padding(16).BorderImage(FAppStyle::GetBrush("Brushes.Panel"))
+		SNew(SBorder).Padding(12).BorderImage(FAppStyle::GetBrush("Brushes.Panel"))
 		[
 			SNew(SVerticalBox)
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
 			[
-				SNew(SVerticalBox).IsEnabled_Lambda([this] { return !Future.IsValid(); })
-				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)
+				SNew(SBorder).BorderImage(FAppStyle::GetBrush("ToolPanel.GroupBorder")).Padding(FMargin(10, 8))
 				[
-					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)
+					SNew(SVerticalBox).IsEnabled_Lambda([this] { return !Future.IsValid(); })
+					+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)
 					[
-						SNew(SBox).WidthOverride(110).HAlign(HAlign_Right)
+						SNew(SHorizontalBox)
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)
 						[
-							SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractGameExeLabel", "Game EXE"))
+							SNew(SBox).WidthOverride(100).HAlign(HAlign_Right)
+							[
+								SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractGameExeLabel", "Game EXE"))
+							]
+						]
+						+ SHorizontalBox::Slot().FillWidth(1)
+						[
+							SNew(SEditableTextBox)
+							.HintText(NSLOCTEXT("RE2UE", "ExtractGameExeHint", "Select the game executable containing the PAK files"))
+							.Text_Lambda([this] { return FText::FromString(Binding.GameExecutable); })
+							.OnTextChanged_Lambda([this](const FText& Text) { Binding.GameExecutable = Text.ToString().TrimStartAndEnd().TrimQuotes(); })
+							.OnTextCommitted_Lambda([this](const FText&, ETextCommit::Type) { ApplyPathChanges(true); })
+						]
+						+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0, 0, 0)
+						[
+							SNew(SButton).Text(FText::FromString(TEXT("…")))
+							.ToolTipText(NSLOCTEXT("RE2UE", "SelectGameExecutable", "Select the game executable"))
+							.OnClicked(this, &SREGameExtractor::BrowseExecutable)
 						]
 					]
-					+ SHorizontalBox::Slot().FillWidth(1)
+					+ SVerticalBox::Slot().AutoHeight()
 					[
-						SNew(SEditableTextBox)
-						.HintText(NSLOCTEXT("RE2UE", "ExtractGameExeHint", "Select the game executable containing the PAK files"))
-						.Text_Lambda([this] { return FText::FromString(Binding.GameExecutable); })
-						.OnTextChanged_Lambda([this](const FText& Text) { Binding.GameExecutable = Text.ToString().TrimStartAndEnd().TrimQuotes(); })
-						.OnTextCommitted_Lambda([this](const FText&, ETextCommit::Type) { ApplyPathChanges(true); })
-					]
-					+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0, 0, 0)
-					[
-						SNew(SButton).Text(FText::FromString(TEXT("…")))
-						.ToolTipText(NSLOCTEXT("RE2UE", "SelectGameExecutable", "Select the game executable"))
-						.OnClicked(this, &SREGameExtractor::BrowseExecutable)
-					]
-				]
-				+ SVerticalBox::Slot().AutoHeight()
-				[
-					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)
-					[
-						SNew(SBox).WidthOverride(110).HAlign(HAlign_Right)
+						SNew(SHorizontalBox)
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)
 						[
-							SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractFolderLabel", "Extract Folder"))
+							SNew(SBox).WidthOverride(100).HAlign(HAlign_Right)
+							[
+								SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractFolderLabel", "Extract Folder"))
+							]
+						]
+						+ SHorizontalBox::Slot().FillWidth(1)
+						[
+							SNew(SEditableTextBox)
+							.HintText(NSLOCTEXT("RE2UE", "ExtractFolderHint", "Output folder for extracted natives"))
+							.Text_Lambda([this] { return FText::FromString(Binding.Root); })
+							.OnTextChanged_Lambda([this](const FText& Text) { Binding.Root = Text.ToString().TrimStartAndEnd().TrimQuotes(); })
+							.OnTextCommitted_Lambda([this](const FText&, ETextCommit::Type) { ApplyPathChanges(false); })
+						]
+						+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0, 0, 0)
+						[
+							SNew(SButton).ButtonStyle(FAppStyle::Get(), TEXT("SimpleButton"))
+							.ToolTipText(NSLOCTEXT("RE2UE", "SelectTheExtractedRootFolderContainingNatives", "Select the Extracted Root Folder Containing Natives"))
+							.OnClicked(this, &SREGameExtractor::BrowseExtractFolder)
+							[
+								SNew(SImage).Image(FAppStyle::GetBrush(TEXT("Icons.FolderOpen")))
+							]
 						]
 					]
-					+ SHorizontalBox::Slot().FillWidth(1)
+					+ SVerticalBox::Slot().AutoHeight().Padding(110, 4, 0, 0)
 					[
-						SNew(SEditableTextBox)
-						.HintText(NSLOCTEXT("RE2UE", "ExtractFolderHint", "Output folder for extracted natives"))
-						.Text_Lambda([this] { return FText::FromString(Binding.Root); })
-						.OnTextChanged_Lambda([this](const FText& Text) { Binding.Root = Text.ToString().TrimStartAndEnd().TrimQuotes(); })
-						.OnTextCommitted_Lambda([this](const FText&, ETextCommit::Type) { ApplyPathChanges(false); })
-					]
-					+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0, 0, 0)
-					[
-						SNew(SButton).ButtonStyle(FAppStyle::Get(), TEXT("SimpleButton"))
-						.ToolTipText(NSLOCTEXT("RE2UE", "SelectTheExtractedRootFolderContainingNatives", "Select the Extracted Root Folder Containing Natives"))
-						.OnClicked(this, &SREGameExtractor::BrowseExtractFolder)
-						[
-							SNew(SImage).Image(FAppStyle::GetBrush(TEXT("Icons.FolderOpen")))
-						]
-					]
-					+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0, 0, 0)
-					[
-						SNew(SButton).ButtonStyle(FAppStyle::Get(), TEXT("SimpleButton"))
-						.Text(NSLOCTEXT("RE2UE", "OpenExtractFolderShort", "Open"))
-						.ToolTipText(NSLOCTEXT("RE2UE", "OpenExtractFolder", "Open Extract Folder"))
-						.IsEnabled_Lambda([this] { return !Binding.Root.IsEmpty() && IFileManager::Get().DirectoryExists(*Binding.Root); })
-						.OnClicked_Lambda([this] { FPlatformProcess::ExploreFolder(*Binding.Root); return FReply::Handled(); })
+						SNew(STextBlock).AutoWrapText(true).ColorAndOpacity(FStyleColors::Warning)
+						.Visibility_Lambda([this] { return PathError.IsEmpty() ? EVisibility::Collapsed : EVisibility::Visible; })
+						.Text_Lambda([this] { return FText::FromString(PathError); })
 					]
 				]
-				+ SVerticalBox::Slot().AutoHeight().Padding(120, 4, 0, 0)
-				[
-					SNew(STextBlock).AutoWrapText(true).ColorAndOpacity(FStyleColors::Warning)
-					.Visibility_Lambda([this] { return PathError.IsEmpty() ? EVisibility::Collapsed : EVisibility::Visible; })
-					.Text_Lambda([this] { return FText::FromString(PathError); })
-				]
-			]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
-			[
-				SNew(SEditableTextBox)
-				.Tag(TEXT("RE2UE.ExtractPathFilter"))
-				.IsEnabled_Lambda([this] { return !Future.IsValid(); })
-				.HintText(NSLOCTEXT("RE2UE", "ExtractPathFilter", "Filter by source path (optional)"))
-				.OnTextChanged_Lambda([this](const FText& Text) { PathFilter = Text.ToString(); InvalidatePreview(); })
 			]
 			+ SVerticalBox::Slot().FillHeight(1)
 			[
-				SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 8, 0)
+				SNew(SSplitter).PhysicalSplitterHandleSize(4.f)
+				+ SSplitter::Slot().Value(0.38f).MinSize(180.f)
+				[
+					MakeChoicePanel(NSLOCTEXT("RE2UE", "ExtractCategories", "Categories"), FText::GetEmpty(), CategoryChoices)
+				]
+				+ SSplitter::Slot().Value(0.62f).MinSize(240.f)
+				[
+					SAssignNew(PakChoicesContainer, SBox)
+				]
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 6)
+			[
+				SNew(SBorder).BorderImage(FAppStyle::GetBrush("ToolPanel.GroupBorder")).Padding(FMargin(10, 8))
 				[
 					SNew(SVerticalBox)
-					+ SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractCategories", "Categories"))]
-					+ SVerticalBox::Slot().FillHeight(1)[MakeChoices(CategoryChoices)]
-				]
-				+ SHorizontalBox::Slot().FillWidth(2)
-				[
-					SNew(SVerticalBox)
-					+ SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractArchives", "Archives (patches take priority)"))]
-					+ SVerticalBox::Slot().FillHeight(1)[SAssignNew(PakChoicesContainer, SBox)]
-				]
-			]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 4)
-			[
-				SNew(STextBlock).AutoWrapText(true)
-				.Text(NSLOCTEXT("RE2UE", "ExtractDependencyFilterHintGeneral", "Categories, paths and browser selection choose the starting files. Material, texture and related dependencies are included automatically."))
-			]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 6)
-			[
-				SNew(SCheckBox)
-				.IsEnabled_Lambda([this] { return !Future.IsValid() && !SelectedKeys.IsEmpty(); })
-				.IsChecked_Lambda([this] { return bOnlySelected ? ECheckBoxState::Checked : ECheckBoxState::Unchecked; })
-				.OnCheckStateChanged_Lambda([this](ECheckBoxState State) { bOnlySelected = State == ECheckBoxState::Checked; InvalidatePreview(); })
-				[
-					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().AutoWidth()
+					+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
 					[
-						SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractSelectedOnly", "Only assets selected in the browser"))
+						SNew(SHorizontalBox)
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+						[
+							SNew(SCheckBox)
+							.IsEnabled_Lambda([this] { return !Future.IsValid() && !SelectedKeys.IsEmpty(); })
+							.IsChecked_Lambda([this] { return bOnlySelected ? ECheckBoxState::Checked : ECheckBoxState::Unchecked; })
+							.OnCheckStateChanged_Lambda([this](ECheckBoxState State) { bOnlySelected = State == ECheckBoxState::Checked; InvalidatePreview(); })
+							[
+								SNew(SHorizontalBox)
+								+ SHorizontalBox::Slot().AutoWidth()
+								[
+									SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractSelectedOnly", "Only assets selected in the browser"))
+								]
+								+ SHorizontalBox::Slot().AutoWidth().Padding(6, 0, 0, 0)
+								[
+									SNew(STextBlock)
+									.Visibility(SelectedKeys.IsEmpty() ? EVisibility::Collapsed : EVisibility::Visible)
+									.ColorAndOpacity(FSlateColor::UseSubduedForeground())
+									.Text(FText::Format(NSLOCTEXT("RE2UE", "ExtractSelectedBadge", "· {0}"), FText::AsNumber(SelectedKeys.Num())))
+								]
+							]
+						]
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(18, 0, 8, 0)
+						[
+							SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractPathFilterLabel", "Path Filter"))
+							.ToolTipText(NSLOCTEXT("RE2UE", "ExtractPathFilterTooltip", "Only extract archive files whose internal source path contains this text."))
+						]
+						+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
+						[
+							SNew(SEditableTextBox)
+							.Tag(TEXT("RE2UE.ExtractPathFilter"))
+							.IsEnabled_Lambda([this] { return !Future.IsValid(); })
+							.HintText(NSLOCTEXT("RE2UE", "ExtractPathFilterExample", "e.g. character/ch00"))
+							.ToolTipText(NSLOCTEXT("RE2UE", "ExtractPathFilterTooltip", "Only extract archive files whose internal source path contains this text."))
+							.OnTextChanged_Lambda([this](const FText& Text) { PathFilter = Text.ToString(); InvalidatePreview(); })
+						]
 					]
-					+ SHorizontalBox::Slot().AutoWidth().Padding(6, 0, 0, 0)
+					+ SVerticalBox::Slot().AutoHeight()
 					[
-						SNew(STextBlock)
-						.Visibility(SelectedKeys.IsEmpty() ? EVisibility::Collapsed : EVisibility::Visible)
-						.ColorAndOpacity(FSlateColor::UseSubduedForeground())
-						.Text(FText::Format(NSLOCTEXT("RE2UE", "ExtractSelectedCount", "({0})"), FText::AsNumber(SelectedKeys.Num())))
+						SNew(SHorizontalBox)
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+						[
+							SNew(SCheckBox)
+							.IsEnabled_Lambda([this] { return !Future.IsValid(); })
+							.OnCheckStateChanged_Lambda([this](ECheckBoxState State) { bReplaceExisting = State == ECheckBoxState::Checked; })
+							[SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractReplaceExisting", "Replace existing files"))]
+						]
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(20, 0, 0, 0)
+						[
+							SNew(SCheckBox)
+							.IsChecked(ECheckBoxState::Checked)
+							.OnCheckStateChanged_Lambda([this](ECheckBoxState State) { bOpenFolderWhenFinished = State == ECheckBoxState::Checked; })
+							[SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractOpenWhenFinished", "Open extract folder when finished"))]
+						]
 					]
 				]
-			]
-			+ SVerticalBox::Slot().AutoHeight()
-			[
-				SNew(SCheckBox)
-				.IsEnabled_Lambda([this] { return !Future.IsValid(); })
-				.OnCheckStateChanged_Lambda([this](ECheckBoxState State) { bReplaceExisting = State == ECheckBoxState::Checked; })
-				[SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractReplaceExisting", "Replace existing files"))]
-			]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 6)
-			[
-				SNew(SCheckBox)
-				.IsChecked(ECheckBoxState::Checked)
-				.OnCheckStateChanged_Lambda([this](ECheckBoxState State) { bOpenFolderWhenFinished = State == ECheckBoxState::Checked; })
-				[SNew(STextBlock).Text(NSLOCTEXT("RE2UE", "ExtractOpenWhenFinished", "Open extract folder when finished"))]
 			]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 6)
 			[
@@ -298,58 +306,86 @@ void SREGameExtractor::Construct(const FArguments& Args)
 	RefreshArchives();
 }
 
-TSharedRef<SWidget> SREGameExtractor::MakeChoices(const TArray<TSharedPtr<FChoice>>& Choices)
+TSharedRef<SWidget> SREGameExtractor::MakeChoicePanel(const FText& Title, const FText& HeaderTooltip, const TArray<TSharedPtr<FChoice>>& Choices)
 {
 	auto Rows = SNew(SVerticalBox);
-	Rows->AddSlot().AutoHeight().Padding(0, 4)
-	[
-		SNew(SHorizontalBox)
-		+ SHorizontalBox::Slot().AutoWidth()
-		[
-			SNew(SButton).Text(NSLOCTEXT("RE2UE", "SelectAllChoices", "All"))
-			.OnClicked_Lambda([this, Choices]
-			{
-				for (const auto& Choice : Choices)
-				{
-					Choice->bSelected = true;
-				}
-				InvalidatePreview();
-				return FReply::Handled();
-			})
-		]
-		+ SHorizontalBox::Slot().AutoWidth().Padding(4, 0)
-		[
-			SNew(SButton).Text(NSLOCTEXT("RE2UE", "SelectNoChoices", "None"))
-			.OnClicked_Lambda([this, Choices]
-			{
-				for (const auto& Choice : Choices)
-				{
-					Choice->bSelected = false;
-				}
-				InvalidatePreview();
-				return FReply::Handled();
-			})
-		]
-	];
 	for (const auto& Choice : Choices)
 	{
-		Rows->AddSlot().AutoHeight().Padding(0, 2)
+		Rows->AddSlot().AutoHeight().Padding(4, 3)
 		[
 			SNew(SCheckBox)
 			.IsChecked_Lambda([Choice] { return Choice->bSelected ? ECheckBoxState::Checked : ECheckBoxState::Unchecked; })
 			.OnCheckStateChanged_Lambda([this, Choice](ECheckBoxState State) { Choice->bSelected = State == ECheckBoxState::Checked; InvalidatePreview(); })
 			[
 				SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().FillWidth(1)[SNew(STextBlock).Text(Choice->Label)]
-				+ SHorizontalBox::Slot().AutoWidth().Padding(6, 0)
+				+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[SNew(STextBlock).Text(Choice->Label).OverflowPolicy(ETextOverflowPolicy::Ellipsis)]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8, 0, 0, 0)
 				[
-					SNew(STextBlock).Text_Lambda([Choice] { return Choice->Bytes ? FText::AsMemory(Choice->Bytes) : FText::GetEmpty(); })
+					SNew(STextBlock).ColorAndOpacity(FSlateColor::UseSubduedForeground())
+					.Text_Lambda([Choice] { return Choice->Bytes ? FText::AsMemory(Choice->Bytes) : FText::GetEmpty(); })
 				]
 			]
 		];
 	}
-	return SNew(SScrollBox).IsEnabled_Lambda([this] { return !Future.IsValid(); })
-		+ SScrollBox::Slot()[Rows];
+	return SNew(SBorder).BorderImage(FAppStyle::GetBrush("ToolPanel.GroupBorder")).Padding(0)
+	[
+		SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SBorder).BorderImage(FAppStyle::GetBrush("Brushes.Header")).Padding(FMargin(10, 5))
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
+				[
+					SNew(STextBlock).Text(Title).ToolTipText(HeaderTooltip).Font(FAppStyle::GetFontStyle("NormalFontBold"))
+				]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+				[
+					SNew(SButton).ButtonStyle(FAppStyle::Get(), "SimpleButton")
+					.IsEnabled_Lambda([this] { return !Future.IsValid(); })
+					.ContentPadding(FMargin(6, 1))
+					.OnClicked_Lambda([this, Choices]
+					{
+						for (const auto& Choice : Choices)
+						{
+							Choice->bSelected = true;
+						}
+						InvalidatePreview();
+						return FReply::Handled();
+					})
+					[
+						SNew(STextBlock).Font(FAppStyle::GetFontStyle("SmallFont")).Text(NSLOCTEXT("RE2UE", "SelectAllChoices", "All"))
+					]
+				]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(2, 0, 0, 0)
+				[
+					SNew(SButton).ButtonStyle(FAppStyle::Get(), "SimpleButton")
+					.IsEnabled_Lambda([this] { return !Future.IsValid(); })
+					.ContentPadding(FMargin(6, 1))
+					.OnClicked_Lambda([this, Choices]
+					{
+						for (const auto& Choice : Choices)
+						{
+							Choice->bSelected = false;
+						}
+						InvalidatePreview();
+						return FReply::Handled();
+					})
+					[
+						SNew(STextBlock).Font(FAppStyle::GetFontStyle("SmallFont")).Text(NSLOCTEXT("RE2UE", "SelectNoChoices", "None"))
+					]
+				]
+			]
+		]
+		+ SVerticalBox::Slot().FillHeight(1)
+		[
+			SNew(SBorder).BorderImage(FAppStyle::GetBrush("Brushes.Recessed")).Padding(FMargin(4, 4))
+			[
+				SNew(SScrollBox).IsEnabled_Lambda([this] { return !Future.IsValid(); })
+				+ SScrollBox::Slot()[Rows]
+			]
+		]
+	];
 }
 // clang-format on
 
@@ -405,7 +441,10 @@ void SREGameExtractor::RefreshArchives()
 	}
 	if (PakChoicesContainer)
 	{
-		PakChoicesContainer->SetContent(MakeChoices(PakChoices));
+		PakChoicesContainer->SetContent(MakeChoicePanel(
+		    NSLOCTEXT("RE2UE", "ExtractArchivesClean", "Archives"),
+		    NSLOCTEXT("RE2UE", "ExtractArchivesTooltip", "Higher-numbered patch archives override earlier archives automatically."),
+		    PakChoices));
 	}
 }
 

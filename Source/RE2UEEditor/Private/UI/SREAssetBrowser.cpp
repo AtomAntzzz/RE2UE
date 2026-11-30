@@ -1989,13 +1989,11 @@ void SREAssetBrowser::ShowTask(const FString& Id, const FREOperationRequest& Req
 TSharedPtr<SWidget> SREAssetBrowser::SelectionMenu()
 {
 	FMenuBuilder Menu(true, nullptr);
+	const TArray<FString> SelectedKeys = GetSelectedAssetKeys();
 	auto CanSelect =
 	    FCanExecuteAction::CreateSPLambda(this, [this] { return !SelectionRequest().AssetKeys.IsEmpty(); });
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ValidateAgainBypassCache", "Validate again (bypass cache)"),
-	    FText(),
-	    FSlateIcon(),
-	    FUIAction(
-	        FExecuteAction::CreateSPLambda(this, [this] { RunSelection(true, false, FString(), true); }), CanSelect));
+
+	Menu.BeginSection(TEXT("ImportAndValidate"), NSLOCTEXT("RE2UE", "MenuSectionImportValidate", "Import & Validate"));
 	Menu.AddMenuEntry(
 	    NSLOCTEXT("RE2UE", "ImportAndPlaceAtTheCurrentLevelOrigin", "Import and place at the current level origin"),
 	    FText(),
@@ -2008,12 +2006,96 @@ TSharedPtr<SWidget> SREAssetBrowser::SelectionMenu()
 		return !Items.IsEmpty() &&
 		       !Items.ContainsByPredicate([](const auto& Item) { return Item->Type != TEXT("mesh") && Item->Type != TEXT("stmesh"); });
 	})));
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ValidateAgainBypassCache", "Validate again (bypass cache)"),
+	    FText(),
+	    FSlateIcon(),
+	    FUIAction(
+	        FExecuteAction::CreateSPLambda(this, [this] { RunSelection(true, false, FString(), true); }), CanSelect));
 	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ViewValidationDependencyResults", "View validation / dependency results"),
 	    FText(),
 	    FSlateIcon(),
 	    FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::ShowEntryResults), CanSelect));
-	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "RegenerateThumbnail", "Regenerate Thumbnail"),
-	    NSLOCTEXT("RE2UE", "RegenerateThumbnailTooltip", "Generate or overwrite thumbnails for the selected assets."),
+	if (!LastTask.IsEmpty())
+	{
+		Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ViewLatestTask", "View latest task"),
+		    FText(),
+		    FSlateIcon(),
+		    FUIAction(
+		        FExecuteAction::CreateSPLambda(this, [this] { ShowTask(LastTask, LastRequest, bLastValidate); })));
+	}
+	Menu.EndSection();
+
+	Menu.BeginSection(TEXT("UnrealAsset"), NSLOCTEXT("RE2UE", "MenuSectionUnrealAsset", "Unreal Asset"));
+	TArray<FREImportMapping> AllMappings;
+	for (const FString& Key : SelectedKeys)
+	{
+		AllMappings.Append(Operations()->GetMappingDetails(Key));
+	}
+	auto ExecuteMapping = [](const FREImportMapping& Mapping, bool bLocate)
+	{
+		if (bLocate)
+		{
+			const auto Asset =
+			    FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry"))
+			        .Get()
+			        .GetAssetByObjectPath(FSoftObjectPath(
+			            Mapping.Target + TEXT(".") + FPackageName::GetShortName(Mapping.Target)));
+			FModuleManager::LoadModuleChecked<FContentBrowserModule>(TEXT("ContentBrowser"))
+			    .Get()
+			    .SyncBrowserToAssets(TArray<FAssetData>{Asset});
+		}
+		else if (UObject* Asset = RE2UE::ExistingAsset(Mapping.Target))
+		{
+			GEditor->GetEditorSubsystem<UAssetEditorSubsystem>()->OpenEditorForAsset(Asset);
+		}
+	};
+	for (bool bLocate : {false, true})
+	{
+		const FText Label = bLocate ? NSLOCTEXT("RE2UE", "FindInContentBrowser", "Find in Content Browser")
+		                            : NSLOCTEXT("RE2UE", "OpenUEAsset", "Open UE asset");
+		if (AllMappings.Num() <= 1)
+		{
+			const bool bHasMapping = AllMappings.Num() == 1;
+			const bool bExists = bHasMapping && (AllMappings[0].State == EREMappingState::Valid || AllMappings[0].State == EREMappingState::Unrecorded);
+			const FText Tip = bHasMapping ? FText::FromString(AllMappings[0].Target) : NSLOCTEXT("RE2UE", "NoImportedUEAsset", "Not imported into Unreal yet.");
+			Menu.AddMenuEntry(Label,
+			    Tip,
+			    FSlateIcon(),
+			    FUIAction(FExecuteAction::CreateLambda([Mapping = bHasMapping ? AllMappings[0] : FREImportMapping(), bLocate, ExecuteMapping]
+			              {
+				              ExecuteMapping(Mapping, bLocate);
+			              }),
+			        FCanExecuteAction::CreateLambda([bExists] { return bExists; })));
+		}
+		else
+		{
+			Menu.AddSubMenu(Label,
+			    FText(),
+			    FNewMenuDelegate::CreateLambda([AllMappings, bLocate, ExecuteMapping](FMenuBuilder& Sub)
+			    {
+				    for (const FREImportMapping& Mapping : AllMappings)
+				    {
+					    const bool bExists =
+					        Mapping.State == EREMappingState::Valid || Mapping.State == EREMappingState::Unrecorded;
+					    Sub.AddMenuEntry(
+					        FText::FromString(
+					            Mapping.Mode + TEXT(" · ") + Mapping.Target +
+					            (bExists
+					                    ? TEXT("")
+					                    : NSLOCTEXT("RE2UE", "MissingOrWrongType", " · Missing or wrong type").ToString())),
+					        FText(),
+					        FSlateIcon(),
+					        FUIAction(FExecuteAction::CreateLambda([Mapping, bLocate, ExecuteMapping] { ExecuteMapping(Mapping, bLocate); }),
+					            FCanExecuteAction::CreateLambda([bExists] { return bExists; })));
+				    }
+			    }));
+		}
+	}
+	Menu.EndSection();
+
+	Menu.BeginSection(TEXT("AssetThumbnail"), NSLOCTEXT("RE2UE", "MenuSectionThumbnail", "Thumbnail"));
+	Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "GenerateThumbnail", "Generate Thumbnail"),
+	    NSLOCTEXT("RE2UE", "GenerateThumbnailTooltip", "Generate or overwrite thumbnails for the selected assets."),
 	    FSlateIcon(),
 	    FUIAction(FExecuteAction::CreateSP(this, &SREAssetBrowser::RegenerateSelectedThumbnails),
 	        FCanExecuteAction::CreateSPLambda(this,
@@ -2028,61 +2110,7 @@ TSharedPtr<SWidget> SREAssetBrowser::SelectionMenu()
 			return Item && SRELibraryCreator::IsSupportedThumbnailType(Item->Type);
 		});
 	})));
-	if (!LastTask.IsEmpty())
-	{
-		Menu.AddMenuEntry(NSLOCTEXT("RE2UE", "ViewLatestTask", "View latest task"),
-		    FText(),
-		    FSlateIcon(),
-		    FUIAction(
-		        FExecuteAction::CreateSPLambda(this, [this] { ShowTask(LastTask, LastRequest, bLastValidate); })));
-	}
-	for (bool bLocate : {false, true})
-	{
-		Menu.AddSubMenu(bLocate ? NSLOCTEXT("RE2UE", "FindInContentBrowser", "Find in Content Browser")
-		                        : NSLOCTEXT("RE2UE", "OpenUEAsset", "Open UE asset"),
-		    FText(),
-		    FNewMenuDelegate::CreateSPLambda(this,
-		        [this, bLocate](FMenuBuilder& Sub)
-		{
-			for (const auto& Key : SelectionRequest().AssetKeys)
-			{
-				for (const auto& Mapping : Operations()->GetMappingDetails(Key))
-				{
-					const bool bExists =
-					    Mapping.State == EREMappingState::Valid || Mapping.State == EREMappingState::Unrecorded;
-					Sub.AddMenuEntry(
-					    FText::FromString(
-					        Mapping.Mode + TEXT(" · ") + Mapping.Target +
-					        (bExists
-					                ? TEXT("")
-					                : NSLOCTEXT("RE2UE", "MissingOrWrongType", " · Missing or wrong type").ToString())),
-					    FText(),
-					    FSlateIcon(),
-					    FUIAction(FExecuteAction::CreateSPLambda(this,
-					                  [Mapping, bLocate]
-					{
-						if (bLocate)
-						{
-							const auto Asset =
-							    FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry"))
-							        .Get()
-							        .GetAssetByObjectPath(FSoftObjectPath(
-							            Mapping.Target + TEXT(".") + FPackageName::GetShortName(Mapping.Target)));
-							FModuleManager::LoadModuleChecked<FContentBrowserModule>(TEXT("ContentBrowser"))
-							    .Get()
-							    .SyncBrowserToAssets(TArray<FAssetData>{Asset});
-						}
-						else if (UObject* Asset = RE2UE::ExistingAsset(Mapping.Target))
-						{
-							GEditor->GetEditorSubsystem<UAssetEditorSubsystem>()->OpenEditorForAsset(Asset);
-						}
-					}),
-					        FCanExecuteAction::CreateLambda([bExists] { return bExists; })));
-				}
-			}
-		}));
-	}
-	const TArray<FString> SelectedKeys = GetSelectedAssetKeys();
+	Menu.EndSection();
 	if (!SelectedKeys.IsEmpty() && Library)
 	{
 		const FString LibraryId = Library->Id;
