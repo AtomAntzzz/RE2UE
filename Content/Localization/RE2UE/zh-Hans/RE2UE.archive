@@ -2617,6 +2617,15 @@
 				},
 				{
 					"Source": {
+						"Text": "Extract the matching Groom profile and validate again."
+					},
+					"Translation": {
+						"Text": "提取匹配的 Groom 配置文件后重新验证。"
+					},
+					"Key": "CheckGroomProfileSource"
+				},
+				{
+					"Source": {
 						"Text": "Extract the matching SBD and validate again."
 					},
 					"Translation": {
