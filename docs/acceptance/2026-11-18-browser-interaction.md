@@ -48,3 +48,7 @@
 关闭并重启编辑器到 PID 78532。点击收藏栏的 Scene Files 和 MOTBANK Files 分别回到鬼武者和 PRAGMATA 的正确分类。在搜索框为空时从各库左下角打开集合，鬼武者只显示 sm.scn，PRAGMATA 只显示 ch0000_emp.motbank。再分别点击“Reload Catalog and Thumbnails”，两次都从对应正式包重新加载，条数与重启前一致。两个测试集合和原有收藏均保留在本机。[鬼武者重开](evidence/2026-11-18-formal-browser/oni-reopened.jpg) · [PRAGMATA 重开](evidence/2026-11-18-formal-browser/prag-reopened.jpg) · [集合成员](evidence/2026-11-18-formal-browser/collection-members.json) · [两进程日志](evidence/2026-11-18-formal-browser/reload-log.txt)
 
 三次资源定位、两次收藏与集合独立重开、两次菜单重载均通过。依赖页允许查看当时的验证结果与警告，覆盖范围为表中样本。PRAGMATA 的动作库有多条映射，悬停提示在当前屏幕显示不全，逐个定位目标可在右键菜单查看。本次补验既有浏览器功能，旧资产和交付标准无需更新。
+
+## 2026-12-03 缩略图类型色条
+
+按 UE 5.8 的 `AssetThumbnail.cpp` 对齐色条布局。网格在图片内框底部横向铺满，列表保留行首竖条，两处均用 `SColorBlock.Size(2.f)` 定厚度。Win64 Development Editor 编译通过，独立项目运行 `RE2UE.UI.BrowserFilters` 通过。PRAGMATA 网格显示 112 个 MOV 资源，实拍首张卡片的紫色色条连续占两行像素。列表仅核对代码并完成编译。本次只调整编辑器显示，现有资源和游戏交付标准无需更新。

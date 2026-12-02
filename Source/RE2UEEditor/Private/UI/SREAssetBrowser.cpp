@@ -1250,7 +1250,13 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeListRow(TSharedPtr<FREAssetEntry> Ite
 	    SNew(SHorizontalBox) +
 	    SHorizontalBox::Slot()
 	        .AutoWidth()
-	        .Padding(0.f, 1.f, 2.f, 1.f)[SNew(SBox).WidthOverride(2.f).Visibility(bFolder ? EVisibility::Collapsed : EVisibility::HitTestInvisible)[SNew(SColorBlock).Color(AssetTypeColor(Item->Type))]] +
+	        .Padding(0.f, 1.f, 2.f, 1.f)
+	        [
+		        SNew(SColorBlock)
+		        .Size(2.f)
+		        .Color(AssetTypeColor(Item->Type))
+		        .Visibility(bFolder ? EVisibility::Collapsed : EVisibility::HitTestInvisible)
+	        ] +
 	    SHorizontalBox::Slot()
 	        .AutoWidth()
 	        .VAlign(VAlign_Center)
@@ -1327,6 +1333,7 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
 		.ColorAndOpacity(bFolder ? FStyleColors::AccentFolder : FSlateColor(FLinearColor::White))
 		.Image_Lambda([Thumbnail,Icon] { return Thumbnail->Brush ? Thumbnail->Brush.Get() : Icon; });
 	if (bFolder)
+	{
 		Picture = SNew(SBox).Padding(5)
 		[
 			SNew(SBorder).Padding(FMargin(0, 0, 2, 2)).BorderImage(FAppStyle::GetBrush(TEXT("ContentBrowser.FolderItem.DropShadow")))
@@ -1334,6 +1341,22 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
 				Picture
 			]
 		];
+	}
+	else
+	{
+		Picture = SNew(SOverlay)
+			+ SOverlay::Slot()
+			[
+				Picture
+			]
+			+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Bottom)
+			[
+				SNew(SColorBlock)
+				.Color(AssetTypeColor(Item->Type))
+				.Size(2.f)
+				.Visibility(EVisibility::HitTestInvisible)
+			];
+	}
 	auto ImageArea = SNew(SOverlay)
 		+ SOverlay::Slot()
 		[
@@ -1358,11 +1381,6 @@ TSharedRef<ITableRow> SREAssetBrowser::MakeTile(TSharedPtr<FREAssetEntry> Item, 
 	}
 	else
 	{
-		ImageArea->AddSlot().VAlign(VAlign_Bottom).Padding(2, 0, 2, 0)
-		[SNew(SBox).HeightOverride(2).Visibility(EVisibility::HitTestInvisible)
-		[
-			SNew(SColorBlock).Color(AssetTypeColor(Item->Type))
-		]];
 		ImageArea->AddSlot().HAlign(HAlign_Left).VAlign(VAlign_Bottom).Padding(4)
 		[SNew(SBorder).Padding(2).Visibility(EVisibility::HitTestInvisible).BorderImage(FAppStyle::GetBrush(TEXT("AssetThumbnail.AssetThumbnailStatusBar")))
 		[
