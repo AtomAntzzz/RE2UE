@@ -10,6 +10,7 @@
 #include "Misc/FileHelper.h"
 #include "Misc/ScopeExit.h"
 #include "PhysicsEngine/PhysicsAsset.h"
+#include "PhysicsEngine/SkeletalBodySetup.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREDmc5PlatformChainOwnerTest, "RE2UE.OwnedChain.DMC5PlatformSuffix", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREDmc5PlatformChainOwnerTest::RunTest(const FString&)
@@ -44,14 +45,16 @@ bool FREDmc5PlatformChainOwnerTest::RunTest(const FString&)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREOwnedChainImportTest, "RE2UE.OwnedChain.Import", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREOwnedChainImportTest::RunTest(const FString&)
 {
-	const bool bChain2 = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_OWNED_CHAIN_GAME")) != TEXT("PRAGMATA");
-	const FString Game = bChain2 ? TEXT("ONIMUSHA") : TEXT("PRAGMATA");
-	const FString SourceRoot = FPlatformMisc::GetEnvironmentVariable(bChain2 ? TEXT("RE2UE_TEST_ONIMUSHA_ROOT") : TEXT("RE2UE_TEST_PRAGMATA_ROOT"));
-	const FString OwnedMeshPath = bChain2 ? TEXT("art/model/item/it0/it012_0017/it012_0017_00.mesh") : TEXT("character/ch/ch09/ch0900/20/ch0900_20.mesh");
-	const FString OwnedChainPath = bChain2 ? TEXT("art/model/item/it0/it012_0017/it012_0017_00.chain2") : TEXT("character/ch/ch09/ch0900/20/ch0900_20_chain.chain");
-	const FString OwnedPrefabPath = bChain2 ? TEXT("gamedesign/action/enemy/em510/common/shell/shl_e510_010/shl_e510_010.pfb.18") : TEXT("character/prefab/ch09000/ch09000_hair.pfb.18");
-	const FString MeshVersion = bChain2 ? TEXT("260209350") : TEXT("251121828");
-	const FString ChainVersion = bChain2 ? TEXT("17") : TEXT("55");
+	const FString Selected = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_OWNED_CHAIN_GAME"));
+	const bool bRE9 = Selected == TEXT("RE9");
+	const bool bChain2 = Selected != TEXT("PRAGMATA");
+	const FString Game = bRE9 ? TEXT("RE9") : bChain2 ? TEXT("ONIMUSHA") : TEXT("PRAGMATA");
+	const FString SourceRoot = FPlatformMisc::GetEnvironmentVariable(bRE9 ? TEXT("RE2UE_TEST_RE9_NATIVE") : bChain2 ? TEXT("RE2UE_TEST_ONIMUSHA_ROOT") : TEXT("RE2UE_TEST_PRAGMATA_ROOT"));
+	const FString OwnedMeshPath = bRE9 ? TEXT("character/ch/ch44/4400/00/00/ch4400_00_00.mesh") : bChain2 ? TEXT("art/model/item/it0/it012_0017/it012_0017_00.mesh") : TEXT("character/ch/ch09/ch0900/20/ch0900_20.mesh");
+	const FString OwnedChainPath = bRE9 ? TEXT("character/ch/ch44/4400/00/00/ch4400_00_00.chain2") : bChain2 ? TEXT("art/model/item/it0/it012_0017/it012_0017_00.chain2") : TEXT("character/ch/ch09/ch0900/20/ch0900_20_chain.chain");
+	const FString OwnedPrefabPath = bRE9 ? TEXT("character/ch/ch44/4400/00/ch4400_00_000.pfb.18") : bChain2 ? TEXT("gamedesign/action/enemy/em510/common/shell/shl_e510_010/shl_e510_010.pfb.18") : TEXT("character/prefab/ch09000/ch09000_hair.pfb.18");
+	const FString MeshVersion = bRE9 ? TEXT("250925211") : bChain2 ? TEXT("260209350") : TEXT("251121828");
+	const FString ChainVersion = bRE9 ? TEXT("15") : bChain2 ? TEXT("17") : TEXT("55");
 	const FString Unique = FGuid::NewGuid().ToString(EGuidFormats::Digits);
 	const FString Fixture = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/OwnedChain") / Unique);
 	ON_SCOPE_EXIT { IFileManager::Get().DeleteDirectory(*Fixture, false, true); };
@@ -63,6 +66,7 @@ bool FREOwnedChainImportTest::RunTest(const FString&)
 		return TestTrue(Resource, IFileManager::Get().Copy(*Dest, *(SourceRoot / Resource)) == COPY_OK);
 	};
 	if (!Copy(OwnedMeshPath + TEXT(".") + MeshVersion) || !Copy(OwnedChainPath + TEXT(".") + ChainVersion)) return false;
+	if (bRE9 && !Copy(TEXT("streaming/") + OwnedMeshPath + TEXT(".") + MeshVersion)) return false;
 	FREAssetLibrary Library;
 	Library.Game = Library.Id = Game;
 	Library.Versions.Add(TEXT("MESH_VERSION"), MeshVersion);
@@ -82,10 +86,10 @@ bool FREOwnedChainImportTest::RunTest(const FString&)
 	FString Error;
 	TArray<FString> Refs;
 	// Leave the same resource table and all instances, but remove the chain from the mesh's component slice.
-	const int32 BeforeChain = bChain2 ? 16 : 2;
+	const int32 BeforeChain = bRE9 ? 6 : bChain2 ? 16 : 2;
 	FMemory::Memcpy(Bytes.GetData() + 64, &BeforeChain, sizeof(BeforeChain));
-	if (!TestTrue(TEXT("Read shortened owner slice"), RE2UE::ReadChainOwner(Bytes, OwnedPrefabPath, OwnedMeshPath, Refs, Error, bChain2))) return false;
-	TestFalse(TEXT("A chain outside the mesh object cannot bind"), Refs.Contains(OwnedChainPath));
+	if (!bRE9 && !TestTrue(TEXT("Read shortened owner slice"), RE2UE::ReadChainOwner(Bytes, OwnedPrefabPath, OwnedMeshPath, Refs, Error, bChain2))) return false;
+	if (!bRE9) TestFalse(TEXT("A chain outside the mesh object cannot bind"), Refs.Contains(OwnedChainPath));
 	const FString Other = Platform / TEXT("other.pfb.18");
 	if (!TestTrue(TEXT("Write conflicting owner"), FFileHelper::SaveArrayToFile(Bytes, *Other))) return false;
 	auto Conflict = RE2UE::Prepare(Library, Entry, Binding, true);
@@ -93,10 +97,14 @@ bool FREOwnedChainImportTest::RunTest(const FString&)
 	TestTrue(TEXT("Ambiguity is reported"), Conflict.Result.Issues.ContainsByPredicate([](const FREIssue& I){ return I.Code == TEXT("ChainOwnerUnresolved"); }));
 	IFileManager::Get().Delete(*Other);
 	auto Prepared = RE2UE::Prepare(Library, Entry, Binding, true);
-	if (!TestTrue(TEXT("Normal mesh preparation reads its explicit source chain"), Prepared.OwnedChain.IsValid())) return false;
+	if (!TestTrue(TEXT("Normal mesh preparation reads its explicit source chain"), Prepared.OwnedChain.IsValid()))
+	{
+		for (const auto& Issue : Prepared.Result.Issues) AddError(Issue.Message);
+		return false;
+	}
 	FREOperationRequest Request;
 	Request.Mode = EREImportMode::Flat;
-	Request.FlatTarget = FString(TEXT("/Game/RE2UEAcceptance/OwnedChain")) / Game / Unique;
+	Request.FlatTarget = FString(bRE9 ? TEXT("/Game/RE9Acceptance/Physics/OwnedChain") : TEXT("/Game/RE2UEAcceptance/OwnedChain")) / Game / Unique;
 	TSet<FString> Completed;
 	FREItemResult Imported = Prepared.Result;
 	if (!TestTrue(TEXT("Import mesh and chain together"), RE2UE::ImportPrepared(Prepared, Request, Completed, Imported))) return false;
@@ -134,7 +142,8 @@ bool FREOwnedChainImportTest::RunTest(const FString&)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREOwnedChainReloadTest, "RE2UE.OwnedChain.Reload", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREOwnedChainReloadTest::RunTest(const FString&)
 {
-	const FString Game = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_OWNED_CHAIN_GAME")) == TEXT("PRAGMATA") ? TEXT("PRAGMATA") : TEXT("ONIMUSHA");
+	const FString Selected = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_OWNED_CHAIN_GAME"));
+	const FString Game = Selected.IsEmpty() ? TEXT("ONIMUSHA") : Selected;
 	FString Package;
 	if (!TestTrue(TEXT("Read prior import manifest"), FFileHelper::LoadFileToString(Package, *(FPaths::ProjectSavedDir() / (TEXT("RE2UEOwnedChain") + Game + TEXT(".txt")))))) return false;
 	auto* Mesh = Cast<USkeletalMesh>(RE2UE::ExistingAsset(Package));
@@ -142,6 +151,34 @@ bool FREOwnedChainReloadTest::RunTest(const FString&)
 	auto* Physics = Mesh->GetPhysicsAsset();
 	const auto BPClass = Mesh->GetPostProcessAnimBlueprint();
 	if (!TestNotNull(TEXT("Reload assigned physics asset"), Physics) || !TestNotNull(TEXT("Reload assigned post-process class"), BPClass.Get())) return false;
+	if (Game == TEXT("RE9"))
+	{
+		// ch4400_00_00 has four native capsules and one sphere. Four tapered shapes and
+		// two capsules with absent source bones cannot be represented on this mesh.
+		const FReferenceSkeleton& Ref = Mesh->GetRefSkeleton();
+		TArray<FTransform> Pose = Ref.GetRefBonePose();
+		for (int32 I = 1; I < Pose.Num(); ++I) Pose[I] *= Pose[Ref.GetParentIndex(I)];
+		for (const TCHAR* Side : {TEXT("L"), TEXT("R")})
+		{
+			for (const bool bClavicle : {false, true})
+			{
+				const FName Start(FString(Side) + (bClavicle ? TEXT("_Arm_Clavicle") : TEXT("_Arm_Lower")));
+				const FName End(FString(Side) + (bClavicle ? TEXT("_Arm_Upper") : TEXT("_Arm_Lower_Twist_3")));
+				const auto* Body = Physics->SkeletalBodySetups.IsValidIndex(Physics->FindBodyIndex(Start)) ? Physics->SkeletalBodySetups[Physics->FindBodyIndex(Start)].Get() : nullptr;
+				if (!TestNotNull(Start.ToString(), Body) || !TestEqual(Start.ToString(), Body->AggGeom.SphylElems.Num(), 1)) return false;
+				const auto& Capsule = Body->AggGeom.SphylElems[0];
+				const int32 A = Ref.FindBoneIndex(Start), B = Ref.FindBoneIndex(End);
+				if (!TestTrue(TEXT("Both capsule bones reload"), A != INDEX_NONE && B != INDEX_NONE)) return false;
+				const FVector Delta = Pose[A].InverseTransformPosition(Pose[B].GetTranslation());
+				TestTrue(Start.ToString(), Capsule.Center.Equals(Delta * .5, .01) && FMath::IsNearlyEqual(double(Capsule.Length), Delta.Size(), .01)
+				    && FMath::IsNearlyEqual(Capsule.Radius, bClavicle ? 30.f : 23.f, .001f));
+			}
+		}
+		const auto* Spine = Physics->SkeletalBodySetups.IsValidIndex(Physics->FindBodyIndex(TEXT("Spine_2"))) ? Physics->SkeletalBodySetups[Physics->FindBodyIndex(TEXT("Spine_2"))].Get() : nullptr;
+		if (!TestNotNull(TEXT("Spine sphere"), Spine) || !TestEqual(TEXT("One spine sphere"), Spine->AggGeom.SphereElems.Num(), 1)) return false;
+		const auto& Sphere = Spine->AggGeom.SphereElems[0];
+		TestTrue(TEXT("Source sphere center and radius"), Sphere.Center.IsNearlyZero(.001) && FMath::IsNearlyEqual(Sphere.Radius, 78.f, .001f));
+	}
 	auto* Blueprint = Cast<UAnimBlueprint>(BPClass->ClassGeneratedBy);
 	return TestTrue(TEXT("Saved blueprint targets this skeleton"), Blueprint && Blueprint->TargetSkeleton == Mesh->GetSkeleton())
 	    && TestTrue(TEXT("Saved physics contains simulated bodies and constraints"), Physics->SkeletalBodySetups.Num() > 1 && Physics->ConstraintSetup.Num() > 0);

@@ -204,6 +204,7 @@ bool FREChainOracleTest::RunTest(const FString&)
 	FExpectedCounts Counts{0, 368, 455, 1137, 3689, 54, 119}; // DD2
 	if (Game == TEXT("DMC5")) Counts = {25, 199, 515, 1664, 6346, 457, 360};
 	if (Game == TEXT("RE4")) Counts = {0, 177, 696, 2139, 6493, 567, 252};
+	if (Game == TEXT("RE9")) Counts = {0, 159, 322, 1197, 4516, 135, 196};
 	int32 MissingSettings = 0;
 	int32 FileCount = 0, GroupCount = 0, NodeCount = 0, SettingCount = 0, CollisionCount = 0, LinkCount = 0;
 	for (const TSharedPtr<FJsonValue>& Value : Root->GetArrayField(TEXT("files")))

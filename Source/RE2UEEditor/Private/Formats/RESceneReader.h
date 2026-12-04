@@ -5,7 +5,7 @@
 struct FRESceneMesh
 {
 	FString Mesh, Material;
-	bool bVisible = true;
+	bool bVisible = true, bSharedSkeleton = false;
 	FString Strands, GroomMaterial;
 	TMap<FName, float> GroomShading;
 	FREGroomPhysics GroomPhysics;
@@ -38,6 +38,7 @@ struct FRESceneNode
 	bool bFolder = false, bVisible = true, bAbsoluteScale = false;
 	TArray<FRESceneMesh> Meshes;
 	TArray<FString> EnabledChains;
+	bool bExternalChainTarget = false;
 	TArray<FRESceneLight> Lights;
 };
 
@@ -51,5 +52,5 @@ struct FREScene
 
 namespace RE2UE
 {
-	bool ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FREScene& Out, FString& Error, const TAtomic<bool>* Cancel = nullptr);
+	bool ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FREScene& Out, FString& Error, const TAtomic<bool>* Cancel = nullptr, bool bRE9Prefab = false);
 }

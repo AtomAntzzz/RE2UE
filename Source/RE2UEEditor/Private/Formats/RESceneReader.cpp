@@ -37,6 +37,16 @@ namespace
 	{
 		TMap<uint64, FSceneType> Types;
 		FString Error;
+		FSceneSchema()
+		{
+#include "Formats/RE9PhysicsOwnerSchema.inl"
+			for (const auto& Layout : Layouts)
+			{
+				auto& Type = Types.Add(Layout.Key);
+				Type.Name = Layout.Name;
+				for (uint8 Field : Layout.Fields) Type.Fields.Add(FieldShapes[Field]);
+			}
+		}
 		FSceneSchema(std::initializer_list<const TCHAR*> Filenames)
 		{
 			for (const TCHAR* Filename : Filenames)
@@ -113,7 +123,7 @@ namespace
 	}
 } // namespace
 
-bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FREScene& Out, FString& Error, const TAtomic<bool>* Cancel)
+bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FREScene& Out, FString& Error, const TAtomic<bool>* Cancel, bool bRE9Prefab)
 {
 	Out = {};
 	if (Cancel && Cancel->Load()) return false;
@@ -121,7 +131,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	FREBinaryReader R(Bytes, Source, Error);
 	const bool bDmc5Prefab = Source.EndsWith(TEXT(".pfb.16")) || Source.EndsWith(TEXT(".pfb.16.x64"));
 	const bool bRe4Prefab = Source.EndsWith(TEXT(".pfb.17")) || Source.EndsWith(TEXT(".pfb.17.x64")) || Source.EndsWith(TEXT(".pfb.17.stm"));
-	const bool bGroomPrefab = Source.EndsWith(TEXT(".pfb.18")) && IsPragmataGroomPrefab(Source);
+	const bool bGroomPrefab = Source.EndsWith(TEXT(".pfb.18")) && (bRE9Prefab || IsPragmataGroomPrefab(Source));
 	const bool bPrefab = bDmc5Prefab || bRe4Prefab || bGroomPrefab;
 	const bool bRe4 = bRe4Prefab || Source.EndsWith(TEXT(".scn.20")) || Source.EndsWith(TEXT(".scn.20.x64"));
 	const bool bDmc5 = bDmc5Prefab || Source.EndsWith(TEXT(".scn.19"));
@@ -192,7 +202,8 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	static const FSceneSchema Dmc5Schema({TEXT("DMC5Scene.json"), TEXT("DMC5SceneRecords.json")});
 	static const FSceneSchema Re4Schema({TEXT("RE4Scene.json")});
 	static const FSceneSchema GroomSchema({TEXT("PragmataGroomPrefabs.json")});
-	const FSceneSchema& Schema = bGroomPrefab ? GroomSchema : bDmc5 ? Dmc5Schema : bRe4 ? Re4Schema : CurrentSchema;
+	static const FSceneSchema RE9Owners;
+	const FSceneSchema& Schema = bRE9Prefab ? RE9Owners : bGroomPrefab ? GroomSchema : bDmc5 ? Dmc5Schema : bRe4 ? Re4Schema : CurrentSchema;
 	if (!Schema.Error.IsEmpty())
 	{
 		Error = Schema.Error;
@@ -241,7 +252,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 		// Observed Oni SpeedTreeV8 layout: explicit STMESH/MDF resources at fields 13/14.
 		Instance.bStaticSpeedTree = Instance.Type == 0x24b89299 && (CRC == 0x45b472cd || (bRe4 && CRC == 0xa7e6668c));
 		Instance.bDmc5Chain = bDmc5Prefab && Instance.Type == 0x9d66dbb1 && CRC == 0x42859ad9;
-		const bool bCapture = Instance.Type == 0x39541a84 || Instance.Type == 0xbff8d396 || Instance.Type == 0xee3d7146 || Instance.bDmc5Chain || Instance.bStaticSpeedTree ||
+		const bool bCapture = (bRE9Prefab && (Instance.Type == 0x9d66dbb1 || Instance.Type == 0x45301b93)) || Instance.Type == 0x39541a84 || Instance.Type == 0xbff8d396 || Instance.Type == 0xee3d7146 || (bRE9Prefab && Instance.Type == 0x0f875fd1) || Instance.bDmc5Chain || Instance.bStaticSpeedTree ||
 		                      Instance.Type == GameObjectType || Instance.Type == TransformType || Instance.Type == MeshType || Instance.Type == FolderType || IsLight(Instance.Type);
 		for (int32 F = 0; F < Type->Fields.Num(); ++F)
 		{
@@ -369,6 +380,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 		}
 		TArray<FRESceneMesh> EnabledGrooms;
 		FREGroomPhysics ModernPhysics;
+		FString CostumeBinding;
 		for (uint32 C = 1; C <= Count; ++C)
 		{
 			if (Cancel && Cancel->Load()) return false;
@@ -394,6 +406,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				auto& Mesh = Node->Meshes.AddDefaulted_GetRef();
 				Mesh.Mesh = Instance.Strings.FindChecked(Instance.bStaticSpeedTree ? (bRe4 ? 11 : 13) : bDmc5 ? 20 : 2);
 				Mesh.Material = Instance.Strings.FindChecked(Instance.bStaticSpeedTree ? (bRe4 ? 12 : 14) : bDmc5 ? 21 : 3);
+				if (bRE9Prefab) Mesh.bSharedSkeleton = R.Read<uint8>(Instance.Fields[6], TEXT("shared skeleton")) != 0;
 				Mesh.bVisible = R.Read<uint8>(Instance.Fields[bDmc5 ? 0 : 1], TEXT("mesh enabled")) != 0;
 				if (Instance.bStaticSpeedTree)
 				{
@@ -410,6 +423,17 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				if (!ScenePath(Mesh.Mesh, Mesh.Mesh.EndsWith(TEXT(".stmesh"), ESearchCase::IgnoreCase) ? TEXT("stmesh") : TEXT("mesh"), R) || !ScenePath(Mesh.Material, TEXT("mdf2"), R))
 				{
 					return false;
+				}
+			}
+			else if (bRE9Prefab && (Instance.Type == 0x9d66dbb1 || Instance.Type == 0x45301b93))
+			{
+				if (R.Read<uint8>(Instance.Fields[0], TEXT("chain enabled")))
+				{
+					const bool bChain2 = Instance.Type == 0x45301b93;
+					FString Chain = Instance.Strings.FindChecked(4);
+					if (!ScenePath(Chain, bChain2 ? TEXT("chain2") : TEXT("chain"), R)) return false;
+					Node->EnabledChains.Add(MoveTemp(Chain));
+					Node->bExternalChainTarget |= R.Read<FGuid>(Instance.Fields[bChain2 ? 28 : 25], TEXT("reduce parent")).IsValid();
 				}
 			}
 			else if (Instance.Type == 0x39541a84 && (bRe4 || bGroomPrefab))
@@ -441,7 +465,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 						         {TEXT("HairWidthScale"), 33, 41},
 						         {TEXT("RandomRoughness"), 35, 44},
 						         {TEXT("BackScatterScale"), 39, 48},
-						         {TEXT("AlbedoBlendRate"), 62, 74}})
+						         {TEXT("AlbedoBlendRate"), 62, bRE9Prefab ? 76 : 74}})
 						{
 							const float V = R.Read<float>(Instance.Fields[bRe4 ? F.RE4 : F.Prag], F.Name);
 							if (!FMath::IsFinite(V))
@@ -504,7 +528,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 						else
 						{
 							// SimulationOverridden delegates solver updates to the sibling dynamics component.
-							Ref.GroomPhysics.bEnabled = R.Read<int32>(Instance.Fields[85], TEXT("simulation mode")) == 3;
+							Ref.GroomPhysics.bEnabled = R.Read<int32>(Instance.Fields[bRE9Prefab ? 87 : 85], TEXT("simulation mode")) == 3;
 						}
 					}
 				}
@@ -512,6 +536,11 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 			else if (Instance.Type == 0xbff8d396 && bGroomPrefab)
 			{
 				const auto& F = Instance.Fields;
+				if (bRE9Prefab)
+				{
+					CostumeBinding = Instance.Strings.FindChecked(13);
+					if (!ScenePath(CostumeBinding, TEXT("sbd"), R)) return false;
+				}
 				auto& P = ModernPhysics;
 				P.bPresent = P.bModern = true;
 				P.bEnabled = R.Read<uint8>(F[1], TEXT("component enabled")) && R.Read<uint8>(F[72], TEXT("solver enabled")) && !R.Read<uint8>(F[73], TEXT("paused"));
@@ -542,9 +571,39 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				P.bSolveStretch = R.Read<uint8>(F[88], TEXT("solve stretch")) != 0;
 				P.bSolveBend = R.Read<uint8>(F[89], TEXT("solve bending")) != 0;
 				P.bSolveCollision = R.Read<uint8>(F[90], TEXT("solve collision")) != 0;
-				P.CollisionMargin = R.Read<float>(F[103], TEXT("collision margin"));
+				P.CollisionMargin = R.Read<float>(F[bRE9Prefab ? 102 : 103], TEXT("collision margin"));
+				if (bRE9Prefab)
+				{
+					for (const int32 Field : {124, 125})
+					{
+						const bool bSphere = Field == 124;
+						const uint32 Num = R.Read<uint32>(F[Field] - 4, TEXT("collider count"));
+						for (uint32 Index = 0; Index < Num; ++Index)
+						{
+							const uint32 Idx = R.Read<uint32>(F[Field] + Index * 4ull, TEXT("collider wrapper"));
+							if (!Instances.IsValidIndex(Idx) || Instances[Idx].Type != (bSphere ? 0x0f875fd1u : 0xee3d7146u) ||
+							    Instances[Idx].Fields.Num() != (bSphere ? 6 : 7))
+								return R.Fail(TEXT("collider wrapper"), F[Field], TEXT("invalid local collider instance"));
+							const auto& Wrapper = Instances[Idx];
+							const auto& W = Wrapper.Fields;
+							if (!R.Read<uint8>(W[1], TEXT("enabled"))) continue;
+							if (!R.Read<uint8>(W[bSphere ? 4 : 5], TEXT("follow parent")))
+							{
+								Scene.Diagnostics.AddUnique(TEXT("A world-space groom collider was skipped."));
+								continue;
+							}
+							auto& Shape = P.Capsules.AddDefaulted_GetRef();
+							Shape.Bone = FName(*Wrapper.Strings.FindChecked(bSphere ? 5 : 6));
+							Shape.Start = FVector(ConvertPositionToUE(R.Read<FVector3f>(W[2], TEXT("collider start"))));
+							Shape.End = bSphere ? Shape.Start : FVector(ConvertPositionToUE(R.Read<FVector3f>(W[3], TEXT("collider end"))));
+							Shape.Radius = 100.f * R.Read<float>(W[bSphere ? 3 : 4], TEXT("radius"));
+							if (Shape.Start.ContainsNaN() || Shape.End.ContainsNaN() || !FMath::IsFinite(Shape.Radius) || Shape.Radius <= 0)
+								return R.Fail(TEXT("collider"), W[2], TEXT("invalid dimensions"));
+						}
+					}
+				}
 			}
-			else if (IsLight(Instance.Type))
+			else if (!bRE9Prefab && IsLight(Instance.Type))
 			{
 				FRESceneLight Light;
 				const bool bDirectional = Instance.Type == DirectionalLightType;
@@ -677,7 +736,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 		for (auto& Ref : EnabledGrooms)
 		{
 			const FString& Hair = Ref.Strands;
-			const FString Owner = GroomOwnerMesh(bRe4 ? TEXT("RE4") : TEXT("PRAGMATA"), Hair);
+			const FString Owner = GroomOwnerMesh(bRE9Prefab ? TEXT("RE9") : bRe4 ? TEXT("RE4") : TEXT("PRAGMATA"), Hair, bRE9Prefab ? &CostumeBinding : nullptr);
 			auto* Mesh = Owner.IsEmpty() ? nullptr : Node->Meshes.FindByPredicate([&](const FRESceneMesh& Candidate) { return Candidate.Mesh == Owner; });
 			// These costume PFBs contain only a strand renderer. Its binding references an external head mesh.
 			if (!Mesh && bGroomPrefab && !Owner.IsEmpty() && Node->Meshes.IsEmpty())

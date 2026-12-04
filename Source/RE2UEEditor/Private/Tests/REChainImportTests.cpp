@@ -81,20 +81,22 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREChainRealImportTest, "RE2UE.Chain.RealImport
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREChainRealImportTest::RunTest(const FString&)
 {
-    const FString Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT"));
+    const bool bRE9 = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_CHAIN_IMPORT_GAME")) == TEXT("RE9");
+    const FString Root = FPlatformMisc::GetEnvironmentVariable(bRE9 ? TEXT("RE2UE_TEST_RE9_SOURCE") : TEXT("RE2UE_TEST_CURRENT_SOURCE_ROOT"));
     if (!TestFalse(TEXT("Real source root configured"), Root.IsEmpty())) return false;
     FREAssetLibrary Library;
-    Library.Id = Library.Game = TEXT("DD2");
+    Library.Id = Library.Game = bRE9 ? TEXT("RE9") : TEXT("DD2");
     Library.Versions.Add(TEXT("CHAIN_VERSION"), TEXT("55"));
-    Library.Versions.Add(TEXT("CHAIN2_VERSION"), TEXT("17"));
+    Library.Versions.Add(TEXT("CHAIN2_VERSION"), bRE9 ? TEXT("15") : TEXT("17"));
     FRESourceBinding Binding;
     Binding.Id = TEXT("ChainReal");
     Binding.LibraryId = Library.Id;
     Binding.Game = Library.Game;
     Binding.Platform = TEXT("stm");
     Binding.Root = Root;
-    const FString Folder = TEXT("/Game/RE2UEAcceptance/Chain_") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
-    const TArray<FString> Stems = {
+    const FString Folder = FString(bRE9 ? TEXT("/Game/RE9Acceptance/Physics/Chain_") : TEXT("/Game/RE2UEAcceptance/Chain_")) + FGuid::NewGuid().ToString(EGuidFormats::Digits);
+    const TArray<FString> Stems = bRE9 ? TArray<FString>{TEXT("character/ch/ch01/0100/20/00/ch0100_20_00"),
+        TEXT("environment/sm/sm8x/sm86/sm86_164/sm86_164_01")} : TArray<FString>{
         TEXT("character/ch/ch54_000/ch54_000"),
         TEXT("character/ch/ch20_000/wp20_000_04/wp20_000_04")};
     TArray<TSharedPtr<FJsonValue>> Fixtures;
@@ -108,7 +110,7 @@ bool FREChainRealImportTest::RunTest(const FString&)
         FREPreparedAsset MeshPrepared;
         MeshPrepared.Type = TEXT("mesh");
         MeshPrepared.LogicalPath = Stems[Index] + TEXT(".mesh");
-        MeshPrepared.Source = Root / TEXT("natives/stm") / (MeshPrepared.LogicalPath + TEXT(".260421070"));
+        MeshPrepared.Source = Root / TEXT("natives/stm") / (MeshPrepared.LogicalPath + (bRE9 ? TEXT(".250925211") : TEXT(".260421070")));
         TArray<uint8> MeshBytes;
         FString Error;
         if (!TestTrue(TEXT("Load unmodified real skeletal geometry"), FFileHelper::LoadFileToArray(MeshBytes, *MeshPrepared.Source)) ||
@@ -141,7 +143,7 @@ bool FREChainRealImportTest::RunTest(const FString&)
             for (const auto& Issue : Prepared.Result.Issues) AddError(Issue.Message);
             return false;
         }
-        TestEqual(TEXT("Original chain source version"), Prepared.Chain.Version, uint32(Index == 0 ? 17 : 55));
+        TestEqual(TEXT("Original chain source version"), Prepared.Chain.Version, uint32(Index == 0 ? (bRE9 ? 15 : 17) : 55));
         TestEqual(TEXT("Original format identity"), Prepared.Chain.bChain2, Index == 0);
         if (!TestTrue(TEXT("Real chain contains usable groups"), !Prepared.Chain.Groups.IsEmpty())) return false;
         if (Prepared.Chain.Groups.Num() > 1)
@@ -728,5 +730,95 @@ bool FREChainRuntimeTest::RunTest(const FString&)
         FrameCount, SimulatedBones.Num(), MaxSimulatedTranslation, MaxSimulatedRotation, MaxControlTranslation, MaxControlRotation));
     AddInfo(FString::Printf(TEXT("All-frame stability: %d kinematic anchors drift %.6f cm; %d constrained segments have maximum length error %.6f cm (acceptance limit 1 cm)"),
         AnchorBones.Num(), MaxAnchorDrift, ConstraintBones.Num(), MaxSegmentLengthError));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRE9PhysicsServiceTest, "RE2UE.RE9.Physics.Validate",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE9PhysicsServiceTest::RunTest(const FString&)
+{
+    const FString Source = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_SOURCE"));
+    auto Library = MakeShared<FREAssetLibrary>();
+    const FString Package = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_RE9_PHYSICS_LIBRARY"));
+    FString Error;
+    if (!Library->Load(Package, TEXT("RE9PhysicsAcceptance"), Error)) { AddError(Error); return false; }
+    const FString Native = Source / TEXT("natives/stm");
+    FREOperationRequest Request;
+    Request.BindingId = Request.LibraryId = Library->Id;
+    Request.ImportRoot = TEXT("/Game/RE9Acceptance");
+    Request.bRecheck = true;
+    TMap<FString, FString> Keys;
+    for (const auto& Entry : Library->Entries)
+    {
+        if (Entry->Type != TEXT("chain") && Entry->Type != TEXT("chain2") && Entry->Type != TEXT("strands")) continue;
+        FString Version;
+        if (!Library->ResolveVersion(*Entry, Version, Error)) { AddError(Error); return false; }
+        if (!IFileManager::Get().FileExists(*(Native / (Entry->Path + TEXT(".") + Version)))) continue;
+        Request.AssetKeys.Add(Entry->Key);
+        Keys.Add(Entry->Path, Entry->Key);
+    }
+    if (!TestEqual(TEXT("Retail chain and strand paths"), Request.AssetKeys.Num(), 191)) return false;
+    auto* Service = GEditor->GetEditorSubsystem<URE2UESubsystem>();
+    Service->RegisterLibrary(Library);
+    auto* Config = GConfig->FindConfigFile(FString(FPlatformProcess::UserSettingsDir()) / TEXT("RE2UE/Bindings.ini"));
+    if (!TestNotNull(TEXT("Machine binding configuration"), Config)) return false;
+    auto Binding = MakeShared<FJsonObject>();
+    Binding->SetStringField(TEXT("libraryId"), Library->Id);
+    Binding->SetStringField(TEXT("game"), Library->Game);
+    Binding->SetStringField(TEXT("platform"), TEXT("stm"));
+    Binding->SetStringField(TEXT("root"), Source);
+    FString Json;
+    FJsonSerializer::Serialize(Binding, TJsonWriterFactory<TCHAR, TCondensedJsonPrintPolicy<TCHAR>>::Create(&Json));
+    Config->SetString(*Library->Id, TEXT("Binding"), *Json);
+    FString FixtureJson;
+    TSharedPtr<FJsonObject> Manifest;
+    if (!TestTrue(TEXT("Real import targets"), FFileHelper::LoadFileToString(FixtureJson, *(ChainAcceptanceDirectory() / TEXT("real-import-manifest.json"))) &&
+        FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(FixtureJson), Manifest))) return false;
+    TArray<FREOperationRequest> Imports;
+    for (const auto& Value : Manifest->GetArrayField(TEXT("fixtures")))
+    {
+        const auto Fixture = Value->AsObject();
+        auto& Job = Imports.Add_GetRef(Request);
+        Job.ImportRoot /= TEXT("Physics/Public");
+        Job.AssetKeys = {Keys.FindChecked(Fixture->GetStringField(TEXT("logical_path")))};
+        Job.ChainTargetMesh = Fixture->GetStringField(TEXT("mesh"));
+        Job.bReplaceExisting = true;
+    }
+    auto& Hair = Imports.Add_GetRef(Request);
+    Hair.ImportRoot /= TEXT("Groom/Public");
+    Hair.AssetKeys = {Keys.FindChecked(TEXT("character/ch/ch01/0100/21/00/ch0100_21_00_strand_hair.strands"))};
+    Hair.bReplaceExisting = true;
+    const FString EmptyChain = Keys.FindChecked(TEXT("character/ch/ch86/8620/00/00/ch8620_00_00.chain2"));
+    FString Task = Service->StartValidate(Request);
+    FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared<FFunctionLatentCommand>(
+        [this, Service, Task, Config, Id = Library->Id, Imports = MoveTemp(Imports), EmptyChain, Index = int32(INDEX_NONE)]() mutable
+    {
+        const auto* Result = Service->FindTask(Task);
+        if (Result && (Result->State == ERETaskState::Preparing || Result->State == ERETaskState::Running)) return false;
+        if (!TestNotNull(TEXT("Public physics task"), Result)) { Config->Remove(*Id); return true; }
+        const bool bValidate = Index == INDEX_NONE;
+        TestEqual(Result->Message, Result->Items.Num(), bValidate ? 191 : 1);
+        for (const auto& Item : Result->Items)
+        {
+            if (Item.Key == EmptyChain)
+            {
+                // The retail file has a setting but no groups.
+                TestEqual(Item.Key, Item.Outcome, EREItemOutcome::Failed);
+                TestTrue(TEXT("Empty chain reports missing groups"), Item.Issues.ContainsByPredicate(
+                    [](const FREIssue& Issue) { return Issue.Code == TEXT("NoChainGroups"); }));
+                continue;
+            }
+            if (!TestEqual(Item.Key, Item.Outcome, bValidate ? EREItemOutcome::Validated : EREItemOutcome::Imported))
+                for (const auto& Detail : Item.Issues) AddError(Detail.Code + TEXT(" ") + Detail.Message);
+            if (!bValidate) TestFalse(Item.Key + TEXT(" produced native assets"), Item.Assets.IsEmpty());
+        }
+        if (++Index < Imports.Num())
+        {
+            Task = Service->StartImport(Imports[Index]);
+            return false;
+        }
+        Config->Remove(*Id);
+        return true;
+    }));
     return true;
 }

@@ -1,0 +1,216 @@
+{
+  "upstream": {
+    "displayName": "Resident Evil 9",
+    "gameName": "RE9",
+    "releaseDescription": "All files added. Update RE addons to latest versions first.",
+    "timestamp": "2026-03-03 03:44:25",
+    "CRC": 2214959416,
+    "compressedSize": 342700647,
+    "uncompressedSize": 3547511558,
+    "URL": "1LfMgp7Uy1FYOj_HKwHex76hYTRa5nDTG"
+  },
+  "upstreamCheckedCRC32": 2214959416,
+  "sourceEntries": 149401,
+  "catalog": "F:/Reverse/REEngine/RE9/23634047/physics-groom/catalog/RE9.reassetlib",
+  "sha256": "dad245dad6b402da05ab7c434095eb3776d368856e41073bb1f69333900a4ea0",
+  "items": [
+    {
+      "path": "character/ch/ch01/0100/21/00/ch0100_21_00_guide.strands",
+      "name": "Leon Guide · ch0100_21_00_guide",
+      "zh": "里昂导向曲线 · ch0100_21_00_guide",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch0100_21_00_guide.strands-512661280.jp2"
+    },
+    {
+      "path": "character/ch/ch01/0100/21/00/ch0100_21_00_strand_hair.strands",
+      "name": "Leon Hair · ch0100_21_00_strand_hair",
+      "zh": "里昂发型 · ch0100_21_00_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch0100_21_00_strand_hair.strands-2728759319.jp2"
+    },
+    {
+      "path": "character/ch/ch01/0100/21/01/ch0100_21_01_strand_hair.strands",
+      "name": "Leon Hair · ch0100_21_01_strand_hair",
+      "zh": "里昂发型 · ch0100_21_01_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch0100_21_01_strand_hair.strands-436028095.jp2"
+    },
+    {
+      "path": "character/ch/ch02/0200/21/00/ch0200_21_00_guide.strands",
+      "name": "Grace Guide · ch0200_21_00_guide",
+      "zh": "格蕾丝导向曲线 · ch0200_21_00_guide",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch0200_21_00_guide.strands-3742419224.jp2"
+    },
+    {
+      "path": "character/ch/ch02/0200/21/00/ch0200_21_00_strand_hair.strands",
+      "name": "Grace Hair · ch0200_21_00_strand_hair",
+      "zh": "格蕾丝发型 · ch0200_21_00_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch0200_21_00_strand_hair.strands-6098589.jp2"
+    },
+    {
+      "path": "character/ch/ch02/0200/21/02/ch0200_20_02_guide.strands",
+      "name": "Grace Guide · ch0200_20_02_guide",
+      "zh": "格蕾丝导向曲线 · ch0200_20_02_guide",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch0200_20_02_guide.strands-2611950674.jp2"
+    },
+    {
+      "path": "character/ch/ch02/0200/21/02/ch0200_21_02_strand_hair.strands",
+      "name": "Grace Hair · ch0200_21_02_strand_hair",
+      "zh": "格蕾丝发型 · ch0200_21_02_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch0200_21_02_strand_hair.strands-2912791948.jp2"
+    },
+    {
+      "path": "character/ch/ch02/0200/21/03/ch0200_21_03_guide.strands",
+      "name": "Grace Guide · ch0200_21_03_guide",
+      "zh": "格蕾丝导向曲线 · ch0200_21_03_guide",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch0200_21_03_guide.strands-3434325062.jp2"
+    },
+    {
+      "path": "character/ch/ch02/0200/21/03/ch0200_21_03_strand_hair.strands",
+      "name": "Grace Hair · ch0200_21_03_strand_hair",
+      "zh": "格蕾丝发型 · ch0200_21_03_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch0200_21_03_strand_hair.strands-382041892.jp2"
+    },
+    {
+      "path": "character/ch/ch02/0253/21/00/ch0253_21_00_strand_hair.strands",
+      "name": "Grace Hair · ch0253_21_00_strand_hair",
+      "zh": "格蕾丝发型 · ch0253_21_00_strand_hair",
+      "thumbnail": null
+    },
+    {
+      "path": "character/ch/ch06/0600/21/00/ch0600_21_00_strand_hair.strands",
+      "name": "Sherry Hair · ch0600_21_00_strand_hair",
+      "zh": "雪莉发型 · ch0600_21_00_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch0600_21_00_strand_hair.strands-1569578692.jp2"
+    },
+    {
+      "path": "character/ch/ch06/0600/21/01/ch0600_21_01_strand_hair.strands",
+      "name": "Sherry Hair · ch0600_21_01_strand_hair",
+      "zh": "雪莉发型 · ch0600_21_01_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch0600_21_01_strand_hair.strands-3872722028.jp2"
+    },
+    {
+      "path": "character/ch/ch12/1210/21/00/ch1210_21_00_strand_hair.strands",
+      "name": "The Girl Hair · ch1210_21_00_strand_hair",
+      "zh": "女孩发型 · ch1210_21_00_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch1210_21_00_strand_hair.strands-3980782913.jp2"
+    },
+    {
+      "path": "character/ch/ch13/1300/21/00/ch1300_21_00_guide.strands",
+      "name": "Emily Guide · ch1300_21_00_guide",
+      "zh": "艾米莉导向曲线 · ch1300_21_00_guide",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch1300_21_00_guide.strands-822811791.jp2"
+    },
+    {
+      "path": "character/ch/ch13/1300/21/00/ch1300_21_00_strand_hair.strands",
+      "name": "Emily Hair · ch1300_21_00_strand_hair",
+      "zh": "艾米莉发型 · ch1300_21_00_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch1300_21_00_strand_hair.strands-1699739003.jp2"
+    },
+    {
+      "path": "character/ch/ch13/1300/21/10/ch1300_21_10_strand_hair.strands",
+      "name": "Emily Hair · ch1300_21_10_strand_hair",
+      "zh": "艾米莉发型 · ch1300_21_10_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch1300_21_10_strand_hair.strands-3187246707.jp2"
+    },
+    {
+      "path": "character/ch/ch15/1500/21/00/ch1500_21_00_strand_hair.strands",
+      "name": "Nathan Hair · ch1500_21_00_strand_hair",
+      "zh": "内森发型 · ch1500_21_00_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch1500_21_00_strand_hair.strands-4224699950.jp2"
+    },
+    {
+      "path": "character/ch/ch15/1510/21/00/ch1510_21_00_strand_hair.strands",
+      "name": "Harry Hair · ch1510_21_00_strand_hair",
+      "zh": "哈里发型 · ch1510_21_00_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch1510_21_00_strand_hair.strands-309175186.jp2"
+    },
+    {
+      "path": "character/ch/ch18/1800/21/00/ch1800_21_00_strand_hair.strands",
+      "name": "Alyssa Hair · ch1800_21_00_strand_hair",
+      "zh": "艾莉莎发型 · ch1800_21_00_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch1800_21_00_strand_hair.strands-2081868611.jp2"
+    },
+    {
+      "path": "character/ch/ch40/4000/21/58/ch4000_21_58_strand_hair.strands",
+      "name": "Other Hair · ch4000_21_58_strand_hair",
+      "zh": "其他发型 · ch4000_21_58_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch4000_21_58_strand_hair.strands-133949756.jp2"
+    },
+    {
+      "path": "character/ch/ch40/4000/21/60/ch4000_21_60_strand_hair.strands",
+      "name": "Other Hair · ch4000_21_60_strand_hair",
+      "zh": "其他发型 · ch4000_21_60_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch4000_21_60_strand_hair.strands-1874984162.jp2"
+    },
+    {
+      "path": "character/ch/ch40/4000/21/62/ch4000_21_62_strand_hair.strands",
+      "name": "Other Hair · ch4000_21_62_strand_hair",
+      "zh": "其他发型 · ch4000_21_62_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch4000_21_62_strand_hair.strands-3254870003.jp2"
+    },
+    {
+      "path": "character/ch/ch40/4000/21/64/ch4000_21_64_strand_hair.strands",
+      "name": "Other Hair · ch4000_21_64_strand_hair",
+      "zh": "其他发型 · ch4000_21_64_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch4000_21_64_strand_hair.strands-4013014145.jp2"
+    },
+    {
+      "path": "character/ch/ch40/4000/21/65/ch4000_21_65_strand_hair.strands",
+      "name": "Other Hair · ch4000_21_65_strand_hair",
+      "zh": "其他发型 · ch4000_21_65_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch4000_21_65_strand_hair.strands-1416195625.jp2"
+    },
+    {
+      "path": "character/ch/ch40/4000/21/67/ch4000_21_67_strand_hair.strands",
+      "name": "Other Hair · ch4000_21_67_strand_hair",
+      "zh": "其他发型 · ch4000_21_67_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch4000_21_67_strand_hair.strands-4188654904.jp2"
+    },
+    {
+      "path": "character/ch/ch40/4000/21/68/ch4000_21_68_strand_hair.strands",
+      "name": "Other Hair · ch4000_21_68_strand_hair",
+      "zh": "其他发型 · ch4000_21_68_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch4000_21_68_strand_hair.strands-3041950309.jp2"
+    },
+    {
+      "path": "character/ch/ch40/4000/21/69/ch4000_21_69_strand_hair.strands",
+      "name": "Other Hair · ch4000_21_69_strand_hair",
+      "zh": "其他发型 · ch4000_21_69_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch4000_21_69_strand_hair.strands-235448525.jp2"
+    },
+    {
+      "path": "character/ch/ch41/4100/21/60/ch4100_21_60_strand_hair.strands",
+      "name": "Other Hair · ch4100_21_60_strand_hair",
+      "zh": "其他发型 · ch4100_21_60_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch4100_21_60_strand_hair.strands-241797476.jp2"
+    },
+    {
+      "path": "character/ch/ch41/4100/21/61/ch4100_21_61_strand_hair.strands",
+      "name": "Other Hair · ch4100_21_61_strand_hair",
+      "zh": "其他发型 · ch4100_21_61_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch4100_21_61_strand_hair.strands-3039910860.jp2"
+    },
+    {
+      "path": "character/ch/ch41/4100/21/63/ch4100_21_63_strand_hair.strands",
+      "name": "Other Hair · ch4100_21_63_strand_hair",
+      "zh": "其他发型 · ch4100_21_63_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch4100_21_63_strand_hair.strands-418511069.jp2"
+    },
+    {
+      "path": "character/ch/ch51/5100/21/02/ch5100_21_02_guide.strands",
+      "name": "Victor Guide · ch5100_21_02_guide",
+      "zh": "维克托导向曲线 · ch5100_21_02_guide",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch5100_21_02_guide.strands-3425089483.jp2"
+    },
+    {
+      "path": "character/ch/ch51/5100/21/02/ch5100_21_02_strand_hair.strands",
+      "name": "Victor Hair · ch5100_21_02_strand_hair",
+      "zh": "维克托发型 · ch5100_21_02_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch5100_21_02_strand_hair.strands-422937830.jp2"
+    },
+    {
+      "path": "character/ch/ch80/8000/21/00/ch8000_21_00_strand_hair.strands",
+      "name": "Zeno Hair · ch8000_21_00_strand_hair",
+      "zh": "泽诺发型 · ch8000_21_00_strand_hair",
+      "thumbnail": "RE9/REAssetLibrary_RE9_thumbnails/ch8000_21_00_strand_hair.strands-3873019537.jp2"
+    }
+  ]
+}

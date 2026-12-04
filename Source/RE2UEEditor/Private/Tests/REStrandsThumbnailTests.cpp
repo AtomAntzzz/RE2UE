@@ -1,3 +1,4 @@
+#include "Algo/Count.h"
 #include "Library/REAssetLibrary.h"
 #include "Library/RE2UEBrowserSettings.h"
 #include "Library/RELibraryIO.h"
@@ -26,21 +27,23 @@ bool FREStrandsThumbnailTest::RunTest(const FString&)
 		TestTrue(Icon, Brush && Brush->GetResourceName().ToString().Contains(TEXT("S_Groom_")));
 	}
 
-	FString Samples, PragNative;
+	FString Samples, PragNative, RE9Native;
+	const bool bRE9 = FParse::Value(FCommandLine::Get(), TEXT("RE2UERE9StrandNative="), RE9Native);
 	if (!FParse::Value(FCommandLine::Get(), TEXT("RE2UEStrandSamples="), Samples) ||
-	    !FParse::Value(FCommandLine::Get(), TEXT("RE2UEPragmataNative="), PragNative))
+	    (!bRE9 && !FParse::Value(FCommandLine::Get(), TEXT("RE2UEPragmataNative="), PragNative)))
 	{
 		AddInfo(TEXT("Real-source previews require -RE2UEStrandSamples and -RE2UEPragmataNative."));
 		return true;
 	}
 	const FString Previews = Samples / TEXT("Previews");
 	IFileManager::Get().MakeDirectory(*Previews, true);
-	for (const FString& Game : {FString(TEXT("RE4")), FString(TEXT("PRAGMATA"))})
+	const TArray<FString> Games = bRE9 ? TArray<FString>{TEXT("RE9")} : TArray<FString>{TEXT("RE4"), TEXT("PRAGMATA")};
+	for (const FString& Game : Games)
 	{
-		const FString Native = (Game == TEXT("RE4") ? Samples / TEXT("RE4/natives/stm") : PragNative) + TEXT("/");
+		const FString Native = (bRE9 ? RE9Native : Game == TEXT("RE4") ? Samples / TEXT("RE4/natives/stm") : PragNative) + TEXT("/");
 		TArray<FString> Files;
 		IFileManager::Get().FindFilesRecursive(Files, *Native, TEXT("*.strands.*"), true, false);
-		TestEqual(Game + TEXT(" source set"), Files.Num(), Game == TEXT("RE4") ? 12 : 6);
+		TestEqual(Game + TEXT(" source set"), Files.Num(), bRE9 ? 32 : Game == TEXT("RE4") ? 12 : 6);
 		FREAssetLibrary Library;
 		Library.Game = Game;
 		for (const FString& File : Files)
@@ -87,9 +90,11 @@ bool FREStrandsCatalogTest::RunTest(const FString&)
 	}
 	const auto Types = GetDefault<URE2UEBrowserSettings>()->VisibleTypes();
 	TestTrue(TEXT("Browser shows strands by default"), Types.Contains(TEXT("strands")));
-	for (const TCHAR* Name : {TEXT("RE4"), TEXT("PRAGMATA"), TEXT("DD2"), TEXT("DMC5"), TEXT("MHWILDS"), TEXT("ONIMUSHA")})
+	const bool bRE9 = FParse::Param(FCommandLine::Get(), TEXT("RE2UERE9StrandCatalog"));
+	const TArray<FString> Games = bRE9 ? TArray<FString>{TEXT("RE9")} :
+	    TArray<FString>{TEXT("RE4"), TEXT("PRAGMATA"), TEXT("DD2"), TEXT("DMC5"), TEXT("MHWILDS"), TEXT("ONIMUSHA")};
+	for (const FString& Game : Games)
 	{
-		const FString Game(Name);
 		const FString Package = Installed / (Game + TEXT(".reassetlib"));
 		FREAssetLibrary Library;
 		FString Error;
@@ -99,7 +104,7 @@ bool FREStrandsCatalogTest::RunTest(const FString&)
 			continue;
 		}
 		Library.SetBrowseTypes(Types);
-		int32 NumStrands = 0;
+		int32 NumStrands = 0, MissingSource = INDEX_NONE;
 		for (const auto& Entry : Library.BrowseEntries)
 		{
 			if (Entry->Type != TEXT("strands")) continue;
@@ -107,6 +112,13 @@ bool FREStrandsCatalogTest::RunTest(const FString&)
 			TestTrue(Entry->Path, Entry->Category.EndsWith(TEXT("/Hair")) && !Entry->DisplayNameZhHans.IsEmpty());
 			TArray<uint8> Bytes;
 			FImage Image;
+			if (bRE9 && Entry->Path == TEXT("character/ch/ch02/0253/21/00/ch0253_21_00_strand_hair.strands"))
+			{
+				MissingSource = NumStrands - 1;
+				TestFalse(TEXT("Unshipped hair has no invented preview"), RE2UE::ReadArchiveFile(Package, Library.ThumbnailMember(*Entry), Bytes, Error));
+				Error.Reset();
+				continue;
+			}
 			if (!RE2UE::ReadArchiveFile(Package, Library.ThumbnailMember(*Entry), Bytes, Error) || !RE2UE::DecodeThumbnail(Bytes, Image, Error))
 			{
 				AddError(Entry->Path + TEXT(": ") + Error);
@@ -115,7 +127,7 @@ bool FREStrandsCatalogTest::RunTest(const FString&)
 			TestEqual(Entry->Path + TEXT(" width"), Image.SizeX, FRELibraryThumbnailScene::Size);
 			TestEqual(Entry->Path + TEXT(" height"), Image.SizeY, FRELibraryThumbnailScene::Size);
 		}
-		TestEqual(Game, NumStrands, Game == TEXT("RE4") ? 12 : Game == TEXT("PRAGMATA") ? 6 : 0);
+		TestEqual(Game, NumStrands, bRE9 ? 33 : Game == TEXT("RE4") ? 12 : Game == TEXT("PRAGMATA") ? 6 : 0);
 		FString Capture;
 		if (!NumStrands || !FParse::Value(FCommandLine::Get(), TEXT("RE2UEStrandScreenshots="), Capture)) continue;
 		auto Browser = SNew(SREAssetBrowser);
@@ -152,7 +164,9 @@ bool FREStrandsCatalogTest::RunTest(const FString&)
 			Browser->Thumbnails->Tick();
 			FPlatformProcess::Sleep(.01f);
 		}
-		TestFalse(Game + TEXT(" decoded all cards"), Thumbs.ContainsByPredicate([](const auto& T) { return !T->Brush; }));
+		const int32 MissingCards = Algo::CountIf(Thumbs, [](const auto& T) { return !T->Brush; });
+		TestEqual(Game + TEXT(" missing thumbnail count"), MissingCards, bRE9 ? 1 : 0);
+		if (bRE9) TestTrue(TEXT("Catalog retains the missing source"), MissingSource != INDEX_NONE);
 		for (const bool bShowMissingThumbnail : {false, true})
 		{
 			if (bShowMissingThumbnail) Thumbs[0]->Brush.Reset();

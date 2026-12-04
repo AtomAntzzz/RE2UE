@@ -14,6 +14,7 @@
 #include "HAL/FileManager.h"
 #include "ImageUtils.h"
 #include "Misc/ConfigCacheIni.h"
+#include "Misc/SecureHash.h"
 #include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
 #include "Misc/ScopeExit.h"
@@ -33,23 +34,49 @@
 IMPLEMENT_COMPLEX_AUTOMATION_TEST(FREGroomImportTest, "RE2UE.Groom.RealImport", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 void FREGroomImportTest::GetTests(TArray<FString>& Names, TArray<FString>& Commands) const
 {
-	Names = {TEXT("RE4"), TEXT("PRAGMATA")};
+	Names = {TEXT("RE4"), TEXT("PRAGMATA"), TEXT("RE9")};
 	Commands = Names;
+	const FString List = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_RE9_HAIR_LIST"));
+	if (!List.IsEmpty())
+	{
+		TArray<FString> HairPaths;
+		if (FFileHelper::LoadFileToStringArray(HairPaths, *List))
+		{
+			for (const auto& Path : HairPaths)
+			{
+				for (const TCHAR* Mode : {TEXT("Build"), TEXT("Reload")})
+				{
+					Names.Add(FString(TEXT("RE9Profiles.")) + Mode + TEXT(".") + FPaths::GetBaseFilename(Path));
+					Commands.Add(FString(Mode) + TEXT("|") + Path);
+				}
+			}
+		}
+	}
 }
 
-bool FREGroomImportTest::RunTest(const FString& Game)
+bool FREGroomImportTest::RunTest(const FString& Command)
 {
+	FString Mode, HairPath;
+	const bool bRetail = Command.Split(TEXT("|"), &Mode, &HairPath);
+	const bool bReload = Mode == TEXT("Reload");
+	const FString Game = bRetail ? TEXT("RE9") : Command;
+	const bool bRE9 = Game == TEXT("RE9");
 	const bool bRE4 = Game == TEXT("RE4");
 	FREAssetLibrary Library;
 	Library.Game = Library.Id = Game;
 	Library.Versions = {{TEXT("STRANDS_VERSION"), bRE4 ? TEXT("20") : TEXT("31")}, {TEXT("PFB_VERSION"), bRE4 ? TEXT("17") : TEXT("18")},
 	    {TEXT("MDF2_VERSION"), bRE4 ? TEXT("32") : TEXT("51")}, {TEXT("TEX_VERSION"), bRE4 ? TEXT("143221013") : TEXT("251111100")}};
+	if (bRE9)
+	{
+		Library.Versions = {{TEXT("STRANDS_VERSION"), TEXT("33")}, {TEXT("MESH_VERSION"), TEXT("250925211")}, {TEXT("SBD_VERSION"), TEXT("250925255")},
+		    {TEXT("PFB_VERSION"), TEXT("18")}, {TEXT("MDF2_VERSION"), TEXT("51")}, {TEXT("TEX_VERSION"), TEXT("250813143")}, {TEXT("GPUS_VERSION"), TEXT("13")}};
+	}
 	FRESourceBinding Binding;
 	Binding.Game = Binding.LibraryId = Game;
 	Binding.Platform = TEXT("stm");
 	Binding.Root = FPlatformMisc::GetEnvironmentVariable(*(TEXT("RE2UE_GROOM_SOURCE_") + Game));
 	FREAssetEntry Entry;
-	Entry.Path = bRE4 ? TEXT("_chainsaw/character/ch/cha3/cha300/22/cha300_22_strand.strands") : TEXT("character/ch/ch09/ch0900/22/ch0900_22_strand.strands");
+	Entry.Path = bRetail ? HairPath : bRE9 ? TEXT("character/ch/ch13/1300/21/00/ch1300_21_00_strand_hair.strands") : bRE4 ? TEXT("_chainsaw/character/ch/cha3/cha300/22/cha300_22_strand.strands") : TEXT("character/ch/ch09/ch0900/22/ch0900_22_strand.strands");
 	Entry.Type = TEXT("strands");
 	Entry.Key = Entry.Path;
 	auto Hair = RE2UE::Prepare(Library, Entry, Binding, true);
@@ -60,11 +87,11 @@ bool FREGroomImportTest::RunTest(const FString& Game)
 	}
 
 	FREOperationRequest Request;
-	Request.ImportRoot = TEXT("/Game/RE2UEAcceptance/Groom/") + Game;
+	Request.ImportRoot = bRE9 ? TEXT("/Game/RE9Acceptance/Groom") : TEXT("/Game/RE2UEAcceptance/Groom/") + Game;
 	Request.Mode = EREImportMode::OriginalPath;
 	TSet<FString> Completed;
 	FREItemResult Result = Hair.Result;
-	for (const bool bReplace : {true, false, true})
+	if (!bReload) for (const bool bReplace : (bRetail ? TArray<bool>{true} : TArray<bool>{true, false, true}))
 	{
 		Request.bReplaceExisting = bReplace;
 		Completed.Reset();
@@ -76,15 +103,27 @@ bool FREGroomImportTest::RunTest(const FString& Game)
 		}
 		TestEqual(TEXT("Respect overwrite"), Result.Outcome, bReplace ? EREItemOutcome::Imported : EREItemOutcome::Skipped);
 	}
-	auto* Groom = CastChecked<UGroomAsset>(RE2UE::ExistingAsset(Result.MainAsset));
+	if (bReload) Result.MainAsset = RE2UE::GroomPackage(Request, Entry.Path);
+	auto* Groom = Cast<UGroomAsset>(RE2UE::ExistingAsset(Result.MainAsset));
+	if (!TestNotNull(Entry.Path, Groom)) return false;
 	FText Error;
-	if (!TestTrue(TEXT("Reload saved groom"), UPackageTools::ReloadPackages({Groom->GetOutermost()}, Error, UPackageTools::EReloadPackagesInteractionMode::AssumeNegative)))
+	if (!bRetail && !TestTrue(TEXT("Reload saved groom"), UPackageTools::ReloadPackages({Groom->GetOutermost()}, Error, UPackageTools::EReloadPackagesInteractionMode::AssumeNegative)))
 	{
 		AddError(Error.ToString());
 		return false;
 	}
 	Groom = CastChecked<UGroomAsset>(RE2UE::ExistingAsset(Result.MainAsset));
 	if (!TestEqual(TEXT("One source shader"), Hair.Materials.Num(), 1) || !TestEqual(TEXT("Reloaded native groom material"), Groom->GetHairGroupsMaterials().Num(), 1)) return false;
+	if (bRE9)
+	{
+		for (const auto& Group : Groom->GetHairGroupsPhysics())
+		{
+			TestEqual(Entry.Path, bool(Group.SolverSettings.EnableSimulation), Hair.GroomPhysics.bEnabled);
+			TestEqual(Entry.Path, int32(Group.SolverSettings.SubSteps), int32(Hair.GroomPhysics.SubSteps));
+			TestEqual(Entry.Path, int32(Group.SolverSettings.IterationCount), int32(Hair.GroomPhysics.Iterations));
+			TestTrue(Entry.Path, Group.ExternalForces.GravityVector.Equals(Hair.GroomPhysics.Gravity, .001));
+		}
+	}
 	const auto& Assignment = Groom->GetHairGroupsMaterials()[0];
 	auto* Instance = Cast<UMaterialInstanceConstant>(Assignment.Material);
 	if (!TestNotNull(TEXT("Groom uses an editable material instance"), Instance)) return false;
@@ -111,6 +150,7 @@ bool FREGroomImportTest::RunTest(const FString& Game)
 		const bool bColor = Hair.Materials[0].ExtraSRGBTextures.Contains(Pair.Key);
 		auto* Expected = RE2UE::ExistingAsset(RE2UE::TextureTargetPackage(Request, Pair.Value, bColor));
 		TestTrue(TEXT("Source texture ") + Pair.Key.ToString(), Expected && Instance->GetTextureParameterValue(FMaterialParameterInfo(Pair.Key), Texture) && Texture == Expected);
+		if (Texture) TestEqual(TEXT("Source texture sRGB ") + Pair.Key.ToString(), bool(Texture->SRGB), bColor);
 	}
 	const FHairDescription Description = Groom->GetHairDescription();
 	if (!TestEqual(TEXT("Saved point count"), Description.GetNumVertices(), Hair.Strands.Positions.Num()) ||
@@ -138,35 +178,56 @@ bool FREGroomImportTest::RunTest(const FString& Game)
 IMPLEMENT_COMPLEX_AUTOMATION_TEST(FREGroomMeshBindingTest, "RE2UE.Groom.MeshBindings", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 void FREGroomMeshBindingTest::GetTests(TArray<FString>& Names, TArray<FString>& Commands) const
 {
-	Names = {TEXT("RE4"), TEXT("PRAGMATA")};
+	Names = {TEXT("RE4"), TEXT("PRAGMATA"), TEXT("RE9")};
 	Commands = Names;
 }
 
 bool FREGroomMeshBindingTest::RunTest(const FString& Game)
 {
+	const bool bRE9 = Game == TEXT("RE9");
 	const bool bRE4 = Game == TEXT("RE4");
 	FREAssetLibrary Library;
 	Library.Game = Library.Id = Game;
 	Library.Versions = {{TEXT("STRANDS_VERSION"), bRE4 ? TEXT("20") : TEXT("31")},
 	    {TEXT("MESH_VERSION"), bRE4 ? TEXT("221108797") : TEXT("251121828")},
 	    {TEXT("SBD_VERSION"), bRE4 ? TEXT("7") : TEXT("251121870")}};
+	if (bRE9)
+	{
+		Library.Versions = {{TEXT("STRANDS_VERSION"), TEXT("33")}, {TEXT("MESH_VERSION"), TEXT("250925211")}, {TEXT("SBD_VERSION"), TEXT("250925255")},
+		    {TEXT("PFB_VERSION"), TEXT("18")}, {TEXT("MDF2_VERSION"), TEXT("51")}, {TEXT("TEX_VERSION"), TEXT("250813143")}, {TEXT("GPUS_VERSION"), TEXT("13")}};
+	}
 	FRESourceBinding Binding;
 	Binding.Game = Binding.LibraryId = Game;
 	Binding.Platform = TEXT("stm");
 	Binding.Root = FPlatformMisc::GetEnvironmentVariable(*(TEXT("RE2UE_GROOM_SOURCE_") + Game));
 	FREAssetEntry Entry;
-	Entry.Path = bRE4 ? TEXT("_chainsaw/character/ch/cha3/cha300/11/cha300_11.mesh") : TEXT("character/ch/ch01/ch0100/10/ch0100_10.mesh");
+	Entry.Path = bRE9 ? TEXT("character/ch/ch01/0100/10/00/ch0100_10_00.mesh") : bRE4 ? TEXT("_chainsaw/character/ch/cha3/cha300/11/cha300_11.mesh") : TEXT("character/ch/ch01/ch0100/10/ch0100_10.mesh");
 	Entry.Key = Entry.Path;
 	Entry.Type = TEXT("mesh");
 	FREOperationRequest Request;
-	Request.ImportRoot = TEXT("/Game/RE2UEAcceptance/GroomMesh/") + Game;
+	Request.ImportRoot = bRE9 ? TEXT("/Game/RE9Acceptance/Groom") : TEXT("/Game/RE2UEAcceptance/GroomMesh/") + Game;
 	Request.bReplaceExisting = true;
 	Request.MeshOptions.bImportMaterials = false;
 	Request.MeshOptions.bImportOwnedChainPhysics = false;
 	Request.MeshOptions.bApplyDefaultPartVisibility = false;
+	FString KeptMeshFile;
+	FMD5Hash BeforeBackfill;
+	if (bRE9)
+	{
+		Request.MeshOptions.bImportOwnedGrooms = false;
+		Request.ImportRoot /= TEXT("Backfill") / FGuid::NewGuid().ToString(EGuidFormats::Digits);
+		auto Bare = RE2UE::Prepare(Library, Entry, Binding, true, nullptr, nullptr, {}, false, EREMeshReadMode::Full, false, &Request);
+		FREItemResult First = Bare.Result;
+		TSet<FString> Written;
+		if (!TestTrue(TEXT("Build original mesh without a Groom"), RE2UE::ImportPrepared(Bare, Request, Written, First))) return false;
+		if (!TestTrue(TEXT("Find saved original mesh"), FPackageName::DoesPackageExist(First.MainAsset, &KeptMeshFile))) return false;
+		BeforeBackfill = FMD5Hash::HashFile(*KeptMeshFile);
+		Request.MeshOptions.bImportOwnedGrooms = true;
+		Request.bReplaceExisting = false;
+	}
 	auto Owner = RE2UE::Prepare(Library, Entry, Binding, true, nullptr, nullptr, {}, false, EREMeshReadMode::Full, false, &Request);
 	if (!TestEqual(TEXT("Owner mesh validates"), Owner.Result.Outcome, EREItemOutcome::Validated) ||
-	    !TestEqual(TEXT("All source-confirmed variants"), Owner.OwnedGrooms.Num(), bRE4 ? 1 : 4))
+	    !TestEqual(TEXT("All source-confirmed variants"), Owner.OwnedGrooms.Num(), bRE9 ? 2 : (bRE4 ? 1 : 4)))
 	{
 		for (const auto& Issue : Owner.Result.Issues) AddError(Issue.Message);
 		return false;
@@ -178,6 +239,7 @@ bool FREGroomMeshBindingTest::RunTest(const FString& Game)
 		for (const auto& Issue : Result.Issues) AddError(Issue.Message);
 		return false;
 	}
+	if (bRE9) TestTrue(TEXT("Backfill keeps the saved mesh byte-for-byte"), BeforeBackfill == FMD5Hash::HashFile(*KeptMeshFile));
 	TArray<UPackage*> Reload;
 	auto* Mesh = CastChecked<USkeletalMesh>(RE2UE::ExistingAsset(Result.MainAsset));
 	Reload.Add(Mesh->GetOutermost());
@@ -207,7 +269,7 @@ bool FREGroomMeshBindingTest::RunTest(const FString& Game)
 		TestEqual(TEXT("Every render strand has a projected root"), RenderRoots, Hair->Strands.CurvePointCounts.Num());
 		AddInfo(FString::Printf(TEXT("%s: %d render roots bound to %s"), *Groom->GetName(), RenderRoots, *Mesh->GetName()));
 	}
-	if (!bRE4)
+	if (Game == TEXT("PRAGMATA"))
 	{
 		// A name conflict on one optional binding must leave the model and the other three styles usable.
 		Request.ImportRoot = TEXT("/Game/RE2UEAcceptance/GroomConflict/") + FGuid::NewGuid().ToString(EGuidFormats::Digits);

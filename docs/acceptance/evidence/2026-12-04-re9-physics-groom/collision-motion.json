@@ -1,0 +1,68 @@
+{
+  "meshPhysics": "None",
+  "physicsAsset": "/Game/RE9Acceptance/Groom/Costume/SceneAssets/character/ch/ch12/1210/21/00/GR_ch1210_21_00_strand_hair_Collision.GR_ch1210_21_00_strand_hair_Collision",
+  "n": 2143,
+  "groups": 50,
+  "p90": {
+    "rest": {
+      "with": {
+        "absoluteTipRootCm": 13.30070972442627,
+        "motionTipRootCm": 0.0,
+        "rootCm": 0.0
+      },
+      "repeat": {
+        "absoluteTipRootCm": 0.0009765625,
+        "motionTipRootCm": 0.0,
+        "rootCm": 0.0
+      }
+    },
+    "hold2": {
+      "with": {
+        "absoluteTipRootCm": 14.737135887145996,
+        "motionTipRootCm": 8.425727844238281,
+        "rootCm": 0.0
+      },
+      "repeat": {
+        "absoluteTipRootCm": 0.0891532450914383,
+        "motionTipRootCm": 0.09223861247301102,
+        "rootCm": 0.0
+      }
+    },
+    "hold8": {
+      "with": {
+        "absoluteTipRootCm": 14.353147506713867,
+        "motionTipRootCm": 10.857832908630371,
+        "rootCm": 0.0
+      },
+      "repeat": {
+        "absoluteTipRootCm": 0.047199398279190063,
+        "motionTipRootCm": 0.061422597616910934,
+        "rootCm": 0.0
+      }
+    },
+    "hold24": {
+      "with": {
+        "absoluteTipRootCm": 14.500287055969238,
+        "motionTipRootCm": 8.477635383605957,
+        "rootCm": 0.0
+      },
+      "repeat": {
+        "absoluteTipRootCm": 0.055242717266082764,
+        "motionTipRootCm": 0.054407767951488495,
+        "rootCm": 0.0
+      }
+    },
+    "hold90": {
+      "with": {
+        "absoluteTipRootCm": 12.163043975830078,
+        "motionTipRootCm": 9.471616744995117,
+        "rootCm": 0.0
+      },
+      "repeat": {
+        "absoluteTipRootCm": 0.012109339237213135,
+        "motionTipRootCm": 0.012352647259831429,
+        "rootCm": 0.0
+      }
+    }
+  }
+}

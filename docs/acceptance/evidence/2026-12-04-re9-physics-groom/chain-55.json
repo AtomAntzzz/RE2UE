@@ -1,0 +1,817 @@
+{
+	"mesh": "/Game/RE9Acceptance/Physics/Chain_39A91DD24AEA3699F61E75A3F98143B2/1/SK_sm86_164_01.SK_sm86_164_01",
+	"blueprint": "/Game/RE9Acceptance/Physics/Chain_39A91DD24AEA3699F61E75A3F98143B2/1/ABP_sm86_164_01.ABP_sm86_164_01",
+	"physics": "/Game/RE9Acceptance/Physics/Chain_39A91DD24AEA3699F61E75A3F98143B2/1/PA_sm86_164_01.PA_sm86_164_01",
+	"simulation_steps": 120,
+	"fixed_delta_seconds": 0.01666666753590107,
+	"simulated_bones": 6,
+	"stimulus": "Both components: 5 cm radius XY circle during frames 0-60, then stationary through frame 120",
+	"measurement_space": "Component space; common actor motion is excluded from movement/control/anchor metrics",
+	"gravity_enabled_simulated_bodies": 6,
+	"source_gravity_metadata": "",
+	"blueprint_overrides_gravity": false,
+	"blueprint_gravity_cm_s2": "X=0.000 Y=0.000 Z=0.000",
+	"max_simulated_translation_cm": 296.20613823877113,
+	"max_simulated_rotation_rad": 3.1414262144741412,
+	"max_control_translation_cm": 0,
+	"max_control_rotation_rad": 0,
+	"stability_acceptance_limit_cm": 1,
+	"kinematic_anchors": 2,
+	"max_anchor_drift_cm": 0,
+	"max_segment_length_error_cm": 0.075142033536721442,
+	"constrained_segments": [
+		{
+			"child": "chainA_01",
+			"parent": "chainA_00",
+			"reference_length_cm": 105.55756761732151,
+			"maximum_length_error_cm": 0.075142033536721442
+		},
+		{
+			"child": "chainA_02",
+			"parent": "chainA_01",
+			"reference_length_cm": 109.00833238129077,
+			"maximum_length_error_cm": 0.059947187364016941
+		},
+		{
+			"child": "chainA_end",
+			"parent": "chainA_02",
+			"reference_length_cm": 73.689924908897353,
+			"maximum_length_error_cm": 1.3248939239929314e-05
+		},
+		{
+			"child": "chainB_00",
+			"parent": "root",
+			"reference_length_cm": 176.62482421402777,
+			"maximum_length_error_cm": 0.0051230833521458408
+		},
+		{
+			"child": "chainB_02",
+			"parent": "chainB_00",
+			"reference_length_cm": 81.839888934754441,
+			"maximum_length_error_cm": 0.023298970300984934
+		},
+		{
+			"child": "chainB_end",
+			"parent": "chainB_02",
+			"reference_length_cm": 72.605312609486802,
+			"maximum_length_error_cm": 1.0184726093598329e-05
+		}
+	],
+	"pose_samples": [
+		{
+			"frame": 0,
+			"seconds": 0,
+			"component_world_translation_cm": "X=0.000 Y=0.000 Z=0.000",
+			"bones": [
+				{
+					"name": "root",
+					"simulated": false,
+					"component_space_trs": [
+						0,
+						0,
+						0,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "C_Prop_Ground_A",
+					"simulated": false,
+					"component_space_trs": [
+						0,
+						0,
+						0,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_00",
+					"simulated": false,
+					"component_space_trs": [
+						-141.49702787399292,
+						0,
+						124.31343793869019,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_01",
+					"simulated": true,
+					"component_space_trs": [
+						-148.29667881131172,
+						0,
+						229.65177297592163,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_02",
+					"simulated": true,
+					"component_space_trs": [
+						-74.541164189577103,
+						0,
+						149.38384294509888,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_end",
+					"simulated": true,
+					"component_space_trs": [
+						-1.5471287071704865,
+						0,
+						139.2805851995945,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_00",
+					"simulated": true,
+					"component_space_trs": [
+						-159.52601432800293,
+						0,
+						75.814110040664673,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_02",
+					"simulated": true,
+					"component_space_trs": [
+						-81.856840848922729,
+						0,
+						101.60687863826752,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_end",
+					"simulated": true,
+					"component_space_trs": [
+						-9.3602180480957031,
+						0,
+						97.635594010353088,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				}
+			]
+		},
+		{
+			"frame": 1,
+			"seconds": 0.01666666753590107,
+			"component_world_translation_cm": "X=0.523 Y=0.027 Z=0.000",
+			"bones": [
+				{
+					"name": "root",
+					"simulated": false,
+					"component_space_trs": [
+						0,
+						0,
+						0,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "C_Prop_Ground_A",
+					"simulated": false,
+					"component_space_trs": [
+						0,
+						0,
+						0,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_00",
+					"simulated": false,
+					"component_space_trs": [
+						-141.49702787399292,
+						0,
+						124.31343793869019,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_01",
+					"simulated": true,
+					"component_space_trs": [
+						-148.29665303877366,
+						4.1449571176396804e-07,
+						229.65196145474957,
+						-0.00011095886499699519,
+						0.003211117874948191,
+						-0.0001019552456317856,
+						0.99999483299427683,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_02",
+					"simulated": true,
+					"component_space_trs": [
+						-75.058142010873624,
+						-0.032852084748315677,
+						148.91195530342694,
+						5.344994076458569e-06,
+						-0.001406505387578224,
+						3.8614701218716474e-05,
+						0.99999901011097536,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_end",
+					"simulated": true,
+					"component_space_trs": [
+						-2.0359750044211609,
+						-0.027106800872867005,
+						139.01407036528212,
+						-1.8343557263975942e-20,
+						9.6819717430893729e-19,
+						6.7762635780344027e-21,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_00",
+					"simulated": true,
+					"component_space_trs": [
+						-159.52829811928495,
+						2.45291772738368e-06,
+						75.812433549797674,
+						6.3640079040789749e-05,
+						0.00047869016244515193,
+						-0.00019163514360244876,
+						0.99999986504081118,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_02",
+					"simulated": true,
+					"component_space_trs": [
+						-81.834445563701635,
+						-0.033052098773714844,
+						101.53123227360368,
+						2.7136504809320821e-06,
+						0.0019815170721631057,
+						4.9547186915356435e-05,
+						0.99999803556197298,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_end",
+					"simulated": true,
+					"component_space_trs": [
+						-9.3541307179527706,
+						-0.025846552272068193,
+						97.272672825841923,
+						1.4148097197106982e-20,
+						1.3038641200520234e-20,
+						-6.7762635780344015e-20,
+						1,
+						1,
+						1,
+						1
+					]
+				}
+			]
+		},
+		{
+			"frame": 15,
+			"seconds": 0.25,
+			"component_world_translation_cm": "X=5.000 Y=5.000 Z=0.000",
+			"bones": [
+				{
+					"name": "root",
+					"simulated": false,
+					"component_space_trs": [
+						0,
+						0,
+						0,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "C_Prop_Ground_A",
+					"simulated": false,
+					"component_space_trs": [
+						0,
+						0,
+						0,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_00",
+					"simulated": false,
+					"component_space_trs": [
+						-141.49702787399292,
+						0,
+						124.31343793869019,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_01",
+					"simulated": true,
+					"component_space_trs": [
+						-148.29927597355891,
+						-0.0016615208143573312,
+						229.64231732928928,
+						-0.018429681806220337,
+						0.092318706953168309,
+						-0.01642829006645305,
+						0.9954233845256546,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_02",
+					"simulated": true,
+					"component_space_trs": [
+						-90.641950241118224,
+						-5.3653259717376409,
+						137.2856080312954,
+						-8.5331985264805723e-05,
+						0.12957159901387508,
+						0.0023697281221851381,
+						0.99156723313957218,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_end",
+					"simulated": true,
+					"component_space_trs": [
+						-22.69580544144722,
+						-5.0318195193245794,
+						108.76516944389574,
+						2.4936649967166606e-18,
+						1.0113943967130771e-17,
+						-2.1684043449710093e-18,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_00",
+					"simulated": true,
+					"component_space_trs": [
+						-159.52594194853668,
+						-6.4375239005265428e-05,
+						75.814246994260969,
+						0.012452431294966676,
+						0.21171230539927172,
+						-0.034486696876946971,
+						0.9766440008702697,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_02",
+					"simulated": true,
+					"component_space_trs": [
+						-78.359142812547589,
+						-5.8263260114712443,
+						67.101937367001327,
+						0.00059319403422622864,
+						-0.0118929994158816,
+						0.0069105992406134492,
+						0.99990521966027734,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_end",
+					"simulated": true,
+					"component_space_trs": [
+						-5.7955332466570297,
+						-4.82008985116481,
+						64.856614489258305,
+						2.7105054312137603e-18,
+						6.9800597051437861e-17,
+						-4.336808689942017e-18,
+						1,
+						1,
+						1,
+						1
+					]
+				}
+			]
+		},
+		{
+			"frame": 60,
+			"seconds": 1,
+			"component_world_translation_cm": "X=0.000 Y=0.000 Z=0.000",
+			"bones": [
+				{
+					"name": "root",
+					"simulated": false,
+					"component_space_trs": [
+						0,
+						0,
+						0,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "C_Prop_Ground_A",
+					"simulated": false,
+					"component_space_trs": [
+						0,
+						0,
+						0,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_00",
+					"simulated": false,
+					"component_space_trs": [
+						-141.49702787399292,
+						0,
+						124.31343793869019,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_01",
+					"simulated": true,
+					"component_space_trs": [
+						-148.29692142265625,
+						0.0021398280751643295,
+						229.65184272197715,
+						0.025782773490307501,
+						0.66494459478879342,
+						0.020831162286996243,
+						0.74615681805508394,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_02",
+					"simulated": true,
+					"component_space_trs": [
+						-219.57787423549144,
+						5.6938859687119248,
+						147.35575986558584,
+						0.093306607965163824,
+						0.83038287880589834,
+						0.012124758144506354,
+						0.5491913525684845,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_end",
+					"simulated": true,
+					"component_space_trs": [
+						-256.50711397445417,
+						18.809182587913142,
+						84.950426729468148,
+						8.6736173798840324e-18,
+						-5.2909066017292592e-17,
+						-2.8622937353617305e-17,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_00",
+					"simulated": true,
+					"component_space_trs": [
+						-159.52648350023821,
+						0.00014596411015843636,
+						75.813862270223623,
+						0.059713421660556577,
+						0.99644545045043698,
+						0.013596528778678512,
+						-0.057843806543008275,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_02",
+					"simulated": true,
+					"component_space_trs": [
+						-239.05465662410126,
+						9.9986826321920397,
+						59.284060546425771,
+						0.13084602072366552,
+						0.87176386612694512,
+						-0.015650709751787555,
+						-0.47187088897329676,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_end",
+					"simulated": true,
+					"component_space_trs": [
+						-273.50087153107143,
+						27.226367532973622,
+						120.83239612672926,
+						-1.3877787807814454e-17,
+						-2.038300084272748e-17,
+						-6.0715321659188233e-18,
+						1,
+						1,
+						1,
+						1
+					]
+				}
+			]
+		},
+		{
+			"frame": 120,
+			"seconds": 2,
+			"component_world_translation_cm": "X=0.000 Y=0.000 Z=0.000",
+			"bones": [
+				{
+					"name": "root",
+					"simulated": false,
+					"component_space_trs": [
+						0,
+						0,
+						0,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "C_Prop_Ground_A",
+					"simulated": false,
+					"component_space_trs": [
+						0,
+						0,
+						0,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_00",
+					"simulated": false,
+					"component_space_trs": [
+						-141.49702787399292,
+						0,
+						124.31343793869019,
+						0,
+						0,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_01",
+					"simulated": true,
+					"component_space_trs": [
+						-148.29180110803514,
+						-0.0084994508260056723,
+						229.60205768968768,
+						-0.052944288574298531,
+						0.32468948330307223,
+						0.013080037425399741,
+						0.94424708332125418,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_02",
+					"simulated": true,
+					"component_space_trs": [
+						-139.22565347488094,
+						-9.423857712073227,
+						121.36727624165196,
+						-0.12788578685104826,
+						0.43343942737883845,
+						0.11721150409519313,
+						0.8843285314987499,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainA_end",
+					"simulated": true,
+					"component_space_trs": [
+						-103.10634287850287,
+						-5.6957027700299001,
+						57.24471970412435,
+						0,
+						5.0306980803327406e-17,
+						0,
+						1,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_00",
+					"simulated": true,
+					"component_space_trs": [
+						-159.52602728011618,
+						-1.0969221917900285e-05,
+						75.814070327195878,
+						-0.069618417078684686,
+						0.36577965898182718,
+						-0.015402040060677911,
+						0.92796621395423984,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_02",
+					"simulated": true,
+					"component_space_trs": [
+						-85.112567449795677,
+						-3.1337321469015511,
+						41.894917533671737,
+						-0.45886586162629545,
+						-0.88682790632481978,
+						0.053073969948437487,
+						0.012709811619633299,
+						1,
+						1,
+						1
+					]
+				},
+				{
+					"name": "chainB_end",
+					"simulated": true,
+					"component_space_trs": [
+						-126.77333474445325,
+						56.29441868538224,
+						43.945683459624249,
+						0,
+						-4.5102810375396972e-17,
+						1.1600963245594894e-17,
+						1,
+						1,
+						1,
+						1
+					]
+				}
+			]
+		}
+	]
+}

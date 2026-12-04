@@ -1,4 +1,8 @@
 #include "Formats/REStrandsReader.h"
+#include "Formats/REGroomPhysics.h"
+#include "Dom/JsonObject.h"
+#include "Serialization/JsonSerializer.h"
+#include "Misc/SecureHash.h"
 #include "HAL/FileManager.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/CommandLine.h"
@@ -29,7 +33,7 @@ bool FREStrandsBoundaryTest::RunTest(const FString&)
 		return false;
 	}
 	TestEqual(TEXT("Two point curve preserved"), Data.CurvePointCounts[0], 2);
-	TestFalse(TEXT("Unknown version"), ReadREStrands(Bytes, TEXT("test.strands.33"), Data, Error));
+	TestFalse(TEXT("Unknown version"), ReadREStrands(Bytes, TEXT("test.strands.34"), Data, Error));
 	Put(220, 0x30000001);
 	TestFalse(TEXT("Segment crosses tip"), ReadREStrands(Bytes, Source, Data, Error));
 	Put(220, 0x30000000);
@@ -169,5 +173,68 @@ bool FREStrandBindingActualTest::RunTest(const FString&)
 			TestFalse(TEXT("Truncated triangle weights"), ReadREStrandBinding(Bytes, File, Mesh, Error));
 		}
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRE9GroomSourceTest, "RE2UE.Groom.RE9.SourceOracle", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE9GroomSourceTest::RunTest(const FString&)
+{
+	const FString Oracle = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_RE9_GROOM_ORACLE"));
+	if (Oracle.IsEmpty())
+	{
+		AddInfo(TEXT("Set RE2UE_RE9_GROOM_ORACLE to compare retail sources."));
+		return true;
+	}
+	FString Json;
+	TSharedPtr<FJsonObject> Root;
+	if (!TestTrue(TEXT("Read oracle"), FFileHelper::LoadFileToString(Json, *Oracle) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Root))) return false;
+	const FString Source = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_SOURCE"));
+	int32 Hair = 0, Bindings = 0, Presets = 0;
+	for (const auto& Pair : Root->Values)
+	{
+		const FString Path = Source / FString(Pair.Key);
+		const auto& Expected = Pair.Value->AsObject();
+		TArray<uint8> Bytes;
+		FString Error;
+		if (!TestTrue(Path, FFileHelper::LoadFileToArray(Bytes, *Path))) return false;
+		if (Path.EndsWith(TEXT(".strands.33")))
+		{
+			FREStrandsData Data;
+			if (!ReadREStrands(Bytes, Path, Data, Error)) { AddError(Error); continue; }
+			const auto Check = [&](const TCHAR* Field, const auto& Values)
+			{
+				const FString Hash = FMD5::HashBytes(reinterpret_cast<const uint8*>(Values.GetData()), uint64(Values.Num()) * sizeof(Values[0]));
+				TestEqual(Path + TEXT(" ") + Field, Hash.ToLower(), Expected->GetStringField(Field));
+			};
+			Check(TEXT("positions"), Data.Positions);
+			Check(TEXT("widths"), Data.PointWidths);
+			Check(TEXT("rootUV"), Data.CurveRootUVs);
+			Check(TEXT("counts"), Data.CurvePointCounts);
+			Check(TEXT("groupIds"), Data.CurveGroupIds);
+			++Hair;
+		}
+		else if (Path.EndsWith(TEXT(".sbd.250925255")))
+		{
+			if (!ReadREStrandBinding(Bytes, Path, Expected->GetStringField(TEXT("mesh")), Error)) AddError(Error);
+			++Bindings;
+		}
+		else
+		{
+			FREGroomPhysics Data;
+			if (!RE2UE::ReadGroomPhysicsPreset(Bytes, Path, Data, Error)) { AddError(Error); continue; }
+			TestEqual(Path, Data.Radius, float(Expected->GetNumberField(TEXT("radius"))));
+			TestEqual(Path, Data.Density, float(Expected->GetNumberField(TEXT("density"))));
+			TestEqual(Path, Data.Bend, float(Expected->GetNumberField(TEXT("bend"))));
+			TestEqual(Path, Data.Stretch, float(Expected->GetNumberField(TEXT("stretch"))));
+			TestEqual(Path, Data.LinearDamping, float(Expected->GetNumberField(TEXT("linearDamping"))));
+			TestEqual(Path, Data.AngularDamping, float(Expected->GetNumberField(TEXT("angularDamping"))));
+			TestEqual(Path, Data.StaticFriction, float(Expected->GetNumberField(TEXT("staticFriction"))));
+			TestEqual(Path, Data.KineticFriction, float(Expected->GetNumberField(TEXT("kineticFriction"))));
+			++Presets;
+		}
+	}
+	TestEqual(TEXT("STRANDS"), Hair, 32);
+	TestEqual(TEXT("SBD"), Bindings, 26);
+	TestEqual(TEXT("GPUS"), Presets, 7);
 	return true;
 }

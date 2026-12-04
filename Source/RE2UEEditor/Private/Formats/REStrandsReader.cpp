@@ -11,15 +11,15 @@ bool ReadREStrands(TConstArrayView<uint8> Bytes, const FString& Source, FREStran
 	}
 	// STRD has no version field. The final resource extension selects the layout.
 	const FString Extension = FPaths::GetExtension(Source);
-	const bool bModern = Extension == TEXT("31");
+	const bool bModern = Extension == TEXT("31") || Extension == TEXT("33");
 	if (!bModern && Extension != TEXT("20"))
 	{
-		return Reader.Fail(TEXT("STRD version"), 0, TEXT("expected .strands.20 or .strands.31"));
+		return Reader.Fail(TEXT("STRD version"), 0, TEXT("expected .strands.20, .strands.31 or .strands.33"));
 	}
 
 	FREStrandsData Result;
-	Result.Version = bModern ? 31 : 20;
-	uint64 Cursor = bModern ? 244 : 188;
+	Result.Version = FCString::Atoi(*Extension);
+	uint64 Cursor = Result.Version == 33 ? 292 : (bModern ? 244 : 188);
 	if (!Reader.Range(0, Cursor, 1, TEXT("STRD header")))
 	{
 		return false;
@@ -164,7 +164,7 @@ bool ReadREStrandBinding(TConstArrayView<uint8> Bytes, const FString& Source, co
 	}
 	const FString Version = FPaths::GetExtension(Source);
 	const uint32 StoredVersion = Reader.Read<uint32>(4, TEXT("SBD version"));
-	const bool bModern = Version == TEXT("251121870") && StoredVersion == 251121870;
+	const bool bModern = (Version == TEXT("251121870") && StoredVersion == 251121870) || (Version == TEXT("250925255") && StoredVersion == 250925255);
 	if (!bModern && !(Version == TEXT("7") && StoredVersion == 0))
 	{
 		return Reader.Fail(TEXT("SBD version"), 4, TEXT("unsupported version or extension mismatch"));

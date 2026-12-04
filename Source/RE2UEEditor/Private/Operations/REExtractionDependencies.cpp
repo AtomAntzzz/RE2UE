@@ -246,7 +246,8 @@ namespace
 					else Plan.Issues.Add({Source, FString(), ContainerError});
 				}
 
-				if (Library.Game == TEXT("PRAGMATA") && bScene && RE2UE::IsPragmataGroomPrefab(FPaths::GetBaseFilename(Source.Mid(Prefix.Len()), false)))
+				const FString Costume = FPaths::GetBaseFilename(Source.Mid(Prefix.Len()), false);
+				if (bScene && ((Library.Game == TEXT("PRAGMATA") && RE2UE::IsPragmataGroomPrefab(Costume)) || (Library.Game == TEXT("RE9") && RE2UE::IsRE9GroomPrefab(Costume))))
 				{
 					TArray<FString> BoundMeshes;
 					for (const FString& Ref : References)
@@ -300,7 +301,7 @@ namespace
 					}
 				}
 			}
-			if (Library.Game == TEXT("RE4") || Library.Game == TEXT("PRAGMATA"))
+			if (Library.Game == TEXT("RE4") || Library.Game == TEXT("PRAGMATA") || Library.Game == TEXT("RE9"))
 			{
 				TArray<FString> GroomSources;
 				for (const FREPakExtractItem& Item : Plan.Items)
@@ -337,7 +338,7 @@ namespace
 						FString ParseError;
 						FREScene Scene;
 						if (!Archives.Read(Resource, Bytes, ParseError) ||
-						    !RE2UE::ReadScene(Bytes, Resource.Mid(Prefix.Len()), Scene, ParseError))
+						    !RE2UE::ReadScene(Bytes, Resource.Mid(Prefix.Len()), Scene, ParseError, nullptr, Library.Game == TEXT("RE9")))
 						{
 							Plan.Issues.Add({Resource, Source, ParseError});
 							continue;

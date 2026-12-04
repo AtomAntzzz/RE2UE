@@ -32,10 +32,10 @@ void RE2UE::PrepareOwnedChain(FREPreparedAsset& Out, const FREAssetLibrary& Libr
 			return;
 		}
 		Out.Files.Add({Path, Bytes.Num(), IFileManager::Get().GetTimeStamp(*Path)});
-		if (bDmc5)
+		if (bDmc5 || Library.Game == TEXT("RE9"))
 		{
 			FREScene Prefab;
-			if (!ReadScene(Bytes, Path, Prefab, Error))
+			if (!ReadScene(Bytes, Path, Prefab, Error, nullptr, Library.Game == TEXT("RE9")))
 			{
 				Report(Path, Error);
 				return;
@@ -46,7 +46,7 @@ void RE2UE::PrepareOwnedChain(FREPreparedAsset& Out, const FREAssetLibrary& Libr
 				{
 					continue;
 				}
-				if (Algo::CountIf(Node.Meshes, [](const FRESceneMesh& Mesh) { return Mesh.bVisible; }) > 1 || Node.EnabledChains.Num() > 1)
+				if (Node.bExternalChainTarget || Node.Meshes.ContainsByPredicate([](const FRESceneMesh& Mesh) { return Mesh.bVisible && Mesh.bSharedSkeleton; }) || Algo::CountIf(Node.Meshes, [](const FRESceneMesh& Mesh) { return Mesh.bVisible; }) > 1 || Node.EnabledChains.Num() > 1)
 				{
 					Report(Path, NSLOCTEXT("RE2UE", "ChainOwnerMultipleEnabledComponents", "Multiple enabled mesh or chain components on the mesh owner.").ToString());
 					return;
@@ -72,7 +72,7 @@ void RE2UE::PrepareOwnedChain(FREPreparedAsset& Out, const FREAssetLibrary& Libr
 	FREAssetEntry Entry;
 	Entry.Key = Entry.Path = References[0];
 	Entry.Type = FPaths::GetExtension(Entry.Path);
-	if (Entry.Type != (Library.Game == TEXT("ONIMUSHA") ? TEXT("chain2") : TEXT("chain")) || Entry.Path.Contains(TEXT("..")) || Entry.Path.Contains(TEXT(":")) || Entry.Path.StartsWith(TEXT("/")))
+	if ((Library.Game == TEXT("RE9") ? Entry.Type != TEXT("chain") && Entry.Type != TEXT("chain2") : Entry.Type != (Library.Game == TEXT("ONIMUSHA") ? TEXT("chain2") : TEXT("chain"))) || Entry.Path.Contains(TEXT("..")) || Entry.Path.Contains(TEXT(":")) || Entry.Path.StartsWith(TEXT("/")))
 	{
 		Report(Entry.Path, NSLOCTEXT("RE2UE", "ChainOwnerInvalidResource", "The chain component has an unsupported resource path.").ToString());
 		return;

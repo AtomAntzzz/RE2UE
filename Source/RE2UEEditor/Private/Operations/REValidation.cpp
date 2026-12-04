@@ -143,7 +143,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	Out.Result.Key = Entry.Key;
 	// Supported prefabs store a standalone object hierarchy. Build it as a level.
 	const bool bPrefabScene = Entry.Type == TEXT("pfb") && (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4") ||
-	    (Library.Game == TEXT("PRAGMATA") && IsPragmataGroomPrefab(Entry.Path)));
+	    (Library.Game == TEXT("PRAGMATA") && IsPragmataGroomPrefab(Entry.Path)) || (Library.Game == TEXT("RE9") && IsRE9GroomPrefab(Entry.Path)));
 	Out.Type = bPrefabScene ? TEXT("scn") : Entry.Type;
 	Out.LogicalPath = Entry.Path;
 	bool bOptionalDependency = false;
@@ -179,8 +179,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	}
 	const bool bDmc5Input = Entry.Type == TEXT("mesh") || Entry.Type == TEXT("mdf2") || Entry.Type == TEXT("tex") || Entry.Type == TEXT("chain") ||
 	    Entry.Type == TEXT("mot") || Entry.Type == TEXT("motbank") || Entry.Type == TEXT("motlist") || Out.Type == TEXT("scn") || Entry.Type == TEXT("motfsm2") || Entry.Type == TEXT("fsmv2");
-	const bool bRE9Input = Entry.Type == TEXT("mesh") || bStandaloneMaterial || bStandaloneTexture || Entry.Type == TEXT("mot") || Entry.Type == TEXT("motlist") || Entry.Type == TEXT("motbank") ||
-	                       Entry.Type == TEXT("motfsm2") || Entry.Type == TEXT("fsmv2");
+	const bool bRE9Input = bPrefabScene || Entry.Type == TEXT("mesh") || bStandaloneMaterial || bStandaloneTexture || Entry.Type == TEXT("mot") || Entry.Type == TEXT("motlist") || Entry.Type == TEXT("motbank") ||
+	                       Entry.Type == TEXT("motfsm2") || Entry.Type == TEXT("fsmv2") || Entry.Type == TEXT("chain") || Entry.Type == TEXT("chain2") || Entry.Type == TEXT("strands");
 	if (!HasImportProfile(Library.Game) || (Library.Game == TEXT("RE9") && !bRE9Input) || (Library.Game == TEXT("DMC5") && !bDmc5Input))
 	{
 		Block(TEXT("UnsupportedProfile"), Entry.Path, NSLOCTEXT("RE2UE", "UnsupportedGameProfile", "This game's asset import profile has not been enabled.").ToString());
@@ -366,7 +366,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	}
 	if (Out.Type == TEXT("scn"))
 	{
-		if (!ReadScene(Bytes, Out.Source, Out.Scene, Error))
+		if (!ReadScene(Bytes, Out.Source, Out.Scene, Error, nullptr, Library.Game == TEXT("RE9") && bPrefabScene))
 		{
 			Block(TEXT("InvalidScene"), Out.Source, Error);
 			return Out;
@@ -864,6 +864,11 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		    {TEXT("StrandHairShader_GradientTexture"), TEXT("M_REGroomGradientTexture")},
 		    {TEXT("StrandHairShader_Emissive"), TEXT("M_REGroomEmissive")}};
 		const FString* Parent = Parents.Find(Master);
+		if (Library.Game == TEXT("RE9") && (Master == TEXT("StrandHairShader_GradientTexture_stamp") || Master == TEXT("StrandHairShader_GradientTexture_Double") || Master == TEXT("StrandHairShader_GradientTexture_stamp_Double")))
+		{
+			Parent = Parents.Find(TEXT("StrandHairShader_GradientTexture"));
+			Block(TEXT("GroomGradientApproximation"), Source, TEXT("The Hair parent renders the primary color gradient. Dynamic stamps and secondary gradient blending are not reproduced."));
+		}
 		if (!Parent)
 		{
 			Block(TEXT("UnknownGroomShader"), Source, M.Data.Master);
@@ -882,7 +887,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		for (const auto& Pair : M.Data.Textures)
 		{
 			const FString Logical = Pair.Value.ToLower();
-			const bool bColor = Pair.Key != TEXT("TransColorMaskMap");
+			const bool bColor = Pair.Key != TEXT("TransColorMaskMap") && Pair.Key != TEXT("MaskMap");
 			if (Texture(Logical, bColor, {}, {}))
 			{
 				const FName Slot(*Pair.Key);
@@ -915,7 +920,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 			{
 				PrepareOwnedGrooms(Out, Library, Binding);
 			}
-			if (MeshOptions.bImportOwnedChainPhysics && bDecode && !bSceneContext && Mode == EREMeshReadMode::Full && (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4") || Library.Game == TEXT("ONIMUSHA") || Library.Game == TEXT("PRAGMATA")) && !Out.Mesh.Bones.IsEmpty())
+			if (MeshOptions.bImportOwnedChainPhysics && bDecode && !bSceneContext && Mode == EREMeshReadMode::Full && (Library.Game == TEXT("RE9") || Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4") || Library.Game == TEXT("ONIMUSHA") || Library.Game == TEXT("PRAGMATA")) && !Out.Mesh.Bones.IsEmpty())
 			{
 				PrepareOwnedChain(Out, Library, Binding, MaterialResolver);
 			}

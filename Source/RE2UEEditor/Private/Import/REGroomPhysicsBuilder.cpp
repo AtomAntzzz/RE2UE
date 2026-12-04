@@ -17,7 +17,7 @@ void RE2UE::ApplyGroomPhysics(UGroomAsset& Groom, const FREGroomPhysics& Source)
 		}
 		auto& Solver = Group.SolverSettings;
 		Solver.EnableSimulation = Source.bEnabled;
-		if (!Source.bEnabled)
+		if (!Source.bEnabled && !Source.bModern)
 		{
 			continue;
 		}
