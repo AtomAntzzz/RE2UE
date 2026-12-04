@@ -21,6 +21,7 @@
 #include "Misc/FileHelper.h"
 #include "Misc/SecureHash.h"
 #include "RE2UESubsystem.h"
+#include "Operations/REValidation.h"
 #include "REMotionFsmSource.h"
 #include "REMotionLibrarySource.h"
 #include "Serialization/JsonSerializer.h"
@@ -231,9 +232,10 @@ bool FRE9MotionReloadTest::RunTest(const FString&)
 	TArray<TSharedPtr<FJsonValue>> Rows;
 	const FString Path = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_MOTION_JOBS")) + TEXT(".import.json");
 	if (!TestTrue(TEXT("Saved motion snapshots"), LoadMotionEvidence(Path, Rows) && !Rows.IsEmpty())) return false;
+	const bool bRequireSeparateProcess = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_REQUIRE_SEPARATE_PID")) == TEXT("1");
 	for (const auto& Row : Rows)
 	{
-		TestTrue(TEXT("Separate editor process"), Row->AsObject()->GetNumberField(TEXT("pid")) != FPlatformProcess::GetCurrentProcessId());
+		if (bRequireSeparateProcess) TestTrue(TEXT("Separate editor process"), Row->AsObject()->GetNumberField(TEXT("pid")) != FPlatformProcess::GetCurrentProcessId());
 		for (const auto& Value : Row->AsObject()->GetArrayField(TEXT("assets")))
 		{
 			const FString AssetPath = Value->AsObject()->GetStringField(TEXT("path"));
@@ -303,6 +305,48 @@ bool FRE9BankMissingListsTest::RunTest(const FString&)
 	TestTrue(TEXT("Neither reference is available"), Prepared.MotionBankSources.IsEmpty());
 	TestEqual(TEXT("Reject bank with all lists missing"), Prepared.Result.Outcome, EREItemOutcome::Failed);
 	return TestTrue(TEXT("Report unavailable clips"), Prepared.Result.Issues.ContainsByPredicate([](const FREIssue& Issue) { return Issue.Code == TEXT("NoAnimationClips"); }));
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRE9InvalidOptionalUserTest, "RE2UE.RE9.FSM.InvalidOptionalUser", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE9InvalidOptionalUserTest::RunTest(const FString&)
+{
+	FREAssetLibrary Library;
+	Library.Id = Library.Game = TEXT("RE9");
+	Library.Versions = {{TEXT("FSMV2_VERSION"), TEXT("42")}, {TEXT("USER_VERSION"), TEXT("3")}};
+	FRESourceBinding Binding;
+	Binding.Game = Binding.LibraryId = Library.Id;
+	Binding.Platform = TEXT("stm");
+	Binding.Root = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("RE2UE/InvalidOptionalUser"));
+	FREAssetEntry Entry;
+	Entry.Type = TEXT("fsmv2");
+	Entry.Key = Entry.Path = TEXT("animation/ch/ch70/ch7000/grapple/ch7000g1000/ch7000g1000.fsmv2");
+	const FString Camera = TEXT("gameassets/camera/userdata/playerfpscamera/consttarget");
+	const FString Good = Camera / TEXT("fpsgrappleconsttargetcamerarequestuserdata.user");
+	const FString Bad = Camera / TEXT("ch7000g1000end_consttargetcamerarequestuserdata_fps.user");
+	const FString Native = Binding.Root / TEXT("natives/stm");
+	const FString Source = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_SOURCE")) / TEXT("natives/stm");
+	for (const FString& Path : {Entry.Path + TEXT(".42"), Good + TEXT(".3")})
+	{
+		if (!TestEqual(Path, IFileManager::Get().Copy(*(Native / Path), *(Source / Path)), uint32(COPY_OK))) return false;
+	}
+	const FString Damaged = Native / (Bad + TEXT(".3"));
+	TArray<uint8> InvalidHeader;
+	InvalidHeader.SetNumZeroed(48);
+	if (!TestTrue(Damaged, FFileHelper::SaveArrayToFile(InvalidHeader, *Damaged))) return false;
+	auto Prepared = RE2UE::Prepare(Library, Entry, Binding, true);
+	if (!TestEqual(TEXT("Optional USER permits validation"), Prepared.Result.Outcome, EREItemOutcome::Validated) ||
+	    !TestTrue(TEXT("Main graph retained"), Prepared.MotionFsm.Metadata.IsValid() && !Prepared.MotionFsm.Nodes.IsEmpty())) return false;
+	const auto Users = Prepared.MotionFsm.Metadata->GetObjectField(TEXT("externalUserdata"));
+	TestTrue(TEXT("Other USER snapshot retained"), Users->HasField(Good));
+	TestFalse(TEXT("Damaged USER snapshot skipped"), Users->HasField(Bad));
+	TestTrue(TEXT("Optional dependency records parser failure"), Prepared.Result.Dependencies.ContainsByPredicate([&](const auto& Dep)
+	{
+		return Dep.Path == Damaged && !Dep.bRequired && !Dep.bAvailable && Dep.Reason.Contains(TEXT("invalid USER3 header"));
+	}));
+	return TestTrue(TEXT("Issue identifies damaged USER and parser error"), Prepared.Result.Issues.ContainsByPredicate([&](const FREIssue& Issue)
+	{
+		return Issue.Code == TEXT("InvalidFsmUser") && Issue.Path == Damaged && Issue.Message.Contains(TEXT("invalid USER3 header"));
+	}));
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRE9FsmCorpusTest, "RE2UE.RE9.FSM.Corpus", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)

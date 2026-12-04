@@ -322,6 +322,15 @@
 				},
 				{
 					"Source": {
+						"Text": "A world-space groom collider was skipped."
+					},
+					"Translation": {
+						"Text": "A world-space groom collider was skipped."
+					},
+					"Key": "GroomWorldSpaceColliderSkipped"
+				},
+				{
+					"Source": {
 						"Text": "Add"
 					},
 					"Translation": {
@@ -427,6 +436,15 @@
 						"Text": "An earlier selected group already uses a bone in this chain."
 					},
 					"Key": "ChainBoneOverlap"
+				},
+				{
+					"Source": {
+						"Text": "An enabled mesh on the chain owner uses a shared skeleton."
+					},
+					"Translation": {
+						"Text": "An enabled mesh on the chain owner uses a shared skeleton."
+					},
+					"Key": "ChainOwnerSharedSkeleton"
 				},
 				{
 					"Source": {
@@ -544,6 +562,15 @@
 						"Text": "Archives"
 					},
 					"Key": "ExtractArchivesClean"
+				},
+				{
+					"Source": {
+						"Text": "Area light shape and effective range use Unreal rectangular light defaults."
+					},
+					"Translation": {
+						"Text": "Area light shape and effective range use Unreal rectangular light defaults."
+					},
+					"Key": "Re9AreaLightDefaults"
 				},
 				{
 					"Source": {
@@ -1885,6 +1912,15 @@
 						"Text": "Could not load the selected mesh to read its current assignments."
 					},
 					"Key": "UnavailableChainAssignment"
+				},
+				{
+					"Source": {
+						"Text": "Could not read FSM userdata."
+					},
+					"Translation": {
+						"Text": "Could not read FSM userdata."
+					},
+					"Key": "FsmUserUnreadable"
 				},
 				{
 					"Source": {
@@ -7540,6 +7576,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The Hair parent renders the primary color gradient. Dynamic stamps and secondary gradient blending are not reproduced."
+					},
+					"Translation": {
+						"Text": "The Hair parent renders the primary color gradient. Dynamic stamps and secondary gradient blending are not reproduced."
+					},
+					"Key": "GroomGradientApproximation"
+				},
+				{
+					"Source": {
 						"Text": "The MDF contains no material definitions to import."
 					},
 					"Translation": {
@@ -7600,6 +7645,15 @@
 						"Text": "The chain component has an unsupported resource path."
 					},
 					"Key": "ChainOwnerInvalidResource"
+				},
+				{
+					"Source": {
+						"Text": "The chain component targets an external object."
+					},
+					"Translation": {
+						"Text": "The chain component targets an external object."
+					},
+					"Key": "ChainOwnerExternalTarget"
 				},
 				{
 					"Source": {
@@ -7690,6 +7744,15 @@
 						"Text": "The group has no nodes."
 					},
 					"Key": "ChainGroupHasNoNodes"
+				},
+				{
+					"Source": {
+						"Text": "The iris and sclera textures use the static V3 eye approximation. Lens depth, view-dependent reflections and the original UV projections are unverified."
+					},
+					"Translation": {
+						"Text": "The iris and sclera textures use the static V3 eye approximation. Lens depth, view-dependent reflections and the original UV projections are unverified."
+					},
+					"Key": "Re9TitleEyeApproximation"
 				},
 				{
 					"Source": {

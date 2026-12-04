@@ -286,10 +286,15 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 					TArray<uint8> UserBytes;
 					TSharedPtr<FJsonObject> User;
 					TArray<FString> Paths;
-					if (!FFileHelper::LoadFileToArray(UserBytes, *DependencySource) || !ReadRe9FsmUser(UserBytes, DependencySource, User, Paths, Error))
+					const bool bLoaded = FFileHelper::LoadFileToArray(UserBytes, *DependencySource);
+					if (!bLoaded || !ReadRe9FsmUser(UserBytes, DependencySource, User, Paths, Error))
 					{
-						Block(TEXT("InvalidFsmUser"), DependencySource, Error.IsEmpty() ? TEXT("Could not read FSM userdata") : Error);
-						return Out;
+						Dependency.bAvailable = false;
+						Dependency.Reason = bLoaded ? Error : NSLOCTEXT("RE2UE", "FsmUserUnreadable", "Could not read FSM userdata.").ToString();
+						Issue(Out.Result, TEXT("InvalidFsmUser"), TEXT("Validate"), DependencySource, Dependency.Reason,
+						    NSLOCTEXT("RE2UE", "ExtractFsmReferences", "Extract referenced resources before reproducing the corresponding source behavior.").ToString(), false);
+						Out.Result.Dependencies.Add(MoveTemp(Dependency));
+						continue;
 					}
 					ExternalUsers->SetObjectField(Reference, User);
 					for (const FString& Path : Paths)
@@ -867,7 +872,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		if (Library.Game == TEXT("RE9") && (Master == TEXT("StrandHairShader_GradientTexture_stamp") || Master == TEXT("StrandHairShader_GradientTexture_Double") || Master == TEXT("StrandHairShader_GradientTexture_stamp_Double")))
 		{
 			Parent = Parents.Find(TEXT("StrandHairShader_GradientTexture"));
-			Block(TEXT("GroomGradientApproximation"), Source, TEXT("The Hair parent renders the primary color gradient. Dynamic stamps and secondary gradient blending are not reproduced."));
+			Block(TEXT("GroomGradientApproximation"), Source, NSLOCTEXT("RE2UE", "GroomGradientApproximation", "The Hair parent renders the primary color gradient. Dynamic stamps and secondary gradient blending are not reproduced.").ToString());
 		}
 		if (!Parent)
 		{

@@ -146,52 +146,57 @@ bool FRE4BrowserAcceptance::CheckBrowser(const FString& Game, const FString& Pat
 			{
 				TestEqual(Id, Installed.FilterByPredicate([&](const auto& Lib) { return Lib.Id == Id; }).Num(), 1);
 			}
-			auto* Settings = GetMutableDefault<URE2UEBrowserSettings>();
-			const auto Original = Settings->DefaultVisibleAssetTypes;
-			FPropertyChangedEvent Changed(FindFProperty<FProperty>(Settings->GetClass(), GET_MEMBER_NAME_CHECKED(URE2UEBrowserSettings, DefaultVisibleAssetTypes)));
-			Settings->DefaultVisibleAssetTypes = {TEXT("strands"), TEXT("mot"), TEXT("scn")};
-			Settings->OnSettingChanged().Broadcast(Settings, Changed);
-			Browser->Navigate(FString());
-			Browser->FilterQuery.bRecursive = true;
-			Browser->FilterValues[0].Reset();
-			for (const TCHAR* Type : {TEXT("strands"), TEXT("mot")}) Browser->FilterValues[0].Add(Type, true);
-			Browser->ApplyFilters();
-			for (const TCHAR* Type : {TEXT("strands"), TEXT("mot")})
 			{
-				TestTrue(Type, Browser->Visible.ContainsByPredicate([&](const auto& E) { return E->Type == Type; }));
-			}
-			TestFalse(TEXT("Two-type filter excludes scenes"), Browser->Visible.ContainsByPredicate([](const auto& E) { return E->Type == TEXT("scn"); }));
-			Browser->FilterValues[0].Add(TEXT("scn"), true);
-			Browser->ApplyFilters();
-			TestTrue(TEXT("Project defaults expose all three types"), Browser->Visible.Num() > 6300);
-			for (const TCHAR* Type : {TEXT("strands"), TEXT("scn"), TEXT("mot")})
-			{
-				const auto* Match = Browser->Library->Entries.FindByPredicate([&](const auto& E) { return E->Type == Type && (E->Type != TEXT("strands") || E->Path.Contains(TEXT("ch0253"))) && (E->Type != TEXT("scn") || E->Path == TEXT("develop/autoplay/scene/autoplay.scn")); });
-				if (!TestNotNull(Type, Match)) return false;
-				auto Row = Browser->MakeListRow(*Match, Browser->AssetListView.ToSharedRef())->AsWidget();
-				const FSlateBrush* Expected = (*Match)->Type == TEXT("strands")
-				    ? FSlateIcon(TEXT("Groom"), TEXT("ClassIcon.GroomAsset")).GetIcon()
-				    : FAppStyle::GetBrush((*Match)->Type == TEXT("scn") ? TEXT("ClassIcon.World") : TEXT("ClassIcon.AnimSequence"));
-				TArray<TSharedRef<SWidget>> Pending{Row};
-				bool bIcon = false;
-				while (!Pending.IsEmpty() && !bIcon)
+				auto* Settings = GetMutableDefault<URE2UEBrowserSettings>();
+				const auto Original = Settings->DefaultVisibleAssetTypes;
+				FPropertyChangedEvent Changed(FindFProperty<FProperty>(Settings->GetClass(), GET_MEMBER_NAME_CHECKED(URE2UEBrowserSettings, DefaultVisibleAssetTypes)));
+				ON_SCOPE_EXIT
 				{
-					const auto Widget = Pending.Pop();
-					if (Widget->GetTypeAsString() == TEXT("SImage")) bIcon = FREBrowserIconProbe::Brush(*StaticCastSharedRef<SImage>(Widget)) == Expected;
-					auto* Children = Widget->GetChildren();
-					for (int32 Index = 0; Index < Children->Num(); ++Index) Pending.Add(Children->GetChildAt(Index));
-				}
-				TestTrue(FString(Type) + TEXT(" native icon"), bIcon);
-				const auto ToolTip = Row->GetToolTip();
-				if (TestTrue(TEXT("Native card has tooltip"), ToolTip.IsValid()))
+					Settings->DefaultVisibleAssetTypes = Original;
+					Settings->OnSettingChanged().Broadcast(Settings, Changed);
+				};
+				Settings->DefaultVisibleAssetTypes = {TEXT("strands"), TEXT("mot"), TEXT("scn")};
+				Settings->OnSettingChanged().Broadcast(Settings, Changed);
+				Browser->Navigate(FString());
+				Browser->FilterQuery.bRecursive = true;
+				Browser->FilterValues[0].Reset();
+				for (const TCHAR* Type : {TEXT("strands"), TEXT("mot")}) Browser->FilterValues[0].Add(Type, true);
+				Browser->ApplyFilters();
+				for (const TCHAR* Type : {TEXT("strands"), TEXT("mot")})
 				{
-					ToolTip->OnOpening();
-					TestFalse(TEXT("Tooltip resolves the installed source key"), ToolTip->IsEmpty());
-					ToolTip->OnClosed();
+					TestTrue(Type, Browser->Visible.ContainsByPredicate([&](const auto& E) { return E->Type == Type; }));
+				}
+				TestFalse(TEXT("Two-type filter excludes scenes"), Browser->Visible.ContainsByPredicate([](const auto& E) { return E->Type == TEXT("scn"); }));
+				Browser->FilterValues[0].Add(TEXT("scn"), true);
+				Browser->ApplyFilters();
+				TestTrue(TEXT("Project defaults expose all three types"), Browser->Visible.Num() > 6300);
+				for (const TCHAR* Type : {TEXT("strands"), TEXT("scn"), TEXT("mot")})
+				{
+					const auto* Match = Browser->Library->Entries.FindByPredicate([&](const auto& E) { return E->Type == Type && (E->Type != TEXT("strands") || E->Path.Contains(TEXT("ch0253"))) && (E->Type != TEXT("scn") || E->Path == TEXT("develop/autoplay/scene/autoplay.scn")); });
+					if (!TestNotNull(Type, Match)) return false;
+					auto Row = Browser->MakeListRow(*Match, Browser->AssetListView.ToSharedRef())->AsWidget();
+					const FSlateBrush* Expected = (*Match)->Type == TEXT("strands")
+					    ? FSlateIcon(TEXT("Groom"), TEXT("ClassIcon.GroomAsset")).GetIcon()
+					    : FAppStyle::GetBrush((*Match)->Type == TEXT("scn") ? TEXT("ClassIcon.World") : TEXT("ClassIcon.AnimSequence"));
+					TArray<TSharedRef<SWidget>> Pending{Row};
+					bool bIcon = false;
+					while (!Pending.IsEmpty() && !bIcon)
+					{
+						const auto Widget = Pending.Pop();
+						if (Widget->GetTypeAsString() == TEXT("SImage")) bIcon = FREBrowserIconProbe::Brush(*StaticCastSharedRef<SImage>(Widget)) == Expected;
+						auto* Children = Widget->GetChildren();
+						for (int32 Index = 0; Index < Children->Num(); ++Index) Pending.Add(Children->GetChildAt(Index));
+					}
+					TestTrue(FString(Type) + TEXT(" native icon"), bIcon);
+					const auto ToolTip = Row->GetToolTip();
+					if (TestTrue(TEXT("Native card has tooltip"), ToolTip.IsValid()))
+					{
+						ToolTip->OnOpening();
+						TestFalse(TEXT("Tooltip resolves the installed source key"), ToolTip->IsEmpty());
+						ToolTip->OnClosed();
+					}
 				}
 			}
-			Settings->DefaultVisibleAssetTypes = Original;
-			Settings->OnSettingChanged().Broadcast(Settings, Changed);
 			Browser->LoadAssetLibrary(Browser->Library->PackagePath, false);
 			Browser->Loading.Wait();
 			Browser->Tick(FGeometry(), 0, 0);

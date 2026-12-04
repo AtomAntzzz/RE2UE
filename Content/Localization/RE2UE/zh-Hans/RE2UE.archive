@@ -322,6 +322,15 @@
 				},
 				{
 					"Source": {
+						"Text": "A world-space groom collider was skipped."
+					},
+					"Translation": {
+						"Text": "已跳过使用世界空间坐标的毛发碰撞体。"
+					},
+					"Key": "GroomWorldSpaceColliderSkipped"
+				},
+				{
+					"Source": {
 						"Text": "Add"
 					},
 					"Translation": {
@@ -427,6 +436,15 @@
 						"Text": "源文件中靠前的已选链组已占用链中的一根骨骼。"
 					},
 					"Key": "ChainBoneOverlap"
+				},
+				{
+					"Source": {
+						"Text": "An enabled mesh on the chain owner uses a shared skeleton."
+					},
+					"Translation": {
+						"Text": "链所属对象上有一个已启用的网格体使用共享骨架。"
+					},
+					"Key": "ChainOwnerSharedSkeleton"
 				},
 				{
 					"Source": {
@@ -544,6 +562,15 @@
 						"Text": "归档包"
 					},
 					"Key": "ExtractArchivesClean"
+				},
+				{
+					"Source": {
+						"Text": "Area light shape and effective range use Unreal rectangular light defaults."
+					},
+					"Translation": {
+						"Text": "面积光的形状和有效范围使用虚幻引擎矩形光源的默认值。"
+					},
+					"Key": "Re9AreaLightDefaults"
 				},
 				{
 					"Source": {
@@ -1885,6 +1912,15 @@
 						"Text": "无法加载所选网格以读取挂载设置。"
 					},
 					"Key": "UnavailableChainAssignment"
+				},
+				{
+					"Source": {
+						"Text": "Could not read FSM userdata."
+					},
+					"Translation": {
+						"Text": "无法读取状态机的用户数据。"
+					},
+					"Key": "FsmUserUnreadable"
 				},
 				{
 					"Source": {
@@ -7558,6 +7594,15 @@
 				},
 				{
 					"Source": {
+						"Text": "The Hair parent renders the primary color gradient. Dynamic stamps and secondary gradient blending are not reproduced."
+					},
+					"Translation": {
+						"Text": "毛发母材质会渲染主颜色渐变，尚未还原动态印记和次级渐变混合。"
+					},
+					"Key": "GroomGradientApproximation"
+				},
+				{
+					"Source": {
 						"Text": "The MDF contains no material definitions to import."
 					},
 					"Translation": {
@@ -7618,6 +7663,15 @@
 						"Text": "物理链组件的资源路径不受支持。"
 					},
 					"Key": "ChainOwnerInvalidResource"
+				},
+				{
+					"Source": {
+						"Text": "The chain component targets an external object."
+					},
+					"Translation": {
+						"Text": "链组件的目标是外部对象。"
+					},
+					"Key": "ChainOwnerExternalTarget"
 				},
 				{
 					"Source": {
@@ -7690,6 +7744,15 @@
 						"Text": "链组没有节点。"
 					},
 					"Key": "ChainGroupHasNoNodes"
+				},
+				{
+					"Source": {
+						"Text": "The iris and sclera textures use the static V3 eye approximation. Lens depth, view-dependent reflections and the original UV projections are unverified."
+					},
+					"Translation": {
+						"Text": "虹膜和巩膜贴图使用 V3 眼部材质的静态近似效果。晶状体深度、随视角变化的反射以及原始 UV 投影均未经验证。"
+					},
+					"Key": "Re9TitleEyeApproximation"
 				},
 				{
 					"Source": {

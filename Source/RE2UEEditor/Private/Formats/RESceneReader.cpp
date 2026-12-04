@@ -592,7 +592,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 							if (!R.Read<uint8>(W[1], TEXT("enabled"))) continue;
 							if (!R.Read<uint8>(W[bSphere ? 4 : 5], TEXT("follow parent")))
 							{
-								Scene.Diagnostics.AddUnique(TEXT("A world-space groom collider was skipped."));
+								Scene.Diagnostics.AddUnique(NSLOCTEXT("RE2UE", "GroomWorldSpaceColliderSkipped", "A world-space groom collider was skipped.").ToString());
 								continue;
 							}
 							auto& Shape = P.Capsules.AddDefaulted_GetRef();
@@ -644,7 +644,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 					else
 					{
 						Light.bShadow = Flag(28);
-						Scene.Diagnostics.AddUnique(TEXT("Area light shape and effective range use Unreal rectangular light defaults."));
+						Scene.Diagnostics.AddUnique(NSLOCTEXT("RE2UE", "Re9AreaLightDefaults", "Area light shape and effective range use Unreal rectangular light defaults.").ToString());
 					}
 				}
 				else if (bRe4)

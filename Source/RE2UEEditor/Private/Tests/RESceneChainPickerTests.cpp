@@ -4,14 +4,77 @@
 #include "Engine/SkeletalMesh.h"
 #include "Framework/Application/SlateApplication.h"
 #include "ImageUtils.h"
+#include "Import/REAssetBuilder.h"
+#include "Engine/Level.h"
+#include "Engine/World.h"
+#include "Misc/PackageName.h"
 #include "Misc/FileHelper.h"
 #include "RHI.h"
 #include "Widgets/Input/SSearchBox.h"
 #include "Widgets/SWindow.h"
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRESceneChainPickerSelectionTest, "RE2UE.UI.SceneChainPicker.Selection", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
-bool FRESceneChainPickerSelectionTest::RunTest(const FString&)
+IMPLEMENT_COMPLEX_AUTOMATION_TEST(FRESceneChainPickerSelectionTest, "RE2UE.UI.SceneChainPicker", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+void FRESceneChainPickerSelectionTest::GetTests(TArray<FString>& Names, TArray<FString>& Commands) const
 {
+	Names = {TEXT("Selection"), TEXT("RE9.Scene"), TEXT("RE9.Prefab")};
+	Commands = {TEXT("Selection"), TEXT("light/scene/chap4/stagelight/chap4_00_light_pt_param.scn"),
+	    TEXT("animation/ch/ch02/ch0200/grapple/ch0200g6000/ch0200g6000.pfb")};
+}
+
+bool FRESceneChainPickerSelectionTest::RunTest(const FString& Case)
+{
+	if (Case != TEXT("Selection"))
+	{
+		auto Library = MakeShared<FREAssetLibrary>();
+		Library->Id = Library->Game = TEXT("RE9");
+		Library->Versions = {{TEXT("SCN_VERSION"), TEXT("21")}, {TEXT("PFB_VERSION"), TEXT("18")}};
+		FRESourceBinding Binding;
+		Binding.LibraryId = Library->Id;
+		Binding.Game = Library->Game;
+		Binding.Platform = TEXT("stm");
+		Binding.Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_SOURCE"));
+		auto Entry = MakeShared<FREAssetEntry>();
+		Entry->Key = Entry->Path = Case;
+		Entry->Type = FPaths::GetExtension(Case);
+		Library->ByKey.Add(Case, Entry);
+		FREOperationRequest Request;
+		Request.Mode = EREImportMode::Flat;
+		Request.FlatTarget = TEXT("/Game/RE9Acceptance/ScenePicker");
+		Request.bReplaceExisting = true;
+		Request.SceneOptions.bImportMeshes = false;
+		auto Picker = SNew(SRESceneChainPicker).Library(Library).Binding(Binding).AssetKeys(TArray<FString>{Case}).SceneSettings(&Request.SceneOptions);
+		Picker->Preview.Wait();
+		Picker->PublishPreview(0.f);
+		if (!TestTrue(Case + Picker->GetValidationError().ToString(), Picker->GetValidationError().IsEmpty()) ||
+		    !TestEqual(TEXT("Source and three scene nodes"), Picker->Rows.Num(), 4)) return false;
+		const auto* Found = Picker->Rows.FindByPredicate([](const auto& Row) { return Row->Children.IsEmpty(); });
+		if (!TestNotNull(TEXT("Selectable leaf"), Found)) return false;
+		const auto Leaf = *Found;
+		Picker->SelectSubtree(Picker->Sources[0], false);
+		TestFalse(TEXT("Empty selection blocks import"), Picker->GetValidationError().IsEmpty());
+		Picker->SelectSubtree(Leaf, true);
+		if (!TestTrue(TEXT("Selected node enables import"), Picker->GetValidationError().IsEmpty())) return false;
+		const auto& Excluded = Request.SceneOptions.NodeSelections.FindChecked(Case).ExcludedIndices;
+		TestEqual(TEXT("Other two nodes are excluded"), Excluded.Num(), 2);
+		TestFalse(TEXT("Selected leaf is included"), Excluded.Contains(Leaf->Index));
+		auto Prepared = RE2UE::Prepare(*Library, *Entry, Binding, true, nullptr, nullptr, {}, false, EREMeshReadMode::Full, false, &Request);
+		if (!TestEqual(TEXT("Validate selected hierarchy"), Prepared.Result.Outcome, EREItemOutcome::Validated)) return false;
+		TSet<FString> Completed;
+		auto Result = Prepared.Result;
+		if (!TestTrue(TEXT("Import selected hierarchy"), RE2UE::ImportPrepared(Prepared, Request, Completed, Result))) return false;
+		TestTrue(TEXT("Saved level"), IFileManager::Get().FileExists(*FPackageName::LongPackageNameToFilename(Result.MainAsset, FPackageName::GetMapPackageExtension())));
+		auto* World = Cast<UWorld>(RE2UE::ExistingAsset(Result.MainAsset));
+		if (!TestNotNull(TEXT("Imported world"), World)) return false;
+		const int32 SceneActors = World->PersistentLevel->Actors.FilterByPredicate([](const auto& Actor)
+		{
+			return Actor && Actor->Tags.Contains(TEXT("RE2UE.SceneNode"));
+		}).Num();
+		TestEqual(TEXT("Level contains only the leaf and its transform ancestors"), SceneActors, Entry->Type == TEXT("scn") ? 1 : 2);
+		return TestTrue(TEXT("Level contains the selected node"), World->PersistentLevel->Actors.ContainsByPredicate([&](const auto& Actor)
+		{
+			return Actor && Actor->Tags.Contains(TEXT("RE2UE.SceneNode")) && Leaf->Label == FString::Printf(TEXT("[%d] %s"), Leaf->Index, *Actor->GetActorLabel());
+		}));
+	}
 	FRESceneImportSettings Settings;
 	auto Picker = SNew(SRESceneChainPicker).SceneSettings(&Settings);
 	TestFalse(TEXT("Source validation is pending before the first Slate update"), Picker->GetValidationError().IsEmpty());

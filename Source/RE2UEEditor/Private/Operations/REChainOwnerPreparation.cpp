@@ -46,7 +46,17 @@ void RE2UE::PrepareOwnedChain(FREPreparedAsset& Out, const FREAssetLibrary& Libr
 				{
 					continue;
 				}
-				if (Node.bExternalChainTarget || Node.Meshes.ContainsByPredicate([](const FRESceneMesh& Mesh) { return Mesh.bVisible && Mesh.bSharedSkeleton; }) || Algo::CountIf(Node.Meshes, [](const FRESceneMesh& Mesh) { return Mesh.bVisible; }) > 1 || Node.EnabledChains.Num() > 1)
+				if (Node.bExternalChainTarget)
+				{
+					Report(Path, NSLOCTEXT("RE2UE", "ChainOwnerExternalTarget", "The chain component targets an external object.").ToString());
+					return;
+				}
+				if (Node.Meshes.ContainsByPredicate([](const FRESceneMesh& Mesh) { return Mesh.bVisible && Mesh.bSharedSkeleton; }))
+				{
+					Report(Path, NSLOCTEXT("RE2UE", "ChainOwnerSharedSkeleton", "An enabled mesh on the chain owner uses a shared skeleton.").ToString());
+					return;
+				}
+				if (Algo::CountIf(Node.Meshes, [](const FRESceneMesh& Mesh) { return Mesh.bVisible; }) > 1 || Node.EnabledChains.Num() > 1)
 				{
 					Report(Path, NSLOCTEXT("RE2UE", "ChainOwnerMultipleEnabledComponents", "Multiple enabled mesh or chain components on the mesh owner.").ToString());
 					return;

@@ -127,7 +127,7 @@ bool SRESceneChainPicker::ReadSource(const FREAssetLibrary& Library, const FRESo
 	if (bScene)
 	{
 		FREScene Scene;
-		if (!RE2UE::ReadScene(Bytes, Path, Scene, Error, &Stop))
+		if (!RE2UE::ReadScene(Bytes, Path, Scene, Error, &Stop, Library.Game == TEXT("RE9")))
 		{
 			return false;
 		}
