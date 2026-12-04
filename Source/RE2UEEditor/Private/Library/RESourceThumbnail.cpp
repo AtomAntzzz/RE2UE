@@ -146,7 +146,7 @@ bool DrawScene(const FREAssetLibrary& Library, const FREAssetEntry& Entry, const
 	}
 	FREPreparedAsset Scene;
 	Scene.LogicalPath = Entry.Path;
-	if (!RE2UE::ReadScene(Bytes, File, Scene.Scene, Error)) return false;
+	if (!RE2UE::ReadScene(Bytes, File, Scene.Scene, Error, nullptr, Library.Game == TEXT("RE9"))) return false;
 	RE2UE::ExpandNestedScenes(Scene, Library, Binding);
 	if (!Scene.Result.Issues.IsEmpty())
 	{

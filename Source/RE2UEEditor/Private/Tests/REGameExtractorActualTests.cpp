@@ -157,21 +157,40 @@ bool FREGameExtractorActualTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRE4ExtractorPurposesTest, "RE2UE.RE4.Pak.ExtractorPurposesAndIsolation", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
-bool FRE4ExtractorPurposesTest::RunTest(const FString&)
+class FRE4ExtractorPurposesTest : public FAutomationTestBase
 {
-	const FString Input = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_RE4_PAK_PURPOSES"));
-	if (Input.IsEmpty()) { AddInfo(TEXT("Set RE2UE_RE4_PAK_PURPOSES to the real installed fixtures.")); return true; }
+public:
+	using FAutomationTestBase::FAutomationTestBase;
+protected:
+	bool CheckPurposes(const FString& Game);
+};
+
+IMPLEMENT_CUSTOM_SIMPLE_AUTOMATION_TEST(FRE4InstalledPak, FRE4ExtractorPurposesTest, "RE2UE.RE4.Pak.ExtractorPurposesAndIsolation", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE4InstalledPak::RunTest(const FString&)
+{
+	return CheckPurposes(TEXT("RE4"));
+}
+
+IMPLEMENT_CUSTOM_SIMPLE_AUTOMATION_TEST(FRE9InstalledPak, FRE4ExtractorPurposesTest, "RE2UE.RE9.Pak.ExtractorPurposesAndIsolation", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE9InstalledPak::RunTest(const FString&)
+{
+	return CheckPurposes(TEXT("RE9"));
+}
+
+bool FRE4ExtractorPurposesTest::CheckPurposes(const FString& Game)
+{
+	const FString Input = FPlatformMisc::GetEnvironmentVariable(*(TEXT("RE2UE_") + Game + TEXT("_PAK_PURPOSES")));
+	if (Input.IsEmpty()) { AddInfo(TEXT("Installed PAK fixtures not configured.")); return true; }
 	FString Text, Error;
 	TSharedPtr<FJsonObject> Data;
 	if (!TestTrue(TEXT("Read real PAK samples"), FFileHelper::LoadFileToString(Text, *Input) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Data))) return false;
 	auto Library = MakeShared<FREAssetLibrary>();
-	if (!Library->Load(Data->GetStringField(TEXT("library")), TEXT("RE4"), Error)) { AddError(Error); return false; }
+	if (!Library->Load(Data->GetStringField(TEXT("library")), Game, Error)) { AddError(Error); return false; }
 	FRESourceBinding Binding;
-	Binding.Game = Binding.LibraryId = TEXT("RE4");
+	Binding.Game = Binding.LibraryId = Game;
 	Binding.Platform = TEXT("stm");
 	Binding.GameExecutable = Data->GetStringField(TEXT("executable"));
-	Binding.Root = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests/RE4Pak") / FGuid::NewGuid().ToString());
+	Binding.Root = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("RE2UE/Tests") / (Game + TEXT("Pak")) / FGuid::NewGuid().ToString());
 	TArray<FString> Keys;
 	const auto& Samples = Data->GetArrayField(TEXT("samples"));
 	for (const auto& Value : Samples) Keys.Add(Value->AsObject()->GetStringField(TEXT("key")));
@@ -216,6 +235,32 @@ bool FRE4ExtractorPurposesTest::RunTest(const FString&)
 		TArray<uint8> Actual, Expected;
 		TestTrue(Path, FFileHelper::LoadFileToArray(Actual, *(Binding.Root / Path)) && FFileHelper::LoadFileToArray(Expected, *Sample->GetStringField(TEXT("reference"))) && Actual == Expected);
 	}
-	AddInfo(FString::Printf(TEXT("RE4 real-purpose report: %s (planned %d, extracted %d, failed %d)"), *Widget->ReportPath, Widget->Plan.Items.Num(), int32(Widget->Work->CompletedFiles.load()), int32(Widget->Work->FailedFiles.load())));
+	AddInfo(FString::Printf(TEXT("Real-purpose report: %s (planned %d, extracted %d, failed %d)"), *Widget->ReportPath, Widget->Plan.Items.Num(), int32(Widget->Work->CompletedFiles.load()), int32(Widget->Work->FailedFiles.load())));
+	if (Game == TEXT("RE9"))
+	{
+		TestEqual(TEXT("Build 23634047 archives"), Widget->PakChoices.Num(), 12);
+		const int32 Planned = Widget->Plan.Items.Num();
+		if (!TestTrue(TEXT("Release blocked fixture destination"), IFileManager::Get().DeleteDirectory(*(Binding.Root / Blocked), false, false))) return false;
+		Widget->Extract();
+		Finish();
+		TestEqual(TEXT("Retry completes previously blocked file"), Widget->Work->CompletedFiles.load(), 1);
+		TestEqual(TEXT("Retry keeps successful outputs"), Widget->Work->SkippedFiles.load(), Planned - 1);
+		Widget->bReplaceExisting = true;
+		Widget->Extract();
+		Finish();
+		TestEqual(TEXT("Explicit overwrite rewrites all planned files"), Widget->Work->CompletedFiles.load(), Planned);
+		Widget->Binding.Root = Binding.Root / TEXT("Cancel");
+		Widget->Extract();
+		TestTrue(TEXT("Extraction worker active"), Widget->IsBusy());
+		Widget->Work->bCancel = true;
+		Finish();
+		TestTrue(TEXT("Cancellation stops remaining files"), Widget->Work->CompletedFiles.load() < Planned);
+		Widget->Binding.Root = Binding.Root;
+		Widget->PathFilter = Library->ByKey[Keys[0]]->Path;
+		Widget->Preview();
+		Finish();
+		TestTrue(TEXT("Path and selection filter retain requested model"), Widget->Plan.Items.ContainsByPredicate([&](const auto& Item) { return Item.ResourcePath == Blocked; }));
+		TestFalse(TEXT("Path filter excludes independent movie"), Widget->Plan.Items.ContainsByPredicate([&](const auto& Item) { return Item.ResourcePath.Contains(TEXT(".mov.")); }));
+	}
 	return true;
 }

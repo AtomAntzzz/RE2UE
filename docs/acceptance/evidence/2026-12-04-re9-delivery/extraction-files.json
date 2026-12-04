@@ -1,0 +1,146 @@
+[
+  {
+    "path": "natives/stm/animation/sm/sm91/sm91_106/fbx/sm91_106_gimmick_ini_pose.mot.983",
+    "bytes": 538,
+    "pak": "re_chunk_000.pak",
+    "sha256": "91ad2c6048e39596203a03e781c9a550442c534904895450eb68d609d4c0c9a4",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/character/ch/ch01/0100/21/00/ch0100_21_00_color01.tex.250813143",
+    "bytes": 96,
+    "pak": "re_chunk_000.pak.sub_000.pak",
+    "sha256": "9c39b509f9ad8dc32dbec758b251f9df33f57429f0feba6ca947497b38c554e0",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/develop/autoplay/scene/autoplay.scn.21",
+    "bytes": 128,
+    "pak": "re_chunk_000.pak",
+    "sha256": "362cd948665dd7f7c9e2f5f65719cf2362ba0b65d862ad6eada4d41c4c6b52a1",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/environment/sm/sm8x/sm86/sm86_046/sm86_046_03.chain.55",
+    "bytes": 832,
+    "pak": "re_chunk_000.pak",
+    "sha256": "1b910dbfdafd5e0e7889f351bd01e050a02203a96bfe444eaa639e647ea7150b",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/gameassets/armor/userdata/parameter/armorcommonparameter.user.3",
+    "bytes": 128,
+    "pak": "re_chunk_000.pak",
+    "sha256": "00aa9532c00876312fee01b0b82e91171c12b275885c807d9b0b531bd0f3b445",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/gameassets/gui/prefab/gui/guicontroller_ui9902.pfb.18",
+    "bytes": 288,
+    "pak": "re_chunk_000.pak",
+    "sha256": "2e0401aed50d4cd54806681a565526483ef7ae1bdea88906af9f6ee6977e8ad4",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/gameassets/shop/prefab/customizebackground.gui.900043",
+    "bytes": 4717,
+    "pak": "re_chunk_000.pak",
+    "sha256": "b74ee8b47be2f05ad3a5a199a70a3499ca011b7f07e890d7e3b828413e399015",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/gameassets/shop/prefab/customizebackground.mdf2.51",
+    "bytes": 382,
+    "pak": "re_chunk_000.pak",
+    "sha256": "56957249d17a9ad01e47303ca4df6d7348a65afc843d0061193f6a376e8cfe8e",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/gameassets/shop/prefab/customizebackground.pfb.18",
+    "bytes": 3087,
+    "pak": "re_chunk_000.pak.patch_004.pak",
+    "sha256": "e333a8b9d38ea2315249d609240bad8bb0bca20373e7da3406e4bca6010fc53a",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/gameassets/shop/prefab/customizebackground.rtex.6",
+    "bytes": 64,
+    "pak": "re_chunk_000.pak",
+    "sha256": "6c5ea64b2f593e9e18fac54e0967a0c25adb4618580d7b55d0bfd1ab3cdbfaa5",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/importedpackage/dev1term/message/series/dev1_term_reseries.msg.23",
+    "bytes": 216,
+    "pak": "re_chunk_000.pak",
+    "sha256": "1db730b91df9c8d9d51f961e1ad9c6cce2576601537553fcd4eb27a7cb7fa031",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/movie/mv/mv0000/mv0000.mov.1.x64",
+    "bytes": 38,
+    "pak": "re_chunk_000.pak",
+    "sha256": "4a1346f7f41df9207332bf5518982359d09e73b5fbecacbdc8dd31a68e6112d0",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/re_engine_library/vfx_library/mesh/mesh_primitive/plane.mesh.250925211",
+    "bytes": 640,
+    "pak": "re_chunk_000.pak",
+    "sha256": "56ac31fb88cec8282b878f9380f3c3683f921033bebf3714b32f7ed19fece5b0",
+    "on_failure": "blocked",
+    "on_retry": "extracted",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/sound/wwise/bgm_maingame_chap1_1.sbnk.1.x64",
+    "bytes": 92,
+    "pak": "re_chunk_000.pak",
+    "sha256": "3c05cb2d564553809042bc84835ffc658cdec5dd91a75715bfa540e2f756a3f5",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/streaming/movie/mv/mv0000/mv0000.mov.1.x64",
+    "bytes": 5379928,
+    "pak": "re_chunk_000.pak",
+    "sha256": "710b14329ddc52978d11e3089b18fa1c8081927e2a87d325843cfec0e731b0fa",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  },
+  {
+    "path": "natives/stm/vfx/effecteditor/efd_environment/efd_env_st30_ch3/ch3_02/efd_env_ch3_02_blooddecal_00.efx.5899767",
+    "bytes": 469,
+    "pak": "re_chunk_000.pak",
+    "sha256": "ca7ff4ccc9e20e41f1b6bd4da1d3250348e0b957f0bdee14856569919df8550b",
+    "on_failure": "extracted",
+    "on_retry": "skipped",
+    "on_overwrite": "extracted"
+  }
+]

@@ -333,3 +333,55 @@ bool FRELibraryLocalizedCatalogTest::RunTest(const FString&)
 	TestTrue(TEXT("All portable metadata preserved"), Hot.Entries[0]->HasSameMetadata(*Reopened.Entries[0]));
 	return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRE9LibraryMaintenanceTest, "RE2UE.RE9.Library.Maintenance", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE9LibraryMaintenanceTest::RunTest(const FString&)
+{
+	const FString Installed = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_LIBRARY"));
+	const FString Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_MAINTENANCE"));
+	if (Installed.IsEmpty() || Root.IsEmpty())
+	{
+		AddInfo(TEXT("RE9 maintenance fixture not configured."));
+		return true;
+	}
+	const FString Source = Root / TEXT("source.reassetlib");
+	if (!TestEqual(TEXT("Copy installed package to new maintenance directory"), IFileManager::Get().Copy(*Source, *Installed, false), uint32(0))) return false;
+	const FString Key = TEXT("RE9|RE9|character/ch/ch01/0100/01/00/ch0100_01_00.mesh||");
+	const FString Packed = Root / TEXT("edited.reassetlib");
+	FString Error;
+	{
+		FREAssetLibrary Library;
+		FRELibraryWorkspace Workspace;
+		if (!Library.Load(Source, TEXT("RE9"), Error) || !Workspace.Open(Library, Error))
+		{
+			AddError(Error);
+			return false;
+		}
+		auto Entry = Workspace.GetLibrary().ByKey.FindRef(Key);
+		if (!TestTrue(TEXT("Find real model"), Entry.IsValid())) return false;
+		Entry->DisplayName = TEXT("RE9 edited right arm");
+		Entry->Category = TEXT("Characters/Local");
+		Entry->CategoryZhHans = TEXT("角色/本地");
+		Entry->Tags = TEXT("local,edited");
+		int32 Changed = 0;
+		if (!Workspace.Save(Error) || !Workspace.ExportDiff(Root / TEXT("user-edits.zip"), Changed, Error) || !Workspace.Package(Packed, Error))
+		{
+			AddError(Error);
+			return false;
+		}
+		TestEqual(TEXT("One edited row in diff"), Changed, 1);
+	}
+	FREAssetLibrary Reopened;
+	if (!Reopened.Load(Packed, TEXT("RE9"), Error))
+	{
+		AddError(Error);
+		return false;
+	}
+	const auto Entry = Reopened.ByKey.FindRef(Key);
+	if (!TestTrue(TEXT("Edited identity survives packaging"), Entry.IsValid())) return false;
+	TestEqual(TEXT("Display name"), Entry->DisplayName, FString(TEXT("RE9 edited right arm")));
+	TestEqual(TEXT("Category"), Entry->Category, FString(TEXT("Characters/Local")));
+	TestEqual(TEXT("Tags"), Entry->Tags, FString(TEXT("local,edited")));
+	TestEqual(TEXT("Source suffix"), Entry->Version, FString(TEXT("250925211")));
+	return true;
+}

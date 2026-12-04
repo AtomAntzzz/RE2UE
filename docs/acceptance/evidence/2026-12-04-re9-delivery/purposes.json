@@ -1,0 +1,102 @@
+{
+  "library": "C:/Users/14382/AppData/Local/RE2UE/Libraries/RE9.reassetlib",
+  "executable": "F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL requiem BIOHAZARD requiem/re9.exe",
+  "samples": [
+    {
+      "category": "Model Files",
+      "path": "natives/stm/re_engine_library/vfx_library/mesh/mesh_primitive/plane.mesh.250925211",
+      "key": "RE9|RE9|re_engine_library/vfx_library/mesh/mesh_primitive/plane.mesh||",
+      "reference": "F:/Reverse/REEngine/RE9/23634047/purpose-reference/mesh.bin",
+      "bytes": 640,
+      "sha256": "56ac31fb88cec8282b878f9380f3c3683f921033bebf3714b32f7ed19fece5b0"
+    },
+    {
+      "category": "Model Related Files",
+      "path": "natives/stm/environment/sm/sm8x/sm86/sm86_046/sm86_046_03.chain.55",
+      "key": "RE9|RE9|environment/sm/sm8x/sm86/sm86_046/sm86_046_03.chain||",
+      "reference": "F:/Reverse/REEngine/RE9/23634047/purpose-reference/chain.bin",
+      "bytes": 832,
+      "sha256": "1b910dbfdafd5e0e7889f351bd01e050a02203a96bfe444eaa639e647ea7150b"
+    },
+    {
+      "category": "Texture Files",
+      "path": "natives/stm/character/ch/ch01/0100/21/00/ch0100_21_00_color01.tex.250813143",
+      "key": "RE9|RE9|character/ch/ch01/0100/21/00/ch0100_21_00_color01.tex||",
+      "reference": "F:/Reverse/REEngine/RE9/23634047/purpose-reference/tex.bin",
+      "bytes": 96,
+      "sha256": "9c39b509f9ad8dc32dbec758b251f9df33f57429f0feba6ca947497b38c554e0"
+    },
+    {
+      "category": "Animation Files",
+      "path": "natives/stm/animation/sm/sm91/sm91_106/fbx/sm91_106_gimmick_ini_pose.mot.983",
+      "key": "RE9|RE9|animation/sm/sm91/sm91_106/fbx/sm91_106_gimmick_ini_pose.mot||",
+      "reference": "F:/Reverse/REEngine/RE9/23634047/purpose-reference/mot.bin",
+      "bytes": 538,
+      "sha256": "91ad2c6048e39596203a03e781c9a550442c534904895450eb68d609d4c0c9a4"
+    },
+    {
+      "category": "User Files",
+      "path": "natives/stm/gameassets/armor/userdata/parameter/armorcommonparameter.user.3",
+      "key": "RE9|RE9|gameassets/armor/userdata/parameter/armorcommonparameter.user||",
+      "reference": "F:/Reverse/REEngine/RE9/23634047/purpose-reference/user.bin",
+      "bytes": 128,
+      "sha256": "00aa9532c00876312fee01b0b82e91171c12b275885c807d9b0b531bd0f3b445"
+    },
+    {
+      "category": "Prefab Files",
+      "path": "natives/stm/gameassets/gui/prefab/gui/guicontroller_ui9902.pfb.18",
+      "key": "RE9|RE9|gameassets/gui/prefab/gui/guicontroller_ui9902.pfb||",
+      "reference": "F:/Reverse/REEngine/RE9/23634047/purpose-reference/pfb.bin",
+      "bytes": 288,
+      "sha256": "2e0401aed50d4cd54806681a565526483ef7ae1bdea88906af9f6ee6977e8ad4"
+    },
+    {
+      "category": "Scene Files",
+      "path": "natives/stm/develop/autoplay/scene/autoplay.scn.21",
+      "key": "RE9|RE9|develop/autoplay/scene/autoplay.scn||",
+      "reference": "F:/Reverse/REEngine/RE9/23634047/purpose-reference/scn.bin",
+      "bytes": 128,
+      "sha256": "362cd948665dd7f7c9e2f5f65719cf2362ba0b65d862ad6eada4d41c4c6b52a1"
+    },
+    {
+      "category": "Text Files",
+      "path": "natives/stm/importedpackage/dev1term/message/series/dev1_term_reseries.msg.23",
+      "key": "RE9|RE9|importedpackage/dev1term/message/series/dev1_term_reseries.msg||",
+      "reference": "F:/Reverse/REEngine/RE9/23634047/purpose-reference/msg.bin",
+      "bytes": 216,
+      "sha256": "1db730b91df9c8d9d51f961e1ad9c6cce2576601537553fcd4eb27a7cb7fa031"
+    },
+    {
+      "category": "Effect Files",
+      "path": "natives/stm/vfx/effecteditor/efd_environment/efd_env_st30_ch3/ch3_02/efd_env_ch3_02_blooddecal_00.efx.5899767",
+      "key": "RE9|RE9|vfx/effecteditor/efd_environment/efd_env_st30_ch3/ch3_02/efd_env_ch3_02_blooddecal_00.efx||",
+      "reference": "F:/Reverse/REEngine/RE9/23634047/purpose-reference/efx.bin",
+      "bytes": 469,
+      "sha256": "ca7ff4ccc9e20e41f1b6bd4da1d3250348e0b957f0bdee14856569919df8550b"
+    },
+    {
+      "category": "Audio Files",
+      "path": "natives/stm/sound/wwise/bgm_maingame_chap1_1.sbnk.1.x64",
+      "key": "RE9|RE9|sound/wwise/bgm_maingame_chap1_1.sbnk|x64|",
+      "reference": "F:/Reverse/REEngine/RE9/23634047/purpose-reference/sbnk.bin",
+      "bytes": 92,
+      "sha256": "3c05cb2d564553809042bc84835ffc658cdec5dd91a75715bfa540e2f756a3f5"
+    },
+    {
+      "category": "Video Files",
+      "path": "natives/stm/movie/mv/mv0000/mv0000.mov.1.x64",
+      "key": "RE9|RE9|movie/mv/mv0000/mv0000.mov|x64|",
+      "reference": "F:/Reverse/REEngine/RE9/23634047/purpose-reference/mov.bin",
+      "bytes": 38,
+      "sha256": "4a1346f7f41df9207332bf5518982359d09e73b5fbecacbdc8dd31a68e6112d0"
+    },
+    {
+      "category": "Other Files",
+      "path": "natives/stm/gameassets/shop/prefab/customizebackground.gui.900043",
+      "key": "RE9|RE9|gameassets/shop/prefab/customizebackground.gui||",
+      "reference": "F:/Reverse/REEngine/RE9/23634047/purpose-reference/gui.bin",
+      "bytes": 4717,
+      "sha256": "b74ee8b47be2f05ad3a5a199a70a3499ca011b7f07e890d7e3b828413e399015"
+    }
+  ]
+}

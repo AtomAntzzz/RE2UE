@@ -1,0 +1,313 @@
+{
+  "game": "RE9",
+  "build": 23634047,
+  "branch_base": "21d853e",
+  "target": "G004Editor Win64 Development",
+  "build_log": "F:/Reverse/REEngine/RE9/23634047/build-published.log",
+  "build_sha256": "fc4e67bd03e2e25a11df056afa0ef4d721620cb69998fd84889a566f361a0f15",
+  "build_result": "Succeeded",
+  "package_sha256": {
+    "F:/Reverse/REEngine/RE9/23634047/formal-release/RE9.reassetlib": "9e1a01e3802bfac89f9375ef2a68f1246e3074fd0f1c27818e65558172d9dcda",
+    "C:/Users/14382/AppData/Local/RE2UE/Libraries/RE9.reassetlib": "9e1a01e3802bfac89f9375ef2a68f1246e3074fd0f1c27818e65558172d9dcda",
+    "F:/Reverse/REEngine/RE9/23634047/maintenance-verified/reproduced.reassetlib": "9e1a01e3802bfac89f9375ef2a68f1246e3074fd0f1c27818e65558172d9dcda"
+  },
+  "runs": {
+    "published": {
+      "report": "F:/Reverse/REEngine/RE9/23634047/published/index.json",
+      "sha256": "cc33c073b3aec50e9f1ab94c49b0a2061af91c178e3a880bf67386c49c6d75e7",
+      "tests": [
+        {
+          "name": "RE2UE.Formats.ChainSourceOracle",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.4021047055721283,
+          "evidence": [
+            "Compared 368 files, 455 settings, 1137 groups, 3689 nodes, 54 collisions, 119 links against independent source decoding."
+          ]
+        },
+        {
+          "name": "RE2UE.Library.SourceVersions",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.0730087012052536,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.RE4.Library.FormalCatalog",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 2.0283215045928955,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.RE9.Browser.BatchCancel",
+          "state": "Success",
+          "warnings": 18,
+          "seconds": 7.437016487121582,
+          "evidence": [
+            "Primary items: 1 imported, 3 cancelled"
+          ]
+        },
+        {
+          "name": "RE2UE.RE9.Browser.DropAndPlace",
+          "state": "Success",
+          "warnings": 19,
+          "seconds": 9.081993103027344,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.RE9.Library.Browser",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 20.836231231689453,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.RE9.Library.Maintenance",
+          "state": "Success",
+          "warnings": 19,
+          "seconds": 27.809999465942383,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.RE9.Pak.ExtractorPurposesAndIsolation",
+          "state": "Success",
+          "warnings": 1,
+          "seconds": 23.195781707763672,
+          "evidence": [
+            "Real-purpose report: F:/UEProject/G004/Saved/RE9Tests/DeliveryState/Saved/RE2UE/ExtractionReports/20261204-221728-B8A3E9104B641ED69337A3A347DA5CE5.txt (planned 16, extracted 15, failed 1)"
+          ]
+        },
+        {
+          "name": "RE2UE.UI.TaskResults",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.024969298392534256,
+          "evidence": []
+        }
+      ]
+    },
+    "release-write": {
+      "report": "F:/Reverse/REEngine/RE9/23634047/release-write/index.json",
+      "sha256": "9e1579287d0843ba84408f89f77207f2200f687724dd1148bf95a17224517b33",
+      "tests": [
+        {
+          "name": "RE2UE.Library.Workspace.LocalizedCatalog",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 3.6062023639678955,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.Library.Workspace.PackedBaseline",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.048177096992731094,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.Library.Workspace.RoundTrip",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.13657020032405853,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.Library.Workspace.SourceUpdate",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.048555899411439896,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.Library.SourceVersions",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.05643169954419136,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.Library.StreamingTextureRows",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.014671597629785538,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.RE4.Library.FormalCatalog",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 1.9055707454681396,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.RE9.Library.Browser",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 14.894762992858887,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.RE9.Pak.ExtractorPurposesAndIsolation",
+          "state": "Success",
+          "warnings": 19,
+          "seconds": 24.275760650634766,
+          "evidence": [
+            "Real-purpose report: F:/UEProject/G004/Saved/RE9Tests/DeliveryState/Saved/RE2UE/ExtractionReports/20261204-212315-4453B24E47CA95D35ECB9AA348985BC8.txt (planned 16, extracted 15, failed 1)"
+          ]
+        },
+        {
+          "name": "RE2UE.UI.LibraryEditorSave",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.04639419913291931,
+          "evidence": []
+        }
+      ]
+    },
+    "release-read": {
+      "report": "F:/Reverse/REEngine/RE9/23634047/release-read/index.json",
+      "sha256": "5e1324dc06afc30719f19844f2561ea211cc56612ebd316c3fe573e90abbc50c",
+      "tests": [
+        {
+          "name": "RE2UE.RE9.Browser.DropAndPlace",
+          "state": "Success",
+          "warnings": 19,
+          "seconds": 11.328136444091797,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.RE9.Library.Browser",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 16.465599060058594,
+          "evidence": []
+        }
+      ]
+    },
+    "release-real-pak": {
+      "report": "F:/Reverse/REEngine/RE9/23634047/release-real-pak/index.json",
+      "sha256": "6880985b02eae01d2cdf4306eb8d7e868922f5e604993ba42b805bbdf4c613d8",
+      "tests": [
+        {
+          "name": "RE2UE.Pak.RealGameWorkflow",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 2.4472157955169678,
+          "evidence": [
+            "RE9 actual PAK workflow output: F:/UEProject/G004/Saved/RE9Tests/release-real-pak/Saved/RE2UE/Tests/RealPakWorkflow/CAAA15D44AF73F8BA338EB8C888D63F8/RE9/Extracted"
+          ]
+        }
+      ]
+    },
+    "streaming-plans": {
+      "report": "F:/Reverse/REEngine/RE9/23634047/streaming-plans/index.json",
+      "sha256": "ccef42e97051f93a695d987450392566ade1c8af81dbb305a21ae729a46a65e2",
+      "tests": [
+        {
+          "name": "RE2UE.Pak.RealGameWorkflow",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.24065199494361877,
+          "evidence": [
+            "RE9_base actual PAK workflow output: F:/UEProject/G004/Saved/RE9Tests/streaming-plans/Saved/RE2UE/Tests/RealPakWorkflow/320EBDCB48E953F87BF2D194AEAC7D9C/RE9_base/Extracted",
+            "RE9_pair actual PAK workflow output: F:/UEProject/G004/Saved/RE9Tests/streaming-plans/Saved/RE2UE/Tests/RealPakWorkflow/320EBDCB48E953F87BF2D194AEAC7D9C/RE9_pair/Extracted"
+          ]
+        }
+      ]
+    },
+    "postbuild-dd2-large": {
+      "report": "F:/Reverse/REEngine/RE9/23634047/postbuild-dd2-large/index.json",
+      "sha256": "490be9fe95200d825ca54182d1f01c62df419b4fa7ee261cf9841eefa67a9178",
+      "tests": [
+        {
+          "name": "RE2UE.Formats.ChainSourceOracle",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.5308488011360168,
+          "evidence": [
+            "Compared 368 files, 455 settings, 1137 groups, 3689 nodes, 54 collisions, 119 links against independent source decoding."
+          ]
+        },
+        {
+          "name": "RE2UE.Pak.LargeResourceExtraction",
+          "state": "Success",
+          "warnings": 1,
+          "seconds": 5.977282524108887,
+          "evidence": []
+        }
+      ]
+    },
+    "postbuild-DMC5-chain": {
+      "report": "F:/Reverse/REEngine/RE9/23634047/postbuild-DMC5-chain/index.json",
+      "sha256": "93ab1c5579a2086a2ba186014dbf03001aa25fdb4901e28ce5535a53ae9f1f5b",
+      "tests": [
+        {
+          "name": "RE2UE.Formats.ChainSourceOracle",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.5055356025695801,
+          "evidence": [
+            "Compared 199 files, 515 settings, 1664 groups, 6346 nodes, 457 collisions, 360 links against independent source decoding."
+          ]
+        }
+      ]
+    },
+    "postbuild-RE4-chain": {
+      "report": "F:/Reverse/REEngine/RE9/23634047/postbuild-RE4-chain/index.json",
+      "sha256": "df4b711371a5f343abaf755f434d75dd99e1f4e98c0412ef0331fe132e33e5fa",
+      "tests": [
+        {
+          "name": "RE2UE.Formats.ChainSourceOracle",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.5040549039840698,
+          "evidence": [
+            "Compared 177 files, 696 settings, 2139 groups, 6493 nodes, 567 collisions, 252 links against independent source decoding."
+          ]
+        }
+      ]
+    },
+    "postbuild-readers": {
+      "report": "F:/Reverse/REEngine/RE9/23634047/postbuild-readers/index.json",
+      "sha256": "eba9c881281b79d2254ad7764bd1b14477a7eee1fcfa968ebacd155f2f63850f",
+      "tests": [
+        {
+          "name": "RE2UE.Formats.TextureShapes.RealSources",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 1.6124143600463867,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.Formats.CurrentDD2Mesh",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.4029546082019806,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.Formats.MdfVersion",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 0.007105696946382523,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.Mesh.MPLY.MaterialNameIndex",
+          "state": "Success",
+          "warnings": 17,
+          "seconds": 0.018058698624372482,
+          "evidence": []
+        },
+        {
+          "name": "RE2UE.MultiGame.Readers",
+          "state": "Success",
+          "warnings": 0,
+          "seconds": 10.189752578735352,
+          "evidence": []
+        }
+      ]
+    }
+  }
+}

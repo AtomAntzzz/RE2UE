@@ -1,0 +1,11 @@
+Finished: 15 extracted, 0 existing files skipped, 1 failed, 0 missing; 0 preview issues. See Open Report for details.
+Output: F:/UEProject/G004/Saved/RE9Tests/DeliveryState/Saved/RE2UE/Tests/RE9Pak/59AD91B641D41FFBC442C4A73AB20596
+
+Dependencies: 3 added, 0 missing; 0 meshes unresolved, 0 ambiguous
+Resource	Referenced by	Kind	Status	Catalog
+natives/stm/gameassets/shop/prefab/customizebackground.pfb.18	natives/stm/re_engine_library/vfx_library/mesh/mesh_primitive/plane.mesh.250925211	Resource references	Added	In catalog
+natives/stm/gameassets/shop/prefab/customizebackground.mdf2.51	natives/stm/re_engine_library/vfx_library/mesh/mesh_primitive/plane.mesh.250925211	Material	Added	In catalog
+natives/stm/gameassets/shop/prefab/customizebackground.rtex.6	natives/stm/gameassets/shop/prefab/customizebackground.mdf2.51	Texture	Added	In catalog
+
+Source	Archive	Reason
+natives/stm/re_engine_library/vfx_library/mesh/mesh_primitive/plane.mesh.250925211	F:/Program Files (x86)/Steam/steamapps/common/RESIDENT EVIL requiem BIOHAZARD requiem/re_chunk_000.pak	Cannot install extracted resource (Windows error 183): F:/UEProject/G004/Saved/RE9Tests/DeliveryState/Saved/RE2UE/Tests/RE9Pak/59AD91B641D41FFBC442C4A73AB20596/natives/stm/re_engine_library/vfx_library/mesh/mesh_primitive/plane.mesh.250925211

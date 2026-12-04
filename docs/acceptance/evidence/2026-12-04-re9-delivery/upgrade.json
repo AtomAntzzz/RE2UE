@@ -1,0 +1,28 @@
+{
+  "before": [
+    "character/ch/ch01/0100/01/00/ch0100_01_00.mesh",
+    "Leon Default (R Arm) 00",
+    "Characters/Leon/Default",
+    "ch0100_01_00.mesh",
+    "",
+    "",
+    "250925211",
+    "里昂 默认 （右臂） 00",
+    "角色/里昂/默认",
+    "ch0100_01_00.mesh;Leon Default (R Arm) 00;里昂 默认 （右臂） 00;Characters;Leon;Default;角色;里昂;默认"
+  ],
+  "after": [
+    "character/ch/ch01/0100/01/00/ch0100_01_00.mesh",
+    "RE9 edited right arm",
+    "Characters/Local",
+    "local,edited",
+    "",
+    "",
+    "250925211",
+    "里昂 默认 （右臂） 00",
+    "角色/本地",
+    "ch0100_01_00.mesh;Leon Default (R Arm) 00;里昂 默认 （右臂） 00;Characters;Leon;Default;角色;里昂;默认"
+  ],
+  "rows": 149453,
+  "differences": 1
+}

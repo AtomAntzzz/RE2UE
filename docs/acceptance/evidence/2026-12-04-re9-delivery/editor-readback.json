@@ -1,0 +1,294 @@
+{
+  "libraries": [
+    {
+      "pid": 55292,
+      "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\DD2.reassetlib",
+      "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\DD2.reassetlib",
+      "redirected": false,
+      "file_id": 4785074605847722,
+      "size": 162076884,
+      "types": [
+        "mesh",
+        "chain2",
+        "chain",
+        "motlist",
+        "scn",
+        "motbank",
+        "motfsm2",
+        "mot",
+        "msg",
+        "tmlfsm2",
+        "user"
+      ],
+      "game_info": "DD2/GameInfo_DD2.json",
+      "game_info_sha256": "1db672e34e2a9074f9693dea2f01283fb331c4384574393e9ec6c5a80f629f2a",
+      "sha256": "12445380d32c907d8f3b09aa7349bec6381c215b027e35e0f014220714068829",
+      "rows": 304575
+    },
+    {
+      "pid": 55292,
+      "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\DMC5.reassetlib",
+      "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\DMC5.reassetlib",
+      "redirected": false,
+      "file_id": 12103424000324152,
+      "size": 151448718,
+      "types": [
+        "chain",
+        "mesh",
+        "chain2",
+        "mot",
+        "motlist",
+        "motbank",
+        "motfsm2",
+        "fsmv2",
+        "pfb",
+        "scn",
+        "mdf2",
+        "tex",
+        "mov",
+        "fsm"
+      ],
+      "game_info": "DMC5/GameInfo_DMC5.json",
+      "game_info_sha256": "5f181f31bb239b87a0a097cbd369119a0ce248e71e059d13417450ce504d5a35",
+      "sha256": "af4d69be91206f076e4c4f95a4d095a64dd9d284a32de25c64aa9b978f577cbc",
+      "rows": 60573
+    },
+    {
+      "pid": 55292,
+      "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\MHWILDS.reassetlib",
+      "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\MHWILDS.reassetlib",
+      "redirected": false,
+      "file_id": 26458647811544570,
+      "size": 336258428,
+      "types": [
+        "mesh",
+        "fbxskel",
+        "chain",
+        "chain2",
+        "motlist",
+        "motbank",
+        "motfsm2",
+        "fsmv2",
+        "scn",
+        "stmesh",
+        "mdf2",
+        "tex",
+        "mot",
+        "tmlfsm2"
+      ],
+      "game_info": "MHWILDS/GameInfo_MHWILDS.json",
+      "game_info_sha256": "ee89ae1025d0a9b2b95f708f2643afe8d7445a360a029fc3c86549c046d1421d",
+      "sha256": "aa1ab1ca9571c228b0d917e8c924e43281d82605885052054ce0c14e4d8dd306",
+      "rows": 282038
+    },
+    {
+      "pid": 55292,
+      "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\ONIMUSHA.reassetlib",
+      "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\ONIMUSHA.reassetlib",
+      "redirected": false,
+      "file_id": 16607023627168415,
+      "size": 1226013,
+      "types": [
+        "mesh",
+        "chain",
+        "chain2",
+        "motlist",
+        "motbank",
+        "motfsm2",
+        "fsmv2",
+        "scn",
+        "stmesh",
+        "mdf2",
+        "tex"
+      ],
+      "game_info": "ONIMUSHA/GameInfo_ONIMUSHA.json",
+      "game_info_sha256": "a169ce5e3173d30f83ec188f7287aae5bbe7a9317d3254cb6aef0cf0ac1e2fa5",
+      "sha256": "df003ea1a1a1bde77523fd3ae70b99338cd0b7ced17e5ad008657a9ad61ae665",
+      "rows": 109453
+    },
+    {
+      "pid": 55292,
+      "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\PRAGMATA.reassetlib",
+      "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\PRAGMATA.reassetlib",
+      "redirected": false,
+      "file_id": 5066549582577665,
+      "size": 1290787,
+      "types": [
+        "mesh",
+        "chain",
+        "chain2",
+        "motlist",
+        "motbank",
+        "motfsm2",
+        "fsmv2",
+        "scn",
+        "stmesh",
+        "mdf2",
+        "tex",
+        "mot",
+        "pfb",
+        "tmlfsm2",
+        "strands"
+      ],
+      "game_info": "PRAGMATA/GameInfo_PRAGMATA.json",
+      "game_info_sha256": "66f2f7224c97febe23cc645e7e899cb1e6badcca53d5ca40c4ab5ab1f45b9880",
+      "sha256": "3d936a64c45da98cc918cfb8df831c559403abb15feaaedd6a53802ee22fe549",
+      "rows": 79274
+    },
+    {
+      "pid": 55292,
+      "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\RE4.reassetlib",
+      "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\RE4.reassetlib",
+      "redirected": false,
+      "file_id": 6192449489401006,
+      "size": 214530879,
+      "types": [
+        "chain2",
+        "chain",
+        "mesh",
+        "stmesh",
+        "mdf2",
+        "tex",
+        "motlist",
+        "motbank",
+        "motfsm2",
+        "scn",
+        "pfb",
+        "mot",
+        "fsmv2",
+        "mov",
+        "tmlfsm2",
+        "strands"
+      ],
+      "game_info": "RE4/GameInfo_RE4.json",
+      "game_info_sha256": "74b75d2578d6f9f6954bae64df988ec5ee387b37e6ec7233111c2b520b9df53a",
+      "sha256": "bb3696cdd230d4973741d6f11b0471047422fc12c1bdf10c9b4092b0101c28fd",
+      "rows": 154021
+    },
+    {
+      "pid": 55292,
+      "path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\RE9.reassetlib",
+      "physical_path": "C:\\Users\\14382\\AppData\\Local\\RE2UE\\Libraries\\RE9.reassetlib",
+      "redirected": false,
+      "file_id": 12666373951993223,
+      "size": 345179591,
+      "types": [
+        "mesh",
+        "chain",
+        "fbxskel",
+        "refskel",
+        "skeleton",
+        "chain2",
+        "mdf2",
+        "tex",
+        "motlist",
+        "mot",
+        "motbank",
+        "motfsm2",
+        "fsmv2",
+        "strands",
+        "scn",
+        "pfb",
+        "mov"
+      ],
+      "game_info": "RE9/GameInfo_RE9.json",
+      "game_info_sha256": "c2eacc760ebb5e1ebc5f58f802dce5008d63714e9ececb1e5b8172f27da08e9d",
+      "sha256": "9e1a01e3802bfac89f9375ef2a68f1246e3074fd0f1c27818e65558172d9dcda",
+      "rows": 149453
+    }
+  ],
+  "options": {
+    "Mixed": [
+      {
+        "path": "/Game/RE9Acceptance/DeliveryOptions/Mixed/SM_sm24_134_00",
+        "kind": "StaticMesh",
+        "lods": 1
+      },
+      {
+        "path": "/Game/RE9Acceptance/DeliveryOptions/Mixed/T_Linear_wp0100_00_customa_albd",
+        "kind": "Texture2D",
+        "srgb": false
+      }
+    ],
+    "MixedKeep": [
+      {
+        "path": "/Game/RE9Acceptance/DeliveryOptions/Mixed/SM_sm24_134_00",
+        "kind": "StaticMesh",
+        "lods": 1
+      },
+      {
+        "path": "/Game/RE9Acceptance/DeliveryOptions/Mixed/T_Linear_wp0100_00_customa_albd",
+        "kind": "Texture2D",
+        "srgb": false
+      }
+    ],
+    "Motion": [
+      {
+        "path": "/Game/RE9Acceptance/DeliveryOptions/Motion/A_ch0200_40_01_4_400_ch0200_40_01_c04",
+        "kind": "AnimSequence",
+        "seconds": 2.866666555404663,
+        "skeleton": "/Game/RE9Acceptance/Motion/Grace/SKEL_ch0200_40_01.SKEL_ch0200_40_01"
+      }
+    ],
+    "Bank": [
+      {
+        "path": "/Game/RE9Acceptance/DeliveryOptions/Bank/A_ch1300_10_bank4_1_100_ch1300_Face_Dead_Hug_00",
+        "kind": "AnimSequence",
+        "seconds": 13.300000190734863,
+        "skeleton": "/Game/RE9Acceptance/Motion/FaceMixed/SKEL_ch1300_10_00.SKEL_ch1300_10_00"
+      }
+    ],
+    "Graph": [
+      {
+        "path": "/Game/RE9Acceptance/DeliveryOptions/Graph/FSM_wp7500",
+        "kind": "REMotionFsmSource"
+      }
+    ],
+    "Chain": [
+      {
+        "path": "/Game/RE9Acceptance/DeliveryOptions/Chain/PA_sm86_164_01",
+        "kind": "PhysicsAsset"
+      }
+    ],
+    "Hair": [
+      {
+        "path": "/Game/RE9Acceptance/DeliveryOptions/Hair/GR_ch0100_21_00_strand_hair_505888aeba08",
+        "kind": "GroomAsset"
+      }
+    ],
+    "Scene": [
+      {
+        "path": "/Game/RE9Acceptance/DeliveryOptions/Scene/L_st40_140",
+        "kind": "World"
+      }
+    ],
+    "Material": [
+      {
+        "path": "/Game/RE9Acceptance/DeliveryOptions/Material/MI_sm30_145_A_Mat__Env_Default",
+        "kind": "MaterialInstanceConstant"
+      }
+    ],
+    "SingleMotion": [
+      {
+        "path": "/Game/RE9Acceptance/DeliveryOptions/SingleMotion/A_ch0200_40_01_figure_no05_jacket_0_0_ch0200_40_01_Figure_no05_jacket",
+        "kind": "AnimSequence",
+        "seconds": 0.03333333507180214,
+        "skeleton": "/Game/RE9Acceptance/Motion/Grace/SKEL_ch0200_40_01.SKEL_ch0200_40_01"
+      }
+    ]
+  },
+  "unchanged_mixed_dependencies": [
+    "MI_sm30_145_A_Mat__Env_Default.uasset",
+    "MI_sm30_145_B_Mat__Env_DecalBlend.uasset",
+    "MI_sm30_145_C_Mat__Env_Default.uasset",
+    "T_Linear_nullatos.uasset",
+    "T_Linear_sm30_145_b_atos.uasset",
+    "T_Linear_sm30_145_b_nrrc.uasset",
+    "T_Linear_tx_089_nrrc.uasset",
+    "T_Linear_tx_094_nrrc.uasset",
+    "T_sm30_145_b_albd.uasset",
+    "T_tx_089_albd.uasset",
+    "T_tx_094_albd.uasset",
+    "MaterialRoutes\\MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02.uasset"
+  ]
+}

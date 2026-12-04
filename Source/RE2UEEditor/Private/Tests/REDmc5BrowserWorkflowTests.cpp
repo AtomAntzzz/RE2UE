@@ -19,6 +19,9 @@
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Input/SCheckBox.h"
 #include "Misc/ConfigCacheIni.h"
+#include "Library/RE2UEBrowserSettings.h"
+#include "Misc/ScopeExit.h"
+#include "Widgets/Input/SMultiLineEditableTextBox.h"
 #include "ImageUtils.h"
 #include "RHI.h"
 #include "Misc/FileHelper.h"
@@ -473,11 +476,19 @@ class FREBrowserDropWorkflow : public FAutomationTestBase
 public:
     using FAutomationTestBase::FAutomationTestBase;
 protected:
+    bool CheckBatchWindow();
     bool CheckDrop(const FString& Package, const FString& Game, const FString& Source, const FString& Folder);
 };
 
 IMPLEMENT_CUSTOM_SIMPLE_AUTOMATION_TEST(FREDmc5BrowserDropTest, FREBrowserDropWorkflow, "RE2UE.DMC5.Browser.DropAndPlace", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 IMPLEMENT_CUSTOM_SIMPLE_AUTOMATION_TEST(FRE4BrowserDropTest, FREBrowserDropWorkflow, "RE2UE.RE4.Browser.DropAndPlace", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+IMPLEMENT_CUSTOM_SIMPLE_AUTOMATION_TEST(FRE9BrowserDropTest, FREBrowserDropWorkflow, "RE2UE.RE9.Browser.DropAndPlace", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE9BrowserDropTest::RunTest(const FString&)
+{
+    return CheckDrop(FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_LIBRARY")), TEXT("RE9"),
+        TEXT("environment/sm/sm2x/sm24/sm24_134/sm24_134_00.mesh"), TEXT("/Game/RE9Acceptance/Operations/BrowserDrop"));
+}
 
 bool FREDmc5BrowserDropTest::RunTest(const FString&)
 {
@@ -568,3 +579,121 @@ bool FREBrowserDropWorkflow::CheckDrop(const FString& Package, const FString& Ga
     return true;
 }
 
+IMPLEMENT_CUSTOM_SIMPLE_AUTOMATION_TEST(FRE9BatchWindowTest, FREBrowserDropWorkflow, "RE2UE.RE9.Browser.BatchCancel", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE9BatchWindowTest::RunTest(const FString&)
+{
+	return CheckBatchWindow();
+}
+
+bool FREBrowserDropWorkflow::CheckBatchWindow()
+{
+	const FString Package = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_LIBRARY"));
+	if (Package.IsEmpty())
+	{
+		AddInfo(TEXT("Installed RE9 library fixture not configured."));
+		return true;
+	}
+	auto Browser = SNew(SREAssetBrowser);
+	if (Browser->Loading.IsValid())
+	{
+		Browser->Loading.Wait();
+		Browser->Tick(FGeometry(), 0, 0);
+	}
+	Browser->LoadAssetLibrary(Package, false);
+	Browser->Loading.Wait();
+	Browser->Tick(FGeometry(), 0, 0);
+	if (!TestTrue(TEXT("Installed RE9 loaded"), Browser->Library.IsValid())) return false;
+	auto* Settings = GetMutableDefault<URE2UEBrowserSettings>();
+	const auto OriginalTypes = Settings->DefaultVisibleAssetTypes;
+	FPropertyChangedEvent Changed(FindFProperty<FProperty>(Settings->GetClass(), GET_MEMBER_NAME_CHECKED(URE2UEBrowserSettings, DefaultVisibleAssetTypes)));
+	Settings->DefaultVisibleAssetTypes.AddUnique(TEXT("tex"));
+	Settings->OnSettingChanged().Broadcast(Settings, Changed);
+	ON_SCOPE_EXIT
+	{
+		Settings->DefaultVisibleAssetTypes = OriginalTypes;
+		Settings->OnSettingChanged().Broadcast(Settings, Changed);
+	};
+	Browser->Navigate(TEXT("Weapons/Pistols"));
+	Browser->FilterValues[0].Reset();
+	Browser->FilterValues[0].Add(TEXT("tex"), true);
+	Browser->ApplyFilters();
+	for (const TCHAR* Suffix : {TEXT("albd"), TEXT("atoc"), TEXT("msr"), TEXT("nrmr")})
+	{
+		const FString Key = FString(TEXT("RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_")) + Suffix + TEXT(".tex||");
+		auto Entry = Browser->Library->ByKey.FindRef(Key);
+		if (!TestTrue(TEXT("Visible texture card"), Browser->Visible.Contains(Entry))) return false;
+		Browser->SetAssetItemSelection(Entry, true);
+	}
+	auto Request = Browser->SelectionRequest();
+	if (!TestEqual(TEXT("Four selected cards in primary request"), Request.AssetKeys.Num(), 4)) return false;
+	Request.Mode = EREImportMode::Flat;
+	Request.FlatTarget = TEXT("/Game/RE9Acceptance/Operations/BatchWindow");
+	Request.bReplaceExisting = true;
+	WithImportConfirmation([&] { Browser->Submit(Request, false); });
+	auto* Service = GEditor->GetEditorSubsystem<URE2UESubsystem>();
+	const FString Id = Browser->LastTask;
+	if (!TestNotNull(TEXT("Task submitted"), Service->FindTask(Id)) || !TestTrue(TEXT("Native task window opened"), !Browser->Windows.IsEmpty())) return false;
+	auto Window = Browser->Windows.Last().Pin().ToSharedRef();
+	const FText Caption = NSLOCTEXT("RE2UE", "Cancel", "Cancel");
+	TSharedPtr<SButton> Cancel;
+	TArray<TSharedRef<SWidget>> Pending{Window->GetContent()};
+	while (!Pending.IsEmpty() && !Cancel)
+	{
+		const auto Widget = Pending.Pop();
+		if (Widget->GetTypeAsString() == TEXT("STextBlock") && StaticCastSharedRef<STextBlock>(Widget)->GetText().EqualTo(Caption))
+		{
+			auto Parent = Widget->GetParentWidget();
+			while (Parent && Parent->GetTypeAsString() != TEXT("SButton")) Parent = Parent->GetParentWidget();
+			Cancel = StaticCastSharedPtr<SButton>(Parent);
+		}
+		auto* Children = Widget->GetChildren();
+		for (int32 Index = 0; Index < Children->Num(); ++Index) Pending.Add(Children->GetChildAt(Index));
+	}
+	if (!TestTrue(TEXT("Found Cancel in task window"), Cancel.IsValid())) return false;
+	const double Deadline = FPlatformTime::Seconds() + 180;
+	FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared<FFunctionLatentCommand>([this, Browser, Window, Service, Id, Cancel, Deadline, bClicked = false]() mutable
+	{
+		const auto& Task = *Service->FindTask(Id);
+		int32 Done = 0, Cancelled = 0;
+		for (const auto& Item : Task.Items)
+		{
+			Done += Item.Outcome == EREItemOutcome::Imported;
+			Cancelled += Item.Outcome == EREItemOutcome::Cancelled;
+		}
+		if (Task.State == ERETaskState::Preparing || Task.State == ERETaskState::Running)
+		{
+			if (FPlatformTime::Seconds() > Deadline)
+			{
+				Service->CancelTask(Id);
+				AddError(TEXT("Timed out waiting for RE9 batch"));
+			}
+			else
+			{
+				if (Done && !bClicked && Cancel->IsEnabled())
+				{
+					Cancel->SimulateClick();
+					bClicked = true;
+				}
+				return false;
+			}
+		}
+		TestTrue(TEXT("Cancel invoked after a real primary asset was saved"), bClicked && Done > 0 && Cancelled > 0);
+		TestEqual(TEXT("Task counts primary requests"), Task.Total, 4);
+		TestEqual(TEXT("All primary items accounted for"), Done + Cancelled, 4);
+		AddInfo(FString::Printf(TEXT("Primary items: %d imported, %d cancelled"), Done, Cancelled));
+		Window->RequestDestroyWindow();
+		if (const auto* Imported = Task.Items.FindByPredicate([](const auto& Item) { return Item.Outcome == EREItemOutcome::Imported; }))
+		{
+			Browser->ClearAssetSelection();
+			Browser->SetAssetItemSelection(Browser->Library->ByKey.FindChecked(Imported->Key), true);
+			Browser->ShowEntryResults();
+			auto Detail = Browser->Windows.Last().Pin().ToSharedRef();
+			const FString Report = StaticCastSharedRef<SMultiLineEditableTextBox>(Detail->GetContent())->GetText().ToString();
+			TestTrue(TEXT("Dependency window locates selected source and saved asset"), Report.Contains(Imported->Key) && Report.Contains(Imported->MainAsset) && Report.Contains(TEXT(".tex.250813143")));
+			Detail->RequestDestroyWindow();
+		}
+		Browser->Shutdown();
+		return true;
+	}));
+	return true;
+}

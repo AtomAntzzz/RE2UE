@@ -1,0 +1,519 @@
+{
+  "writers": [
+    {
+      "pid": 64516,
+      "targets": [
+        "/Game/RE9Acceptance/Operations/Verified/ParallelA/T_parts_zombie_mouth00_albd",
+        "/Game/RE9Acceptance/Operations/Verified/ParallelA/T_wp0100_00_customa_albd"
+      ]
+    },
+    {
+      "pid": 59720,
+      "targets": [
+        "/Game/RE9Acceptance/Operations/Verified/ParallelB/T_parts_zombie_mouth00_albd",
+        "/Game/RE9Acceptance/Operations/Verified/ParallelB/T_Linear_wp0100_00_customa_atoc"
+      ]
+    }
+  ],
+  "reader": 64664,
+  "mappings": {
+    "RE9|RE9|character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex||": [
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/Original/character/ch/ch00/0012/textures/T_parts_zombie_mouth00_albd",
+        "mode": "Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex.250813143",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.Texture2D"
+      },
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/Flat/T_parts_zombie_mouth00_albd",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex.250813143",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.Texture2D"
+      },
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/ParallelA/T_parts_zombie_mouth00_albd",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex.250813143",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.Texture2D"
+      },
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/ParallelB/T_parts_zombie_mouth00_albd",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex.250813143",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.Texture2D"
+      }
+    ],
+    "RE9|RE9|character/ch/ch40/4000/textures/parts_zombie_mouth00_albd.tex||": [],
+    "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_albd.tex||": [
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/Cancel/T_wp0100_00_customa_albd",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/character/wp/wp01/0100/00/wp0100_00_customa_albd.tex.250813143",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.Texture2D"
+      },
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/ParallelA/T_wp0100_00_customa_albd",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/character/wp/wp01/0100/00/wp0100_00_customa_albd.tex.250813143",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.Texture2D"
+      }
+    ],
+    "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_atoc.tex||": [
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/ParallelB/T_Linear_wp0100_00_customa_atoc",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/character/wp/wp01/0100/00/wp0100_00_customa_atoc.tex.250813143",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.Texture2D"
+      }
+    ],
+    "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_msr.tex||": [
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/Flat/T_wp0100_00_customa_msr",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/character/wp/wp01/0100/00/wp0100_00_customa_msr.tex.250813143",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.Texture2D"
+      }
+    ],
+    "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_nrmr.tex||": [
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/Locked/T_Linear_wp0100_00_customa_nrmr",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": true,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/character/wp/wp01/0100/00/wp0100_00_customa_nrmr.tex.250813143",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.Texture2D"
+      }
+    ],
+    "RE9|RE9|event/cutscene/c520s700/costume/0200/c520s700_s01/chara/ch0200_00/ch0200_40_01.motlist||": [
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/MultiOutput/A_ch0200_40_01_0_0_ch0200_40_01_c00",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/event/cutscene/c520s700/costume/0200/c520s700_s01/chara/ch0200_00/ch0200_40_01.motlist.1047",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.AnimSequence"
+      },
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/MultiOutput/A_ch0200_40_01_1_100_ch0200_40_01_c01",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/event/cutscene/c520s700/costume/0200/c520s700_s01/chara/ch0200_00/ch0200_40_01.motlist.1047",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.AnimSequence"
+      },
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/MultiOutput/A_ch0200_40_01_2_200_ch0200_40_01_c02",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/event/cutscene/c520s700/costume/0200/c520s700_s01/chara/ch0200_00/ch0200_40_01.motlist.1047",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.AnimSequence"
+      },
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/MultiOutput/A_ch0200_40_01_3_300_ch0200_40_01_c03",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/event/cutscene/c520s700/costume/0200/c520s700_s01/chara/ch0200_00/ch0200_40_01.motlist.1047",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.AnimSequence"
+      },
+      {
+        "target": "/Game/RE9Acceptance/Operations/Verified/MultiOutput/A_ch0200_40_01_4_400_ch0200_40_01_c04",
+        "mode": "Flat Import",
+        "state": "<REMappingState.VALID: 0>",
+        "needsRecheck": false,
+        "source": "D:/REEngine/RE9/23634047/source/natives/stm/event/cutscene/c520s700/costume/0200/c520s700_s01/chara/ch0200_00/ch0200_40_01.motlist.1047",
+        "game": "RE9",
+        "binding": "RE9",
+        "revision": "2026-03-03 03:44:25",
+        "expected": "/Script/Engine.AnimSequence"
+      }
+    ]
+  },
+  "assets": [
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/Original/character/ch/ch00/0012/textures/T_parts_zombie_mouth00_albd",
+      "class": "Texture2D",
+      "sha": "0f89001449844b656a7cf40e4a80d0cc428d5d45a1f25ddeb747cc5e850da6a6",
+      "width": 4096,
+      "height": 4096,
+      "importSource": "D:/REEngine/RE9/23634047/source/natives/stm/streaming/character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex.250813143"
+    },
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/Flat/T_parts_zombie_mouth00_albd",
+      "class": "Texture2D",
+      "sha": "04efdf24132f38aab8ab812638e155a196eceeb7a36639df6209a563fa76a658",
+      "width": 4096,
+      "height": 4096,
+      "importSource": "D:/REEngine/RE9/23634047/source/natives/stm/streaming/character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex.250813143"
+    },
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/Flat/T_wp0100_00_customa_msr",
+      "class": "Texture2D",
+      "sha": "bc07e65b723d7be35d631e87c3e3023a32386cf5e9f607865e7abae7126686f2",
+      "width": 2048,
+      "height": 2048,
+      "importSource": "D:/REEngine/RE9/23634047/source/natives/stm/streaming/character/wp/wp01/0100/00/wp0100_00_customa_msr.tex.250813143"
+    },
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/MultiOutput/A_ch0200_40_01_0_0_ch0200_40_01_c00",
+      "class": "AnimSequence",
+      "sha": "350b663d3cc564177984ed253fa5854169670ee24ad6350065d5c27b3bbaa3ec",
+      "skeleton": "/Game/RE9Acceptance/Motion/Grace/SKEL_ch0200_40_01.SKEL_ch0200_40_01",
+      "trackCount": 26,
+      "length": 5.050000190734863
+    },
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/MultiOutput/A_ch0200_40_01_1_100_ch0200_40_01_c01",
+      "class": "AnimSequence",
+      "sha": "68e1af49c0240f39dda16cfb8a4b892fa140d440b4210add8bd88cca30b91ac7",
+      "skeleton": "/Game/RE9Acceptance/Motion/Grace/SKEL_ch0200_40_01.SKEL_ch0200_40_01",
+      "trackCount": 26,
+      "length": 2.433333396911621
+    },
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/MultiOutput/A_ch0200_40_01_2_200_ch0200_40_01_c02",
+      "class": "AnimSequence",
+      "sha": "3b3d333755aab3271b75177216823b9655a5d844f6d03eab6da96b33921804af",
+      "skeleton": "/Game/RE9Acceptance/Motion/Grace/SKEL_ch0200_40_01.SKEL_ch0200_40_01",
+      "trackCount": 26,
+      "length": 1.5166666507720947
+    },
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/MultiOutput/A_ch0200_40_01_3_300_ch0200_40_01_c03",
+      "class": "AnimSequence",
+      "sha": "efeccb93d5cb96cadb7da7a7f2dd2afc476d71abc171f7706115a0fa7055e7ec",
+      "skeleton": "/Game/RE9Acceptance/Motion/Grace/SKEL_ch0200_40_01.SKEL_ch0200_40_01",
+      "trackCount": 26,
+      "length": 2.4166667461395264
+    },
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/MultiOutput/A_ch0200_40_01_4_400_ch0200_40_01_c04",
+      "class": "AnimSequence",
+      "sha": "7c123a8dd476cae48c9eb7c7aed33e545275f3fca99b89b1dbe2569f17cd9641",
+      "skeleton": "/Game/RE9Acceptance/Motion/Grace/SKEL_ch0200_40_01.SKEL_ch0200_40_01",
+      "trackCount": 26,
+      "length": 2.8499999046325684
+    },
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/Locked/T_Linear_wp0100_00_customa_nrmr",
+      "class": "Texture2D",
+      "sha": "e9689eb50c6740de79bb0ceeb0c252d2d54de17c4332434f5767a0211ce78491",
+      "width": 2048,
+      "height": 2048,
+      "importSource": "D:/REEngine/RE9/23634047/source/natives/stm/streaming/character/wp/wp01/0100/00/wp0100_00_customa_nrmr.tex.250813143"
+    },
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/Cancel/T_wp0100_00_customa_albd",
+      "class": "Texture2D",
+      "sha": "932e70558385db6174fde990294742be5cea8045aedde78c12e0622b2e368b31",
+      "width": 2048,
+      "height": 2048,
+      "importSource": "D:/REEngine/RE9/23634047/source/natives/stm/streaming/character/wp/wp01/0100/00/wp0100_00_customa_albd.tex.250813143"
+    },
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/ParallelA/T_parts_zombie_mouth00_albd",
+      "class": "Texture2D",
+      "sha": "24f51d85a49ea5229caf15f5ef37330ecf22a209cab6937076098f03b94b8ffd",
+      "width": 4096,
+      "height": 4096,
+      "importSource": "D:/REEngine/RE9/23634047/source/natives/stm/streaming/character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex.250813143"
+    },
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/ParallelA/T_wp0100_00_customa_albd",
+      "class": "Texture2D",
+      "sha": "6ac3d9f24ebfca16960f1447cd19f0bd7c823e99e8a61ae574549be608fbacea",
+      "width": 2048,
+      "height": 2048,
+      "importSource": "D:/REEngine/RE9/23634047/source/natives/stm/streaming/character/wp/wp01/0100/00/wp0100_00_customa_albd.tex.250813143"
+    },
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/ParallelB/T_parts_zombie_mouth00_albd",
+      "class": "Texture2D",
+      "sha": "9daf1038f14a899a321a72adef70c35c674f84e48f7df82f578b5ed7d5b595f7",
+      "width": 4096,
+      "height": 4096,
+      "importSource": "D:/REEngine/RE9/23634047/source/natives/stm/streaming/character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex.250813143"
+    },
+    {
+      "target": "/Game/RE9Acceptance/Operations/Verified/ParallelB/T_Linear_wp0100_00_customa_atoc",
+      "class": "Texture2D",
+      "sha": "f26f688f6beeeae4181e577924d28a661d757e628bb7a14652e3ca20eac6d975",
+      "width": 2048,
+      "height": 2048,
+      "importSource": "D:/REEngine/RE9/23634047/source/natives/stm/streaming/character/wp/wp01/0100/00/wp0100_00_customa_atoc.tex.250813143"
+    }
+  ],
+  "tasks": {
+    "Original": [
+      {
+        "key": "RE9|RE9|character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex||",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [],
+        "main": "/Game/RE9Acceptance/Operations/Verified/Original/character/ch/ch00/0012/textures/T_parts_zombie_mouth00_albd"
+      }
+    ],
+    "Flat": [
+      {
+        "key": "RE9|RE9|character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex||",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [],
+        "main": "/Game/RE9Acceptance/Operations/Verified/Flat/T_parts_zombie_mouth00_albd"
+      }
+    ],
+    "Repeat": [
+      {
+        "key": "RE9|RE9|character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex||",
+        "outcome": "<REItemOutcome.SKIPPED: 3>",
+        "issues": [
+          "KeptExisting"
+        ],
+        "main": "/Game/RE9Acceptance/Operations/Verified/Flat/T_parts_zombie_mouth00_albd"
+      }
+    ],
+    "Override": [
+      {
+        "key": "RE9|RE9|character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex||",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [],
+        "main": "/Game/RE9Acceptance/Operations/Verified/Flat/T_parts_zombie_mouth00_albd"
+      }
+    ],
+    "ConflictBatch": [
+      {
+        "key": "RE9|RE9|character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          "BatchTargetCollision"
+        ],
+        "main": ""
+      },
+      {
+        "key": "RE9|RE9|character/ch/ch40/4000/textures/parts_zombie_mouth00_albd.tex||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          "BatchTargetCollision"
+        ],
+        "main": ""
+      }
+    ],
+    "ConflictSequential": [
+      {
+        "key": "RE9|RE9|character/ch/ch40/4000/textures/parts_zombie_mouth00_albd.tex||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          "MappedSourceConflict"
+        ],
+        "main": ""
+      }
+    ],
+    "ConflictSequentialKeep": [
+      {
+        "key": "RE9|RE9|character/ch/ch40/4000/textures/parts_zombie_mouth00_albd.tex||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          "MappedSourceConflict"
+        ],
+        "main": ""
+      }
+    ],
+    "Partial": [
+      {
+        "key": "RE9|RE9|character/ch/ch40/4000/textures/parts_zombie_mouth00_albd.tex||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          "MappedSourceConflict"
+        ],
+        "main": ""
+      },
+      {
+        "key": "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_msr.tex||",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [],
+        "main": "/Game/RE9Acceptance/Operations/Verified/Flat/T_wp0100_00_customa_msr"
+      }
+    ],
+    "MultiOutput": [
+      {
+        "key": "RE9|RE9|event/cutscene/c520s700/costume/0200/c520s700_s01/chara/ch0200_00/ch0200_40_01.motlist||",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [
+          "AnimationBindingWarning",
+          "AnimationBindingWarning",
+          "AnimationBindingWarning",
+          "AnimationBindingWarning",
+          "AnimationBindingWarning"
+        ],
+        "main": "/Game/RE9Acceptance/Operations/Verified/MultiOutput/A_ch0200_40_01_4_400_ch0200_40_01_c04"
+      }
+    ],
+    "MultiRepeat": [
+      {
+        "key": "RE9|RE9|event/cutscene/c520s700/costume/0200/c520s700_s01/chara/ch0200_00/ch0200_40_01.motlist||",
+        "outcome": "<REItemOutcome.SKIPPED: 3>",
+        "issues": [
+          "AnimationBindingWarning",
+          "AnimationBindingWarning",
+          "AnimationBindingWarning",
+          "AnimationBindingWarning",
+          "AnimationBindingWarning",
+          "KeptExisting"
+        ],
+        "main": "/Game/RE9Acceptance/Operations/Verified/MultiOutput/A_ch0200_40_01_4_400_ch0200_40_01_c04"
+      }
+    ],
+    "FailedSave": [
+      {
+        "key": "RE9|RE9|event/cutscene/c520s700/costume/0200/c520s700_s01/chara/ch0200_00/ch0200_40_01.motlist||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          "AnimationBindingWarning",
+          "AnimationBindingWarning",
+          "AnimationBindingWarning",
+          "AnimationBindingWarning",
+          "AnimationBindingWarning",
+          "ImportFailed"
+        ],
+        "main": ""
+      }
+    ],
+    "BeforeLocked": [
+      {
+        "key": "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_nrmr.tex||",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [],
+        "main": "/Game/RE9Acceptance/Operations/Verified/Locked/T_Linear_wp0100_00_customa_nrmr"
+      }
+    ],
+    "LockedOverride": [
+      {
+        "key": "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_nrmr.tex||",
+        "outcome": "<REItemOutcome.FAILED: 4>",
+        "issues": [
+          "ImportFailed",
+          "ModifiedNotRolledBack"
+        ],
+        "main": ""
+      }
+    ],
+    "Cancel": [
+      {
+        "key": "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_albd.tex||",
+        "outcome": "<REItemOutcome.IMPORTED: 2>",
+        "issues": [],
+        "main": "/Game/RE9Acceptance/Operations/Verified/Cancel/T_wp0100_00_customa_albd"
+      },
+      {
+        "key": "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_atoc.tex||",
+        "outcome": "<REItemOutcome.CANCELLED: 5>",
+        "issues": [],
+        "main": ""
+      },
+      {
+        "key": "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_msr.tex||",
+        "outcome": "<REItemOutcome.CANCELLED: 5>",
+        "issues": [],
+        "main": ""
+      },
+      {
+        "key": "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_nrmr.tex||",
+        "outcome": "<REItemOutcome.CANCELLED: 5>",
+        "issues": [],
+        "main": ""
+      }
+    ]
+  },
+  "cache": {
+    "pid": 57892,
+    "saved": "F:/UEProject/G004/Saved/RE9Tests/DeliveryCache/Saved/",
+    "rows": [
+      {
+        "case": "current",
+        "key": "RE9|RE9|character/ch/ch00/0012/textures/parts_zombie_mouth00_albd.tex||",
+        "before": "<RECheckState.PASSED: 1>",
+        "after": "<RECheckState.PASSED: 1>",
+        "outcome": "<REItemOutcome.VALIDATED: 1>",
+        "issues": []
+      },
+      {
+        "case": "dependency",
+        "key": "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_msr.tex||",
+        "before": "<RECheckState.UNCHECKED: 0>",
+        "after": "<RECheckState.PASSED: 1>",
+        "outcome": "<REItemOutcome.VALIDATED: 1>",
+        "issues": []
+      },
+      {
+        "case": "binding",
+        "key": "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_albd.tex||",
+        "before": "<RECheckState.UNCHECKED: 0>",
+        "after": "<RECheckState.PASSED: 1>",
+        "outcome": "<REItemOutcome.VALIDATED: 1>",
+        "issues": []
+      },
+      {
+        "case": "revision",
+        "key": "RE9|RE9|character/wp/wp01/0100/00/wp0100_00_customa_atoc.tex||",
+        "before": "<RECheckState.UNCHECKED: 0>",
+        "after": "<RECheckState.PASSED: 1>",
+        "outcome": "<REItemOutcome.VALIDATED: 1>",
+        "issues": []
+      }
+    ]
+  }
+}
