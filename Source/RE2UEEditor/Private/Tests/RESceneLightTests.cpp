@@ -281,7 +281,7 @@ bool FRESceneLightReloadTest::RunTest(const FString&)
 				for (auto* Light : Lights)
 				{
 					TestNotNull(TEXT("Saved attachment"), Light->GetAttachParent());
-					TestEqual(TEXT("Movable without a lighting build"), Light->Mobility, EComponentMobility::Movable);
+					TestEqual(TEXT("Saved requested light mobility"), Light->Mobility, I == 4 ? EComponentMobility::Stationary : EComponentMobility::Movable);
 					if (auto* Sun = Cast<UDirectionalLightComponent>(Light))
 					{
 						TestTrue(TEXT("Saved independent sun direction"), Sun->GetRelativeRotation().Vector().Equals(FVector(0, -.57357645, -.81915206), .0001));

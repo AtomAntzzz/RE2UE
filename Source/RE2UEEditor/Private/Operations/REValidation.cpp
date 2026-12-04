@@ -143,7 +143,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	Out.Result.Key = Entry.Key;
 	// Supported prefabs store a standalone object hierarchy. Build it as a level.
 	const bool bPrefabScene = Entry.Type == TEXT("pfb") && (Library.Game == TEXT("DMC5") || Library.Game == TEXT("RE4") ||
-	    (Library.Game == TEXT("PRAGMATA") && IsPragmataGroomPrefab(Entry.Path)) || (Library.Game == TEXT("RE9") && IsRE9GroomPrefab(Entry.Path)));
+	    (Library.Game == TEXT("PRAGMATA") && IsPragmataGroomPrefab(Entry.Path)) || Library.Game == TEXT("RE9"));
 	Out.Type = bPrefabScene ? TEXT("scn") : Entry.Type;
 	Out.LogicalPath = Entry.Path;
 	bool bOptionalDependency = false;
@@ -179,7 +179,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	}
 	const bool bDmc5Input = Entry.Type == TEXT("mesh") || Entry.Type == TEXT("mdf2") || Entry.Type == TEXT("tex") || Entry.Type == TEXT("chain") ||
 	    Entry.Type == TEXT("mot") || Entry.Type == TEXT("motbank") || Entry.Type == TEXT("motlist") || Out.Type == TEXT("scn") || Entry.Type == TEXT("motfsm2") || Entry.Type == TEXT("fsmv2");
-	const bool bRE9Input = bPrefabScene || Entry.Type == TEXT("mesh") || bStandaloneMaterial || bStandaloneTexture || Entry.Type == TEXT("mot") || Entry.Type == TEXT("motlist") || Entry.Type == TEXT("motbank") ||
+	const bool bRE9Input = Out.Type == TEXT("scn") || Entry.Type == TEXT("mesh") || bStandaloneMaterial || bStandaloneTexture || Entry.Type == TEXT("mot") || Entry.Type == TEXT("motlist") || Entry.Type == TEXT("motbank") ||
 	                       Entry.Type == TEXT("motfsm2") || Entry.Type == TEXT("fsmv2") || Entry.Type == TEXT("chain") || Entry.Type == TEXT("chain2") || Entry.Type == TEXT("strands");
 	if (!HasImportProfile(Library.Game) || (Library.Game == TEXT("RE9") && !bRE9Input) || (Library.Game == TEXT("DMC5") && !bDmc5Input))
 	{
@@ -366,7 +366,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	}
 	if (Out.Type == TEXT("scn"))
 	{
-		if (!ReadScene(Bytes, Out.Source, Out.Scene, Error, nullptr, Library.Game == TEXT("RE9") && bPrefabScene))
+		if (!ReadScene(Bytes, Out.Source, Out.Scene, Error, nullptr, Library.Game == TEXT("RE9")))
 		{
 			Block(TEXT("InvalidScene"), Out.Source, Error);
 			return Out;

@@ -125,3 +125,40 @@ bool FRESceneSurveyTest::RunTest(const FString&)
 	TestEqual(TEXT("Declared corpus readable"), Passed, Paths.Num());
 	return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRE9SceneCorpusTest, "RE2UE.RE9.Scene.Corpus", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE9SceneCorpusTest::RunTest(const FString&)
+{
+	const FString Root = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_SOURCE")) / TEXT("natives/stm");
+	for (const bool bPrefab : {false, true})
+	{
+		TArray<FString> Paths;
+		IFileManager::Get().FindFilesRecursive(Paths, *Root, bPrefab ? TEXT("*.pfb.18") : TEXT("*.scn.21"), true, false);
+		if (bPrefab) IFileManager::Get().FindFilesRecursive(Paths, *Root, TEXT("*.pfb.18.x64"), true, false, false);
+		TestEqual(TEXT("Winning files found"), Paths.Num(), bPrefab ? 8848 : 5974);
+		int32 Passed = 0, Nodes = 0, Meshes = 0, Nested = 0, Lights = 0, Historical = 0;
+		for (const FString& Path : Paths)
+		{
+			FREScene Scene;
+			TArray<uint8> Bytes;
+			FString Error;
+			if (!FFileHelper::LoadFileToArray(Bytes, *Path) || !RE2UE::ReadScene(Bytes, Path, Scene, Error, nullptr, true))
+			{
+				AddError(Path + TEXT(" ") + Error);
+				continue;
+			}
+			++Passed;
+			Nodes += Scene.Nodes.Num();
+			Historical += Scene.PreservedRecords.Num();
+			for (const auto& Node : Scene.Nodes)
+			{
+				Meshes += Node.Meshes.Num();
+				Nested += !Node.NestedScene.IsEmpty();
+				Lights += Node.Lights.Num();
+			}
+		}
+		AddInfo(FString::Printf(TEXT("%s: %d/%d readable, %d nodes, %d meshes, %d nested, %d lights, %d historical records"),
+		    bPrefab ? TEXT("PFB") : TEXT("SCN"), Passed, Paths.Num(), Nodes, Meshes, Nested, Lights, Historical));
+	}
+	return true;
+}

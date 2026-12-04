@@ -990,6 +990,9 @@ bool FRERE9DependencyTest::RunTest(const FString&)
 	    {TEXT("FSMV2_VERSION"), TEXT("42")},
 	    {TEXT("MABA_VERSION"), TEXT("4")},
 	    {TEXT("USER_VERSION"), TEXT("3")}};
+	const TSharedPtr<FJsonObject>* Versions;
+	if (Input->TryGetObjectField(TEXT("versions"), Versions))
+		for (const auto& Pair : (*Versions)->Values) Library.Versions.Add(FString(Pair.Key), Pair.Value->AsString());
 	FRESourceBinding Binding;
 	Binding.Game = Library.Game;
 	Binding.LibraryId = Library.Id;

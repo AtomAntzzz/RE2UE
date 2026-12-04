@@ -570,7 +570,7 @@ namespace
 		}
 		bool IsSceneContainer(const FString& Path) const
 		{
-			return Path.EndsWith(TEXT(".pfb.18")) || Path.EndsWith(TEXT(".scn.21")) ||
+			return Path.EndsWith(TEXT(".pfb.18")) || Path.EndsWith(TEXT(".scn.21")) || (Library.Game == TEXT("RE9") && Path.EndsWith(TEXT(".pfb.18.x64"))) ||
 			    (Library.Game == TEXT("RE4") && (Path.EndsWith(TEXT(".pfb.17")) || Path.EndsWith(TEXT(".pfb.17.x64")) || Path.EndsWith(TEXT(".pfb.17.stm")) || Path.EndsWith(TEXT(".scn.20")) || Path.EndsWith(TEXT(".scn.20.x64")))) ||
 			    (Library.Game == TEXT("DMC5") && (Path.EndsWith(TEXT(".pfb.16")) || Path.EndsWith(TEXT(".pfb.16.x64")) || Path.EndsWith(TEXT(".scn.19"))));
 		}

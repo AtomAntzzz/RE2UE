@@ -1,0 +1,262 @@
+{
+ "Point": {
+  "rgb": 41792,
+  "luma": 41792,
+  "pixels": 262144,
+  "probe": {
+   "pid": 7672,
+   "map": "/Game/RE9Acceptance/Scenes/Point/L_st40_228",
+   "native_light": "/Game/RE9Acceptance/Scenes/Point/L_st40_228.L_st40_228:PersistentLevel.RE_Node_0.Light_0",
+   "native_class": "PointLightComponent",
+   "intensity": 50.0,
+   "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+   "light_world_location": [
+    -4639.68505859375,
+    -26739.761352539062,
+    2725.97713470459
+   ],
+   "receiver_location": [
+    -4639.68505859375,
+    -26719.761352539062,
+    2725.97713470459
+   ],
+   "requested_camera_location": [
+    -4639.68505859375,
+    -26732.761352539062,
+    2728.97713470459
+   ],
+   "actual_camera_location": [
+    -4639.68505859375,
+    -26732.761352539062,
+    2728.97713470459
+   ],
+   "actual_receiver_location": [
+    -4639.68505859375,
+    -26719.761352539062,
+    2725.97713470459
+   ],
+   "units": "<LightUnits.LUMENS: 2>",
+   "attenuation_radius_cm": 20.0,
+   "source_selector": {
+    "actor": "RE_Node_0",
+    "component": "Light_0"
+   }
+  }
+ },
+ "Spot": {
+  "rgb": 49662,
+  "luma": 49662,
+  "pixels": 262144,
+  "probe": {
+   "pid": 7672,
+   "map": "/Game/RE9Acceptance/Scenes/Spot/L_st40_140",
+   "native_light": "/Game/RE9Acceptance/Scenes/Spot/L_st40_140.L_st40_140:PersistentLevel.RE_Node_0.Light_0",
+   "native_class": "SpotLightComponent",
+   "intensity": 700.0,
+   "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+   "light_world_location": [
+    -3360.470962524414,
+    -41890.13671875,
+    -79.29569482803345
+   ],
+   "receiver_location": [
+    -3290.472689572818,
+    -41956.69408556049,
+    -53.40440851298335
+   ],
+   "requested_camera_location": [
+    -3335.9715669913558,
+    -41913.43179713367,
+    -55.23374461776592
+   ],
+   "actual_camera_location": [
+    -3335.9715669913558,
+    -41913.43179713367,
+    -55.23374461776592
+   ],
+   "actual_receiver_location": [
+    -3290.472689572818,
+    -41956.69408556049,
+    -53.404408512983366
+   ],
+   "units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius_cm": 1000.0,
+   "source_selector": {
+    "actor": "RE_Node_0",
+    "component": "Light_0"
+   }
+  }
+ },
+ "Directional": {
+  "rgb": 29788,
+  "luma": 29788,
+  "pixels": 262144,
+  "probe": {
+   "pid": 7672,
+   "map": "/Game/RE9Acceptance/Scenes/Directional/L_light",
+   "native_light": "/Game/RE9Acceptance/Scenes/Directional/L_light.L_light:PersistentLevel.RE_Node_0.Light_0",
+   "native_class": "DirectionalLightComponent",
+   "intensity": 1.0,
+   "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+   "light_world_location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "receiver_location": [
+    -1.6653345369377348e-14,
+    0.0,
+    -75.00000000000001
+   ],
+   "requested_camera_location": [
+    -5.828670879282072e-15,
+    0.0,
+    -15.0
+   ],
+   "actual_camera_location": [
+    0.0,
+    0.0,
+    -15.0
+   ],
+   "actual_receiver_location": [
+    0.0,
+    0.0,
+    -75.0
+   ],
+   "source_selector": {
+    "actor": "RE_Node_0",
+    "component": "Light_0"
+   }
+  }
+ },
+ "ProjectionSpot": {
+  "rgb": 69716,
+  "luma": 69716,
+  "pixels": 262144,
+  "probe": {
+   "pid": 7672,
+   "map": "/Game/RE9Acceptance/Scenes/ProjectionSpot/L_st40_474",
+   "native_light": "/Game/RE9Acceptance/Scenes/ProjectionSpot/L_st40_474.L_st40_474:PersistentLevel.RE_Node_2.Light_0",
+   "native_class": "SpotLightComponent",
+   "intensity": 150000.0,
+   "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+   "light_world_location": [
+    1720.4463958740234,
+    -20104.409790039062,
+    1252.0635604858398
+   ],
+   "receiver_location": [
+    1691.76758272226,
+    -20054.73662545347,
+    1333.9787751669912
+   ],
+   "requested_camera_location": [
+    1710.4088112709062,
+    -20087.024182434106,
+    1295.7338856242427
+   ],
+   "actual_camera_location": [
+    1710.4088112709062,
+    -20087.024182434106,
+    1295.7338856242427
+   ],
+   "actual_receiver_location": [
+    1691.76758272226,
+    -20054.73662545347,
+    1333.9787751669912
+   ],
+   "units": "<LightUnits.UNITLESS: 0>",
+   "attenuation_radius_cm": 3000.0,
+   "source_selector": {
+    "actor": "RE_Node_2",
+    "component": "Light_0"
+   }
+  }
+ },
+ "CapsuleSpot": {
+  "rgb": 80132,
+  "luma": 80132,
+  "pixels": 262144,
+  "probe": {
+   "pid": 51900,
+   "map": "/Game/RE9Acceptance/Scenes/CapsuleSpotBright/L_st50_000",
+   "native_light": "/Game/RE9Acceptance/Scenes/CapsuleSpotBright/L_st50_000.L_st50_000:PersistentLevel.RE_Node_5.Light_0",
+   "native_class": "SpotLightComponent",
+   "intensity": 3000000.0,
+   "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+   "light_world_location": [
+    -14273.959350585938,
+    6308.313751220703,
+    14366.658020019531
+   ],
+   "receiver_location": [
+    -14273.959350585938,
+    6308.313751220703,
+    14466.658020019531
+   ],
+   "requested_camera_location": [
+    -14273.959350585938,
+    6308.313751220703,
+    14416.658020019531
+   ],
+   "actual_camera_location": [
+    -14273.959350585938,
+    6308.313751220703,
+    14416.658020019531
+   ],
+   "actual_receiver_location": [
+    -14273.959350585938,
+    6308.313751220703,
+    14466.658020019531
+   ],
+   "units": "<LightUnits.CANDELAS: 1>",
+   "attenuation_radius_cm": 13500.0,
+   "source_selector": {
+    "actor": "RE_Node_5",
+    "component": "Light_0"
+   }
+  }
+ },
+ "Area": {
+  "rgb": 79892,
+  "luma": 79892,
+  "pixels": 262144,
+  "probe": {
+   "pid": 51900,
+   "map": "/Game/RE9Acceptance/Scenes/AreaBright/L_c342s000_light",
+   "native_light": "/Game/RE9Acceptance/Scenes/AreaBright/L_c342s000_light.L_c342s000_light:PersistentLevel.RE_Node_13.Light_0",
+   "native_class": "RectLightComponent",
+   "intensity": 1500.0,
+   "scope": "Imported native light on transient lit sphere, fixed exposure, other direct lights hidden; source parameters unchanged",
+   "light_world_location": [
+    -2051.239585876465,
+    2487.434959411621,
+    1797.6099014282227
+   ],
+   "receiver_location": [
+    -2051.239585876465,
+    2487.434959411621,
+    1872.6099014282227
+   ],
+   "requested_camera_location": [
+    -2051.239585876465,
+    2487.434959411621,
+    1835.1099014282227
+   ],
+   "actual_camera_location": [
+    -2051.239585876465,
+    2487.434959411621,
+    1835.1099014282227
+   ],
+   "actual_receiver_location": [
+    -2051.239585876465,
+    2487.434959411621,
+    1872.6099014282227
+   ],
+   "source_selector": {
+    "actor": "RE_Node_13",
+    "component": "Light_0"
+   }
+  }
+ }
+}

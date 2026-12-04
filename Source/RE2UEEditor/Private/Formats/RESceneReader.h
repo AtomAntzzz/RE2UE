@@ -16,7 +16,8 @@ enum class ERESceneLightType : uint8
 	Point,
 	Spot,
 	ProjectionSpot,
-	Directional
+	Directional,
+	Area
 };
 struct FRESceneLight
 {
@@ -25,7 +26,7 @@ struct FRESceneLight
 	// UE coordinates and centimeters. DD2 v26 is interpreted as a world-space sun direction (approximation).
 	FVector Direction = FVector::DownVector;
 	float Intensity = 0, Temperature = 6500, BounceIntensity = 1, SpecularScale = 1;
-	float Range = 0, SourceRadius = 0, Cone = 0, Spread = 0, SourceAngle = 0;
+	float Range = 0, SourceRadius = 0, SourceLength = 0, Cone = 0, Spread = 0, SourceAngle = 0;
 	int32 Unit = 2; // DD2 LightPowerUnitType: Lumen=0, Candela=1, None=2 (not UE enum order).
 	bool bEnabled = true, bTemperature = false, bShadow = false;
 };
@@ -52,5 +53,5 @@ struct FREScene
 
 namespace RE2UE
 {
-	bool ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FREScene& Out, FString& Error, const TAtomic<bool>* Cancel = nullptr, bool bRE9Prefab = false);
+	bool ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FREScene& Out, FString& Error, const TAtomic<bool>* Cancel = nullptr, bool bRE9 = false);
 }

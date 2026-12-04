@@ -134,7 +134,7 @@ void RE2UE::ExpandNestedScenes(FREPreparedAsset& Out, const FREAssetLibrary& Lib
 				Warn(TEXT("MissingNestedScene"), Path, NSLOCTEXT("RE2UE", "MissingNestedScene", "Could not read a referenced scene. The containing folder is retained.").ToString());
 				continue;
 			}
-			if (!ReadScene(Bytes, Path, *Child, Error))
+			if (!ReadScene(Bytes, Path, *Child, Error, nullptr, Library.Game == TEXT("RE9")))
 			{
 				Warn(TEXT("InvalidNestedScene"), Path, Error);
 				continue;

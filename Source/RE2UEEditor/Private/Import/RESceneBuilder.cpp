@@ -20,6 +20,7 @@
 #include "PhysicsEngine/PhysicsAsset.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SpotLightComponent.h"
+#include "Components/RectLightComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Factories/WorldFactory.h"
 #include "AssetRegistry/AssetRegistryModule.h"
@@ -339,6 +340,14 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 				C->SetRelativeRotation(Ref.Direction.Rotation());
 				Light = C;
 			}
+			else if (Ref.Type == ERESceneLightType::Area)
+			{
+				auto* C = NewObject<URectLightComponent>(Actor, Name, RF_Transactional);
+				C->SetIntensityUnits(Ref.Unit == 0 ? ELightUnits::Lumens : Ref.Unit == 1 ? ELightUnits::Candelas : ELightUnits::Unitless);
+				C->SetAbsolute(false, false, true);
+				C->SetRelativeRotation(FRotator(0, 90, 0));
+				Light = C;
+			}
 			else
 			{
 				UPointLightComponent* C;
@@ -358,6 +367,7 @@ bool RE2UE::ImportScene(FREPreparedAsset& Prepared, const FREOperationRequest& R
 				C->SetIntensityUnits(Ref.Unit == 0 ? ELightUnits::Lumens : Ref.Unit == 1 ? ELightUnits::Candelas : ELightUnits::Unitless);
 				C->SetAttenuationRadius(Ref.Range);
 				C->SetSourceRadius(Ref.SourceRadius);
+				C->SetSourceLength(Ref.SourceLength);
 				C->SetAbsolute(false, false, true);
 				// RE +Z becomes UE +Y; UE light components emit along local +X.
 				C->SetRelativeRotation(FRotator(0, 90, 0));

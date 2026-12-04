@@ -13,9 +13,10 @@ namespace
 {
 	constexpr uint32 GameObjectType = 0xc902a417, TransformType = 0xdfac3046, MeshType = 0xbe980941, FolderType = 0xaea2d9cc;
 	constexpr uint32 PointLightType = 0xb4370344, SpotLightType = 0x08d6f0e8, ProjectionSpotLightType = 0x6c397362, DirectionalLightType = 0x47a4237d;
-	bool IsLight(uint32 Type)
+	constexpr uint32 CapsuleSpotType = 0x63242592, AreaLightType = 0x75937f34;
+	bool IsLight(uint32 Type, bool bRE9)
 	{
-		return Type == PointLightType || Type == SpotLightType || Type == ProjectionSpotLightType || Type == DirectionalLightType;
+		return Type == PointLightType || Type == SpotLightType || Type == ProjectionSpotLightType || Type == DirectionalLightType || (bRE9 && (Type == CapsuleSpotType || Type == AreaLightType));
 	}
 	struct FSceneField
 	{
@@ -39,11 +40,12 @@ namespace
 		FString Error;
 		FSceneSchema()
 		{
-#include "Formats/RE9PhysicsOwnerSchema.inl"
+#include "Formats/RE9SceneSchema.inl"
 			for (const auto& Layout : Layouts)
 			{
 				auto& Type = Types.Add(Layout.Key);
 				Type.Name = Layout.Name;
+				Type.bPreserveBytes = Layout.Historical;
 				for (uint8 Field : Layout.Fields) Type.Fields.Add(FieldShapes[Field]);
 			}
 		}
@@ -123,7 +125,7 @@ namespace
 	}
 } // namespace
 
-bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FREScene& Out, FString& Error, const TAtomic<bool>* Cancel, bool bRE9Prefab)
+bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FREScene& Out, FString& Error, const TAtomic<bool>* Cancel, bool bRE9)
 {
 	Out = {};
 	if (Cancel && Cancel->Load()) return false;
@@ -131,7 +133,8 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	FREBinaryReader R(Bytes, Source, Error);
 	const bool bDmc5Prefab = Source.EndsWith(TEXT(".pfb.16")) || Source.EndsWith(TEXT(".pfb.16.x64"));
 	const bool bRe4Prefab = Source.EndsWith(TEXT(".pfb.17")) || Source.EndsWith(TEXT(".pfb.17.x64")) || Source.EndsWith(TEXT(".pfb.17.stm"));
-	const bool bGroomPrefab = Source.EndsWith(TEXT(".pfb.18")) && (bRE9Prefab || IsPragmataGroomPrefab(Source));
+	const bool bRE9Prefab = bRE9 && (Source.EndsWith(TEXT(".pfb.18")) || Source.EndsWith(TEXT(".pfb.18.x64")));
+	const bool bGroomPrefab = bRE9Prefab || (Source.EndsWith(TEXT(".pfb.18")) && IsPragmataGroomPrefab(Source));
 	const bool bPrefab = bDmc5Prefab || bRe4Prefab || bGroomPrefab;
 	const bool bRe4 = bRe4Prefab || Source.EndsWith(TEXT(".scn.20")) || Source.EndsWith(TEXT(".scn.20.x64"));
 	const bool bDmc5 = bDmc5Prefab || Source.EndsWith(TEXT(".scn.19"));
@@ -141,9 +144,9 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	{
 		return false;
 	}
-	if ((!bDmc5 && !bRe4 && !bGroomPrefab && !Source.EndsWith(TEXT(".scn.21"))) || R.Read<uint32>(0, TEXT("magic")) != (bPrefab ? 0x00424650u : 0x004e4353u))
+	if ((bRE9 && !bRE9Prefab && !Source.EndsWith(TEXT(".scn.21"))) || (!bDmc5 && !bRe4 && !bGroomPrefab && !Source.EndsWith(TEXT(".scn.21"))) || R.Read<uint32>(0, TEXT("magic")) != (bPrefab ? 0x00424650u : 0x004e4353u))
 	{
-		return R.Fail(TEXT("scene profile"), 0, TEXT("expected SCN19/20/21, PFB16/17 or a supported PFB18 costume with matching magic"));
+		return R.Fail(TEXT("scene profile"), 0, TEXT("expected SCN19/20/21, PFB16/17 or a supported PFB18 with matching magic"));
 	}
 	const uint32 Objects = R.Read<uint32>(4, TEXT("objects")), Folders = bPrefab ? 0 : R.Read<uint32>(12, TEXT("folders"));
 	const uint64 FolderTable = bPrefab ? 0 : R.Read<uint64>(24, TEXT("folder table")), Base = R.Read<uint64>(HeaderSize - 8, TEXT("RSZ offset"));
@@ -202,8 +205,8 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 	static const FSceneSchema Dmc5Schema({TEXT("DMC5Scene.json"), TEXT("DMC5SceneRecords.json")});
 	static const FSceneSchema Re4Schema({TEXT("RE4Scene.json")});
 	static const FSceneSchema GroomSchema({TEXT("PragmataGroomPrefabs.json")});
-	static const FSceneSchema RE9Owners;
-	const FSceneSchema& Schema = bRE9Prefab ? RE9Owners : bGroomPrefab ? GroomSchema : bDmc5 ? Dmc5Schema : bRe4 ? Re4Schema : CurrentSchema;
+	static const FSceneSchema RE9Schema;
+	const FSceneSchema& Schema = bRE9 ? RE9Schema : bGroomPrefab ? GroomSchema : bDmc5 ? Dmc5Schema : bRe4 ? Re4Schema : CurrentSchema;
 	if (!Schema.Error.IsEmpty())
 	{
 		Error = Schema.Error;
@@ -253,7 +256,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 		Instance.bStaticSpeedTree = Instance.Type == 0x24b89299 && (CRC == 0x45b472cd || (bRe4 && CRC == 0xa7e6668c));
 		Instance.bDmc5Chain = bDmc5Prefab && Instance.Type == 0x9d66dbb1 && CRC == 0x42859ad9;
 		const bool bCapture = (bRE9Prefab && (Instance.Type == 0x9d66dbb1 || Instance.Type == 0x45301b93)) || Instance.Type == 0x39541a84 || Instance.Type == 0xbff8d396 || Instance.Type == 0xee3d7146 || (bRE9Prefab && Instance.Type == 0x0f875fd1) || Instance.bDmc5Chain || Instance.bStaticSpeedTree ||
-		                      Instance.Type == GameObjectType || Instance.Type == TransformType || Instance.Type == MeshType || Instance.Type == FolderType || IsLight(Instance.Type);
+		                      Instance.Type == GameObjectType || Instance.Type == TransformType || Instance.Type == MeshType || Instance.Type == FolderType || IsLight(Instance.Type, bRE9);
 		for (int32 F = 0; F < Type->Fields.Num(); ++F)
 		{
 			const auto& Field = Type->Fields[F];
@@ -603,18 +606,16 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 					}
 				}
 			}
-			else if (!bRE9Prefab && IsLight(Instance.Type))
+			else if (IsLight(Instance.Type, bRE9))
 			{
 				FRESceneLight Light;
 				const bool bDirectional = Instance.Type == DirectionalLightType;
-				Light.Type = bDirectional                      ? ERESceneLightType::Directional
-				             : Instance.Type == PointLightType ? ERESceneLightType::Point
-				             : Instance.Type == SpotLightType  ? ERESceneLightType::Spot
-				                                               : ERESceneLightType::ProjectionSpot;
-				auto LightField = [&](int32 F)
-				{
-					return F + (F >= 26 ? Instance.Layout->LightFieldOffset : 0) + (F >= 31 ? Instance.Layout->LightAttenuationOffset : 0);
-				};
+				Light.Type = bDirectional                                                           ? ERESceneLightType::Directional
+				             : Instance.Type == PointLightType                                      ? ERESceneLightType::Point
+				             : Instance.Type == AreaLightType                                       ? ERESceneLightType::Area
+				             : (Instance.Type == SpotLightType || Instance.Type == CapsuleSpotType) ? ERESceneLightType::Spot
+				                                                                                    : ERESceneLightType::ProjectionSpot;
+				auto LightField = [&](int32 F) { return F + (F >= 26 ? Instance.Layout->LightFieldOffset : 0) + (F >= 31 ? Instance.Layout->LightAttenuationOffset : 0); };
 				auto Float = [&](int32 F) { return R.Read<float>(Instance.Fields[F], TEXT("light parameter")); };
 				auto Flag = [&](int32 F) { return R.Read<uint8>(Instance.Fields[F], TEXT("light flag")) != 0; };
 				Light.bEnabled = Flag(0);
@@ -624,8 +625,29 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 				Light.bTemperature = Flag(bDmc5 ? 3 : 4);
 				Light.Temperature = Float(bDmc5 ? 4 : 5);
 				Light.BounceIntensity = Float(bDmc5 ? 5 : 6);
-				if (!bDmc5) Light.SpecularScale = Float(7);
-				if (bRe4)
+				if (!bDmc5)
+				{
+					Light.SpecularScale = Float(7);
+				}
+				if (Instance.Type == CapsuleSpotType || Instance.Type == AreaLightType)
+				{
+					Light.Unit = R.Read<int32>(Instance.Fields[26], TEXT("light unit"));
+					if (Instance.Type == CapsuleSpotType)
+					{
+						Light.SourceLength = Float(27) * 100.f;
+						Light.SourceRadius = Float(28) * 100.f;
+						Light.Range = Float(31) * 100.f;
+						Light.Cone = Float(34);
+						Light.Spread = Float(35);
+						Light.bShadow = Flag(37);
+					}
+					else
+					{
+						Light.bShadow = Flag(28);
+						Scene.Diagnostics.AddUnique(TEXT("Area light shape and effective range use Unreal rectangular light defaults."));
+					}
+				}
+				else if (bRe4)
 				{
 					// SCN20 shares the common light prefix but places local-light fields directly after it.
 					if (bDirectional)
@@ -669,7 +691,7 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 					}
 				}
 				bool bValid = !RGB.ContainsNaN() && RGB.GetMin() >= 0 && !Light.Direction.ContainsNaN() && !Light.Direction.IsNearlyZero();
-				for (float Value : {Light.Intensity, Light.BounceIntensity, Light.SpecularScale, Light.Range, Light.SourceRadius, Light.Cone, Light.Spread, Light.SourceAngle})
+				for (float Value : {Light.Intensity, Light.BounceIntensity, Light.SpecularScale, Light.Range, Light.SourceRadius, Light.Cone, Light.Spread, Light.SourceAngle, Light.SourceLength})
 				{
 					bValid &= FMath::IsFinite(Value) && Value >= 0;
 				}
@@ -701,16 +723,16 @@ bool RE2UE::ReadScene(TConstArrayView<uint8> Bytes, const FString& Source, FRESc
 						    NSLOCTEXT("RE2UE", "SceneUnitlessLight", "RE unitless light intensities are retained as Unreal Engine unitless values; their visual brightness is approximate.")
 						        .ToString());
 					}
-					if (!bDmc5 && Flag(bRe4 ? 18 : LightField(31)))
+					if (Instance.Type != AreaLightType && Instance.Type != CapsuleSpotType && !bDmc5 && Flag(bRe4 ? 18 : LightField(31)))
 					{
 						Scene.Diagnostics.AddUnique(
 						    NSLOCTEXT("RE2UE", "SceneLightAttenuation", "Custom light attenuation is approximated with Unreal Engine falloff and the source reference effective range.").ToString());
 					}
-					if (!bDmc5 && !bRe4 && !Instance.Strings.FindChecked(LightField(Instance.Type == PointLightType ? 35 : 38)).IsEmpty())
+					if (Instance.Type != AreaLightType && Instance.Type != CapsuleSpotType && !bDmc5 && !bRe4 && !Instance.Strings.FindChecked(LightField(Instance.Type == PointLightType ? 35 : 38)).IsEmpty())
 					{
 						Scene.Diagnostics.AddUnique(NSLOCTEXT("RE2UE", "SceneLightIES", "IES light profiles are not imported. The lights are retained without the profiles.").ToString());
 					}
-					if (Instance.Type != PointLightType)
+					if (Instance.Type != PointLightType && Instance.Type != AreaLightType)
 					{
 						Scene.Diagnostics.AddUnique(NSLOCTEXT(
 						    "RE2UE", "SceneSpotApproximation", "Spotlight cone and spread are approximated with Unreal Engine inner and outer cone angles; the source edge falloff is not reproduced.")
