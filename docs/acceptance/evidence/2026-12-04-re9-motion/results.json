@@ -1,0 +1,348 @@
+{
+  "build": 23634047,
+  "standard": "R42",
+  "base": "ee6ada7",
+  "target": "G004Editor Win64 Development",
+  "inventory": {
+    "bank": {
+      "refs": 1998,
+      "empty": 1,
+      "duplicateBanks": 9,
+      "banksWithuvar": 88,
+      "banksWithjmap": 14,
+      "marked_motlist": 0,
+      "marked_uvar": 0,
+      "marked_jmap": 0,
+      "uniqueRefs": 1911
+    },
+    "missing": [],
+    "metadata": {
+      "tables": 74,
+      "nested": 35,
+      "variables": 442,
+      "expressions": 4,
+      "maskGroups": 266,
+      "jointExpressions": 0,
+      "extra": 1896,
+      "ik": 0,
+      "skeletonMask": 0,
+      "joints": 11251,
+      "weights": 4223,
+      "symmetryTables": 26,
+      "symmetryJoints": 616
+    },
+    "trees": {
+      "nodes": 3122,
+      "links": 2810,
+      "indices": 2954,
+      "motionRemaps": 1980,
+      "parameters": 10995
+    },
+    "packMembers": 675,
+    "allPackOrdinals": true,
+    "files": {
+      "mot": 428,
+      "motbank": 1191,
+      "motlist": 5464,
+      "motpack": 9,
+      "mottree": 1,
+      "uvar": 39,
+      "jmap": 71,
+      "skeleton": 3,
+      "fbxskel": 24,
+      "refskel": 36
+    },
+    "sourceBytes": 1962352291
+  },
+  "slots": {
+    "mot": {
+      "C": 428
+    },
+    "motlist": {
+      "C": 54077,
+      "U": 4090,
+      "T": 493,
+      "N": 25637,
+      "E": 16
+    }
+  },
+  "bones": {
+    "embedded_tables": 5737,
+    "bone_records": 597518,
+    "same_parent": 1,
+    "aliased_tracks": 1,
+    "duplicate_tables": 1
+  },
+  "containers": {
+    "mot_zero_track": 0,
+    "list_slots": 84313,
+    "null": 25637,
+    "zero_lists": 4,
+    "all_null_lists": 103,
+    "mixed_null_lists": 300,
+    "motlist_zero_track": 16
+  },
+  "numeric": {
+    "flagCombinations": 146,
+    "fullChannels": 146,
+    "keys": 1732,
+    "containers": 117,
+    "actions": 128
+  },
+  "realImport": {
+    "tasks": 20,
+    "pid": 46752,
+    "uniqueOutputs": {
+      "SkeletalMesh": 3,
+      "Skeleton": 3,
+      "AnimSequence": 57,
+      "REMotionLibrarySource": 12
+    },
+    "boneTracks": 12576,
+    "trackFrames": 3421734,
+    "distinctSelectedSourceClips": 52,
+    "sourceFields": {
+      "animations": 58,
+      "trees": 11,
+      "sources": 12,
+      "emptyActions": 2,
+      "unboundActions": 15,
+      "nullSlots": 6,
+      "boundClips": 50,
+      "bankMetadata": 4,
+      "entries": 9,
+      "clipMetadata": 2,
+      "indexedBranchMotBase64": 1,
+      "weightedMotBase64": 1
+    },
+    "sourceFieldCheckPid": 14760,
+    "poseReference": {
+      "samples": [
+        {
+          "sequence": "/Game/RE9Acceptance/Motion/Scene0/A_ch0200_40_01_0_0_ch0200_40_01_c00.A_ch0200_40_01_0_0_ch0200_40_01_c00",
+          "counts": {
+            "1": 24,
+            "0": 8
+          },
+          "frames": [
+            0,
+            138,
+            152,
+            154,
+            165,
+            172,
+            303
+          ]
+        },
+        {
+          "sequence": "/Game/RE9Acceptance/Motion/Supplement_46752/A_ch0200_40_01_0_0_ch0200_40_01_c00.A_ch0200_40_01_0_0_ch0200_40_01_c00",
+          "counts": {
+            "1": 24,
+            "0": 8
+          },
+          "frames": [
+            0,
+            138,
+            152,
+            154,
+            165,
+            172,
+            303
+          ]
+        },
+        {
+          "sequence": "/Game/RE9Acceptance/Motion/Supplement_46752/A_ch0200_40_01_0_0_ch0200_40_01_c00.A_ch0200_40_01_0_0_ch0200_40_01_c00",
+          "counts": {
+            "1": 24,
+            "0": 8
+          },
+          "frames": [
+            0,
+            138,
+            152,
+            154,
+            165,
+            172,
+            303
+          ]
+        },
+        {
+          "sequence": "/Game/RE9Acceptance/Motion/Scene1/A_ch0200_40_01_0_0_ch0200_40_01_c00.A_ch0200_40_01_0_0_ch0200_40_01_c00",
+          "counts": {
+            "1": 25,
+            "0": 7
+          },
+          "frames": [
+            0,
+            94,
+            95,
+            100,
+            102,
+            103,
+            113,
+            149,
+            240
+          ]
+        },
+        {
+          "sequence": "/Game/RE9Acceptance/Motion/Figure/A_ch0200_40_01_figure_no05_jacket_0_0_ch0200_40_01_Figure_no05_jacket.A_ch0200_40_01_figure_no05_jacket_0_0_ch0200_40_01_Figure_no05_jacket",
+          "counts": {
+            "0": 2,
+            "1": 23
+          },
+          "frames": [
+            0
+          ]
+        }
+      ],
+      "maxErrors": [
+        7.450580596923828e-07,
+        6.65648070355962e-05,
+        0.0
+      ]
+    }
+  },
+  "dependencyFiles": [
+    5,
+    3,
+    2
+  ],
+  "suites": {
+    "delivery": {
+      "process": "ATOMANT-002-46752",
+      "tests": [
+        {
+          "name": "RE2UE.RE9.Motion.BankFields",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.RE9.Motion.Import",
+          "state": "Success",
+          "warnings": 20
+        },
+        {
+          "name": "RE2UE.RE9.CoreDependencies",
+          "state": "Success",
+          "warnings": 17
+        },
+        {
+          "name": "RE2UE.ThreeGameMotion.Metadata",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.ThreeGameMotion.Numeric",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.ThreeGameMotion.Survey",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.ThreeGameMotion.Trees",
+          "state": "Success",
+          "warnings": 34
+        }
+      ]
+    },
+    "delivery-reload": {
+      "process": "ATOMANT-002-39904",
+      "tests": [
+        {
+          "name": "RE2UE.RE9.Motion.Reload",
+          "state": "Success",
+          "warnings": 1
+        }
+      ]
+    },
+    "delivery-regression": {
+      "process": "ATOMANT-002-37076",
+      "tests": [
+        {
+          "name": "RE2UE.DMC5.Motion.Codecs",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.DMC5.Motion.Survey",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.Formats.MotlistBoundaries",
+          "state": "Success",
+          "warnings": 17
+        },
+        {
+          "name": "RE2UE.Formats.MotlistQuantizationAndSharedBones",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.Motbank.Reader",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.MotionMetadata.DD2Survey",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.MultiGame.Readers",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.ThreeGameMotion.EmptyCorpus",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.ThreeGameMotion.Metadata",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.ThreeGameMotion.Numeric",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.ThreeGameMotion.Trees",
+          "state": "Success",
+          "warnings": 0
+        }
+      ]
+    },
+    "bank-negative": {
+      "process": "ATOMANT-002-14856",
+      "tests": [
+        {
+          "name": "RE2UE.Motbank.MetadataDependencies",
+          "state": "Success",
+          "warnings": 0
+        },
+        {
+          "name": "RE2UE.Motbank.Prepare",
+          "state": "Success",
+          "warnings": 0
+        }
+      ]
+    },
+    "missing-lists": {
+      "process": "ATOMANT-002-38416",
+      "tests": [
+        {
+          "name": "RE2UE.RE9.Motion.MissingLists",
+          "state": "Success",
+          "warnings": 0
+        }
+      ]
+    }
+  },
+  "archiveSha256": "18f4f4c29e6909d71ebcac003d5bc556c8c5858d18428cbac5b816448fff146b"
+}

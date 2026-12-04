@@ -82,10 +82,14 @@ namespace
 				}
 				IndexPath(Normalized.ToLower());
 			}
+			auto HasClipDependencies = [](const FString& Path)
+			{
+				return Path.EndsWith(TEXT(".mot.65")) || Path.EndsWith(TEXT(".mot.983"));
+			};
 			TArray<FString> Containers;
 			for (const FREPakExtractItem& Item : Plan.Items)
 			{
-				if (Item.ResourcePath.EndsWith(TEXT(".mot.65")) || Item.ResourcePath.Contains(TEXT(".motbank.")) || Item.ResourcePath.Contains(TEXT(".motfsm2.")) || Item.ResourcePath.Contains(TEXT(".fsmv2.")) || Item.ResourcePath.Contains(TEXT(".motlist.")) || IsSceneContainer(Item.ResourcePath) || (Library.Game == TEXT("ONIMUSHA") && Item.ResourcePath.EndsWith(TEXT(".user.3"))))
+				if (HasClipDependencies(Item.ResourcePath) || Item.ResourcePath.Contains(TEXT(".motbank.")) || Item.ResourcePath.Contains(TEXT(".motfsm2.")) || Item.ResourcePath.Contains(TEXT(".fsmv2.")) || Item.ResourcePath.Contains(TEXT(".motlist.")) || IsSceneContainer(Item.ResourcePath) || (Library.Game == TEXT("ONIMUSHA") && Item.ResourcePath.EndsWith(TEXT(".user.3"))))
 				{
 					Containers.AddUnique(Item.ResourcePath);
 				}
@@ -188,7 +192,7 @@ namespace
 					for (const auto& Action : List.ExternalActions) References.AddUnique(Action.ResourcePath);
 					References.Append(RE2UE::MotionJointMapPaths(List));
 				}
-				else if (Source.EndsWith(TEXT(".mot.65")))
+				else if (HasClipDependencies(Source))
 				{
 					FREMotionClip Clip;
 					if (!RE2UE::ReadMot(Bytes, Source, Clip, ContainerError))
@@ -278,7 +282,7 @@ namespace
 					IndexPath(Resource);
 					if (IsMdf(Resource)) MaterialsToExpand.Add(Resource);
 					if ((Type == TEXT("mesh") || Type == TEXT("stmesh")) && !bAlreadySeen) Meshes.Add({Resource, {}, {}});
-					if (Resource.EndsWith(TEXT(".mot.65")) || Type == TEXT("motbank") || Type == TEXT("motfsm2") || Type == TEXT("fsmv2") || Type == TEXT("motlist") || Type == TEXT("scn") || Type == TEXT("pfb") || (Library.Game == TEXT("ONIMUSHA") && Type == TEXT("user")))
+					if (HasClipDependencies(Resource) || Type == TEXT("motbank") || Type == TEXT("motfsm2") || Type == TEXT("fsmv2") || Type == TEXT("motlist") || Type == TEXT("scn") || Type == TEXT("pfb") || (Library.Game == TEXT("ONIMUSHA") && Type == TEXT("user")))
 					{
 						Containers.AddUnique(Resource);
 					}

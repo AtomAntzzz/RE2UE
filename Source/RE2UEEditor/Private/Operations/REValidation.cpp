@@ -157,7 +157,7 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 		    NSLOCTEXT("RE2UE", "FixTheSourceOrBindingThenValidateAgain", "Fix the source or binding, then validate again").ToString(),
 		    !bOptionalDependency);
 	};
-	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("stmesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && (Entry.Type != TEXT("mot") || (Library.Game != TEXT("DMC5") && Library.Game != TEXT("RE4"))) && Entry.Type != TEXT("motlist") && Entry.Type != TEXT("motbank") && Entry.Type != TEXT("chain") &&
+	if (Entry.Type != TEXT("mesh") && Entry.Type != TEXT("stmesh") && Entry.Type != TEXT("mdf2") && Entry.Type != TEXT("tex") && (Entry.Type != TEXT("mot") || (Library.Game != TEXT("DMC5") && Library.Game != TEXT("RE4") && Library.Game != TEXT("RE9"))) && Entry.Type != TEXT("motlist") && Entry.Type != TEXT("motbank") && Entry.Type != TEXT("chain") &&
 	    Entry.Type != TEXT("chain2") && Entry.Type != TEXT("strands") && Out.Type != TEXT("scn") && Entry.Type != TEXT("motfsm2") && Entry.Type != TEXT("fsmv2"))
 	{
 		Block(TEXT("UnsupportedType"), Entry.Path, FText::Format(NSLOCTEXT("RE2UE", "UnsupportedResourceType", "Importing .{0} files is not supported."), FText::FromString(Entry.Type)).ToString());
@@ -179,8 +179,9 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	}
 	const bool bDmc5Input = Entry.Type == TEXT("mesh") || Entry.Type == TEXT("mdf2") || Entry.Type == TEXT("tex") || Entry.Type == TEXT("chain") ||
 	    Entry.Type == TEXT("mot") || Entry.Type == TEXT("motbank") || Entry.Type == TEXT("motlist") || Out.Type == TEXT("scn") || Entry.Type == TEXT("motfsm2") || Entry.Type == TEXT("fsmv2");
-	const bool bRE9CoreInput = Entry.Type == TEXT("mesh") || bStandaloneMaterial || bStandaloneTexture;
-	if (!HasImportProfile(Library.Game) || (Library.Game == TEXT("RE9") && !bRE9CoreInput) || (Library.Game == TEXT("DMC5") && !bDmc5Input))
+	const bool bRE9Input = Entry.Type == TEXT("mesh") || bStandaloneMaterial || bStandaloneTexture ||
+	    Entry.Type == TEXT("mot") || Entry.Type == TEXT("motlist") || Entry.Type == TEXT("motbank");
+	if (!HasImportProfile(Library.Game) || (Library.Game == TEXT("RE9") && !bRE9Input) || (Library.Game == TEXT("DMC5") && !bDmc5Input))
 	{
 		Block(TEXT("UnsupportedProfile"), Entry.Path, NSLOCTEXT("RE2UE", "UnsupportedGameProfile", "This game's asset import profile has not been enabled.").ToString());
 		Out.Result.Check = ERECheckState::Unsupported;

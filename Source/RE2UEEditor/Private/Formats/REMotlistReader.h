@@ -52,7 +52,7 @@ struct FREMotionClip
 	uint16 SourceBoneCount = 0;
 	// An owned MOT table with repeated names on distinct branches needs its original indexed data.
 	TArray<uint8> IndexedBranchSource;
-	// MOT613 clips that need per-bone blending are preserved as source data.
+	// Clips that need per-bone blending are preserved as source data.
 	TArray<uint8> WeightedMotSource;
 	bool bAmbiguousSourcePaths = false;
 	TArray<FREMotionBone> Bones;

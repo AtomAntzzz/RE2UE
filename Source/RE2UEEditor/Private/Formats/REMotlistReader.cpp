@@ -38,7 +38,7 @@ namespace
 		return Value;
 	}
 
-	// Formats are selected from observed MOT613/932/973/993 descriptors, independently
+	// Formats are selected from observed MOT613/932/973/983/993 descriptors, independently
 	// decoded from their byte layout. Unsupported formats reject their action.
 	bool ReadChannel(FREBinaryReader& R, uint64 Descriptor, bool bMot65, int32 Kind, float EndFrame, FREMotionTrack& Track)
 	{
@@ -376,7 +376,8 @@ namespace
 	bool ReadBones(TConstArrayView<uint8> Bytes, const FString& Source, TArray<FREMotionBone>& Bones, bool& bIndexedBranches, FString& Error)
 	{
 		FREBinaryReader R(Bytes, Source, Error);
-		const bool bMot65 = R.Read<uint32>(0, TEXT("version")) == 65;
+		const uint32 Version = R.Read<uint32>(0, TEXT("version"));
+		const bool bMot65 = Version == 65;
 		if (!R.Range(0, bMot65 ? 0x74 : 0x7a, 1, TEXT("MOT header")))
 		{
 			return false;
@@ -441,7 +442,8 @@ namespace
 				}
 				const int32 SameParent = Bones.IndexOfByPredicate([&](const FREMotionBone& Other)
 				{ return Other.Hash == B.Hash && Other.ParentIndex == B.ParentIndex; });
-				if (SameParent != INDEX_NONE && !bMot65)
+				// MOT65 and MOT983 can animate two separately indexed rows on the same parent path.
+				if (SameParent != INDEX_NONE && !bMot65 && Version != 983)
 				{
 					const FREMotionBone& Existing = Bones[SameParent];
 					if (B.Translation != Existing.Translation || B.Rotation != Existing.Rotation)
@@ -470,6 +472,7 @@ namespace
 		FREBinaryReader R(Bytes, Source, Error);
 		const uint32 Version = R.Read<uint32>(0, TEXT("version"));
 		const bool bMot65 = Version == 65;
+		const bool bWeightedGroups = Version == 613 || Version == 983;
 		if (!R.Range(0, bMot65 ? 0x74 : 0x7a, 1, TEXT("MOT header")))
 		{
 			return false;
@@ -532,7 +535,7 @@ namespace
 			}
 			else JointMap = Payload;
 		}
-		else if (Version == 613)
+		else if (Version == 613 || Version == 983)
 		{
 			JointMap = R.Read<uint64>(0x38, TEXT("clip JMAP path"));
 		}
@@ -565,10 +568,10 @@ namespace
 			return true;
 		}
 		const TArray<FREMotionBone>* Selected = OwnBones.IsEmpty() ? nullptr : &OwnBones;
-		// RE4 cutscenes can reference distinct group indices with the same hash.
+		// Cutscenes can reference distinct group indices with the same hash.
 		// Without an owned table these curves have no unique hash-to-bone binding.
 		bool bSharedHashAmbiguous = false;
-		if (!Selected && Version == 613)
+		if (!Selected && (Version == 613 || Version == 983))
 		{
 			TSet<uint32> GroupHashes;
 			for (uint16 I = 0; I < GroupCount; ++I)
@@ -636,7 +639,7 @@ namespace
 			const int32* Mapped = HashToBone.Find(Hash);
 			const uint32 Identity = (bIndexedBranches || bSharedHashAmbiguous) ? Bone : Hash;
 			if ((bIndexedBranches && (!Clip.Bones.IsValidIndex(Bone) || Clip.Bones[Bone].Hash != Hash)) ||
-			    Bone >= BoneCount || (Selected && !Mapped) || AnimatedIdentities.Contains(Identity) || (Version != 613 && Weight != (bMot65 ? 0 : 255)) || (Mask & ~7) || !Mask)
+			    Bone >= BoneCount || (Selected && !Mapped) || AnimatedIdentities.Contains(Identity) || (!bWeightedGroups && Weight != (bMot65 ? 0 : 255)) || (Mask & ~7) || !Mask)
 			{
 				return R.Fail(TEXT("bone clip"), At, TEXT("invalid identity or component mask"));
 			}
@@ -645,7 +648,7 @@ namespace
 			Track.BoneIndex = bIndexedBranches ? int32(Bone) : (Mapped ? *Mapped : INDEX_NONE);
 			Track.SourceBoneIndex = Bone;
 			Track.BoneHash = Hash;
-			if (Version == 613) Track.Weight = Weight;
+			if (bWeightedGroups) Track.Weight = Weight;
 			for (int32 Kind = 0; Kind < 3; ++Kind)
 			{
 				if (!(Mask & (1 << Kind)))
@@ -660,13 +663,13 @@ namespace
 			}
 			Clip.Tracks.Add(MoveTemp(Track));
 		}
-		if (Version == 613 && Clip.Tracks.ContainsByPredicate([](const FREMotionTrack& T) { return T.Weight != 255; }))
+		if (bWeightedGroups && Clip.Tracks.ContainsByPredicate([](const FREMotionTrack& T) { return T.Weight != 255; }))
 		{
 			Clip.WeightedMotSource.Append(Bytes.GetData(), Bytes.Num());
 		}
-		// In MOT65 some shape channels have identical names and parent paths but
+		// Some shape channels have identical names and parent paths but
 		// separate indexed curves. No unique UE skeleton binding exists.
-		if (bMot65 && bIndexedBranches)
+		if ((bMot65 || Version == 983) && bIndexedBranches)
 		{
 			TSet<TPair<uint32, int32>> Paths;
 			for (const auto& Bone : Clip.Bones)
@@ -692,9 +695,9 @@ bool RE2UE::ReadMot(TConstArrayView<uint8> Bytes, const FString& Source, FREMoti
 		return false;
 	}
 	const uint32 Version = R.Read<uint32>(0, TEXT("version"));
-	if ((Version != 65 && Version != 613 && Version != 932 && Version != 973 && Version != 993) || R.Read<uint32>(4, TEXT("magic")) != 0x20746f6d)
+	if ((Version != 65 && Version != 613 && Version != 932 && Version != 973 && Version != 983 && Version != 993) || R.Read<uint32>(4, TEXT("magic")) != 0x20746f6d)
 	{
-		return R.Fail(TEXT("MOT header"), 0, TEXT("expected MOT 65, 613, 932, 973 or 993"));
+		return R.Fail(TEXT("MOT header"), 0, TEXT("expected MOT 65, 613, 932, 973, 983 or 993"));
 	}
 	FREMotionClip Clip;
 	Clip.MotlistSource = Source;
@@ -714,10 +717,10 @@ bool RE2UE::ReadMotlist(TConstArrayView<uint8> Bytes, const FString& Source, FRE
 		return false;
 	}
 	const uint32 Version = R.Read<uint32>(0, TEXT("version"));
-	const uint32 MotVersion = Version == 85 ? 65 : Version == 663 ? 613 : Version == 992 ? 932 : Version == 1036 ? 973 : 993;
-	if ((Version != 85 && Version != 663 && Version != 992 && Version != 1036 && Version != 1057) || R.Read<uint32>(4, TEXT("magic")) != 0x74736c6d)
+	const uint32 MotVersion = Version == 85 ? 65 : Version == 663 ? 613 : Version == 992 ? 932 : Version == 1036 ? 973 : Version == 1047 ? 983 : 993;
+	if ((Version != 85 && Version != 663 && Version != 992 && Version != 1036 && Version != 1047 && Version != 1057) || R.Read<uint32>(4, TEXT("magic")) != 0x74736c6d)
 	{
-		return R.Fail(TEXT("MOTLIST header"), 0, TEXT("expected MOTLIST 85, 663, 992, 1036 or 1057"));
+		return R.Fail(TEXT("MOTLIST header"), 0, TEXT("expected MOTLIST 85, 663, 992, 1036, 1047 or 1057"));
 	}
 	const uint64 Pointers = R.Read<uint64>(0x10, TEXT("pointer table"));
 	const uint64 Ids = R.Read<uint64>(0x18, TEXT("motion id table"));

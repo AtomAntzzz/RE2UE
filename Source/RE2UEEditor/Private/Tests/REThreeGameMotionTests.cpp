@@ -232,7 +232,10 @@ bool FREThreeGameMotionNumericTest::RunTest(const FString&)
 		{
 			const auto A = Action->AsObject();
 			const int32 Slot = int32(A->GetNumberField(TEXT("slot")));
-			const FREMotionClip* Clip = List.Clips.FindByPredicate([Slot](const FREMotionClip& C) { return C.SlotIndex == Slot; });
+			bool bUnbound = false;
+			A->TryGetBoolField(TEXT("unbound"), bUnbound);
+			const auto& Clips = bUnbound ? List.UnboundActions : List.Clips;
+			const FREMotionClip* Clip = Clips.FindByPredicate([Slot](const FREMotionClip& C) { return C.SlotIndex == Slot; });
 			if (!TestNotNull(*(Path + FString::Printf(TEXT(" slot %d"), Slot)), Clip))
 			{
 				for (const auto& D : List.Diagnostics)
@@ -336,6 +339,28 @@ bool FREThreeGameMotionSurveyTest::RunTest(const FString&)
 			Row->SetNumberField(TEXT("externalActions"), L.ExternalActions.Num());
 			const int32 Classified = L.EmptySlotCount + L.Clips.Num() + L.UnboundActions.Num() + L.EmptyActions.Num() + L.Trees.Num() + L.ExternalActions.Num();
 			Row->SetNumberField(TEXT("unclassified"), L.SlotCount - Classified);
+			FString Expected;
+			if (E->TryGetStringField(TEXT("slotKinds"), Expected))
+			{
+				const auto& Ids = E->GetArrayField(TEXT("motionIds"));
+				if (!TestTrue(Path + TEXT(" complete source slot table"), OK && Expected.Len() == L.SlotCount && Ids.Num() == L.SlotCount))
+					return false;
+				FString Ledger = FString::ChrN(L.SlotCount, '?');
+				bool bMatches = true;
+				auto Record = [&](int32 Slot, uint32 Id, TCHAR Kind)
+				{
+					if (!Ids.IsValidIndex(Slot) || Ledger[Slot] != '?') { bMatches = false; return; }
+					Ledger[Slot] = Kind;
+					bMatches &= Expected[Slot] == (Kind == 'U' ? 'C' : Kind) && uint32(Ids[Slot]->AsNumber()) == Id;
+				};
+				for (const auto& Slot : L.NullSlots) Record(Slot.SlotIndex, Slot.MotionId, 'N');
+				for (const auto& Clip : L.Clips) Record(Clip.SlotIndex, Clip.MotionId, 'C');
+				for (const auto& Clip : L.UnboundActions) Record(Clip.SlotIndex, Clip.MotionId, 'U');
+				for (const auto& Clip : L.EmptyActions) Record(Clip.SlotIndex, Clip.MotionId, 'E');
+				for (const auto& Tree : L.Trees) Record(int32(Tree->GetNumberField(TEXT("slotIndex"))), uint32(Tree->GetNumberField(TEXT("motionId"))), 'T');
+				TestTrue(Path + TEXT(" unique slot, motion ID and payload class"), bMatches && !Ledger.Contains(TEXT("?")));
+				Row->SetStringField(TEXT("slotClasses"), Ledger);
+			}
 			TArray<TSharedPtr<FJsonValue>> Issues;
 			for (const auto& D : L.Diagnostics)
 			{
