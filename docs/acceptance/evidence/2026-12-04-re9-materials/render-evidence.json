@@ -1,0 +1,1397 @@
+{
+  "shader_instances": 110,
+  "shader_routes": 76,
+  "additional_routes": [
+    "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880.MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+    "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9.MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+    "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+    "/Game/RE9Acceptance/Materials/decal/MaterialRoutes/MR_DD2SurfaceV3_Decal_Translucent_OneSided_56e8891e2f35d91f23dd36f991808546.MR_DD2SurfaceV3_Decal_Translucent_OneSided_56e8891e2f35d91f23dd36f991808546",
+    "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880.MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+    "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9.MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+    "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038"
+  ],
+  "results": [
+    {
+      "mr": "/Game/RE9Acceptance/Materials/20_environment_rain_002_00/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_57288d23a1bd2603d663cba63315f06a.MR_DD2SurfaceV3_Unlit_Opaque_OneSided_57288d23a1bd2603d663cba63315f06a",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/20_environment_rain_002_00/MaterialRoutes/MR_DD2SurfaceV3_Unlit_Opaque_OneSided_57288d23a1bd2603d663cba63315f06a.MR_DD2SurfaceV3_Unlit_Opaque_OneSided_57288d23a1bd2603d663cba63315f06a",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 24,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 358,
+      "pipelines": 30,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5.MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5.MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 358,
+      "pipelines": 30,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 100,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509.MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509.MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 92,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/decal/MaterialRoutes/MR_DD2SurfaceV3_Decal_Translucent_OneSided_cba086d39725328cf1f3044cffed5014.MR_DD2SurfaceV3_Decal_Translucent_OneSided_cba086d39725328cf1f3044cffed5014",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/decal/MaterialRoutes/MR_DD2SurfaceV3_Decal_Translucent_OneSided_cba086d39725328cf1f3044cffed5014.MR_DD2SurfaceV3_Decal_Translucent_OneSided_cba086d39725328cf1f3044cffed5014",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 107,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/emission/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02.MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/emission/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02.MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/foliage/MaterialRoutes/MR_DD2SurfaceV3_Foliage_Masked_TwoSided_48f5d06decb0bb7992f4e5910aabedc2.MR_DD2SurfaceV3_Foliage_Masked_TwoSided_48f5d06decb0bb7992f4e5910aabedc2",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/foliage/MaterialRoutes/MR_DD2SurfaceV3_Foliage_Masked_TwoSided_48f5d06decb0bb7992f4e5910aabedc2.MR_DD2SurfaceV3_Foliage_Masked_TwoSided_48f5d06decb0bb7992f4e5910aabedc2",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 124,
+      "pipelines": 12,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/glass/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_5fe38a7cdd79172b947150cf140a07d8.MR_DD2SurfaceV3_Translucent_OneSided_5fe38a7cdd79172b947150cf140a07d8",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/glass/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_5fe38a7cdd79172b947150cf140a07d8.MR_DD2SurfaceV3_Translucent_OneSided_5fe38a7cdd79172b947150cf140a07d8",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 92,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/layer/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_06d00431069f5e95dfcc791de1fea056.MR_DD2SurfaceV3_Layered_Opaque_OneSided_06d00431069f5e95dfcc791de1fea056",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/layer/MaterialRoutes/MR_DD2SurfaceV3_Layered_Opaque_OneSided_06d00431069f5e95dfcc791de1fea056.MR_DD2SurfaceV3_Layered_Opaque_OneSided_06d00431069f5e95dfcc791de1fea056",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/PositiveEmission/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_93804450eae5053eb53804b80a119f57.MR_DD2SurfaceV3_Opaque_OneSided_93804450eae5053eb53804b80a119f57",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/PositiveEmission/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_93804450eae5053eb53804b80a119f57.MR_DD2SurfaceV3_Opaque_OneSided_93804450eae5053eb53804b80a119f57",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/sm11_261_02/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_05d20e9c3ce56613946d65c8d7f358da.MR_DD2SurfaceV3_Opaque_OneSided_05d20e9c3ce56613946d65c8d7f358da",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/sm11_261_02/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_05d20e9c3ce56613946d65c8d7f358da.MR_DD2SurfaceV3_Opaque_OneSided_05d20e9c3ce56613946d65c8d7f358da",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/sm30_205_05/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02.MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/sm30_205_05/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02.MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/sm30_205_05/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_5fe38a7cdd79172b947150cf140a07d8.MR_DD2SurfaceV3_Translucent_OneSided_5fe38a7cdd79172b947150cf140a07d8",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/sm30_205_05/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_5fe38a7cdd79172b947150cf140a07d8.MR_DD2SurfaceV3_Translucent_OneSided_5fe38a7cdd79172b947150cf140a07d8",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 92,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/sm30_205_05/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_93804450eae5053eb53804b80a119f57.MR_DD2SurfaceV3_Opaque_OneSided_93804450eae5053eb53804b80a119f57",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/sm30_205_05/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_93804450eae5053eb53804b80a119f57.MR_DD2SurfaceV3_Opaque_OneSided_93804450eae5053eb53804b80a119f57",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 358,
+      "pipelines": 30,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5.MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5.MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 358,
+      "pipelines": 30,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 100,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509.MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509.MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 92,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 358,
+      "pipelines": 30,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5.MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5.MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 358,
+      "pipelines": 30,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 100,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880.MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880.MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 124,
+      "pipelines": 12,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_27007B5243B81B11788123B184F4DAFA/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 358,
+      "pipelines": 30,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5.MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5.MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 358,
+      "pipelines": 30,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 100,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880.MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880.MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 124,
+      "pipelines": 12,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_769603EE40C41C7D7B3B45AB393EC534/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 358,
+      "pipelines": 30,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5.MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5.MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 358,
+      "pipelines": 30,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 100,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509.MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509.MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 92,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_89956DA44ED102EC12D832BD6B14EDC4/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de.MR_DD2SurfaceV3_Hair_Masked_TwoSided_d2a08b094fdff70db0c163769b5ee8de",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 358,
+      "pipelines": 30,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5.MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5.MR_DD2SurfaceV3_Hair_Masked_TwoSided_e48779335bb4a131c839d6b7fdcb45d5",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 358,
+      "pipelines": 30,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78.MR_DD2SurfaceV3_EyeShell_Translucent_OneSided_c863dc511d1463a364da95e86fd88c78",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 100,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880.MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880.MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 124,
+      "pipelines": 12,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598.MR_DD2SurfaceV3_Opaque_OneSided_301f9f38a3eaeed3c97c1931d58b1598",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/Workflow_9B5237C44915E2B58FBBF38479709163/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/water/MaterialRoutes/MR_DD2SurfaceV3_Water_Translucent_OneSided_bac279300f07d14101a855bc3688220f.MR_DD2SurfaceV3_Water_Translucent_OneSided_bac279300f07d14101a855bc3688220f",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/water/MaterialRoutes/MR_DD2SurfaceV3_Water_Translucent_OneSided_bac279300f07d14101a855bc3688220f.MR_DD2SurfaceV3_Water_Translucent_OneSided_bac279300f07d14101a855bc3688220f",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 92,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/WaterGeometry/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9.MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/WaterGeometry/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9.MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Models/ch0200_14_00/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "resourceOwner": "/Game/RE9Acceptance/Models/ch0200_14_00/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Models/ch4000_16_79/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "resourceOwner": "/Game/RE9Acceptance/Models/ch4000_16_79/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Models/MultiLOD/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02.MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02",
+      "resourceOwner": "/Game/RE9Acceptance/Models/MultiLOD/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02.MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Models/plane/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9.MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+      "resourceOwner": "/Game/RE9Acceptance/Models/plane/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9.MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Models/sm30_253_22/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02.MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02",
+      "resourceOwner": "/Game/RE9Acceptance/Models/sm30_253_22/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02.MR_DD2SurfaceV3_Opaque_OneSided_333ee4d49badbb52f65d8ce463680b02",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Models/st40_214_occ/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9.MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+      "resourceOwner": "/Game/RE9Acceptance/Models/st40_214_occ/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9.MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Models/Watch/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "resourceOwner": "/Game/RE9Acceptance/Models/Watch/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Models/Watch/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509.MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509",
+      "resourceOwner": "/Game/RE9Acceptance/Models/Watch/MaterialRoutes/MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509.MR_DD2SurfaceV3_Translucent_OneSided_cd036c495f2bba96950774b016626509",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 92,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Models/Watch/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_2db15227562fe92e0f39ab955a88815f.MR_DD2SurfaceV3_Opaque_OneSided_2db15227562fe92e0f39ab955a88815f",
+      "resourceOwner": "/Game/RE9Acceptance/Models/Watch/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_2db15227562fe92e0f39ab955a88815f.MR_DD2SurfaceV3_Opaque_OneSided_2db15227562fe92e0f39ab955a88815f",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Models/wp7001_00/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "resourceOwner": "/Game/RE9Acceptance/Models/wp7001_00/MaterialRoutes/MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5.MR_DD2SurfaceV3_Eye_Opaque_OneSided_d604d26b84272a42447db4291cb84ef5",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Models/wp7001_00/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "resourceOwner": "/Game/RE9Acceptance/Models/wp7001_00/MaterialRoutes/MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634.MR_DD2SurfaceV3_Skin_Opaque_OneSided_64507ea93e18c8ef2ce64d7b0c612634",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880.MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880.MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 124,
+      "pipelines": 12,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9.MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9.MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/ch4000_10_08/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/decal/MaterialRoutes/MR_DD2SurfaceV3_Decal_Translucent_OneSided_56e8891e2f35d91f23dd36f991808546.MR_DD2SurfaceV3_Decal_Translucent_OneSided_56e8891e2f35d91f23dd36f991808546",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/decal/MaterialRoutes/MR_DD2SurfaceV3_Decal_Translucent_OneSided_56e8891e2f35d91f23dd36f991808546.MR_DD2SurfaceV3_Decal_Translucent_OneSided_56e8891e2f35d91f23dd36f991808546",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 107,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880.MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880.MR_DD2SurfaceV3_Masked_OneSided_4c8c32436582c1cd4aef8b3b253c8880",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 124,
+      "pipelines": 12,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9.MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9.MR_DD2SurfaceV3_Opaque_OneSided_1966bce6aac57b61f13b2c7d408119b9",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    },
+    {
+      "mr": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "resourceOwner": "/Game/RE9Acceptance/Materials/Standalone/ch4000_10_08_18/MaterialRoutes/MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038.MR_DD2SurfaceV3_Opaque_OneSided_7972a55b6bdfd20f4a93258fdeedc038",
+      "shaderPlatform": 49,
+      "qualityLevel": 4,
+      "shaders": 60,
+      "pipelines": 0,
+      "shaderMapComplete": true,
+      "renderable": true,
+      "isCompilationFinished": true
+    }
+  ],
+  "explicit_texture_bindings": {
+    "Texture2D": 275
+  },
+  "views": [
+    {
+      "name": "plane",
+      "asset": "/Game/RE9Acceptance/Models/plane/SM_plane",
+      "loc": [
+        31.5,
+        157.5,
+        140.475
+      ],
+      "rotation": [
+        -7.264626465193746,
+        -101.30993247402021,
+        -9.923765228963394e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "st40_214_occ",
+      "asset": "/Game/RE9Acceptance/Models/st40_214_occ/SM_st40_214_occ",
+      "loc": [
+        11649.526501464843,
+        -18197.251037597656,
+        1122.8158190917968
+      ],
+      "rotation": [
+        -7.264626465193748,
+        -101.3099324740202,
+        -9.923765447626531e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "wp7001_00",
+      "asset": "/Game/RE9Acceptance/Models/wp7001_00/SK_wp7001_00",
+      "loc": [
+        806.0234280395508,
+        25.038868808746336,
+        299.86511252117157
+      ],
+      "rotation": [
+        -7.264626465193737,
+        -101.30993247402039,
+        -9.923765189206462e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "sm30_253_22",
+      "asset": "/Game/RE9Acceptance/Models/sm30_253_22/SM_sm30_253_22",
+      "loc": [
+        1333.4636454365682,
+        622.5718523559626,
+        401.91344972801164
+      ],
+      "rotation": [
+        -7.26462646519375,
+        -101.30993247402021,
+        -9.923765209084929e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "ch0200_14_00",
+      "asset": "/Game/RE9Acceptance/Models/ch0200_14_00/SK_ch0200_14_00",
+      "loc": [
+        1604.2722919011117,
+        23.1438978433609,
+        277.94386742269995
+      ],
+      "rotation": [
+        -7.264626465193807,
+        -101.30993247402036,
+        -9.92376518920646e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "ch4000_16_79",
+      "asset": "/Game/RE9Acceptance/Models/ch4000_16_79/SK_ch4000_16_79",
+      "loc": [
+        2006.8563925075532,
+        34.763192319869994,
+        305.4063586802483
+      ],
+      "rotation": [
+        -7.264626465193767,
+        -101.30993247402039,
+        -9.923765328355728e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "ch4000_10_08",
+      "asset": "/Game/RE9Acceptance/Materials/ch4000_10_08/SK_ch4000_10_08",
+      "loc": [
+        2412.1237913131713,
+        62.92922496795654,
+        298.1873773002624
+      ],
+      "rotation": [
+        -7.264626465193728,
+        -101.30993247402013,
+        -9.923765288598793e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "sm11_261_02",
+      "asset": "/Game/RE9Acceptance/Materials/sm11_261_02/SM_sm11_261_02",
+      "loc": [
+        2875.759549484253,
+        481.0229404449463,
+        205.08484225833416
+      ],
+      "rotation": [
+        -7.264626465193746,
+        -101.30993247402023,
+        -9.923765228963394e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "sm30_205_05",
+      "asset": "/Game/RE9Acceptance/Materials/sm30_205_05/SM_sm30_205_05",
+      "loc": [
+        3526.014129664516,
+        619.5334179585334,
+        376.91340407960814
+      ],
+      "rotation": [
+        -7.264626465193748,
+        -101.30993247402021,
+        -9.923765209084929e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "20_environment_rain_002_00",
+      "asset": "/Game/RE9Acceptance/Materials/20_environment_rain_002_00/SM_20_environment_rain_002_00",
+      "loc": [
+        3631.5,
+        157.5,
+        140.475
+      ],
+      "rotation": [
+        -7.264626465193746,
+        -101.30993247402021,
+        -9.923765228963394e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "sm86_132_00",
+      "asset": "/Game/RE9Acceptance/Materials/glass/SM_sm86_132_00",
+      "loc": [
+        4031.8034393310545,
+        158.77628374099731,
+        140.67224834442138
+      ],
+      "rotation": [
+        -7.264626465193746,
+        -101.30993247402016,
+        -9.923765228963394e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "sm52_008_02",
+      "asset": "/Game/RE9Acceptance/Materials/foliage/SM_sm52_008_02",
+      "loc": [
+        4807.245004577637,
+        2734.111390686035,
+        1021.5325401763916
+      ],
+      "rotation": [
+        -7.26462646519375,
+        -101.30993247402021,
+        -9.923765248841863e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "sm31_004_17",
+      "asset": "/Game/RE9Acceptance/Materials/layer/SM_sm31_004_17",
+      "loc": [
+        5289.01509096392,
+        1207.5266379100503,
+        235.3640823065827
+      ],
+      "rotation": [
+        -7.264626465193748,
+        -101.30993247402021,
+        -9.923765209084929e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "sm15_349_00",
+      "asset": "/Game/RE9Acceptance/Materials/emission/SM_sm15_349_00",
+      "loc": [
+        5216.502090587616,
+        89.80453748703003,
+        167.92360991573335
+      ],
+      "rotation": [
+        -7.264626465193751,
+        -101.30993247402044,
+        -9.923765268720328e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "ch0200_09_00",
+      "asset": "/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/SK_ch0200_09_00",
+      "loc": [
+        5641.0332215309145,
+        24.188220500946045,
+        219.17871136188506
+      ],
+      "rotation": [
+        -7.264626465193686,
+        -101.30993247402121,
+        -9.923765228963394e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "20_environment_waterplace_002_00",
+      "asset": "/Game/RE9Acceptance/Materials/WaterGeometry/SM_20_environment_waterplace_002_00",
+      "loc": [
+        5663.0,
+        189.0,
+        435.0
+      ],
+      "rotation": [
+        -57.688466762576155,
+        -108.43494882292202,
+        -7.099100208442938e-07
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "sm16_108_00",
+      "asset": "/Game/RE9Acceptance/Materials/PositiveEmission/SM_sm16_108_00",
+      "loc": [
+        6416.503399820328,
+        89.80498538017272,
+        167.9249965481758
+      ],
+      "rotation": [
+        -7.264626465193745,
+        -101.30993247402039,
+        -9.923765288598794e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    },
+    {
+      "name": "sm24_134_00",
+      "asset": "/Game/RE9Acceptance/Models/MultiLOD/SM_sm24_134_00",
+      "loc": [
+        7049.632236889601,
+        521.6593222796917,
+        335.35849877351524
+      ],
+      "rotation": [
+        -7.26462646519375,
+        -101.30993247402021,
+        -9.92376526872033e-08
+      ],
+      "preview": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.BP_AssetsPreview_C_1",
+      "lights": [],
+      "pid": 33984
+    }
+  ],
+  "map_reload": {
+    "pid": 11392,
+    "models": [
+      {
+        "asset": "/Game/RE9Acceptance/Models/plane/SM_plane",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_0",
+        "materials": [
+          "/Game/RE9Acceptance/Models/plane/MI_lambert1.MI_lambert1"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Models/st40_214_occ/SM_st40_214_occ",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_1",
+        "materials": [
+          "/Game/RE9Acceptance/Models/st40_214_occ/MI_Occlusion.MI_Occlusion"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Models/wp7001_00/SK_wp7001_00",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_2",
+        "materials": [
+          "/Game/RE9Acceptance/Models/wp7001_00/MI_Eyeball_L_Mat.MI_Eyeball_L_Mat",
+          "/Game/RE9Acceptance/Models/wp7001_00/MI_Head_TexSet02_Mat.MI_Head_TexSet02_Mat"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Models/sm30_253_22/SM_sm30_253_22",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_3",
+        "materials": [
+          "/Game/RE9Acceptance/Models/sm30_253_22/MI_sm30_160_B_Mat__Env_DecalBlend.MI_sm30_160_B_Mat__Env_DecalBlend",
+          "/Game/RE9Acceptance/Models/sm30_253_22/MI_sm30_160_A_Mat__Env_Default.MI_sm30_160_A_Mat__Env_Default"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Models/ch0200_14_00/SK_ch0200_14_00",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_4",
+        "materials": [
+          "/Game/RE9Acceptance/Models/ch0200_14_00/MI_Earpiece_Mat.MI_Earpiece_Mat"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Models/ch4000_16_79/SK_ch4000_16_79",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_5",
+        "materials": [
+          "/Game/RE9Acceptance/Models/ch4000_16_79/MI_Hat_Mat.MI_Hat_Mat"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Materials/ch4000_10_08/SK_ch4000_10_08",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_6",
+        "materials": [
+          "/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Face_Mat.MI_Face_Mat",
+          "/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Mouth_Mat.MI_Mouth_Mat",
+          "/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Form_Mat.MI_Form_Mat",
+          "/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Neck_Seam_Mat.MI_Neck_Seam_Mat",
+          "/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Body00_NeckDamage_Mat.MI_Body00_NeckDamage_Mat",
+          "/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Beard_A_Mat.MI_Beard_A_Mat",
+          "/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Beard_C_Mat.MI_Beard_C_Mat",
+          "/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Beard_B_Mat.MI_Beard_B_Mat",
+          "/Game/RE9Acceptance/Materials/ch4000_10_08/MI_EyeShell_Mat.MI_EyeShell_Mat",
+          "/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Eyeball_L_Mat.MI_Eyeball_L_Mat",
+          "/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Eyelash_Mat.MI_Eyelash_Mat",
+          "/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Eyebrow_Mat.MI_Eyebrow_Mat",
+          "/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Eyeball_R_Mat.MI_Eyeball_R_Mat"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Materials/sm11_261_02/SM_sm11_261_02",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_7",
+        "materials": [
+          "/Game/RE9Acceptance/Materials/sm11_261_02/MI_sm11_261_A_Mat__Env_Default.MI_sm11_261_A_Mat__Env_Default"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Materials/sm30_205_05/SM_sm30_205_05",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_8",
+        "materials": [
+          "/Game/RE9Acceptance/Materials/sm30_205_05/MI_sm24_018_A_Mat__Env_Default.MI_sm24_018_A_Mat__Env_Default",
+          "/Game/RE9Acceptance/Materials/sm30_205_05/MI_sm24_018_G_Mat__Env_Default.MI_sm24_018_G_Mat__Env_Default",
+          "/Game/RE9Acceptance/Materials/sm30_205_05/MI_sm21_017_A_Mat__Env_Default.MI_sm21_017_A_Mat__Env_Default",
+          "/Game/RE9Acceptance/Materials/sm30_205_05/MI_sm21_017_A_Mat__Glass_RoughTransparent.MI_sm21_017_A_Mat__Glass_RoughTransparent",
+          "/Game/RE9Acceptance/Materials/sm30_205_05/MI_sm24_017_B_Mat__Env_Default.MI_sm24_017_B_Mat__Env_Default",
+          "/Game/RE9Acceptance/Materials/sm30_205_05/MI_tx_089_Mat__Env_Default.MI_tx_089_Mat__Env_Default"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Materials/20_environment_rain_002_00/SM_20_environment_rain_002_00",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_9",
+        "materials": [
+          "/Game/RE9Acceptance/Materials/20_environment_rain_002_00/MI_lambert1.MI_lambert1"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Materials/glass/SM_sm86_132_00",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_10",
+        "materials": [
+          "/Game/RE9Acceptance/Materials/glass/MI_sm12_690_H_Mat__Glass_RoughTransparent.MI_sm12_690_H_Mat__Glass_RoughTransparent"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Materials/foliage/SM_sm52_008_02",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_11",
+        "materials": [
+          "/Game/RE9Acceptance/Materials/foliage/MI_sm52_008_B_Mat__Env_Default_AlphaTest.MI_sm52_008_B_Mat__Env_Default_AlphaTest"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Materials/layer/SM_sm31_004_17",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_12",
+        "materials": [
+          "/Game/RE9Acceptance/Materials/layer/MI_sm31_004_A_Mat__Env_2Layer_Common_Dirt.MI_sm31_004_A_Mat__Env_2Layer_Common_Dirt"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Materials/emission/SM_sm15_349_00",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_13",
+        "materials": [
+          "/Game/RE9Acceptance/Materials/emission/MI_sm15_349_A_Mat__Env_Emissive.MI_sm15_349_A_Mat__Env_Emissive"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/SK_ch0200_09_00",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_15",
+        "materials": [
+          "/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/MI_WatchDial_Mat.MI_WatchDial_Mat",
+          "/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/MI_WatchBody_Mat.MI_WatchBody_Mat",
+          "/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/MI_WatchBelt_Mat.MI_WatchBelt_Mat",
+          "/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/MI_WatchStitch_Mat.MI_WatchStitch_Mat",
+          "/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/MI_WatchGlass_Mat.MI_WatchGlass_Mat"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Materials/WaterGeometry/SM_20_environment_waterplace_002_00",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_14",
+        "materials": [
+          "/Game/RE9Acceptance/Materials/water/MI_lambert1.MI_lambert1"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Materials/PositiveEmission/SM_sm16_108_00",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_17",
+        "materials": [
+          "/Game/RE9Acceptance/Materials/PositiveEmission/MI_sm16_108_A_Mat__Env_Emissive.MI_sm16_108_A_Mat__Env_Emissive"
+        ]
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Models/MultiLOD/SM_sm24_134_00",
+        "camera": "/Game/RE9Acceptance/Materials/L_RE9MaterialLookDev.L_RE9MaterialLookDev:PersistentLevel.CameraActor_18",
+        "materials": [
+          "/Game/RE9Acceptance/Models/MultiLOD/MI_sm30_145_B_Mat__Env_DecalBlend.MI_sm30_145_B_Mat__Env_DecalBlend",
+          "/Game/RE9Acceptance/Models/MultiLOD/MI_sm30_145_C_Mat__Env_Default.MI_sm30_145_C_Mat__Env_Default",
+          "/Game/RE9Acceptance/Models/MultiLOD/MI_sm30_145_A_Mat__Env_Default.MI_sm30_145_A_Mat__Env_Default"
+        ]
+      }
+    ],
+    "projector": "/Game/RE9Acceptance/Materials/decal/MI_lambert1.MI_lambert1"
+  },
+  "face_direction": {
+    "Eyeball_R_Mat": {
+      "source_m": [
+        -0.03180709108710289,
+        1.7780635356903076,
+        0.08698323369026184
+      ],
+      "expected_cm": [
+        -3.18070912361145,
+        8.698323249816895,
+        177.8063507080078
+      ],
+      "native_cm": [
+        -3.1807093620300293,
+        8.698322296142578,
+        177.80631256103516
+      ],
+      "max_cm": 3.814697265625e-05
+    },
+    "Face_Mat": {
+      "source_m": [
+        -5.289912223815918e-05,
+        1.70303475856781,
+        0.022838182747364044
+      ],
+      "expected_cm": [
+        -0.005289912223815918,
+        2.283818244934082,
+        170.30348205566406
+      ],
+      "native_cm": [
+        -0.005290031433105469,
+        2.283818244934082,
+        170.30345916748047
+      ],
+      "max_cm": 2.288818359375e-05
+    },
+    "Eyeball_L_Mat": {
+      "source_m": [
+        0.03214169293642044,
+        1.7784059047698975,
+        0.08428733050823212
+      ],
+      "expected_cm": [
+        3.2141692638397217,
+        8.428732872009277,
+        177.84059143066406
+      ],
+      "native_cm": [
+        3.214169204235077,
+        8.428733110427856,
+        177.84056854248047
+      ],
+      "max_cm": 2.288818359375e-05
+    },
+    "EyeShell_Mat": {
+      "source_m": [
+        -0.00010817497968673706,
+        1.7780957221984863,
+        0.0958123654127121
+      ],
+      "expected_cm": [
+        -0.010817497968673706,
+        9.581236839294434,
+        177.8095703125
+      ],
+      "native_cm": [
+        -0.01081705093383789,
+        9.581235885620117,
+        177.8095703125
+      ],
+      "max_cm": 9.5367431640625e-07
+    }
+  },
+  "hardware": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "rhi": "D3D12 SM6",
+  "shader_test": "RE2UE.Materials.RealCompiledInstances",
+  "shader_log": "delivery-views.log"
+}

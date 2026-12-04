@@ -25,17 +25,18 @@ bool FREDmc5MaterialMissingSlotsTest::RunTest(const FString&)
 	return TestTrue(TEXT("Unprovided water normal is never requested"), Water.NormalSlot.IsEmpty());
 }
 
-static bool SurveySourceRoutes(FAutomationTestBase& Test, bool bRe4)
+static bool SurveySourceRoutes(FAutomationTestBase& Test, const FString& Game, const TCHAR* Pattern, int32 FileCount, int32 RecordCount)
 {
-	const FString Root = FPlatformMisc::GetEnvironmentVariable(bRe4 ? TEXT("RE2UE_RE4_MATERIAL_ROOT") : TEXT("RE2UE_DMC5_MATERIAL_ROOT"));
-	const FString Report = FPlatformMisc::GetEnvironmentVariable(bRe4 ? TEXT("RE2UE_RE4_MATERIAL_SURVEY") : TEXT("RE2UE_DMC5_MATERIAL_SURVEY"));
+	const FString Root = FPlatformMisc::GetEnvironmentVariable(*(TEXT("RE2UE_") + Game + TEXT("_MATERIAL_ROOT")));
+	const FString Report = FPlatformMisc::GetEnvironmentVariable(*(TEXT("RE2UE_") + Game + TEXT("_MATERIAL_SURVEY")));
 	if (!Test.TestFalse(TEXT("Material inputs configured"), Root.IsEmpty() || Report.IsEmpty())) return false;
 	TArray<FString> Paths;
-	IFileManager::Get().FindFilesRecursive(Paths, *Root, bRe4 ? TEXT("*.mdf2.32") : TEXT("*.mdf2.10"), true, false);
-	if (!Test.TestEqual(TEXT("Original build MDF count"), Paths.Num(), bRe4 ? 7539 : 6031)) return false;
+	IFileManager::Get().FindFilesRecursive(Paths, *Root, Pattern, true, false);
+	if (!Test.TestEqual(TEXT("Original build MDF count"), Paths.Num(), FileCount)) return false;
 	Paths.Sort();
 	TArray<TSharedPtr<FJsonValue>> Records;
 	TMap<FString, int32> FamilyCounts;
+	TSet<FString> Masters;
 	for (const FString& Path : Paths)
 	{
 		TArray<uint8> Bytes;
@@ -54,11 +55,16 @@ static bool SurveySourceRoutes(FAutomationTestBase& Test, bool bRe4)
 			Prepared.Data = MoveTemp(Material);
 			RE2UE::DescribeSurface(Prepared, 2);
 			++FamilyCounts.FindOrAdd(Prepared.Parent);
+			Masters.Add(Prepared.Data.Master);
 			auto Row = MakeShared<FJsonObject>();
 			Row->SetStringField(TEXT("path"), Relative);
 			Row->SetStringField(TEXT("material"), Prepared.Data.Name);
 			Row->SetStringField(TEXT("master"), Prepared.Data.Master);
 			Row->SetStringField(TEXT("parent"), Prepared.Parent);
+			Row->SetStringField(TEXT("base"), Prepared.BaseSlot);
+			Row->SetStringField(TEXT("normal"), Prepared.NormalSlot);
+			Row->SetStringField(TEXT("mask"), Prepared.MaskSlot);
+			Row->SetStringField(TEXT("emission"), Prepared.EmissiveSlot);
 			Row->SetBoolField(TEXT("masked"), Prepared.bMasked);
 			Row->SetBoolField(TEXT("two_sided"), Prepared.bTwoSided);
 			Row->SetBoolField(TEXT("translucent"), Prepared.bTranslucent);
@@ -73,17 +79,19 @@ static bool SurveySourceRoutes(FAutomationTestBase& Test, bool bRe4)
 	}
 	struct FFamilyCount { const TCHAR* Parent; int32 Dmc5; int32 Re4; };
 	const FFamilyCount ExpectedFamilies[] = {
-		{TEXT("M_DD2SurfaceV3"), 20501, 20492}, {TEXT("M_DD2SurfaceV3_Unlit"), 280, 2},
-		{TEXT("M_DD2SurfaceV3_Hair"), 264, 379}, {TEXT("M_DD2SurfaceV3_Decal"), 191, 916},
-		{TEXT("M_DD2SurfaceV3_Skin"), 337, 206}, {TEXT("M_DD2SurfaceV3_Layered"), 72, 5608},
-		{TEXT("M_DD2SurfaceV3_Eye"), 48, 327}, {TEXT("M_DD2SurfaceV3_Water"), 6, 3},
+		{TEXT("M_DD2SurfaceV3"), 20474, 20489}, {TEXT("M_DD2SurfaceV3_Unlit"), 280, 2},
+		{TEXT("M_DD2SurfaceV3_Hair"), 272, 379}, {TEXT("M_DD2SurfaceV3_Decal"), 191, 916},
+		{TEXT("M_DD2SurfaceV3_Skin"), 337, 209}, {TEXT("M_DD2SurfaceV3_Layered"), 72, 5608},
+		{TEXT("M_DD2SurfaceV3_Eye"), 67, 327}, {TEXT("M_DD2SurfaceV3_Water"), 6, 3},
 		{TEXT("M_DD2SurfaceV3_Foliage"), 1, 139}
 	};
+	if (Game == TEXT("RE9")) Test.TestEqual(TEXT("RE9 build 23634047 source masters"), Masters.Num(), 405);
 	for (const FFamilyCount& Family : ExpectedFamilies)
 	{
-		Test.TestEqual(Family.Parent, FamilyCounts.FindRef(Family.Parent), bRe4 ? Family.Re4 : Family.Dmc5);
+		if (Game == TEXT("RE9")) Test.TestTrue(Family.Parent, FamilyCounts.FindRef(Family.Parent) > 0);
+		else Test.TestEqual(Family.Parent, FamilyCounts.FindRef(Family.Parent), Game == TEXT("RE4") ? Family.Re4 : Family.Dmc5);
 	}
-	Test.TestEqual(TEXT("Source material record count"), Records.Num(), bRe4 ? 28072 : 21700);
+	Test.TestEqual(TEXT("Source material record count"), Records.Num(), RecordCount);
 	FString Json;
 	return Test.TestTrue(TEXT("Write whole-source family survey"), FJsonSerializer::Serialize(Records, TJsonWriterFactory<>::Create(&Json)) && FFileHelper::SaveStringToFile(Json, *Report));
 }
@@ -91,11 +99,17 @@ static bool SurveySourceRoutes(FAutomationTestBase& Test, bool bRe4)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FREDmc5MaterialSurveyTest, "RE2UE.DMC5.Materials.SourceRoutes", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FREDmc5MaterialSurveyTest::RunTest(const FString&)
 {
-	return SurveySourceRoutes(*this, false);
+	return SurveySourceRoutes(*this, TEXT("DMC5"), TEXT("*.mdf2.10"), 6031, 21700);
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRE4MaterialSurveyTest, "RE2UE.RE4.Materials.SourceRoutes", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FRE4MaterialSurveyTest::RunTest(const FString&)
 {
-	return SurveySourceRoutes(*this, true);
+	return SurveySourceRoutes(*this, TEXT("RE4"), TEXT("*.mdf2.32"), 7539, 28072);
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRE9MaterialSurveyTest, "RE2UE.RE9.Materials.SourceRoutes", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE9MaterialSurveyTest::RunTest(const FString&)
+{
+	return SurveySourceRoutes(*this, TEXT("RE9"), TEXT("*.mdf2.51"), 13513, 41681);
 }

@@ -103,6 +103,14 @@ bool FRERealMaterialShaderTest::RunTest(const FString&)
 			Routes.Add(MRPath, Route);
 		}
 	}
+	// A reimport can leave saved MR packages which no current MI references.
+	TArray<FString> AdditionalRoutes;
+	Input->TryGetStringArrayField(TEXT("additionalRoutes"), AdditionalRoutes);
+	for (const FString& Path : AdditionalRoutes)
+	{
+		auto* Route = LoadObject<UMaterialInstanceConstant>(nullptr, *Path);
+		if (TestNotNull(Path, Route)) Routes.Add(Route->GetPathName(), Route);
+	}
 	if (!TestTrue(TEXT("Manifest contains actual imported materials"), !Instances.IsEmpty())) return false;
 	for (const auto& Pair : Routes)
 	{

@@ -1,0 +1,168 @@
+{
+  "root": "D:/REEngine/RE9/23634047/source",
+  "samples": [
+    {
+      "path": "systems/rendering/irradiance.tex",
+      "folder": "Textures/irradiance"
+    },
+    {
+      "path": "materialshader/textures/dotsight_shakemap.tex",
+      "folder": "Textures/dotsight_shakemap"
+    },
+    {
+      "path": "systems/rendering/bluenoise16x16.tex",
+      "folder": "Textures/bluenoise16x16"
+    },
+    {
+      "path": "light/colorcube/photofilter/negativefilm2.tex",
+      "folder": "Textures/negativefilm2"
+    },
+    {
+      "path": "systems/rendering/beach_cross_cm.tex",
+      "folder": "Textures/beach_cross_cm"
+    },
+    {
+      "path": "light/cubemap/chap3/st30_000_03.tex",
+      "folder": "Textures/st30_000_03"
+    },
+    {
+      "path": "character/textures/facial/maskmap/common/facial_32mask.tex",
+      "folder": "Textures/facial_32mask"
+    },
+    {
+      "path": "environment/decal/vdc_tex/scar_vdc/tex_0020_scar_vdc_wide_range_0000_msk2.tex",
+      "folder": "Textures/tex_0020_scar_vdc_wide_range_0000_msk2"
+    },
+    {
+      "path": "character/wp/wp20/2053/00/wp2053_00_reticle.tex",
+      "folder": "Textures/wp2053_00_reticle"
+    },
+    {
+      "path": "vfx/mesh/mesh_environment/waterplace/20_environment_waterplace_001_00_msk2.tex",
+      "folder": "Textures/20_environment_waterplace_001_00_msk2"
+    },
+    {
+      "path": "materialshader/textures/tex_capcom_vectorfield_0003_notcompress_msk3.tex",
+      "folder": "Textures/tex_capcom_vectorfield_0003_notcompress_msk3"
+    },
+    {
+      "path": "systems/rendering/colorcubelinear.tex",
+      "folder": "Textures/colorcubelinear"
+    },
+    {
+      "path": "systems/rendering/nulllightmap.tex",
+      "folder": "Textures/nulllightmap"
+    },
+    {
+      "path": "systems/rendering/bluenoise256x256/blue.tex",
+      "folder": "Textures/blue"
+    },
+    {
+      "path": "light/texture/projectiontexture/sm11_702_02_lightprojectiontex.tex",
+      "folder": "Textures/sm11_702_02_lightprojectiontex"
+    },
+    {
+      "path": "re_engine_library/vfx_library/mesh/mesh_primitive/plane.mesh",
+      "folder": "Models/plane"
+    },
+    {
+      "path": "environment/layout/exec/st40/st40_214/st40_214_occ.mesh",
+      "folder": "Models/st40_214_occ"
+    },
+    {
+      "path": "character/wp/wp70/7001/00/wp7001_00.mesh",
+      "folder": "Models/wp7001_00"
+    },
+    {
+      "path": "environment/sm/sm3x/sm30/sm30_253/sm30_253_22.mesh",
+      "folder": "Models/sm30_253_22"
+    },
+    {
+      "path": "character/ch/ch02/0200/14/00/ch0200_14_00.mesh",
+      "folder": "Models/ch0200_14_00",
+      "skeleton": "owner"
+    },
+    {
+      "path": "character/ch/ch40/4000/16/79/ch4000_16_79.mesh",
+      "folder": "Models/ch4000_16_79",
+      "skeleton": "share"
+    },
+    {
+      "path": "character/wp/wp70/7001/00/wp7001_00.mesh",
+      "folder": "Models/wp7001_00",
+      "skeleton": "reject"
+    },
+    {
+      "path": "character/ch/ch40/4000/10/08/ch4000_10_08.mesh",
+      "folder": "Materials/ch4000_10_08",
+      "mdf": "character/ch/ch40/4000/10/08/ch4000_10_08_18.mdf2"
+    },
+    {
+      "path": "character/ch/ch40/4000/10/08/ch4000_10_08_18.mdf2",
+      "folder": "Materials/Standalone/ch4000_10_08_18",
+      "workflow": true
+    },
+    {
+      "path": "environment/sm/sm1x/sm11/sm11_261/sm11_261_02.mesh",
+      "folder": "Materials/sm11_261_02",
+      "mdf": "environment/sm/sm1x/sm11/sm11_261/sm11_261_02.mdf2"
+    },
+    {
+      "path": "environment/sm/sm3x/sm30/sm30_205/sm30_205_05.mesh",
+      "folder": "Materials/sm30_205_05",
+      "mdf": "environment/sm/sm3x/sm30/sm30_205/sm30_205_05.mdf2"
+    },
+    {
+      "path": "vfx/mesh/mesh_environment/rain/20_environment_rain_002_00.mesh",
+      "folder": "Materials/20_environment_rain_002_00",
+      "mdf": "vfx/mesh/mesh_environment/rain/20_environment_rain_002_00.mdf2"
+    },
+    {
+      "path": "environment/sm/sm8x/sm86/sm86_132/sm86_132_00.mesh",
+      "mdf": "environment/sm/sm8x/sm86/sm86_132/sm86_132_00.mdf2",
+      "folder": "Materials/glass"
+    },
+    {
+      "path": "environment/sm/sm5x/sm52/sm52_008/sm52_008_02.mesh",
+      "mdf": "environment/sm/sm5x/sm52/sm52_008/sm52_008_02.mdf2",
+      "folder": "Materials/foliage"
+    },
+    {
+      "path": "environment/sm/sm3x/sm31/sm31_004/sm31_004_17.mesh",
+      "mdf": "environment/sm/sm3x/sm31/sm31_004/sm31_004_17.mdf2",
+      "folder": "Materials/layer"
+    },
+    {
+      "path": "environment/sm/sm1x/sm15/sm15_349/sm15_349_00.mesh",
+      "mdf": "environment/sm/sm1x/sm15/sm15_349/sm15_349_00.mdf2",
+      "folder": "Materials/emission"
+    },
+    {
+      "path": "vfx/material/mat_environment/waterplace/20_environment_waterplace_000_04.mdf2",
+      "folder": "Materials/water"
+    },
+    {
+      "path": "vfx/material/mat_decal/custom/20_decal_custom_blood_footstep_000_01.mdf2",
+      "folder": "Materials/decal"
+    },
+    {
+      "path": "character/ch/ch02/0200/09/00/ch0200_09_00.mesh",
+      "folder": "Models/Watch",
+      "mdf": "character/ch/ch02/0200/09/00/ch0200_09_00_00.mdf2",
+      "originalPath": true
+    },
+    {
+      "path": "vfx/mesh/mesh_environment/waterplace/20_environment_waterplace_002_00.mesh",
+      "folder": "Materials/WaterGeometry"
+    },
+    {
+      "path": "environment/sm/sm1x/sm16/sm16_108/sm16_108_00.mesh",
+      "folder": "Materials/PositiveEmission",
+      "mdf": "environment/sm/sm1x/sm16/sm16_108/sm16_108_00.mdf2"
+    },
+    {
+      "path": "environment/sm/sm2x/sm24/sm24_134/sm24_134_00.mesh",
+      "folder": "Models/MultiLOD"
+    }
+  ]
+}

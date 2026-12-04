@@ -1,0 +1,1919 @@
+{
+  "models": [
+    {
+      "source": "re_engine_library/vfx_library/mesh/mesh_primitive/plane.mesh",
+      "asset": "/Game/RE9Acceptance/Models/plane/SM_plane",
+      "native": [
+        "lambert1=/Game/RE9Acceptance/Models/plane/MI_lambert1.MI_lambert1",
+        "vertices=4 uv=1",
+        "slot=0 triangles=2"
+      ],
+      "warnings": [
+        "MissingSource: The specified file version is missing; other versions will not be used automatically",
+        "MissingMaterial: No material definition was found for lambert1. A default material will be used.",
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "environment/layout/exec/st40/st40_214/st40_214_occ.mesh",
+      "asset": "/Game/RE9Acceptance/Models/st40_214_occ/SM_st40_214_occ",
+      "native": [
+        "Occlusion=/Game/RE9Acceptance/Models/st40_214_occ/MI_Occlusion.MI_Occlusion",
+        "vertices=25 uv=1",
+        "slot=0 triangles=17"
+      ],
+      "warnings": [
+        "MissingSource: The specified file version is missing; other versions will not be used automatically",
+        "MissingMaterial: No material definition was found for Occlusion. A default material will be used.",
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "character/wp/wp70/7001/00/wp7001_00.mesh",
+      "asset": "/Game/RE9Acceptance/Models/wp7001_00/SK_wp7001_00",
+      "native": [
+        "/Game/RE9Acceptance/Models/wp7001_00/SKEL_wp7001_00.SKEL_wp7001_00",
+        "Eyeball_L_Mat=/Game/RE9Acceptance/Models/wp7001_00/MI_Eyeball_L_Mat.MI_Eyeball_L_Mat",
+        "Head_TexSet02_Mat=/Game/RE9Acceptance/Models/wp7001_00/MI_Head_TexSet02_Mat.MI_Head_TexSet02_Mat",
+        "vertices=2047 uv=3",
+        "weighted=2047/2047 sha1=030206675A3A5D4FBBDD0F214C480F52EA330BB9",
+        "slot=0 triangles=2552",
+        "slot=1 triangles=1065",
+        "vertices=1072 uv=3",
+        "weighted=1072/1072 sha1=AEC3A874C34F91C34F2996DFD1A8AD8BDADEFC72",
+        "slot=0 triangles=832",
+        "slot=1 triangles=976",
+        "vertices=575 uv=3",
+        "weighted=575/575 sha1=0DDA7F7C469A90868393B6F8C66E6F53F0CA7446",
+        "slot=0 triangles=402",
+        "slot=1 triangles=502",
+        "vertices=305 uv=3",
+        "weighted=305/305 sha1=AD208FA0660145B5912FB5B8A1F2E9EF7409CFC7",
+        "slot=0 triangles=206",
+        "slot=1 triangles=245",
+        "vertices=169 uv=3",
+        "weighted=169/169 sha1=5A1B92065AE87546A32E503404EACC061E72EE5D",
+        "slot=0 triangles=100",
+        "slot=1 triangles=125"
+      ],
+      "warnings": [
+        "SurfaceApproximation: Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced.",
+        "SurfaceApproximation: The observed PRAGMATA eye shader supplies UV0 iris radius/rotation, UV1 RGB sclera veins, redness and sinusoidal limbus blending. This is a static front-view native approximation: view-dependent lens distortion, displacement, caustics, pupil deformation and layered cornea normals are not reproduced.",
+        "SurfaceApproximation: Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced.",
+        "DefaultOpacity: No supported opacity mask is available. The material will be imported as opaque.",
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "environment/sm/sm3x/sm30/sm30_253/sm30_253_22.mesh",
+      "asset": "/Game/RE9Acceptance/Models/sm30_253_22/SM_sm30_253_22",
+      "native": [
+        "sm30_160_B_Mat__Env_DecalBlend=/Game/RE9Acceptance/Models/sm30_253_22/MI_sm30_160_B_Mat__Env_DecalBlend.MI_sm30_160_B_Mat__Env_DecalBlend",
+        "sm30_160_A_Mat__Env_Default=/Game/RE9Acceptance/Models/sm30_253_22/MI_sm30_160_A_Mat__Env_Default.MI_sm30_160_A_Mat__Env_Default",
+        "vertices=16 uv=2",
+        "slot=0 triangles=4",
+        "slot=1 triangles=4"
+      ],
+      "warnings": [
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "character/ch/ch02/0200/14/00/ch0200_14_00.mesh",
+      "asset": "/Game/RE9Acceptance/Models/ch0200_14_00/SK_ch0200_14_00",
+      "native": [
+        "/Game/RE9Acceptance/Models/ch0200_14_00/SKEL_ch0200_14_00.SKEL_ch0200_14_00",
+        "Earpiece_Mat=/Game/RE9Acceptance/Models/ch0200_14_00/MI_Earpiece_Mat.MI_Earpiece_Mat",
+        "vertices=1288 uv=2",
+        "weighted=1288/1288 sha1=D34A2C38D2BDFC2AFB7C0AD8BBD0DB90D16F68AD",
+        "slot=0 triangles=2240",
+        "vertices=670 uv=2",
+        "weighted=670/670 sha1=0C20BD216C7C509F2B791570DF7525D3883EE8A0",
+        "slot=0 triangles=1120",
+        "vertices=393 uv=2",
+        "weighted=393/393 sha1=2FE1CBA57EB760CFE7A89521C263AED131FD76A6",
+        "slot=0 triangles=560",
+        "vertices=232 uv=2",
+        "weighted=232/232 sha1=EF0E7CB85EBAB7AB6438868890F29E57F8F0D377",
+        "slot=0 triangles=280",
+        "vertices=134 uv=2",
+        "weighted=134/134 sha1=48045C5012FBD7C037ECE37025B44A81E532A3D2",
+        "slot=0 triangles=140"
+      ],
+      "warnings": [
+        "MissingSource: The specified file version is missing; other versions will not be used automatically",
+        "SharedMaterialFile: A material file in the same folder was matched by material name.",
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "character/ch/ch40/4000/16/79/ch4000_16_79.mesh",
+      "asset": "/Game/RE9Acceptance/Models/ch4000_16_79/SK_ch4000_16_79",
+      "native": [
+        "/Game/RE9Acceptance/Models/ch0200_14_00/SKEL_ch0200_14_00.SKEL_ch0200_14_00",
+        "Hat_Mat=/Game/RE9Acceptance/Models/ch4000_16_79/MI_Hat_Mat.MI_Hat_Mat",
+        "vertices=3767 uv=1",
+        "weighted=3767/3767 sha1=BC6859D4D88879A73281C62543CC3983FD64D4C4",
+        "slot=0 triangles=7026",
+        "vertices=1962 uv=1",
+        "weighted=1962/1962 sha1=CBF154D5FF9DDAF6A33621A99025675125902D16",
+        "slot=0 triangles=3512",
+        "vertices=1020 uv=1",
+        "weighted=1020/1020 sha1=5E17E95E17024DC9EC1B81C6C233CE74B5C1F70E",
+        "slot=0 triangles=1756",
+        "vertices=540 uv=1",
+        "weighted=540/540 sha1=CE03381C7BDBCC5B9673BC04E3FB4EB7085DB324",
+        "slot=0 triangles=878",
+        "vertices=302 uv=1",
+        "weighted=302/302 sha1=5AD3D1CD838640CACA16DF099884660196625DFA",
+        "slot=0 triangles=438"
+      ],
+      "warnings": [
+        "MissingSource: The specified file version is missing; other versions will not be used automatically",
+        "SharedMaterialFile: A material file in the same folder was matched by material name.",
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "character/ch/ch40/4000/10/08/ch4000_10_08.mesh",
+      "asset": "/Game/RE9Acceptance/Materials/ch4000_10_08/SK_ch4000_10_08",
+      "native": [
+        "/Game/RE9Acceptance/Materials/ch4000_10_08/SKEL_ch4000_10_08.SKEL_ch4000_10_08",
+        "Face_Mat=/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Face_Mat.MI_Face_Mat",
+        "Mouth_Mat=/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Mouth_Mat.MI_Mouth_Mat",
+        "Form_Mat=/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Form_Mat.MI_Form_Mat",
+        "Neck_Seam_Mat=/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Neck_Seam_Mat.MI_Neck_Seam_Mat",
+        "Body00_NeckDamage_Mat=/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Body00_NeckDamage_Mat.MI_Body00_NeckDamage_Mat",
+        "Beard_A_Mat=/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Beard_A_Mat.MI_Beard_A_Mat",
+        "Beard_C_Mat=/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Beard_C_Mat.MI_Beard_C_Mat",
+        "Beard_B_Mat=/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Beard_B_Mat.MI_Beard_B_Mat",
+        "EyeShell_Mat=/Game/RE9Acceptance/Materials/ch4000_10_08/MI_EyeShell_Mat.MI_EyeShell_Mat",
+        "Eyeball_L_Mat=/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Eyeball_L_Mat.MI_Eyeball_L_Mat",
+        "Eyelash_Mat=/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Eyelash_Mat.MI_Eyelash_Mat",
+        "Eyebrow_Mat=/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Eyebrow_Mat.MI_Eyebrow_Mat",
+        "Eyeball_R_Mat=/Game/RE9Acceptance/Materials/ch4000_10_08/MI_Eyeball_R_Mat.MI_Eyeball_R_Mat",
+        "vertices=100000 uv=3",
+        "weighted=100000/100000 sha1=D9A4E64437BA21AFA7648CD7B001402F1B563BF5",
+        "slot=0 triangles=43920",
+        "slot=1 triangles=5820",
+        "slot=2 triangles=3458",
+        "slot=3 triangles=832",
+        "slot=4 triangles=2634",
+        "slot=5 triangles=5921",
+        "slot=6 triangles=14285",
+        "slot=7 triangles=19238",
+        "slot=8 triangles=1448",
+        "slot=9 triangles=2552",
+        "slot=10 triangles=4400",
+        "slot=11 triangles=3636",
+        "slot=12 triangles=2552",
+        "vertices=68747 uv=3",
+        "weighted=68747/68747 sha1=0CD6207CCE359642BE1FF5B68E150E564BF55752",
+        "slot=0 triangles=20338",
+        "slot=1 triangles=3186",
+        "slot=2 triangles=1480",
+        "slot=3 triangles=718",
+        "slot=4 triangles=2612",
+        "slot=5 triangles=5278",
+        "slot=6 triangles=6813",
+        "slot=7 triangles=7706",
+        "slot=8 triangles=334",
+        "slot=9 triangles=770",
+        "slot=10 triangles=2655",
+        "slot=11 triangles=2739",
+        "slot=12 triangles=796",
+        "vertices=40850 uv=3",
+        "weighted=40850/40850 sha1=6C3ABF5477719F95D0E2DF4AF8A4E28E100B16F2",
+        "slot=0 triangles=9442",
+        "slot=1 triangles=1476",
+        "slot=2 triangles=622",
+        "slot=3 triangles=434",
+        "slot=4 triangles=2192",
+        "slot=5 triangles=3138",
+        "slot=6 triangles=3646",
+        "slot=7 triangles=3114",
+        "slot=8 triangles=199",
+        "slot=9 triangles=622",
+        "slot=10 triangles=909",
+        "slot=11 triangles=1264",
+        "slot=12 triangles=652",
+        "vertices=21187 uv=3",
+        "weighted=21187/21187 sha1=94629E1B734A18787840670669FCFEC0DF67AEFE",
+        "slot=0 triangles=4684",
+        "slot=1 triangles=728",
+        "slot=2 triangles=280",
+        "slot=3 triangles=260",
+        "slot=4 triangles=1130",
+        "slot=5 triangles=1771",
+        "slot=6 triangles=2193",
+        "slot=7 triangles=985",
+        "slot=8 triangles=118",
+        "slot=9 triangles=442",
+        "slot=10 triangles=517",
+        "slot=11 triangles=247",
+        "slot=12 triangles=498",
+        "vertices=11166 uv=3",
+        "weighted=11166/11166 sha1=B80B2515BC3025D53A735C82B1E4D0C7FA18651F",
+        "slot=0 triangles=2326",
+        "slot=1 triangles=356",
+        "slot=2 triangles=156",
+        "slot=3 triangles=170",
+        "slot=4 triangles=532",
+        "slot=5 triangles=544",
+        "slot=6 triangles=1412",
+        "slot=7 triangles=518",
+        "slot=8 triangles=45",
+        "slot=9 triangles=280",
+        "slot=10 triangles=101",
+        "slot=11 triangles=173",
+        "slot=12 triangles=312"
+      ],
+      "warnings": [
+        "SurfaceApproximation: Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced.",
+        "DefaultOpacity: No supported opacity mask is available. The material will be imported as opaque.",
+        "SurfaceApproximation: Skin uses native subsurface shading. Runtime face/body customization and baking inputs are not reproduced.",
+        "SurfaceApproximation: Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced.",
+        "SurfaceApproximation: Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced.",
+        "SurfaceApproximation: Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced.",
+        "SurfaceApproximation: The observed eye shell uses its source UV0 outline/fill occlusion as translucent background attenuation with native UE surface highlights. Source HDR background blur, depth gating, fake specular, light-list response, SpecularClamp and debug views are not reproduced; normal strength uses a normalized native approximation.",
+        "SurfaceApproximation: Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced.",
+        "SurfaceApproximation: The iris and sclera textures use the static V3 eye approximation. Lens depth, view-dependent reflections and the original UV projections are unverified.",
+        "SurfaceApproximation: Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced.",
+        "SurfaceApproximation: Hair uses UE hair shading and a UV root/tip color gradient. HairMap channels, source tip-range response and directional highlights are not reproduced.",
+        "SurfaceApproximation: Eyes use a native clear-coat and iris-color approximation. Cornea normals, parallax, pupil deformation and eye occlusion are not reproduced.",
+        "SurfaceApproximation: The iris and sclera textures use the static V3 eye approximation. Lens depth, view-dependent reflections and the original UV projections are unverified.",
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "environment/sm/sm1x/sm11/sm11_261/sm11_261_02.mesh",
+      "asset": "/Game/RE9Acceptance/Materials/sm11_261_02/SM_sm11_261_02",
+      "native": [
+        "sm11_261_A_Mat__Env_Default=/Game/RE9Acceptance/Materials/sm11_261_02/MI_sm11_261_A_Mat__Env_Default.MI_sm11_261_A_Mat__Env_Default",
+        "vertices=312 uv=2",
+        "slot=0 triangles=192"
+      ],
+      "warnings": [
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "environment/sm/sm3x/sm30/sm30_205/sm30_205_05.mesh",
+      "asset": "/Game/RE9Acceptance/Materials/sm30_205_05/SM_sm30_205_05",
+      "native": [
+        "sm24_018_A_Mat__Env_Default=/Game/RE9Acceptance/Materials/sm30_205_05/MI_sm24_018_A_Mat__Env_Default.MI_sm24_018_A_Mat__Env_Default",
+        "sm24_018_G_Mat__Env_Default=/Game/RE9Acceptance/Materials/sm30_205_05/MI_sm24_018_G_Mat__Env_Default.MI_sm24_018_G_Mat__Env_Default",
+        "sm21_017_A_Mat__Env_Default=/Game/RE9Acceptance/Materials/sm30_205_05/MI_sm21_017_A_Mat__Env_Default.MI_sm21_017_A_Mat__Env_Default",
+        "sm21_017_A_Mat__Glass_RoughTransparent=/Game/RE9Acceptance/Materials/sm30_205_05/MI_sm21_017_A_Mat__Glass_RoughTransparent.MI_sm21_017_A_Mat__Glass_RoughTransparent",
+        "sm24_017_B_Mat__Env_Default=/Game/RE9Acceptance/Materials/sm30_205_05/MI_sm24_017_B_Mat__Env_Default.MI_sm24_017_B_Mat__Env_Default",
+        "tx_089_Mat__Env_Default=/Game/RE9Acceptance/Materials/sm30_205_05/MI_tx_089_Mat__Env_Default.MI_tx_089_Mat__Env_Default",
+        "vertices=838 uv=2",
+        "slot=0 triangles=88",
+        "slot=1 triangles=8",
+        "slot=2 triangles=120",
+        "slot=3 triangles=268",
+        "slot=4 triangles=6",
+        "slot=5 triangles=4"
+      ],
+      "warnings": [
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "vfx/mesh/mesh_environment/rain/20_environment_rain_002_00.mesh",
+      "asset": "/Game/RE9Acceptance/Materials/20_environment_rain_002_00/SM_20_environment_rain_002_00",
+      "native": [
+        "lambert1=/Game/RE9Acceptance/Materials/20_environment_rain_002_00/MI_lambert1.MI_lambert1",
+        "vertices=3 uv=1",
+        "slot=0 triangles=1"
+      ],
+      "warnings": [
+        "SurfaceApproximation: VFX uses a native unlit surface approximation. Particle inputs, additive/distortion behavior and game-controlled animation are not reproduced.",
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "environment/sm/sm8x/sm86/sm86_132/sm86_132_00.mesh",
+      "asset": "/Game/RE9Acceptance/Materials/glass/SM_sm86_132_00",
+      "native": [
+        "sm12_690_H_Mat__Glass_RoughTransparent=/Game/RE9Acceptance/Materials/glass/MI_sm12_690_H_Mat__Glass_RoughTransparent.MI_sm12_690_H_Mat__Glass_RoughTransparent",
+        "vertices=24 uv=1",
+        "slot=0 triangles=12"
+      ],
+      "warnings": [
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "environment/sm/sm5x/sm52/sm52_008/sm52_008_02.mesh",
+      "asset": "/Game/RE9Acceptance/Materials/foliage/SM_sm52_008_02",
+      "native": [
+        "sm52_008_B_Mat__Env_Default_AlphaTest=/Game/RE9Acceptance/Materials/foliage/MI_sm52_008_B_Mat__Env_Default_AlphaTest.MI_sm52_008_B_Mat__Env_Default_AlphaTest",
+        "vertices=94 uv=2",
+        "slot=0 triangles=68"
+      ],
+      "warnings": [
+        "SurfaceApproximation: Foliage/SpeedTree wind, interaction and billboard orientation require runtime inputs and are not reproduced.",
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "environment/sm/sm3x/sm31/sm31_004/sm31_004_17.mesh",
+      "asset": "/Game/RE9Acceptance/Materials/layer/SM_sm31_004_17",
+      "native": [
+        "sm31_004_A_Mat__Env_2Layer_Common_Dirt=/Game/RE9Acceptance/Materials/layer/MI_sm31_004_A_Mat__Env_2Layer_Common_Dirt.MI_sm31_004_A_Mat__Env_2Layer_Common_Dirt",
+        "vertices=33 uv=2",
+        "slot=0 triangles=24"
+      ],
+      "warnings": [
+        "SurfaceApproximation: LYMO uses red/green extra layers and alpha occlusion; blue mixes the foundation only when a unique base surface exists. DirtWearMap, wear, height/brightness masking and advanced UV transforms are not reproduced.",
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "environment/sm/sm1x/sm15/sm15_349/sm15_349_00.mesh",
+      "asset": "/Game/RE9Acceptance/Materials/emission/SM_sm15_349_00",
+      "native": [
+        "sm15_349_A_Mat__Env_Emissive=/Game/RE9Acceptance/Materials/emission/MI_sm15_349_A_Mat__Env_Emissive.MI_sm15_349_A_Mat__Env_Emissive",
+        "vertices=4 uv=1",
+        "slot=0 triangles=2"
+      ],
+      "warnings": [
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "character/ch/ch02/0200/09/00/ch0200_09_00.mesh",
+      "asset": "/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/SK_ch0200_09_00",
+      "native": [
+        "/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/SKEL_ch0200_09_00.SKEL_ch0200_09_00",
+        "WatchDial_Mat=/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/MI_WatchDial_Mat.MI_WatchDial_Mat",
+        "WatchBody_Mat=/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/MI_WatchBody_Mat.MI_WatchBody_Mat",
+        "WatchBelt_Mat=/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/MI_WatchBelt_Mat.MI_WatchBelt_Mat",
+        "WatchStitch_Mat=/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/MI_WatchStitch_Mat.MI_WatchStitch_Mat",
+        "WatchGlass_Mat=/Game/RE9Acceptance/Models/Watch/character/ch/ch02/0200/09/00/MI_WatchGlass_Mat.MI_WatchGlass_Mat",
+        "vertices=12233 uv=3",
+        "weighted=12233/12233 sha1=8E9C8FDF8E0BC6CD2BC3E8625AAB5869101B6502",
+        "slot=0 triangles=1064",
+        "slot=1 triangles=8386",
+        "slot=2 triangles=3044",
+        "slot=3 triangles=356",
+        "slot=4 triangles=3040",
+        "vertices=7390 uv=3",
+        "weighted=7390/7390 sha1=22A55128856D52E0B4735E9B03535392B90C1F08",
+        "slot=0 triangles=559",
+        "slot=1 triangles=4824",
+        "slot=2 triangles=2780",
+        "slot=3 triangles=356",
+        "slot=4 triangles=220",
+        "vertices=5528 uv=3",
+        "weighted=5528/5528 sha1=42E3F59A5AC83C3EBB358338AF8D0ADB41E4C081",
+        "slot=0 triangles=406",
+        "slot=1 triangles=3328",
+        "slot=2 triangles=1966",
+        "slot=3 triangles=316",
+        "slot=4 triangles=178",
+        "vertices=3010 uv=3",
+        "weighted=3010/3010 sha1=347C23704EB445CF27470E4414341EC78FC482FD",
+        "slot=0 triangles=165",
+        "slot=1 triangles=1722",
+        "slot=2 triangles=992",
+        "slot=4 triangles=55",
+        "vertices=1640 uv=3",
+        "weighted=1640/1640 sha1=8B8B26F679EEBDD660E007F0A742EAAC5C720AD7",
+        "slot=0 triangles=113",
+        "slot=1 triangles=832",
+        "slot=2 triangles=506",
+        "slot=4 triangles=15"
+      ],
+      "warnings": [
+        "DefaultOpacity: No supported opacity mask is available. The material will be imported as opaque.",
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "vfx/mesh/mesh_environment/waterplace/20_environment_waterplace_002_00.mesh",
+      "asset": "/Game/RE9Acceptance/Materials/WaterGeometry/SM_20_environment_waterplace_002_00",
+      "native": [
+        "lambert1=/Game/RE9Acceptance/Materials/WaterGeometry/MI_lambert1.MI_lambert1",
+        "vertices=817 uv=1",
+        "slot=0 triangles=1536"
+      ],
+      "warnings": [
+        "MissingSource: The specified file version is missing; other versions will not be used automatically",
+        "MissingMaterial: No material definition was found for lambert1. A default material will be used.",
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "environment/sm/sm1x/sm16/sm16_108/sm16_108_00.mesh",
+      "asset": "/Game/RE9Acceptance/Materials/PositiveEmission/SM_sm16_108_00",
+      "native": [
+        "sm16_108_A_Mat__Env_Emissive=/Game/RE9Acceptance/Materials/PositiveEmission/MI_sm16_108_A_Mat__Env_Emissive.MI_sm16_108_A_Mat__Env_Emissive",
+        "vertices=4 uv=1",
+        "slot=0 triangles=2"
+      ],
+      "warnings": [
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    },
+    {
+      "source": "environment/sm/sm2x/sm24/sm24_134/sm24_134_00.mesh",
+      "asset": "/Game/RE9Acceptance/Models/MultiLOD/SM_sm24_134_00",
+      "native": [
+        "sm30_145_B_Mat__Env_DecalBlend=/Game/RE9Acceptance/Models/MultiLOD/MI_sm30_145_B_Mat__Env_DecalBlend.MI_sm30_145_B_Mat__Env_DecalBlend",
+        "sm30_145_C_Mat__Env_Default=/Game/RE9Acceptance/Models/MultiLOD/MI_sm30_145_C_Mat__Env_Default.MI_sm30_145_C_Mat__Env_Default",
+        "sm30_145_A_Mat__Env_Default=/Game/RE9Acceptance/Models/MultiLOD/MI_sm30_145_A_Mat__Env_Default.MI_sm30_145_A_Mat__Env_Default",
+        "vertices=172 uv=1",
+        "slot=0 triangles=6",
+        "slot=1 triangles=77",
+        "slot=2 triangles=120",
+        "vertices=127 uv=1",
+        "slot=0 triangles=6",
+        "slot=1 triangles=58",
+        "slot=2 triangles=31"
+      ],
+      "warnings": [
+        "ApproximateMaterial: Materials use a basic surface approximation. Layered effects and game-specific shading may look different."
+      ]
+    }
+  ],
+  "mply": [
+    {
+      "source": "D:\\REEngine\\RE9\\23634047\\source\\natives\\stm\\environment\\sm\\sm3x\\sm30\\sm30_253\\sm30_253_22.mesh.250925211",
+      "material_name_indices": [
+        1,
+        0
+      ],
+      "slot_names": [
+        "sm30_160_B_Mat__Env_DecalBlend",
+        "sm30_160_A_Mat__Env_Default"
+      ],
+      "lods": [
+        {
+          "source": {
+            "0": 4,
+            "1": 4
+          },
+          "ue": {
+            "0": 4,
+            "1": 4
+          }
+        }
+      ]
+    },
+    {
+      "source": "D:\\REEngine\\RE9\\23634047\\source\\natives\\stm\\environment\\sm\\sm3x\\sm30\\sm30_205\\sm30_205_05.mesh.250925211",
+      "material_name_indices": [
+        3,
+        4,
+        0,
+        1,
+        2,
+        5
+      ],
+      "slot_names": [
+        "sm24_018_A_Mat__Env_Default",
+        "sm24_018_G_Mat__Env_Default",
+        "sm21_017_A_Mat__Env_Default",
+        "sm21_017_A_Mat__Glass_RoughTransparent",
+        "sm24_017_B_Mat__Env_Default",
+        "tx_089_Mat__Env_Default"
+      ],
+      "lods": [
+        {
+          "source": {
+            "0": 88,
+            "1": 8,
+            "2": 120,
+            "3": 268,
+            "4": 6,
+            "5": 4
+          },
+          "ue": {
+            "0": 88,
+            "1": 8,
+            "2": 120,
+            "3": 268,
+            "4": 6,
+            "5": 4
+          }
+        }
+      ]
+    },
+    {
+      "source": "D:\\REEngine\\RE9\\23634047\\source\\natives\\stm\\environment\\sm\\sm2x\\sm24\\sm24_134\\sm24_134_00.mesh.250925211",
+      "material_name_indices": [
+        1,
+        2,
+        0
+      ],
+      "slot_names": [
+        "sm30_145_B_Mat__Env_DecalBlend",
+        "sm30_145_C_Mat__Env_Default",
+        "sm30_145_A_Mat__Env_Default"
+      ],
+      "lods": [
+        {
+          "source": {
+            "0": 6,
+            "1": 77,
+            "2": 120
+          },
+          "ue": {
+            "0": 6,
+            "1": 77,
+            "2": 120
+          }
+        },
+        {
+          "source": {
+            "0": 6,
+            "1": 58,
+            "2": 31
+          },
+          "ue": {
+            "0": 6,
+            "1": 58,
+            "2": 31
+          }
+        }
+      ]
+    }
+  ],
+  "stored_textures": {
+    "pid": 41740,
+    "assets": [
+      {
+        "asset": "/Game/RE9Acceptance/Textures/irradiance/T_Linear_irradiance",
+        "class": "Texture2D",
+        "compression_none": false,
+        "pixels_sha1": "ac6de012d704e2ec928a1841a35080c5b49a448b",
+        "slices": 1,
+        "rhi_width": 64,
+        "rhi_height": 16,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 0
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/dotsight_shakemap/T_Linear_dotsight_shakemap",
+        "class": "Texture2D",
+        "compression_none": false,
+        "pixels_sha1": "2ed379d61ae6fd63694a3b89cc6714c89824aabe",
+        "slices": 1,
+        "rhi_width": 128,
+        "rhi_height": 1,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 0
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/bluenoise16x16/T_Linear_bluenoise16x16",
+        "class": "Texture2DArray",
+        "compression_none": true,
+        "pixels_sha1": "5e7dd50ff5537bec4f22acc18d504644323ef430",
+        "slices": 64,
+        "rhi_width": 16,
+        "rhi_height": 16,
+        "rhi_depth": 1,
+        "rhi_array_size": 64,
+        "rhi_dimension": 1
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/negativefilm2/T_Linear_negativefilm2",
+        "class": "VolumeTexture",
+        "compression_none": false,
+        "pixels_sha1": "8623073ac04b2a00c7bf1855c4a773a4f34dc306",
+        "slices": 33,
+        "rhi_width": 33,
+        "rhi_height": 33,
+        "rhi_depth": 33,
+        "rhi_array_size": 1,
+        "rhi_dimension": 2
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/beach_cross_cm/T_Linear_beach_cross_cm",
+        "class": "TextureCube",
+        "compression_none": false,
+        "pixels_sha1": "61b9676374ae586e491a0ae3bed00e74bbb633bf",
+        "slices": 6,
+        "rhi_width": 2,
+        "rhi_height": 2,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/st30_000_03/T_Linear_st30_000_03",
+        "class": "TextureCube",
+        "compression_none": false,
+        "pixels_sha1": "0a1b67592d242eef14f9b0cd8fd02a96b1c53c47",
+        "slices": 6,
+        "rhi_width": 16,
+        "rhi_height": 16,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/facial_32mask/T_Linear_facial_32mask",
+        "class": "Texture2DArray",
+        "compression_none": false,
+        "pixels_sha1": "3520e092b1bf31d09c3bd836d0f9d45289ca152f",
+        "slices": 8,
+        "rhi_width": 512,
+        "rhi_height": 512,
+        "rhi_depth": 1,
+        "rhi_array_size": 8,
+        "rhi_dimension": 1
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/tex_0020_scar_vdc_wide_range_0000_msk2/T_Linear_tex_0020_scar_vdc_wide_range_0000_msk2",
+        "class": "Texture2D",
+        "compression_none": false,
+        "pixels_sha1": "6475e50a4915a3216917f6a4847c0c7427e0859e",
+        "slices": 1,
+        "rhi_width": 512,
+        "rhi_height": 512,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 0
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/wp2053_00_reticle/T_wp2053_00_reticle",
+        "class": "Texture2D",
+        "compression_none": false,
+        "pixels_sha1": "01dceb57fc353d0d852a6ef69881e2d042ace56e",
+        "slices": 1,
+        "rhi_width": 128,
+        "rhi_height": 128,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 0
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/20_environment_waterplace_001_00_msk2/T_Linear_20_environment_waterplace_001_00_msk2",
+        "class": "Texture2D",
+        "compression_none": false,
+        "pixels_sha1": "047df356606f21104f896c58d25bac43f8cc51cc",
+        "slices": 1,
+        "rhi_width": 8,
+        "rhi_height": 8,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 0
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/tex_capcom_vectorfield_0003_notcompress_msk3/T_Linear_tex_capcom_vectorfield_0003_notcompress_msk3",
+        "class": "VolumeTexture",
+        "compression_none": true,
+        "pixels_sha1": "5d2085dc5e87d2b15333194bbd59a3e42b6e4303",
+        "slices": 64,
+        "rhi_width": 64,
+        "rhi_height": 64,
+        "rhi_depth": 64,
+        "rhi_array_size": 1,
+        "rhi_dimension": 2
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/colorcubelinear/T_colorcubelinear",
+        "class": "VolumeTexture",
+        "compression_none": true,
+        "pixels_sha1": "b51a8f5c23d6174bfbeb875a54d85b8e15697936",
+        "slices": 32,
+        "rhi_width": 32,
+        "rhi_height": 32,
+        "rhi_depth": 32,
+        "rhi_array_size": 1,
+        "rhi_dimension": 2
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/nulllightmap/T_Linear_nulllightmap",
+        "class": "Texture2DArray",
+        "compression_none": false,
+        "pixels_sha1": "43b86a557f062c16004f2ff03599897cee9620b0",
+        "slices": 4,
+        "rhi_width": 16,
+        "rhi_height": 16,
+        "rhi_depth": 1,
+        "rhi_array_size": 4,
+        "rhi_dimension": 1
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/blue/T_Linear_blue",
+        "class": "Texture2DArray",
+        "compression_none": true,
+        "pixels_sha1": "5c713ecb25822842e6d64e99fb279be306f6e77b",
+        "slices": 32,
+        "rhi_width": 256,
+        "rhi_height": 256,
+        "rhi_depth": 1,
+        "rhi_array_size": 32,
+        "rhi_dimension": 1
+      },
+      {
+        "asset": "/Game/RE9Acceptance/Textures/sm11_702_02_lightprojectiontex/T_Linear_sm11_702_02_lightprojectiontex",
+        "class": "TextureCube",
+        "compression_none": true,
+        "pixels_sha1": "adcb980475a0b2f07571dae913af04da123769b7",
+        "slices": 6,
+        "rhi_width": 32,
+        "rhi_height": 32,
+        "rhi_depth": 1,
+        "rhi_array_size": 1,
+        "rhi_dimension": 3
+      }
+    ]
+  },
+  "gpu": [
+    {
+      "name": "20_environment_waterplace_001_00_msk2",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/vfx/mesh/mesh_environment/waterplace/20_environment_waterplace_001_00_msk2.tex.250813143",
+      "source_sha256": "afcfe2814729834d4eaf563b5bb37e2ed6bbfe842632e44534225ac1bf8196f8",
+      "asset": "/Game/RE9Acceptance/Textures/20_environment_waterplace_001_00_msk2/T_Linear_20_environment_waterplace_001_00_msk2",
+      "dxgi": 83,
+      "shape": "Texture2D",
+      "dimensions": [
+        8,
+        8,
+        1
+      ],
+      "coordinate_count": 5,
+      "channels": 2,
+      "max_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0
+      ],
+      "mean_abs_error": 0.0,
+      "closest_reference_layers_including_ties": null,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.49803921580314636,
+            0.501960813999176
+          ],
+          "gpu": [
+            0.49803921580314636,
+            0.501960813999176
+          ]
+        }
+      ]
+    },
+    {
+      "name": "irradiance",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/systems/rendering/irradiance.tex.250813143",
+      "source_sha256": "9e96a5445ea866360634ea2608297d69817dd901855b77b4b1c0e14e1296b47a",
+      "asset": "/Game/RE9Acceptance/Textures/irradiance/T_Linear_irradiance",
+      "dxgi": 10,
+      "shape": "Texture2D",
+      "dimensions": [
+        64,
+        16,
+        1
+      ],
+      "coordinate_count": 5,
+      "channels": 4,
+      "max_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_abs_error": 0.0,
+      "closest_reference_layers_including_ties": null,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            5.960464477539063e-08,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gpu": [
+            5.960464477539063e-08,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "st30_000_03",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/light/cubemap/chap3/st30_000_03.tex.250813143",
+      "source_sha256": "57af652ffd9965cafeb797f7a1d0d10951d27db0a0b6d00cbd6ac2471bfbefdd",
+      "asset": "/Game/RE9Acceptance/Textures/st30_000_03/T_Linear_st30_000_03",
+      "dxgi": 95,
+      "shape": "Cube",
+      "dimensions": [
+        16,
+        16,
+        6
+      ],
+      "coordinate_count": 30,
+      "channels": 3,
+      "max_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_abs_error": 0.0,
+      "closest_reference_layers_including_ties": 6,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "slice": 3,
+          "xy": [
+            15,
+            15
+          ],
+          "source": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "slice": 5,
+          "xy": [
+            15,
+            15
+          ],
+          "source": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "negativefilm2",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/light/colorcube/photofilter/negativefilm2.tex.250813143",
+      "source_sha256": "ab56409c73f56c97d95064041c9587b8e22fc93e5328d60ca92b84ece1bd6750",
+      "asset": "/Game/RE9Acceptance/Textures/negativefilm2/T_Linear_negativefilm2",
+      "dxgi": 10,
+      "shape": "Volume",
+      "dimensions": [
+        33,
+        33,
+        33
+      ],
+      "coordinate_count": 165,
+      "channels": 4,
+      "max_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_abs_error": 0.0,
+      "closest_reference_layers_including_ties": 33,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "gpu": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "slice": 16,
+          "xy": [
+            32,
+            32
+          ],
+          "source": [
+            6.103515625e-05,
+            6.103515625e-05,
+            0.2958984375,
+            1.0
+          ],
+          "gpu": [
+            6.103515625e-05,
+            6.103515625e-05,
+            0.2958984375,
+            1.0
+          ]
+        },
+        {
+          "slice": 32,
+          "xy": [
+            32,
+            32
+          ],
+          "source": [
+            6.103515625e-05,
+            6.103515625e-05,
+            6.103515625e-05,
+            1.0
+          ],
+          "gpu": [
+            6.103515625e-05,
+            6.103515625e-05,
+            6.103515625e-05,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sm11_702_02_lightprojectiontex",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/light/texture/projectiontexture/sm11_702_02_lightprojectiontex.tex.250813143",
+      "source_sha256": "1207dd382563fbd6b1e2ba7099e6841c78f7d7cea1c2e6613281157edff18aa6",
+      "asset": "/Game/RE9Acceptance/Textures/sm11_702_02_lightprojectiontex/T_Linear_sm11_702_02_lightprojectiontex",
+      "dxgi": 28,
+      "shape": "Cube",
+      "dimensions": [
+        32,
+        32,
+        6
+      ],
+      "coordinate_count": 30,
+      "channels": 4,
+      "max_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_abs_error": 0.0,
+      "closest_reference_layers_including_ties": 6,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "gpu": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "slice": 3,
+          "xy": [
+            31,
+            31
+          ],
+          "source": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "gpu": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "slice": 5,
+          "xy": [
+            31,
+            31
+          ],
+          "source": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "gpu": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dotsight_shakemap",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/materialshader/textures/dotsight_shakemap.tex.250813143",
+      "source_sha256": "a005b9d613eeb1ca55fbf053401968430dad8bfa925d164bfc95402be03653e8",
+      "asset": "/Game/RE9Acceptance/Textures/dotsight_shakemap/T_Linear_dotsight_shakemap",
+      "dxgi": 49,
+      "shape": "Texture2D",
+      "dimensions": [
+        128,
+        1,
+        1
+      ],
+      "coordinate_count": 5,
+      "channels": 2,
+      "max_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0
+      ],
+      "mean_abs_error": 0.0,
+      "closest_reference_layers_including_ties": null,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.501960813999176,
+            0.501960813999176
+          ],
+          "gpu": [
+            0.501960813999176,
+            0.501960813999176
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tex_capcom_vectorfield_0003_notcompress_msk3",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/materialshader/textures/tex_capcom_vectorfield_0003_notcompress_msk3.tex.250813143",
+      "source_sha256": "a83c6bc27156a8f4d3d9d581af4b4997690153a43f832ecc809bc3fa98368cb1",
+      "asset": "/Game/RE9Acceptance/Textures/tex_capcom_vectorfield_0003_notcompress_msk3/T_Linear_tex_capcom_vectorfield_0003_notcompress_msk3",
+      "dxgi": 28,
+      "shape": "Volume",
+      "dimensions": [
+        64,
+        64,
+        64
+      ],
+      "coordinate_count": 320,
+      "channels": 4,
+      "max_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_abs_error": 0.0,
+      "closest_reference_layers_including_ties": 64,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.42352941632270813,
+            0.3686274588108063,
+            0.7176470756530762,
+            1.0
+          ],
+          "gpu": [
+            0.42352941632270813,
+            0.3686274588108063,
+            0.7176470756530762,
+            1.0
+          ]
+        },
+        {
+          "slice": 32,
+          "xy": [
+            63,
+            63
+          ],
+          "source": [
+            0.47843137383461,
+            0.47843137383461,
+            0.5686274766921997,
+            1.0
+          ],
+          "gpu": [
+            0.47843137383461,
+            0.47843137383461,
+            0.5686274766921997,
+            1.0
+          ]
+        },
+        {
+          "slice": 63,
+          "xy": [
+            63,
+            63
+          ],
+          "source": [
+            0.42352941632270813,
+            0.40784314274787903,
+            0.5843137502670288,
+            1.0
+          ],
+          "gpu": [
+            0.42352941632270813,
+            0.40784314274787903,
+            0.5843137502670288,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wp2053_00_reticle",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/streaming/character/wp/wp20/2053/00/wp2053_00_reticle.tex.250813143",
+      "source_sha256": "af6f06cbd3da37f27c63db81f2a82bbfdadcf515ae4eeec1fbb92e26b7b4c940",
+      "asset": "/Game/RE9Acceptance/Textures/wp2053_00_reticle/T_wp2053_00_reticle",
+      "dxgi": 99,
+      "shape": "Texture2D",
+      "dimensions": [
+        128,
+        128,
+        1
+      ],
+      "coordinate_count": 5,
+      "channels": 4,
+      "max_abs_error": 0.0001239776611328125,
+      "channel_max_abs_error": [
+        0.0001239776611328125,
+        2.1216459572315216e-05,
+        5.027465522289276e-05,
+        0.0
+      ],
+      "mean_abs_error": 9.773439160198905e-06,
+      "closest_reference_layers_including_ties": null,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            64,
+            64
+          ],
+          "source": [
+            0.8631572723388672,
+            0.009134056977927685,
+            0.015208514407277107,
+            0.9215686321258545
+          ],
+          "gpu": [
+            0.86328125,
+            0.0091552734375,
+            0.0152587890625,
+            0.9215686321258545
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tex_0020_scar_vdc_wide_range_0000_msk2",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/streaming/environment/decal/vdc_tex/scar_vdc/tex_0020_scar_vdc_wide_range_0000_msk2.tex.250813143",
+      "source_sha256": "07c132916e200bba50e2bc26d26592716d5f81f3727b55f0de6ff4e3e40ab686",
+      "asset": "/Game/RE9Acceptance/Textures/tex_0020_scar_vdc_wide_range_0000_msk2/T_Linear_tex_0020_scar_vdc_wide_range_0000_msk2",
+      "dxgi": 83,
+      "shape": "Texture2D",
+      "dimensions": [
+        512,
+        512,
+        1
+      ],
+      "coordinate_count": 5,
+      "channels": 2,
+      "max_abs_error": 0.019607841968536377,
+      "channel_max_abs_error": [
+        0.003921568393707275,
+        0.019607841968536377
+      ],
+      "mean_abs_error": 0.0027450979687273502,
+      "closest_reference_layers_including_ties": null,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            128,
+            170
+          ],
+          "source": [
+            0.35686275362968445,
+            0.929411768913269
+          ],
+          "gpu": [
+            0.3607843220233917,
+            0.9490196108818054
+          ]
+        }
+      ]
+    },
+    {
+      "name": "facial_32mask",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/streaming/character/textures/facial/maskmap/common/facial_32mask.tex.250813143",
+      "source_sha256": "53d1a427465ffe327eff7cf662266bd557b97a9ed6f5dbf6df3e690029366cce",
+      "asset": "/Game/RE9Acceptance/Textures/facial_32mask/T_Linear_facial_32mask",
+      "dxgi": 98,
+      "shape": "Texture2DArray",
+      "dimensions": [
+        512,
+        512,
+        8
+      ],
+      "coordinate_count": 40,
+      "channels": 4,
+      "max_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_abs_error": 0.0,
+      "closest_reference_layers_including_ties": 8,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.01568627543747425,
+            0.01568627543747425,
+            0.01568627543747425,
+            0.10980392247438431
+          ],
+          "gpu": [
+            0.01568627543747425,
+            0.01568627543747425,
+            0.01568627543747425,
+            0.10980392247438431
+          ]
+        },
+        {
+          "slice": 4,
+          "xy": [
+            511,
+            511
+          ],
+          "source": [
+            0.0235294122248888,
+            0.0235294122248888,
+            0.0235294122248888,
+            0.01568627543747425
+          ],
+          "gpu": [
+            0.0235294122248888,
+            0.0235294122248888,
+            0.0235294122248888,
+            0.01568627543747425
+          ]
+        },
+        {
+          "slice": 7,
+          "xy": [
+            511,
+            511
+          ],
+          "source": [
+            0.062745101749897,
+            0.062745101749897,
+            0.062745101749897,
+            0.062745101749897
+          ],
+          "gpu": [
+            0.062745101749897,
+            0.062745101749897,
+            0.062745101749897,
+            0.062745101749897
+          ]
+        }
+      ]
+    },
+    {
+      "name": "beach_cross_cm",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/systems/rendering/beach_cross_cm.tex.250813143",
+      "source_sha256": "7e0867fe6911f56c4948761fc62391f16f76f3f6c6dae23b89737228e144793a",
+      "asset": "/Game/RE9Acceptance/Textures/beach_cross_cm/T_Linear_beach_cross_cm",
+      "dxgi": 10,
+      "shape": "Cube",
+      "dimensions": [
+        2,
+        2,
+        6
+      ],
+      "coordinate_count": 18,
+      "channels": 4,
+      "max_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_abs_error": 0.0,
+      "closest_reference_layers_including_ties": 6,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            1.0380859375,
+            1.0947265625,
+            1.2255859375,
+            1.0
+          ],
+          "gpu": [
+            1.0380859375,
+            1.0947265625,
+            1.2255859375,
+            1.0
+          ]
+        },
+        {
+          "slice": 3,
+          "xy": [
+            1,
+            0
+          ],
+          "source": [
+            0.2802734375,
+            0.2449951171875,
+            0.23876953125,
+            1.0
+          ],
+          "gpu": [
+            0.2802734375,
+            0.2449951171875,
+            0.23876953125,
+            1.0
+          ]
+        },
+        {
+          "slice": 5,
+          "xy": [
+            1,
+            0
+          ],
+          "source": [
+            2.529296875,
+            2.705078125,
+            2.8515625,
+            1.0
+          ],
+          "gpu": [
+            2.529296875,
+            2.705078125,
+            2.8515625,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bluenoise16x16",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/systems/rendering/bluenoise16x16.tex.250813143",
+      "source_sha256": "db825e451d54c90566f6ecb4a3a4429a7febb2f7650d1e05c311dfecc3476813",
+      "asset": "/Game/RE9Acceptance/Textures/bluenoise16x16/T_Linear_bluenoise16x16",
+      "dxgi": 49,
+      "shape": "Texture2DArray",
+      "dimensions": [
+        16,
+        16,
+        64
+      ],
+      "coordinate_count": 320,
+      "channels": 2,
+      "max_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0
+      ],
+      "mean_abs_error": 0.0,
+      "closest_reference_layers_including_ties": 64,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.37254902720451355,
+            0.8666666746139526
+          ],
+          "gpu": [
+            0.37254902720451355,
+            0.8666666746139526
+          ]
+        },
+        {
+          "slice": 32,
+          "xy": [
+            15,
+            15
+          ],
+          "source": [
+            0.6235294342041016,
+            0.7529411911964417
+          ],
+          "gpu": [
+            0.6235294342041016,
+            0.7529411911964417
+          ]
+        },
+        {
+          "slice": 63,
+          "xy": [
+            15,
+            15
+          ],
+          "source": [
+            0.29411765933036804,
+            0.686274528503418
+          ],
+          "gpu": [
+            0.29411765933036804,
+            0.686274528503418
+          ]
+        }
+      ]
+    },
+    {
+      "name": "colorcubelinear",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/systems/rendering/colorcubelinear.tex.250813143",
+      "source_sha256": "aee4b3ca4dc2cffa064e05b6602bcb7ddf988caeceed235c324b9eb0bb5abd70",
+      "asset": "/Game/RE9Acceptance/Textures/colorcubelinear/T_colorcubelinear",
+      "dxgi": 29,
+      "shape": "Volume",
+      "dimensions": [
+        32,
+        32,
+        32
+      ],
+      "coordinate_count": 160,
+      "channels": 4,
+      "max_abs_error": 0.0016707181930541992,
+      "channel_max_abs_error": [
+        0.0002713203430175781,
+        0.0002713203430175781,
+        0.0016707181930541992,
+        0.0
+      ],
+      "mean_abs_error": 0.00013984643737785518,
+      "closest_reference_layers_including_ties": 32,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            31,
+            31
+          ],
+          "source": [
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "gpu": [
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "slice": 16,
+          "xy": [
+            31,
+            31
+          ],
+          "source": [
+            1.0,
+            1.0,
+            0.23074007034301758,
+            1.0
+          ],
+          "gpu": [
+            1.0,
+            1.0,
+            0.23046875,
+            1.0
+          ]
+        },
+        {
+          "slice": 28,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.0,
+            0.0,
+            0.7912980318069458,
+            1.0
+          ],
+          "gpu": [
+            0.0,
+            0.0,
+            0.79296875,
+            1.0
+          ]
+        },
+        {
+          "slice": 31,
+          "xy": [
+            31,
+            31
+          ],
+          "source": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "gpu": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nulllightmap",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/systems/rendering/nulllightmap.tex.250813143",
+      "source_sha256": "1fc20ea919ab2afe002c28f45b3a2c92d0d95ad9f684fdc2bb8505e68fd631e3",
+      "asset": "/Game/RE9Acceptance/Textures/nulllightmap/T_Linear_nulllightmap",
+      "dxgi": 95,
+      "shape": "Texture2DArray",
+      "dimensions": [
+        16,
+        16,
+        4
+      ],
+      "coordinate_count": 20,
+      "channels": 3,
+      "max_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_abs_error": 0.0,
+      "closest_reference_layers_including_ties": 4,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "slice": 2,
+          "xy": [
+            15,
+            15
+          ],
+          "source": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "slice": 3,
+          "xy": [
+            15,
+            15
+          ],
+          "source": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "blue",
+      "source": "D:/REEngine/RE9/23634047/source/natives/stm/systems/rendering/bluenoise256x256/blue.tex.250813143",
+      "source_sha256": "c95aad8916a570fba7accbc64e54182c3483763720a054289809564e2f1e78e4",
+      "asset": "/Game/RE9Acceptance/Textures/blue/T_Linear_blue",
+      "dxgi": 28,
+      "shape": "Texture2DArray",
+      "dimensions": [
+        256,
+        256,
+        32
+      ],
+      "coordinate_count": 160,
+      "channels": 4,
+      "max_abs_error": 0.0,
+      "channel_max_abs_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_abs_error": 0.0,
+      "closest_reference_layers_including_ties": 32,
+      "pid": 22864,
+      "examples": [
+        {
+          "slice": 0,
+          "xy": [
+            0,
+            0
+          ],
+          "source": [
+            0.2862745225429535,
+            0.5490196347236633,
+            0.027450980618596077,
+            0.8039215803146362
+          ],
+          "gpu": [
+            0.2862745225429535,
+            0.5490196347236633,
+            0.027450980618596077,
+            0.8039215803146362
+          ]
+        },
+        {
+          "slice": 16,
+          "xy": [
+            255,
+            255
+          ],
+          "source": [
+            0.886274516582489,
+            0.0,
+            0.7764706015586853,
+            0.03529411926865578
+          ],
+          "gpu": [
+            0.886274516582489,
+            0.0,
+            0.7764706015586853,
+            0.03529411926865578
+          ]
+        },
+        {
+          "slice": 31,
+          "xy": [
+            255,
+            255
+          ],
+          "source": [
+            0.7686274647712708,
+            0.843137264251709,
+            0.22745098173618317,
+            0.10196078568696976
+          ],
+          "gpu": [
+            0.7686274647712708,
+            0.843137264251709,
+            0.22745098173618317,
+            0.10196078568696976
+          ]
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "run": "verified",
+      "succeeded": 14,
+      "succeeded_with_warnings": 4,
+      "failed": 0,
+      "tests": [
+        [
+          "RE2UE.DMC5.Materials.IncompleteTemplate",
+          "Success"
+        ],
+        [
+          "RE2UE.DMC5.Materials.SourceRoutes",
+          "Success"
+        ],
+        [
+          "RE2UE.Formats.RGBA8.CurrentDD2Samples",
+          "Success"
+        ],
+        [
+          "RE2UE.Formats.RGBA8.PixelsAndRows",
+          "Success"
+        ],
+        [
+          "RE2UE.Formats.RGBA8.RejectInvalidInput",
+          "Success"
+        ],
+        [
+          "RE2UE.Formats.CurrentDD2Mesh",
+          "Success"
+        ],
+        [
+          "RE2UE.Materials.TextureShapes.ReusedInput",
+          "Success"
+        ],
+        [
+          "RE2UE.Materials.CharacterAutoRouting",
+          "Success"
+        ],
+        [
+          "RE2UE.Materials.SurfaceSemantics",
+          "Success"
+        ],
+        [
+          "RE2UE.Materials.V3FamilyAndUV",
+          "Success"
+        ],
+        [
+          "RE2UE.Materials.V3LayerInputs",
+          "Success"
+        ],
+        [
+          "RE2UE.Mesh.MPLY.MaterialNameIndex",
+          "Success"
+        ],
+        [
+          "RE2UE.Operations.ObservedHairCoverage",
+          "Success"
+        ],
+        [
+          "RE2UE.Operations.PragmataEnvironmentNormals",
+          "Success"
+        ],
+        [
+          "RE2UE.Operations.StandaloneMDFUV",
+          "Success"
+        ],
+        [
+          "RE2UE.RE4.Materials.SourceRoutes",
+          "Success"
+        ],
+        [
+          "RE2UE.RE9.Materials.SourceRoutes",
+          "Success"
+        ],
+        [
+          "RE2UE.RE9.Native.Import",
+          "Success"
+        ]
+      ]
+    },
+    {
+      "run": "verified-reload",
+      "succeeded": 1,
+      "succeeded_with_warnings": 1,
+      "failed": 0,
+      "tests": [
+        [
+          "RE2UE.Acceptance.TextureShapes.StoredAssets",
+          "Success"
+        ],
+        [
+          "RE2UE.RE9.Native.Reload",
+          "Success"
+        ]
+      ]
+    },
+    {
+      "run": "extra",
+      "succeeded": 1,
+      "succeeded_with_warnings": 0,
+      "failed": 0,
+      "tests": [
+        [
+          "RE2UE.RE9.Native.Import",
+          "Success"
+        ]
+      ]
+    },
+    {
+      "run": "extra-reload",
+      "succeeded": 1,
+      "succeeded_with_warnings": 0,
+      "failed": 0,
+      "tests": [
+        [
+          "RE2UE.RE9.Native.Reload",
+          "Success"
+        ]
+      ]
+    },
+    {
+      "run": "profiles",
+      "succeeded": 2,
+      "succeeded_with_warnings": 0,
+      "failed": 0,
+      "tests": [
+        [
+          "RE2UE.Operations.ObservedFoliageProfiles",
+          "Success"
+        ],
+        [
+          "RE2UE.Operations.ObservedShaderProfiles",
+          "Success"
+        ]
+      ]
+    }
+  ],
+  "route_hash": {
+    "routes": "c8aba08df5927d17ab0dde2b19b8dceb0ec29097fc51abd9f2707a366d8687fa",
+    "dmc5-before": "22828ef6caef49739f9df8be8b9db6bc0aa8091576e5ec15e3b7c06c275fc839",
+    "dmc5-verified": "22828ef6caef49739f9df8be8b9db6bc0aa8091576e5ec15e3b7c06c275fc839",
+    "re4-before": "f67c568f83d342baa7f6d155629eec4e5b2b7483a96cbfb4cdc04f9bd03103eb",
+    "re4-verified": "f67c568f83d342baa7f6d155629eec4e5b2b7483a96cbfb4cdc04f9bd03103eb"
+  }
+}
