@@ -1,0 +1,152 @@
+{
+ "Idle": [
+  "ch0100_generalm.motlist.1047",
+  1,
+  1,
+  "ch0100_GeneralM_0001_Idle_Loop_VerB"
+ ],
+ "Walk": [
+  "ch0100_generalm.motlist.1047",
+  56,
+  2202,
+  "ch0100_GeneralM_2202_walk_strafeF_F_Loop"
+ ],
+ "Run": [
+  "ch0100_generalm.motlist.1047",
+  145,
+  5102,
+  "ch0100_GeneralM_5102_run_F_Loop"
+ ],
+ "Dash": [
+  "ch0100_generalm.motlist.1047",
+  145,
+  5102,
+  "ch0100_GeneralM_5102_run_F_Loop"
+ ],
+ "Start": [
+  "ch0100_generalm.motlist.1047",
+  32,
+  2002,
+  "ch0100_GeneralM_2002_walk_strafeF_Lleg_F_Start"
+ ],
+ "Stop": [
+  "ch0100_generalm.motlist.1047",
+  76,
+  2502,
+  "ch0100_GeneralM_2502_walk_strafeF_Lleg_F_End"
+ ],
+ "TurnLeft": [
+  "ch0100_generalm.motlist.1047",
+  17,
+  314,
+  "ch0100_GeneralM_0314_Turn_L90"
+ ],
+ "TurnRight": [
+  "ch0100_generalm.motlist.1047",
+  18,
+  315,
+  "ch0100_GeneralM_0315_Turn_R90"
+ ],
+ "Jump": [
+  "ch0100_gimmick.motlist.1047",
+  73,
+  2001,
+  "ch0100_Gimmick_2001_LongJump_Start_run"
+ ],
+ "Fall": [
+  "ch0100_gimmick.motlist.1047",
+  74,
+  2010,
+  "ch0100_Gimmick_2010_LongJump_Loop"
+ ],
+ "Land": [
+  "ch0100_gimmick.motlist.1047",
+  75,
+  2020,
+  "ch0100_Gimmick_2020_LongJump_End_normal"
+ ],
+ "WalkForward": [
+  "ch0100_generalm.motlist.1047",
+  56,
+  2202,
+  "ch0100_GeneralM_2202_walk_strafeF_F_Loop"
+ ],
+ "WalkBackward": [
+  "ch0100_generalm.motlist.1047",
+  54,
+  2200,
+  "ch0100_GeneralM_2200_walk_strafeF_B_Loop"
+ ],
+ "WalkLeft": [
+  "ch0100_generalm.motlist.1047",
+  57,
+  2203,
+  "ch0100_GeneralM_2203_walk_strafeF_L_Loop"
+ ],
+ "WalkRight": [
+  "ch0100_generalm.motlist.1047",
+  55,
+  2201,
+  "ch0100_GeneralM_2201_walk_strafeF_R_Loop"
+ ],
+ "RunForward": [
+  "ch0100_generalm.motlist.1047",
+  145,
+  5102,
+  "ch0100_GeneralM_5102_run_F_Loop"
+ ],
+ "RunBackward": [
+  "ch0100_generalm.motlist.1047",
+  54,
+  2200,
+  "ch0100_GeneralM_2200_walk_strafeF_B_Loop"
+ ],
+ "RunLeft": [
+  "ch0100_generalm.motlist.1047",
+  146,
+  5103,
+  "ch0100_GeneralM_5103_run_L_Loop"
+ ],
+ "RunRight": [
+  "ch0100_generalm.motlist.1047",
+  144,
+  5101,
+  "ch0100_GeneralM_5101_run_R_Loop"
+ ],
+ "WeaponIdle": [
+  "ch0100_handgun00h.motlist.1047",
+  9,
+  160,
+  "ch0100_Handgun00H_0160_Hold_Loop"
+ ],
+ "WeaponWalk": [
+  "ch0100_handgun00h.motlist.1047",
+  0,
+  120,
+  "ch0100_Handgun00H_0120_Strafe_F_Loop"
+ ],
+ "WeaponRun": [
+  "ch0100_handgun00h.motlist.1047",
+  0,
+  120,
+  "ch0100_Handgun00H_0120_Strafe_F_Loop"
+ ],
+ "WeaponDash": [
+  "ch0100_handgun00h.motlist.1047",
+  0,
+  120,
+  "ch0100_Handgun00H_0120_Strafe_F_Loop"
+ ],
+ "WeaponTurnLeft": [
+  "ch0100_handgun00h.motlist.1047",
+  11,
+  165,
+  "ch0100_Handgun00H_0165_Wheel_L_Loop"
+ ],
+ "WeaponTurnRight": [
+  "ch0100_handgun00h.motlist.1047",
+  12,
+  167,
+  "ch0100_Handgun00H_0167_Wheel_R_Loop"
+ ]
+}

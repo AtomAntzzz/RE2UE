@@ -1,0 +1,162 @@
+{
+	"observed_animation_states": [
+		"Idle",
+		"Start",
+		"Move",
+		"Stop",
+		"Jump",
+		"Fall",
+		"Land"
+	],
+	"changed_pose_frames": 1147,
+	"all_evaluated_poses_finite": true,
+	"character_blueprint": "/Game/RE9Acceptance/Motion/Leon/LOC_ch0100/BP_LocomotionCharacter.BP_LocomotionCharacter",
+	"scope": "Generated key delegates + Blueprint movement input + active CharacterMovement floor collision/gravity + saved animation graph. No direct velocity or movement-mode writes; no viewport keyboard or rendering claim.",
+	"forward_distance_cm": 492.12224948627119,
+	"jump_height_cm": 127.53055538252602,
+	"samples": [
+		{
+			"phase": "settled",
+			"animation_state": "Idle",
+			"position": "X=0.000 Y=0.000 Z=92.150",
+			"physical_speed": 0,
+			"animation_speed": 0,
+			"direction": 0,
+			"max_walk_speed": 350,
+			"falling": false,
+			"weapon": false
+		},
+		{
+			"phase": "running_forward",
+			"animation_state": "Start",
+			"position": "X=492.122 Y=0.000 Z=92.150",
+			"physical_speed": 350,
+			"animation_speed": 350,
+			"direction": 0,
+			"max_walk_speed": 350,
+			"falling": false,
+			"weapon": false
+		},
+		{
+			"phase": "stopped",
+			"animation_state": "Idle",
+			"position": "X=504.995 Y=0.000 Z=92.150",
+			"physical_speed": 0,
+			"animation_speed": 0,
+			"direction": 0,
+			"max_walk_speed": 350,
+			"falling": false,
+			"weapon": false
+		},
+		{
+			"phase": "strafe_left",
+			"animation_state": "Start",
+			"position": "X=504.995 Y=-317.122 Z=92.150",
+			"physical_speed": 350,
+			"animation_speed": 350,
+			"direction": -90,
+			"max_walk_speed": 350,
+			"falling": false,
+			"weapon": false
+		},
+		{
+			"phase": "backward",
+			"animation_state": "Start",
+			"position": "X=187.872 Y=-329.995 Z=92.150",
+			"physical_speed": 350,
+			"animation_speed": 350,
+			"direction": 180,
+			"max_walk_speed": 350,
+			"falling": false,
+			"weapon": false
+		},
+		{
+			"phase": "strafe_right",
+			"animation_state": "Start",
+			"position": "X=175.000 Y=-12.872 Z=92.150",
+			"physical_speed": 350,
+			"animation_speed": 350,
+			"direction": 90,
+			"max_walk_speed": 350,
+			"falling": false,
+			"weapon": false
+		},
+		{
+			"phase": "ctrl_walk",
+			"animation_state": "Start",
+			"position": "X=318.189 Y=-0.000 Z=92.150",
+			"physical_speed": 150,
+			"animation_speed": 150,
+			"direction": 0,
+			"max_walk_speed": 150,
+			"falling": false,
+			"weapon": false
+		},
+		{
+			"phase": "shift_dash",
+			"animation_state": "Move",
+			"position": "X=864.958 Y=-0.000 Z=92.150",
+			"physical_speed": 600,
+			"animation_speed": 600,
+			"direction": 0,
+			"max_walk_speed": 600,
+			"falling": false,
+			"weapon": false
+		},
+		{
+			"phase": "diagonal_run",
+			"animation_state": "Move",
+			"position": "X=1007.647 Y=100.549 Z=92.150",
+			"physical_speed": 350.0000000000004,
+			"animation_speed": 350.0000000000004,
+			"direction": 44.933155059814453,
+			"max_walk_speed": 350,
+			"falling": false,
+			"weapon": false
+		},
+		{
+			"phase": "jump_airborne",
+			"animation_state": "Jump",
+			"position": "X=1016.758 Y=109.643 Z=207.125",
+			"physical_speed": 0,
+			"animation_speed": 0,
+			"direction": 90,
+			"max_walk_speed": 350,
+			"falling": true,
+			"weapon": false
+		},
+		{
+			"phase": "landed",
+			"animation_state": "Land",
+			"position": "X=1016.758 Y=109.643 Z=92.150",
+			"physical_speed": 0,
+			"animation_speed": 0,
+			"direction": 0,
+			"max_walk_speed": 350,
+			"falling": false,
+			"weapon": false
+		},
+		{
+			"phase": "weapon_on",
+			"animation_state": "Land",
+			"position": "X=1016.758 Y=109.643 Z=92.150",
+			"physical_speed": 0,
+			"animation_speed": 0,
+			"direction": 0,
+			"max_walk_speed": 350,
+			"falling": false,
+			"weapon": true
+		},
+		{
+			"phase": "weapon_off",
+			"animation_state": "Idle",
+			"position": "X=1016.758 Y=109.643 Z=92.150",
+			"physical_speed": 0,
+			"animation_speed": 0,
+			"direction": 0,
+			"max_walk_speed": 350,
+			"falling": false,
+			"weapon": false
+		}
+	]
+}

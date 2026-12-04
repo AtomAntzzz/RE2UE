@@ -1,0 +1,121 @@
+{
+	"phases": [
+		{
+			"phase": 1,
+			"state": "Idle",
+			"position": "X=0.000 Y=0.000 Z=92.150",
+			"speed": 0,
+			"grounded": true,
+			"weapon": false
+		},
+		{
+			"phase": 2,
+			"state": "Start",
+			"position": "X=172.698 Y=0.000 Z=92.150",
+			"speed": 150,
+			"grounded": true,
+			"weapon": false
+		},
+		{
+			"phase": 3,
+			"state": "Move",
+			"position": "X=585.814 Y=0.000 Z=92.150",
+			"speed": 350,
+			"grounded": true,
+			"weapon": false
+		},
+		{
+			"phase": 4,
+			"state": "Move",
+			"position": "X=1293.973 Y=0.000 Z=92.150",
+			"speed": 600,
+			"grounded": true,
+			"weapon": false
+		},
+		{
+			"phase": 5,
+			"state": "Move",
+			"position": "X=1428.969 Y=343.483 Z=92.150",
+			"speed": 349.99999999999972,
+			"grounded": true,
+			"weapon": false
+		},
+		{
+			"phase": 6,
+			"state": "Stop",
+			"position": "X=1428.969 Y=355.728 Z=92.150",
+			"speed": 0,
+			"grounded": true,
+			"weapon": false
+		},
+		{
+			"phase": 7,
+			"state": "Stop",
+			"position": "X=1428.969 Y=355.728 Z=92.150",
+			"speed": 0,
+			"grounded": true,
+			"weapon": true
+		},
+		{
+			"phase": 8,
+			"state": "Land",
+			"position": "X=1428.969 Y=355.728 Z=92.150",
+			"speed": 0,
+			"grounded": true,
+			"weapon": true
+		},
+		{
+			"phase": 9,
+			"state": "Land",
+			"position": "X=1428.969 Y=355.728 Z=92.150",
+			"speed": 0,
+			"grounded": true,
+			"weapon": true
+		},
+		{
+			"phase": 10,
+			"state": "Land",
+			"position": "X=1428.969 Y=355.728 Z=92.150",
+			"speed": 0,
+			"grounded": true,
+			"weapon": false
+		},
+		{
+			"phase": 11,
+			"state": "TurnLeft",
+			"position": "X=1428.969 Y=355.728 Z=92.150",
+			"speed": 0,
+			"grounded": true,
+			"weapon": false
+		},
+		{
+			"phase": 12,
+			"state": "Idle",
+			"position": "X=1428.969 Y=355.728 Z=92.150",
+			"speed": 0,
+			"grounded": true,
+			"weapon": false
+		},
+		{
+			"phase": 13,
+			"state": "TurnRight",
+			"position": "X=1428.969 Y=355.728 Z=92.150",
+			"speed": 0,
+			"grounded": true,
+			"weapon": false
+		}
+	],
+	"observedStates": [
+		"Idle",
+		"Start",
+		"Move",
+		"Stop",
+		"Jump",
+		"Fall",
+		"Land",
+		"TurnLeft",
+		"TurnRight"
+	],
+	"jumpHeightCm": 127.55102040676073,
+	"pid": 49992
+}

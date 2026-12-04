@@ -179,8 +179,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	}
 	const bool bDmc5Input = Entry.Type == TEXT("mesh") || Entry.Type == TEXT("mdf2") || Entry.Type == TEXT("tex") || Entry.Type == TEXT("chain") ||
 	    Entry.Type == TEXT("mot") || Entry.Type == TEXT("motbank") || Entry.Type == TEXT("motlist") || Out.Type == TEXT("scn") || Entry.Type == TEXT("motfsm2") || Entry.Type == TEXT("fsmv2");
-	const bool bRE9Input = Entry.Type == TEXT("mesh") || bStandaloneMaterial || bStandaloneTexture ||
-	    Entry.Type == TEXT("mot") || Entry.Type == TEXT("motlist") || Entry.Type == TEXT("motbank");
+	const bool bRE9Input = Entry.Type == TEXT("mesh") || bStandaloneMaterial || bStandaloneTexture || Entry.Type == TEXT("mot") || Entry.Type == TEXT("motlist") || Entry.Type == TEXT("motbank") ||
+	                       Entry.Type == TEXT("motfsm2") || Entry.Type == TEXT("fsmv2");
 	if (!HasImportProfile(Library.Game) || (Library.Game == TEXT("RE9") && !bRE9Input) || (Library.Game == TEXT("DMC5") && !bDmc5Input))
 	{
 		Block(TEXT("UnsupportedProfile"), Entry.Path, NSLOCTEXT("RE2UE", "UnsupportedGameProfile", "This game's asset import profile has not been enabled.").ToString());
@@ -240,9 +240,9 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	if (Entry.Type == TEXT("motfsm2") || Entry.Type == TEXT("fsmv2"))
 	{
 		const bool bReadFsm = Entry.Type == TEXT("fsmv2")
-            ? ReadFsmv2(Bytes, Out.Source, uint32(FCString::Atoi(*Library.Versions.FindChecked(TEXT("FSMV2_VERSION")))), Library.Game, Out.MotionFsm, Error)
-            : ReadMotfsm(Bytes, Out.Source, Out.MotionFsm, Error);
-        if (!bReadFsm)
+		                          ? ReadFsmv2(Bytes, Out.Source, uint32(FCString::Atoi(*Library.Versions.FindChecked(TEXT("FSMV2_VERSION")))), Library.Game, Out.MotionFsm, Error)
+		                          : ReadMotfsm(Bytes, Out.Source, Out.MotionFsm, Error, Library.Game);
+		if (!bReadFsm)
 		{
 			Block(TEXT("InvalidMotfsm"), Out.Source, Error);
 			return Out;
@@ -262,8 +262,11 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				References.Add(Node.ReferenceTree);
 			}
 		}
-		for (const FString& Reference : References)
+		auto ExternalUsers = MakeShared<FJsonObject>();
+		auto Pending = References.Array();
+		for (int32 I = 0; I < Pending.Num(); ++I)
 		{
+			const FString Reference = Pending[I];
 			FREAssetEntry DependencyEntry;
 			DependencyEntry.Path = Reference;
 			DependencyEntry.Type = FPaths::GetExtension(Reference);
@@ -278,6 +281,22 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				const FREFileStamp Stamp{DependencySource, IFileManager::Get().FileSize(*DependencySource), IFileManager::Get().GetTimeStamp(*DependencySource)};
 				Out.Files.Add(Stamp);
 				Dependency.bAvailable = Stamp.Size >= 0;
+				if (Library.Game == TEXT("RE9") && Dependency.bAvailable && DependencyEntry.Type == TEXT("user"))
+				{
+					TArray<uint8> UserBytes;
+					TSharedPtr<FJsonObject> User;
+					TArray<FString> Paths;
+					if (!FFileHelper::LoadFileToArray(UserBytes, *DependencySource) || !ReadRe9FsmUser(UserBytes, DependencySource, User, Paths, Error))
+					{
+						Block(TEXT("InvalidFsmUser"), DependencySource, Error.IsEmpty() ? TEXT("Could not read FSM userdata") : Error);
+						return Out;
+					}
+					ExternalUsers->SetObjectField(Reference, User);
+					for (const FString& Path : Paths)
+					{
+						Pending.AddUnique(Path);
+					}
+				}
 				if (!Dependency.bAvailable && Entry.Type == TEXT("fsmv2") && DependencyEntry.Type == TEXT("tex"))
 				{
 					if (const auto* Languages = Library.FindTextureAlternatives(DependencyEntry, FPaths::GetExtension(DependencySource)))
@@ -317,6 +336,10 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 				    NSLOCTEXT("RE2UE", "ExtractFsmReferences", "Extract referenced resources before reproducing the corresponding source behavior.").ToString(),
 				    false);
 			}
+		}
+		if (Library.Game == TEXT("RE9"))
+		{
+			Out.MotionFsm.Metadata->SetObjectField(TEXT("externalUserdata"), ExternalUsers);
 		}
 		if (IsCh00Locomotion(Out.LogicalPath) && (!ImportRequest || ImportRequest->LocomotionOptions.bGenerateLocomotionSetup))
 		{

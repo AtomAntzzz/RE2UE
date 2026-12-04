@@ -1,19 +1,31 @@
-#include "Formats/REMotbankReader.h"
-#include "Import/REAssetBuilder.h"
-#include "RE2UESubsystem.h"
-#include "REMotionLibrarySource.h"
-#include "Animation/AnimSequence.h"
 #include "Animation/AnimData/IAnimationDataModel.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimSequence.h"
 #include "Animation/Skeleton.h"
-#include "Editor.h"
 #include "AssetCompilingManager.h"
+#include "Components/SceneCaptureComponent2D.h"
+#include "Editor.h"
+#include "Engine/SceneCapture2D.h"
 #include "Engine/SkeletalMesh.h"
+#include "Engine/TextureRenderTarget2D.h"
+#include "Formats/REMotbankReader.h"
+#include "Formats/REMotfsmReader.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
+#include "ImageUtils.h"
+#include "Import/REAssetBuilder.h"
+#include "InputKeyEventArgs.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/FileHelper.h"
 #include "Misc/SecureHash.h"
+#include "RE2UESubsystem.h"
+#include "REMotionFsmSource.h"
+#include "REMotionLibrarySource.h"
 #include "Serialization/JsonSerializer.h"
-
+#include "Tests/AutomationEditorCommon.h"
+#include "UnrealClient.h"
 namespace
 {
 bool LoadMotionEvidence(const FString& Path, TArray<TSharedPtr<FJsonValue>>& Rows)
@@ -75,6 +87,12 @@ TSharedRef<FJsonObject> MotionSnapshot(FAutomationTestBase& Test, UObject* Asset
 		FTCHARToUTF8 Bytes(*Source->LibraryJson);
 		Row->SetStringField(TEXT("jsonSha1"), FSHA1::HashBuffer(Bytes.Get(), Bytes.Length()).ToString());
 	}
+	if (auto* Source = Cast<UREMotionFsmSource>(Asset))
+	{
+		FTCHARToUTF8 Bytes(*Source->GraphJson);
+		Row->SetStringField(TEXT("graphSha1"), FSHA1::HashBuffer(Bytes.Get(), Bytes.Length()).ToString());
+		Row->SetStringField(TEXT("sourcePath"), Source->SourcePath);
+	}
 	return Row;
 }
 
@@ -84,7 +102,7 @@ public:
 	FAutomationTestBase& Test;
 	TArray<TSharedPtr<FJsonValue>> Jobs, Results;
 	int32 Index = 0;
-	FString Task, Manifest, Skeleton;
+	FString Task, Manifest, Skeleton, MeshPath;
 
 	FRE9MotionImportCommand(FAutomationTestBase& InTest, const FString& InManifest, TArray<TSharedPtr<FJsonValue>> InJobs)
 		: Test(InTest), Jobs(MoveTemp(InJobs)), Manifest(InManifest) {}
@@ -106,6 +124,14 @@ public:
 			if (Job->TryGetBoolField(TEXT("replace"), Request.bReplaceExisting))
 				Request.FlatTarget += FString::Printf(TEXT("_%u"), FPlatformProcess::GetCurrentProcessId());
 			Request.MeshOptions.bImportMaterials = false;
+			Job->TryGetBoolField(TEXT("materials"), Request.MeshOptions.bImportMaterials);
+			Job->TryGetStringField(TEXT("mdf"), Request.MeshOptions.ExplicitMdfPath);
+			bool bPlayer = false;
+			if (Job->TryGetBoolField(TEXT("player"), bPlayer) && bPlayer)
+			{
+				Request.LocomotionTargetMesh = MeshPath;
+				Request.AnimationOptions.MotbankImportMode = EREMotbankImportMode::LocomotionSetup;
+			}
 			if (Job->GetBoolField(TEXT("bind"))) Request.AnimationSkeleton = Skeleton;
 			Task = Service->StartImport(Request);
 			return false;
@@ -128,9 +154,13 @@ public:
 			{
 				auto* Asset = RE2UE::ExistingAsset(AssetPath);
 				if (!Test.TestNotNull(AssetPath, Asset)) continue;
-				if (auto* Mesh = Cast<USkeletalMesh>(Asset)) Skeleton = Mesh->GetSkeleton()->GetPathName();
+				if (auto* Mesh = Cast<USkeletalMesh>(Asset))
+				{
+					Skeleton = Mesh->GetSkeleton()->GetPathName();
+					MeshPath = Mesh->GetPathName();
+				}
 				Clips += Asset->IsA<UAnimSequence>();
-				Sources += Asset->IsA<UREMotionLibrarySource>();
+				Sources += Asset->IsA<UREMotionLibrarySource>() || Asset->IsA<UREMotionFsmSource>();
 				Assets.Add(MakeShared<FJsonValueObject>(MotionSnapshot(Test, Asset)));
 			}
 			Test.TestTrue(Path + TEXT(" expected animations and source assets"),
@@ -158,8 +188,18 @@ bool FRE9MotionServiceTest::RunTest(const FString&)
 	auto Library = MakeShared<FREAssetLibrary>();
 	Library->Id = TEXT("RE9MotionAcceptance");
 	Library->Game = TEXT("RE9");
-	Library->Versions = {{TEXT("MESH_VERSION"), TEXT("250925211")}, {TEXT("MOTLIST_VERSION"), TEXT("1047")}, {TEXT("MOT_VERSION"), TEXT("983")},
-	    {TEXT("MOTBANK_VERSION"), TEXT("4")}, {TEXT("JMAP_VERSION"), TEXT("28")}, {TEXT("UVAR_VERSION"), TEXT("3")}};
+	Library->Versions = {{TEXT("MESH_VERSION"), TEXT("250925211")},
+	    {TEXT("MOTLIST_VERSION"), TEXT("1047")},
+	    {TEXT("MOT_VERSION"), TEXT("983")},
+	    {TEXT("MOTBANK_VERSION"), TEXT("4")},
+	    {TEXT("JMAP_VERSION"), TEXT("28")},
+	    {TEXT("UVAR_VERSION"), TEXT("3")},
+	    {TEXT("MDF2_VERSION"), TEXT("51")},
+	    {TEXT("TEX_VERSION"), TEXT("250813143")},
+	    {TEXT("USER_VERSION"), TEXT("3")},
+	    {TEXT("MOTFSM2_VERSION"), TEXT("45")},
+	    {TEXT("FSMV2_VERSION"), TEXT("42")},
+	    {TEXT("MABA_VERSION"), TEXT("4")}};
 	for (const auto& Job : Jobs)
 	{
 		auto Entry = MakeShared<FREAssetEntry>();
@@ -263,4 +303,254 @@ bool FRE9BankMissingListsTest::RunTest(const FString&)
 	TestTrue(TEXT("Neither reference is available"), Prepared.MotionBankSources.IsEmpty());
 	TestEqual(TEXT("Reject bank with all lists missing"), Prepared.Result.Outcome, EREItemOutcome::Failed);
 	return TestTrue(TEXT("Report unavailable clips"), Prepared.Result.Issues.ContainsByPredicate([](const FREIssue& Issue) { return Issue.Code == TEXT("NoAnimationClips"); }));
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRE9FsmCorpusTest, "RE2UE.RE9.FSM.Corpus", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE9FsmCorpusTest::RunTest(const FString&)
+{
+	const FString Manifest = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_FSM_MANIFEST"));
+	FString Json;
+	TSharedPtr<FJsonObject> Input;
+	if (!TestTrue(TEXT("Read RE9 graph manifest"), FFileHelper::LoadFileToString(Json, *Manifest) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Input)))
+	{
+		return false;
+	}
+
+	int32 Motion = 0, Behavior = 0, Rejected = 0;
+	for (const auto& Value : Input->GetArrayField(TEXT("files")))
+	{
+		const auto Row = Value->AsObject();
+		const FString Path = Row->GetStringField(TEXT("path"));
+		TArray<uint8> Bytes;
+		if (!TestTrue(Path, FFileHelper::LoadFileToArray(Bytes, *Path)))
+		{
+			continue;
+		}
+		FREMotionFsm Graph;
+		FString Error, Output;
+		const bool bMotion = Row->GetStringField(TEXT("type")) == TEXT("motfsm2");
+		const bool bRead = bMotion ? RE2UE::ReadMotfsm(Bytes, Path, Graph, Error, TEXT("RE9")) : RE2UE::ReadFsmv2(Bytes, Path, 42, TEXT("RE9"), Graph, Error);
+		if (Row->TryGetStringField(TEXT("reject"), Output))
+		{
+			TestTrue(Path, !bRead && Error.Contains(Output) && !Graph.Metadata.IsValid());
+			++Rejected;
+			continue;
+		}
+		if (!TestTrue(Path + Error, bRead))
+		{
+			continue;
+		}
+		TestEqual(Path, Graph.Nodes.Num(), int32(Row->GetNumberField(TEXT("nodes"))));
+		if (bMotion)
+		{
+			++Motion;
+		}
+		else
+		{
+			++Behavior;
+		}
+		FString Snapshot;
+		FJsonSerializer::Serialize(Graph.Metadata.ToSharedRef(), TJsonWriterFactory<TCHAR, TCondensedJsonPrintPolicy<TCHAR>>::Create(&Snapshot));
+		TestTrue(Path, FFileHelper::SaveStringToFile(Snapshot, *Row->GetStringField(TEXT("snapshot")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM));
+	}
+	TestEqual(TEXT("MOTFSM2.45"), Motion, 178);
+	TestEqual(TEXT("FSMV2.42"), Behavior, 1279);
+	TestEqual(TEXT("Unknown CRC fixture"), Rejected, 1);
+	const auto& Users = Input->GetArrayField(TEXT("externalUsers"));
+	TestEqual(TEXT("Unique referenced USER3 files"), Users.Num(), 152);
+	for (const auto& Value : Users)
+	{
+		const auto Row = Value->AsObject();
+		const FString Source = Row->GetStringField(TEXT("path"));
+		TArray<uint8> Bytes;
+		TArray<FString> Paths;
+		TSharedPtr<FJsonObject> User;
+		FString Error, Snapshot;
+		if (!TestTrue(Source, FFileHelper::LoadFileToArray(Bytes, *Source)))
+		{
+			continue;
+		}
+		const bool bRead = RE2UE::ReadRe9FsmUser(Bytes, Source, User, Paths, Error);
+		if (!TestTrue(Source + Error, bRead))
+		{
+			continue;
+		}
+		FJsonSerializer::Serialize(User.ToSharedRef(), TJsonWriterFactory<TCHAR, TCondensedJsonPrintPolicy<TCHAR>>::Create(&Snapshot));
+		TestTrue(Source, FFileHelper::SaveStringToFile(Snapshot, *Row->GetStringField(TEXT("snapshot")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM));
+	}
+	return !HasAnyErrors();
+}
+
+class FRE9PlayerInputCommand : public IAutomationLatentCommand
+{
+public:
+	explicit FRE9PlayerInputCommand(FAutomationTestBase& InTest) : Test(InTest) {}
+
+	bool Update() override
+	{
+		UWorld* World = GEditor->PlayWorld;
+		APlayerController* Controller = World ? World->GetFirstPlayerController() : nullptr;
+		ACharacter* Pawn = Controller ? Controller->GetCharacter() : nullptr;
+		if (FPlatformTime::Seconds() - Started > 180)
+		{
+			Test.AddError(TEXT("Timed out driving the saved RE9 level"));
+			return true;
+		}
+		if (!Pawn || !World->HasBegunPlay())
+		{
+			return false;
+		}
+		auto* Movement = Pawn->GetCharacterMovement();
+		if (Phase == 0 && !Movement->IsMovingOnGround())
+		{
+			return false;
+		}
+		if (!Test.TestTrue(TEXT("Placed RE9 player"), Pawn->GetClass()->GetPathName().StartsWith(TEXT("/Game/RE9Acceptance/"))))
+		{
+			return true;
+		}
+		auto* Anim = Pawn->GetMesh()->GetAnimInstance();
+		const int32 Machine = Anim->GetStateMachineIndex(TEXT("Locomotion"));
+		auto* Weapon = FindFProperty<FBoolProperty>(Anim->GetClass(), TEXT("WeaponMode"));
+		if (!Weapon || Machine == INDEX_NONE)
+		{
+			Test.AddError(TEXT("Missing locomotion state machine or weapon flag"));
+			return true;
+		}
+		if (Phase == 11 || Phase == 13)
+		{
+			Controller->InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseX, IE_Axis, Phase == 11 ? -4.f : 4.f, 1));
+		}
+		const auto Position = Pawn->GetActorLocation();
+		const auto State = Anim->GetCurrentStateName(Machine);
+		States.Add(State);
+		auto Key = [&](FKey Name, bool Down) { Controller->InputKey(FInputKeyEventArgs::CreateSimulated(Name, Down ? IE_Pressed : IE_Released, Down ? 1.f : 0.f)); };
+		const FString Dir = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_PLAYER_EVIDENCE"));
+		if (Phase == 0)
+		{
+			Origin = Position;
+			NextTime = World->GetTimeSeconds() + 1.f;
+			Phase = 1;
+		}
+		if (Phase == 8)
+		{
+			Peak = FMath::Max(Peak, Position.Z - Origin.Z);
+		}
+		if ((Phase == 11 && !States.Contains(TEXT("TurnLeft"))) || (Phase == 12 && State != TEXT("Idle")) || (Phase == 13 && !States.Contains(TEXT("TurnRight"))) || World->GetTimeSeconds() < NextTime)
+		{
+			return false;
+		}
+		auto Row = MakeShared<FJsonObject>();
+		Row->SetNumberField(TEXT("phase"), Phase);
+		Row->SetStringField(TEXT("state"), State.ToString());
+		Row->SetStringField(TEXT("position"), Position.ToString());
+		Row->SetNumberField(TEXT("speed"), Movement->Velocity.Size2D());
+		Row->SetBoolField(TEXT("grounded"), Movement->IsMovingOnGround());
+		Row->SetBoolField(TEXT("weapon"), Weapon->GetPropertyValue_InContainer(Anim));
+		Rows.Add(MakeShared<FJsonValueObject>(Row));
+		switch (Phase)
+		{
+		case 1:
+			Key(EKeys::LeftControl, true);
+			Key(EKeys::W, true);
+			break;
+		case 2:
+			Test.TestTrue(TEXT("Ctrl-W walk"), FMath::IsNearlyEqual(Movement->Velocity.Size2D(), 150., 5.));
+			Key(EKeys::LeftControl, false);
+			break;
+		case 3:
+			Test.TestTrue(TEXT("W run"), FMath::IsNearlyEqual(Movement->Velocity.Size2D(), 350., 5.));
+			Key(EKeys::LeftShift, true);
+			break;
+		case 4:
+			Capture(World, Position, Dir / TEXT("run.png"));
+			Test.TestTrue(TEXT("Shift-W sprint"), Movement->Velocity.Size2D() > 500.);
+			Key(EKeys::LeftShift, false);
+			Key(EKeys::W, false);
+			Key(EKeys::D, true);
+			break;
+		case 5:
+			Test.TestTrue(TEXT("Strafe"), Movement->Velocity.Y > 100.);
+			Key(EKeys::D, false);
+			break;
+		case 6:
+			Test.TestTrue(TEXT("Stop"), Movement->Velocity.IsNearlyZero());
+			Key(EKeys::Q, true);
+			break;
+		case 7:
+			Test.TestTrue(TEXT("Weapon stance"), Weapon->GetPropertyValue_InContainer(Anim));
+			Capture(World, Position, Dir / TEXT("stance.png"));
+			Key(EKeys::Q, false);
+			Key(EKeys::SpaceBar, true);
+			break;
+		case 8:
+			Test.TestTrue(TEXT("Jump arc"), Peak > 30.);
+			Key(EKeys::SpaceBar, false);
+			break;
+		case 9:
+			Test.TestTrue(TEXT("Gravity and ground collision"), Movement->IsMovingOnGround() && FMath::Abs(Position.Z - Origin.Z) < 5.);
+			Key(EKeys::Q, true);
+			break;
+		case 10:
+			Test.TestFalse(TEXT("Released stance"), Weapon->GetPropertyValue_InContainer(Anim));
+			break;
+		case 11:
+			break;
+		case 12:
+			break;
+		case 13:
+			for (const TCHAR* Required : {TEXT("TurnLeft"), TEXT("TurnRight"), TEXT("Idle"), TEXT("Start"), TEXT("Move"), TEXT("Stop"), TEXT("Jump"), TEXT("Fall"), TEXT("Land")})
+			{
+				Test.TestTrue(Required, States.Contains(FName(Required)));
+			}
+			auto Report = MakeShared<FJsonObject>();
+			Report->SetArrayField(TEXT("phases"), Rows);
+            TArray<TSharedPtr<FJsonValue>> Observed;
+            for (const FName Name : States) Observed.Add(MakeShared<FJsonValueString>(Name.ToString()));
+            Report->SetArrayField(TEXT("observedStates"), Observed);
+			Report->SetNumberField(TEXT("jumpHeightCm"), Peak);
+			Report->SetNumberField(TEXT("pid"), FPlatformProcess::GetCurrentProcessId());
+			FString Json;
+			FJsonSerializer::Serialize(Report, TJsonWriterFactory<>::Create(&Json));
+			Test.TestTrue(TEXT("Write PIE evidence"), FFileHelper::SaveStringToFile(Json, *(Dir / TEXT("pie.json"))));
+			return true;
+		}
+		++Phase;
+		NextTime = World->GetTimeSeconds() + 1.2f;
+		return false;
+	}
+
+private:
+	FAutomationTestBase& Test;
+	void Capture(UWorld* World, FVector Position, const FString& Path)
+	{
+		const FVector Eye = Position + FVector(270., 130., 35.);
+		ASceneCapture2D* Camera = World->SpawnActor<ASceneCapture2D>(Eye, (Position - Eye).Rotation());
+		auto* Target = NewObject<UTextureRenderTarget2D>(Camera);
+		Target->InitCustomFormat(880, 880, PF_B8G8R8A8, false);
+		auto* CaptureComponent = Camera->GetCaptureComponent2D();
+		CaptureComponent->FOVAngle = 43.f;
+		CaptureComponent->TextureTarget = Target;
+		CaptureComponent->CaptureSource = SCS_FinalColorLDR;
+		CaptureComponent->CaptureScene();
+		FImage Image;
+		Test.TestTrue(Path, FImageUtils::GetRenderTargetImage(Target, Image) && FImageUtils::SaveImageByExtension(*Path, Image));
+		Camera->Destroy();
+	}
+	const double Started = FPlatformTime::Seconds();
+	int32 Phase = 0;
+	double NextTime = 0, Peak = 0;
+	FVector Origin;
+	TSet<FName> States;
+	TArray<TSharedPtr<FJsonValue>> Rows;
+};
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRE9PlayerLevelTest, "RE2UE.RE9.FSM.SavedPlayer", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRE9PlayerLevelTest::RunTest(const FString&)
+{
+	ADD_LATENT_AUTOMATION_COMMAND(FEditorLoadMap(TEXT("/Game/RE9Acceptance/Player/L_RE9PlayerMovement")));
+	ADD_LATENT_AUTOMATION_COMMAND(FStartPIECommand(false));
+	ADD_LATENT_AUTOMATION_COMMAND(FRE9PlayerInputCommand(*this));
+	ADD_LATENT_AUTOMATION_COMMAND(FEndPlayMapCommand());
+	return true;
 }

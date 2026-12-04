@@ -72,7 +72,7 @@ class Reader:
                             val = self.raw(ptr, 16)
                             end = ptr + 16
                         else:
-                            val = self.read({7: 'i', 10: 'f'}[typ], p + 8)
+                            val = self.read({6: 'I', 7: 'i', 10: 'f'}[typ], p + 8)
                             end = p + 12
                         aligned = base + ((end - base + 15) & ~15)
                         node['parameters'].append(dict(name_hash=nh, type=typ, value=val, padding_bytes=self.raw(end, aligned - end)))

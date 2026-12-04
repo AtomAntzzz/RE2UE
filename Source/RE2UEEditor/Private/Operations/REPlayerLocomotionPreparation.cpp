@@ -4,10 +4,11 @@
 
 bool RE2UE::IsPlayerLocomotionBank(const FString& LogicalPath)
 {
-	return LogicalPath.Equals(TEXT("_chainsaw/animation/ch/cha0/motbank/cha0.motbank"), ESearchCase::IgnoreCase) ||
-	    LogicalPath.Equals(TEXT("animation/player/pl0000/pl0000.motbank"), ESearchCase::IgnoreCase) ||
-	    LogicalPath.Equals(TEXT("character/animation/ch/ch00/ch0000/motbank/ch0000_emp.motbank"), ESearchCase::IgnoreCase) ||
-	    LogicalPath.Equals(TEXT("motion/player/common/common.motbank"), ESearchCase::IgnoreCase);
+	return LogicalPath.Equals(TEXT("animation/ch/ch01/ch0100/motbank/ch0100.motbank"), ESearchCase::IgnoreCase) ||
+	       LogicalPath.Equals(TEXT("_chainsaw/animation/ch/cha0/motbank/cha0.motbank"), ESearchCase::IgnoreCase) ||
+	       LogicalPath.Equals(TEXT("animation/player/pl0000/pl0000.motbank"), ESearchCase::IgnoreCase) ||
+	       LogicalPath.Equals(TEXT("character/animation/ch/ch00/ch0000/motbank/ch0000_emp.motbank"), ESearchCase::IgnoreCase) ||
+	       LogicalPath.Equals(TEXT("motion/player/common/common.motbank"), ESearchCase::IgnoreCase);
 }
 
 void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary& Library, const FRESourceBinding& Binding, bool bRequired)
@@ -41,6 +42,7 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 		return ReadMotlist(Bytes, Source, List, Error);
 	};
 	const FString Version = Library.Versions.FindRef(TEXT("MOTLIST_VERSION"));
+	const bool bRE9 = Library.Game == TEXT("RE9") && Version == TEXT("1047") && Out.LogicalPath.Equals(TEXT("animation/ch/ch01/ch0100/motbank/ch0100.motbank"), ESearchCase::IgnoreCase);
 	const bool bRE4 = Out.LogicalPath.Equals(TEXT("_chainsaw/animation/ch/cha0/motbank/cha0.motbank"), ESearchCase::IgnoreCase) && Version == TEXT("663");
 	const bool bPragmata = Out.LogicalPath.Equals(TEXT("character/animation/ch/ch00/ch0000/motbank/ch0000_emp.motbank"), ESearchCase::IgnoreCase) && Version == TEXT("1057");
 	const bool bCommonBank = Out.LogicalPath.Equals(TEXT("motion/player/common/common.motbank"), ESearchCase::IgnoreCase);
@@ -48,7 +50,15 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 	const bool bMHW = bCommonBank && Version == TEXT("992");
 	const bool bDmc5 = Out.LogicalPath.Equals(TEXT("animation/player/pl0000/pl0000.motbank"), ESearchCase::IgnoreCase) && Version == TEXT("85");
 	FString NormalPath, WeaponPath, DirectionPath, CarrierPath;
-	if (bRE4)
+	if (bRE9)
+	{
+		const FString Root = TEXT("animation/ch/ch01/ch0100/motlist/ch0100_");
+		NormalPath = Root + TEXT("generalm.motlist");
+		WeaponPath = Root + TEXT("handgun00h.motlist");
+		DirectionPath = Root + TEXT("gimmick.motlist");
+		CarrierPath = Root + TEXT("damage.motlist");
+	}
+	else if (bRE4)
 	{
 		const FString Root = TEXT("_chainsaw/animation/ch/cha0/motlist/");
 		NormalPath = Root + TEXT("cha0_general.motlist");
@@ -156,6 +166,31 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 		float StartFrame = 0;
 		float EndFrame = -1;
 	};
+	const FRole RE9Roles[] = {{TEXT("Idle"), 1, 0},
+	    {TEXT("Walk"), 2202, 0},
+	    {TEXT("Run"), 5102, 0},
+	    {TEXT("Dash"), 5102, 0},
+	    {TEXT("Start"), 2002, 0},
+	    {TEXT("Stop"), 2502, 0},
+	    {TEXT("TurnLeft"), 314, 0},
+	    {TEXT("TurnRight"), 315, 0},
+	    {TEXT("Jump"), 2001, 2},
+	    {TEXT("Fall"), 2010, 2},
+	    {TEXT("Land"), 2020, 2},
+	    {TEXT("WalkForward"), 2202, 0},
+	    {TEXT("WalkBackward"), 2200, 0},
+	    {TEXT("WalkLeft"), 2203, 0},
+	    {TEXT("WalkRight"), 2201, 0},
+	    {TEXT("RunForward"), 5102, 0},
+	    {TEXT("RunBackward"), 2200, 0},
+	    {TEXT("RunLeft"), 5103, 0},
+	    {TEXT("RunRight"), 5101, 0},
+	    {TEXT("WeaponIdle"), 160, 1},
+	    {TEXT("WeaponWalk"), 120, 1},
+	    {TEXT("WeaponRun"), 120, 1},
+	    {TEXT("WeaponDash"), 120, 1},
+	    {TEXT("WeaponTurnLeft"), 165, 1},
+	    {TEXT("WeaponTurnRight"), 167, 1}};
 	const FRole RE4Roles[] = {
 	    {TEXT("Idle"), 160, 0},
 	    {TEXT("Walk"), 403, 0},
@@ -283,7 +318,12 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 	    {TEXT("WeaponDash"), 2000, 0},
 	    {TEXT("WeaponTurnLeft"), 8000, 0},
 	    {TEXT("WeaponTurnRight"), 8010, 0}};
-	const TConstArrayView<FRole> Roles = bRE4 ? MakeArrayView(RE4Roles) : bDmc5 ? MakeArrayView(Dmc5Roles) : bPragmata ? MakeArrayView(PragmataRoles) : bOnimusha ? MakeArrayView(OnimushaRoles) : MakeArrayView(MHWRoles);
+	const TConstArrayView<FRole> Roles = bRE9        ? MakeArrayView(RE9Roles)
+	                                     : bRE4      ? MakeArrayView(RE4Roles)
+	                                     : bDmc5     ? MakeArrayView(Dmc5Roles)
+	                                     : bPragmata ? MakeArrayView(PragmataRoles)
+	                                     : bOnimusha ? MakeArrayView(OnimushaRoles)
+	                                                 : MakeArrayView(MHWRoles);
 	for (const auto& Role : Roles)
 	{
 		const TOptional<FVector2f> Range = Role.EndFrame < 0 ? TOptional<FVector2f>() : TOptional<FVector2f>(FVector2f(Role.StartFrame, Role.EndFrame));
@@ -292,9 +332,15 @@ void RE2UE::PreparePlayerLocomotion(FREPreparedAsset& Out, const FREAssetLibrary
 			return;
 		}
 	}
-	if (bRE4)
+	if (bRE9)
 	{
-		Out.PlayerLocomotionNotes = TEXT("Leon's movement uses cha0_general and the handgun stance from cha0_wp4000H. Sideways and backward runs reuse directional walk loops. Weapon run and dash reuse the handgun walk. Turns use the normal 90-degree clips; jumping uses the authored two-metre jump. CharacterMovement drives translation. The source weapon prop and game action logic are outside this profile.");
+		Out.PlayerLocomotionNotes = TEXT(
+		    "ch0100 uses GeneralM movement, Gimmick LongJump and the Handgun00H upper body. Sprint reuses forward run, backward run reuses backward walk. CharacterMovement supplies translation, gravity and ground contact.");
+	}
+	else if (bRE4)
+	{
+		Out.PlayerLocomotionNotes = TEXT(
+		    "Leon's movement uses cha0_general and the handgun stance from cha0_wp4000H. Sideways and backward runs reuse directional walk loops. Weapon run and dash reuse the handgun walk. Turns use the normal 90-degree clips; jumping uses the authored two-metre jump. CharacterMovement drives translation. The source weapon prop and game action logic are outside this profile.");
 	}
 	else if (bDmc5)
 	{

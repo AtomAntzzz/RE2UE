@@ -134,6 +134,15 @@ namespace
 						continue;
 					}
 				}
+				else if (Library.Game == TEXT("RE9") && Source.EndsWith(TEXT(".user.3")))
+				{
+					TSharedPtr<FJsonObject> User;
+					if (!RE2UE::ReadRe9FsmUser(Bytes, Source, User, References, ContainerError))
+					{
+						Plan.Issues.Add({Source, FString(), ContainerError});
+						continue;
+					}
+				}
 				else if (Library.Game == TEXT("ONIMUSHA") && Source.EndsWith(TEXT(".user.3")))
 				{
 					if (!RE2UE::ReadModelPartsDependencies(Bytes, Source, References, ContainerError))
@@ -207,7 +216,8 @@ namespace
 					FREMotionFsm Fsm;
 					const FString FsmExtension = TEXT(".fsmv2.");
 					const int32 VersionStart = Source.Find(FsmExtension, ESearchCase::IgnoreCase, ESearchDir::FromEnd);
-					if (!(VersionStart != INDEX_NONE ? RE2UE::ReadFsmv2(Bytes, Source, FCString::Atoi(*Source + VersionStart + FsmExtension.Len()), Library.Game, Fsm, ContainerError) : RE2UE::ReadMotfsm(Bytes, Source, Fsm, ContainerError)))
+					if (!(VersionStart != INDEX_NONE ? RE2UE::ReadFsmv2(Bytes, Source, FCString::Atoi(*Source + VersionStart + FsmExtension.Len()), Library.Game, Fsm, ContainerError)
+					                                 : RE2UE::ReadMotfsm(Bytes, Source, Fsm, ContainerError, Library.Game)))
 					{
 						Plan.Issues.Add({Source, FString(), ContainerError});
 						continue;
@@ -282,7 +292,9 @@ namespace
 					IndexPath(Resource);
 					if (IsMdf(Resource)) MaterialsToExpand.Add(Resource);
 					if ((Type == TEXT("mesh") || Type == TEXT("stmesh")) && !bAlreadySeen) Meshes.Add({Resource, {}, {}});
-					if (HasClipDependencies(Resource) || Type == TEXT("motbank") || Type == TEXT("motfsm2") || Type == TEXT("fsmv2") || Type == TEXT("motlist") || Type == TEXT("scn") || Type == TEXT("pfb") || (Library.Game == TEXT("ONIMUSHA") && Type == TEXT("user")))
+					const bool bFsmUser = Library.Game == TEXT("RE9") && (Source.Contains(TEXT(".motfsm2.")) || Source.Contains(TEXT(".fsmv2.")));
+					if (HasClipDependencies(Resource) || Type == TEXT("motbank") || Type == TEXT("motfsm2") || Type == TEXT("fsmv2") || Type == TEXT("motlist") || Type == TEXT("scn") ||
+					    Type == TEXT("pfb") || ((Library.Game == TEXT("ONIMUSHA") || bFsmUser) && Type == TEXT("user")))
 					{
 						Containers.AddUnique(Resource);
 					}

@@ -377,7 +377,7 @@ bool FREThreeGameMotionSurveyTest::RunTest(const FString&)
 		else if (OK && Type == TEXT("motfsm2"))
 		{
 			FREMotionFsm F;
-			OK = RE2UE::ReadMotfsm(Bytes, Path, F, Error);
+			OK = RE2UE::ReadMotfsm(Bytes, Path, F, Error, E->GetStringField(TEXT("game")));
 			Row->SetNumberField(TEXT("nodes"), F.Nodes.Num());
 		}
 		else if (OK)

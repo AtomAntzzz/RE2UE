@@ -978,8 +978,18 @@ bool FRERE9DependencyTest::RunTest(const FString&)
 	FREAssetLibrary Library;
 	Library.Game = TEXT("RE9");
 	Library.Id = Library.Game;
-	Library.Versions = {{TEXT("MESH_VERSION"), TEXT("250925211")}, {TEXT("MDF2_VERSION"), TEXT("51")}, {TEXT("TEX_VERSION"), TEXT("250813143")},
-	    {TEXT("MOTLIST_VERSION"), TEXT("1047")}, {TEXT("MOTBANK_VERSION"), TEXT("4")}, {TEXT("MOT_VERSION"), TEXT("983")}, {TEXT("JMAP_VERSION"), TEXT("28")}, {TEXT("UVAR_VERSION"), TEXT("3")}};
+	Library.Versions = {{TEXT("MESH_VERSION"), TEXT("250925211")},
+	    {TEXT("MDF2_VERSION"), TEXT("51")},
+	    {TEXT("TEX_VERSION"), TEXT("250813143")},
+	    {TEXT("MOTLIST_VERSION"), TEXT("1047")},
+	    {TEXT("MOTBANK_VERSION"), TEXT("4")},
+	    {TEXT("MOT_VERSION"), TEXT("983")},
+	    {TEXT("JMAP_VERSION"), TEXT("28")},
+	    {TEXT("UVAR_VERSION"), TEXT("3")},
+	    {TEXT("MOTFSM2_VERSION"), TEXT("45")},
+	    {TEXT("FSMV2_VERSION"), TEXT("42")},
+	    {TEXT("MABA_VERSION"), TEXT("4")},
+	    {TEXT("USER_VERSION"), TEXT("3")}};
 	FRESourceBinding Binding;
 	Binding.Game = Library.Game;
 	Binding.LibraryId = Library.Id;

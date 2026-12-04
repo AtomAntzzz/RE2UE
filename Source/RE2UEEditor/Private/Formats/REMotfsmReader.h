@@ -25,7 +25,8 @@ struct FREMotionFsm
 
 namespace RE2UE
 {
+	bool ReadRe9FsmUser(TConstArrayView<uint8> Bytes, const FString& Source, TSharedPtr<FJsonObject>& Object, TArray<FString>& Resources, FString& Error);
 	// FSMV2 stores a bare BHVT; its version comes from the validated source suffix.
 	bool ReadFsmv2(TConstArrayView<uint8> Bytes, const FString& Source, uint32 Version, const FString& Game, FREMotionFsm& Out, FString& Error);
-	bool ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionFsm& Out, FString& Error);
+	bool ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionFsm& Out, FString& Error, const FString& Game = {});
 } // namespace RE2UE

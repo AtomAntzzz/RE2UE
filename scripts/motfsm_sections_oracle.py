@@ -31,8 +31,13 @@ def sections(data):
     assert source.read('II', 0) == (45, 0x3273666d)
     tree = source.read('Q', 16)
     length = source.read('I', source.read('Q', 48))
-    offsets = source.read('18Q', tree + 12)
-    bhvt = data[tree:tree + length]
+    return bhvt_sections(data[tree:tree + length])
+
+
+def bhvt_sections(bhvt):
+    assert bhvt[:4] == b'BHVT'
+    length = len(bhvt)
+    offsets = Reader(bhvt).read('18Q', 12)
     result = {}
     for index, name in ((14, 'userdataPaths'), (15, 'variable'), (16, 'baseVariable'), (17, 'referencePrefabGameObjects')):
         begin = offsets[index]

@@ -1,0 +1,50 @@
+[
+  {
+    "source": "D:/REEngine/RE9/23634047/source/natives/stm/appsystem/character/characterprefab/playercommon/subtype/tps/motionfsm/tpsbase.motfsm2.45",
+    "asset": "/Game/RE9Acceptance/Motion/FSM0/FSM_tpsbase.FSM_tpsbase",
+    "externalUsers": 10,
+    "graphSha256": "2ace1d7e9661819a7404850d77d234bc34a8561f1d7c8506740fe93bf0ce4ac3",
+    "importPid": 42756,
+    "reloadPid": 14312
+  },
+  {
+    "source": "D:/REEngine/RE9/23634047/source/natives/stm/leveldesign/chapter/chap4_10/levelflow/fsm/chap4_10_main.fsmv2.42",
+    "asset": "/Game/RE9Acceptance/Motion/FSM1/FSM_chap4_10_main.FSM_chap4_10_main",
+    "externalUsers": 0,
+    "graphSha256": "424029ff18f0301f02ecea04948117936c02643450455d530366c7328239ad53",
+    "importPid": 42756,
+    "reloadPid": 14312
+  },
+  {
+    "source": "D:/REEngine/RE9/23634047/source/natives/stm/animation/ch/ch02/ch0200/grapple/ch0200g6000/ch0200g6000.fsmv2.42",
+    "asset": "/Game/RE9Acceptance/Motion/FSM2/FSM_ch0200g6000.FSM_ch0200g6000",
+    "externalUsers": 0,
+    "graphSha256": "4cde69b066d101241697fd35a71922aad74b9d973fca5c795d3063990366b35b",
+    "importPid": 42756,
+    "reloadPid": 14312
+  },
+  {
+    "source": "D:/REEngine/RE9/23634047/source/natives/stm/animation/ch/ch31/ch3100/grapple/ch3100g0001/ch3100g0001.fsmv2.42",
+    "asset": "/Game/RE9Acceptance/Motion/Boundary0/FSM_ch3100g0001.FSM_ch3100g0001",
+    "externalUsers": 0,
+    "graphSha256": "58f55903b78ffd3ff3650182630810a2dd9f1afa0155cd82c53906d5cbc96cb4",
+    "importPid": 42756,
+    "reloadPid": 14312
+  },
+  {
+    "source": "D:/REEngine/RE9/23634047/source/natives/stm/animation/ch/ch44/ch4400/grapple/ch4400g2010/motfsm/ch4400g2010_em00.motfsm2.45",
+    "asset": "/Game/RE9Acceptance/Motion/Boundary1/FSM_ch4400g2010_em00.FSM_ch4400g2010_em00",
+    "externalUsers": 0,
+    "graphSha256": "d58e620d523851e1cd6cf08e5d17dc62fa5ffd408edc9e6f87714938a3cc1c7b",
+    "importPid": 42756,
+    "reloadPid": 14312
+  },
+  {
+    "source": "D:/REEngine/RE9/23634047/source/natives/stm/gameassets/character/characterprefab/cp_b0/cp_b004/motionfsm/cp_b004.motfsm2.45",
+    "asset": "/Game/RE9Acceptance/Motion/Boundary2/FSM_cp_b004.FSM_cp_b004",
+    "externalUsers": 95,
+    "graphSha256": "c0b3641056556ab6d9f76e7fa4982a00e0411a89ba291b57a609765920dc726a",
+    "importPid": 42756,
+    "reloadPid": 14312
+  }
+]

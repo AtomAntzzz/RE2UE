@@ -32,42 +32,74 @@ namespace
 		{
 			for (const TCHAR* File : Files)
 			{
-				FString Text;
-				TSharedPtr<FJsonObject> Json;
 				const FString Path = IPluginManager::Get().FindPlugin(TEXT("RE2UE"))->GetBaseDir() / TEXT("Config/RSZ") / File;
-				if (!FFileHelper::LoadFileToString(Text, *Path) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json))
+				FString Text;
+				if (!FFileHelper::LoadFileToString(Text, *Path))
 				{
 					Error = TEXT("Could not load bundled MOTFSM schema: ") + Path;
 					return;
 				}
-				for (const auto& Pair : Json->Values)
+				Register(Text, Path);
+				if (!Error.IsEmpty())
 				{
-					const auto Type = Pair.Value->AsObject();
-					for (const auto& Value : Type->GetArrayField(TEXT("fields")))
-					{
-						const auto Field = Value->AsObject();
-						if (Field->GetStringField(TEXT("type")) == TEXT("Struct") && Field->GetStringField(TEXT("original_type")) != TEXT("System.ValueTuple`2<System.UInt32,System.String>"))
-						{
-							Error = TEXT("Unsupported inline struct in bundled MOTFSM schema: ") + Type->GetStringField(TEXT("name"));
-							return;
-						}
-					}
-					const FString Key(*Pair.Key);
-					FString TypeId, Variant;
-					if (!Key.Split(TEXT(":"), &TypeId, &Variant))
-					{
-						TypeId = Key;
-					}
-					const uint32 ID = uint32(FCString::Strtoui64(*TypeId, nullptr, 16));
-					const uint32 CRC = uint32(FCString::Strtoui64(*Type->GetStringField(TEXT("crc")), nullptr, 16));
-					Types.Add((uint64(ID) << 32) | CRC, Type);
+					return;
 				}
+			}
+		}
+		explicit FFsmSchema(TConstArrayView<const ANSICHAR*> Rows)
+		{
+			for (const ANSICHAR* Row : Rows)
+			{
+				Register(ANSI_TO_TCHAR(Row), TEXT("RE9MotfsmSchema"));
+				if (!Error.IsEmpty())
+				{
+					return;
+				}
+			}
+		}
+		void Register(const FString& Text, const FString& Source)
+		{
+			TSharedPtr<FJsonObject> Json;
+			if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json))
+			{
+				Error = TEXT("Invalid bundled MOTFSM schema: ") + Source;
+				return;
+			}
+			for (const auto& Pair : Json->Values)
+			{
+				const auto Type = Pair.Value->AsObject();
+				for (const auto& Value : Type->GetArrayField(TEXT("fields")))
+				{
+					const auto Field = Value->AsObject();
+					if (Field->GetStringField(TEXT("type")) == TEXT("Struct") && Field->GetStringField(TEXT("original_type")) != TEXT("System.ValueTuple`2<System.UInt32,System.String>"))
+					{
+						Error = TEXT("Unsupported inline struct in bundled MOTFSM schema: ") + Type->GetStringField(TEXT("name"));
+						return;
+					}
+				}
+				const FString Key(*Pair.Key);
+				FString TypeId, Variant;
+				if (!Key.Split(TEXT(":"), &TypeId, &Variant))
+				{
+					TypeId = Key;
+				}
+				const uint32 ID = uint32(FCString::Strtoui64(*TypeId, nullptr, 16));
+				const uint32 CRC = uint32(FCString::Strtoui64(*Type->GetStringField(TEXT("crc")), nullptr, 16));
+				Types.Add((uint64(ID) << 32) | CRC, Type);
 			}
 		}
 	};
 
-	const FFsmSchema& SchemaFor(bool bDmc5, bool bRe4)
+	const FFsmSchema& SchemaFor(bool bDmc5, bool bRe4, const FString& Game)
 	{
+		if (Game == TEXT("RE9"))
+		{
+			static const ANSICHAR* Rows[] = {
+#include "RE9MotfsmSchema.inl"
+			};
+			static const FFsmSchema Re9(MakeArrayView(Rows));
+			return Re9;
+		}
 		if (bRe4)
 		{
 			static const FFsmSchema Re4({TEXT("RE4Motfsm.json")});
@@ -476,7 +508,7 @@ namespace
 	};
 } // namespace
 
-static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 BehaviorVersion, bool bRe4Behavior, FREMotionFsm& Out, FString& Error)
+static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 BehaviorVersion, const FString& Game, FREMotionFsm& Out, FString& Error)
 {
 	Out = {};
 	FFsmReader C(Bytes, Source, Error);
@@ -488,7 +520,11 @@ static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 
 	const bool bCompactHeader = bDmc5 || bRe4Motion;
 	const uint32 TransitionWords = bDmc5 ? 6 : bRe4Motion ? 9 : 10;
 	C.bDmc5 = bDmc5;
-	const FFsmSchema& Schema = SchemaFor(bDmc5, bRe4Motion || bRe4Behavior);
+	if (Game == TEXT("RE9") && ContainerVersion != (bMotionContainer ? 45u : 42u))
+	{
+		return R.Fail(TEXT("RE9 FSM version"), 0, TEXT("expected MOTFSM2.45 or FSMV2.42"));
+	}
+	const FFsmSchema& Schema = SchemaFor(bDmc5, bRe4Motion || Game == TEXT("RE4"), Game);
 	if (!Schema.Error.IsEmpty())
 	{
 		Error = Schema.Error;
@@ -849,6 +885,7 @@ static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 
 	// Paths are length-delimited pools; an empty pool consists only of its zero count.
 	C.End = Offsets[14];
 	C.P = Offsets[13];
+	FValues ResourcePool;
 	const uint32 ResourceCount = C.Get<uint32>(TEXT("resource count"));
 	if (ResourceCount)
 	{
@@ -866,9 +903,11 @@ static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 
 			{
 				return false;
 			}
+			ResourcePool.Add(MakeShared<FJsonValueString>(Raw));
 			C.P += uint64(Raw.Len() + 1) * 2;
 		}
 	}
+	Metadata->SetArrayField(TEXT("resourcePathPool"), ResourcePool);
 	TMap<uint32, int32> MapIndexes;
 	FValues Maps, TransitionData;
 	for (uint32 I = 0; I < MapCount; ++I)
@@ -1067,12 +1106,54 @@ static bool ReadFsm(TConstArrayView<uint8> Bytes, const FString& Source, uint32 
 	return true;
 }
 
-bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionFsm& Out, FString& Error)
+bool RE2UE::ReadMotfsm(TConstArrayView<uint8> Bytes, const FString& Source, FREMotionFsm& Out, FString& Error, const FString& Game)
 {
-	return ReadFsm(Bytes, Source, 0, false, Out, Error);
+	return ReadFsm(Bytes, Source, 0, Game, Out, Error);
 }
 
 bool RE2UE::ReadFsmv2(TConstArrayView<uint8> Bytes, const FString& Source, uint32 Version, const FString& Game, FREMotionFsm& Out, FString& Error)
 {
-	return ReadFsm(Bytes, Source, Version, Game == TEXT("RE4"), Out, Error);
+	return ReadFsm(Bytes, Source, Version, Game, Out, Error);
+}
+
+bool RE2UE::ReadRe9FsmUser(TConstArrayView<uint8> Bytes, const FString& Source, TSharedPtr<FJsonObject>& Object, TArray<FString>& Resources, FString& Error)
+{
+	FFsmReader C(Bytes, Source, Error);
+	auto& R = C.R;
+	const uint32 Count = R.Read<uint32>(4, TEXT("resource count"));
+	const uint64 Table = R.Read<uint64>(16, TEXT("resource table")), Base = R.Read<uint64>(32, TEXT("RSZ offset"));
+	if (R.Read<uint32>(0, TEXT("USER magic")) != 0x525355 || R.Read<uint32>(8, TEXT("USER reference count")) != 0 || Base > uint64(Bytes.Num()) || Table < 48 || Table > Base ||
+	    Count > (Base - Table) / 8)
+	{
+		return R.Fail(TEXT("FSM userdata"), 0, TEXT("invalid USER3 header or unsupported nested USER table"));
+	}
+	FValues Paths;
+	for (uint32 I = 0; I < Count; ++I)
+	{
+		const uint64 At = R.Read<uint64>(Table + 8 * I, TEXT("resource path offset"));
+		if (At < Table + uint64(Count) * 8 || At >= Base)
+		{
+			return R.Fail(TEXT("resource path offset"), At, TEXT("outside USER3 resource pool"));
+		}
+		FString Raw = C.Text(At, Base), Path;
+		if (!R.Ok() || !C.Resource(Raw, Path))
+		{
+			return false;
+		}
+		Paths.Add(MakeShared<FJsonValueString>(Raw));
+	}
+	const auto& Schema = SchemaFor(false, false, TEXT("RE9"));
+	if (!Schema.Error.IsEmpty())
+	{
+		Error = Schema.Error;
+		return false;
+	}
+	Object = C.Rsz(Base, Bytes.Num(), Schema);
+	if (!Object)
+	{
+		return false;
+	}
+	Object->SetArrayField(TEXT("resourcePathPool"), Paths);
+	Resources = MoveTemp(C.Parsed.ResourcePaths);
+	return true;
 }
