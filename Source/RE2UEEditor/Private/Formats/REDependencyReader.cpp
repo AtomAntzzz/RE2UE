@@ -36,7 +36,7 @@ bool RE2UE::ReadMeshMaterialNames(TConstArrayView<uint8> Bytes, const FString& S
 	const bool bMply = Magic == 0x594c504d;
 	const bool bDmc5 = Version == 386270720;
 	const bool bLegacyRE4 = Version == 220822879;
-	const bool bCurrent = Version == 251205828 || Version == 240704828 || Version == 250203152 || Version == 250707828;
+	const bool bCurrent = Version == 251205828 || Version == 240704828 || Version == 250203152 || Version == 250707828 || Version == 250904410;
 	if ((Magic != 0x4853454d && !bMply) || (Version != 230517984 && !bDmc5 && !bLegacyRE4 && !bCurrent) || (bMply && !bCurrent))
 	{
 		return Reader.Fail(TEXT("mesh header"), 0, TEXT("unsupported MESH/MPLY version"));
@@ -70,7 +70,7 @@ bool RE2UE::ReadMeshMaterialNames(TConstArrayView<uint8> Bytes, const FString& S
 	else
 	{
 		const uint64 Main = Reader.Read<uint64>(bDmc5 ? 24 : bCurrent ? 48 : 32, TEXT("LOD header"));
-		if ((bDmc5 || bLegacyRE4 || Version == 250707828) && !Main && !NameCount && !MaterialIndices &&
+		if ((bDmc5 || bLegacyRE4 || Version == 250707828 || Version == 250904410) && !Main && !NameCount && !MaterialIndices &&
 		    Reader.Read<uint64>(bDmc5 ? 40 : bLegacyRE4 ? 48 : 64, TEXT("occlusion LOD")) && !Reader.Read<uint64>(bDmc5 ? 48 : bLegacyRE4 ? 104 : 120, TEXT("bone header")))
 		{
 			Names = {TEXT("Occlusion")};

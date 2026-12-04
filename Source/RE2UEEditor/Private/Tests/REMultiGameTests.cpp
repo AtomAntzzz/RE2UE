@@ -42,6 +42,8 @@ bool FREMultiGameReaderTest::RunTest(const FString&)
 			if (Bytes.Num() >= 4) FMemory::Memcpy(&Magic, Bytes.GetData(), 4);
 			bOK = Magic == 0x384d5453 ? RE2UE::ReadStmesh(Bytes, Path, Mesh, Error) : Magic == 0x594c504d ? RE2UE::ReadMply(Bytes, Path, Mesh, Error) : RE2UE::ReadMesh(Bytes, Path, Mesh, Error, Type == TEXT("shadow") ? EREMeshReadMode::DedicatedShadow : EREMeshReadMode::Full);
 			Count = Mesh.LODs.Num();
+			bool bCheckAttributes = false;
+			Sample->TryGetBoolField(TEXT("checkVertexAttributes"), bCheckAttributes);
 			if (bOK)
 			{
 				TArray<FString> MaterialNames;
@@ -49,7 +51,7 @@ bool FREMultiGameReaderTest::RunTest(const FString&)
 				if (TestTrue(TEXT("Read dependency material names: ") + Path, RE2UE::ReadMeshMaterialNames(Bytes, Path, MaterialNames, DependencyError)))
 				{
 					TestTrue(TEXT("Dependency names exactly match decoded mesh materials: ") + Path, MaterialNames == Mesh.Materials);
-					if (Type == TEXT("stmesh") && Sample->HasField(TEXT("materials")))
+					if ((Type == TEXT("stmesh") || bCheckAttributes) && Sample->HasField(TEXT("materials")))
 					{
 						const auto& Expected = Sample->GetArrayField(TEXT("materials"));
 						TestEqual(TEXT("Independent material count: ") + Path, Mesh.Materials.Num(), Expected.Num());
@@ -64,7 +66,7 @@ bool FREMultiGameReaderTest::RunTest(const FString&)
 				int32 Triangles = 0, MaxInfluences = 0;
 				double MaxWeightError = 0;
 				FBox3f Bounds(ForceInit);
-				FSHA1 SkinHash, PositionHash, UVHash, ColorHash, IndexHash;
+				FSHA1 SkinHash, PositionHash, UVHash, AllUVHash, BasisHash, ColorHash, IndexHash;
 				TArray<TSharedPtr<FJsonValue>> SubMaterials;
 				for (const auto& Sub : LOD.SubMeshes)
 				{
@@ -77,6 +79,13 @@ bool FREMultiGameReaderTest::RunTest(const FString&)
 					Bounds += Vertex.Position;
 					PositionHash.Update(reinterpret_cast<const uint8*>(&Vertex.Position), sizeof(FVector3f));
 					UVHash.Update(reinterpret_cast<const uint8*>(&Vertex.UV[0]), sizeof(FVector2f));
+					if (bCheckAttributes)
+					{
+						AllUVHash.Update(reinterpret_cast<const uint8*>(Vertex.UV), sizeof(Vertex.UV));
+						BasisHash.Update(reinterpret_cast<const uint8*>(&Vertex.Normal), sizeof(FVector3f));
+						BasisHash.Update(reinterpret_cast<const uint8*>(&Vertex.Tangent), sizeof(FVector3f));
+						BasisHash.Update(reinterpret_cast<const uint8*>(&Vertex.TangentSign), sizeof(float));
+					}
 					const uint8 RGBA[] = {Vertex.Color.R, Vertex.Color.G, Vertex.Color.B, Vertex.Color.A};
 					ColorHash.Update(RGBA, sizeof(RGBA));
 					SkinHash.Update(reinterpret_cast<const uint8*>(Vertex.Bones), sizeof(Vertex.Bones));
@@ -119,6 +128,16 @@ bool FREMultiGameReaderTest::RunTest(const FString&)
 						TestEqual(TEXT("Independent triangle count: ") + Path, double(Triangles), Expected->GetNumberField(TEXT("triangles")));
 						TestEqual(TEXT("Independent submesh count: ") + Path, double(LOD.SubMeshes.Num()), Expected->GetNumberField(TEXT("submeshes")));
 						for (const TCHAR* Key : HashNames) TestEqual(FString(TEXT("Independent complete geometry ")) + Key + TEXT(": ") + Path, Stats->GetStringField(Key), Expected->GetStringField(Key));
+						if (bCheckAttributes)
+						{
+							AllUVHash.Final();
+							FSHAHash Digest;
+							BasisHash.Final();
+							BasisHash.GetHash(Digest.Hash);
+							TestEqual(TEXT("Normals and tangents: ") + Path, Digest.ToString().ToLower(), Expected->GetStringField(TEXT("basisSha1")));
+							AllUVHash.GetHash(Digest.Hash);
+							TestEqual(TEXT("All UV channels: ") + Path, Digest.ToString().ToLower(), Expected->GetStringField(TEXT("allUVSha1")));
+						}
 						const auto& ExpectedMaterials = Expected->GetArrayField(TEXT("subMaterials"));
 						TestEqual(TEXT("Independent material assignments count"), SubMaterials.Num(), ExpectedMaterials.Num());
 						for (int32 I = 0; I < FMath::Min(SubMaterials.Num(), ExpectedMaterials.Num()); ++I) TestEqual(TEXT("Independent material assignment"), SubMaterials[I]->AsNumber(), ExpectedMaterials[I]->AsNumber());

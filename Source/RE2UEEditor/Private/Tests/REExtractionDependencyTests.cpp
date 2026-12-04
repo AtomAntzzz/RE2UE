@@ -958,3 +958,99 @@ bool FREExtractionGroomProfileTest::RunTest(const FString&)
 	for (const auto& Path : Paths) TestTrue(*Path, HasDependency(Plan, Path));
 	return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRERE9DependencyTest, "RE2UE.RE9.CoreDependencies", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FRERE9DependencyTest::RunTest(const FString&)
+{
+	const FString Manifest = FPlatformMisc::GetEnvironmentVariable(TEXT("RE2UE_TEST_RE9_DEPENDENCIES"));
+	if (Manifest.IsEmpty())
+	{
+		AddInfo(TEXT("Set RE2UE_TEST_RE9_DEPENDENCIES to run the RE9 real-game checks."));
+		return true;
+	}
+	FString Text, Error;
+	TSharedPtr<FJsonObject> Input;
+	if (!TestTrue(TEXT("Read independent RE9 sample manifest"), FFileHelper::LoadFileToString(Text, *Manifest)) ||
+	    !TestTrue(TEXT("Parse manifest"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Input)))
+	{
+		return false;
+	}
+	FREAssetLibrary Library;
+	Library.Game = TEXT("RE9");
+	Library.Id = Library.Game;
+	Library.Versions = {{TEXT("MESH_VERSION"), TEXT("250925211")}, {TEXT("MDF2_VERSION"), TEXT("51")}, {TEXT("TEX_VERSION"), TEXT("250813143")}};
+	FRESourceBinding Binding;
+	Binding.Game = Library.Game;
+	Binding.LibraryId = Library.Id;
+	Binding.Platform = TEXT("stm");
+	TArray<FString> Paks, MaterialPaths;
+	for (const auto& Path : Input->GetArrayField(TEXT("paks")))
+	{
+		Paks.Add(Path->AsString());
+	}
+	for (const auto& Path : Input->GetArrayField(TEXT("materials")))
+	{
+		MaterialPaths.Add(Path->AsString());
+	}
+	FREPakSet Archives;
+	if (!Archives.Open(Paks, Error))
+	{
+		AddError(Error);
+		return false;
+	}
+	const FString Root = Input->GetStringField(TEXT("output")) / FGuid::NewGuid().ToString(EGuidFormats::Digits);
+	int32 Index = 0;
+	for (const auto& Value : Input->GetArrayField(TEXT("cases")))
+	{
+		const auto& Row = Value->AsObject();
+		const FString Path = Row->GetStringField(TEXT("path"));
+		Binding.Root = Root / FString::FromInt(Index++);
+		FREPakExtractPlan Plan;
+		FREPakWorkState State;
+		FREExtractionDependencyReport Report;
+		if (!Archives.MakePlan({Path}, Plan, Error) || !RE2UE::AddExtractionDependencies(Archives, Library, Binding, MaterialPaths, Plan, State, Report, Error))
+		{
+			AddError(Error);
+			return false;
+		}
+		const auto& Expected = Row->GetObjectField(TEXT("files"));
+		TestEqual(Path + TEXT(" extraction count"), Plan.Items.Num(), Expected->Values.Num());
+		for (const auto& Item : Plan.Items)
+		{
+			TestTrue(Item.ResourcePath, Expected->HasField(Item.ResourcePath));
+		}
+		TestEqual(Path + TEXT(" missing count"), Plan.MissingPaths.Num(), Row->GetArrayField(TEXT("missing")).Num());
+		for (const auto& Missing : Row->GetArrayField(TEXT("missing")))
+		{
+			TestTrue(Missing->AsString(), Plan.MissingPaths.Contains(Missing->AsString()));
+		}
+		AddInfo(FString::Printf(TEXT("%s files=%d missing=%d unresolved=%d ambiguous=%d"), *Path, Plan.Items.Num(), Plan.MissingPaths.Num(), Report.UnresolvedMeshes, Report.AmbiguousMeshes));
+		for (const FREPakIssue& Issue : Plan.Issues)
+		{
+			AddInfo(Issue.ResourcePath + TEXT(" ") + Issue.Message);
+		}
+		if (!FREPakSet::Extract(Plan, Binding.Root, State, Error))
+		{
+			AddError(Error);
+			return false;
+		}
+		TestEqual(TEXT("No write failures"), State.FailedFiles.load(), 0);
+		for (const auto& Source : Row->GetArrayField(TEXT("validate")))
+		{
+			FREAssetEntry Entry;
+			FString Logical = FPaths::GetPath(Source->AsString()) / FPaths::GetBaseFilename(Source->AsString());
+			Logical.RemoveFromStart(TEXT("natives/stm/"));
+			Entry.Path = Logical;
+			Entry.Type = FPaths::GetExtension(Logical);
+			const FREPreparedAsset Prepared = RE2UE::Prepare(Library, Entry, Binding, false);
+			TestTrue(TEXT("Validate from extracted files: ") + Logical, Prepared.Result.Outcome == EREItemOutcome::Validated);
+			AddInfo(FString::Printf(TEXT("Validate %s outcome=%d issues=%d"), *Logical, int32(Prepared.Result.Outcome), Prepared.Result.Issues.Num()));
+			for (const auto& Issue : Prepared.Result.Issues)
+			{
+				AddInfo(Logical + TEXT(" ") + Issue.Code + TEXT(" ") + Issue.Path + TEXT(" ") + Issue.Message);
+			}
+		}
+	}
+	TestTrue(TEXT("Record directories for independent SHA-256 verification"), FFileHelper::SaveStringToFile(Root, *(Manifest + TEXT(".output"))));
+	return true;
+}

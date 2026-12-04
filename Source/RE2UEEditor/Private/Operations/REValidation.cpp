@@ -117,7 +117,7 @@ FString RE2UE::MaterialTargetPackage(const FREOperationRequest& Request, const F
 
 bool RE2UE::HasImportProfile(const FString& Game)
 {
-	return Game == TEXT("RE4") || Game == TEXT("DMC5") || Game == TEXT("DD2") || Game == TEXT("ONIMUSHA") || Game == TEXT("MHWILDS") || Game == TEXT("PRAGMATA");
+	return Game == TEXT("RE9") || Game == TEXT("RE4") || Game == TEXT("DMC5") || Game == TEXT("DD2") || Game == TEXT("ONIMUSHA") || Game == TEXT("MHWILDS") || Game == TEXT("PRAGMATA");
 }
 
 FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
@@ -179,7 +179,8 @@ FREPreparedAsset RE2UE::Prepare(const FREAssetLibrary& Library,
 	}
 	const bool bDmc5Input = Entry.Type == TEXT("mesh") || Entry.Type == TEXT("mdf2") || Entry.Type == TEXT("tex") || Entry.Type == TEXT("chain") ||
 	    Entry.Type == TEXT("mot") || Entry.Type == TEXT("motbank") || Entry.Type == TEXT("motlist") || Out.Type == TEXT("scn") || Entry.Type == TEXT("motfsm2") || Entry.Type == TEXT("fsmv2");
-	if (!HasImportProfile(Library.Game) || (Library.Game == TEXT("DMC5") && !bDmc5Input))
+	const bool bRE9CoreInput = Entry.Type == TEXT("mesh") || bStandaloneMaterial || bStandaloneTexture;
+	if (!HasImportProfile(Library.Game) || (Library.Game == TEXT("RE9") && !bRE9CoreInput) || (Library.Game == TEXT("DMC5") && !bDmc5Input))
 	{
 		Block(TEXT("UnsupportedProfile"), Entry.Path, NSLOCTEXT("RE2UE", "UnsupportedGameProfile", "This game's asset import profile has not been enabled.").ToString());
 		Out.Result.Check = ERECheckState::Unsupported;

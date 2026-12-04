@@ -32,9 +32,9 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	const bool bDmc5 = Version == 386270720;
 	const bool bLegacyRE4 = Version == 220822879;
 	const bool bPackedBones = Version == 240704828 || Version == 250203152 || Version == 250707828;
-	const bool bCurrent = Version == 251205828 || bPackedBones;
-	const bool bPragmata = Version == 250707828;
-	const uint32 MainBufferStride = Version == 240704828 ? 64 : bPragmata ? 96 : 80;
+	const bool bCurrent = Version == 251205828 || Version == 250904410 || bPackedBones;
+	const bool bCompactStreamHeaders = Version == 250707828 || Version == 250904410;
+	const uint32 MainBufferStride = Version == 240704828 ? 64 : bCompactStreamHeaders ? 96 : 80;
 	if (R.Read<uint32>(0, TEXT("magic")) != 0x4853454d || (Version != 230517984 && !bDmc5 && !bLegacyRE4 && !bCurrent))
 	{
 		return R.Fail(TEXT("MESH header"), 0, TEXT("unsupported MESH version"));
@@ -71,7 +71,7 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	const uint64 BoneIndices = R.Read<uint64>(Header.BoneNames, TEXT("bone names"));
 	const uint64 Names = R.Read<uint64>(Header.Names, TEXT("name table"));
 	const uint64 Occlusion = bDmc5 ? R.Read<uint64>(40, TEXT("occlusion LOD")) : bLegacyRE4 ? R.Read<uint64>(48, TEXT("occlusion LOD")) : bCurrent ? R.Read<uint64>(64, TEXT("occlusion LOD")) : 0;
-	const bool bOcclusionOnly = (bPragmata || bDmc5 || bLegacyRE4) && !Main && Occlusion && !NameCount && !MaterialIndices && !BoneHeader;
+	const bool bOcclusionOnly = (bCompactStreamHeaders || bDmc5 || bLegacyRE4) && !Main && Occlusion && !NameCount && !MaterialIndices && !BoneHeader;
 	if (!Main && !bOcclusionOnly) return R.Fail(TEXT("LOD header"), Header.Main, TEXT("missing main geometry"));
 	if (!R.Range(bOcclusionOnly ? Occlusion : Main, bOcclusionOnly ? 16 : 72, 1, TEXT("LOD header")) || !R.Range(BaseVB, 48, 1, TEXT("vertex header")) || !R.Range(Names, NameCount, 8, TEXT("name table")))
 	{
@@ -193,9 +193,9 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	auto LoadBuffer = [&](uint8 BufferSlot) -> bool
 	{
 		if (Buffers.Contains(BufferSlot)) return true;
-		const uint64 VB = BaseVB + (BufferSlot ? MainBufferStride + uint64(BufferSlot - 1) * (bPragmata ? 80 : MainBufferStride) : 0);
-		const bool bPragmataStream = bPragmata && BufferSlot;
-		if (!R.Range(VB, bCurrent ? (bPragmataStream ? 80 : MainBufferStride) : 48, 1, TEXT("vertex header"))) return false;
+		const uint64 VB = BaseVB + (BufferSlot ? MainBufferStride + uint64(BufferSlot - 1) * (bCompactStreamHeaders ? 80 : MainBufferStride) : 0);
+		const bool bCompactStream = bCompactStreamHeaders && BufferSlot;
+		if (!R.Range(VB, bCurrent ? (bCompactStream ? 80 : MainBufferStride) : 48, 1, TEXT("vertex header"))) return false;
 		uint32 StreamStart = 0;
 		FString GeometrySource = Source;
 		if (BufferSlot)
@@ -213,8 +213,8 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			}
 			const uint64 Entry = Entries + (BufferSlot - 1) * 8;
 			StreamStart = R.Read<uint32>(Entry, TEXT("streaming range start"));
-			if ((!bPragmataStream && R.Read<uint64>(VB + 8, TEXT("streaming buffer offset")) != StreamStart) ||
-			    R.Read<uint32>(VB + (bPragmataStream ? 8 : 24), TEXT("streaming buffer length")) != R.Read<uint32>(Entry + 4, TEXT("streaming range length")))
+			if ((!bCompactStream && R.Read<uint64>(VB + 8, TEXT("streaming buffer offset")) != StreamStart) ||
+			    R.Read<uint32>(VB + (bCompactStream ? 8 : 24), TEXT("streaming buffer length")) != R.Read<uint32>(Entry + 4, TEXT("streaming range length")))
 			{
 				return R.Fail(TEXT("streaming vertex header"), VB, TEXT("buffer disagrees with streaming range"));
 			}
@@ -236,8 +236,8 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 		FREBinaryReader Geometry(GeometryBytes, GeometrySource, Error);
 		FBuffer Buffer;
 		Buffer.Source = GeometrySource;
-		Buffer.ElementCount = R.Read<uint16>(VB + (bPragmataStream ? 16 : 32), TEXT("element count"));
-		Buffer.ElementTable = bPragmataStream ?
+		Buffer.ElementCount = R.Read<uint16>(VB + (bCompactStream ? 16 : 32), TEXT("element count"));
+		Buffer.ElementTable = bCompactStream ?
 		    R.Read<uint64>(BaseVB + 80, TEXT("streaming vertex elements")) + uint64(BufferSlot - 1) * Align(uint32(Buffer.ElementCount) * 8, 16u) :
 		    R.Read<uint64>(VB, TEXT("vertex elements"));
 		if (bShadow)
@@ -255,9 +255,9 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 			Buffer.ElementTable += uint64(Buffer.ElementCount) * 8;
 			Buffer.ElementCount = 1;
 		}
-		Buffer.VertexStart = bPragmataStream ? StreamStart : R.Read<uint64>(VB + 8, TEXT("vertex buffer"));
-		const uint32 FirstSize = R.Read<uint32>(VB + (bPragmataStream ? 8 : 24), TEXT("buffer length"));
-		const uint32 SecondSize = R.Read<uint32>(VB + (bPragmataStream ? 12 : 28), TEXT("index offset"));
+		Buffer.VertexStart = bCompactStream ? StreamStart : R.Read<uint64>(VB + 8, TEXT("vertex buffer"));
+		const uint32 FirstSize = R.Read<uint32>(VB + (bCompactStream ? 8 : 24), TEXT("buffer length"));
+		const uint32 SecondSize = R.Read<uint32>(VB + (bCompactStream ? 12 : 28), TEXT("index offset"));
 		// DMC5 stores two absolute buffer addresses and two independent lengths.
 		Buffer.VertexBytes = bDmc5 ? FirstSize : SecondSize;
 		Buffer.IndexData = bDmc5 ? R.Read<uint64>(VB + 16, TEXT("index buffer")) : Buffer.VertexStart + SecondSize;
@@ -286,7 +286,7 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 		{
 			uint64 P = Buffer.ElementTable + I * 8;
 			FElement E{R.Read<uint16>(P, TEXT("element type")), R.Read<uint16>(P + 2, TEXT("element stride")), R.Read<uint32>(P + 4, TEXT("element offset"))};
-			if ((E.Type > 5 && !(bPackedBones && E.Type == 7) && !(Version == 240704828 && E.Type == 6)) || E.Stride != ExpectedStrides[E.Type] || (Types & (1 << E.Type)))
+			if ((E.Type > 5 && !(bPackedBones && E.Type == 7) && !((Version == 240704828 || Version == 250904410) && E.Type == 6)) || E.Stride != ExpectedStrides[E.Type] || (Types & (1 << E.Type)))
 			{
 				return R.Fail(TEXT("vertex declaration"), P, TEXT("unsupported or duplicate element"));
 			}
@@ -399,7 +399,7 @@ bool RE2UE::ReadMesh(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 						case 3:
 						case 6:
 						{
-							// Wilds type 6 is UV2, two half floats (REE-Lib MeshFile UV2).
+							// Wilds and RE9 type 6 is UV2, two half floats (REE-Lib MeshFile UV2).
 							const int32 Channel = E.Type == 6 ? 2 : E.Type - 2;
 							Vertex.UV[Channel] = FVector2f(Geometry.Half(A, TEXT("UV")), Geometry.Half(A + 2, TEXT("UV")));
 							if (Vertex.UV[Channel].ContainsNaN())

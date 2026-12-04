@@ -71,7 +71,7 @@ bool RE2UE::ReadTex(TConstArrayView<uint8> Bytes, const FString& Source, FREText
 	}
 	const uint32 Version = R.Read<uint32>(4, TEXT("version"));
 	const bool bLegacy11 = Version == 11;
-	const bool bChunkVersion = Version == 241106027 || Version == 251111100;
+	const bool bChunkVersion = Version == 250813143 || Version == 241106027 || Version == 251111100;
 	if (R.Read<uint32>(0, TEXT("magic")) != 0x00584554 ||
 	    (Version != DD2TexVersion && Version != CurrentDD2TexVersion && Version != 143221013 && !bChunkVersion && !bLegacy11))
 	{

@@ -13,9 +13,10 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 	}
 	const uint32 Version = R.Read<uint32>(4, TEXT("version"));
 	const bool bWilds = Version == 240704828;
+	const bool bRE9 = Version == 250904410;
 	const bool bPragmata = Version == 250707828;
 	if (R.Read<uint32>(0, TEXT("magic")) != 0x594c504d ||
-	    (Version != 251205828 && Version != 250203152 && !bWilds && !bPragmata))
+	    (Version != 251205828 && Version != 250203152 && !bWilds && !bPragmata && !bRE9))
 	{
 		return R.Fail(TEXT("MPLY header"), 0, TEXT("unsupported MPLY version"));
 	}
@@ -328,7 +329,7 @@ bool RE2UE::ReadMply(TConstArrayView<uint8> Bytes, const FString& Source, FREMes
 				if (bSkin && !bThumbnail)
 				{
 					const uint64 W = Skin + (Flags & 0x80 ? 0 : V * 16);
-					const bool bPackedBones = Version != 251205828;
+					const bool bPackedBones = Version != 251205828 && !bRE9;
 					if (bPackedBones &&
 					    ((R.Read<uint32>(W, TEXT("packed weight bones")) >> 30) != 3 ||
 					     (R.Read<uint32>(W + 4, TEXT("packed weight bones")) >> 30) != 3 ||
