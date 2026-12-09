@@ -247,22 +247,27 @@ def create_surface(name, shading_model, textures, scratch):
         assert lib.connect_material_property(source, '', prop), (key, prop)
         assert lib.get_material_property_input_node(mat, prop) == source, key
         root_report[key] = source.get_name()
-    layout = json.loads(unreal.AgentGraphLayoutLibrary.layout_asset(mat.get_path_name()))
-    assert layout['success'], layout
+    lib.layout_material_expressions(mat)
     lib.recompile_material(mat)
     assert assets.save_loaded_asset(mat), path
 
-    graph = json.loads(unreal.AgentGraphMaterialLibrary.export_material_graph(path))
-    errors = json.loads(unreal.AgentGraphMaterialLibrary.get_material_compile_errors(path))
-    (scratch / (name + '.graph.json')).write_text(json.dumps(graph, indent=2), encoding='utf-8')
-    (scratch / (name + '.compile.json')).write_text(json.dumps(errors, indent=2), encoding='utf-8')
-    assert graph['success'], graph
-    assert errors['success'], errors
-    assert errors['total_error_count'] == 0, errors
-    assert not any(n['class'] == 'MaterialExpressionCustom' for n in graph['nodes'])
+    shading_model = str(mat.get_editor_property('shading_model'))
+    errors = None
+    if hasattr(unreal, 'AgentGraphMaterialLibrary'):
+        graph = json.loads(unreal.AgentGraphMaterialLibrary.export_material_graph(path))
+        errors = json.loads(unreal.AgentGraphMaterialLibrary.get_material_compile_errors(path))
+        (scratch / (name + '.graph.json')).write_text(json.dumps(graph, indent=2), encoding='utf-8')
+        (scratch / (name + '.compile.json')).write_text(json.dumps(errors, indent=2), encoding='utf-8')
+        assert graph['success'], graph
+        assert errors['success'], errors
+        assert errors['total_error_count'] == 0, errors
+        assert not any(n['class'] == 'MaterialExpressionCustom' for n in graph['nodes'])
+        shading_model = graph['shading_model']
+    else:
+        print(f'[RE2UE] AgentGraphTools not installed; skipped graph export and compile error dump for {path}')
     return {
         'asset': path, 'nodes': len(nodes), 'links': len(links), 'roots': root_report,
-        'shading_model': graph['shading_model'], 'tangent_space_normal': True,
+        'shading_model': shading_model, 'tangent_space_normal': True,
         'used_with_skeletal_mesh': bool(mat.get_editor_property('used_with_skeletal_mesh')),
         'compile_errors': errors,
     }

@@ -14,8 +14,7 @@
     }
   ],
   "Plugins": [
-    { "Name": "HairStrands", "Enabled": true },
-    { "Name": "AgentGraphTools", "Enabled": true }
+    { "Name": "HairStrands", "Enabled": true }
   ],
   "Modules": [
     {

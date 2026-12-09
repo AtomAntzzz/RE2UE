@@ -12,7 +12,7 @@ public class RE2UEEditor : ModuleRules
 			"AssetTools", "PropertyEditor", "Settings", "DeveloperSettings", "Projects", "Json", "JsonUtilities", "HTTP", "DesktopPlatform",
 			"LevelEditor", "FileUtilities", "ImageCore", "TextureFormat", "TextureFormatOodle", "RenderCore", "RHI",
 			"MeshDescription", "StaticMeshDescription", "SkeletalMeshDescription", "MeshBuilder", "AnimationCore",
-			"AnimGraph", "AnimGraphRuntime", "BlueprintGraph", "KismetCompiler", "HairStrandsCore", "PhysicsCore", "Chaos", "AgentGraphTools"
+			"AnimGraph", "AnimGraphRuntime", "BlueprintGraph", "KismetCompiler", "HairStrandsCore", "PhysicsCore", "Chaos"
 		});
 		PrivateIncludePaths.Add(System.IO.Path.Combine(ModuleDirectory, "../ThirdParty/zstd"));
 		PublicSystemLibraries.AddRange(new[] { "mfplat.lib", "mfreadwrite.lib", "mfuuid.lib" });

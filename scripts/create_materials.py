@@ -90,8 +90,7 @@ for packing in ('NRMR','NRRA'):
     else: normal_src='normalsub'
     node('normal',unreal.MaterialExpressionNormalize)
     link(normal_src,'','normal','VectorInput'); root('normal','',unreal.MaterialProperty.MP_NORMAL)
-    layout = json.loads(unreal.AgentGraphLayoutLibrary.layout_asset(mat.get_path_name()))
-    assert layout['success'], layout
+    lib.layout_material_expressions(mat)
     lib.recompile_material(mat)
     assert assets.save_loaded_asset(mat)
     report.append({'asset':path,'nodes':len(nodes),'links':len(links)})

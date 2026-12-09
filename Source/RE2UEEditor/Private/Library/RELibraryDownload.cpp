@@ -13,6 +13,39 @@
 #include "Serialization/JsonSerializer.h"
 #include "Async/Async.h"
 
+bool FRELibraryDownload::ResolveDownloadUrl(const FString& Source, FString& OutUrl)
+{
+	if (Source.IsEmpty())
+	{
+		return false;
+	}
+	if (Source.StartsWith(TEXT("https://"), ESearchCase::CaseSensitive))
+	{
+		if (Source.Len() <= 8)
+		{
+			return false;
+		}
+		for (TCHAR C : Source)
+		{
+			if (C <= 32)
+			{
+				return false;
+			}
+		}
+		OutUrl = Source;
+		return true;
+	}
+	for (TCHAR C : Source)
+	{
+		if (!FChar::IsAlnum(C) && C != TEXT('_') && C != TEXT('-'))
+		{
+			return false;
+		}
+	}
+	OutUrl = TEXT("https://drive.usercontent.google.com/download?export=download&confirm=t&id=") + Source;
+	return true;
+}
+
 bool FRELibraryDownload::ReadMetadata(const FString& Text, FRELibraryCard& Card, FString& Error)
 {
 	TSharedPtr<FJsonObject> Json;
@@ -51,13 +84,11 @@ bool FRELibraryDownload::ReadMetadata(const FString& Text, FRELibraryCard& Card,
 			Error = NSLOCTEXT("RE2UE", "UpstreamLibraryMetadataIsMissingFieldsOrOutsideThe", "Upstream library metadata is missing fields or outside the supported range").ToString();
 			return false;
 		}
-		for (TCHAR C : Card.FileId)
+		FString ResolvedUrl;
+		if (!ResolveDownloadUrl(Card.FileId, ResolvedUrl))
 		{
-			if (!FChar::IsAlnum(C) && C != TEXT('_') && C != TEXT('-'))
-			{
-				Error = NSLOCTEXT("RE2UE", "InvalidPublicDownloadID", "Invalid public download ID").ToString();
-				return false;
-			}
+			Error = NSLOCTEXT("RE2UE", "InvalidPublicDownloadID", "Invalid public download ID").ToString();
+			return false;
 		}
 		(*Item)->TryGetStringField(TEXT("releaseDescription"), Card.Description);
 		Card.CRC = uint32(CRC);
@@ -215,9 +246,20 @@ void FRELibraryDownload::DownloadPackage()
 	}
 	Status = NSLOCTEXT("RE2UE", "Downloading", "Downloading ").ToString() + Card.Name;
 	Total = Card.Size;
+	FString DownloadUrl;
+	if (!ResolveDownloadUrl(Card.FileId, DownloadUrl))
+	{
+		Stream->Close();
+		Stream.Reset();
+		IFileManager::Get().Delete(*Temporary);
+		Status = NSLOCTEXT("RE2UE", "InvalidPublicDownloadID", "Invalid public download ID").ToString();
+		bBusy = false;
+		bFailed = true;
+		return;
+	}
 	Request = FHttpModule::Get().CreateRequest();
 	Request->SetVerb(TEXT("GET"));
-	Request->SetURL(TEXT("https://drive.usercontent.google.com/download?export=download&confirm=t&id=") + Card.FileId);
+	Request->SetURL(DownloadUrl);
 	if (!Request->SetResponseBodyReceiveStream(Stream.ToSharedRef()))
 	{
 		Stream->Close();

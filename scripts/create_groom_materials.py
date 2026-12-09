@@ -141,9 +141,12 @@ col = lerp(col, lerp(TransColor1, TransColor2, t), saturate(TransColor_Rate * ma
     lib.layout_material_expressions(mat)
     lib.recompile_material(mat)
     assert u.EditorAssetLibrary.save_loaded_asset(mat, False)
-    errors = json.loads(u.AgentGraphMaterialLibrary.get_material_compile_errors(path))
-    assert errors["success"] and not errors["total_error_count"], errors
-    return errors
+    if hasattr(u, "AgentGraphMaterialLibrary"):
+        errors = json.loads(u.AgentGraphMaterialLibrary.get_material_compile_errors(path))
+        assert errors["success"] and not errors["total_error_count"], errors
+        return errors
+    print(f"[RE2UE] AgentGraphTools not installed; skipped compile error dump for {path}")
+    return {"skipped": True, "asset": path}
 
 
 if __name__ == "__main__":

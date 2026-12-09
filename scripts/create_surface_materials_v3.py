@@ -222,17 +222,18 @@ def create_functions(scratch):
         graph = Graph(function, True)
         graph.section_start(name, 'Shared native nodes; explicit inputs, no hidden instance parameters.')
         builder(graph, result) if name == 'Detail' else builder(graph)
+        unreal.MaterialEditingLibrary.layout_material_function_expressions(function)
         unreal.MaterialEditingLibrary.update_material_function(function)
-        layout = json.loads(unreal.AgentGraphLayoutLibrary.layout_asset(
-            function.get_path_name(), groups_json=json.dumps(graph.layout_groups)))
-        assert layout['success'], layout
         assert unreal.EditorAssetLibrary.save_loaded_asset(function)
-        exported = json.loads(unreal.AgentGraphMaterialLibrary.export_material_function_graph(function.get_path_name()))
-        assert exported['success'], exported
-        assert len(exported['nodes']) == len(graph.nodes), (name, len(exported['nodes']), len(graph.nodes))
-        input_names = [n['input_name'] for n in exported['nodes'] if n['class'] == 'MaterialExpressionFunctionInput']
-        assert len(input_names) == len(set(input_names)), (name, input_names)
-        (scratch / (function.get_name() + '.graph.json')).write_text(json.dumps(exported, indent=2), encoding='utf-8')
+        if hasattr(unreal, 'AgentGraphMaterialLibrary'):
+            exported = json.loads(unreal.AgentGraphMaterialLibrary.export_material_function_graph(function.get_path_name()))
+            assert exported['success'], exported
+            assert len(exported['nodes']) == len(graph.nodes), (name, len(exported['nodes']), len(graph.nodes))
+            input_names = [n['input_name'] for n in exported['nodes'] if n['class'] == 'MaterialExpressionFunctionInput']
+            assert len(input_names) == len(set(input_names)), (name, input_names)
+            (scratch / (function.get_name() + '.graph.json')).write_text(json.dumps(exported, indent=2), encoding='utf-8')
+        else:
+            print(f'[RE2UE] AgentGraphTools not installed; skipped function graph export for {function.get_path_name()}')
         reports.append({'asset': function.get_path_name(), 'nodes': len(graph.nodes)})
         result[name] = function
     return result, reports
@@ -901,8 +902,8 @@ def create_surface(family, functions, textures, scratch, profiles=None):
     if family in ('Eye', 'Hair'):
         attributes = g.op('MakeMaterialAttributes', inputs=roots)
         mat.set_editor_property('use_material_attributes', True)
-        connected = unreal.AgentGraphMaterialLibrary.connect_to_material_attributes(
-            mat.get_path_name(), attributes[0].get_name())
+        connected = unreal.MaterialEditingLibrary.connect_material_property(
+            attributes[0], '', unreal.MaterialProperty.MP_MATERIAL_ATTRIBUTES)
         assert connected, mat.get_path_name()
         root_report = {key: {'node': source[0].get_name(), 'output': source[1]} for key, source in roots.items()}
     else:
@@ -912,19 +913,21 @@ def create_surface(family, functions, textures, scratch, profiles=None):
             assert unreal.MaterialEditingLibrary.connect_material_property(source[0], source[1], prop), (family, key)
             assert unreal.MaterialEditingLibrary.get_material_property_input_node(mat, prop) == source[0], key
             root_report[key] = {'node': source[0].get_name(), 'output': source[1]}
+    unreal.MaterialEditingLibrary.layout_material_expressions(mat)
     unreal.MaterialEditingLibrary.recompile_material(mat)
-    layout = json.loads(unreal.AgentGraphLayoutLibrary.layout_asset(
-        mat.get_path_name(), groups_json=json.dumps(g.layout_groups)))
-    assert layout['success'], layout
     assert unreal.EditorAssetLibrary.save_loaded_asset(mat), name
-    exported = json.loads(unreal.AgentGraphMaterialLibrary.export_material_graph(mat.get_path_name()))
-    errors = json.loads(unreal.AgentGraphMaterialLibrary.get_material_compile_errors(mat.get_path_name()))
-    (scratch / (name + '.graph.json')).write_text(json.dumps(exported, indent=2), encoding='utf-8')
-    (scratch / (name + '.compile.json')).write_text(json.dumps(errors, indent=2), encoding='utf-8')
-    assert exported['success'], exported
-    assert len(exported['nodes']) == len(g.nodes), (name, len(exported['nodes']), len(g.nodes))
-    assert errors['success'] and errors['total_error_count'] == 0, errors
-    assert not any(n['class'] == 'MaterialExpressionCustom' for n in exported['nodes'])
+    errors = None
+    if hasattr(unreal, 'AgentGraphMaterialLibrary'):
+        exported = json.loads(unreal.AgentGraphMaterialLibrary.export_material_graph(mat.get_path_name()))
+        errors = json.loads(unreal.AgentGraphMaterialLibrary.get_material_compile_errors(mat.get_path_name()))
+        (scratch / (name + '.graph.json')).write_text(json.dumps(exported, indent=2), encoding='utf-8')
+        (scratch / (name + '.compile.json')).write_text(json.dumps(errors, indent=2), encoding='utf-8')
+        assert exported['success'], exported
+        assert len(exported['nodes']) == len(g.nodes), (name, len(exported['nodes']), len(g.nodes))
+        assert errors['success'] and errors['total_error_count'] == 0, errors
+        assert not any(n['class'] == 'MaterialExpressionCustom' for n in exported['nodes'])
+    else:
+        print(f'[RE2UE] AgentGraphTools not installed; skipped graph export and compile error dump for {mat.get_path_name()}')
     return {'asset': mat.get_path_name(), 'family': family, 'parameters': g.parameters,
             'static_switches': sorted(k for k, v in g.parameters.items() if v['type'] == 'StaticSwitch'),
             'roots': root_report, 'nodes': len(g.nodes), 'shading_model': model,
@@ -981,22 +984,23 @@ def create_hair_strands_material(scratch):
         'AmbientOcclusion': ao,
     }
     attributes = g.op('MakeMaterialAttributes', inputs=roots)
-    connected = unreal.AgentGraphMaterialLibrary.connect_to_material_attributes(
-        mat.get_path_name(), attributes[0].get_name())
+    connected = unreal.MaterialEditingLibrary.connect_material_property(
+        attributes[0], '', unreal.MaterialProperty.MP_MATERIAL_ATTRIBUTES)
     assert connected, mat.get_path_name()
+    unreal.MaterialEditingLibrary.layout_material_expressions(mat)
     unreal.MaterialEditingLibrary.recompile_material(mat)
-    layout = json.loads(unreal.AgentGraphLayoutLibrary.layout_asset(
-        mat.get_path_name(), groups_json=json.dumps(g.layout_groups)))
-    assert layout['success'], layout
     assert unreal.EditorAssetLibrary.save_loaded_asset(mat), name
-    exported = json.loads(unreal.AgentGraphMaterialLibrary.export_material_graph(mat.get_path_name()))
-    errors = json.loads(unreal.AgentGraphMaterialLibrary.get_material_compile_errors(mat.get_path_name()))
-    (scratch / (name + '.graph.json')).write_text(json.dumps(exported, indent=2), encoding='utf-8')
-    (scratch / (name + '.compile.json')).write_text(json.dumps(errors, indent=2), encoding='utf-8')
-    assert exported['success'], exported
-    assert len(exported['nodes']) == len(g.nodes), (name, len(exported['nodes']), len(g.nodes))
-    assert errors['success'] and errors['total_error_count'] == 0, errors
-    assert not any(n['class'] == 'MaterialExpressionCustom' for n in exported['nodes'])
+    if hasattr(unreal, 'AgentGraphMaterialLibrary'):
+        exported = json.loads(unreal.AgentGraphMaterialLibrary.export_material_graph(mat.get_path_name()))
+        errors = json.loads(unreal.AgentGraphMaterialLibrary.get_material_compile_errors(mat.get_path_name()))
+        (scratch / (name + '.graph.json')).write_text(json.dumps(exported, indent=2), encoding='utf-8')
+        (scratch / (name + '.compile.json')).write_text(json.dumps(errors, indent=2), encoding='utf-8')
+        assert exported['success'], exported
+        assert len(exported['nodes']) == len(g.nodes), (name, len(exported['nodes']), len(g.nodes))
+        assert errors['success'] and errors['total_error_count'] == 0, errors
+        assert not any(n['class'] == 'MaterialExpressionCustom' for n in exported['nodes'])
+    else:
+        print(f'[RE2UE] AgentGraphTools not installed; skipped graph export and compile error dump for {mat.get_path_name()}')
 
     # Create or update default Groom MaterialInstance for REGroomBuilder.
     mi_name = 'MI_DD2GroomHair_Default'

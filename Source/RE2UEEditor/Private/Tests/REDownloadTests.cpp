@@ -154,6 +154,26 @@ bool FREDownloadMetadataTest::RunTest(const FString&)
 	    FRELibraryDownload::ReadMetadata(TEXT("<html>Access denied</html>"), Card, Error));
 	TestFalse(TEXT("Reject incomplete metadata"),
 	    FRELibraryDownload::ReadMetadata(TEXT("{\"libraryList\":[{\"gameName\":\"DD2\"}]}"), Card, Error));
+
+	FRELibraryCard DirectCard;
+	DirectCard.Id = DirectCard.Game = TEXT("ONIMUSHA");
+	const FString DirectUrl = TEXT("https://github.com/AtomAntzzz/RE2UE-Asset-Libraries/releases/download/v1/ONIMUSHA.reassetlib");
+	const FString DirectMetadata = FString::Printf(TEXT(
+	    "{\"libraryList\":[{\"gameName\":\"ONIMUSHA\",\"timestamp\":\"2026-12-09 00:00:00\",\"CRC\":12345,\"uncompressedSize\":4096,\"compressedSize\":1024,\"URL\":\"%s\"}]}"),
+	    *DirectUrl);
+	TestTrue(TEXT("Accept direct HTTPS release URL in metadata"), FRELibraryDownload::ReadMetadata(DirectMetadata, DirectCard, Error));
+	FString ResolvedDirect;
+	TestTrue(TEXT("Resolve direct HTTPS URL verbatim"), FRELibraryDownload::ResolveDownloadUrl(DirectCard.FileId, ResolvedDirect));
+	TestEqual(TEXT("Direct HTTPS URL preserved"), ResolvedDirect, DirectUrl);
+
+	FString ResolvedLegacy;
+	TestTrue(TEXT("Resolve legacy Google Drive ID"), FRELibraryDownload::ResolveDownloadUrl(TEXT("1KlKTRd3jrIau_Lxm5TbdoNDnsvOfVUQp"), ResolvedLegacy));
+	TestEqual(TEXT("Legacy Google Drive URL format"), ResolvedLegacy, FString(TEXT("https://drive.usercontent.google.com/download?export=download&confirm=t&id=1KlKTRd3jrIau_Lxm5TbdoNDnsvOfVUQp")));
+
+	FString UnusedUrl;
+	TestFalse(TEXT("Reject plain HTTP download URL"), FRELibraryDownload::ResolveDownloadUrl(TEXT("http://example.com/a.reassetlib"), UnusedUrl));
+	TestFalse(TEXT("Reject HTTPS URL with whitespace"), FRELibraryDownload::ResolveDownloadUrl(TEXT("https://example.com/a b.reassetlib"), UnusedUrl));
+	TestFalse(TEXT("Reject bare https scheme"), FRELibraryDownload::ResolveDownloadUrl(TEXT("https://"), UnusedUrl));
 	return true;
 }
 
