@@ -6,11 +6,8 @@
 
 > **声明**：RE2UE 是面向本地合法游戏文件的只读提取与原生 UE 资产转换工具，不附带任何游戏资产或 `.pak` 文件，不修改原游戏安装目录，也不提供 RE Engine 文件写回或原游戏运行时代码复刻。
 
-<!-- 发布前将 2–3 张编辑器与导入效果截图放到 docs/images/ 下并取消注释 -->
-<!--
 ![RE Asset Browser 界面](docs/images/browser-overview.png)
 ![UE 5.8 实导效果](docs/images/ue-import-showcase.png)
--->
 
 ## 核心能力
 

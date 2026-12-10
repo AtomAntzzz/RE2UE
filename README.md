@@ -6,11 +6,8 @@ An **Unreal Engine 5.8 (Win64)** editor plugin for browsing RE Engine game asset
 
 > **Disclaimer**: RE2UE is a read-only extraction and conversion tool for locally owned, legally obtained game files. It ships no game assets or `.pak` files, never modifies game installation directories, and does not write back RE Engine files or replicate original game runtime code.
 
-<!-- Screenshots: add 2-3 UE editor captures under docs/images/ before release -->
-<!--
 ![RE Asset Browser](docs/images/browser-overview.png)
 ![Imported Assets in UE 5.8](docs/images/ue-import-showcase.png)
--->
 
 ## Key Features
 
